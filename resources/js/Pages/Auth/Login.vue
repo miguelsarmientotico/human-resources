@@ -65,7 +65,8 @@
                                             <!-- <div class="signin-other-title">
                                                 <h5 class="font-size-14 mb-3 title login_redes_sociales p-1">Iniciar sesión con</h5>
                                             </div> -->
-                                            <b-button size="lg" pill inline variant="danger" :href="`${app_url}/google`">
+                                            <b-button size="lg" pill inline variant="danger" :href="`google`">
+                                            <!-- <b-button size="lg" pill inline variant="danger" :href="`${app_url}/google`"> -->
                                                 <b-icon icon="google"  ></b-icon>  Iniciar sesion con Google 
                                             </b-button>
 
@@ -159,6 +160,7 @@
 
         data() {
             return {
+                app_url: this.$root.app_url,
                 form: this.$inertia.form({
                     email: '',
                     password: '',
@@ -166,6 +168,11 @@
                 })
             }
         },
+
+        created() {
+            let sitebody = document.body;
+            sitebody.classList.add("authentication-bg")
+        },  
 
         methods: {
             submit() {
@@ -181,3 +188,8 @@
         }
     }
 </script>
+<style scoped>
+    .login_redes_sociales {
+        color: #a6b0cf
+    }
+</style>
