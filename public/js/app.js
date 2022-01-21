@@ -7768,6 +7768,20 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -89761,40 +89775,50 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "app-layout",
-    {
-      scopedSlots: _vm._u([
-        {
-          key: "header",
-          fn: function () {
-            return [
-              _c(
-                "h2",
-                {
-                  staticClass:
-                    "font-semibold text-xl text-gray-800 leading-tight",
-                },
-                [_vm._v("\n            Dashboard\n        ")]
-              ),
-            ]
-          },
-          proxy: true,
-        },
-      ]),
-    },
+    "div",
     [
+      _c(
+        "b-button",
+        {
+          directives: [
+            {
+              name: "b-toggle",
+              rawName: "v-b-toggle.sidebar-1",
+              modifiers: { "sidebar-1": true },
+            },
+          ],
+        },
+        [_vm._v("Toggle Sidebar")]
+      ),
       _vm._v(" "),
-      _c("div", { staticClass: "py-12" }, [
-        _c("div", { staticClass: "max-w-7xl mx-auto sm:px-6 lg:px-8" }, [
+      _c(
+        "b-sidebar",
+        { attrs: { id: "sidebar-1", title: "Sidebar", shadow: "" } },
+        [
           _c(
             "div",
-            { staticClass: "bg-white overflow-hidden shadow-xl sm:rounded-lg" },
-            [_c("welcome")],
+            { staticClass: "px-3 py-2" },
+            [
+              _c("p", [
+                _vm._v(
+                  "\n          Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis\n          in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.\n        "
+                ),
+              ]),
+              _vm._v(" "),
+              _c("b-img", {
+                attrs: {
+                  src: "https://picsum.photos/500/500/?image=54",
+                  fluid: "",
+                  thumbnail: "",
+                },
+              }),
+            ],
             1
           ),
-        ]),
-      ]),
-    ]
+        ]
+      ),
+    ],
+    1
   )
 }
 var staticRenderFns = []
