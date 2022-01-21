@@ -223,7 +223,7 @@
 }
 
 .colorSidebar {
-  background-color: #611C35;
+  background-color: #384E77;
 }
 .colorContent {
   background-color: #EBFCFB;
@@ -260,7 +260,7 @@
     left: 0;
     height: 100vh;
     z-index: 999;
-    background: #611C35;
+    background: #384E77;
     color: #fff;
     transition: all 0.3s;
 }
@@ -297,7 +297,7 @@ a, a:hover, a:focus {
 
 #sidebar .sidebar-header {
     padding: 20px;
-    background: #611C35;
+    background: #0D0630;
 }
 
 #sidebar ul.components {
@@ -317,13 +317,13 @@ a, a:hover, a:focus {
     display: block;
 }
 #sidebar ul li a:hover {
-    color: #7386D5;
+    color: #0D0630;
     background: #fff;
 }
 
 #sidebar ul li.active > a, a[aria-expanded="true"] {
     color: #fff;
-    background: #611C35;
+    background: #0D0630;
 }
 ul ul a {
     font-size: 0.9em !important;
