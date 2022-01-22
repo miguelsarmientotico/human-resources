@@ -1,34 +1,74 @@
 <template>
-    <jet-authentication-card>
-        <template #logo>
-            <jet-authentication-card-logo />
-        </template>
+    <div>
+        <div class="home-btn d-none d-sm-block">
+            <a href="#" class="text-dark"><i class="mdi mdi-home-variant h2"></i></a>
+        </div>
+        <div class="account-pages my-4 pt-sm-4">
+            <div class="container">
+              <div class="row align-items-center justify-content-center mt-5">
+                  <div class="col-md-8 col-lg-6 col-xl-5 ">
+                      <div class="card">   
+                        <div class="row ">
+                            <div class="col-lg-12 mt-3">
+                                <div class="text-center">
+                                    <a href="#" class=" d-block auth-logo">
+                                        <img src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/sisadmision/sisadmision_morado_transparente.png" alt="" height="140" class="mx-auto logo logo-dark">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                          <div class="card-body p-3"> 
+                              <div class="p-2 ">
+                                  <jet-validation-errors class="text-danger" />
+                                  <form @submit.prevent="submit" >
 
-        <jet-validation-errors class="mb-4" />
+                                      <div class="form-group">
+                                          <label for="email">Correo electrónico de usuario</label>
+                                          <input type="email" v-model="form.email" class="form-control" id="email" placeholder="Ingrese su correo electrónico">
+                                      </div>
 
-        <form @submit.prevent="submit">
-            <div>
-                <jet-label for="email" value="Email" />
-                <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email" required autofocus />
+                                      <div class="form-group">
+										  
+                                          <label for="userpassword">Contraseña</label>
+                                          <input type="password" v-model="form.password" class="form-control" id="userpassword" placeholder="Ingrese su contraseña">
+                                      </div>
+                                    <div class="form-group">
+										  
+                                          <label for="userpassword">Confirmar contraseña</label>
+                                          <input type="password" v-model="form.password_confirmation" class="form-control" id="userpassword" placeholder="Ingrese su contraseña">
+                                      </div>
+                                     
+                                      
+                                      <div class="mt-3 text-center">
+                                          <button class="btn btn-login col-12" type="submit">
+											  <b-icon icon="lock" class="text-left"></b-icon>
+											    Reset Password
+											  </button>
+                                      </div>
+                                      
+                                      <div v-if="$page.props.errorLoginMessage" class="mt-3">
+                                          <p class="text-danger font-weight-bold">¡Acceso denegado!</p>
+                                          <p class="text-danger">{{ $page.props.errorLoginMessage }}</p>
+                                      </div>
+                                      
+                                      
+                                  </form>
+                                  
+                                  <!-- <div class="mt-4 text-center">
+                                      <p class="mb-0">Si no tiene correo institucional, no conoce su contraseña o tiene algún problema para ingresar, póngase en contacto con <a class="font-weight-medium text-primary"> soportecorreo@unsa.edu.pe </a> desde su correo particular.</p>
+
+                                  </div> -->
+                              </div>
+
+                          </div>
+                      </div>
+                      
+                  </div>
+              </div>
             </div>
-
-            <div class="mt-4">
-                <jet-label for="password" value="Password" />
-                <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.password" required autocomplete="new-password" />
-            </div>
-
-            <div class="mt-4">
-                <jet-label for="password_confirmation" value="Confirm Password" />
-                <jet-input id="password_confirmation" type="password" class="mt-1 block w-full" v-model="form.password_confirmation" required autocomplete="new-password" />
-            </div>
-
-            <div class="flex items-center justify-end mt-4">
-                <jet-button :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                    Reset Password
-                </jet-button>
-            </div>
-        </form>
-    </jet-authentication-card>
+            <!-- end container -->
+        </div>
+    </div>
 </template>
 
 <script>
@@ -74,3 +114,13 @@
         }
     }
 </script>
+<style scoped>
+    .btn-login, .btn-login:active, .btn-login:visited {
+        background-color: #7e2525 !important;
+        color: white;
+    }
+    .btn-login:hover{
+        background-color: #af2828 !important;
+        color: white;
+    }
+</style>

@@ -1,195 +1,375 @@
 <template>
-    <div style="background-color:#64001D; min-height: 101vh;">
+    <div>
         <div class="home-btn d-none d-sm-block">
-            <a href="#" class="text-dark"><i class="mdi mdi-home-variant h2"></i></a>
+            <a :href="`${app_url}`" class="text-dark"
+                ><i class="mdi mdi-home-variant h2"></i
+            ></a>
         </div>
-        <div class="account-pages my-0 pt-sm-4">
+        <div class="account-pages my-4 pt-sm-4">
             <div class="container">
-                <div class="row mt-5">
-                    <div class="col-lg-12">
-                        <div class="text-center">
-                            <a href="#" class="mb-4 d-block auth-logo">
-                                <!-- <img src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/unsadenuncias/logounsadenuncias.png" alt="" height="85" class="logo logo-dark"> -->
-                                <img src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/siscaja/siscaja_blanco_transparente.png" alt="" height="85" class="logo logo-light">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="row align-items-center justify-content-center">
+                <div class="row align-items-center justify-content-center mt-5">
                     <div class="col-md-8 col-lg-6 col-xl-5">
-                        <div class="card">   
-                            <div class="card-body p-3"> 
-                                <div class="text-center mt-2">
-                                    <h5 style="color:#380000; font-size: 1.125rem; font-style: bold; font-weight: 700; line-height: 24px;">Bienvenid@s</h5>
-                                    <p style="color:#74788D; font-size: 1rem; font-weight: 550; line-height: 24px;">Inicie sesión para ingresar al SISTEMA DE <br> SUBDIRECCION DE RECURSOS HUMANOS.</p>
+                        <div class="card">
+                            <div class="row">
+                                <div class="col-lg-12 mt-3">
+                                    <div class="text-center">
+                                        <a href="#" class="d-block auth-logo">
+                                            <img
+                                                src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/sisadmision/sisadmision_morado_transparente.png"
+                                                alt=""
+                                                height="140"
+                                                class="mx-auto logo logo-dark"
+                                            />
+                                        </a>
+                                    </div>
                                 </div>
-                                <div class="p-0 mt-3">
-                                    
-                                    <jet-validation-errors class="mb-4" />
+                            </div>
 
-                                    <form @submit.prevent="submit" class="d-none">
-
+                            <div class="card-body p-3">
+                                <div class="p-2">
+                                    <jet-validation-errors
+                                        class="text-danger"
+                                    />
+                                    <form @submit.prevent="submit">
+                                        <!--<div
+                                            class="alert alert-danger"
+                                            style="font-size: 14px; text-align: center"
+                                        >
+                                            <strong>INSCRIPCIONES CULMINADAS: YA NO HAY INSCRIPCIONES</strong>
+                                            <br>Comunicarse con DUA (dua@unsa.edu.pe)
+                                        </div>-->
+                                        <div
+                                            class="alert alert-danger"
+                                            style="font-size: 14px; text-align: center"
+                                        >
+                                            <strong>¡PRECAUCIÓN!</strong>
+                                            <u
+                                                >Ingrese solo desde Computadora
+                                                y use navegador Google Chrome</u
+                                            >.
+                                        </div>
                                         <div class="form-group">
-                                            <label for="email">Nombre de usuario</label>
-                                            <input type="email" v-model="form.email" class="form-control" id="email" placeholder="Ingrese su correo electrónico">
+                                            <label
+                                                for="email"
+                                                style="color: #661122; font-size: 15px"
+                                                >Correo electrónico de
+                                                usuario</label
+                                            >
+                                            <input
+                                                type="email"
+                                                v-model="form.email"
+                                                class="form-control"
+                                                id="email"
+                                                placeholder="Ingrese su correo electrónico"
+                                            />
                                         </div>
 
                                         <div class="form-group">
                                             <div class="float-right">
-                                                <a v-if="canResetPassword" href="#" class="text-muted">¿Se te olvidó tu contraseña?</a>
+                                                <a
+                                                    v-if="canResetPassword"
+                                                    :href="
+                                                        route(
+                                                            'password.request'
+                                                        )
+                                                    "
+                                                    class="text-muted"
+                                                    style="color: black"
+                                                    >¿Olvidó su contraseña?</a
+                                                >
                                             </div>
-                                            <label for="userpassword">Contraseña</label>
-                                            <input type="password" v-model="form.password" class="form-control" id="userpassword" placeholder="Ingrese su contraseña">
+                                            <label
+                                                for="userpassword"
+                                                style="color: #661122; font-size: 15px"
+                                                >Contraseña</label
+                                            >
+                                            <input
+                                                type="password"
+                                                v-model="form.password"
+                                                class="form-control"
+                                                id="userpassword"
+                                                placeholder="Ingrese su contraseña"
+                                            />
                                         </div>
 
-                                        <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" v-model="form.remember" class="custom-control-input" id="auth-remember-check">
-                                            <label class="custom-control-label" for="auth-remember-check">Recuérdame</label>
+                                        <div
+                                            class="custom-control custom-checkbox"
+                                        >
+                                            <input
+                                                type="checkbox"
+                                                v-model="form.remember"
+                                                class="custom-control-input"
+                                                id="auth-remember-check"
+                                            />
+                                            <label
+                                                class="custom-control-label"
+                                                for="auth-remember-check"
+                                                style="color: black"
+                                                >Recuérdame</label
+                                            >
                                         </div>
-                                        
-                                        <div class="mt-3 text-right">
-                                            <button class="btn btn-primary w-sm waves-effect waves-light" type="submit">Iniciar sesión</button>
+
+                                        <div class="center">
+                                            <vue-recaptcha
+                                                v-model="form.validado"
+                                                sitekey="6LdLf4scAAAAAI28A-AFWTAUIKTZbSyvdoCPAYul"
+                                                :loadRecaptchaScript="true"
+                                                ref="recaptcha"
+                                                type="invisible"
+                                                @verify="onCaptchaVerified"
+                                                @expired="onCaptchaExpired"
+                                            >
+                                            </vue-recaptcha>
                                         </div>
-                                       
-                                        <div v-if="$page.props.errorLoginMessage" class="mt-3">
-                                            <p class="text-danger font-weight-bold">¡Acceso denegado!</p>
-                                            <p class="text-danger">{{ $page.props.errorLoginMessage }}</p>
-                                        </div>
-                                        
-                                        <div class="mt-4 text-center">
-                                            <p class="mb-0">¿No tienes una cuenta? <a href="#" class="font-weight-medium text-primary"> Regístrate ahora </a> </p>
-                                        </div>
-                                    </form>
-                                    <form @submit.prevent="submit">
-                                        <div class="m-4 text-center">
-                                            <!-- <div class="signin-other-title">
-                                                <h5 class="font-size-14 mb-3 title login_redes_sociales p-1">Iniciar sesión con</h5>
-                                            </div> -->
-                                            <b-button size="lg" pill inline variant="danger" :href="`google`">
-                                            <!-- <b-button size="lg" pill inline variant="danger" :href="`${app_url}/google`"> -->
-                                                <b-icon icon="google"  ></b-icon>  Iniciar sesion con Google 
+                                        <div class="mt-3 text-center">
+                                            <b-button
+                                                v-if="!enviado"
+                                                class="btn btn-login col-12"
+                                                type="submit"
+                                                :class="{
+                                                    'opacity-25': !form.validado
+                                                }"
+                                                :disabled="!form.validado"
+                                            >
+                                                <b-icon
+                                                    icon="lock"
+                                                    class="text-left"
+                                                ></b-icon>
+                                                INGRESAR
                                             </b-button>
-
+                                            <b-button
+                                                v-if="enviado"
+                                                class="btn btn-login col-12"
+                                                disabled
+                                            >
+                                                <b-spinner
+                                                    small
+                                                    type="border"
+                                                ></b-spinner>
+                                                Cargando...
+                                            </b-button>
                                         </div>
-                                                <!-- <h5 class="font-size-14 mb-3 title login_redes_sociales p-1"></h5> -->
-                                        
-                                    </form>
-                                    <div class="mt-0 text-center">
-                                        <p style="font-size: 0.75rem; color:#495057;">Si no tiene correo institucional, no conoce su contraseña o tiene algún problema para ingresar, póngase en contacto con <a class="font-weight-medium text-primary"> soportecorreo@unsa.edu.pe </a> desde su correo particular.</p>
 
+                                        <div
+                                            v-if="$page.props.errorLoginMessage"
+                                            class="mt-3"
+                                        >
+                                            <p
+                                                class="text-danger font-weight-bold"
+                                            >
+                                                ¡Acceso denegado!
+                                            </p>
+                                            <p class="text-danger">
+                                                {{
+                                                    $page.props
+                                                        .errorLoginMessage
+                                                }}
+                                            </p>
+                                        </div>
+
+                                        <div class="mt-4 text-center">
+                                            <p
+                                                class="mb-0"
+                                                style="color: black"
+                                            >
+                                                ¿No tienes una cuenta?
+                                                <a
+                                                    :href="route('register')"
+                                                    style="color: red"
+                                                >
+                                                    REGÍSTRATE AHORA
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </form>
+
+                                    <div class="mt-4 text-center">
+                                        <p class="mb-0">
+                                            ¿Inconvenientes con el sistema? -
+                                            Escríbenos a:
+                                            <a
+                                                class="font-weight-medium text-primary"
+                                            >
+                                                sisinscripcionadm@unsa.edu.pe </a
+                                            >,<br />desde el correo que usará
+                                            para su inscripción.
+                                        </p>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
-                        <!-- <div style="margin-bottom: 2.5rem !important;"> -->
-                            <!-- <p>SISTEMA DE SS © 2021. Elaborado con <i class="mdi mdi-heart text-danger"></i> por OUIS-UNSA</p> -->
-                        <!-- </div>  -->
                     </div>
                 </div>
             </div>
             <!-- end container -->
+            <b-modal ref="my-modal-pago" hide-footer title="IMPORTANTE:">
+                <div class="d-block text-center">
+                    <h4>EN CUMPLIMIENTO AL DECRETO SUPREMO 186-2021 PCM (ART 14.6): <br>
+                    DEBE PRESENTAR SU CARNÉ FISICO QUE ACREDITE HABER COMPLETADO SU ESQUEMA DE VACUNACIÓN
+                    CONTRA LA COVID-19.</h4>
+                    <br>
+                    <h4>En caso de alcanzar una vacante y se detecte falsedad en los documentos presentados, se aplicará
+                        el Articulo N° 116 del Reglamento de Admisión.
+                    </h4>
+                </div>
+                <b-button class="mt-3" variant="outline-info" block @click="hideModal">Aceptar</b-button>
+            </b-modal>
         </div>
     </div>
-    <!-- <jet-authentication-card>
-        <template #logo>
-            <jet-authentication-card-logo />
-        </template>
-
-        <jet-validation-errors class="mb-4" />
-
-        <div v-if="status" class="mb-4 font-medium text-sm text-green-600">
-            {{ status }}
-        </div>
-
-        <form @submit.prevent="submit">
-            <div>
-                <jet-label for="email" value="Email" />
-                <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email" required autofocus />
-            </div>
-
-            <div class="mt-4">
-                <jet-label for="password" value="Password" />
-                <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.password" required autocomplete="current-password" />
-            </div>
-
-            <div class="block mt-4">
-                <label class="flex items-center">
-                    <jet-checkbox name="remember" v-model="form.remember" />
-                    <span class="ml-2 text-sm text-gray-600">Remember me</span>
-                </label>
-            </div>
-
-            <div class="flex items-center justify-end mt-4">
-                <inertia-link v-if="canResetPassword" :href="route('password.request')" class="underline text-sm text-gray-600 hover:text-gray-900">
-                    Forgot your password?
-                </inertia-link>
-
-                <jet-button class="ml-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                    Login
-                </jet-button>
-            </div>
-        </form>
-    </jet-authentication-card> -->
 </template>
 
 <script>
-    import JetAuthenticationCard from '@/Jetstream/AuthenticationCard'
-    import JetAuthenticationCardLogo from '@/Jetstream/AuthenticationCardLogo'
-    import JetButton from '@/Jetstream/Button'
-    import JetInput from '@/Jetstream/Input'
-    import JetCheckbox from '@/Jetstream/Checkbox'
-    import JetLabel from '@/Jetstream/Label'
-    import JetValidationErrors from '@/Jetstream/ValidationErrors'
+import JetButton from "@/Jetstream/Button";
+import JetCheckbox from "@/Jetstream/Checkbox";
+import JetValidationErrors from "@/Jetstream/ValidationErrors";
+import JetAuthenticationCard from "@/Jetstream/AuthenticationCard";
+import JetAuthenticationCardLogo from "@/Jetstream/AuthenticationCardLogo";
+import ShowErrors from "@/Components/ShowErrors";
+import VueRecaptcha from "vue-recaptcha";
 
-    export default {
-        components: {
-            JetAuthenticationCard,
-            JetAuthenticationCardLogo,
-            JetButton,
-            JetInput,
-            JetCheckbox,
-            JetLabel,
-            JetValidationErrors
+export default {
+    components: {
+        JetButton,
+        JetCheckbox,
+        JetValidationErrors,
+        JetAuthenticationCard,
+        JetAuthenticationCardLogo,
+        ShowErrors,
+        "vue-recaptcha": VueRecaptcha
+    },
+    head() {
+        return {
+            title: "Login",
+            meta: [
+                {
+                    hid: "login",
+                    name: "login-sisadmision",
+                    content: "Login de SisAdmision"
+                }
+            ],
+            htmlAttrs: {
+                lang: "es"
+            },
+            filelist: []
+        };
+    },
+    props: {
+        canResetPassword: Boolean,
+        status: String
+    },
+    data() {
+        return {
+            enviado: false,
+            recaptcha: "",
+            app_url: this.$root.app_url,
+            form: this.$inertia.form({
+                email: "",
+                password: "",
+                remember: false,
+                validado: false
+            })
+        };
+    },
+    mounted() {
+        this.showModal()
+    },
+    methods: {
+        showModal() {
+            this.$refs['my-modal-pago'].show()
         },
-
-        props: {
-            canResetPassword: Boolean,
-            status: String
+        hideModal() {
+            this.$refs['my-modal-pago'].hide()
         },
-
-        data() {
-            return {
-                app_url: this.$root.app_url,
-                form: this.$inertia.form({
-                    email: '',
-                    password: '',
-                    remember: false
+        submit() {
+            this.enviado = true;
+            this.form
+                .transform(data => ({
+                    ...data,
+                    remember: this.form.remember ? "on" : ""
+                }))
+                .post(this.route("login"), {
+                    onFinish: () => {
+                        this.form.reset("password");
+                        this.refreshCsrfToken();
+                    },
+                    onError: errors => {
+                        this.enviado = false;
+                    }
+                });
+        },
+        onCaptchaVerified: function(recaptchaToken) {
+            this.recaptcha = recaptchaToken;
+            this.validateCaptcha = true;
+            this.form.validado = true;
+        },
+        onCaptchaExpired: function() {
+            this.$refs.recaptcha.reset();
+            this.form.validado = false;
+        },
+        refreshCsrfToken: function() {
+            axios
+                .get("/refreshtokens")
+                .then(response => {
+                    window.axios.defaults.headers.common["X-CSRF-TOKEN"] =
+                        response.data.csrfToken;
                 })
-            }
-        },
-
-        created() {
-            let sitebody = document.body;
-            sitebody.classList.add("authentication-bg")
-        },  
-
-        methods: {
-            submit() {
-                this.form
-                    .transform(data => ({
-                        ... data,
-                        remember: this.form.remember ? 'on' : ''
-                    }))
-                    .post(this.route('login'), {
-                        onFinish: () => this.form.reset('password'),
-                    })
-            }
+                .catch(error => {
+                    /** handle error **/
+                });
         }
     }
+};
 </script>
+
 <style scoped>
-    .login_redes_sociales {
-        color: #a6b0cf
-    }
+/*label,
+input {
+  display: block;
+}*/
+.btn-login,
+.btn-login:active,
+.btn-login:visited {
+    background-color: #7e2525 !important;
+    color: white;
+}
+.btn-login:hover {
+    background-color: #af2828 !important;
+    color: white;
+}
+label {
+    font-size: 12px;
+    /*text-transform: uppercase;
+  color: #b0bec5;*/
+    margin-bottom: 10px;
+}
+input {
+    /*width: 100%;
+  padding: 10px;
+  outline: 0;
+  border: 2px solid #b0bec5;
+  text-transform: uppercase;*/
+}
+input:invalid {
+    border-color: #dd2c00;
+}
+
+#notify {
+    margin-top: 5px;
+    padding: 10px;
+    font-size: 12px;
+    width: 100%;
+    color: #fff;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+#notify.error {
+    background-color: #dd2c00;
+}
+.center {
+    display: flex;
+    justify-content: center;
+}
 </style>

@@ -1,26 +1,26 @@
 <template>
-    <div class="relative">
+    <div class="tw-relative">
         <div @click="open = ! open">
             <slot name="trigger"></slot>
         </div>
 
         <!-- Full Screen Dropdown Overlay -->
-        <div v-show="open" class="fixed inset-0 z-40" @click="open = false">
+        <div v-show="open" class="tw-fixed tw-inset-0 tw-z-40" @click="open = false">
         </div>
 
         <transition
-            enter-active-class="transition ease-out duration-200"
-            enter-class="transform opacity-0 scale-95"
-            enter-to-class="transform opacity-100 scale-100"
-            leave-active-class="transition ease-in duration-75"
-            leave-class="transform opacity-100 scale-100"
-            leave-to-class="transform opacity-0 scale-95">
+            enter-active-class="tw-transition tw-ease-out tw-duration-200"
+            enter-class="tw-transform tw-opacity-0 tw-scale-95"
+            enter-to-class="tw-transform tw-opacity-100 tw-scale-100"
+            leave-active-class="tw-transition tw-ease-in tw-duration-75"
+            leave-class="tw-transform tw-opacity-100 tw-scale-100"
+            leave-to-class="tw-transform tw-opacity-0 tw-scale-95">
             <div v-show="open"
-                    class="absolute z-50 mt-2 rounded-md shadow-lg"
+                    class="tw-absolute tw-z-50 tw-mt-2 tw-rounded-md tw-shadow-lg"
                     :class="[widthClass, alignmentClasses]"
                     style="display: none;"
                     @click="open = false">
-                <div class="rounded-md ring-1 ring-black ring-opacity-5" :class="contentClasses">
+                <div class="tw-rounded-md tw-ring-1 tw-ring-black tw-ring-opacity-5" :class="contentClasses">
                     <slot name="content"></slot>
                 </div>
             </div>
