@@ -6607,6 +6607,50 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -6629,14 +6673,14 @@ __webpack_require__.r(__webpack_exports__);
   },
   methods: {
     switchToTeam: function switchToTeam(team) {
-      this.$inertia.put(route('current-team.update'), {
-        'team_id': team.id
+      this.$inertia.put(route("current-team.update"), {
+        team_id: team.id
       }, {
         preserveState: false
       });
     },
     logout: function logout() {
-      this.$inertia.post(route('logout'));
+      this.$inertia.post(route("logout"));
     }
   }
 });
@@ -7750,6 +7794,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _Layouts_AppLayout__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/Layouts/AppLayout */ "./resources/js/Layouts/AppLayout.vue");
 /* harmony import */ var _Jetstream_Welcome__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Jetstream/Welcome */ "./resources/js/Jetstream/Welcome.vue");
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -86958,106 +87010,216 @@ var render = function () {
     [
       _c("jet-banner"),
       _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "min-h-screen bg-gray-100" },
-        [
-          _c("nav", { staticClass: "bg-white border-b border-gray-100" }, [
+      _c("div", { staticClass: "tw-min-h-screen tw-bg-gray-100" }, [
+        _c(
+          "nav",
+          { staticClass: "tw-bg-white tw-border-b tw-border-gray-100" },
+          [
             _c(
               "div",
-              { staticClass: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
+              {
+                staticClass:
+                  "tw-max-w-7xl tw-mx-auto tw-px-4 sm:tw-px-6 lg:tw-px-8",
+              },
               [
-                _c("div", { staticClass: "flex justify-between h-16" }, [
-                  _c("div", { staticClass: "flex" }, [
-                    _c(
-                      "div",
-                      { staticClass: "flex-shrink-0 flex items-center" },
-                      [
-                        _c(
-                          "inertia-link",
-                          { attrs: { href: _vm.route("dashboard") } },
-                          [
-                            _c("jet-application-mark", {
-                              staticClass: "block h-9 w-auto",
-                            }),
-                          ],
-                          1
-                        ),
-                      ],
-                      1
-                    ),
+                _c(
+                  "div",
+                  { staticClass: "tw-flex tw-justify-between tw-h-16" },
+                  [
+                    _c("div", { staticClass: "tw-flex" }, [
+                      _c(
+                        "div",
+                        {
+                          staticClass:
+                            "tw-flex-shrink-0 tw-flex tw-items-center",
+                        },
+                        [
+                          _c(
+                            "inertia-link",
+                            { attrs: { href: _vm.route("dashboard") } },
+                            [
+                              _c("jet-application-mark", {
+                                staticClass: "tw-block tw-h-9 tw-w-auto",
+                              }),
+                            ],
+                            1
+                          ),
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "div",
+                        {
+                          staticClass:
+                            "tw-hidden tw-space-x-8 sm:tw--my-px sm:tw-ml-10 sm:tw-flex",
+                        },
+                        [
+                          _c(
+                            "jet-nav-link",
+                            {
+                              attrs: {
+                                href: _vm.route("dashboard"),
+                                active: _vm.route().current("dashboard"),
+                              },
+                            },
+                            [
+                              _vm._v(
+                                "\n                 Dashboard\n               "
+                              ),
+                            ]
+                          ),
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "div",
+                        {
+                          staticClass:
+                            "tw-hidden tw-space-x-8 sm:tw--my-px sm:tw-ml-10 sm:tw-flex",
+                        },
+                        [
+                          _c(
+                            "jet-nav-link",
+                            {
+                              attrs: {
+                                href: _vm.route("modalidades"),
+                                active: _vm.route().current("modalidades"),
+                              },
+                            },
+                            [
+                              _vm._v(
+                                "\n                 Preinscripcion\n               "
+                              ),
+                            ]
+                          ),
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "div",
+                        {
+                          staticClass:
+                            "tw-hidden tw-space-x-8 sm:tw--my-px sm:tw-ml-10 sm:tw-flex",
+                        },
+                        [
+                          _c(
+                            "jet-nav-link",
+                            {
+                              attrs: {
+                                href: _vm.route(
+                                  "preinscripciones.seguimiento.index"
+                                ),
+                                active: _vm
+                                  .route()
+                                  .current("preinscripciones.seguimiento"),
+                              },
+                            },
+                            [
+                              _vm._v(
+                                "\n               Seguimiento\n               "
+                              ),
+                            ]
+                          ),
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "div",
+                        {
+                          staticClass:
+                            "tw-hidden tw-space-x-8 sm:tw--my-px sm:tw-ml-10 sm:tw-flex",
+                        },
+                        [
+                          _c(
+                            "jet-nav-link",
+                            {
+                              attrs: {
+                                href: _vm.route("observacion"),
+                                active: _vm.route().current("observacion"),
+                              },
+                            },
+                            [
+                              _vm._v(
+                                "\n                 Observaciones\n               "
+                              ),
+                            ]
+                          ),
+                        ],
+                        1
+                      ),
+                    ]),
                     _vm._v(" "),
                     _c(
                       "div",
                       {
                         staticClass:
-                          "hidden space-x-8 sm:-my-px sm:ml-10 sm:flex",
+                          "tw-hidden sm:tw-flex sm:tw-items-center sm:tw-ml-6",
                       },
                       [
                         _c(
-                          "jet-nav-link",
-                          {
-                            attrs: {
-                              href: _vm.route("dashboard"),
-                              active: _vm.route().current("dashboard"),
-                            },
-                          },
+                          "div",
+                          { staticClass: "tw-ml-3 tw-relative" },
                           [
-                            _vm._v(
-                              "\n                                Dashboard\n                            "
-                            ),
-                          ]
-                        ),
-                      ],
-                      1
-                    ),
-                  ]),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "hidden sm:flex sm:items-center sm:ml-6" },
-                    [
-                      _c(
-                        "div",
-                        { staticClass: "ml-3 relative" },
-                        [
-                          _vm.$page.props.jetstream.hasTeamFeatures
-                            ? _c("jet-dropdown", {
-                                attrs: { align: "right", width: "60" },
-                                scopedSlots: _vm._u(
-                                  [
-                                    {
-                                      key: "trigger",
-                                      fn: function () {
-                                        return [
-                                          _c(
+                            _c("jet-dropdown", {
+                              attrs: { align: "right", width: "48" },
+                              scopedSlots: _vm._u([
+                                {
+                                  key: "trigger",
+                                  fn: function () {
+                                    return [
+                                      _vm.$page.props.jetstream
+                                        .managesProfilePhotos
+                                        ? _c(
+                                            "button",
+                                            {
+                                              staticClass:
+                                                "tw-flex tw-text-sm tw-border-2 tw-border-transparent tw-rounded-full focus:tw-outline-none focus:tw-border-gray-300 tw-transition",
+                                            },
+                                            [
+                                              _c("img", {
+                                                staticClass:
+                                                  "tw-h-8 tw-w-8 tw-rounded-full tw-object-cover",
+                                                attrs: {
+                                                  src: _vm.$page.props.user
+                                                    .profile_photo_url,
+                                                  alt: _vm.$page.props.user
+                                                    .firstname,
+                                                },
+                                              }),
+                                            ]
+                                          )
+                                        : _c(
                                             "span",
                                             {
                                               staticClass:
-                                                "inline-flex rounded-md",
+                                                "tw-inline-flex tw-rounded-md",
                                             },
                                             [
                                               _c(
                                                 "button",
                                                 {
                                                   staticClass:
-                                                    "inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:bg-gray-50 hover:text-gray-700 focus:outline-none focus:bg-gray-50 active:bg-gray-50 transition ease-in-out duration-150",
+                                                    "tw-inline-flex tw-items-center tw-px-3 tw-py-2 tw-border tw-border-transparent tw-text-sm tw-leading-4 tw-font-medium tw-rounded-md tw-text-gray-500 tw-bg-white hover:tw-text-gray-700 focus:tw-outline-none tw-transition",
                                                   attrs: { type: "button" },
                                                 },
                                                 [
                                                   _vm._v(
-                                                    "\n                                            " +
+                                                    "\n                       " +
                                                       _vm._s(
                                                         _vm.$page.props.user
-                                                          .current_team.name
+                                                          .full_name
                                                       ) +
-                                                      "\n\n                                            "
+                                                      "\n                       "
                                                   ),
                                                   _c(
                                                     "svg",
                                                     {
                                                       staticClass:
-                                                        "ml-2 -mr-0.5 h-4 w-4",
+                                                        "tw-ml-2 tw--mr-0.5 tw-h-4 tw-w-4",
                                                       attrs: {
                                                         xmlns:
                                                           "http://www.w3.org/2000/svg",
@@ -87070,7 +87232,7 @@ var render = function () {
                                                         attrs: {
                                                           "fill-rule":
                                                             "evenodd",
-                                                          d: "M10 3a1 1 0 01.707.293l3 3a1 1 0 01-1.414 1.414L10 5.414 7.707 7.707a1 1 0 01-1.414-1.414l3-3A1 1 0 0110 3zm-3.707 9.293a1 1 0 011.414 0L10 14.586l2.293-2.293a1 1 0 011.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z",
+                                                          d: "M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z",
                                                           "clip-rule":
                                                             "evenodd",
                                                         },
@@ -87081,457 +87243,184 @@ var render = function () {
                                               ),
                                             ]
                                           ),
-                                        ]
-                                      },
-                                      proxy: true,
-                                    },
-                                    {
-                                      key: "content",
-                                      fn: function () {
-                                        return [
-                                          _c(
-                                            "div",
-                                            { staticClass: "w-60" },
-                                            [
-                                              _vm.$page.props.jetstream
-                                                .hasTeamFeatures
-                                                ? [
-                                                    _c(
-                                                      "div",
-                                                      {
-                                                        staticClass:
-                                                          "block px-4 py-2 text-xs text-gray-400",
-                                                      },
-                                                      [
-                                                        _vm._v(
-                                                          "\n                                                Manage Team\n                                            "
-                                                        ),
-                                                      ]
-                                                    ),
-                                                    _vm._v(" "),
-                                                    _c(
-                                                      "jet-dropdown-link",
-                                                      {
-                                                        attrs: {
-                                                          href: _vm.route(
-                                                            "teams.show",
-                                                            _vm.$page.props.user
-                                                              .current_team
-                                                          ),
-                                                        },
-                                                      },
-                                                      [
-                                                        _vm._v(
-                                                          "\n                                                Team Settings\n                                            "
-                                                        ),
-                                                      ]
-                                                    ),
-                                                    _vm._v(" "),
-                                                    _vm.$page.props.jetstream
-                                                      .canCreateTeams
-                                                      ? _c(
-                                                          "jet-dropdown-link",
-                                                          {
-                                                            attrs: {
-                                                              href: _vm.route(
-                                                                "teams.create"
-                                                              ),
-                                                            },
-                                                          },
-                                                          [
-                                                            _vm._v(
-                                                              "\n                                                Create New Team\n                                            "
-                                                            ),
-                                                          ]
-                                                        )
-                                                      : _vm._e(),
-                                                    _vm._v(" "),
-                                                    _c("div", {
-                                                      staticClass:
-                                                        "border-t border-gray-100",
-                                                    }),
-                                                    _vm._v(" "),
-                                                    _c(
-                                                      "div",
-                                                      {
-                                                        staticClass:
-                                                          "block px-4 py-2 text-xs text-gray-400",
-                                                      },
-                                                      [
-                                                        _vm._v(
-                                                          "\n                                                Switch Teams\n                                            "
-                                                        ),
-                                                      ]
-                                                    ),
-                                                    _vm._v(" "),
-                                                    _vm._l(
-                                                      _vm.$page.props.user
-                                                        .all_teams,
-                                                      function (team) {
-                                                        return [
-                                                          _c(
-                                                            "form",
-                                                            {
-                                                              key: team.id,
-                                                              on: {
-                                                                submit:
-                                                                  function (
-                                                                    $event
-                                                                  ) {
-                                                                    $event.preventDefault()
-                                                                    return _vm.switchToTeam(
-                                                                      team
-                                                                    )
-                                                                  },
-                                                              },
-                                                            },
-                                                            [
-                                                              _c(
-                                                                "jet-dropdown-link",
-                                                                {
-                                                                  attrs: {
-                                                                    as: "button",
-                                                                  },
-                                                                },
-                                                                [
-                                                                  _c(
-                                                                    "div",
-                                                                    {
-                                                                      staticClass:
-                                                                        "flex items-center",
-                                                                    },
-                                                                    [
-                                                                      team.id ==
-                                                                      _vm.$page
-                                                                        .props
-                                                                        .user
-                                                                        .current_team_id
-                                                                        ? _c(
-                                                                            "svg",
-                                                                            {
-                                                                              staticClass:
-                                                                                "mr-2 h-5 w-5 text-green-400",
-                                                                              attrs:
-                                                                                {
-                                                                                  fill: "none",
-                                                                                  "stroke-linecap":
-                                                                                    "round",
-                                                                                  "stroke-linejoin":
-                                                                                    "round",
-                                                                                  "stroke-width":
-                                                                                    "2",
-                                                                                  stroke:
-                                                                                    "currentColor",
-                                                                                  viewBox:
-                                                                                    "0 0 24 24",
-                                                                                },
-                                                                            },
-                                                                            [
-                                                                              _c(
-                                                                                "path",
-                                                                                {
-                                                                                  attrs:
-                                                                                    {
-                                                                                      d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
-                                                                                    },
-                                                                                }
-                                                                              ),
-                                                                            ]
-                                                                          )
-                                                                        : _vm._e(),
-                                                                      _vm._v(
-                                                                        " "
-                                                                      ),
-                                                                      _c(
-                                                                        "div",
-                                                                        [
-                                                                          _vm._v(
-                                                                            _vm._s(
-                                                                              team.name
-                                                                            )
-                                                                          ),
-                                                                        ]
-                                                                      ),
-                                                                    ]
-                                                                  ),
-                                                                ]
-                                                              ),
-                                                            ],
-                                                            1
-                                                          ),
-                                                        ]
-                                                      }
-                                                    ),
-                                                  ]
-                                                : _vm._e(),
-                                            ],
-                                            2
+                                    ]
+                                  },
+                                  proxy: true,
+                                },
+                                {
+                                  key: "content",
+                                  fn: function () {
+                                    return [
+                                      _c(
+                                        "div",
+                                        {
+                                          staticClass:
+                                            "tw-block tw-px-4 tw-py-2 tw-text-xs tw-text-gray-400",
+                                        },
+                                        [
+                                          _vm._v(
+                                            "\n                     Manage Account\n                   "
                                           ),
                                         ]
-                                      },
-                                      proxy: true,
-                                    },
-                                  ],
-                                  null,
-                                  false,
-                                  373511154
-                                ),
-                              })
-                            : _vm._e(),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "div",
-                        { staticClass: "ml-3 relative" },
-                        [
-                          _c("jet-dropdown", {
-                            attrs: { align: "right", width: "48" },
-                            scopedSlots: _vm._u([
-                              {
-                                key: "trigger",
-                                fn: function () {
-                                  return [
-                                    _vm.$page.props.jetstream
-                                      .managesProfilePhotos
-                                      ? _c(
-                                          "button",
-                                          {
-                                            staticClass:
-                                              "flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition duration-150 ease-in-out",
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "jet-dropdown-link",
+                                        {
+                                          attrs: {
+                                            href: _vm.route("profile.show"),
                                           },
-                                          [
-                                            _c("img", {
-                                              staticClass:
-                                                "h-8 w-8 rounded-full object-cover",
-                                              attrs: {
-                                                src: _vm.$page.props.user
-                                                  .profile_photo_url,
-                                                alt: _vm.$page.props.user.name,
-                                              },
-                                            }),
-                                          ]
-                                        )
-                                      : _c(
-                                          "span",
-                                          {
-                                            staticClass:
-                                              "inline-flex rounded-md",
-                                          },
-                                          [
-                                            _c(
-                                              "button",
-                                              {
-                                                staticClass:
-                                                  "inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150",
-                                                attrs: { type: "button" },
-                                              },
-                                              [
-                                                _vm._v(
-                                                  "\n                                            " +
-                                                    _vm._s(
-                                                      _vm.$page.props.user.name
-                                                    ) +
-                                                    "\n\n                                            "
-                                                ),
-                                                _c(
-                                                  "svg",
-                                                  {
-                                                    staticClass:
-                                                      "ml-2 -mr-0.5 h-4 w-4",
-                                                    attrs: {
-                                                      xmlns:
-                                                        "http://www.w3.org/2000/svg",
-                                                      viewBox: "0 0 20 20",
-                                                      fill: "currentColor",
-                                                    },
-                                                  },
-                                                  [
-                                                    _c("path", {
-                                                      attrs: {
-                                                        "fill-rule": "evenodd",
-                                                        d: "M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z",
-                                                        "clip-rule": "evenodd",
-                                                      },
-                                                    }),
-                                                  ]
-                                                ),
-                                              ]
-                                            ),
-                                          ]
-                                        ),
-                                  ]
-                                },
-                                proxy: true,
-                              },
-                              {
-                                key: "content",
-                                fn: function () {
-                                  return [
-                                    _c(
-                                      "div",
-                                      {
-                                        staticClass:
-                                          "block px-4 py-2 text-xs text-gray-400",
-                                      },
-                                      [
-                                        _vm._v(
-                                          "\n                                        Manage Account\n                                    "
-                                        ),
-                                      ]
-                                    ),
-                                    _vm._v(" "),
-                                    _c(
-                                      "jet-dropdown-link",
-                                      {
-                                        attrs: {
-                                          href: _vm.route("profile.show"),
                                         },
-                                      },
-                                      [
-                                        _vm._v(
-                                          "\n                                        Profile\n                                    "
-                                        ),
-                                      ]
-                                    ),
-                                    _vm._v(" "),
-                                    _vm.$page.props.jetstream.hasApiFeatures
-                                      ? _c(
-                                          "jet-dropdown-link",
-                                          {
-                                            attrs: {
-                                              href: _vm.route(
-                                                "api-tokens.index"
+                                        [
+                                          _vm._v(
+                                            "\n                     Profile\n                   "
+                                          ),
+                                        ]
+                                      ),
+                                      _vm._v(" "),
+                                      _vm.$page.props.jetstream.hasApiFeatures
+                                        ? _c(
+                                            "jet-dropdown-link",
+                                            {
+                                              attrs: {
+                                                href: _vm.route(
+                                                  "api-tokens.index"
+                                                ),
+                                              },
+                                            },
+                                            [
+                                              _vm._v(
+                                                "\n                     API Tokens\n                   "
                                               ),
+                                            ]
+                                          )
+                                        : _vm._e(),
+                                      _vm._v(" "),
+                                      _c("div", {
+                                        staticClass:
+                                          "tw-border-t tw-border-gray-100",
+                                      }),
+                                      _vm._v(" "),
+                                      _c(
+                                        "form",
+                                        {
+                                          on: {
+                                            submit: function ($event) {
+                                              $event.preventDefault()
+                                              return _vm.logout.apply(
+                                                null,
+                                                arguments
+                                              )
                                             },
                                           },
-                                          [
-                                            _vm._v(
-                                              "\n                                        API Tokens\n                                    "
-                                            ),
-                                          ]
-                                        )
-                                      : _vm._e(),
-                                    _vm._v(" "),
-                                    _c("div", {
-                                      staticClass: "border-t border-gray-100",
-                                    }),
-                                    _vm._v(" "),
-                                    _c(
-                                      "form",
-                                      {
-                                        on: {
-                                          submit: function ($event) {
-                                            $event.preventDefault()
-                                            return _vm.logout.apply(
-                                              null,
-                                              arguments
-                                            )
-                                          },
                                         },
-                                      },
-                                      [
-                                        _c(
-                                          "jet-dropdown-link",
-                                          { attrs: { as: "button" } },
-                                          [
-                                            _vm._v(
-                                              "\n                                            Logout\n                                        "
-                                            ),
-                                          ]
-                                        ),
-                                      ],
-                                      1
-                                    ),
-                                  ]
+                                        [
+                                          _c(
+                                            "jet-dropdown-link",
+                                            { attrs: { as: "button" } },
+                                            [
+                                              _vm._v(
+                                                "\n                       Cerrar sesion\n                     "
+                                              ),
+                                            ]
+                                          ),
+                                        ],
+                                        1
+                                      ),
+                                    ]
+                                  },
+                                  proxy: true,
                                 },
-                                proxy: true,
+                              ]),
+                            }),
+                          ],
+                          1
+                        ),
+                      ]
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "div",
+                      {
+                        staticClass:
+                          "tw--mr-2 tw-flex tw-items-center sm:tw-hidden",
+                      },
+                      [
+                        _c(
+                          "button",
+                          {
+                            staticClass:
+                              "tw-inline-flex tw-items-center tw-justify-center tw-p-2 tw-rounded-md tw-text-gray-400 hover:tw-text-gray-500 hover:tw-bg-gray-100 focus:tw-outline-none focus:tw-bg-gray-100 focus:tw-text-gray-500 tw-transition",
+                            on: {
+                              click: function ($event) {
+                                _vm.showingNavigationDropdown =
+                                  !_vm.showingNavigationDropdown
                               },
-                            ]),
-                          }),
-                        ],
-                        1
-                      ),
-                    ]
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "-mr-2 flex items-center sm:hidden" },
-                    [
-                      _c(
-                        "button",
-                        {
-                          staticClass:
-                            "inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out",
-                          on: {
-                            click: function ($event) {
-                              _vm.showingNavigationDropdown =
-                                !_vm.showingNavigationDropdown
                             },
                           },
-                        },
-                        [
-                          _c(
-                            "svg",
-                            {
-                              staticClass: "h-6 w-6",
-                              attrs: {
-                                stroke: "currentColor",
-                                fill: "none",
-                                viewBox: "0 0 24 24",
+                          [
+                            _c(
+                              "svg",
+                              {
+                                staticClass: "tw-h-6 tw-w-6",
+                                attrs: {
+                                  stroke: "currentColor",
+                                  fill: "none",
+                                  viewBox: "0 0 24 24",
+                                },
                               },
-                            },
-                            [
-                              _c("path", {
-                                class: {
-                                  hidden: _vm.showingNavigationDropdown,
-                                  "inline-flex": !_vm.showingNavigationDropdown,
-                                },
-                                attrs: {
-                                  "stroke-linecap": "round",
-                                  "stroke-linejoin": "round",
-                                  "stroke-width": "2",
-                                  d: "M4 6h16M4 12h16M4 18h16",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _c("path", {
-                                class: {
-                                  hidden: !_vm.showingNavigationDropdown,
-                                  "inline-flex": _vm.showingNavigationDropdown,
-                                },
-                                attrs: {
-                                  "stroke-linecap": "round",
-                                  "stroke-linejoin": "round",
-                                  "stroke-width": "2",
-                                  d: "M6 18L18 6M6 6l12 12",
-                                },
-                              }),
-                            ]
-                          ),
-                        ]
-                      ),
-                    ]
-                  ),
-                ]),
+                              [
+                                _c("path", {
+                                  class: {
+                                    "tw-hidden": _vm.showingNavigationDropdown,
+                                    "tw-inline-flex":
+                                      !_vm.showingNavigationDropdown,
+                                  },
+                                  attrs: {
+                                    "stroke-linecap": "round",
+                                    "stroke-linejoin": "round",
+                                    "stroke-width": "2",
+                                    d: "M4 6h16M4 12h16M4 18h16",
+                                  },
+                                }),
+                                _vm._v(" "),
+                                _c("path", {
+                                  class: {
+                                    "tw-hidden": !_vm.showingNavigationDropdown,
+                                    "tw-inline-flex":
+                                      _vm.showingNavigationDropdown,
+                                  },
+                                  attrs: {
+                                    "stroke-linecap": "round",
+                                    "stroke-linejoin": "round",
+                                    "stroke-width": "2",
+                                    d: "M6 18L18 6M6 6l12 12",
+                                  },
+                                }),
+                              ]
+                            ),
+                          ]
+                        ),
+                      ]
+                    ),
+                  ]
+                ),
               ]
             ),
             _vm._v(" "),
             _c(
               "div",
               {
-                staticClass: "sm:hidden",
+                staticClass: "sm:tw-hidden",
                 class: {
-                  block: _vm.showingNavigationDropdown,
-                  hidden: !_vm.showingNavigationDropdown,
+                  "tw-block": _vm.showingNavigationDropdown,
+                  "tw-hidden": !_vm.showingNavigationDropdown,
                 },
               },
               [
                 _c(
                   "div",
-                  { staticClass: "pt-2 pb-3 space-y-1" },
+                  { staticClass: "tw-pt-2 tw-pb-3 tw-space-y-1" },
                   [
                     _c(
                       "jet-responsive-nav-link",
@@ -87541,11 +87430,7 @@ var render = function () {
                           active: _vm.route().current("dashboard"),
                         },
                       },
-                      [
-                        _vm._v(
-                          "\n                        Dashboard\n                    "
-                        ),
-                      ]
+                      [_vm._v("\n             Dashboard\n           ")]
                     ),
                   ],
                   1
@@ -87553,42 +87438,69 @@ var render = function () {
                 _vm._v(" "),
                 _c(
                   "div",
-                  { staticClass: "pt-4 pb-1 border-t border-gray-200" },
+                  {
+                    staticClass:
+                      "tw-pt-4 tw-pb-1 tw-border-t tw-border-gray-200",
+                  },
                   [
-                    _c("div", { staticClass: "flex items-center px-4" }, [
-                      _vm.$page.props.jetstream.managesProfilePhotos
-                        ? _c("div", { staticClass: "flex-shrink-0 mr-3" }, [
-                            _c("img", {
-                              staticClass:
-                                "h-10 w-10 rounded-full object-cover",
-                              attrs: {
-                                src: _vm.$page.props.user.profile_photo_url,
-                                alt: _vm.$page.props.user.name,
-                              },
-                            }),
-                          ])
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _c("div", [
-                        _c(
-                          "div",
-                          {
-                            staticClass: "font-medium text-base text-gray-800",
-                          },
-                          [_vm._v(_vm._s(_vm.$page.props.user.name))]
-                        ),
+                    _c(
+                      "div",
+                      { staticClass: "tw-flex tw-items-center tw-px-4" },
+                      [
+                        _vm.$page.props.jetstream.managesProfilePhotos
+                          ? _c(
+                              "div",
+                              { staticClass: "tw-flex-shrink-0 tw-mr-3" },
+                              [
+                                _c("img", {
+                                  staticClass:
+                                    "tw-h-10 tw-w-10 tw-rounded-full tw-object-cover",
+                                  attrs: {
+                                    src: _vm.$page.props.user.profile_photo_url,
+                                    alt: _vm.$page.props.user.name,
+                                  },
+                                }),
+                              ]
+                            )
+                          : _vm._e(),
                         _vm._v(" "),
-                        _c(
-                          "div",
-                          { staticClass: "font-medium text-sm text-gray-500" },
-                          [_vm._v(_vm._s(_vm.$page.props.user.email))]
-                        ),
-                      ]),
-                    ]),
+                        _c("div", [
+                          _c(
+                            "div",
+                            {
+                              staticClass:
+                                "tw-font-medium tw-text-base tw-text-gray-800",
+                            },
+                            [
+                              _vm._v(
+                                "\n                 " +
+                                  _vm._s(_vm.$page.props.user.name) +
+                                  "\n               "
+                              ),
+                            ]
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "div",
+                            {
+                              staticClass:
+                                "tw-font-medium tw-text-sm tw-text-gray-500",
+                            },
+                            [
+                              _vm._v(
+                                "\n                 " +
+                                  _vm._s(_vm.$page.props.user.email) +
+                                  "\n               "
+                              ),
+                            ]
+                          ),
+                        ]),
+                      ]
+                    ),
                     _vm._v(" "),
                     _c(
                       "div",
-                      { staticClass: "mt-3 space-y-1" },
+                      { staticClass: "tw-mt-3 tw-space-y-1" },
                       [
                         _c(
                           "jet-responsive-nav-link",
@@ -87598,11 +87510,7 @@ var render = function () {
                               active: _vm.route().current("profile.show"),
                             },
                           },
-                          [
-                            _vm._v(
-                              "\n                            Profile\n                        "
-                            ),
-                          ]
+                          [_vm._v("\n               Profile\n             ")]
                         ),
                         _vm._v(" "),
                         _vm.$page.props.jetstream.hasApiFeatures
@@ -87618,7 +87526,7 @@ var render = function () {
                               },
                               [
                                 _vm._v(
-                                  "\n                            API Tokens\n                        "
+                                  "\n               API Tokens\n             "
                                 ),
                               ]
                             )
@@ -87641,7 +87549,7 @@ var render = function () {
                               { attrs: { as: "button" } },
                               [
                                 _vm._v(
-                                  "\n                                Logout\n                            "
+                                  "\n                 Log Out\n               "
                                 ),
                               ]
                             ),
@@ -87652,18 +87560,18 @@ var render = function () {
                         _vm.$page.props.jetstream.hasTeamFeatures
                           ? [
                               _c("div", {
-                                staticClass: "border-t border-gray-200",
+                                staticClass: "tw-border-t tw-border-gray-200",
                               }),
                               _vm._v(" "),
                               _c(
                                 "div",
                                 {
                                   staticClass:
-                                    "block px-4 py-2 text-xs text-gray-400",
+                                    "tw-block tw-px-4 tw-py-2 tw-text-xs tw-text-gray-400",
                                 },
                                 [
                                   _vm._v(
-                                    "\n                                Manage Team\n                            "
+                                    "\n                 Manage Team\n               "
                                   ),
                                 ]
                               ),
@@ -87681,7 +87589,7 @@ var render = function () {
                                 },
                                 [
                                   _vm._v(
-                                    "\n                                Team Settings\n                            "
+                                    "\n                 Team Settings\n               "
                                   ),
                                 ]
                               ),
@@ -87696,97 +87604,26 @@ var render = function () {
                                 },
                                 [
                                   _vm._v(
-                                    "\n                                Create New Team\n                            "
+                                    "\n                 Create New Team\n               "
                                   ),
                                 ]
                               ),
                               _vm._v(" "),
                               _c("div", {
-                                staticClass: "border-t border-gray-200",
+                                staticClass: "tw-border-t tw-border-gray-200",
                               }),
                               _vm._v(" "),
                               _c(
                                 "div",
                                 {
                                   staticClass:
-                                    "block px-4 py-2 text-xs text-gray-400",
+                                    "tw-block tw-px-4 tw-py-2 tw-text-xs tw-text-gray-400",
                                 },
                                 [
                                   _vm._v(
-                                    "\n                                Switch Teams\n                            "
+                                    "\n                 Switch Teams\n               "
                                   ),
                                 ]
-                              ),
-                              _vm._v(" "),
-                              _vm._l(
-                                _vm.$page.props.user.all_teams,
-                                function (team) {
-                                  return [
-                                    _c(
-                                      "form",
-                                      {
-                                        key: team.id,
-                                        on: {
-                                          submit: function ($event) {
-                                            $event.preventDefault()
-                                            return _vm.switchToTeam(team)
-                                          },
-                                        },
-                                      },
-                                      [
-                                        _c(
-                                          "jet-responsive-nav-link",
-                                          { attrs: { as: "button" } },
-                                          [
-                                            _c(
-                                              "div",
-                                              {
-                                                staticClass:
-                                                  "flex items-center",
-                                              },
-                                              [
-                                                team.id ==
-                                                _vm.$page.props.user
-                                                  .current_team_id
-                                                  ? _c(
-                                                      "svg",
-                                                      {
-                                                        staticClass:
-                                                          "mr-2 h-5 w-5 text-green-400",
-                                                        attrs: {
-                                                          fill: "none",
-                                                          "stroke-linecap":
-                                                            "round",
-                                                          "stroke-linejoin":
-                                                            "round",
-                                                          "stroke-width": "2",
-                                                          stroke:
-                                                            "currentColor",
-                                                          viewBox: "0 0 24 24",
-                                                        },
-                                                      },
-                                                      [
-                                                        _c("path", {
-                                                          attrs: {
-                                                            d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
-                                                          },
-                                                        }),
-                                                      ]
-                                                    )
-                                                  : _vm._e(),
-                                                _vm._v(" "),
-                                                _c("div", [
-                                                  _vm._v(_vm._s(team.name)),
-                                                ]),
-                                              ]
-                                            ),
-                                          ]
-                                        ),
-                                      ],
-                                      1
-                                    ),
-                                  ]
-                                }
                               ),
                             ]
                           : _vm._e(),
@@ -87797,27 +87634,25 @@ var render = function () {
                 ),
               ]
             ),
-          ]),
-          _vm._v(" "),
-          _vm.$slots.header
-            ? _c("header", { staticClass: "bg-white shadow" }, [
-                _c(
-                  "div",
-                  {
-                    staticClass: "max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8",
-                  },
-                  [_vm._t("header")],
-                  2
-                ),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _c("main", [_vm._t("default")], 2),
-          _vm._v(" "),
-          _c("portal-target", { attrs: { name: "modal", multiple: "" } }),
-        ],
-        1
-      ),
+          ]
+        ),
+        _vm._v(" "),
+        _vm.$slots.header
+          ? _c("header", { staticClass: "tw-bg-white tw-shadow" }, [
+              _c(
+                "div",
+                {
+                  staticClass:
+                    "tw-max-w-7xl tw-mx-auto tw-py-6 tw-px-4 sm:tw-px-6 lg:tw-px-8",
+                },
+                [_vm._t("header")],
+                2
+              ),
+            ])
+          : _vm._e(),
+        _vm._v(" "),
+        _c("main", [_vm._t("default")], 2),
+      ]),
     ],
     1
   )
@@ -89783,40 +89618,96 @@ var render = function () {
           directives: [
             {
               name: "b-toggle",
-              rawName: "v-b-toggle.sidebar-1",
-              modifiers: { "sidebar-1": true },
+              rawName: "v-b-toggle.sidebar-no-header",
+              modifiers: { "sidebar-no-header": true },
             },
           ],
         },
         [_vm._v("Toggle Sidebar")]
       ),
       _vm._v(" "),
-      _c(
-        "b-sidebar",
-        { attrs: { id: "sidebar-1", title: "Sidebar", shadow: "" } },
-        [
-          _c(
-            "div",
-            { staticClass: "px-3 py-2" },
-            [
-              _c("p", [
-                _vm._v(
-                  "\n          Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis\n          in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.\n        "
+      _c("b-sidebar", {
+        attrs: {
+          id: "sidebar-no-header",
+          "aria-labelledby": "sidebar-no-header-title",
+          "bg-variant": "dark",
+          "no-header": "",
+          shadow: "",
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "default",
+            fn: function (ref) {
+              var hide = ref.hide
+              return [
+                _c(
+                  "div",
+                  { staticClass: "p-3" },
+                  [
+                    _c("h4", { attrs: { id: "sidebar-no-header-title" } }, [
+                      _vm._v("Custom header sidebar"),
+                    ]),
+                    _vm._v(" "),
+                    _c("p", [
+                      _vm._v(
+                        "\n          Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis\n          in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.\n        "
+                      ),
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "nav",
+                      { staticClass: "mb-3" },
+                      [
+                        _c(
+                          "b-nav",
+                          { attrs: { vertical: "" } },
+                          [
+                            _c(
+                              "b-nav-item",
+                              { attrs: { active: "" }, on: { click: hide } },
+                              [_vm._v("Active")]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "b-nav-item",
+                              {
+                                attrs: { href: "#link-1" },
+                                on: { click: hide },
+                              },
+                              [_vm._v("Link")]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "b-nav-item",
+                              {
+                                attrs: { href: "#link-2" },
+                                on: { click: hide },
+                              },
+                              [_vm._v("Another Link")]
+                            ),
+                          ],
+                          1
+                        ),
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "b-button",
+                      {
+                        attrs: { variant: "primary", block: "" },
+                        on: { click: hide },
+                      },
+                      [_vm._v("Close Sidebar")]
+                    ),
+                  ],
+                  1
                 ),
-              ]),
-              _vm._v(" "),
-              _c("b-img", {
-                attrs: {
-                  src: "https://picsum.photos/500/500/?image=54",
-                  fluid: "",
-                  thumbnail: "",
-                },
-              }),
-            ],
-            1
-          ),
-        ]
-      ),
+              ]
+            },
+          },
+        ]),
+      }),
     ],
     1
   )
