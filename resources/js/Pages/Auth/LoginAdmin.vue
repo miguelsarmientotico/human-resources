@@ -1,0 +1,137 @@
+<template>
+  <div>
+    <div class="account-pages my-4 pt-sm-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="text-center">
+              <a href="#" class="mb-4 d-block auth-logo">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/sisadmision/sisadmision_morado_transparente.png"
+                  alt=""
+                  height="85"
+                  class="logo logo-dark"
+                />
+                <img
+                  src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/sisadmision/sisadmision_morado_transparente.png"
+                  alt=""
+                  height="85"
+                  class="logo logo-light"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="row align-items-center justify-content-center">
+          <div class="col-md-8 col-lg-6 col-xl-5">
+            <div class="card">
+              <div class="card-body p-3">
+                <div class="text-center mt-2">
+                  <h5 class="text-primary">Bienvenid@!</h5>
+                  <p class="text-muted">
+                    Inicie sesión para ingresar a SISTEMA DE ADMISION.
+                  </p>
+                </div>
+                <div class="p-2 mt-3">
+                  <jet-validation-errors class="mb-4" />
+                  <form @submit.prevent="submit">
+                    <div class="m-4 text-center">
+                      <b-button
+                        class="mb-4"
+                        size="lg"
+                        pill
+                        inline
+                        variant="danger"
+                        :href="`google`"
+                      >
+                        <b-icon icon="google"></b-icon> Iniciar sesion con Google
+                      </b-button>
+
+                      <div v-if="$page.props.errorLoginMessage" class="mt-3">
+                        <p class="text-danger font-weight-bold">¡Acceso denegado!</p>
+                        <p class="text-danger">{{ $page.props.errorLoginMessage }}</p>
+                      </div>
+                    </div>
+                  </form>
+                  <div class="mt-4 text-center">
+                    <p class="mb-0">
+                      Si no tiene correo institucional, no conoce su contraseña o tiene
+                      algún problema para ingresar, póngase en contacto con
+                      <a class="font-weight-medium text-primary">
+                        soportecorreo@unsa.edu.pe
+                      </a>
+                      desde su correo particular.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 text-center">
+              <p>SISTEMA DE ADMISION © 2021. Elaborado por OUIS-UNSA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end container -->
+    </div>
+  </div>
+</template>
+<script>
+import JetAuthenticationCard from "@/Jetstream/AuthenticationCard";
+import JetAuthenticationCardLogo from "@/Jetstream/AuthenticationCardLogo";
+import JetButton from "@/Jetstream/Button";
+import JetInput from "@/Jetstream/Input";
+import JetCheckbox from "@/Jetstream/Checkbox";
+import JetLabel from "@/Jetstream/Label";
+import JetValidationErrors from "@/Jetstream/ValidationErrors";
+
+export default {
+  components: {
+    JetAuthenticationCard,
+    JetAuthenticationCardLogo,
+    JetButton,
+    JetInput,
+    JetCheckbox,
+    JetLabel,
+    JetValidationErrors,
+  },
+
+  props: {
+    canResetPassword: Boolean,
+    status: String,
+  },
+
+  data() {
+    return {
+      form: this.$inertia.form({
+        email: "",
+        password: "",
+        remember: false,
+      }),
+    };
+  },
+
+  created() {
+    let sitebody = document.body;
+    sitebody.classList.add("authentication-bg");
+  },
+
+  methods: {
+    submit() {
+      this.form
+        .transform((data) => ({
+          ...data,
+          remember: this.form.remember ? "on" : "",
+        }))
+        .post(this.route("login"), {
+          onFinish: () => this.form.reset("password"),
+        });
+    },
+  },
+};
+</script>
+<style scoped>
+.login_redes_sociales {
+  color: #a6b0cf;
+}
+</style>

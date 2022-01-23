@@ -1,24 +1,25 @@
 <template>
     <jet-authentication-card>
-        <template #logo>
+        <!--<template #logo>-->
             <jet-authentication-card-logo />
-        </template>
+        <!--</template>-->
 
-        <div class="mb-4 text-sm text-gray-600">
-            This is a secure area of the application. Please confirm your password before continuing.
+        <div class="tw-mb-4 tw-text-sm tw-text-gray-600">
+            Esta es un área segura de la aplicación. <br>
+            Confirme su contraseña antes de continuar.
         </div>
 
-        <jet-validation-errors class="mb-4" />
+        <jet-validation-errors class="tw-mb-4" />
 
         <form @submit.prevent="submit">
             <div>
                 <jet-label for="password" value="Password" />
-                <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.password" required autocomplete="current-password" autofocus />
+                <jet-input id="password" type="password" class="tw-mt-1 tw-block tw-w-full" v-model="form.password" required autocomplete="current-password" autofocus />
             </div>
 
-            <div class="flex justify-end mt-4">
-                <jet-button class="ml-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                    Confirm
+            <div class="tw-flex tw-justify-end tw-mt-4">
+                <jet-button class="tw-ml-4" :class="{ 'tw-opacity-25': form.processing }" :disabled="form.processing">
+                    Confirmar
                 </jet-button>
             </div>
         </form>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+        <title>Codigo Bancario</title>
+    </head>
+    <body>
+    <div style="padding: 10px; float: left; width: 100%; text-align: justify;">
+        <div class="card-container" style="border-color: black">
+            <table>
+                <tr>
+                    <img src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/sisadmision/sisadmision_morado_transparente.png" height="100">
+                </tr>
+            </table>
+            <div>
+                <h4><img src= {{ $storage }}  width="75" height="100"></h4>
+            
+                <div class="skills">
+                    <ul>
+                        <li>{{ $proceso_fase->nombre }}  </li>
+                    </ul>
+                    <ul>
+                        <li>{{ $user->firstname }} {{ $user->fathername }} {{ $user->mothername }}  </li>
+                    </ul>
+                    <ul>
+                        <li>Programa: {{ $escuela }}  </li>
+                    </ul>
+					<ul>
+						<li>Código Web: {{$inscripcion->codigo_web}} </li>
+					</ul>
+					<ul>
+						<li>N° expediente: {{$inscripcion->nro_expediente}} </li>
+					</ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    </body>
+</html>
+<style>
+    div.input-block h1 {
+        font-size: 1rem;
+        color: #495055;
+        width: 350px;
+        padding: 10px 10px;
+        border-radius: 1rem;
+        border: 2px solid #D9D9D9;
+        outline: none;
+    }
+
+    div.input-block span.placeholder {
+        position: absolute;
+        margin: 17px 0;
+        padding: 0 4px;
+        color: #6c757d;
+        display: flex;
+        align-items: center;
+        font-size: 1.6rem;
+        top: 0;
+        left: 17px;
+        transition: all 0.2s;
+        transform: scale(0.8) translateY(-30px);
+        background: #fff;
+        pointer-events: none;
+    }
+
+        @page {  
+
+            margin: 40;
+            margin-bottom: 0;
+            padding:0;
+            background-color: #ffffff;
+        }
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family: arial;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-color: #000000;
+            min-height: 400vh;
+            margin: 0;
+        }
+
+        h1 {
+            margin: 20px 0;
+        }
+
+        h2 {
+            margin: 20px 0;
+        }
+
+        h3 {
+            margin: 20px 0;
+        }
+
+        h6 {
+            margin: 5px 0;
+            text-transform: uppercase;
+        }
+
+        h4 {
+            margin: 20px 0;
+            margin-bottom:10px 0;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 22px;
+            text-align: justify;
+            padding: 10px;
+        }
+
+        .card-container {
+            background-color: #ffffff;
+            border-radius: 10px;
+            color: #000000;
+            padding-top: 30px;
+            position: relative;
+            width: 500px;
+            height: 650px;
+            max-width: 100%;
+            text-align: center;
+            border: 2px solid #000000;
+        }
+
+        .card-container .round {
+            border: 2px solid #c9b06f;
+            border-radius: 10px;
+            padding: 2px;
+        }
+
+        .skills {
+            background-color: #3e0b16;
+            text-align: center;
+            color: #ffffff;
+            padding: 2px;
+            margin-top: 0px;
+            border-radius: 10px;
+            position: absolute;
+            bottom: 26;
+        }
+
+        .skills ul {
+            list-style-type: none;
+            margin: 3;
+            padding: 2px;
+            text-align:center;
+        }
+
+        .skills ul li {
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+
+            font-size: 30px;
+            margin: 0 2px 2px 0;
+            padding: 2px;
+            text-align:center;
+        }
+
+        .card {
+            position: relative;
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            min-width: 0;
+            word-wrap: break-word;
+            background-color: #fff;
+            background-clip: border-box;
+            border: 0 solid rgba(0, 0, 0, 0.125);
+            border-radius: 10px;
+        }
+</style>

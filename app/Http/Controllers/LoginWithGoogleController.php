@@ -20,11 +20,22 @@ class LoginWithGoogleController extends Controller
     {
         try {      
             $user = Socialite::driver('google')->user();          
+            
+            $operador = \DB::table('operadores')
+            ->join('users','users.id','=','operadores.id')
+            ->where('users.email', $user->email)->first();     
+    
+            
+            if (!$operador) { // si no es personal de grados
+                \Session::flash('errorLoginMessage', "Lo sentimos, esta aplicación es solo para personal registrado en el Sistema de Admisión");
+                return redirect()->to('acceso-admin');
+            }
+            
             $finduser = User::where('google_id', $user->id)->first();           
        
             if ($finduser) {       
                 Auth::login($finduser);
-                return redirect()->intended('/dashboard');       
+                return redirect()->intended('admin/dashboard');       
             } 
             else {      
                 
@@ -37,7 +48,7 @@ class LoginWithGoogleController extends Controller
                 
                 Auth::login($updatedUser);
       
-                return redirect()->intended('/dashboard');
+                return redirect()->intended('admin/dashboard');
             }
       
         } catch (Exception $e) {

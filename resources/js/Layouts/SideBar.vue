@@ -321,15 +321,6 @@
                   Instrumentos
                 </inertia-link>
               </li>
-              <li :class="{ 'mm-active': path == 'roles' }">
-                <inertia-link
-                  :href="route('admin.correcionfotos.index')"
-                  :class="{ active: path == 'roles' }"
-                  v-if="$permissions.can([{ name: 'Listar Roles' }])"
-                >
-                  Correcion de Fotos
-                </inertia-link>
-              </li>
               <li :class="{ 'mm-active': path == 'modalidades' }">
                 <inertia-link
                   :href="route('admin.admision_escuelas.index')"
@@ -354,6 +345,15 @@
                   Especialidades
                 </inertia-link>
               </li>
+              <li :class="{ 'mm-active': path == 'escuelas' }">
+                    <inertia-link
+                      :href="route('admin.escuelas.index')"
+                      :class="{ active: path == 'escuelas' }"
+                      v-if="$permissions.can([{ name: 'Listar Escuelas' }])"
+                    >
+                      Escuelas
+                    </inertia-link>
+                  </li>
               <li 
                 v-if="
                   $permissions.can([
@@ -374,11 +374,12 @@
                       path == 'sedes' ||
                       path == 'areas' ||
                       path == 'pabellones' ||
+                      path == 'turnos' ||
                       path == 'aulas' ||
-                      path == 'turnos',
+                      path == 'proceso_fase_aulas',
                   }"
                 >
-                  <span>Aula</span>
+                  <span>Gestion de Aulas</span>
                 </a>
                 <ul class="sub-menu" aria-expanded="false" v-show="show_menus[4]">
                   <li :class="{ 'mm-active': path == 'sedes' }">
@@ -408,6 +409,15 @@
                       Pabellones
                     </inertia-link>
                   </li>
+                  <li :class="{ 'mm-active': path == 'turnos' }">
+                    <inertia-link
+                      :href="route('admin.turnos.index')"
+                      :class="{ active: path == 'turnos' }"
+                      v-if="$permissions.can([{ name: 'Listar Turnos' }])"
+                    >
+                      Turnos
+                    </inertia-link>
+                  </li>
                   <li :class="{ 'mm-active': path == 'aulas' }">
                     <inertia-link
                       :href="route('admin.aulas.index')"
@@ -417,13 +427,13 @@
                       Aulas
                     </inertia-link>
                   </li>
-                  <li :class="{ 'mm-active': path == 'turnos' }">
+                  <li :class="{ 'mm-active': path == 'modalidades' }">
                     <inertia-link
-                      :href="route('admin.turnos.index')"
-                      :class="{ active: path == 'turnos' }"
-                      v-if="$permissions.can([{ name: 'Listar Turnos' }])"
+                      :href="route('admin.proceso_fase_aulas.index')"
+                      :class="{ active: path == 'proceso_fase_aulas' }"
+                      v-if="$permissions.can([{ name: 'Listar Modalidades' }])"
                     >
-                      Turnos
+                      Proceso Fase Aulas
                     </inertia-link>
                   </li>
                 </ul>
@@ -450,10 +460,11 @@
                       path == 'procesos' ||
                       path == 'fases' ||
                       path == 'modalidades' ||
-                      path == 'escuelas',
+                      path == 'escuelas' ||
+                      path == 'tipo-extraordinario',
                   }"
                 >
-                  <span>Modalidades</span>
+                  <span>Gestion de Procesos</span>
                 </a>
                 <ul class="sub-menu" aria-expanded="false" v-show="show_menus[5]">
                   <li :class="{ 'mm-active': path == 'operadores' }">
@@ -492,13 +503,25 @@
                       Modalidades
                     </inertia-link>
                   </li>
-                  <li :class="{ 'mm-active': path == 'modalidades' }">
+                  <li
+                    :class="{
+                      'mm-active': path == 'tipo-extraordinario',
+                    }"
+                  >
                     <inertia-link
-                      :href="route('admin.proceso_fase_aulas.index')"
-                      :class="{ active: path == 'modalidades' }"
-                      v-if="$permissions.can([{ name: 'Listar Modalidades' }])"
+                      :href="route('admin.tipo_extraordinarios.index')"
+                      :class="{
+                        active: path == 'tipo-extraordinario',
+                      }"
+                      v-if="
+                        $permissions.can([
+                          {
+                            name: 'Listar Tipo-Extraordinario',
+                          },
+                        ])
+                      "
                     >
-                      Proceso Fase Aulas
+                      Tipos de Extraordinario
                     </inertia-link>
                   </li>
                   <li :class="{ 'mm-active': path == 'escuelas' }">
@@ -574,27 +597,7 @@
                       Tipos de Documento
                     </inertia-link>
                   </li>
-                  <li
-                    :class="{
-                      'mm-active': path == 'tipo-extraordinario',
-                    }"
-                  >
-                    <inertia-link
-                      :href="route('admin.tipo_extraordinarios.index')"
-                      :class="{
-                        active: path == 'tipo-extraordinario',
-                      }"
-                      v-if="
-                        $permissions.can([
-                          {
-                            name: 'Listar Tipo-Extraordinario',
-                          },
-                        ])
-                      "
-                    >
-                      Tipos de Extraordinario
-                    </inertia-link>
-                  </li>
+                  
                   <li
                     :class="{
                       'mm-active': path == 'tipo-solicitud',
@@ -637,7 +640,7 @@
                       path == 'conceptos-montos'
                   }"
                 >
-                  <span>Pagos</span>
+                  <span>Gestion de Conceptos</span>
                 </a>
                 <ul class="sub-menu" aria-expanded="false" v-show="show_menus[7]">
                   <li :class="{ 'mm-active': path == 'conceptos' }">
@@ -687,7 +690,7 @@
                       path == 'ubigeos'
                   }"
                 >
-                  <span>Instituciones</span>
+                  <span>Gestion de Instituciones</span>
                 </a>
                 <ul class="sub-menu" aria-expanded="false" v-show="show_menus[8]">
                   <li :class="{ 'mm-active': path == 'universidades' }">
