@@ -7,16 +7,10 @@
             <div class="text-center">
               <a href="#" class="mb-4 d-block auth-logo">
                 <img
-                  src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/sisadmision/sisadmision_morado_transparente.png"
+                  src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/recursoshumanos/recursoshumanos_guinda.png"
                   alt=""
                   height="85"
                   class="logo logo-dark"
-                />
-                <img
-                  src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/sisadmision/sisadmision_morado_transparente.png"
-                  alt=""
-                  height="85"
-                  class="logo logo-light"
                 />
               </a>
             </div>
@@ -29,7 +23,7 @@
                 <div class="text-center mt-2">
                   <h5 class="text-primary">Bienvenid@!</h5>
                   <p class="text-muted">
-                    Inicie sesión para ingresar a SISTEMA DE ADMISION.
+                    Inicie sesión para ingresar a SISTEMA DE RECURDOS HUMANOS.
                   </p>
                 </div>
                 <div class="p-2 mt-3">
@@ -67,7 +61,7 @@
               </div>
             </div>
             <div class="mt-3 text-center">
-              <p>SISTEMA DE ADMISION © 2021. Elaborado por OUIS-UNSA</p>
+              <p>SISTEMA DE RECURSOS HUMANOS © 2022. Elaborado por OUIS-UNSA</p>
             </div>
           </div>
         </div>

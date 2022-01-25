@@ -18,36 +18,21 @@ class LoginWithGoogleController extends Controller
 
     public function handleGoogleCallback()
     {
-        try {      
-            $user = Socialite::driver('google')->user();          
-            
-            $operador = \DB::table('operadores')
-            ->join('users','users.id','=','operadores.id')
-            ->where('users.email', $user->email)->first();     
-    
-            
-            if (!$operador) { // si no es personal de grados
-                \Session::flash('errorLoginMessage', "Lo sentimos, esta aplicación es solo para personal registrado en el Sistema de Admisión");
-                return redirect()->to('acceso-admin');
-            }
-            
-            $finduser = User::where('google_id', $user->id)->first();           
-       
-            if ($finduser) {       
+        try {
+
+            // stateless() es importante porque sino hay problemas con el state de socialite
+            $google_user = Socialite::driver('google')->stateless()->user();
+            $finduser = User::where('email', $google_user->email)->first();
+            \Log::info($finduser);
+            // Si existe en la tabla de usuarios, con el correo que se authentico en google
+            if ($finduser) {
+                if(!$finduser->google_id || !$finduser->profile_photo_url){
+                    $finduser->google_id = $google_user->id;
+                    $finduser->profile_photo_url = $google_user->getAvatar();
+                    $finduser->save();
+                }
+
                 Auth::login($finduser);
-                return redirect()->intended('admin/dashboard');       
-            } 
-            else {      
-                
-                $updatedUser = User::updateOrCreate(
-                    ['email' => $user->email],
-                    [
-                        'google_id' => $user->id,
-					]
-                );
-                
-                Auth::login($updatedUser);
-      
                 return redirect()->intended('admin/dashboard');
             }
       
