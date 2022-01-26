@@ -144,8 +144,6 @@ export default {
     //console.log(this.modalidades_activas);
     // console.log(this.inscritos_estado_dataset);
     // console.log(this.inscritos_estado_labels);
-    this.modalidad =
-      this.modalidades_activas.length > 0 ? this.modalidades_activas[0].id : null;
   },
   methods: {
     updateBandejas() {

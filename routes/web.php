@@ -44,7 +44,7 @@ use App\Http\Controllers\LinkController;
 // use App\Http\Controllers\DescuentoController;
 // use App\Http\Controllers\SolicitudController;
 // use App\Http\Controllers\TipoSolicitudController;
-// use App\Http\Controllers\SupervisionController;
+use App\Http\Controllers\SupervisionController;
 // use App\Http\Controllers\UniversidadController;
 // use App\Http\Controllers\ProcesoEscuelaController;
 // use App\Http\Controllers\ImportExcelController;
@@ -74,19 +74,16 @@ Route::get('/acceso-admin', function () {
 })->name('admin.login');
 
 Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
-    Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+    Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');    
 });
+
+// Route::name('escalafon.')->prefix('escalafon')->group(function () {
+//     Route::get('/escalafon/legajos', [LegajoController::class, 'verListaLegajos'])->name('legajos');
+// });
 
 Route::name('escalafon.')->prefix('escalafon')->middleware('escalafon')->group(function () {
-    Route::get('/escalafon/legajos', [LegajoController::class, 'show'])->withoutMiddleware(['escalafon'])->name('legajos');
-    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show1'])->withoutMiddleware(['escalafon'])->name('pensiones');
-    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show2'])->withoutMiddleware(['escalafon'])->name('planillas');
-    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show3'])->withoutMiddleware(['escalafon'])->name('conserjeria');
-    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show4'])->withoutMiddleware(['escalafon'])->name('pad');
-    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show5'])->withoutMiddleware(['escalafon'])->name('capacitaciones');
-    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show6'])->withoutMiddleware(['escalafon'])->name('control');
+    Route::get('/listarlegajo', [LegajoController::class, 'verListaLegajos'])->withoutMiddleware(['escalafon'])->name('legajos');    
 });
-
 
 // Route::name('escalafon.')->prefix('escalafon')->group(function () {
 

@@ -6055,32 +6055,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   data: function data() {
     return {
       app_url: this.$root.app_url,
-      show_menus: [false, false, false, false, false, false, false, false, false, false, false, false, false],
+      show_menus: [false, false, false, false, false],
       show_sidebar: true
     };
   },
@@ -6096,47 +6075,27 @@ __webpack_require__.r(__webpack_exports__);
         path: route("admin.dashboard") // Si no tiene children debe tener rutas
 
       }, {
-        name: "legajos",
-        icon: "uil-home-alt",
-        children: null,
-        path: route("escalafon.legajos") // Si no tiene children debe tener rutas
-
-      }, {
-        name: "pensiones",
-        icon: "uil-home-alt",
-        children: null,
-        path: route("escalafon.pensiones") // Si no tiene children debe tener rutas
-
-      }, {
-        name: "planillas",
-        icon: "uil-home-alt",
-        children: null,
-        path: route("escalafon.planillas") // Si no tiene children debe tener rutas
-
-      }, {
-        name: "conserjeria",
-        icon: "uil-home-alt",
-        children: null,
-        path: route("escalafon.conserjeria") // Si no tiene children debe tener rutas
-
-      }, {
-        name: "pad",
-        icon: "uil-home-alt",
-        children: null,
-        path: route("escalafon.pad") // Si no tiene children debe tener rutas
-
-      }, {
-        name: "capacitaciones",
-        icon: "uil-home-alt",
-        children: null,
-        path: route("escalafon.capacitaciones") // Si no tiene children debe tener rutas
-
-      }, {
-        name: "control",
-        icon: "uil-home-alt",
-        children: null,
-        path: route("escalafon.control") // Si no tiene children debe tener rutas
-
+        name: "escalafón",
+        children: [{
+          name: "Legajos",
+          path: "escalafon.legajos"
+        }, {
+          name: "Informes",
+          path: "#"
+        }, {
+          name: "Constancias",
+          path: "#"
+        }, {
+          name: "Oficios",
+          path: "#"
+        }, {
+          name: "Reportes",
+          path: "#"
+        }, {
+          name: "Personal",
+          path: "#"
+        }],
+        icon: "uil-home-alt"
       }, // {
       //   name: "escalafon",
       //   children: [
@@ -6148,139 +6107,62 @@ __webpack_require__.r(__webpack_exports__);
       //   icon: "fas fa-cubes"
       // },
       {
-        name: "operaciones",
-        children: [{
-          name: "validaciones",
-          path: route("operador.validaciones")
-        }, {
-          name: "busqueda",
-          path: route("operador.busqueda")
-        }, {
-          name: "distribucion de atenciones",
-          path: route("operador.distribucion_atenciones")
-        }, {
-          name: "descuentos",
-          path: "#"
-        }],
-        icon: "fas fa-cubes"
+        name: "Pensiones",
+        icon: "uil-home-alt",
+        children: null,
+        path: "#" // Si no tiene children debe tener rutas
+
       }, {
-        name: "reportes",
-        children: [{
-          name: "Atendidos",
-          path: route("operador.reportes.viewatendidos")
-        }, {
-          name: "Pre-Inscritos",
-          path: route("operador.reportes.viewpreinscritos")
-        }, {
-          name: "Inscritos",
-          path: route("operador.reportes.viewinscritos")
-        }, {
-          name: "Generales",
-          path: route("operador.reportes.viewgenerales")
-        }],
-        icon: "fas fa-paste"
+        name: "Planillas",
+        icon: "uil-home-alt",
+        children: null,
+        path: "#" // Si no tiene children debe tener rutas
+
+      }, {
+        name: "Conserjeria",
+        icon: "uil-home-alt",
+        children: null,
+        path: "#" // Si no tiene children debe tener rutas
+
+      }, {
+        name: "PAD",
+        icon: "uil-home-alt",
+        children: null,
+        path: "#" // Si no tiene children debe tener rutas
+
+      }, {
+        name: "Capacitaciones",
+        icon: "uil-home-alt",
+        children: null,
+        path: "#" // Si no tiene children debe tener rutas
+
+      }, {
+        name: "Control",
+        icon: "uil-home-alt",
+        children: null,
+        path: "#" // Si no tiene children debe tener rutas
+
       }];
-
-      if (this.$page.props.user.is_admin) {
-        menu.push({
-          name: "mantenimiento",
-          children: [{
-            name: "usuarios",
-            path: route("admin.usuarios.index")
-          }, {
-            name: "roles",
-            path: route("admin.roles.index")
-          }, {
-            name: "operadores",
-            path: route("admin.operadores.index")
-          }, {
-            name: "colegios",
-            path: route("admin.colegios.index")
-          }, {
-            name: "ubigeos",
-            path: route("admin.ubigeos.index")
-          }, {
-            name: "modalidades",
-            path: route("admin.proceso_fases.index")
-          }, {
-            name: "fases",
-            path: route("admin.fases.index")
-          }, {
-            name: "procesos",
-            path: route("admin.procesos.index")
-          }, {
-            name: "escuelas",
-            path: route("admin.escuelas.index")
-          }, {
-            name: "especialidades",
-            path: route("admin.especialidades.index")
-          }, {
-            name: "instrumentos",
-            path: route("admin.instrumentos.index")
-          }, {
-            name: "documentacion por proceso",
-            path: route("admin.documentacion_procesos.index")
-          },
-          /*{
-            name: 'documentos de identidad',
-            path: route('admin.docu_tipos.index')
-          },*/
-          {
-            name: "Tipos de documentos",
-            path: route("admin.tipo_docs.index")
-          }, {
-            name: "Tipo de extraordinario",
-            path: route("admin.tipo_extraordinarios.index")
-          }, {
-            name: "Tipo de solicitud",
-            path: route("admin.tipo_solicitudes.index")
-          }, {
-            name: "Conceptos",
-            path: route("admin.conceptos.index")
-          }, {
-            name: "Concepto montos",
-            path: route("admin.concepto_montos.index")
-          }, {
-            name: "Turnos",
-            path: route("admin.turnos.index")
-          }, {
-            name: "Areas",
-            path: route("admin.areas.index")
-          }, {
-            name: "Pabellones",
-            path: route("admin.pabellones.index")
-          }, {
-            name: "Sedes",
-            path: route("admin.sedes.index")
-          }, {
-            name: "Aulas",
-            path: route("admin.aulas.index")
-          }],
-          icon: "fas fa-tools"
-        });
-      }
-
       return menu;
     }
   },
   created: function created() {
     var mantenimiento_tabs = ["usuarios", "roles", "operadores", "colegios", "modalidades", "fases", "procesos", "escuelas", "especialidades", "instrumentos", "documentacion", "docutipos", "tipo_docs", "ubigeos", "aulas"];
-    this.show_menus[3] = mantenimiento_tabs.includes(this.path);
+    this.show_menus[2] = mantenimiento_tabs.includes(this.path);
   },
   methods: {
-    showMenuEspecific: function showMenuEspecific(elements) {
-      var _this = this;
-
-      elements.map(function (valor) {
-        if (valor === elements[elements.length - 1]) {
-          _this.$set(_this.show_menus, valor, !_this.show_menus[valor]);
-        } //this.show_menus[valor]=true;
-        //this.$set(this.show_menus, valor, !this.show_menus[valor]);
-        //this.$set(this.show_menus, valor, true);
-        //this.$set(this.show_menus, valor, true);
-
-      }); //this.sh
-    },
+    /*showMenuEspecific(elements){
+       elements.map((valor)=>{
+         if(valor===elements[elements.length-1]){
+           this.$set(this.show_menus, valor, !this.show_menus[valor]);
+         }
+         //this.show_menus[valor]=true;
+         //this.$set(this.show_menus, valor, !this.show_menus[valor]);
+         //this.$set(this.show_menus, valor, true);
+         //this.$set(this.show_menus, valor, true);
+       });
+       //this.sh
+     },*/
     mostrarMenu: function mostrarMenu(orden) {
       this.$set(this.show_menus, orden, !this.show_menus[orden]);
 
@@ -10297,11 +10179,9 @@ __webpack_require__.r(__webpack_exports__);
     this.initblackBarChart();
     this.initblackBarChart2();
   },
-  created: function created() {
-    //console.log(this.modalidades_activas);
+  created: function created() {//console.log(this.modalidades_activas);
     // console.log(this.inscritos_estado_dataset);
     // console.log(this.inscritos_estado_labels);
-    this.modalidad = this.modalidades_activas.length > 0 ? this.modalidades_activas[0].id : null;
   },
   methods: {
     updateBandejas: function updateBandejas() {
@@ -200233,56 +200113,111 @@ var render = function() {
             [
               _c("li", { staticClass: "menu-title" }, [_vm._v("Menu")]),
               _vm._v(" "),
-              _c(
-                "li",
-                { class: { "mm-active": _vm.path == "dashboard" } },
-                [
-                  _c(
-                    "inertia-link",
-                    {
-                      class: { active: _vm.path == "dashboard" },
-                      attrs: { href: _vm.route("admin.dashboard") }
-                    },
-                    [
-                      _c("i", {
-                        staticClass: "uil-home-alt",
-                        staticStyle: { color: "white" }
-                      }),
-                      _vm._v(" "),
-                      _c("span", { staticStyle: { color: "white" } }, [
-                        _vm._v("Dashboard")
-                      ])
-                    ]
-                  )
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "li",
-                { class: { "mm-active": _vm.path == "legajos" } },
-                [
-                  _c(
-                    "inertia-link",
-                    {
-                      class: { active: _vm.path == "legajos" },
-                      attrs: { href: _vm.route("escalafon.legajos") }
-                    },
-                    [
-                      _c("i", {
-                        staticClass: "uil-home-alt",
-                        staticStyle: { color: "white" }
-                      }),
-                      _vm._v(" "),
-                      _c("span", { staticStyle: { color: "white" } }, [
-                        _vm._v("Escalafón")
-                      ])
-                    ]
-                  )
-                ],
-                1
-              )
-            ]
+              _vm._l(_vm.menu, function(tab, index) {
+                return _c(
+                  "li",
+                  { key: tab.name },
+                  [
+                    !tab.children
+                      ? _c(
+                          "inertia-link",
+                          {
+                            class: { "mm-active": _vm.path == tab.name },
+                            attrs: { href: tab.path }
+                          },
+                          [
+                            _c("i", {
+                              class: tab.icon,
+                              staticStyle: { color: "white" }
+                            }),
+                            _vm._v(" "),
+                            _c("span", { staticStyle: { color: "white" } }, [
+                              _vm._v(_vm._s(_vm._f("capitalize")(tab.name)))
+                            ])
+                          ]
+                        )
+                      : [
+                          _c(
+                            "a",
+                            {
+                              staticClass: "has-arrow waves-effect",
+                              class: { "mm-active": false },
+                              staticStyle: { color: "white" },
+                              attrs: { href: "javascript: void(0);" },
+                              on: {
+                                click: function($event) {
+                                  return _vm.mostrarMenu(index)
+                                }
+                              }
+                            },
+                            [
+                              _c("i", {
+                                class: tab.icon,
+                                staticStyle: { color: "white" }
+                              }),
+                              _vm._v(" "),
+                              _c("span", { staticStyle: { color: "white" } }, [
+                                _vm._v(_vm._s(_vm._f("capitalize")(tab.name)))
+                              ])
+                            ]
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "ul",
+                            {
+                              directives: [
+                                {
+                                  name: "show",
+                                  rawName: "v-show",
+                                  value: _vm.show_menus[index],
+                                  expression: "show_menus[index]"
+                                }
+                              ],
+                              staticClass: "sub-menu",
+                              attrs: { "aria-expanded": "false" }
+                            },
+                            _vm._l(tab.children, function(subtab) {
+                              return _c(
+                                "li",
+                                {
+                                  key: subtab.name,
+                                  class: {
+                                    "mm-active": _vm.path == subtab.name
+                                  }
+                                },
+                                [
+                                  _c(
+                                    "inertia-link",
+                                    {
+                                      class: {
+                                        active: _vm.path == subtab.name
+                                      },
+                                      staticStyle: { color: "white" },
+                                      attrs: { href: subtab.path }
+                                    },
+                                    [
+                                      _vm._v(
+                                        "\n                  " +
+                                          _vm._s(
+                                            _vm._f("capitalize")(subtab.name)
+                                          ) +
+                                          "\n                "
+                                      )
+                                    ]
+                                  )
+                                ],
+                                1
+                              )
+                            }),
+                            0
+                          )
+                        ]
+                  ],
+                  2
+                )
+              })
+            ],
+            2
           )
         ])
       ]
