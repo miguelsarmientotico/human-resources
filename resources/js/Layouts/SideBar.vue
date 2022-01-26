@@ -104,11 +104,11 @@ export default {
           path: route("admin.dashboard"), // Si no tiene children debe tener rutas
         },
         {
-          name: "escalafón",
+          name: "escalafon",
           children: [
             {
               name: "Legajos",
-              path: "escalafon.legajos",
+              path: route("escalafon.legajos"),
             },
             {
               name: "Informes",
