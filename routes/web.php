@@ -23,6 +23,8 @@ use Inertia\Inertia;
 // use App\Http\Controllers\TipoExtraordinarioController;
 // use App\Http\Controllers\DocumentacionProcesoController;
 use App\Http\Controllers\LoginWithGoogleController;
+use App\Http\Controllers\LegajoController;
+use App\Http\Controllers\UnavaibleController;
 use App\Http\Controllers\LinkController;
 // use App\Http\Controllers\ConceptoMontoController;
 // use App\Http\Controllers\CorrecionController;
@@ -75,14 +77,30 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
     Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
 });
 
+Route::name('escalafon.')->prefix('escalafon')->middleware('escalafon')->group(function () {
+    Route::get('/escalafon/legajos', [LegajoController::class, 'show'])->withoutMiddleware(['escalafon'])->name('legajos');
+    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show1'])->withoutMiddleware(['escalafon'])->name('pensiones');
+    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show2'])->withoutMiddleware(['escalafon'])->name('planillas');
+    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show3'])->withoutMiddleware(['escalafon'])->name('conserjeria');
+    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show4'])->withoutMiddleware(['escalafon'])->name('pad');
+    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show5'])->withoutMiddleware(['escalafon'])->name('capacitaciones');
+    // Route::get('/escalafon/unavailable', [UnavaibleController::class, 'show6'])->withoutMiddleware(['escalafon'])->name('control');
+});
 
-Route::middleware(['auth:sanctum', 'verified'])->get('/fases', function () {
-    return Inertia::render('Fases');
-})->name('fases');
 
-Route::middleware(['auth:sanctum', 'verified'])->get('/observacion', function () {
-    return Inertia::render('Observacion');
-})->name('observacion');
+// Route::name('escalafon.')->prefix('escalafon')->group(function () {
+
+//     Route::get('/legajo/show', [LegajoController::class, 'show'])->name('show');
+
+// });
+
+// Route::middleware(['auth:sanctum', 'verified'])->get('/fases', function () {
+//     return Inertia::render('Fases');
+// })->name('fases');
+
+// Route::middleware(['auth:sanctum', 'verified'])->get('/observacion', function () {
+//     return Inertia::render('Observacion');
+// })->name('observacion');
 
 // Route::get('validar/exoneracion_por_dni', [ValidacionController::class, 'exoneracion_por_dni'])->name('validar.exoneracion_por_dni');
 // Route::get('validar/escuelas_por_dni', [ValidacionController::class, 'escuelas_por_dni'])->name('validar.escuelas_por_dni');
@@ -347,5 +365,4 @@ Route::middleware(['auth:sanctum', 'verified'])->get('/observacion', function ()
 
 Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
 Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
-Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 

@@ -7,7 +7,7 @@
             <div class="text-center">
               <a href="#" class="mb-4 d-block auth-logo">
                 <img
-                  src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/recursoshumanos/recursoshumanos_guinda.png"
+                  src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/recursoshumanos/recursoshumanos_guinda_negro_recortada.png"
                   alt=""
                   height="85"
                   class="logo logo-dark"
@@ -16,14 +16,14 @@
             </div>
           </div>
         </div>
-        <div class="row align-items-center justify-content-center">
+        <div class="row align-items-center justify-content-center" >
           <div class="col-md-8 col-lg-6 col-xl-5">
             <div class="card">
               <div class="card-body p-3">
                 <div class="text-center mt-2">
-                  <h5 class="text-primary">Bienvenid@!</h5>
-                  <p class="text-muted">
-                    Inicie sesión para ingresar a SISTEMA DE RECURDOS HUMANOS.
+                  <h5 style="color:#64001D; font-weight:500; font-size:1.125rem; line-heigth:1.2;">Bienvenid@!</h5>
+                  <p class="text-muted" style="color: #74788D; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
+                    Inicie sesión para ingresar al SISTEMA DE <br> SUBDIRECCION DE RECURSOS HUMANOS.
                   </p>
                 </div>
                 <div class="p-2 mt-3">
@@ -48,7 +48,7 @@
                     </div>
                   </form>
                   <div class="mt-4 text-center">
-                    <p class="mb-0">
+                    <p class="mb-0" style="color: #000000; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
                       Si no tiene correo institucional, no conoce su contraseña o tiene
                       algún problema para ingresar, póngase en contacto con
                       <a class="font-weight-medium text-primary">
@@ -60,8 +60,8 @@
                 </div>
               </div>
             </div>
-            <div class="mt-3 text-center">
-              <p>SISTEMA DE RECURSOS HUMANOS © 2022. Elaborado por OUIS-UNSA</p>
+            <div class="mt-3 text-center" style="color:white;">
+              <!-- <p>SISTEMA DE RECURSOS HUMANOS © 2022. Elaborado por OUIS-UNSA</p> -->
             </div>
           </div>
         </div>
