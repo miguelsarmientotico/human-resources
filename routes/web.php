@@ -77,7 +77,7 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
     Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
 });
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
-    Route::get('/escalafon/legajo', [LegajoController::class, 'show'])->name('legajos');
+    Route::resource('legajos', LegajoController::class);
 });
 
 

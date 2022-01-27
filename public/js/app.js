@@ -6078,7 +6078,7 @@ __webpack_require__.r(__webpack_exports__);
         name: "escalafon",
         children: [{
           name: "Legajos",
-          path: route("escalafon.legajos")
+          path: route("escalafon.legajos.index")
         }, {
           name: "Informes",
           path: "#"
@@ -32231,208 +32231,305 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/Components/Graficos/config */ "./resources/js/Components/Graficos/config.js");
-/* harmony import */ var _Components_Graficos_LineChart_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Components/Graficos/LineChart.js */ "./resources/js/Components/Graficos/LineChart.js");
-/* harmony import */ var _Components_Graficos_BarChart_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Components/Graficos/BarChart.js */ "./resources/js/Components/Graficos/BarChart.js");
-/* harmony import */ var _Components_Graficos_Doughnut_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Components/Graficos/Doughnut.js */ "./resources/js/Components/Graficos/Doughnut.js");
-/* harmony import */ var _Components_Graficos_Pie_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Components/Graficos/Pie.js */ "./resources/js/Components/Graficos/Pie.js");
-/* harmony import */ var _Components_Graficos_HorizontalBar_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Components/Graficos/HorizontalBar.js */ "./resources/js/Components/Graficos/HorizontalBar.js");
-/* harmony import */ var _Layouts_AdminLayout__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/Layouts/AdminLayout */ "./resources/js/Layouts/AdminLayout.vue");
-//
-//
-//
-//
-//
-//
-//
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Layouts_AdminLayout__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Layouts/AdminLayout */ "./resources/js/Layouts/AdminLayout.vue");
 
 
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
-
-
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: "admin.dashboard",
-  props: ["modalidades_activas", "inscritos_escuela_dataset", "inscritos_escuela_labels", "atenciones_estado_dataset", "atenciones_estado_labels", "inscritos_estado_dataset", "inscritos_estado_labels", "inscritos_tipo_colegio_dataset", "inscritos_tipo_colegio_labels", "inscripciones_submodalidades_dataset", "inscripciones_submodalidades_labels", "inscripciones_area_dataset", "inscripciones_area_labels", "inscritos_suficiencia_labels", "inscritos_suficiencia_dataset"],
+  name: "escalafon.legajo.index",
   components: {
-    AdminLayout: _Layouts_AdminLayout__WEBPACK_IMPORTED_MODULE_6__["default"],
-    LineChart: _Components_Graficos_LineChart_js__WEBPACK_IMPORTED_MODULE_1__["default"],
-    BarChart: _Components_Graficos_BarChart_js__WEBPACK_IMPORTED_MODULE_2__["default"],
-    Doughnut: _Components_Graficos_Doughnut_js__WEBPACK_IMPORTED_MODULE_3__["default"],
-    Pie: _Components_Graficos_Pie_js__WEBPACK_IMPORTED_MODULE_4__["default"],
-    HorizontalBar: _Components_Graficos_HorizontalBar_js__WEBPACK_IMPORTED_MODULE_5__["default"]
+    AdminLayout: _Layouts_AdminLayout__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
     return {
-      renderKey: 1,
-      modalidad: null,
-      bigLineChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.blueChartOptions
-      },
-      bigLineChartS: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.blueChartOptions
-      },
-      redBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      },
-      blueBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      },
-      grayBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      },
-      blackBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      },
-      blackBarChart2: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      }
+      fields: [{
+        key: "id",
+        label: "ID",
+        sortable: true,
+        "class": "text-center"
+      }, {
+        key: "codigo",
+        label: "CODIGO",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "primer_nombre",
+        label: "PNOMBRE",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "segundo_nombre",
+        label: "SNOMBRE",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "primer_apellido",
+        label: "PAPELLIDO",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "segundo_apellido",
+        label: "SAPELLIDO",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "nacionalidad",
+        label: "NACIONALIDAD",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "sexo",
+        label: "SEXO",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "correo_institucional",
+        label: "CORREO-UNSA",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "correo_personal",
+        label: "CORREO",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "telefono",
+        label: "TELEFONO",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "celular",
+        label: "CELULAR",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "estado_civil",
+        label: "ESTADO CIVIL",
+        "class": "text-center",
+        sortable: true
+      }, {
+        key: "edad",
+        label: "EDAD",
+        "class": "text-center",
+        sortable: true
+      } // { key: "estado", label: "Estado", class: "text-center", sortable: true },
+      //{ key: "acciones", label: "Acciones", class: "text-center", sortable: true },
+      ],
+      index: 1,
+      totalRows: 1,
+      currentPage: 1,
+      perPage: 15,
+      pageOptions: [30, 50, 100],
+      sortBy: "id",
+      sortDesc: false,
+      sortDirection: "asc",
+      filter: null
     };
   },
-  mounted: function mounted() {
-    this.initredBarChart();
-    this.initBigChart();
-    this.initBigChartS();
-    this.initblueBarChart();
-    this.initgrayBarChart();
-    this.initblackBarChart();
-    this.initblackBarChart2();
-  },
-  created: function created() {
-    //console.log(this.modalidades_activas);
-    // console.log(this.inscritos_estado_dataset);
-    // console.log(this.inscritos_estado_labels);
-    this.modalidad = this.modalidades_activas.length > 0 ? this.modalidades_activas[0].id : null;
-  },
   methods: {
-    updateBandejas: function updateBandejas() {
-      /*var url = new URL(location.href)
-      url.searchParams.set('option', '3')
-       var modifiedUrl = url.toString();
-      window.location.replace(modifiedUrl);
-      console.log(modifiedUrl)*/
-      this.renderKey++;
+    refreshTable: function refreshTable() {
+      this.$refs.tbl_personas.refresh();
     },
-    initBigChart: function initBigChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscritos_escuela_dataset
-        }],
-        labels: this.inscritos_escuela_labels
-      };
-      this.bigLineChart.chartData = chartData;
+    myProvider: function myProvider(ctx) {
+      var _this = this;
+
+      var params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage;
+
+      if (ctx.filter !== "" && ctx.filter !== null) {
+        params += "&filter=" + ctx.filter;
+      }
+
+      if (ctx.sortBy !== "" && ctx.sortBy !== null) {
+        params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
+      }
+
+      var promise = axios.get("escalafon/legajos".concat(params));
+      return promise.then(function (response) {
+        var legajo = response.data.data;
+        _this.totalRows = response.data.total;
+        return legajo || [];
+      });
     },
-    initBigChartS: function initBigChartS() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscritos_suficiencia_dataset
-        }],
-        labels: this.inscritos_suficiencia_labels
-      };
-      this.bigLineChartS.chartData = chartData; // console.log(this.inscritos_suficiencia_labels);
-      // console.log(this.inscritos_suficiencia_dataset);
+    eliminar: function eliminar(item) {
+      var _this2 = this;
+
+      this.$bvModal.msgBoxConfirm("¿Esta seguro de querer eliminar este Tipo de Convenio?", {
+        title: "Eliminar Tipo de Convenio",
+        okVariant: "danger",
+        okTitle: "SI",
+        cancelTitle: "NO",
+        centered: true
+      }).then(function (value) {
+        if (value) {
+          _this2.$inertia["delete"](route("convenio.tiposconvenios.destroy", [item.id]));
+
+          _this2.refreshTable();
+        }
+      });
     },
-    initredBarChart: function initredBarChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.atenciones_estado_dataset
-        }],
-        labels: this.atenciones_estado_labels
-      };
-      this.redBarChart.chartData = chartData;
+    restaurar: function restaurar(item) {
+      var _this3 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _this3.$bvModal.msgBoxConfirm("¿Esta seguro de querer restaurar este Tipo de Convenio?", {
+                  title: "Restaurar Tipo de Convenio",
+                  okVariant: "primary",
+                  okTitle: "SI",
+                  cancelTitle: "NO",
+                  centered: true
+                }).then(function (value) {
+                  if (value) {
+                    _this3.$inertia.post(route("convenio.tiposconvenios.restore", [item.id]));
+
+                    _this3.refreshTable();
+                  }
+                });
+
+              case 1:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
     },
-    initblueBarChart: function initblueBarChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscritos_tipo_colegio_dataset
-        }],
-        labels: this.inscritos_tipo_colegio_labels
-      };
-      this.blueBarChart.chartData = chartData;
-    },
-    initgrayBarChart: function initgrayBarChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscripciones_submodalidades_dataset
-        }],
-        labels: this.inscripciones_submodalidades_labels
-      };
-      this.grayBarChart.chartData = chartData;
-    },
-    initblackBarChart: function initblackBarChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscripciones_area_dataset
-        }],
-        labels: this.inscripciones_area_labels
-      };
-      this.blackBarChart.chartData = chartData;
-    },
-    initblackBarChart2: function initblackBarChart2() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscritos_estado_dataset
-        }],
-        labels: this.inscritos_estado_labels
-      };
-      this.blackBarChart2.chartData = chartData;
+    onFiltered: function onFiltered(filteredItems) {
+      this.totalRows = filteredItems.length;
+      this.currentPage = 1;
     }
   }
 });
@@ -240492,8 +240589,211 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("admin-layout", { staticStyle: { "background-color": "white" } }, [
-    _c("h1", [_vm._v(" vista de legajos")])
+  return _c("admin-layout", [
+    _c("div", { staticClass: "card" }, [
+      _c(
+        "div",
+        { staticClass: "card-body" },
+        [
+          _vm.$page.props.successMessage
+            ? _c("b-alert", { attrs: { show: "", variant: "success" } }, [
+                _vm._v("\n        " + _vm._s(_vm.$page.props.successMessage))
+              ])
+            : _vm._e(),
+          _vm._v(" "),
+          _vm.$page.props.errorMessage
+            ? _c("b-alert", { attrs: { show: "", variant: "danger" } }, [
+                _vm._v(
+                  "\n        " +
+                    _vm._s(_vm.$page.props.errorMessage) +
+                    "\n      "
+                )
+              ])
+            : _vm._e(),
+          _vm._v(" "),
+          _c(
+            "b-row",
+            [
+              _c(
+                "b-col",
+                { staticClass: "my-1", attrs: { sm: "12", md: "4", lg: "4" } },
+                [
+                  _c(
+                    "b-form-group",
+                    {
+                      staticClass: "mb-0",
+                      attrs: {
+                        label: "Registros por página: ",
+                        "label-cols-sm": "6",
+                        "label-align-sm": "right",
+                        "label-size": "sm",
+                        "label-for": "perPageSelect"
+                      }
+                    },
+                    [
+                      _c("b-form-select", {
+                        attrs: {
+                          id: "perPageSelect",
+                          size: "sm",
+                          options: _vm.pageOptions
+                        },
+                        model: {
+                          value: _vm.perPage,
+                          callback: function($$v) {
+                            _vm.perPage = $$v
+                          },
+                          expression: "perPage"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "b-col",
+                {
+                  staticClass: "my-1",
+                  attrs: { sm: "12", "offset-md": "3", md: "5", lg: "5" }
+                },
+                [
+                  _c(
+                    "b-form-group",
+                    {
+                      staticClass: "mb-0",
+                      attrs: {
+                        label: "Buscar: ",
+                        "label-cols-sm": "3",
+                        "label-align-sm": "right",
+                        "label-size": "sm",
+                        "label-for": "filterInput"
+                      }
+                    },
+                    [
+                      _c(
+                        "b-input-group",
+                        { attrs: { size: "sm" } },
+                        [
+                          _c("b-form-input", {
+                            attrs: {
+                              type: "search",
+                              id: "filterInput",
+                              placeholder: "Escriba el texto a buscar..."
+                            },
+                            model: {
+                              value: _vm.filter,
+                              callback: function($$v) {
+                                _vm.filter = $$v
+                              },
+                              expression: "filter"
+                            }
+                          }),
+                          _vm._v(" "),
+                          _c(
+                            "b-input-group-append",
+                            [
+                              _c(
+                                "b-button",
+                                {
+                                  attrs: { disabled: !_vm.filter },
+                                  on: {
+                                    click: function($event) {
+                                      _vm.filter = ""
+                                    }
+                                  }
+                                },
+                                [_vm._v("Limpiar")]
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c("b-table", {
+            ref: "tbl_personas",
+            attrs: {
+              "show-empty": "",
+              striped: "",
+              hover: "",
+              bordered: "",
+              small: "",
+              responsive: "",
+              stacked: "md",
+              items: _vm.myProvider,
+              fields: _vm.fields,
+              "current-page": _vm.currentPage,
+              "per-page": _vm.perPage,
+              filter: _vm.filter,
+              "sort-by": _vm.sortBy,
+              "sort-desc": _vm.sortDesc,
+              "sort-direction": _vm.sortDirection,
+              "empty-text": "No existe legajos para mostrar",
+              "empty-filtered-text":
+                "No existe legajos que coincidan con su búsqueda."
+            },
+            on: {
+              "update:sortBy": function($event) {
+                _vm.sortBy = $event
+              },
+              "update:sort-by": function($event) {
+                _vm.sortBy = $event
+              },
+              "update:sortDesc": function($event) {
+                _vm.sortDesc = $event
+              },
+              "update:sort-desc": function($event) {
+                _vm.sortDesc = $event
+              },
+              filtered: _vm.onFiltered
+            }
+          }),
+          _vm._v(" "),
+          _c(
+            "b-row",
+            [
+              _c(
+                "b-col",
+                { staticClass: "my-1", attrs: { "offset-md": "8", md: "4" } },
+                [
+                  _c("b-pagination", {
+                    staticClass: "my-0",
+                    attrs: {
+                      "total-rows": _vm.totalRows,
+                      "per-page": _vm.perPage,
+                      align: "fill",
+                      size: "sm"
+                    },
+                    model: {
+                      value: _vm.currentPage,
+                      callback: function($$v) {
+                        _vm.currentPage = $$v
+                      },
+                      expression: "currentPage"
+                    }
+                  })
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ])
   ])
 }
 var staticRenderFns = []

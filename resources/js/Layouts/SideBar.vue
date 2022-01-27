@@ -108,7 +108,7 @@ export default {
           children: [
             {
               name: "Legajos",
-              path: route("escalafon.legajos"),
+              path: route("escalafon.legajos.index"),
             },
             {
               name: "Informes",

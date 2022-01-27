@@ -1,249 +1,294 @@
 <template>
-  <admin-layout style="background-color:white">
-    <h1> vista de legajos</h1>
-    <!--Charts-->
+  <admin-layout>
+    <div class="card">
+      <div class="card-body">
+        <b-alert show variant="success" v-if="$page.props.successMessage">
+          {{ $page.props.successMessage }}</b-alert
+        >
+        <b-alert show variant="danger" v-if="$page.props.errorMessage">
+          {{ $page.props.errorMessage }}
+        </b-alert>
+        <b-row>
+          <b-col sm="12" md="4" lg="4" class="my-1">
+            <b-form-group
+              label="Registros por página: "
+              label-cols-sm="6"
+              label-align-sm="right"
+              label-size="sm"
+              label-for="perPageSelect"
+              class="mb-0"
+            >
+              <b-form-select
+                v-model="perPage"
+                id="perPageSelect"
+                size="sm"
+                :options="pageOptions"
+              ></b-form-select>
+            </b-form-group>
+          </b-col>
+          <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
+            <b-form-group
+              label="Buscar: "
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              label-for="filterInput"
+              class="mb-0"
+            >
+              <b-input-group size="sm">
+                <b-form-input
+                  v-model="filter"
+                  type="search"
+                  id="filterInput"
+                  placeholder="Escriba el texto a buscar..."
+                ></b-form-input>
+                <b-input-group-append>
+                  <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
+                </b-input-group-append>
+              </b-input-group>
+            </b-form-group>
+          </b-col>
+        </b-row>
+        <b-table
+          ref="tbl_personas"
+          show-empty
+          striped
+          hover
+          bordered
+          small
+          responsive
+          stacked="md"
+          :items="myProvider"
+          :fields="fields"
+          :current-page="currentPage"
+          :per-page="perPage"
+          :filter="filter"
+          :sort-by.sync="sortBy"
+          :sort-desc.sync="sortDesc"
+          :sort-direction="sortDirection"
+          @filtered="onFiltered"
+          empty-text="No existe legajos para mostrar"
+          empty-filtered-text="No existe legajos que coincidan con su búsqueda."
+        >
+          <!--<template v-slot:cell(condicion)="row">
+            <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+            <b-badge v-else variant="secondary">Inactivo</b-badge>
+          </template>
+          <template v-slot:cell(estado)="row">
+            <b-badge v-if="row.item.estado" variant="success">Activo</b-badge>
+            <b-badge v-else variant="secondary">Inactivo</b-badge>
+          </template>-->
+          <!--<template v-slot:cell(acciones)="row">
+            <inertia-link
+              v-if="!row.item.deleted_at"
+              class="btn btn-primary btn-sm"
+              :href="route('escalafon.legajo.show', row.item.id)"
+            >
+              <b-icon icon="eye"></b-icon>
+            </inertia-link>
+            <b-button
+              v-if="!row.item.deleted_at"
+              variant="danger"
+              size="sm"
+              title="Eliminar"
+              @click="eliminar(row.item)"
+            >
+              <b-icon icon="trash"></b-icon>
+            </b-button>
+            <b-button
+              v-else
+              variant="success"
+              size="sm"
+              title="Restaurar"
+              @click="restaurar(row.item)"
+            >
+              <b-icon icon="check"></b-icon>
+            </b-button>
+          </template>-->
+        </b-table>
+        <b-row>
+          <b-col offset-md="8" md="4" class="my-1">
+            <b-pagination
+              v-model="currentPage"
+              :total-rows="totalRows"
+              :per-page="perPage"
+              align="fill"
+              size="sm"
+              class="my-0"
+            ></b-pagination>
+          </b-col>
+        </b-row>
+      </div>
+    </div>
   </admin-layout>
 </template>
-
 <script>
-import * as chartConfigs from "@/Components/Graficos/config";
-import LineChart from "@/Components/Graficos/LineChart.js";
-import BarChart from "@/Components/Graficos/BarChart.js";
-import Doughnut from "@/Components/Graficos/Doughnut.js";
-import Pie from "@/Components/Graficos/Pie.js";
-import HorizontalBar from "@/Components/Graficos/HorizontalBar.js";
 import AdminLayout from "@/Layouts/AdminLayout";
-
 export default {
-  name: "admin.dashboard",
-  props: [
-    "modalidades_activas",
-    "inscritos_escuela_dataset",
-    "inscritos_escuela_labels",
-    "atenciones_estado_dataset",
-    "atenciones_estado_labels",
-    "inscritos_estado_dataset",
-    "inscritos_estado_labels",
-    "inscritos_tipo_colegio_dataset",
-    "inscritos_tipo_colegio_labels",
-    "inscripciones_submodalidades_dataset",
-    "inscripciones_submodalidades_labels",
-    "inscripciones_area_dataset",
-    "inscripciones_area_labels",
-    "inscritos_suficiencia_labels",
-    "inscritos_suficiencia_dataset"
-  ],
+  name: "escalafon.legajo.index",
   components: {
     AdminLayout,
-    LineChart,
-    BarChart,
-    Doughnut,
-    Pie,
-    HorizontalBar,
   },
   data() {
     return {
-      renderKey: 1,
-      modalidad: null,
-      bigLineChart: {
-        chartData: {
-          labels: [],
-          datasets: [
-            {
-              label: "Cantidad",
-              data: [],
-            },
-          ],
+      fields: [
+        {
+          key: "id",
+          label: "ID",
+          sortable: true,
+          class: "text-center",
         },
-        extraOptions: chartConfigs.blueChartOptions,
-      },
-      bigLineChartS: {
-        chartData: {
-          labels: [],
-          datasets: [
-            {
-              label: "Cantidad",
-              data: [],
-            },
-          ],
+        {
+          key: "codigo",
+          label: "CODIGO",
+          class: "text-center",
+          sortable: true,
         },
-        extraOptions: chartConfigs.blueChartOptions,
-      },
-      redBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [
-            {
-              label: "Cantidad",
-              data: [],
-            },
-          ],
+        {
+          key: "primer_nombre",
+          label: "PNOMBRE",
+          class: "text-center",
+          sortable: true,
         },
-        extraOptions: chartConfigs.lineChartOptionsBlue,
-      },
-      blueBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [
-            {
-              label: "Cantidad",
-              data: [],
-            },
-          ],
+        {
+          key: "segundo_nombre",
+          label: "SNOMBRE",
+          class: "text-center",
+          sortable: true,
         },
-        extraOptions: chartConfigs.lineChartOptionsBlue,
-      },
-      grayBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [
-            {
-              label: "Cantidad",
-              data: [],
-            },
-          ],
+        {
+          key: "primer_apellido",
+          label: "PAPELLIDO",
+          class: "text-center",
+          sortable: true,
         },
-        extraOptions: chartConfigs.lineChartOptionsBlue,
-      },
-      blackBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [
-            {
-              label: "Cantidad",
-              data: [],
-            },
-          ],
+        {
+          key: "segundo_apellido",
+          label: "SAPELLIDO",
+          class: "text-center",
+          sortable: true,
         },
-        extraOptions: chartConfigs.lineChartOptionsBlue,
-      },
-      blackBarChart2: {
-        chartData: {
-          labels: [],
-          datasets: [
-            {
-              label: "Cantidad",
-              data: [],
-            },
-          ],
+        {
+          key: "nacionalidad",
+          label: "NACIONALIDAD",
+          class: "text-center",
+          sortable: true,
         },
-        extraOptions: chartConfigs.lineChartOptionsBlue,
-      },
+        {
+          key: "sexo",
+          label: "SEXO",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "correo_institucional",
+          label: "CORREO-UNSA",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "correo_personal",
+          label: "CORREO",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "telefono",
+          label: "TELEFONO",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "celular",
+          label: "CELULAR",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "estado_civil",
+          label: "ESTADO CIVIL",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "edad",
+          label: "EDAD",
+          class: "text-center",
+          sortable: true,
+        },
+        // { key: "estado", label: "Estado", class: "text-center", sortable: true },
+        //{ key: "acciones", label: "Acciones", class: "text-center", sortable: true },
+      ],
+      index: 1,
+      totalRows: 1,
+      currentPage: 1,
+      perPage: 15,
+      pageOptions: [30, 50, 100],
+      sortBy: "id",
+      sortDesc: false,
+      sortDirection: "asc",
+      filter: null,
     };
   },
-  mounted() {
-    this.initredBarChart();
-    this.initBigChart();
-    this.initBigChartS();
-    this.initblueBarChart();
-    this.initgrayBarChart();
-    this.initblackBarChart();
-    this.initblackBarChart2();
-  },
-  created() {
-    //console.log(this.modalidades_activas);
-    // console.log(this.inscritos_estado_dataset);
-    // console.log(this.inscritos_estado_labels);
-    this.modalidad =
-      this.modalidades_activas.length > 0 ? this.modalidades_activas[0].id : null;
-  },
   methods: {
-    updateBandejas() {
-      /*var url = new URL(location.href)
-      url.searchParams.set('option', '3')
+    refreshTable() {
+      this.$refs.tbl_personas.refresh();
+    },
+    myProvider(ctx) {
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage;
 
-      var modifiedUrl = url.toString();
-      window.location.replace(modifiedUrl);
-      console.log(modifiedUrl)*/
-      this.renderKey++;
-    },
-    initBigChart() {
-      let chartData = {
-        datasets: [
-          {
-            label: "Cantidad",
-            data: this.inscritos_escuela_dataset,
-          },
-        ],
-        labels: this.inscritos_escuela_labels,
-      };
+      if (ctx.filter !== "" && ctx.filter !== null) {
+          params += "&filter=" + ctx.filter;
+      }
 
-      this.bigLineChart.chartData = chartData;
-    },
-    initBigChartS() {
-      let chartData = {
-        datasets: [
-          {
-            label: "Cantidad",
-            data: this.inscritos_suficiencia_dataset,
-          },
-        ],
-        labels: this.inscritos_suficiencia_labels,
-      };
+       if (ctx.sortBy !== "" && ctx.sortBy !== null) {
+          params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
+      }
 
-      this.bigLineChartS.chartData = chartData;
-      // console.log(this.inscritos_suficiencia_labels);
-      // console.log(this.inscritos_suficiencia_dataset);
+      const promise = axios.get(`escalafon/legajos${params}`);
+
+      return promise.then(response => {
+          const legajo = response.data.data;
+          this.totalRows = response.data.total;
+          
+          return legajo || [];
+      });
     },
-    initredBarChart() {
-      let chartData = {
-        datasets: [
-          {
-            label: "Cantidad",
-            data: this.atenciones_estado_dataset,
-          },
-        ],
-        labels: this.atenciones_estado_labels,
-      };
-      this.redBarChart.chartData = chartData;
+    eliminar(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer eliminar este Tipo de Convenio?", {
+          title: "Eliminar Tipo de Convenio",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.delete(route("convenio.tiposconvenios.destroy", [item.id]));
+            this.refreshTable();
+          }
+        });
     },
-    initblueBarChart() {
-      let chartData = {
-        datasets: [
-          {
-            label: "Cantidad",
-            data: this.inscritos_tipo_colegio_dataset,
-          },
-        ],
-        labels: this.inscritos_tipo_colegio_labels,
-      };
-      this.blueBarChart.chartData = chartData;
+    async restaurar(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Tipo de Convenio?", {
+          title: "Restaurar Tipo de Convenio",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("convenio.tiposconvenios.restore", [item.id]));
+            this.refreshTable();
+          }
+        });
     },
-    initgrayBarChart() {
-      let chartData = {
-        datasets: [
-          {
-            label: "Cantidad",
-            data: this.inscripciones_submodalidades_dataset,
-          },
-        ],
-        labels: this.inscripciones_submodalidades_labels,
-      };
-      this.grayBarChart.chartData = chartData;
-    },
-    initblackBarChart() {
-      let chartData = {
-        datasets: [
-          {
-            label: "Cantidad",
-            data: this.inscripciones_area_dataset,
-          },
-        ],
-        labels: this.inscripciones_area_labels,
-      };
-      this.blackBarChart.chartData = chartData;
-    },
-    initblackBarChart2() {
-      let chartData = {
-        datasets: [
-          {
-            label: "Cantidad",
-            data: this.inscritos_estado_dataset,
-          },
-        ],
-        labels: this.inscritos_estado_labels,
-      };
-      this.blackBarChart2.chartData = chartData;
+    onFiltered(filteredItems) {
+      this.totalRows = filteredItems.length;
+      this.currentPage = 1;
     },
   },
 };

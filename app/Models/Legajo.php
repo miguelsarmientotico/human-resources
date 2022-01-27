@@ -13,6 +13,7 @@ class Legajo extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'id',
         'codigo',
         'primer_nombre',
         'segundo_nombre',
@@ -26,5 +27,8 @@ class Legajo extends Model
         'celular',
         'estado_civil',
         'edad',
+        'created_at',
+        'updated_at',
+        'deleted_at',
     ];
 }
