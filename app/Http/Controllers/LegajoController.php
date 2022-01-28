@@ -53,6 +53,47 @@ class LegajoController extends Controller
         $legajo = null;
         return Inertia::render('Escalafon/NuevoLegajo', compact('legajo'));
     }
+    public function store(Request $request)
+    {
+        $input = $request->validate([
+            'codigo' => 'required',
+            'primer_nombre' => 'required',
+            'segundo_nombre' => 'required',
+            'primer_apellido' => 'required',
+            'segundo_apellido' => 'required',
+            'nacionalidad' => 'required',
+            'sexo' => 'required',
+            'correo_insitucional' => 'required',
+            'correo_personal' => 'required',
+            'telefono' => 'required',
+            'celular' => 'required',
+            'estado_civil' => 'required',
+            'edad' => 'required',
+        ]);
+
+        $legajo = new Legajo;
+        $legajo->codigo = $request->codigo;
+        $legajo->primer_nombre = $request->primer_nombre;
+        $legajo->segundo_nombre = $request->segundo_nombre;
+        $legajo->primer_apellido = $request->primer_apellido;
+        $legajo->segundo_apellido = $request->segundo_apellido;
+        $legajo->nacionalidad = $request->nacionalidad;
+        $legajo->sexo = $request->sexo;
+        $legajo->correo_insitucional = $request->correo_insitucional;
+        $legajo->correo_personal = $request->correo_personal;
+        $legajo->telefono = $request->telefono;
+        $legajo->celular = $request->celular;
+        $legajo->estado_civil = $request->estado_civil;
+        $legajo->edad = $request->edad;
+
+        if ($legajo->save()) {
+            $result = ['successMessage' => 'Legajo creado con éxito'];
+        } else {
+            $result = ['errorMessage' => 'No se pudo crear el legajo'];
+        }
+
+        return redirect()->route('escalafon.legajos.index')->with($result);
+    }
     public function restore($id)
     {
         try {

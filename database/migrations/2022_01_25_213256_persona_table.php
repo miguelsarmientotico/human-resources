@@ -15,7 +15,7 @@ class PersonaTable extends Migration
     {
         //
         Schema::create('personas', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id')->comment('Identificador de legajo');
             $table->string('codigo')->comment('Codigo del personal');
             $table->string('primer_nombre')->comment('Primer nombre del personal');
             $table->string('segundo_nombre')->comment('Segundo nombre del personal');

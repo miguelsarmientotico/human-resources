@@ -1,6 +1,14 @@
 <template>
   <admin-layout>
     <div class="card">
+      <div class="mt-3 mr-3 pr-1">
+        <inertia-link
+          class="btn btn-success float-right"
+          :href="route('escalafon.legajos.create')"
+        >
+          Nuevo
+        </inertia-link>
+      </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
           {{ $page.props.successMessage }}</b-alert
@@ -146,25 +154,25 @@ export default {
         },
         {
           key: "primer_nombre",
-          label: "PNOMBRE",
+          label: "NOMBRE(1)",
           class: "text-center",
           sortable: true,
         },
         {
           key: "segundo_nombre",
-          label: "SNOMBRE",
+          label: "NOMBRE(2)",
           class: "text-center",
           sortable: true,
         },
         {
           key: "primer_apellido",
-          label: "PAPELLIDO",
+          label: "APELLIDO(1)",
           class: "text-center",
           sortable: true,
         },
         {
           key: "segundo_apellido",
-          label: "SAPELLIDO",
+          label: "APELLIDO(2)",
           class: "text-center",
           sortable: true,
         },
@@ -181,7 +189,7 @@ export default {
           sortable: true,
         },
         {
-          key: "correo_institucional",
+          key: "correo_insitucional",
           label: "CORREO-UNSA",
           class: "text-center",
           sortable: true,
