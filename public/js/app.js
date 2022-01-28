@@ -241345,24 +241345,20 @@ var render = function() {
                                   readonly: _vm.accion == "Mostrar"
                                 },
                                 model: {
-                                  value: _vm.legajoForm.primer_apellido,
+                                  value: _vm.legajoForm.telefono,
                                   callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "primer_apellido",
-                                      $$v
-                                    )
+                                    _vm.$set(_vm.legajoForm, "telefono", $$v)
                                   },
-                                  expression: "legajoForm.primer_apellido"
+                                  expression: "legajoForm.telefono"
                                 }
                               }),
                               _vm._v(" "),
-                              _vm.$page.props.errors.primer_apellido
+                              _vm.$page.props.errors.telefono
                                 ? _c("div", { staticClass: "text-danger" }, [
                                     _vm._v(
                                       "\n                          " +
                                         _vm._s(
-                                          _vm.$page.props.errors.primer_apellido
+                                          _vm.$page.props.errors.telefono
                                         ) +
                                         "\n                          "
                                     )
@@ -241398,6 +241394,57 @@ var render = function() {
                                 attrs: {
                                   id: "input-2",
                                   placeholder: "Ingrese primer apellido",
+                                  autocomplete: "off",
+                                  readonly: _vm.accion == "Mostrar"
+                                },
+                                model: {
+                                  value: _vm.legajoForm.primer_apellido,
+                                  callback: function($$v) {
+                                    _vm.$set(
+                                      _vm.legajoForm,
+                                      "primer_apellido",
+                                      $$v
+                                    )
+                                  },
+                                  expression: "legajoForm.primer_apellido"
+                                }
+                              }),
+                              _vm._v(" "),
+                              _vm.$page.props.errors.primer_apellido
+                                ? _c("div", { staticClass: "text-danger" }, [
+                                    _vm._v(
+                                      "\n                          " +
+                                        _vm._s(
+                                          _vm.$page.props.errors.primer_apellido
+                                        ) +
+                                        "\n                          "
+                                    )
+                                  ])
+                                : _vm._e()
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "b-col",
+                        [
+                          _c(
+                            "b-form-group",
+                            {
+                              attrs: {
+                                id: "input-group-7",
+                                label: "Segundo Apellido:",
+                                "label-for": "input-2"
+                              }
+                            },
+                            [
+                              _c("b-form-input", {
+                                attrs: {
+                                  id: "input-2",
+                                  placeholder: "Ingrese segundo apellido",
                                   autocomplete: "off",
                                   readonly: _vm.accion == "Mostrar"
                                 },
@@ -241440,57 +241487,6 @@ var render = function() {
                             "b-form-group",
                             {
                               attrs: {
-                                id: "input-group-7",
-                                label: "Segundo Apellido:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese segundo apellido",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.nacionalidad,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "nacionalidad",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.nacionalidad"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.nacionalidad
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.nacionalidad
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
                                 id: "input-group-8",
                                 label: "Celular:",
                                 "label-for": "input-2"
@@ -241505,19 +241501,19 @@ var render = function() {
                                   readonly: _vm.accion == "Mostrar"
                                 },
                                 model: {
-                                  value: _vm.legajoForm.sexo,
+                                  value: _vm.legajoForm.celular,
                                   callback: function($$v) {
-                                    _vm.$set(_vm.legajoForm, "sexo", $$v)
+                                    _vm.$set(_vm.legajoForm, "celular", $$v)
                                   },
-                                  expression: "legajoForm.sexo"
+                                  expression: "legajoForm.celular"
                                 }
                               }),
                               _vm._v(" "),
-                              _vm.$page.props.errors.sexo
+                              _vm.$page.props.errors.celular
                                 ? _c("div", { staticClass: "text-danger" }, [
                                     _vm._v(
                                       "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.sexo) +
+                                        _vm._s(_vm.$page.props.errors.celular) +
                                         "\n                          "
                                     )
                                   ])
@@ -241552,6 +241548,51 @@ var render = function() {
                                 attrs: {
                                   id: "input-2",
                                   placeholder: "Ingrese sexo",
+                                  autocomplete: "off",
+                                  readonly: _vm.accion == "Mostrar"
+                                },
+                                model: {
+                                  value: _vm.legajoForm.sexo,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.legajoForm, "sexo", $$v)
+                                  },
+                                  expression: "legajoForm.sexo"
+                                }
+                              }),
+                              _vm._v(" "),
+                              _vm.$page.props.errors.sexo
+                                ? _c("div", { staticClass: "text-danger" }, [
+                                    _vm._v(
+                                      "\n                          " +
+                                        _vm._s(_vm.$page.props.errors.sexo) +
+                                        "\n                          "
+                                    )
+                                  ])
+                                : _vm._e()
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "b-col",
+                        [
+                          _c(
+                            "b-form-group",
+                            {
+                              attrs: {
+                                id: "input-group-10",
+                                label: "Correo Institucional:",
+                                "label-for": "input-2"
+                              }
+                            },
+                            [
+                              _c("b-form-input", {
+                                attrs: {
+                                  id: "input-2",
+                                  placeholder: "Ingrese correo institucional",
                                   autocomplete: "off",
                                   readonly: _vm.accion == "Mostrar"
                                 },
@@ -241594,8 +241635,8 @@ var render = function() {
                             "b-form-group",
                             {
                               attrs: {
-                                id: "input-group-10",
-                                label: "Correo Institucional:",
+                                id: "input-group-11",
+                                label: "Correo Personal:",
                                 "label-for": "input-2"
                               }
                             },
@@ -241603,7 +241644,7 @@ var render = function() {
                               _c("b-form-input", {
                                 attrs: {
                                   id: "input-2",
-                                  placeholder: "Ingrese correo institucional",
+                                  placeholder: "Ingrese correo personal",
                                   autocomplete: "off",
                                   readonly: _vm.accion == "Mostrar"
                                 },
@@ -241626,53 +241667,6 @@ var render = function() {
                                       "\n                          " +
                                         _vm._s(
                                           _vm.$page.props.errors.correo_personal
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-11",
-                                label: "Correo Personal:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese correo personal",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.telefono,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.legajoForm, "telefono", $$v)
-                                  },
-                                  expression: "legajoForm.telefono"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.telefono
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.telefono
                                         ) +
                                         "\n                          "
                                     )
@@ -241712,19 +241706,25 @@ var render = function() {
                                   readonly: _vm.accion == "Mostrar"
                                 },
                                 model: {
-                                  value: _vm.legajoForm.celular,
+                                  value: _vm.legajoForm.nacionalidad,
                                   callback: function($$v) {
-                                    _vm.$set(_vm.legajoForm, "celular", $$v)
+                                    _vm.$set(
+                                      _vm.legajoForm,
+                                      "nacionalidad",
+                                      $$v
+                                    )
                                   },
-                                  expression: "legajoForm.celular"
+                                  expression: "legajoForm.nacionalidad"
                                 }
                               }),
                               _vm._v(" "),
-                              _vm.$page.props.errors.celular
+                              _vm.$page.props.errors.nacionalidad
                                 ? _c("div", { staticClass: "text-danger" }, [
                                     _vm._v(
                                       "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.celular) +
+                                        _vm._s(
+                                          _vm.$page.props.errors.nacionalidad
+                                        ) +
                                         "\n                          "
                                     )
                                   ])
