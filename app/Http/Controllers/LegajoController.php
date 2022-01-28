@@ -14,8 +14,8 @@ class LegajoController extends Controller
             return Inertia::render('Escalafon/ListarLegajo');
         }
         
-        $query = Legajo::where('id', 'like', '%' . $request->filter . '%')
-            ->orderBy('id','ASC');
+        $query = Legajo::where('codigo', 'like', '%' . $request->filter . '%')
+            ->orderBy('codigo','ASC');
         
         $sortby = $request->sortby;
 
