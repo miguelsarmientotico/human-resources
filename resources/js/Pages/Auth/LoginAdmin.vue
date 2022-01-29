@@ -34,7 +34,6 @@
                 </div>
                 <div class="p-2 mt-3">
                   <jet-validation-errors class="mb-4" />
-                  <form @submit.prevent="submit">
                     <div class="m-4 text-center">
                       <b-button
                         class="mb-4"
@@ -52,7 +51,6 @@
                         <p class="text-danger">{{ $page.props.errorLoginMessage }}</p>
                       </div>
                     </div>
-                  </form>
                   <div class="mt-4 text-center">
                     <p class="mb-0">
                       Si no tiene correo institucional, no conoce su contraseña o tiene
@@ -94,39 +92,6 @@ export default {
     JetCheckbox,
     JetLabel,
     JetValidationErrors,
-  },
-
-  props: {
-    canResetPassword: Boolean,
-    status: String,
-  },
-
-  data() {
-    return {
-      form: this.$inertia.form({
-        email: "",
-        password: "",
-        remember: false,
-      }),
-    };
-  },
-
-  created() {
-    let sitebody = document.body;
-    sitebody.classList.add("authentication-bg");
-  },
-
-  methods: {
-    submit() {
-      this.form
-        .transform((data) => ({
-          ...data,
-          remember: this.form.remember ? "on" : "",
-        }))
-        .post(this.route("login"), {
-          onFinish: () => this.form.reset("password"),
-        });
-    },
   },
 };
 </script>

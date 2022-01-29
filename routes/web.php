@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\UsuariosController;
 use App\Http\Controllers\UbigeoController;
 use App\Http\Controllers\AdmisionEscuelaController;
 use App\Http\Controllers\ProcesoFaseController;
@@ -59,31 +60,38 @@ use App\Http\Controllers\ImportExcelController;
 */
 
 Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+    return redirect('/acceso-admin');
 });
-
-Route::get('/contacto', [SolicitudController::class, 'formulario_contacto'])->name('contacto');
-Route::post('/presentar_externo', [SolicitudController::class, 'presentar_externo'])->name('presentar_externo');
-Route::post('/verificar_externo', [SolicitudController::class, 'verificar_externo'])->name('verificar_externo');
-
-//https://stackoverflow.com/questions/61558684/laravel-403-invalid-signature-on-email-verification
-Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
-    ->middleware([/*'signed',*/ 'auth:sanctum', 'throttle:6,1'])
-    ->name('verification.verify');
-
-Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->name('dashboard');
 
 Route::get('/acceso-admin', function () {
     return Inertia::render('Auth/LoginAdmin');
 })->name('admin.login');
 
+    Route::name('admin.')->prefix('admin')->group(function () {
+        Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios');
+        Route::get('/usuarios/nuevo', [UsuariosController::class, 'create'])->name('usuarios.nuevo');
+        Route::get('/usuarios/modificar', [UsuariosController::class, 'create'])->name('usuarios.show');
+    });
+
+Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
+Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
+
+Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->name('SendTestEmail');
+Route::get('/usuarios/get_email',  [UsuarioController::class, 'get_user_email'])->name('usuarios.get_email');
+
+Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
+
+//https://stackoverflow.com/questions/61558684/laravel-403-invalid-signature-on-email-verification
+//Route::get('/email/verify/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
+    //->middleware([/*'signed',*/ 'auth:sanctum', 'throttle:6,1'])
+ //   ->name('verification.verify');
+/*
+Route::get('/contacto', [SolicitudController::class, 'formulario_contacto'])->name('contacto');
+Route::post('/presentar_externo', [SolicitudController::class, 'presentar_externo'])->name('presentar_externo');
+Route::post('/verificar_externo', [SolicitudController::class, 'verificar_externo'])->name('verificar_externo');
+Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
+    return Inertia::render('Dashboard');
+})->name('dashboard');
 Route::middleware(['auth:sanctum', 'verified'])->get('/fases', function () {
     return Inertia::render('Fases');
 })->name('fases');
@@ -97,7 +105,6 @@ Route::get('validar/escuelas_por_dni', [ValidacionController::class, 'escuelas_p
 Route::get('validar/escuelas_por_apn_fecha_nac', [ValidacionController::class, 'escuelas_por_apn_fecha_nac'])->name('validar.escuelas_por_apn_fecha_nac');
 Route::get('validar/escuelas_por_codigo_especialidad', [ValidacionController::class, 'escuelas_por_codigo_especialidad'])->name('validar.escuelas_por_codigo_especialidad');
 Route::get('validar/ingresantes_por_proceso', [ValidacionController::class, 'ingresantes_por_proceso'])->name('validar.ingresantes_por_proceso');
-
 Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::get('dirigir', [PostulanteController::class, 'dirigir']);
     Route::get('modalidades', [ProcesoFaseController::class, 'list'])->middleware('postulante')->name('modalidades');
@@ -139,7 +146,8 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
 
     Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         //Route::get('/dashboard/{proceso_fase_id}', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
-        Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+        //Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+        Route::get('/dashboard', [UsuariosController::class, 'show'])->withoutMiddleware(['admin'])->name('dashboard');
         Route::get('/repartir', [AdminController::class, 'repartirValidacionesOperadores'])->name('repartir');
         Route::get('/correciones/correcionfotos', [CorrecionController::class, 'index'])->name('correcionfotos.index');
 
@@ -168,7 +176,7 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
             'instrumentos' => 'instrumento'
         ]);
 
-        Route::post('/usuarios/{usuario}/restaurar', [UsuarioController::class, 'restore'])->name('usuarios.restore');
+        Route::post('/usuarios/{usuario}/restaurar', [UsuariosController::class, 'restore'])->name('usuarios.restore');
         Route::resource('usuarios', UsuarioController::class);
 
         Route::post('/roles/{rol}/restaurar', [RolController::class, 'restore'])->name('roles.restore');
@@ -292,8 +300,7 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
             Route::get('viewpreinscritos', [ReporteController::class, 'getReporteViewPreInscritos'])->name('viewpreinscritos');
             Route::get('viewinscritos', [ReporteController::class, 'getReporteViewInscritos'])->name('viewinscritos');
             Route::get('viewingresantes', [ReporteController::class, 'getReporteViewIngresantes'])->name('viewingresantes');
-            Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
-            Route::get('viewregistrados', [ReporteController::class, 'getReporteViewRegistrados'])->name('viewregistrados');
+            Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales'); Route::get('viewregistrados', [ReporteController::class, 'getReporteViewRegistrados'])->name('viewregistrados');
             Route::get('viewpostulantes', [ReporteController::class, 'getReporteViewPostulantes'])->name('viewpostulantes');
             
             Route::get('viewdetalles', [ReporteController::class, 'getReporteViewDetalles'])->name('viewdetalles');
@@ -345,11 +352,5 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
 
     Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
 });
+*/
 
-Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
-Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
-
-Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->name('SendTestEmail');
-Route::get('/usuarios/get_email',  [UsuarioController::class, 'get_user_email'])->name('usuarios.get_email');
-
-Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
