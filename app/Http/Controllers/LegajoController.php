@@ -28,7 +28,7 @@ class LegajoController extends Controller
     }
 
     public function show(Legajo $legajo){
-        return Inertia::render('Escalafon/ListarLegajo', compact('legajo'));
+        return Inertia::render('Escalafon/NuevoLegajo', compact('legajo'));
     }
 
     public function update(Request $request, Legajo $legajo)
@@ -105,6 +105,15 @@ class LegajoController extends Controller
             $result = ['errorMessage' => 'No se pudo restaurar el Legajo'];
             \Log::warning('LegajoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
         }        
+        return redirect()->back()->with($result);
+    }
+    public function destroy(Legajo $Legajo){
+        if ($Legajo->delete()) {
+            $result = ['successMessage' => 'Legajo eliminado con éxito'];
+        } else {
+            $result = ['errorMessage' => 'No se pudo eliminar el Legajo'];
+        }
+
         return redirect()->back()->with($result);
     }
 }

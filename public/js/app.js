@@ -32372,6 +32372,33 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.legajo.index",
@@ -32450,9 +32477,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         label: "EDAD",
         "class": "text-center",
         sortable: true
-      } // { key: "estado", label: "Estado", class: "text-center", sortable: true },
-      //{ key: "acciones", label: "Acciones", class: "text-center", sortable: true },
-      ],
+      }, // { key: "estado", label: "Estado", class: "text-center", sortable: true },
+      {
+        key: "acciones",
+        label: "Acciones",
+        "class": "text-center",
+        sortable: true
+      }],
       index: 1,
       totalRows: 1,
       currentPage: 1,
@@ -32799,10 +32830,19 @@ __webpack_require__.r(__webpack_exports__);
       this.accion = "Crear";
     } else {
       this.legajoForm = {
-        id: this.legajo.id,
-        nombre: this.legajo.nombre,
-        sigla: this.legajo.sigla,
-        estado: this.legajo.estado
+        codigo: this.legajo.codigo,
+        primer_nombre: this.legajo.primer_nombre,
+        segundo_nombre: this.legajo.segundo_nombre,
+        primer_apellido: this.legajo.primer_apellido,
+        segundo_apellido: this.legajo.segundo_apellido,
+        nacionalidad: this.legajo.nacionalidad,
+        sexo: this.legajo.sexo,
+        correo_insitucional: this.legajo.correo_insitucional,
+        correo_personal: this.legajo.correo_personal,
+        telefono: this.legajo.telefono,
+        celular: this.legajo.celular,
+        estado_civil: this.legajo.estado_civil,
+        edad: this.legajo.edad
       };
       this.accion = "Mostrar";
     }
@@ -32812,6 +32852,8 @@ __webpack_require__.r(__webpack_exports__);
       this.$inertia.post(route("escalafon.legajos.store"), this.legajoForm);
     },
     actualizar: function actualizar() {
+      debugger;
+      console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     }
   }
@@ -241095,7 +241137,68 @@ var render = function() {
                 _vm.sortDesc = $event
               },
               filtered: _vm.onFiltered
-            }
+            },
+            scopedSlots: _vm._u([
+              {
+                key: "cell(acciones)",
+                fn: function(row) {
+                  return [
+                    !row.item.deleted_at
+                      ? _c(
+                          "inertia-link",
+                          {
+                            staticClass: "btn btn-primary btn-sm",
+                            attrs: {
+                              href: _vm.route(
+                                "escalafon.legajos.show",
+                                row.item.id
+                              )
+                            }
+                          },
+                          [_c("b-icon", { attrs: { icon: "eye" } })],
+                          1
+                        )
+                      : _vm._e(),
+                    _vm._v(" "),
+                    !row.item.deleted_at
+                      ? _c(
+                          "b-button",
+                          {
+                            attrs: {
+                              variant: "danger",
+                              size: "sm",
+                              title: "Eliminar"
+                            },
+                            on: {
+                              click: function($event) {
+                                return _vm.eliminar(row.item)
+                              }
+                            }
+                          },
+                          [_c("b-icon", { attrs: { icon: "trash" } })],
+                          1
+                        )
+                      : _c(
+                          "b-button",
+                          {
+                            attrs: {
+                              variant: "success",
+                              size: "sm",
+                              title: "Restaurar"
+                            },
+                            on: {
+                              click: function($event) {
+                                return _vm.restaurar(row.item)
+                              }
+                            }
+                          },
+                          [_c("b-icon", { attrs: { icon: "check" } })],
+                          1
+                        )
+                  ]
+                }
+              }
+            ])
           }),
           _vm._v(" "),
           _c(

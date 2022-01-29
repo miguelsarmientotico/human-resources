@@ -77,6 +77,7 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
     Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
 });
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
+    Route::post('/legajos/{legajo}/restaurar', [TipoConvenioController::class, 'restore'])->name('legajos.restore');
     Route::resource('legajos', LegajoController::class);
 });
 

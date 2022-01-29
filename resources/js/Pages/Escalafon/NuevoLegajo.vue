@@ -244,10 +244,19 @@ export default {
       this.accion = "Crear";
     } else {
       this.legajoForm = {
-        id: this.legajo.id,
-        nombre: this.legajo.nombre,
-        sigla: this.legajo.sigla,
-        estado: this.legajo.estado,
+        codigo: this.legajo.codigo,
+        primer_nombre: this.legajo.primer_nombre,
+        segundo_nombre: this.legajo.segundo_nombre,
+        primer_apellido: this.legajo.primer_apellido,
+        segundo_apellido: this.legajo.segundo_apellido,
+        nacionalidad: this.legajo.nacionalidad,
+        sexo: this.legajo.sexo,
+        correo_insitucional: this.legajo.correo_insitucional,
+        correo_personal: this.legajo.correo_personal,
+        telefono: this.legajo.telefono,        
+        celular: this.legajo.celular,
+        estado_civil: this.legajo.estado_civil,
+        edad: this.legajo.edad,
       };
 
       this.accion = "Mostrar";
@@ -258,6 +267,8 @@ export default {
       this.$inertia.post(route("escalafon.legajos.store"), this.legajoForm);
     },
     actualizar() {
+      debugger;
+      console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     },
   },
