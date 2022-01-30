@@ -267,8 +267,8 @@ export default {
       this.$inertia.post(route("escalafon.legajos.store"), this.legajoForm);
     },
     actualizar() {
-      debugger;
-      console.log("this.legajoForm:", this.legajoForm);
+      // debugger;
+      // console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     },
   },

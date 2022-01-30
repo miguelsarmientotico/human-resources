@@ -29,8 +29,9 @@ class PersonaTable extends Migration
             $table->string('celular')->comment('Celular del personal');
             $table->string('estado_civil')->comment('Estado civil del personal');
             $table->string('edad')->comment('Edad del personal');
+            //$table->boolean('estado')->default(true)->comment("estado de la tabla 1:activo - 2:desactivo");
             $table->timestamps();
-            $table->softDeletes()->comment('Fecha de desactivacion del legajo');
+            $table->softDeletes();
         });
     }
 

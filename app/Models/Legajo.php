@@ -27,8 +27,5 @@ class Legajo extends Model
         'celular',
         'estado_civil',
         'edad',
-        'created_at',
-        'updated_at',
-        'deleted_at',
     ];
 }

@@ -71,14 +71,18 @@
           :current-page="currentPage"
           :per-page="perPage"
           :filter="filter"
-          :sort-by.sync="sortBy"
-          :sort-desc.sync="sortDesc"
+          :sort-by:sync="sortBy"
+          :sort-desc:sync="sortDesc"
           :sort-direction="sortDirection"
           @filtered="onFiltered"
-          empty-text="No existe legajos para mostrar"
-          empty-filtered-text="No existe legajos que coincidan con su búsqueda."
+          empty-text="No hay legajos para mostrar"
+          empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
-        <template v-slot:cell(acciones)="row">
+        <template v-slot:cell(condicion)="row">
+            <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+            <b-badge v-else variant="secondary">Inactivo</b-badge>
+          </template>
+          <template v-slot:cell(acciones)="row">
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
@@ -105,42 +109,7 @@
               <b-icon icon="check"></b-icon>
             </b-button>
           </template>
-          <!--<template v-slot:cell(condicion)="row">
-            <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
-            <b-badge v-else variant="secondary">Inactivo</b-badge>
-          </template>
-          <template v-slot:cell(estado)="row">
-            <b-badge v-if="row.item.estado" variant="success">Activo</b-badge>
-            <b-badge v-else variant="secondary">Inactivo</b-badge>
-          </template>-->
-          <!--<template v-slot:cell(acciones)="row">
-            <inertia-link
-              v-if="!row.item.deleted_at"
-              class="btn btn-primary btn-sm"
-              :href="route('escalafon.legajo.show', row.item.id)"
-            >
-              <b-icon icon="eye"></b-icon>
-            </inertia-link>
-            <b-button
-              v-if="!row.item.deleted_at"
-              variant="danger"
-              size="sm"
-              title="Eliminar"
-              @click="eliminar(row.item)"
-            >
-              <b-icon icon="trash"></b-icon>
-            </b-button>
-            <b-button
-              v-else
-              variant="success"
-              size="sm"
-              title="Restaurar"
-              @click="restaurar(row.item)"
-            >
-              <b-icon icon="check"></b-icon>
-            </b-button>
-          </template>-->
-        </b-table>
+         </b-table>
         <b-row>
           <b-col offset-md="8" md="4" class="my-1">
             <b-pagination
@@ -157,6 +126,7 @@
     </div>
   </admin-layout>
 </template>
+
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
@@ -251,15 +221,15 @@ export default {
           class: "text-center",
           sortable: true,
         },
-        // { key: "estado", label: "Estado", class: "text-center", sortable: true },
-        { key: "acciones", label: "Acciones", class: "text-center", sortable: true },
+        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
       totalRows: 1,
       currentPage: 1,
       perPage: 15,
       pageOptions: [30, 50, 100],
-      sortBy: "id",
+      sortBy: null,
       sortDesc: false,
       sortDirection: "asc",
       filter: null,
@@ -270,29 +240,29 @@ export default {
       this.$refs.tbl_personas.refresh();
     },
     myProvider(ctx) {
+
       let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage;
 
       if (ctx.filter !== "" && ctx.filter !== null) {
-          params += "&filter=" + ctx.filter;
+        params += "&filter=" + ctx.filter;
       }
 
-       if (ctx.sortBy !== "" && ctx.sortBy !== null) {
-          params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
+      if (ctx.sortBy !== "" && ctx.sortBy !== null) {
+        params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
       const promise = axios.get(`escalafon/legajos${params}`);
 
-      return promise.then(response => {
-          const legajo = response.data.data;
-          this.totalRows = response.data.total;
-          
-          return legajo || [];
+      return promise.then((response) => {
+        const legajos = response.data.data;
+        this.totalRows = response.data.total;
+        return legajos || [];
       });
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer eliminar este Tipo de Convenio?", {
-          title: "Eliminar Tipo de Convenio",
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
+          title: "Desactivar Legajo",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -300,15 +270,15 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("convenio.tiposconvenios.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
             this.refreshTable();
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Tipo de Convenio?", {
-          title: "Restaurar Tipo de Convenio",
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+          title: "Restaurar Legajo",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -316,7 +286,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("convenio.tiposconvenios.restore", [item.id]));
+            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
             this.refreshTable();
           }
         });

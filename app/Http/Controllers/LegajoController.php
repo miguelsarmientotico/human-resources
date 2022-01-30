@@ -14,15 +14,17 @@ class LegajoController extends Controller
             return Inertia::render('Escalafon/ListarLegajo');
         }
         
-        $query = Legajo::where('codigo', 'like', '%' . $request->filter . '%')
-            ->orderBy('codigo','ASC');
+        $query = Legajo::where('codigo', 'ilike', '%' . $request->filter . '%');
         
         $sortby = $request->sortby;
 
         if ($sortby && !empty($sortby)) {                        
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
-        }     
+        }
+        else {
+            $query = $query->withTrashed();
+        }
 
         return $query->paginate($request->size);
     }
@@ -33,11 +35,24 @@ class LegajoController extends Controller
 
     public function update(Request $request, Legajo $legajo)
     {
+        // dd($request);
         $input = $request->validate([
             'codigo' => 'required',
         ]);
 
         $legajo->codigo = $request->codigo;
+        $legajo->primer_nombre = $request->primer_nombre;
+        $legajo->segundo_nombre = $request->segundo_nombre;
+        $legajo->primer_apellido = $request->primer_apellido;
+        $legajo->segundo_apellido = $request->segundo_apellido;
+        $legajo->nacionalidad = $request->nacionalidad;
+        $legajo->sexo = $request->sexo;
+        $legajo->correo_insitucional = $request->correo_insitucional;
+        $legajo->correo_personal = $request->correo_personal;
+        $legajo->telefono = $request->telefono;
+        $legajo->celular = $request->celular;
+        $legajo->estado_civil = $request->estado_civil;
+        $legajo->edad = $request->edad;
 
         if ($legajo->update()) {
             $result = ['successMessage' => 'Actualizado con éxito'];
@@ -53,6 +68,7 @@ class LegajoController extends Controller
         $legajo = null;
         return Inertia::render('Escalafon/NuevoLegajo', compact('legajo'));
     }
+
     public function store(Request $request)
     {
         $input = $request->validate([
@@ -94,6 +110,17 @@ class LegajoController extends Controller
 
         return redirect()->route('escalafon.legajos.index')->with($result);
     }
+
+    public function destroy(Legajo $legajo){
+        if ($legajo->delete()) {
+            $result = ['successMessage' => 'Legajo eliminado con éxito'];
+        } else {
+            $result = ['errorMessage' => 'No se pudo eliminar el Legajo'];
+        }
+
+        return redirect()->back()->with($result);
+    }
+
     public function restore($id)
     {
         try {
@@ -105,15 +132,6 @@ class LegajoController extends Controller
             $result = ['errorMessage' => 'No se pudo restaurar el Legajo'];
             \Log::warning('LegajoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
         }        
-        return redirect()->back()->with($result);
-    }
-    public function destroy(Legajo $Legajo){
-        if ($Legajo->delete()) {
-            $result = ['successMessage' => 'Legajo eliminado con éxito'];
-        } else {
-            $result = ['errorMessage' => 'No se pudo eliminar el Legajo'];
-        }
-
         return redirect()->back()->with($result);
     }
 }

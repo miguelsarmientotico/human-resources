@@ -32369,36 +32369,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.legajo.index",
@@ -32477,19 +32447,22 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         label: "EDAD",
         "class": "text-center",
         sortable: true
-      }, // { key: "estado", label: "Estado", class: "text-center", sortable: true },
-      {
-        key: "acciones",
-        label: "Acciones",
+      }, {
+        key: "condicion",
+        label: "Condicion",
         "class": "text-center",
         sortable: true
+      }, {
+        key: "acciones",
+        label: "Acciones",
+        "class": "text-center"
       }],
       index: 1,
       totalRows: 1,
       currentPage: 1,
       perPage: 15,
       pageOptions: [30, 50, 100],
-      sortBy: "id",
+      sortBy: null,
       sortDesc: false,
       sortDirection: "asc",
       filter: null
@@ -32514,23 +32487,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
       var promise = axios.get("escalafon/legajos".concat(params));
       return promise.then(function (response) {
-        var legajo = response.data.data;
+        var legajos = response.data.data;
         _this.totalRows = response.data.total;
-        return legajo || [];
+        return legajos || [];
       });
     },
     eliminar: function eliminar(item) {
       var _this2 = this;
 
-      this.$bvModal.msgBoxConfirm("¿Esta seguro de querer eliminar este Tipo de Convenio?", {
-        title: "Eliminar Tipo de Convenio",
+      this.$bvModal.msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
+        title: "Desactivar Legajo",
         okVariant: "danger",
         okTitle: "SI",
         cancelTitle: "NO",
         centered: true
       }).then(function (value) {
         if (value) {
-          _this2.$inertia["delete"](route("convenio.tiposconvenios.destroy", [item.id]));
+          _this2.$inertia["delete"](route("escalafon.legajos.destroy", [item.id]));
 
           _this2.refreshTable();
         }
@@ -32544,15 +32517,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                _this3.$bvModal.msgBoxConfirm("¿Esta seguro de querer restaurar este Tipo de Convenio?", {
-                  title: "Restaurar Tipo de Convenio",
+                _this3.$bvModal.msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+                  title: "Restaurar Legajo",
                   okVariant: "primary",
                   okTitle: "SI",
                   cancelTitle: "NO",
                   centered: true
                 }).then(function (value) {
                   if (value) {
-                    _this3.$inertia.post(route("convenio.tiposconvenios.restore", [item.id]));
+                    _this3.$inertia.post(route("escalafon.legajos.restore", [item.id]));
 
                     _this3.refreshTable();
                   }
@@ -32852,8 +32825,8 @@ __webpack_require__.r(__webpack_exports__);
       this.$inertia.post(route("escalafon.legajos.store"), this.legajoForm);
     },
     actualizar: function actualizar() {
-      debugger;
-      console.log("this.legajoForm:", this.legajoForm);
+      // debugger;
+      // console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     }
   }
@@ -241116,29 +241089,29 @@ var render = function() {
               "current-page": _vm.currentPage,
               "per-page": _vm.perPage,
               filter: _vm.filter,
-              "sort-by": _vm.sortBy,
-              "sort-desc": _vm.sortDesc,
+              "sort-by:sync": _vm.sortBy,
+              "sort-desc:sync": _vm.sortDesc,
               "sort-direction": _vm.sortDirection,
-              "empty-text": "No existe legajos para mostrar",
+              "empty-text": "No hay legajos para mostrar",
               "empty-filtered-text":
-                "No existe legajos que coincidan con su búsqueda."
+                "No hay legajos que coincidan con su búsqueda."
             },
-            on: {
-              "update:sortBy": function($event) {
-                _vm.sortBy = $event
-              },
-              "update:sort-by": function($event) {
-                _vm.sortBy = $event
-              },
-              "update:sortDesc": function($event) {
-                _vm.sortDesc = $event
-              },
-              "update:sort-desc": function($event) {
-                _vm.sortDesc = $event
-              },
-              filtered: _vm.onFiltered
-            },
+            on: { filtered: _vm.onFiltered },
             scopedSlots: _vm._u([
+              {
+                key: "cell(condicion)",
+                fn: function(row) {
+                  return [
+                    !row.item.deleted_at
+                      ? _c("b-badge", { attrs: { variant: "success" } }, [
+                          _vm._v("Activo")
+                        ])
+                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
+                          _vm._v("Inactivo")
+                        ])
+                  ]
+                }
+              },
               {
                 key: "cell(acciones)",
                 fn: function(row) {
