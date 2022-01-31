@@ -8,7 +8,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^7.3",
+        "php": "^7.3|^8.0",
         "barryvdh/laravel-dompdf": "^0.9.0",
         "claviska/simpleimage": "^3.6",
         "fideloper/proxy": "^4.2",
@@ -22,6 +22,7 @@
         "laravel/tinker": "^2.0",
         "maatwebsite/excel": "^3.1",
         "mauricesvay/php-facedetection": "^0.1.0",
+        "predis/predis": "^1.1",
         "sentry/sentry-laravel": "^2.10",
         "spatie/laravel-permission": "^5.1",
         "tightenco/ziggy": "^1.0"

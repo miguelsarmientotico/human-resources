@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="account-pages my-4 pt-sm-4">
+    <div class="my-4 account-pages pt-sm-4">
       <div class="container">
         <div class="row">
           <div class="col-lg-12">
@@ -25,8 +25,8 @@
         <div class="row align-items-center justify-content-center">
           <div class="col-md-8 col-lg-6 col-xl-5">
             <div class="card">
-              <div class="card-body p-3">
-                <div class="text-center mt-2">
+              <div class="p-3 card-body">
+                <div class="mt-2 text-center">
                   <h5 class="text-primary">Bienvenid@!</h5>
                   <p class="text-muted">
                     Inicie sesión para ingresar a SISTEMA DE ADMISION.
