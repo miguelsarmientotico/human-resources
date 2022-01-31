@@ -3,10 +3,11 @@
     <div class="card">
       <div class="card-body">
         <b-form>
-            <b-container>
+            <b-container fluid>
+              <b-alert show variant="secondary">
                 <b-row>
                     <b-col>
-                        <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
+                        <b-form-group id="input-group-2" label="Codigo del Personal:" label-for="input-2">
                             <b-form-input
                             id="input-2"
                             v-model="legajoForm.codigo"
@@ -19,7 +20,19 @@
                             </div>
                         </b-form-group> 
                     </b-col>
+                    <!-- <b-col>
+                      123
+                    </b-col>
+                    <b-col>
+                      123
+                    </b-col>                    
+                    <b-col>
+                      123
+                    </b-col> -->
                 </b-row>
+              </b-alert>
+              <b-alert show variant="secondary">
+                <h6 class="alert-heading">Información Personal</h6>
                 <b-row>
                     <b-col>
                         <b-form-group id="input-group-3" label="Primer Nombre:" label-for="input-2">
@@ -50,22 +63,6 @@
                         </b-form-group>
                     </b-col>
                     <b-col>
-                        <b-form-group id="input-group-5" label="Telefono:" label-for="input-2">
-                            <b-form-input
-                            id="input-2"
-                            v-model="legajoForm.telefono"
-                            placeholder="Ingrese telefono"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
-                            <div v-if="$page.props.errors.telefono" class="text-danger">
-                            {{ $page.props.errors.telefono }}
-                            </div>
-                        </b-form-group>
-                    </b-col>
-                </b-row>
-                <b-row>
-                    <b-col>
                         <b-form-group id="input-group-6" label="Primer Apellido:" label-for="input-2">
                             <b-form-input
                             id="input-2"
@@ -80,7 +77,7 @@
                         </b-form-group>
                     </b-col>
                     <b-col>
-                        <b-form-group id="input-group-7" label="Segundo Apellido:" label-for="input-2">
+                      <b-form-group id="input-group-7" label="Segundo Apellido:" label-for="input-2">
                             <b-form-input
                             id="input-2"
                             v-model="legajoForm.segundo_apellido"
@@ -90,6 +87,25 @@
                             ></b-form-input>
                             <div v-if="$page.props.errors.segundo_apellido" class="text-danger">
                             {{ $page.props.errors.segundo_apellido }}
+                            </div>
+                        </b-form-group>
+                    </b-col>
+                </b-row>
+              </b-alert>
+              <b-alert show variant="secondary">
+                <h6 class="alert-heading">Contacto</h6>
+                <b-row>
+                    <b-col>
+                        <b-form-group id="input-group-5" label="Telefono:" label-for="input-2">
+                            <b-form-input
+                            id="input-2"
+                            v-model="legajoForm.telefono"
+                            placeholder="Ingrese telefono"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.telefono" class="text-danger">
+                            {{ $page.props.errors.telefono }}
                             </div>
                         </b-form-group>
                     </b-col>
@@ -104,22 +120,6 @@
                             ></b-form-input>
                             <div v-if="$page.props.errors.celular" class="text-danger">
                             {{ $page.props.errors.celular }}
-                            </div>
-                        </b-form-group>
-                    </b-col>
-                </b-row>
-                <b-row>
-                    <b-col>
-                        <b-form-group id="input-group-9" label="Sexo:" label-for="input-2">
-                            <b-form-input
-                            id="input-2"
-                            v-model="legajoForm.sexo"
-                            placeholder="Ingrese sexo"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
-                            <div v-if="$page.props.errors.sexo" class="text-danger">
-                            {{ $page.props.errors.sexo }}
                             </div>
                         </b-form-group>
                     </b-col>
@@ -152,7 +152,24 @@
                         </b-form-group>
                     </b-col>
                 </b-row>
+              </b-alert>
+              <b-alert show variant="secondary">
+                <h6 class="alert-heading">Datos del Personal</h6>
                 <b-row>
+                    <b-col>
+                        <b-form-group id="input-group-9" label="Sexo:" label-for="input-2">
+                            <b-form-input
+                            id="input-2"
+                            v-model="legajoForm.sexo"
+                            placeholder="Ingrese sexo"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.sexo" class="text-danger">
+                            {{ $page.props.errors.sexo }}
+                            </div>
+                        </b-form-group>
+                    </b-col>
                     <b-col>
                         <b-form-group id="input-group-12" label="Nacionalidad:" label-for="input-2">
                             <b-form-input
@@ -182,7 +199,7 @@
                         </b-form-group>
                     </b-col>
                     <b-col>
-                        <b-form-group id="input-group-14" label="Edad:" label-for="input-2">
+                      <b-form-group id="input-group-14" label="Edad:" label-for="input-2">
                             <b-form-input
                             id="input-2"
                             v-model="legajoForm.edad"
@@ -196,10 +213,12 @@
                         </b-form-group>
                     </b-col>
                 </b-row>
+              </b-alert>
                 <b-row>
-                  <b-col>
+                  <b-col cols="5">
                   </b-col>
                   <b-col>
+                    <b-button variant="danger"  @click="cancelar">Cancelar</b-button>
                     <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
                       Registrar
                     </b-button>
@@ -271,6 +290,9 @@ export default {
       // console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     },
+    cancelar() {
+      this.$inertia.get(route("escalafon.legajos.index"));
+    }
   },
 };
 </script>

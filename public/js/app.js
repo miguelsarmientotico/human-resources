@@ -32785,6 +32785,25 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.legajos.show",
@@ -32828,225 +32847,9 @@ __webpack_require__.r(__webpack_exports__);
       // debugger;
       // console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=script&lang=js&":
-/*!***********************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=script&lang=js& ***!
-  \***********************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/Components/Graficos/config */ "./resources/js/Components/Graficos/config.js");
-/* harmony import */ var _Components_Graficos_LineChart_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Components/Graficos/LineChart.js */ "./resources/js/Components/Graficos/LineChart.js");
-/* harmony import */ var _Components_Graficos_BarChart_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Components/Graficos/BarChart.js */ "./resources/js/Components/Graficos/BarChart.js");
-/* harmony import */ var _Components_Graficos_Doughnut_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Components/Graficos/Doughnut.js */ "./resources/js/Components/Graficos/Doughnut.js");
-/* harmony import */ var _Components_Graficos_Pie_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Components/Graficos/Pie.js */ "./resources/js/Components/Graficos/Pie.js");
-/* harmony import */ var _Components_Graficos_HorizontalBar_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Components/Graficos/HorizontalBar.js */ "./resources/js/Components/Graficos/HorizontalBar.js");
-/* harmony import */ var _Layouts_AdminLayout__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/Layouts/AdminLayout */ "./resources/js/Layouts/AdminLayout.vue");
-//
-//
-//
-//
-//
-//
-//
-
-
-
-
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
-  name: "admin.dashboard",
-  props: ["modalidades_activas", "inscritos_escuela_dataset", "inscritos_escuela_labels", "atenciones_estado_dataset", "atenciones_estado_labels", "inscritos_estado_dataset", "inscritos_estado_labels", "inscritos_tipo_colegio_dataset", "inscritos_tipo_colegio_labels", "inscripciones_submodalidades_dataset", "inscripciones_submodalidades_labels", "inscripciones_area_dataset", "inscripciones_area_labels", "inscritos_suficiencia_labels", "inscritos_suficiencia_dataset"],
-  components: {
-    AdminLayout: _Layouts_AdminLayout__WEBPACK_IMPORTED_MODULE_6__["default"],
-    LineChart: _Components_Graficos_LineChart_js__WEBPACK_IMPORTED_MODULE_1__["default"],
-    BarChart: _Components_Graficos_BarChart_js__WEBPACK_IMPORTED_MODULE_2__["default"],
-    Doughnut: _Components_Graficos_Doughnut_js__WEBPACK_IMPORTED_MODULE_3__["default"],
-    Pie: _Components_Graficos_Pie_js__WEBPACK_IMPORTED_MODULE_4__["default"],
-    HorizontalBar: _Components_Graficos_HorizontalBar_js__WEBPACK_IMPORTED_MODULE_5__["default"]
-  },
-  data: function data() {
-    return {
-      renderKey: 1,
-      modalidad: null,
-      bigLineChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.blueChartOptions
-      },
-      bigLineChartS: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.blueChartOptions
-      },
-      redBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      },
-      blueBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      },
-      grayBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      },
-      blackBarChart: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      },
-      blackBarChart2: {
-        chartData: {
-          labels: [],
-          datasets: [{
-            label: "Cantidad",
-            data: []
-          }]
-        },
-        extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
-      }
-    };
-  },
-  mounted: function mounted() {
-    this.initredBarChart();
-    this.initBigChart();
-    this.initBigChartS();
-    this.initblueBarChart();
-    this.initgrayBarChart();
-    this.initblackBarChart();
-    this.initblackBarChart2();
-  },
-  created: function created() {
-    //console.log(this.modalidades_activas);
-    // console.log(this.inscritos_estado_dataset);
-    // console.log(this.inscritos_estado_labels);
-    this.modalidad = this.modalidades_activas.length > 0 ? this.modalidades_activas[0].id : null;
-  },
-  methods: {
-    updateBandejas: function updateBandejas() {
-      /*var url = new URL(location.href)
-      url.searchParams.set('option', '3')
-       var modifiedUrl = url.toString();
-      window.location.replace(modifiedUrl);
-      console.log(modifiedUrl)*/
-      this.renderKey++;
     },
-    initBigChart: function initBigChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscritos_escuela_dataset
-        }],
-        labels: this.inscritos_escuela_labels
-      };
-      this.bigLineChart.chartData = chartData;
-    },
-    initBigChartS: function initBigChartS() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscritos_suficiencia_dataset
-        }],
-        labels: this.inscritos_suficiencia_labels
-      };
-      this.bigLineChartS.chartData = chartData; // console.log(this.inscritos_suficiencia_labels);
-      // console.log(this.inscritos_suficiencia_dataset);
-    },
-    initredBarChart: function initredBarChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.atenciones_estado_dataset
-        }],
-        labels: this.atenciones_estado_labels
-      };
-      this.redBarChart.chartData = chartData;
-    },
-    initblueBarChart: function initblueBarChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscritos_tipo_colegio_dataset
-        }],
-        labels: this.inscritos_tipo_colegio_labels
-      };
-      this.blueBarChart.chartData = chartData;
-    },
-    initgrayBarChart: function initgrayBarChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscripciones_submodalidades_dataset
-        }],
-        labels: this.inscripciones_submodalidades_labels
-      };
-      this.grayBarChart.chartData = chartData;
-    },
-    initblackBarChart: function initblackBarChart() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscripciones_area_dataset
-        }],
-        labels: this.inscripciones_area_labels
-      };
-      this.blackBarChart.chartData = chartData;
-    },
-    initblackBarChart2: function initblackBarChart2() {
-      var chartData = {
-        datasets: [{
-          label: "Cantidad",
-          data: this.inscritos_estado_dataset
-        }],
-        labels: this.inscritos_estado_labels
-      };
-      this.blackBarChart2.chartData = chartData;
+    cancelar: function cancelar() {
+      this.$inertia.get(route("escalafon.legajos.index"));
     }
   }
 });
@@ -188288,45 +188091,6 @@ component.options.__file = "resources/js/Pages/Escalafon/NuevoLegajo.vue"
 
 /***/ }),
 
-/***/ "./resources/js/Pages/Escalafon/Unavailable.vue":
-/*!******************************************************!*\
-  !*** ./resources/js/Pages/Escalafon/Unavailable.vue ***!
-  \******************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _Unavailable_vue_vue_type_template_id_194adf6c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Unavailable.vue?vue&type=template&id=194adf6c& */ "./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=template&id=194adf6c&");
-/* harmony import */ var _Unavailable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Unavailable.vue?vue&type=script&lang=js& */ "./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=script&lang=js&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-;
-var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _Unavailable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Unavailable_vue_vue_type_template_id_194adf6c___WEBPACK_IMPORTED_MODULE_0__.render,
-  _Unavailable_vue_vue_type_template_id_194adf6c___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "resources/js/Pages/Escalafon/Unavailable.vue"
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
-
-/***/ }),
-
 /***/ "./resources/js/Pages/Modalidades/index.vue":
 /*!**************************************************!*\
   !*** ./resources/js/Pages/Modalidades/index.vue ***!
@@ -192337,22 +192101,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=script&lang=js&":
-/*!*******************************************************************************!*\
-  !*** ./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=script&lang=js& ***!
-  \*******************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Unavailable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Unavailable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=script&lang=js&");
- /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Unavailable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
 /***/ "./resources/js/Pages/Modalidades/index.vue?vue&type=script&lang=js&":
 /*!***************************************************************************!*\
   !*** ./resources/js/Pages/Modalidades/index.vue?vue&type=script&lang=js& ***!
@@ -195748,23 +195496,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NuevoLegajo_vue_vue_type_template_id_2d3c8dcb___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
 /* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NuevoLegajo_vue_vue_type_template_id_2d3c8dcb___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./NuevoLegajo.vue?vue&type=template&id=2d3c8dcb& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Escalafon/NuevoLegajo.vue?vue&type=template&id=2d3c8dcb&");
-
-
-/***/ }),
-
-/***/ "./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=template&id=194adf6c&":
-/*!*************************************************************************************!*\
-  !*** ./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=template&id=194adf6c& ***!
-  \*************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Unavailable_vue_vue_type_template_id_194adf6c___WEBPACK_IMPORTED_MODULE_0__.render),
-/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Unavailable_vue_vue_type_template_id_194adf6c___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
-/* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Unavailable_vue_vue_type_template_id_194adf6c___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Unavailable.vue?vue&type=template&id=194adf6c& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=template&id=194adf6c&");
 
 
 /***/ }),
@@ -241243,48 +240974,771 @@ var render = function() {
             [
               _c(
                 "b-container",
+                { attrs: { fluid: "" } },
                 [
                   _c(
-                    "b-row",
+                    "b-alert",
+                    { attrs: { show: "", variant: "secondary" } },
                     [
                       _c(
-                        "b-col",
+                        "b-row",
                         [
                           _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-2",
-                                label: "Codigo:",
-                                "label-for": "input-2"
-                              }
-                            },
+                            "b-col",
                             [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese código",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-2",
+                                    label: "Codigo del Personal:",
+                                    "label-for": "input-2"
+                                  }
                                 },
-                                model: {
-                                  value: _vm.legajoForm.codigo,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.legajoForm, "codigo", $$v)
-                                  },
-                                  expression: "legajoForm.codigo"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.codigo
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.codigo) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese código",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.codigo,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.legajoForm, "codigo", $$v)
+                                      },
+                                      expression: "legajoForm.codigo"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.codigo
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors.codigo
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "b-alert",
+                    { attrs: { show: "", variant: "secondary" } },
+                    [
+                      _c("h6", { staticClass: "alert-heading" }, [
+                        _vm._v("Información Personal")
+                      ]),
+                      _vm._v(" "),
+                      _c(
+                        "b-row",
+                        [
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-3",
+                                    label: "Primer Nombre:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese primer nombre",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.primer_nombre,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.legajoForm,
+                                          "primer_nombre",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "legajoForm.primer_nombre"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.primer_nombre
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors
+                                                  .primer_nombre
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-4",
+                                    label: "Segundo Nombre:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese segundo nombre",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.segundo_nombre,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.legajoForm,
+                                          "segundo_nombre",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "legajoForm.segundo_nombre"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.segundo_nombre
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors
+                                                  .segundo_nombre
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-6",
+                                    label: "Primer Apellido:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese primer apellido",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.primer_apellido,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.legajoForm,
+                                          "primer_apellido",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "legajoForm.primer_apellido"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.primer_apellido
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors
+                                                  .primer_apellido
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-7",
+                                    label: "Segundo Apellido:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese segundo apellido",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.segundo_apellido,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.legajoForm,
+                                          "segundo_apellido",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "legajoForm.segundo_apellido"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.segundo_apellido
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors
+                                                  .segundo_apellido
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "b-alert",
+                    { attrs: { show: "", variant: "secondary" } },
+                    [
+                      _c("h6", { staticClass: "alert-heading" }, [
+                        _vm._v("Contacto")
+                      ]),
+                      _vm._v(" "),
+                      _c(
+                        "b-row",
+                        [
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-5",
+                                    label: "Telefono:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese telefono",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.telefono,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.legajoForm,
+                                          "telefono",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "legajoForm.telefono"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.telefono
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors.telefono
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-8",
+                                    label: "Celular:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese celular",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.celular,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.legajoForm, "celular", $$v)
+                                      },
+                                      expression: "legajoForm.celular"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.celular
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors.celular
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-10",
+                                    label: "Correo Institucional:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder:
+                                        "Ingrese correo institucional",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.correo_insitucional,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.legajoForm,
+                                          "correo_insitucional",
+                                          $$v
+                                        )
+                                      },
+                                      expression:
+                                        "legajoForm.correo_insitucional"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.correo_insitucional
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors
+                                                  .correo_insitucional
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-11",
+                                    label: "Correo Personal:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese correo personal",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.correo_personal,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.legajoForm,
+                                          "correo_personal",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "legajoForm.correo_personal"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.correo_personal
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors
+                                                  .correo_personal
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "b-alert",
+                    { attrs: { show: "", variant: "secondary" } },
+                    [
+                      _c("h6", { staticClass: "alert-heading" }, [
+                        _vm._v("Datos del Personal")
+                      ]),
+                      _vm._v(" "),
+                      _c(
+                        "b-row",
+                        [
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-9",
+                                    label: "Sexo:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese sexo",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.sexo,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.legajoForm, "sexo", $$v)
+                                      },
+                                      expression: "legajoForm.sexo"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.sexo
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors.sexo
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-12",
+                                    label: "Nacionalidad:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese nacionalidad",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.nacionalidad,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.legajoForm,
+                                          "nacionalidad",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "legajoForm.nacionalidad"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.nacionalidad
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors
+                                                  .nacionalidad
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-13",
+                                    label: "Estado Civil:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese estado civil",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.estado_civil,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.legajoForm,
+                                          "estado_civil",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "legajoForm.estado_civil"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.estado_civil
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors
+                                                  .estado_civil
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "b-col",
+                            [
+                              _c(
+                                "b-form-group",
+                                {
+                                  attrs: {
+                                    id: "input-group-14",
+                                    label: "Edad:",
+                                    "label-for": "input-2"
+                                  }
+                                },
+                                [
+                                  _c("b-form-input", {
+                                    attrs: {
+                                      id: "input-2",
+                                      placeholder: "Ingrese edad",
+                                      autocomplete: "off",
+                                      readonly: _vm.accion == "Mostrar"
+                                    },
+                                    model: {
+                                      value: _vm.legajoForm.edad,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.legajoForm, "edad", $$v)
+                                      },
+                                      expression: "legajoForm.edad"
+                                    }
+                                  }),
+                                  _vm._v(" "),
+                                  _vm.$page.props.errors.edad
+                                    ? _c(
+                                        "div",
+                                        { staticClass: "text-danger" },
+                                        [
+                                          _vm._v(
+                                            "\n                          " +
+                                              _vm._s(
+                                                _vm.$page.props.errors.edad
+                                              ) +
+                                              "\n                          "
+                                          )
+                                        ]
+                                      )
+                                    : _vm._e()
+                                ],
+                                1
+                              )
                             ],
                             1
                           )
@@ -241298,627 +241752,20 @@ var render = function() {
                   _c(
                     "b-row",
                     [
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-3",
-                                label: "Primer Nombre:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese primer nombre",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.primer_nombre,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "primer_nombre",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.primer_nombre"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.primer_nombre
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.primer_nombre
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
+                      _c("b-col", { attrs: { cols: "5" } }),
                       _vm._v(" "),
                       _c(
                         "b-col",
                         [
                           _c(
-                            "b-form-group",
+                            "b-button",
                             {
-                              attrs: {
-                                id: "input-group-4",
-                                label: "Segundo Nombre:",
-                                "label-for": "input-2"
-                              }
+                              attrs: { variant: "danger" },
+                              on: { click: _vm.cancelar }
                             },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese segundo nombre",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.segundo_nombre,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "segundo_nombre",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.segundo_nombre"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.segundo_nombre
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.segundo_nombre
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-5",
-                                label: "Telefono:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese telefono",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.telefono,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.legajoForm, "telefono", $$v)
-                                  },
-                                  expression: "legajoForm.telefono"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.telefono
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.telefono
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-row",
-                    [
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-6",
-                                label: "Primer Apellido:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese primer apellido",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.primer_apellido,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "primer_apellido",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.primer_apellido"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.primer_apellido
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.primer_apellido
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-7",
-                                label: "Segundo Apellido:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese segundo apellido",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.segundo_apellido,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "segundo_apellido",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.segundo_apellido"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.segundo_apellido
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors
-                                            .segundo_apellido
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-8",
-                                label: "Celular:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese celular",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.celular,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.legajoForm, "celular", $$v)
-                                  },
-                                  expression: "legajoForm.celular"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.celular
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.celular) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-row",
-                    [
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-9",
-                                label: "Sexo:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese sexo",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.sexo,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.legajoForm, "sexo", $$v)
-                                  },
-                                  expression: "legajoForm.sexo"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.sexo
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.sexo) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-10",
-                                label: "Correo Institucional:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese correo institucional",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.correo_insitucional,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "correo_insitucional",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.correo_insitucional"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.correo_insitucional
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors
-                                            .correo_insitucional
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-11",
-                                label: "Correo Personal:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese correo personal",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.correo_personal,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "correo_personal",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.correo_personal"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.correo_personal
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.correo_personal
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-row",
-                    [
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-12",
-                                label: "Nacionalidad:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese nacionalidad",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.nacionalidad,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "nacionalidad",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.nacionalidad"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.nacionalidad
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.nacionalidad
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-13",
-                                label: "Estado Civil:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese estado civil",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.estado_civil,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "estado_civil",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.estado_civil"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.estado_civil
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.estado_civil
-                                        ) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-14",
-                                label: "Edad:",
-                                "label-for": "input-2"
-                              }
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese edad",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar"
-                                },
-                                model: {
-                                  value: _vm.legajoForm.edad,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.legajoForm, "edad", $$v)
-                                  },
-                                  expression: "legajoForm.edad"
-                                }
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.edad
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.edad) +
-                                        "\n                          "
-                                    )
-                                  ])
-                                : _vm._e()
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-row",
-                    [
-                      _c("b-col"),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
+                            [_vm._v("Cancelar")]
+                          ),
+                          _vm._v(" "),
                           _vm.accion == "Crear"
                             ? _c(
                                 "b-button",
@@ -241977,33 +241824,6 @@ var render = function() {
         1
       )
     ])
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=template&id=194adf6c&":
-/*!****************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Escalafon/Unavailable.vue?vue&type=template&id=194adf6c& ***!
-  \****************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", { staticStyle: { "background-color": "white" } }, [
-    _c("h1", [_vm._v(" Sección no disponible.")])
   ])
 }
 var staticRenderFns = []
@@ -283160,8 +282980,6 @@ var map = {
 	"./Escalafon/ListarLegajo.vue": "./resources/js/Pages/Escalafon/ListarLegajo.vue",
 	"./Escalafon/NuevoLegajo": "./resources/js/Pages/Escalafon/NuevoLegajo.vue",
 	"./Escalafon/NuevoLegajo.vue": "./resources/js/Pages/Escalafon/NuevoLegajo.vue",
-	"./Escalafon/Unavailable": "./resources/js/Pages/Escalafon/Unavailable.vue",
-	"./Escalafon/Unavailable.vue": "./resources/js/Pages/Escalafon/Unavailable.vue",
 	"./Modalidades": "./resources/js/Pages/Modalidades/index.vue",
 	"./Modalidades/": "./resources/js/Pages/Modalidades/index.vue",
 	"./Modalidades/index": "./resources/js/Pages/Modalidades/index.vue",

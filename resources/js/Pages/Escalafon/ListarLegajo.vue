@@ -78,9 +78,9 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
-        <template v-slot:cell(condicion)="row">
-            <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
-            <b-badge v-else variant="secondary">Inactivo</b-badge>
+          <template v-slot:cell(condicion)="row">
+              <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+              <b-badge v-else variant="secondary">Inactivo</b-badge>
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
