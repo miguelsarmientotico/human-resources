@@ -21,3 +21,4 @@ Dockerfile.dev
 index.php
 Dockerfile.dev
 modelos.sh
+/public/js/app.js
