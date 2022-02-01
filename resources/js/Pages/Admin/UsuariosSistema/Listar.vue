@@ -2,14 +2,14 @@
   <admin-layout>
     <div class="card">
       <div class="card-header">
-        <ol class="breadcrumb float-left">
+        <ol class="float-left breadcrumb">
           <li class="breadcrumb-item">
             <inertia-link :href="`${app_url}/admin/usuarios`">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item active">Lista de Tipos de Usuarios</li>
         </ol>
         <inertia-link
-          class="btn btn-success float-right"
+          class="float-right btn btn-success"
           :href="route('admin.usuarios.nuevo')"
         >
           Nuevo
@@ -197,12 +197,12 @@ export default {
       }
 
       const promise = axios.get(`admin/usuarios${params}`);
+      console.log(promise);
 
       return promise.then((response) => {
-        console.log(response);
         const usuario = response.data.data;
         this.totalRows = response.data.total;
-
+        console.log("usuario",usuario);
         return usuario; 
       });
     },

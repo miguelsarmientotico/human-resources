@@ -30,6 +30,11 @@
 
         gtag('config', 'UA-208891491-1');
         </script>
+        <!-- <style>
+            body {
+                background-image: url("https://cloud.istyles.com/images/Skins/DESIGN/500/DESIGN-SS-RED.jpg");
+            }
+        </style> -->
     </head>
     <body class="font-sans antialiased">
         @inertia

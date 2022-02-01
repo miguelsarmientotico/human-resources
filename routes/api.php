@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UbigeoController;
+//use App\Http\Controllers\UbigeoController;
 use App\Http\Controllers\ColegioController;
 use App\Http\Controllers\EscuelaController;
 use App\Http\Controllers\EspecialidadController;
@@ -32,12 +32,12 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
+/*Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
     Route::get('/paises', [UbigeoController::class, 'getPaises'])->name('paises');
     Route::get('/departamentos', [UbigeoController::class, 'getDepartamentos'])->name('departamentos');
     Route::get('/{dpto}/provincias', [UbigeoController::class, 'getProvincias'])->name('provincias');
     Route::get('/{prov}/distritos', [UbigeoController::class, 'getDistritos'])->name('distritos');
-});
+});*/
 
 Route::name('colegios.')->prefix('colegios')->group(function () {
     Route::get('/in/{ubigeo_id}', [ColegioController::class, 'getByUbigeo']);

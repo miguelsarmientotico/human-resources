@@ -18,43 +18,22 @@ class LoginWithGoogleController extends Controller
 
     public function handleGoogleCallback()
     {
-        try {             
-            // $operador = \DB::table('operadores')
-            // ->join('users','users.id','=','operadores.id')
-            // ->where('users.email', $user->email)->first();     
-    
-            
-            // if (!$operador) { // si no es personal de grados
-            //     \Session::flash('errorLoginMessage', "Lo sentimos, esta aplicación es solo para personal registrado en el Sistema de Admisión");
-            //     return redirect()->to('acceso-admin');
-            // }
-            
-            //$finduser = User::where('google_id', $user->id)->first();
+        try {
 
-            $user = Socialite::driver('google')->user();
-            
-            $finduser = User::where('google_id', $user->id)->first();
+            // stateless() es importante porque sino hay problemas con el state de socialite
+            $google_user = Socialite::driver('google')->stateless()->user();
+            $finduser = User::where('email', $google_user->email)->first();
+            \Log::info($finduser);
+            // Si existe en la tabla de usuarios, con el correo que se authentico en google
+            if ($finduser) {
+                if(!$finduser->google_id || !$finduser->profile_photo_url){
+                    $finduser->google_id = $google_user->id;
+                    $finduser->profile_photo_url = $google_user->getAvatar();
+                    $finduser->save();
+                }
 
-            if($finduser){
-                print_r("Entro");
                 Auth::login($finduser);
-                return redirect()->intended('admin/usuarios'); 
-                //return redirect('/home');
-            }
-            else {      
-                print_r($user->email);
-                print_r($user->id);
-                print_r("aqui de nuevo");
-                $updatedUser = User::updateOrCreate(
-                    ['email' => $user->email],
-                    [
-                        'google_id' => $user->id,
-					]
-                );
-                print_r("aqui saliendo");
-                Auth::login($updatedUser);
-      
-                return redirect()->intended('admin/usuarios'); 
+                return redirect()->intended('admin/dashboard');
             }
       
         } catch (Exception $e) {

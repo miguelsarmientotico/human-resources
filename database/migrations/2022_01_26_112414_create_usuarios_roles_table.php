@@ -15,6 +15,8 @@ class CreateUsuariosRolesTable extends Migration
     {
         Schema::create('usuarios_roles', function (Blueprint $table) {
             $table->id();
+            $table->string('usuarioId');
+            $table->string('permisoId');
             $table->timestamps();
         });
     }

@@ -4,10 +4,10 @@
   <div class="vertical-menu">
     <!-- LOGO -->
     <div class="navbar-brand-box">
-      <a href="#" class="mb-4 d-block auth-logo">
+      <a href="#" class="mt-3 d-block auth-logo">
         <img
           class="tw-object-contain tw-h-20 tw-w-full md:tw-object-scale-down"
-          src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/sisadmision/sisadmision_morado_transparente.png"
+          src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/recursoshumanos/recursoshumanos_dorado_negro_recorte"
           alt="sisadmision"
           height="40"
         />
@@ -18,12 +18,56 @@
       <div id="sidebar-menu">
         <ul class="metismenu list-unstyled" id="side-menu">
           <li class="menu-title">Menu</li>
-          <li :class="{ 'mm-active': path == 'dashboard' }">
+
+          <li v-for="(tab, index) in menu" :key="tab.name">
+            <inertia-link
+              :href="tab.path"
+              :class="{ 'mm-active': path == tab.name }"
+              v-if="!tab.children"
+            >
+              <i :class="tab.icon" style="color:white;"></i>
+              <span style="color:white;">{{ tab.name | capitalize }}</span>
+            </inertia-link>
+            <template v-else>
+              <a
+                href="javascript: void(0);"
+                class="has-arrow waves-effect"
+                style="color:white;"
+                @click="mostrarMenu(index)"
+                :class="{ 'mm-active': false }"
+              >
+                <i :class="tab.icon" style="color:white;"></i>
+                <span style="color:white;">{{ tab.name | capitalize }}</span>
+              </a>
+              <ul
+                class="sub-menu"
+                aria-expanded="false"
+                v-show="show_menus[index]"
+              >
+                <li
+                  v-for="subtab in tab.children"
+                  :key="subtab.name"
+                  :class="{ 'mm-active': path == subtab.name }"
+                >
+                  <inertia-link
+                    :href="subtab.path"
+                    style="color:white;"
+                    :class="{ active: path == subtab.name }"
+                  >
+                    {{ subtab.name | capitalize }}
+                  </inertia-link>
+                </li>
+              </ul>
+            </template>
+          </li>
+
+          <!--<li :class="{ 'mm-active': path == 'dashboard' }">
             <inertia-link
               :class="{ active: path == 'dashboard' }"
+              :href="route('admin.dashboard')"
             >
-              <i class="uil-home-alt"></i>
-              <span>Dashboard</span>
+              <i class="uil-home-alt" style="color:white;"></i>
+              <span style="color:white;">Dashboard</span>
             </inertia-link>
           </li>
           <li
@@ -51,6 +95,15 @@
               </li>
             </ul>
           </li>
+          <li :class="{ 'mm-active': path == 'legajos' }">
+            <inertia-link
+              :class="{ active: path == 'legajos' }"
+              :href="route('escalafon.legajos')"
+            >
+              <i class="uil-home-alt" style="color:white;"></i>
+              <span style="color:white;">Escalafón</span>
+            </inertia-link>
+          </li>-->
         </ul>
       </div>
     </div>
@@ -61,7 +114,7 @@ export default {
   data() {
     return {
       app_url: this.$root.app_url,
-      show_menus: [false, false, false, false, false, false, false, false, false, false, false, false, false],
+      show_menus: [false, false, false, false, false],
       show_sidebar: true,
     };
   },
@@ -78,152 +131,105 @@ export default {
           path: route("admin.dashboard"), // Si no tiene children debe tener rutas
         },
         {
-          name: "operaciones",
+          name: "administracion",
           children: [
             {
-              name: "validaciones",
-              path: route("operador.validaciones"),
+              name: "Usuarios ",
+              path: route("admin.usuarios"),
             },
             {
-              name: "busqueda",
-              path: route("operador.busqueda"),
-            },
-            {
-              name: "distribucion de atenciones",
-              path: route("operador.distribucion_atenciones"),
-            },
-            {
-              name: "descuentos",
-              path: "#",
-            },
-          ],
-          icon: "fas fa-cubes",
-        },
-        {
-          name: "reportes",
-          children: [
-            {
-              name: "Atendidos",
-              path: route("operador.reportes.viewatendidos"),
-            },
-            {
-              name: "Pre-Inscritos",
-              path: route("operador.reportes.viewpreinscritos"),
-            },
-            {
-              name: "Inscritos",
-              path: route("operador.reportes.viewinscritos"),
-            },
-            {
-              name: "Generales",
-              path: route("operador.reportes.viewgenerales"),
-            },
-          ],
-          icon: "fas fa-paste",
-        },
-      ];
-
-      if (this.$page.props.user.is_admin) {
-        menu.push({
-          name: "mantenimiento",
-          children: [
-            {
-              name: "usuarios",
-              path: route("admin.usuarios.index"),
-            },
-            {
-              name: "roles",
+              name: "Roles",
               path: route("admin.roles.index"),
             },
             {
-              name: "operadores",
-              path: route("admin.operadores.index"),
+              name: "Permisos",
+              path: route("admin.permisos.index"),
             },
             {
-              name: "colegios",
-              path: route("admin.colegios.index"),
-            },
-            {
-              name: "ubigeos",
-              path: route("admin.ubigeos.index"),
-            },
-            {
-              name: "modalidades",
-              path: route("admin.proceso_fases.index"),
-            },
-            {
-              name: "fases",
-              path: route("admin.fases.index"),
-            },
-            {
-              name: "procesos",
-              path: route("admin.procesos.index"),
-            },
-            {
-              name: "escuelas",
-              path: route("admin.escuelas.index"),
-            },
-            {
-              name: "especialidades",
-              path: route("admin.especialidades.index"),
-            },
-            {
-              name: "instrumentos",
-              path: route("admin.instrumentos.index"),
-            },
-            {
-              name: "documentacion por proceso",
-              path: route("admin.documentacion_procesos.index"),
-            },
-            /*{
-              name: 'documentos de identidad',
-              path: route('admin.docu_tipos.index')
-            },*/
-            {
-              name: "Tipos de documentos",
-              path: route("admin.tipo_docs.index"),
-            },
-            {
-              name: "Tipo de extraordinario",
-              path: route("admin.tipo_extraordinarios.index"),
-            },
-            {
-              name: "Tipo de solicitud",
-              path: route("admin.tipo_solicitudes.index"),
-            },
-            {
-              name: "Conceptos",
-              path: route("admin.conceptos.index"),
-            },
-            {
-              name: "Concepto montos",
-              path: route("admin.concepto_montos.index"),
-            },
-            {
-              name: "Turnos",
-              path: route("admin.turnos.index"),
-            },
-            {
-              name: "Areas",
-              path: route("admin.areas.index"),
-            },
-            {
-              name: "Pabellones",
-              path: route("admin.pabellones.index"),
-            },
-            {
-              name: "Sedes",
-              path: route("admin.sedes.index"),
-            },
-            {
-              name: "Aulas",
-              path: route("admin.aulas.index"),
+              name: "UsuariosRoles",
+              path: route("admin.usuariosroles.index"),
             },
           ],
-          icon: "fas fa-tools",
-        });
-      }
-
+          icon: "uil-home-alt",
+        },
+        {
+          name: "escalafon",
+          children: [
+            {
+              name: "Legajos",
+              path: route("escalafon.legajos.index"),
+            },
+            {
+              name: "Informes",
+              path: "#",
+            },
+            {
+              name: "Constancias",
+              path: "#",
+            },
+            {
+              name: "Oficios",
+              path: "#",
+            },
+            {
+              name: "Reportes",
+              path: "#",
+            },
+            {
+              name: "Personal",
+              path: "#",
+            },
+          ],
+          icon: "uil-home-alt",
+        },
+        
+        // {
+        //   name: "escalafon",
+        //   children: [
+        //     {
+        //       name: "legajos",
+        //       path: route("escalafon.legajos"),
+        //     }
+        //   ],
+        //   icon: "fas fa-cubes"
+        // },
+        {
+          name: "Pensiones",
+          icon: "uil-home-alt",
+          children: null,
+          path: "#", // Si no tiene children debe tener rutas
+        },
+        {
+          name: "Planillas",
+          icon: "uil-home-alt",
+          children: null,
+          path: "#", // Si no tiene children debe tener rutas
+        },
+        {
+          name: "Conserjeria",
+          icon: "uil-home-alt",
+          children: null,
+          path: "#", // Si no tiene children debe tener rutas
+        },
+        {
+          name: "PAD",
+          icon: "uil-home-alt",
+          children: null,
+          path: "#", // Si no tiene children debe tener rutas
+        },
+        {
+          name: "Capacitaciones",
+          icon: "uil-home-alt",
+          children: null,
+          path: "#", // Si no tiene children debe tener rutas
+        },
+        {
+          name: "Control",
+          icon: "uil-home-alt",
+          children: null,
+          path: "#", // Si no tiene children debe tener rutas
+        },
+      ];
       return menu;
     },
   },
@@ -245,10 +251,10 @@ export default {
       "ubigeos",
       "aulas",
     ];
-    this.show_menus[3] = mantenimiento_tabs.includes(this.path);
+    this.show_menus[2] = mantenimiento_tabs.includes(this.path);
   },
   methods: {
-    showMenuEspecific(elements){
+   /*showMenuEspecific(elements){
       elements.map((valor)=>{
         if(valor===elements[elements.length-1]){
           this.$set(this.show_menus, valor, !this.show_menus[valor]);
@@ -259,7 +265,7 @@ export default {
         //this.$set(this.show_menus, valor, true);
       });
       //this.sh
-    },
+    },*/
     mostrarMenu(orden) {
       this.$set(this.show_menus, orden, !this.show_menus[orden]);
 
@@ -287,8 +293,14 @@ export default {
 <style>
 .vertical-menu {
   overflow-y: auto;
+  background-color:#64001D;
 }
 .vertical-collpsed .vertical-menu {
   overflow-y: unset !important;
+  background-color:#64001D;
 }
+.navbar-brand-box{
+  background-color:#64001D;
+}
+
 </style>

@@ -14,7 +14,9 @@ class CreateRolesTable extends Migration
     public function up()
     {
         Schema::create('roles', function (Blueprint $table) {
-            $table->id();
+            $table->id()->comment('identificador del rol');
+            $table->string('name', 40)->comment(' Nombre del Rol');
+            $table->string('description')->comment('descripcion del rol');
             $table->timestamps();
         });
     }

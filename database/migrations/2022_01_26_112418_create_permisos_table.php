@@ -14,7 +14,11 @@ class CreatePermisosTable extends Migration
     public function up()
     {
         Schema::create('permisos', function (Blueprint $table) {
-            $table->id();
+            $table->id()->comment('');
+            $table->string('name', 40)->comment('Nombre o descripción del ubigeo total');
+            $table->string('description')->comment('enlace de la ruta de la aplicacion');
+            $table->string('parentid')->comment('enlace de la ruta de la aplicacion');
+            $table->string('endpoint')->comment('enlace de la ruta de la aplicacion');
             $table->timestamps();
         });
     }
