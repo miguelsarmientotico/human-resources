@@ -21927,6 +21927,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Jetstream_Checkbox__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Jetstream/Checkbox */ "./resources/js/Jetstream/Checkbox.vue");
 /* harmony import */ var _Jetstream_Label__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Jetstream/Label */ "./resources/js/Jetstream/Label.vue");
 /* harmony import */ var _Jetstream_ValidationErrors__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/Jetstream/ValidationErrors */ "./resources/js/Jetstream/ValidationErrors.vue");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { _defineProperty(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
 //
 //
 //
@@ -201648,111 +201656,56 @@ var render = function () {
             [
               _c("li", { staticClass: "menu-title" }, [_vm._v("Menu")]),
               _vm._v(" "),
-              _vm._l(_vm.menu, function (tab, index) {
-                return _c(
-                  "li",
-                  { key: tab.name },
-                  [
-                    !tab.children
-                      ? _c(
-                          "inertia-link",
-                          {
-                            class: { "mm-active": _vm.path == tab.name },
-                            attrs: { href: tab.path },
-                          },
-                          [
-                            _c("i", {
-                              class: tab.icon,
-                              staticStyle: { color: "white" },
-                            }),
-                            _vm._v(" "),
-                            _c("span", { staticStyle: { color: "white" } }, [
-                              _vm._v(_vm._s(_vm._f("capitalize")(tab.name))),
-                            ]),
-                          ]
-                        )
-                      : [
-                          _c(
-                            "a",
-                            {
-                              staticClass: "has-arrow waves-effect",
-                              class: { "mm-active": false },
-                              staticStyle: { color: "white" },
-                              attrs: { href: "javascript: void(0);" },
-                              on: {
-                                click: function ($event) {
-                                  return _vm.mostrarMenu(index)
-                                },
-                              },
-                            },
-                            [
-                              _c("i", {
-                                class: tab.icon,
-                                staticStyle: { color: "white" },
-                              }),
-                              _vm._v(" "),
-                              _c("span", { staticStyle: { color: "white" } }, [
-                                _vm._v(_vm._s(_vm._f("capitalize")(tab.name))),
-                              ]),
-                            ]
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "ul",
-                            {
-                              directives: [
-                                {
-                                  name: "show",
-                                  rawName: "v-show",
-                                  value: _vm.show_menus[index],
-                                  expression: "show_menus[index]",
-                                },
-                              ],
-                              staticClass: "sub-menu",
-                              attrs: { "aria-expanded": "false" },
-                            },
-                            _vm._l(tab.children, function (subtab) {
-                              return _c(
-                                "li",
-                                {
-                                  key: subtab.name,
-                                  class: {
-                                    "mm-active": _vm.path == subtab.name,
-                                  },
-                                },
-                                [
-                                  _c(
-                                    "inertia-link",
-                                    {
-                                      class: {
-                                        active: _vm.path == subtab.name,
-                                      },
-                                      staticStyle: { color: "white" },
-                                      attrs: { href: subtab.path },
-                                    },
-                                    [
-                                      _vm._v(
-                                        "\n                  " +
-                                          _vm._s(
-                                            _vm._f("capitalize")(subtab.name)
-                                          ) +
-                                          "\n                "
-                                      ),
-                                    ]
-                                  ),
-                                ],
-                                1
-                              )
-                            }),
-                            0
-                          ),
-                        ],
-                  ],
-                  2
-                )
-              }),
-            ],
-            2
+              _c(
+                "li",
+                { class: { "mm-active": _vm.path == "dashboard" } },
+                [
+                  _c(
+                    "inertia-link",
+                    {
+                      class: { active: _vm.path == "dashboard" },
+                      attrs: { href: _vm.route("admin.dashboard") },
+                    },
+                    [
+                      _c("i", {
+                        staticClass: "uil-home-alt",
+                        staticStyle: { color: "white" },
+                      }),
+                      _vm._v(" "),
+                      _c("span", { staticStyle: { color: "white" } }, [
+                        _vm._v("Dashboard"),
+                      ]),
+                    ]
+                  ),
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "li",
+                { class: { "mm-active": _vm.path == "legajos" } },
+                [
+                  _c(
+                    "inertia-link",
+                    {
+                      class: { active: _vm.path == "legajos" },
+                      attrs: { href: _vm.route("escalafon.legajos") },
+                    },
+                    [
+                      _c("i", {
+                        staticClass: "uil-home-alt",
+                        staticStyle: { color: "white" },
+                      }),
+                      _vm._v(" "),
+                      _c("span", { staticStyle: { color: "white" } }, [
+                        _vm._v("Escalafón"),
+                      ]),
+                    ]
+                  ),
+                ],
+                1
+              ),
+            ]
           ),
         ]),
       ]
@@ -201841,7 +201794,7 @@ var render = function () {
               _c("img", {
                 staticClass: "rounded-circle header-profile-user",
                 attrs: {
-                  src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAh1BMVEX///8AAADr6+v09PT5+fnj4+P39/fs7OzQ0NBISEjHx8e+vr7n5+fk5OQlJSXd3d20tLTW1tYbGxt1dXVbW1uYmJgzMzNBQUGcnJxkZGSioqKamppubm4UFBTFxcV8fHyFhYUpKSmNjY1dXV2rq6s7OztTU1OCgoIYGBgvLy9FRUUnJye4uLjsjM7WAAAIt0lEQVR4nO2diX7aMAyHmwtCQknD1UJDOXrQdrz/863pysZYg6W/ZIfx8/cAOMKJbstXVx6Px+PxeDwej8fj8Xg8HOI4CpOiTMsiCaM4bvtxFAmLbL6qeuvgb9a9anufF2Hbjyejn01mt8Fpbmeb7LrtB4UIb0bH29bMoLr5vzazk24GZOn2LDZZp+0Hp9HJRmzp9oweorYf30ha8XfvkGGVti3CKaK5TLwvIe/OdSML/O08ZlS2Lcw3ZGM1+WpesrYFOiJ7V5Wv5vahbaEOSE1mHWN6LvtY6L6fh4zP4XuMttbkq1m2rlefrMpX89SqfEnPuoBB8J60J+CdA/lqJi3JF7rYwF/0+m0IeONMvpob5/J1KqcCBkHlOLRKpo4FDII3pwrnwbl8Nbk7ATetCOhQp+pFSVxGTuSLX1oT8COocpBnjdzrmEOm1v3UrkaeQsLActoxHLYsYBC8WvVv+nIBF+JfGFrcxe6r4MF69/neZif5ROLTDru2BIzwb3CWH2uIKJ/BvzawpG5iWItuvv90+rDnMLVjNFA7OGr+x6Ml+JsvNgQEPZnn08mk8hn7WQvezQR7kqXxh8Ft3GgLmGPPQQlcwVBaOdJIsKegpa3BWEw1XuxgapSas86gX59qRv1YyoL+HmHfQKUnIPalcOJVLC+plp7qQ8uPWWtgDo6Whwr5kAue89iFPPKejoD3yNrscgNWALnTEBAzFM/sdTDnRsNkYNVdfnETMxkK7yn29kyBlTCbKy6+RdCy0LpgKVIaK4J+MeJudLCltjIBS2xVzNsAiz2FSEKwCQFzNsAgg+daHJFia4I6HAxgAkknHJiZAdMoaCKIb3t/g5ko/L1BM0F4ZxHa6mROXXwPWtS6RQVEtxD2FjEPOMA3Ee7mQuM2uPkB/CxAWxjgSSIw3RWgNhEv9bqXEEqfgh5pjfO3FPNO5/hyzjVNEMyB5QTFXtfW4oMBfzXUYatB6yaSHgi+6ybp6kK9tjfBmuxwJhLVs9163p8MubpG1tflNHr6guvXyPqenEbAXzBNIphR+A1ingQG+BNe5gR2ur9AXlNpSy5Pm0q7D98ACSWatIZXFRZ3BvHjGXHPKsvoh9LVgKAUbFk4gFOJUuhS536JCkdTOEsq9MgueOpUqkhrOPZCo8WS55xqnA77QV8OK/oeY7/KfQy9L1NqDb/YkRfEg/u/oCtwsP8JXlHpH2W8NXhf5BG0hI3SDgbBjCyh3qFXSh1R7wgj2QjL7f0fzNU9zTOo1P6PQnHN4O20Q1yuNRejRt5q38Uvls3/bBftoG2AmqhVPxra1AW90l6Imsa0cDp7nB8np+LcwiH3FVFCO4cnXyZ5GEVxHEdRmE/sHJ6iZk/0J0D8ZjB9nlo8dkPtH1rbewTLrGkCxm0/pwBaKvryJdQIRtuCFnZrOm2uobltovJBy9Bm26m6pY6h1fPxDoX2oU3skdRG24aW2b/8Pbz87/Dydenl28PL92ku3y+9fAmv1tYeYPE6WA9e5WMVmqCWntVneC3eZ9v5Q1lc12mMKAqvi/JhvjUOUeZDjfFV8zSzza7f9P1H/XyiVkGooeZptHJt0xVpwnN3t5U2KexZESXUyJc+j3JOWb2bjzQm+1DzpeKcd2+CdCUX92IFQB3qKnNMp3f4iJz+fC1am1q3ELhti43snNWHV7wSDMEhnz1G1XhvpzEEIN6hbyu9iQfT4DO9kbgp+ATkBZA6/qPuWMMCkZFex+d3Doyln9+/lPziDb0Xg9tPM7AzejvnNi4xlPgP1g+vbI36i3neFaMnitXX9mrzMoOUE4dw+toYvYlju7NhO4xKMac3kW7zV5Yk+wO92M+adEKt06pM3jBAPQ3FOxhE7PNGzlPxIcY6vD5vmkVUnyjWAO1F5Wk80nmLR0sC/QtJ3TBVHsVeuLu2gJLC5R4jJbymLsekE/oXuecfzGfXiJ0dShgduAHbLhsTbm4n3Rs3kX+YzFgndXu/n1H1Ab6j4b1QHHhHwhAvcrzuPYaz3K5v1TBE5YjvYdDQDsf4f2JIcUKW67RJdH1P0Wm9gI2kPZ02defQ/OLx5NOASZTTvpIbr3vPaa2Ajvwx+DUu7wwxdE/AQ4ZONwu/ubOIhlkE7/APGzaRnoCVYjCGghvoDCdXXdlEgy0UzPoyum5ujOLO8BSiZJ8p9HRxQ6EpkJPZLWMp0b7hNzYSCgsKpoNJC9s2IzHlhIWzLwn5A/2azCHmerQ4l2LOH9h8Uc0CKlwAaS7I2itcmNuVNeZdE9pNbSU0COUTFTVASDnbMf2EUrRSVYHQODDTr0B1CHVupZnspErUUFulJmvCqmo3P5HKibq32pKOsNOHNhghdSu+0NrIKfRJhQrNdB/xjhKtsJ82g0D30qdr0pqmq49olMSWLL1X5hNqv2IlvROtS+2SUI/cyH1SK4mCC8lVewsmmN6BAsvYpQ9Rs3IjKaML6xFxVUtGK5to0nwjrJHpvSfeRoZPnJZLS3fnce8/fMypWod7F6Kt+w8/vhPuOIT3udn3T1i7V2Pzmk7kotVqnkbfv1RxlM6BNlKbAsJ3yb7NlpNdWST9sNvthv2kKHeT5Qw7ZWFXQPF9wIvFcCE79jSwds3qnou/0/nj67EwOYeMi3u5ry7/bvUrvZl8XBx2R4jnxUI4bY64lk+M5TJVjgdNxHbGZTVT2e0n/w5TVU8Xt110X4Tq54Ub6Vn2YxpRH87XgOsOswMSF9v47rKt5V/0ho82oZtpBogsTFk8YOmumbyZ4nTLmQQLh/4wUv3pCDXPNs+Mccn0p0neuuhk4ZDpvqvjc5OvptCLqkbn8v0dE801Blz8uDsH/dlIWckSOcPqnNTL93Qy/G0dPZz19v2hk274O/m6ydwHSBLCmyX9oxyMSJNszo8wuzeOSrqdbTLH0bs2YZLNV1VvfSTZuldt7/PCen7XIXH8OQIr/RyIFbs9F+bxeDwej8fj8Xg8Ho/n/+cn0AuTnFNL39kAAAAASUVORK5CYII=",
+                  src: "https://i.pinimg.com/564x/c0/fc/f1/c0fcf164efd9a75a5f7d8065d4365451.jpg",
                   alt: _vm.$page.props.user.firstname,
                 },
               }),
@@ -210600,542 +210553,6 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/Permisos/Listar.vue?vue&type=template&id=c6f40f32&":
-/*!****************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/Permisos/Listar.vue?vue&type=template&id=c6f40f32& ***!
-  \****************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("div", { staticClass: "card" }, [
-      _c(
-        "div",
-        { staticClass: "card-header" },
-        [
-          _c("ol", { staticClass: "breadcrumb float-left" }, [
-            _c(
-              "li",
-              { staticClass: "breadcrumb-item" },
-              [
-                _c(
-                  "inertia-link",
-                  { attrs: { href: _vm.app_url + "/admin/usuarios" } },
-                  [_vm._v("Inicio")]
-                ),
-              ],
-              1
-            ),
-            _vm._v(" "),
-            _c("li", { staticClass: "breadcrumb-item active" }, [
-              _vm._v("Lista de Tipos de Usuarios"),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c(
-            "inertia-link",
-            {
-              staticClass: "btn btn-success float-right",
-              attrs: { href: _vm.route("admin.usuarios.nuevo") },
-            },
-            [_vm._v("\n        Nuevo\n      ")]
-          ),
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _vm.$page.props.successMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "success" } }, [
-                _vm._v("\n        " + _vm._s(_vm.$page.props.successMessage)),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _vm.$page.props.errorMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "danger" } }, [
-                _vm._v(
-                  "\n        " +
-                    _vm._s(_vm.$page.props.errorMessage) +
-                    "\n      "
-                ),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { sm: "12", md: "4", lg: "4" } },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Registros por página: ",
-                        "label-cols-sm": "6",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "perPageSelect",
-                      },
-                    },
-                    [
-                      _c("b-form-select", {
-                        attrs: {
-                          id: "perPageSelect",
-                          size: "sm",
-                          options: _vm.pageOptions,
-                        },
-                        model: {
-                          value: _vm.perPage,
-                          callback: function ($$v) {
-                            _vm.perPage = $$v
-                          },
-                          expression: "perPage",
-                        },
-                      }),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-col",
-                {
-                  staticClass: "my-1",
-                  attrs: { sm: "12", "offset-md": "3", md: "5", lg: "5" },
-                },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Buscar: ",
-                        "label-cols-sm": "3",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "filterInput",
-                      },
-                    },
-                    [
-                      _c(
-                        "b-input-group",
-                        { attrs: { size: "sm" } },
-                        [
-                          _c("b-form-input", {
-                            attrs: {
-                              type: "search",
-                              id: "filterInput",
-                              placeholder: "Escriba el texto a buscar...",
-                            },
-                            model: {
-                              value: _vm.filter,
-                              callback: function ($$v) {
-                                _vm.filter = $$v
-                              },
-                              expression: "filter",
-                            },
-                          }),
-                          _vm._v(" "),
-                          _c(
-                            "b-input-group-append",
-                            [
-                              _c(
-                                "b-button",
-                                {
-                                  attrs: { disabled: !_vm.filter },
-                                  on: {
-                                    click: function ($event) {
-                                      _vm.filter = ""
-                                    },
-                                  },
-                                },
-                                [_vm._v("Limpiar")]
-                              ),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("b-table", {
-            ref: "tbl_usuarios",
-            attrs: {
-              "show-empty": "",
-              striped: "",
-              hover: "",
-              bordered: "",
-              small: "",
-              responsive: "",
-              stacked: "md",
-              items: _vm.myProvider,
-              fields: _vm.fields,
-              "current-page": _vm.currentPage,
-              "per-page": _vm.perPage,
-              filter: _vm.filter,
-              "sort-by": _vm.sortBy,
-              "sort-desc": _vm.sortDesc,
-              "sort-direction": _vm.sortDirection,
-              "empty-text": "No hay Usuarios para mostrar",
-              "empty-filtered-text":
-                "No hay usuarios que coincidan con su búsqueda.",
-            },
-            on: {
-              "update:sortBy": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sort-by": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sortDesc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              "update:sort-desc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              filtered: _vm.onFiltered,
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "cell(condicion)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(estado)",
-                fn: function (row) {
-                  return [
-                    row.item.estado
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(acciones)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c(
-                          "inertia-link",
-                          {
-                            staticClass: "btn btn-primary btn-sm",
-                            attrs: {
-                              href: _vm.route("admin.usuarios", row.item.id),
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "eye" } })],
-                          1
-                        )
-                      : _vm._e(),
-                    _vm._v(" "),
-                    !row.item.deleted_at
-                      ? _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "danger",
-                              size: "sm",
-                              title: "Eliminar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.eliminar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "trash" } })],
-                          1
-                        )
-                      : _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "success",
-                              size: "sm",
-                              title: "Restaurar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.restaurar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "check" } })],
-                          1
-                        ),
-                  ]
-                },
-              },
-            ]),
-          }),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { "offset-md": "8", md: "4" } },
-                [
-                  _c("b-pagination", {
-                    staticClass: "my-0",
-                    attrs: {
-                      "total-rows": _vm.totalRows,
-                      "per-page": _vm.perPage,
-                      align: "fill",
-                      size: "sm",
-                    },
-                    model: {
-                      value: _vm.currentPage,
-                      callback: function ($$v) {
-                        _vm.currentPage = $$v
-                      },
-                      expression: "currentPage",
-                    },
-                  }),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/Permisos/NuevoMostrar.vue?vue&type=template&id=57544121&":
-/*!**********************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/Permisos/NuevoMostrar.vue?vue&type=template&id=57544121& ***!
-  \**********************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("div", { staticClass: "card" }, [
-      _c("div", { staticClass: "card-header" }, [
-        _c("ol", { staticClass: "breadcrumb" }, [
-          _c(
-            "li",
-            { staticClass: "breadcrumb-item" },
-            [
-              _c(
-                "inertia-link",
-                { attrs: { href: _vm.route("admin.usuarios") } },
-                [_vm._v("Inicio")]
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "li",
-            { staticClass: "breadcrumb-item" },
-            [
-              _c(
-                "inertia-link",
-                { attrs: { href: _vm.route("admin.usuarios") } },
-                [_vm._v("Lista de Usuarios")]
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("li", { staticClass: "breadcrumb-item active" }, [
-            _vm._v(_vm._s(_vm.accion) + " usuario"),
-          ]),
-        ]),
-      ]),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _c(
-            "b-form",
-            [
-              _c(
-                "b-form-group",
-                {
-                  attrs: {
-                    id: "input-group-2",
-                    label: "username:",
-                    "label-for": "input-2",
-                  },
-                },
-                [
-                  _c("b-form-input", {
-                    attrs: {
-                      id: "input-2",
-                      placeholder: "Username",
-                      autocomplete: "off",
-                      readonly: _vm.accion == "Mostrar",
-                    },
-                    model: {
-                      value: _vm.usuariosForm.username,
-                      callback: function ($$v) {
-                        _vm.$set(_vm.usuariosForm, "username", $$v)
-                      },
-                      expression: "usuariosForm.username",
-                    },
-                  }),
-                  _vm._v(" "),
-                  _vm.$page.props.errors.descripcion
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          "\n            " +
-                            _vm._s(_vm.$page.props.errors.descripcion) +
-                            "\n          "
-                        ),
-                      ])
-                    : _vm._e(),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-form-group",
-                {
-                  attrs: {
-                    id: "input-group-3",
-                    label: "email:",
-                    "label-for": "input-2",
-                  },
-                },
-                [
-                  _c("b-form-input", {
-                    attrs: {
-                      id: "input-2",
-                      placeholder: "Email",
-                      autocomplete: "off",
-                      readonly: _vm.accion == "Mostrar",
-                    },
-                    model: {
-                      value: _vm.usuariosForm.email,
-                      callback: function ($$v) {
-                        _vm.$set(_vm.usuariosForm, "email", $$v)
-                      },
-                      expression: "usuariosForm.email",
-                    },
-                  }),
-                  _vm._v(" "),
-                  _vm.$page.props.errors.sigla
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          "\n            " +
-                            _vm._s(_vm.$page.props.errors.sigla) +
-                            "\n          "
-                        ),
-                      ])
-                    : _vm._e(),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _vm.accion == "Crear"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "success" },
-                      on: { click: _vm.registrar },
-                    },
-                    [_vm._v("\n          Registrar\n        ")]
-                  )
-                : _vm.accion == "Mostrar"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "warning" },
-                      on: {
-                        click: function ($event) {
-                          _vm.accion = "Editar"
-                        },
-                      },
-                    },
-                    [_vm._v("Editar")]
-                  )
-                : _vm.accion == "Editar"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "success" },
-                      on: { click: _vm.actualizar },
-                    },
-                    [_vm._v("\n          Actualizar\n        ")]
-                  )
-                : _vm._e(),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/ProcesoFaseAulas/Listar.vue?vue&type=template&id=58f189f3&":
 /*!************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/ProcesoFaseAulas/Listar.vue?vue&type=template&id=58f189f3& ***!
@@ -213890,74 +213307,42 @@ var render = function () {
         "div",
         { staticClass: "card-header" },
         [
-          _c("ol", { staticClass: "float-left breadcrumb" }, [
-            _c(
-              "li",
-              { staticClass: "breadcrumb-item" },
-              [
-                _c(
-                  "inertia-link",
-                  { attrs: { href: _vm.app_url + "/admin/usuarios" } },
-                  [_vm._v("Inicio")]
-                ),
-              ],
-              1
-            ),
-            _vm._v(" "),
-            _c("li", { staticClass: "breadcrumb-item active" }, [
-              _vm._v("Lista de Tipos de Usuarios"),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c(
-            "inertia-link",
-            {
-              staticClass: "float-right btn btn-success",
-              attrs: { href: _vm.route("admin.usuarios.nuevo") },
-            },
-            [_vm._v("\n        Nuevo\n      ")]
-          ),
+          _vm.$permissions.can([{ name: "Crear Roles" }])
+            ? _c(
+                "inertia-link",
+                {
+                  staticClass: "btn btn-success ml-auto",
+                  attrs: { href: _vm.route("admin.roles.create") },
+                },
+                [_vm._v("\n            Nuevo\n        ")]
+              )
+            : _vm._e(),
         ],
         1
       ),
       _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _vm.$page.props.successMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "success" } }, [
-                _vm._v("\n        " + _vm._s(_vm.$page.props.successMessage)),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _vm.$page.props.errorMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "danger" } }, [
-                _vm._v(
-                  "\n        " +
-                    _vm._s(_vm.$page.props.errorMessage) +
-                    "\n      "
-                ),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { sm: "12", md: "4", lg: "4" } },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Registros por página: ",
-                        "label-cols-sm": "6",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "perPageSelect",
+      _c("provider-table", {
+        ref: "provider_table",
+        attrs: {
+          fields: _vm.fields,
+          provider_url: "admin/roles",
+          sortBy: "name",
+          breadcum_tabs: _vm.tabs,
+          action_buttons: _vm.action_buttons,
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "cell(acciones)",
+            fn: function (row) {
+              return [
+                _vm.$permissions.can([{ name: "Mostrar Roles" }])
+                  ? _c(
+                      "inertia-link",
+                      {
+                        staticClass: "btn btn-primary btn-sm",
+                        attrs: {
+                          href: _vm.route("admin.roles.show", row.item.id),
+                        },
                       },
                     },
                     [
@@ -213965,252 +213350,26 @@ var render = function () {
                         attrs: {
                           id: "perPageSelect",
                           size: "sm",
-                          options: _vm.pageOptions,
+                          title: "Eliminar",
                         },
-                        model: {
-                          value: _vm.perPage,
-                          callback: function ($$v) {
-                            _vm.perPage = $$v
+                        on: {
+                          click: function ($event) {
+                            return _vm.eliminar(row.item)
                           },
-                          expression: "perPage",
                         },
-                      }),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-col",
-                {
-                  staticClass: "my-1",
-                  attrs: { sm: "12", "offset-md": "3", md: "5", lg: "5" },
-                },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Buscar: ",
-                        "label-cols-sm": "3",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "filterInput",
                       },
-                    },
-                    [
-                      _c(
-                        "b-input-group",
-                        { attrs: { size: "sm" } },
-                        [
-                          _c("b-form-input", {
-                            attrs: {
-                              type: "search",
-                              id: "filterInput",
-                              placeholder: "Escriba el texto a buscar...",
-                            },
-                            model: {
-                              value: _vm.filter,
-                              callback: function ($$v) {
-                                _vm.filter = $$v
-                              },
-                              expression: "filter",
-                            },
-                          }),
-                          _vm._v(" "),
-                          _c(
-                            "b-input-group-append",
-                            [
-                              _c(
-                                "b-button",
-                                {
-                                  attrs: { disabled: !_vm.filter },
-                                  on: {
-                                    click: function ($event) {
-                                      _vm.filter = ""
-                                    },
-                                  },
-                                },
-                                [_vm._v("Limpiar")]
-                              ),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("b-table", {
-            ref: "tbl_roles",
-            attrs: {
-              "show-empty": "",
-              striped: "",
-              hover: "",
-              bordered: "",
-              small: "",
-              responsive: "",
-              stacked: "md",
-              items: _vm.myProvider,
-              fields: _vm.fields,
-              "current-page": _vm.currentPage,
-              "per-page": _vm.perPage,
-              filter: _vm.filter,
-              "sort-by": _vm.sortBy,
-              "sort-desc": _vm.sortDesc,
-              "sort-direction": _vm.sortDirection,
-              "empty-text": "No hay Usuarios para mostrar",
-              "empty-filtered-text":
-                "No hay usuarios que coincidan con su búsqueda.",
+                      [_c("b-icon", { attrs: { icon: "trash" } })],
+                      1
+                    )
+                  : _vm._e(),
+              ]
             },
-            on: {
-              "update:sortBy": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sort-by": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sortDesc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              "update:sort-desc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              filtered: _vm.onFiltered,
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "cell(condicion)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(estado)",
-                fn: function (row) {
-                  return [
-                    row.item.estado
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(acciones)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c(
-                          "inertia-link",
-                          {
-                            staticClass: "btn btn-primary btn-sm",
-                            attrs: {
-                              href: _vm.route("admin.usuarios", row.item.id),
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "eye" } })],
-                          1
-                        )
-                      : _vm._e(),
-                    _vm._v(" "),
-                    !row.item.deleted_at
-                      ? _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "danger",
-                              size: "sm",
-                              title: "Eliminar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.eliminar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "trash" } })],
-                          1
-                        )
-                      : _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "success",
-                              size: "sm",
-                              title: "Restaurar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.restaurar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "check" } })],
-                          1
-                        ),
-                  ]
-                },
-              },
-            ]),
-          }),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { "offset-md": "8", md: "4" } },
-                [
-                  _c("b-pagination", {
-                    staticClass: "my-0",
-                    attrs: {
-                      "total-rows": _vm.totalRows,
-                      "per-page": _vm.perPage,
-                      align: "fill",
-                      size: "sm",
-                    },
-                    model: {
-                      value: _vm.currentPage,
-                      callback: function ($$v) {
-                        _vm.currentPage = $$v
-                      },
-                      expression: "currentPage",
-                    },
-                  }),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
+          },
+        ]),
+      }),
+    ],
+    1
+  )
 }
 var staticRenderFns = []
 render._withStripped = true
@@ -214236,38 +213395,52 @@ var render = function () {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("admin-layout", [
+    _c("nav", { attrs: { "aria-label": "breadcrumb" } }, [
+      _c("ol", { staticClass: "breadcrumb" }, [
+        _c(
+          "li",
+          { staticClass: "breadcrumb-item ml-auto" },
+          [
+            _vm.$permissions.can([{ name: "Listar Dashboard" }])
+              ? _c(
+                  "inertia-link",
+                  { attrs: { href: _vm.route("admin.dashboard") } },
+                  [_vm._v("Inicio")]
+                )
+              : _vm._e(),
+          ],
+          1
+        ),
+        _vm._v(" "),
+        _c(
+          "li",
+          { staticClass: "breadcrumb-item" },
+          [
+            _vm.$permissions.can([{ name: "Listar Roles" }])
+              ? _c(
+                  "inertia-link",
+                  { attrs: { href: _vm.route("admin.roles.index") } },
+                  [
+                    _vm._v(
+                      "\n                    Lista de roles\n                "
+                    ),
+                  ]
+                )
+              : _vm._e(),
+          ],
+          1
+        ),
+        _vm._v(" "),
+        _c("li", { staticClass: "breadcrumb-item active" }, [
+          _vm._v(_vm._s(_vm.accion) + " rol"),
+        ]),
+      ]),
+    ]),
+    _vm._v(" "),
     _c("div", { staticClass: "card" }, [
-      _c("div", { staticClass: "card-header" }, [
-        _c("ol", { staticClass: "breadcrumb" }, [
-          _c(
-            "li",
-            { staticClass: "breadcrumb-item" },
-            [
-              _c(
-                "inertia-link",
-                { attrs: { href: _vm.route("admin.usuarios") } },
-                [_vm._v("Inicio")]
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "li",
-            { staticClass: "breadcrumb-item" },
-            [
-              _c(
-                "inertia-link",
-                { attrs: { href: _vm.route("admin.usuarios") } },
-                [_vm._v("Lista de Usuarios")]
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("li", { staticClass: "breadcrumb-item active" }, [
-            _vm._v(_vm._s(_vm.accion) + " usuario"),
-          ]),
+      _c("div", { staticClass: "card-header d-flex align-items-center" }, [
+        _c("span", { staticClass: "font-weight-bold" }, [
+          _vm._v(_vm._s(_vm.accion) + " rol"),
         ]),
       ]),
       _vm._v(" "),
@@ -214277,39 +213450,46 @@ var render = function () {
         [
           _c(
             "b-form",
+            {
+              on: {
+                submit: function ($event) {
+                  $event.preventDefault()
+                  return _vm.enviar.apply(null, arguments)
+                },
+              },
+            },
             [
               _c(
                 "b-form-group",
                 {
                   attrs: {
-                    id: "input-group-2",
-                    label: "username:",
-                    "label-for": "input-2",
+                    id: "input-group-1",
+                    label: "Nombre:",
+                    "label-for": "input-1",
                   },
                 },
                 [
                   _c("b-form-input", {
                     attrs: {
-                      id: "input-2",
-                      placeholder: "Username",
-                      autocomplete: "off",
+                      id: "input-1",
+                      placeholder: "Nombre de rol",
                       readonly: _vm.accion == "Mostrar",
                     },
                     model: {
-                      value: _vm.usuariosForm.username,
+                      value: _vm.formData.name,
                       callback: function ($$v) {
-                        _vm.$set(_vm.usuariosForm, "username", $$v)
+                        _vm.$set(_vm.formData, "name", $$v)
                       },
-                      expression: "usuariosForm.username",
+                      expression: "formData.name",
                     },
                   }),
                   _vm._v(" "),
                   _vm.$page.props.errors.descripcion
                     ? _c("div", { staticClass: "text-danger" }, [
                         _vm._v(
-                          "\n            " +
-                            _vm._s(_vm.$page.props.errors.descripcion) +
-                            "\n          "
+                          "\n                        " +
+                            _vm._s(_vm.$page.props.errors.name[0]) +
+                            "\n                    "
                         ),
                       ])
                     : _vm._e(),
@@ -214317,46 +213497,220 @@ var render = function () {
                 1
               ),
               _vm._v(" "),
-              _c(
-                "b-form-group",
-                {
-                  attrs: {
-                    id: "input-group-3",
-                    label: "email:",
-                    "label-for": "input-2",
-                  },
+              _c("hr"),
+              _vm._v(" "),
+              _c("h2", { staticClass: "h4 mb-1" }, [_vm._v("Permisos")]),
+              _vm._v(" "),
+              _c("p", { staticClass: "small text-muted font-italic mb-4" }, [
+                _vm._v(
+                  "\n                    Asignación de permisos por rol.\n                "
+                ),
+              ]),
+              _vm._v(" "),
+              _c("b-table", {
+                attrs: {
+                  bordered: "",
+                  striped: "",
+                  hover: "",
+                  items: _vm.categoria_permisos,
+                  fields: _vm.fields,
                 },
-                [
-                  _c("b-form-input", {
-                    attrs: {
-                      id: "input-2",
-                      placeholder: "Email",
-                      autocomplete: "off",
-                      readonly: _vm.accion == "Mostrar",
+                scopedSlots: _vm._u([
+                  {
+                    key: "cell(permisos)",
+                    fn: function (row) {
+                      return _vm._l(row.item.permisos, function (permiso) {
+                        return _c(
+                          "div",
+                          {
+                            key: permiso.id,
+                            staticClass:
+                              "custom-control custom-checkbox custom-control-inline",
+                            staticStyle: { width: "150px" },
+                          },
+                          [
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: _vm.formData.permisos_seleccionados,
+                                  expression: "formData.permisos_seleccionados",
+                                },
+                              ],
+                              staticClass: "custom-control-input",
+                              attrs: {
+                                id: permiso.id,
+                                type: "checkbox",
+                                disabled: _vm.accion == "Mostrar",
+                              },
+                              domProps: {
+                                value: permiso.id,
+                                checked: Array.isArray(
+                                  _vm.formData.permisos_seleccionados
+                                )
+                                  ? _vm._i(
+                                      _vm.formData.permisos_seleccionados,
+                                      permiso.id
+                                    ) > -1
+                                  : _vm.formData.permisos_seleccionados,
+                              },
+                              on: {
+                                change: [
+                                  function ($event) {
+                                    var $$a =
+                                        _vm.formData.permisos_seleccionados,
+                                      $$el = $event.target,
+                                      $$c = $$el.checked ? true : false
+                                    if (Array.isArray($$a)) {
+                                      var $$v = permiso.id,
+                                        $$i = _vm._i($$a, $$v)
+                                      if ($$el.checked) {
+                                        $$i < 0 &&
+                                          _vm.$set(
+                                            _vm.formData,
+                                            "permisos_seleccionados",
+                                            $$a.concat([$$v])
+                                          )
+                                      } else {
+                                        $$i > -1 &&
+                                          _vm.$set(
+                                            _vm.formData,
+                                            "permisos_seleccionados",
+                                            $$a
+                                              .slice(0, $$i)
+                                              .concat($$a.slice($$i + 1))
+                                          )
+                                      }
+                                    } else {
+                                      _vm.$set(
+                                        _vm.formData,
+                                        "permisos_seleccionados",
+                                        $$c
+                                      )
+                                    }
+                                  },
+                                  function ($event) {
+                                    return _vm.loadSelectAll(row.index)
+                                  },
+                                ],
+                              },
+                            }),
+                            _vm._v(" "),
+                            _c(
+                              "label",
+                              {
+                                staticClass:
+                                  "cursor-pointer font-italic d-block custom-control-label",
+                                attrs: { for: permiso.id },
+                              },
+                              [_vm._v(_vm._s(permiso.nombre))]
+                            ),
+                          ]
+                        )
+                      })
                     },
-                    model: {
-                      value: _vm.usuariosForm.email,
-                      callback: function ($$v) {
-                        _vm.$set(_vm.usuariosForm, "email", $$v)
-                      },
-                      expression: "usuariosForm.email",
-                    },
-                  }),
-                  _vm._v(" "),
-                  _vm.$page.props.errors.sigla
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          "\n            " +
-                            _vm._s(_vm.$page.props.errors.sigla) +
-                            "\n          "
+                  },
+                  {
+                    key: "cell(acciones)",
+                    fn: function (select_row) {
+                      return [
+                        _c(
+                          "div",
+                          {
+                            staticClass:
+                              "custom-control custom-checkbox custom-control-inline",
+                          },
+                          [
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: _vm.bool_allSelecteds,
+                                  expression: "bool_allSelecteds",
+                                },
+                              ],
+                              staticClass: "custom-control-input",
+                              attrs: {
+                                type: "checkbox",
+                                id: select_row.index + _vm.total_permisos + 1,
+                                disabled: _vm.accion == "Mostrar",
+                              },
+                              domProps: {
+                                value: select_row.index,
+                                checked: Array.isArray(_vm.bool_allSelecteds)
+                                  ? _vm._i(
+                                      _vm.bool_allSelecteds,
+                                      select_row.index
+                                    ) > -1
+                                  : _vm.bool_allSelecteds,
+                              },
+                              on: {
+                                click: function ($event) {
+                                  return _vm.selectAll(select_row.index, $event)
+                                },
+                                change: function ($event) {
+                                  var $$a = _vm.bool_allSelecteds,
+                                    $$el = $event.target,
+                                    $$c = $$el.checked ? true : false
+                                  if (Array.isArray($$a)) {
+                                    var $$v = select_row.index,
+                                      $$i = _vm._i($$a, $$v)
+                                    if ($$el.checked) {
+                                      $$i < 0 &&
+                                        (_vm.bool_allSelecteds = $$a.concat([
+                                          $$v,
+                                        ]))
+                                    } else {
+                                      $$i > -1 &&
+                                        (_vm.bool_allSelecteds = $$a
+                                          .slice(0, $$i)
+                                          .concat($$a.slice($$i + 1)))
+                                    }
+                                  } else {
+                                    _vm.bool_allSelecteds = $$c
+                                  }
+                                },
+                              },
+                            }),
+                            _vm._v(" "),
+                            _c(
+                              "label",
+                              {
+                                staticClass:
+                                  "cursor-pointer font-italic d-block custom-control-label",
+                                attrs: {
+                                  for:
+                                    select_row.index + _vm.total_permisos + 1,
+                                },
+                              },
+                              [_vm._v(_vm._s(select_row.item.acciones))]
+                            ),
+                          ]
                         ),
-                      ])
-                    : _vm._e(),
-                ],
-                1
-              ),
+                      ]
+                    },
+                  },
+                ]),
+              }),
               _vm._v(" "),
-              _vm.accion == "Crear"
+              _vm.$page.props.errors.permisos_seleccionados
+                ? _c("div", { staticClass: "text-danger" }, [
+                    _vm._v(
+                      "\n                    " +
+                        _vm._s(
+                          _vm.$page.props.errors.permisos_seleccionados[0]
+                        ) +
+                        "\n                "
+                    ),
+                  ])
+                : _vm._e(),
+              _vm._v(" "),
+              _c("hr"),
+              _vm._v(" "),
+              _vm.accion == "Crear" &&
+              _vm.$permissions.can([{ name: "Crear Roles" }])
                 ? _c(
                     "b-button",
                     {
@@ -218861,1948 +218215,6 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/Usuarios2/Listar.vue?vue&type=template&id=4dff298c&":
-/*!*****************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/Usuarios2/Listar.vue?vue&type=template&id=4dff298c& ***!
-  \*****************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("div", { staticClass: "card" }, [
-      _c(
-        "div",
-        { staticClass: "card-header" },
-        [
-          _c("ol", { staticClass: "breadcrumb float-left" }, [
-            _c(
-              "li",
-              { staticClass: "breadcrumb-item" },
-              [
-                _c(
-                  "inertia-link",
-                  { attrs: { href: _vm.app_url + "/dashboard" } },
-                  [_vm._v("Inicio")]
-                ),
-              ],
-              1
-            ),
-            _vm._v(" "),
-            _c("li", { staticClass: "breadcrumb-item active" }, [
-              _vm._v("Lista de usuarios"),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c(
-            "inertia-link",
-            {
-              staticClass: "btn btn-success float-right",
-              attrs: { href: _vm.route("admin.usuarios.create") },
-            },
-            [_vm._v("\n        Nuevo\n      ")]
-          ),
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _vm.$page.props.successMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "success" } }, [
-                _vm._v("\n        " + _vm._s(_vm.$page.props.successMessage)),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _vm.$page.props.errorMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "danger" } }, [
-                _vm._v(
-                  "\n        " +
-                    _vm._s(_vm.$page.props.errorMessage) +
-                    "\n      "
-                ),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { sm: "12", md: "4", lg: "4" } },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Registros por página: ",
-                        "label-cols-sm": "6",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "perPageSelect",
-                      },
-                    },
-                    [
-                      _c("b-form-select", {
-                        attrs: {
-                          id: "perPageSelect",
-                          size: "sm",
-                          options: _vm.pageOptions,
-                        },
-                        model: {
-                          value: _vm.perPage,
-                          callback: function ($$v) {
-                            _vm.perPage = $$v
-                          },
-                          expression: "perPage",
-                        },
-                      }),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-col",
-                {
-                  staticClass: "my-1",
-                  attrs: { sm: "12", "offset-md": "3", md: "5", lg: "5" },
-                },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Buscar: ",
-                        "label-cols-sm": "3",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "filterInput",
-                      },
-                    },
-                    [
-                      _c(
-                        "b-input-group",
-                        { attrs: { size: "sm" } },
-                        [
-                          _c("b-form-input", {
-                            attrs: {
-                              type: "search",
-                              id: "filterInput",
-                              placeholder: "Escriba el texto a buscar...",
-                            },
-                            model: {
-                              value: _vm.filter,
-                              callback: function ($$v) {
-                                _vm.filter = $$v
-                              },
-                              expression: "filter",
-                            },
-                          }),
-                          _vm._v(" "),
-                          _c(
-                            "b-input-group-append",
-                            [
-                              _c(
-                                "b-button",
-                                {
-                                  attrs: { disabled: !_vm.filter },
-                                  on: {
-                                    click: function ($event) {
-                                      _vm.filter = ""
-                                    },
-                                  },
-                                },
-                                [_vm._v("Limpiar")]
-                              ),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("b-table", {
-            ref: "tbl_usuarios",
-            attrs: {
-              "show-empty": "",
-              striped: "",
-              hover: "",
-              bordered: "",
-              small: "",
-              responsive: "",
-              stacked: "md",
-              items: _vm.myProvider,
-              fields: _vm.fields,
-              "current-page": _vm.currentPage,
-              "per-page": _vm.perPage,
-              filter: _vm.filter,
-              "sort-by": _vm.sortBy,
-              "sort-desc": _vm.sortDesc,
-              "sort-direction": _vm.sortDirection,
-              "empty-text": "No hay usuarios para mostrar",
-              "empty-filtered-text":
-                "No hay usuarios que coincidan con su búsqueda.",
-            },
-            on: {
-              "update:sortBy": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sort-by": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sortDesc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              "update:sort-desc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              filtered: _vm.onFiltered,
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "cell(condicion)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(estado)",
-                fn: function (row) {
-                  return [
-                    row.item.estado
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(acciones)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c(
-                          "inertia-link",
-                          {
-                            staticClass: "btn btn-primary btn-sm",
-                            attrs: {
-                              href: _vm.route(
-                                "admin.usuarios.show",
-                                row.item.id
-                              ),
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "eye" } })],
-                          1
-                        )
-                      : _vm._e(),
-                    _vm._v(" "),
-                    !row.item.deleted_at
-                      ? _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "danger",
-                              size: "sm",
-                              title: "Eliminar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.eliminar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "trash" } })],
-                          1
-                        )
-                      : _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "success",
-                              size: "sm",
-                              title: "Restaurar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.restaurar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "check" } })],
-                          1
-                        ),
-                  ]
-                },
-              },
-            ]),
-          }),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { "offset-md": "8", md: "4" } },
-                [
-                  _c("b-pagination", {
-                    staticClass: "my-0",
-                    attrs: {
-                      "total-rows": _vm.totalRows,
-                      "per-page": _vm.perPage,
-                      align: "fill",
-                      size: "sm",
-                    },
-                    model: {
-                      value: _vm.currentPage,
-                      callback: function ($$v) {
-                        _vm.currentPage = $$v
-                      },
-                      expression: "currentPage",
-                    },
-                  }),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/Usuarios2/NuevoMostrar.vue?vue&type=template&id=1f17ec98&":
-/*!***********************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/Usuarios2/NuevoMostrar.vue?vue&type=template&id=1f17ec98& ***!
-  \***********************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("nav", { attrs: { "aria-label": "breadcrumb" } }, [
-      _c("ol", { staticClass: "breadcrumb" }, [
-        _c(
-          "li",
-          { staticClass: "breadcrumb-item ml-auto" },
-          [
-            _c(
-              "inertia-link",
-              { attrs: { href: _vm.route("admin.dashboard") } },
-              [_vm._v("Inicio")]
-            ),
-          ],
-          1
-        ),
-        _vm._v(" "),
-        _c(
-          "li",
-          { staticClass: "breadcrumb-item" },
-          [
-            _c(
-              "inertia-link",
-              { attrs: { href: _vm.route("admin.usuarios.index") } },
-              [
-                _vm._v(
-                  "\n                    Lista de usuarios\n                "
-                ),
-              ]
-            ),
-          ],
-          1
-        ),
-        _vm._v(" "),
-        _c("li", { staticClass: "breadcrumb-item active" }, [
-          _vm._v(_vm._s(_vm.accion) + " usuario"),
-        ]),
-      ]),
-    ]),
-    _vm._v(" "),
-    _c("div", { staticClass: "card" }, [
-      _c("div", { staticClass: "card-header d-flex align-items-center" }, [
-        _c("span", { staticClass: "font-weight-bold" }, [
-          _vm._v(_vm._s(_vm.accion) + " usuario"),
-        ]),
-      ]),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _c(
-            "b-form",
-            {
-              on: {
-                submit: function ($event) {
-                  $event.preventDefault()
-                  return _vm.enviar.apply(null, arguments)
-                },
-              },
-            },
-            [
-              _c(
-                "b-row",
-                [
-                  _c(
-                    "b-col",
-                    [
-                      _c(
-                        "b-form-group",
-                        {
-                          attrs: {
-                            id: "input-group-1",
-                            label: "Nombre:",
-                            "label-for": "input-1",
-                          },
-                        },
-                        [
-                          _c("b-form-input", {
-                            attrs: {
-                              id: "input-1",
-                              placeholder: "Nombre de usuario",
-                              readonly: _vm.accion == "Mostrar",
-                            },
-                            model: {
-                              value: _vm.formData.name,
-                              callback: function ($$v) {
-                                _vm.$set(_vm.formData, "name", $$v)
-                              },
-                              expression: "formData.name",
-                            },
-                          }),
-                          _vm._v(" "),
-                          _vm.$page.props.errors.name
-                            ? _c("div", { staticClass: "text-danger" }, [
-                                _vm._v(
-                                  "\n                                " +
-                                    _vm._s(_vm.$page.props.errors.name[0]) +
-                                    "\n                            "
-                                ),
-                              ])
-                            : _vm._e(),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-col",
-                    [
-                      _c(
-                        "b-form-group",
-                        {
-                          attrs: {
-                            id: "input-group-2",
-                            label: "Email:",
-                            "label-for": "input-2",
-                          },
-                        },
-                        [
-                          _c("b-form-input", {
-                            attrs: {
-                              id: "input-2",
-                              placeholder: "Correo eletrónico",
-                              readonly: _vm.accion == "Mostrar",
-                            },
-                            model: {
-                              value: _vm.formData.email,
-                              callback: function ($$v) {
-                                _vm.$set(_vm.formData, "email", $$v)
-                              },
-                              expression: "formData.email",
-                            },
-                          }),
-                          _vm._v(" "),
-                          _vm.$page.props.errors.email
-                            ? _c("div", { staticClass: "text-danger" }, [
-                                _vm._v(
-                                  "\n                                " +
-                                    _vm._s(_vm.$page.props.errors.email[0]) +
-                                    "\n                            "
-                                ),
-                              ])
-                            : _vm._e(),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-row",
-                [
-                  _c(
-                    "b-col",
-                    { attrs: { cols: "6" } },
-                    [
-                      _c(
-                        "b-form-group",
-                        {
-                          attrs: {
-                            id: "input-group-4",
-                            label: "Rol (es):",
-                            "label-for": "input-4",
-                          },
-                        },
-                        [
-                          _c("b-form-select", {
-                            attrs: {
-                              id: "input-4",
-                              options: _vm.roles,
-                              multiple: "",
-                              "select-size": 4,
-                              disabled: _vm.accion == "Mostrar",
-                            },
-                            model: {
-                              value: _vm.formData.roles_seleccionados,
-                              callback: function ($$v) {
-                                _vm.$set(
-                                  _vm.formData,
-                                  "roles_seleccionados",
-                                  $$v
-                                )
-                              },
-                              expression: "formData.roles_seleccionados",
-                            },
-                          }),
-                          _vm._v(" "),
-                          _vm.$page.props.errors.roles_seleccionados
-                            ? _c("div", { staticClass: "text-danger" }, [
-                                _vm._v(
-                                  "\n                                " +
-                                    _vm._s(
-                                      _vm.$page.props.errors
-                                        .roles_seleccionados[0]
-                                    ) +
-                                    "\n                            "
-                                ),
-                              ])
-                            : _vm._e(),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _vm.permissions
-                ? [
-                    _c("hr"),
-                    _vm._v(" "),
-                    _c("h2", { staticClass: "h4 mb-1" }, [_vm._v("Permisos")]),
-                    _vm._v(" "),
-                    _c(
-                      "p",
-                      { staticClass: "small text-muted font-italic mb-4" },
-                      [
-                        _vm._v(
-                          "\n                        Asignación de permisos por usuario.\n                    "
-                        ),
-                      ]
-                    ),
-                    _vm._v(" "),
-                    _c("b-table", {
-                      attrs: {
-                        bordered: "",
-                        striped: "",
-                        hover: "",
-                        items: _vm.categoria_permisos,
-                        fields: _vm.fields,
-                      },
-                      scopedSlots: _vm._u(
-                        [
-                          {
-                            key: "cell(permisos)",
-                            fn: function (row) {
-                              return _vm._l(
-                                row.item.permisos,
-                                function (permiso) {
-                                  return _c(
-                                    "div",
-                                    {
-                                      key: permiso.id,
-                                      staticClass:
-                                        "custom-control custom-checkbox custom-control-inline",
-                                      staticStyle: { width: "150px" },
-                                    },
-                                    [
-                                      _c("input", {
-                                        directives: [
-                                          {
-                                            name: "model",
-                                            rawName: "v-model",
-                                            value:
-                                              _vm.formData
-                                                .permisos_seleccionados,
-                                            expression:
-                                              "\n                                        formData.permisos_seleccionados\n                                    ",
-                                          },
-                                        ],
-                                        staticClass: "custom-control-input",
-                                        attrs: {
-                                          id: permiso.id,
-                                          type: "checkbox",
-                                          disabled: _vm.accion == "Mostrar",
-                                        },
-                                        domProps: {
-                                          value: permiso.id,
-                                          checked: Array.isArray(
-                                            _vm.formData.permisos_seleccionados
-                                          )
-                                            ? _vm._i(
-                                                _vm.formData
-                                                  .permisos_seleccionados,
-                                                permiso.id
-                                              ) > -1
-                                            : _vm.formData
-                                                .permisos_seleccionados,
-                                        },
-                                        on: {
-                                          change: [
-                                            function ($event) {
-                                              var $$a =
-                                                  _vm.formData
-                                                    .permisos_seleccionados,
-                                                $$el = $event.target,
-                                                $$c = $$el.checked
-                                                  ? true
-                                                  : false
-                                              if (Array.isArray($$a)) {
-                                                var $$v = permiso.id,
-                                                  $$i = _vm._i($$a, $$v)
-                                                if ($$el.checked) {
-                                                  $$i < 0 &&
-                                                    _vm.$set(
-                                                      _vm.formData,
-                                                      "permisos_seleccionados",
-                                                      $$a.concat([$$v])
-                                                    )
-                                                } else {
-                                                  $$i > -1 &&
-                                                    _vm.$set(
-                                                      _vm.formData,
-                                                      "permisos_seleccionados",
-                                                      $$a
-                                                        .slice(0, $$i)
-                                                        .concat(
-                                                          $$a.slice($$i + 1)
-                                                        )
-                                                    )
-                                                }
-                                              } else {
-                                                _vm.$set(
-                                                  _vm.formData,
-                                                  "permisos_seleccionados",
-                                                  $$c
-                                                )
-                                              }
-                                            },
-                                            function ($event) {
-                                              return _vm.loadSelectAll(
-                                                row.index
-                                              )
-                                            },
-                                          ],
-                                        },
-                                      }),
-                                      _vm._v(" "),
-                                      _c(
-                                        "label",
-                                        {
-                                          staticClass:
-                                            "cursor-pointer font-italic d-block custom-control-label",
-                                          attrs: { for: permiso.id },
-                                        },
-                                        [_vm._v(_vm._s(permiso.nombre))]
-                                      ),
-                                    ]
-                                  )
-                                }
-                              )
-                            },
-                          },
-                          {
-                            key: "cell(acciones)",
-                            fn: function (select_row) {
-                              return [
-                                _c(
-                                  "div",
-                                  {
-                                    staticClass:
-                                      "custom-control custom-checkbox custom-control-inline",
-                                  },
-                                  [
-                                    _c("input", {
-                                      directives: [
-                                        {
-                                          name: "model",
-                                          rawName: "v-model",
-                                          value: _vm.bool_allSelecteds,
-                                          expression: "bool_allSelecteds",
-                                        },
-                                      ],
-                                      staticClass: "custom-control-input",
-                                      attrs: {
-                                        type: "checkbox",
-                                        id:
-                                          select_row.index +
-                                          _vm.total_permisos +
-                                          1,
-                                        disabled: _vm.accion == "Mostrar",
-                                      },
-                                      domProps: {
-                                        value: select_row.index,
-                                        checked: Array.isArray(
-                                          _vm.bool_allSelecteds
-                                        )
-                                          ? _vm._i(
-                                              _vm.bool_allSelecteds,
-                                              select_row.index
-                                            ) > -1
-                                          : _vm.bool_allSelecteds,
-                                      },
-                                      on: {
-                                        click: function ($event) {
-                                          return _vm.selectAll(
-                                            select_row.index,
-                                            $event
-                                          )
-                                        },
-                                        change: function ($event) {
-                                          var $$a = _vm.bool_allSelecteds,
-                                            $$el = $event.target,
-                                            $$c = $$el.checked ? true : false
-                                          if (Array.isArray($$a)) {
-                                            var $$v = select_row.index,
-                                              $$i = _vm._i($$a, $$v)
-                                            if ($$el.checked) {
-                                              $$i < 0 &&
-                                                (_vm.bool_allSelecteds =
-                                                  $$a.concat([$$v]))
-                                            } else {
-                                              $$i > -1 &&
-                                                (_vm.bool_allSelecteds = $$a
-                                                  .slice(0, $$i)
-                                                  .concat($$a.slice($$i + 1)))
-                                            }
-                                          } else {
-                                            _vm.bool_allSelecteds = $$c
-                                          }
-                                        },
-                                      },
-                                    }),
-                                    _vm._v(" "),
-                                    _c(
-                                      "label",
-                                      {
-                                        staticClass:
-                                          "cursor-pointer font-italic d-block custom-control-label",
-                                        attrs: {
-                                          for:
-                                            select_row.index +
-                                            _vm.total_permisos +
-                                            1,
-                                        },
-                                      },
-                                      [_vm._v(_vm._s(select_row.item.acciones))]
-                                    ),
-                                  ]
-                                ),
-                              ]
-                            },
-                          },
-                        ],
-                        null,
-                        false,
-                        1027390615
-                      ),
-                    }),
-                    _vm._v(" "),
-                    _c("hr"),
-                  ]
-                : _vm._e(),
-              _vm._v(" "),
-              _vm.accion == "Crear"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "success" },
-                      on: { click: _vm.registrar },
-                    },
-                    [_vm._v("Registrar")]
-                  )
-                : _vm.accion == "Mostrar"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "warning" },
-                      on: {
-                        click: function ($event) {
-                          _vm.accion = "Editar"
-                        },
-                      },
-                    },
-                    [_vm._v("Editar")]
-                  )
-                : _vm.accion == "Editar"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "success" },
-                      on: { click: _vm.actualizar },
-                    },
-                    [_vm._v("Actualizar")]
-                  )
-                : _vm._e(),
-            ],
-            2
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/UsuariosRoles/Listar.vue?vue&type=template&id=7d46e0ef&":
-/*!*********************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/UsuariosRoles/Listar.vue?vue&type=template&id=7d46e0ef& ***!
-  \*********************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("div", { staticClass: "card" }, [
-      _c(
-        "div",
-        { staticClass: "card-header" },
-        [
-          _c("ol", { staticClass: "breadcrumb float-left" }, [
-            _c(
-              "li",
-              { staticClass: "breadcrumb-item" },
-              [
-                _c(
-                  "inertia-link",
-                  { attrs: { href: _vm.app_url + "/admin/usuarios" } },
-                  [_vm._v("Inicio")]
-                ),
-              ],
-              1
-            ),
-            _vm._v(" "),
-            _c("li", { staticClass: "breadcrumb-item active" }, [
-              _vm._v("Lista de Tipos de Usuarios"),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c(
-            "inertia-link",
-            {
-              staticClass: "btn btn-success float-right",
-              attrs: { href: _vm.route("admin.usuarios.nuevo") },
-            },
-            [_vm._v("\n        Nuevo\n      ")]
-          ),
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _vm.$page.props.successMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "success" } }, [
-                _vm._v("\n        " + _vm._s(_vm.$page.props.successMessage)),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _vm.$page.props.errorMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "danger" } }, [
-                _vm._v(
-                  "\n        " +
-                    _vm._s(_vm.$page.props.errorMessage) +
-                    "\n      "
-                ),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { sm: "12", md: "4", lg: "4" } },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Registros por página: ",
-                        "label-cols-sm": "6",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "perPageSelect",
-                      },
-                    },
-                    [
-                      _c("b-form-select", {
-                        attrs: {
-                          id: "perPageSelect",
-                          size: "sm",
-                          options: _vm.pageOptions,
-                        },
-                        model: {
-                          value: _vm.perPage,
-                          callback: function ($$v) {
-                            _vm.perPage = $$v
-                          },
-                          expression: "perPage",
-                        },
-                      }),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-col",
-                {
-                  staticClass: "my-1",
-                  attrs: { sm: "12", "offset-md": "3", md: "5", lg: "5" },
-                },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Buscar: ",
-                        "label-cols-sm": "3",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "filterInput",
-                      },
-                    },
-                    [
-                      _c(
-                        "b-input-group",
-                        { attrs: { size: "sm" } },
-                        [
-                          _c("b-form-input", {
-                            attrs: {
-                              type: "search",
-                              id: "filterInput",
-                              placeholder: "Escriba el texto a buscar...",
-                            },
-                            model: {
-                              value: _vm.filter,
-                              callback: function ($$v) {
-                                _vm.filter = $$v
-                              },
-                              expression: "filter",
-                            },
-                          }),
-                          _vm._v(" "),
-                          _c(
-                            "b-input-group-append",
-                            [
-                              _c(
-                                "b-button",
-                                {
-                                  attrs: { disabled: !_vm.filter },
-                                  on: {
-                                    click: function ($event) {
-                                      _vm.filter = ""
-                                    },
-                                  },
-                                },
-                                [_vm._v("Limpiar")]
-                              ),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("b-table", {
-            ref: "tbl_usuarios",
-            attrs: {
-              "show-empty": "",
-              striped: "",
-              hover: "",
-              bordered: "",
-              small: "",
-              responsive: "",
-              stacked: "md",
-              items: _vm.myProvider,
-              fields: _vm.fields,
-              "current-page": _vm.currentPage,
-              "per-page": _vm.perPage,
-              filter: _vm.filter,
-              "sort-by": _vm.sortBy,
-              "sort-desc": _vm.sortDesc,
-              "sort-direction": _vm.sortDirection,
-              "empty-text": "No hay Usuarios para mostrar",
-              "empty-filtered-text":
-                "No hay usuarios que coincidan con su búsqueda.",
-            },
-            on: {
-              "update:sortBy": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sort-by": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sortDesc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              "update:sort-desc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              filtered: _vm.onFiltered,
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "cell(condicion)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(estado)",
-                fn: function (row) {
-                  return [
-                    row.item.estado
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(acciones)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c(
-                          "inertia-link",
-                          {
-                            staticClass: "btn btn-primary btn-sm",
-                            attrs: {
-                              href: _vm.route("admin.usuarios", row.item.id),
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "eye" } })],
-                          1
-                        )
-                      : _vm._e(),
-                    _vm._v(" "),
-                    !row.item.deleted_at
-                      ? _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "danger",
-                              size: "sm",
-                              title: "Eliminar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.eliminar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "trash" } })],
-                          1
-                        )
-                      : _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "success",
-                              size: "sm",
-                              title: "Restaurar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.restaurar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "check" } })],
-                          1
-                        ),
-                  ]
-                },
-              },
-            ]),
-          }),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { "offset-md": "8", md: "4" } },
-                [
-                  _c("b-pagination", {
-                    staticClass: "my-0",
-                    attrs: {
-                      "total-rows": _vm.totalRows,
-                      "per-page": _vm.perPage,
-                      align: "fill",
-                      size: "sm",
-                    },
-                    model: {
-                      value: _vm.currentPage,
-                      callback: function ($$v) {
-                        _vm.currentPage = $$v
-                      },
-                      expression: "currentPage",
-                    },
-                  }),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/UsuariosRoles/NuevoMostrar.vue?vue&type=template&id=6816a3a9&":
-/*!***************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/UsuariosRoles/NuevoMostrar.vue?vue&type=template&id=6816a3a9& ***!
-  \***************************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("div", { staticClass: "card" }, [
-      _c("div", { staticClass: "card-header" }, [
-        _c("ol", { staticClass: "breadcrumb" }, [
-          _c(
-            "li",
-            { staticClass: "breadcrumb-item" },
-            [
-              _c(
-                "inertia-link",
-                { attrs: { href: _vm.route("admin.usuarios") } },
-                [_vm._v("Inicio")]
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "li",
-            { staticClass: "breadcrumb-item" },
-            [
-              _c(
-                "inertia-link",
-                { attrs: { href: _vm.route("admin.usuarios") } },
-                [_vm._v("Lista de Usuarios")]
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("li", { staticClass: "breadcrumb-item active" }, [
-            _vm._v(_vm._s(_vm.accion) + " usuario"),
-          ]),
-        ]),
-      ]),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _c(
-            "b-form",
-            [
-              _c(
-                "b-form-group",
-                {
-                  attrs: {
-                    id: "input-group-2",
-                    label: "username:",
-                    "label-for": "input-2",
-                  },
-                },
-                [
-                  _c("b-form-input", {
-                    attrs: {
-                      id: "input-2",
-                      placeholder: "Username",
-                      autocomplete: "off",
-                      readonly: _vm.accion == "Mostrar",
-                    },
-                    model: {
-                      value: _vm.usuariosForm.username,
-                      callback: function ($$v) {
-                        _vm.$set(_vm.usuariosForm, "username", $$v)
-                      },
-                      expression: "usuariosForm.username",
-                    },
-                  }),
-                  _vm._v(" "),
-                  _vm.$page.props.errors.descripcion
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          "\n            " +
-                            _vm._s(_vm.$page.props.errors.descripcion) +
-                            "\n          "
-                        ),
-                      ])
-                    : _vm._e(),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-form-group",
-                {
-                  attrs: {
-                    id: "input-group-3",
-                    label: "email:",
-                    "label-for": "input-2",
-                  },
-                },
-                [
-                  _c("b-form-input", {
-                    attrs: {
-                      id: "input-2",
-                      placeholder: "Email",
-                      autocomplete: "off",
-                      readonly: _vm.accion == "Mostrar",
-                    },
-                    model: {
-                      value: _vm.usuariosForm.email,
-                      callback: function ($$v) {
-                        _vm.$set(_vm.usuariosForm, "email", $$v)
-                      },
-                      expression: "usuariosForm.email",
-                    },
-                  }),
-                  _vm._v(" "),
-                  _vm.$page.props.errors.sigla
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          "\n            " +
-                            _vm._s(_vm.$page.props.errors.sigla) +
-                            "\n          "
-                        ),
-                      ])
-                    : _vm._e(),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _vm.accion == "Crear"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "success" },
-                      on: { click: _vm.registrar },
-                    },
-                    [_vm._v("\n          Registrar\n        ")]
-                  )
-                : _vm.accion == "Mostrar"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "warning" },
-                      on: {
-                        click: function ($event) {
-                          _vm.accion = "Editar"
-                        },
-                      },
-                    },
-                    [_vm._v("Editar")]
-                  )
-                : _vm.accion == "Editar"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "success" },
-                      on: { click: _vm.actualizar },
-                    },
-                    [_vm._v("\n          Actualizar\n        ")]
-                  )
-                : _vm._e(),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/UsuariosSistema/Listar.vue?vue&type=template&id=5e0d66ea&":
-/*!***********************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/UsuariosSistema/Listar.vue?vue&type=template&id=5e0d66ea& ***!
-  \***********************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("div", { staticClass: "card" }, [
-      _c(
-        "div",
-        { staticClass: "card-header" },
-        [
-          _c("ol", { staticClass: "float-left breadcrumb" }, [
-            _c(
-              "li",
-              { staticClass: "breadcrumb-item" },
-              [
-                _c(
-                  "inertia-link",
-                  { attrs: { href: _vm.app_url + "/admin/usuarios" } },
-                  [_vm._v("Inicio")]
-                ),
-              ],
-              1
-            ),
-            _vm._v(" "),
-            _c("li", { staticClass: "breadcrumb-item active" }, [
-              _vm._v("Lista de Tipos de Usuarios"),
-            ]),
-          ]),
-          _vm._v(" "),
-          _c(
-            "inertia-link",
-            {
-              staticClass: "float-right btn btn-success",
-              attrs: { href: _vm.route("admin.usuarios.nuevo") },
-            },
-            [_vm._v("\n        Nuevo\n      ")]
-          ),
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _vm.$page.props.successMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "success" } }, [
-                _vm._v("\n        " + _vm._s(_vm.$page.props.successMessage)),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _vm.$page.props.errorMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "danger" } }, [
-                _vm._v(
-                  "\n        " +
-                    _vm._s(_vm.$page.props.errorMessage) +
-                    "\n      "
-                ),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { sm: "12", md: "4", lg: "4" } },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Registros por página: ",
-                        "label-cols-sm": "6",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "perPageSelect",
-                      },
-                    },
-                    [
-                      _c("b-form-select", {
-                        attrs: {
-                          id: "perPageSelect",
-                          size: "sm",
-                          options: _vm.pageOptions,
-                        },
-                        model: {
-                          value: _vm.perPage,
-                          callback: function ($$v) {
-                            _vm.perPage = $$v
-                          },
-                          expression: "perPage",
-                        },
-                      }),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-col",
-                {
-                  staticClass: "my-1",
-                  attrs: { sm: "12", "offset-md": "3", md: "5", lg: "5" },
-                },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Buscar: ",
-                        "label-cols-sm": "3",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "filterInput",
-                      },
-                    },
-                    [
-                      _c(
-                        "b-input-group",
-                        { attrs: { size: "sm" } },
-                        [
-                          _c("b-form-input", {
-                            attrs: {
-                              type: "search",
-                              id: "filterInput",
-                              placeholder: "Escriba el texto a buscar...",
-                            },
-                            model: {
-                              value: _vm.filter,
-                              callback: function ($$v) {
-                                _vm.filter = $$v
-                              },
-                              expression: "filter",
-                            },
-                          }),
-                          _vm._v(" "),
-                          _c(
-                            "b-input-group-append",
-                            [
-                              _c(
-                                "b-button",
-                                {
-                                  attrs: { disabled: !_vm.filter },
-                                  on: {
-                                    click: function ($event) {
-                                      _vm.filter = ""
-                                    },
-                                  },
-                                },
-                                [_vm._v("Limpiar")]
-                              ),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("b-table", {
-            ref: "tbl_usuarios",
-            attrs: {
-              "show-empty": "",
-              striped: "",
-              hover: "",
-              bordered: "",
-              small: "",
-              responsive: "",
-              stacked: "md",
-              items: _vm.myProvider,
-              fields: _vm.fields,
-              "current-page": _vm.currentPage,
-              "per-page": _vm.perPage,
-              filter: _vm.filter,
-              "sort-by": _vm.sortBy,
-              "sort-desc": _vm.sortDesc,
-              "sort-direction": _vm.sortDirection,
-              "empty-text": "No hay Usuarios para mostrar",
-              "empty-filtered-text":
-                "No hay usuarios que coincidan con su búsqueda.",
-            },
-            on: {
-              "update:sortBy": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sort-by": function ($event) {
-                _vm.sortBy = $event
-              },
-              "update:sortDesc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              "update:sort-desc": function ($event) {
-                _vm.sortDesc = $event
-              },
-              filtered: _vm.onFiltered,
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "cell(condicion)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(estado)",
-                fn: function (row) {
-                  return [
-                    row.item.estado
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(acciones)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c(
-                          "inertia-link",
-                          {
-                            staticClass: "btn btn-primary btn-sm",
-                            attrs: {
-                              href: _vm.route("admin.usuarios", row.item.id),
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "eye" } })],
-                          1
-                        )
-                      : _vm._e(),
-                    _vm._v(" "),
-                    !row.item.deleted_at
-                      ? _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "danger",
-                              size: "sm",
-                              title: "Eliminar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.eliminar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "trash" } })],
-                          1
-                        )
-                      : _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "success",
-                              size: "sm",
-                              title: "Restaurar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.restaurar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "check" } })],
-                          1
-                        ),
-                  ]
-                },
-              },
-            ]),
-          }),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { "offset-md": "8", md: "4" } },
-                [
-                  _c("b-pagination", {
-                    staticClass: "my-0",
-                    attrs: {
-                      "total-rows": _vm.totalRows,
-                      "per-page": _vm.perPage,
-                      align: "fill",
-                      size: "sm",
-                    },
-                    model: {
-                      value: _vm.currentPage,
-                      callback: function ($$v) {
-                        _vm.currentPage = $$v
-                      },
-                      expression: "currentPage",
-                    },
-                  }),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/UsuariosSistema/NuevoMostrar.vue?vue&type=template&id=d23cfd38&":
-/*!*****************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Admin/UsuariosSistema/NuevoMostrar.vue?vue&type=template&id=d23cfd38& ***!
-  \*****************************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("div", { staticClass: "card" }, [
-      _c("div", { staticClass: "card-header" }, [
-        _c("ol", { staticClass: "breadcrumb" }, [
-          _c(
-            "li",
-            { staticClass: "breadcrumb-item" },
-            [
-              _c(
-                "inertia-link",
-                { attrs: { href: _vm.route("admin.usuarios") } },
-                [_vm._v("Inicio")]
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "li",
-            { staticClass: "breadcrumb-item" },
-            [
-              _c(
-                "inertia-link",
-                { attrs: { href: _vm.route("admin.usuarios") } },
-                [_vm._v("Lista de Usuarios")]
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("li", { staticClass: "breadcrumb-item active" }, [
-            _vm._v(_vm._s(_vm.accion) + " usuario"),
-          ]),
-        ]),
-      ]),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _c(
-            "b-form",
-            [
-              _c(
-                "b-form-group",
-                {
-                  attrs: {
-                    id: "input-group-2",
-                    label: "username:",
-                    "label-for": "input-2",
-                  },
-                },
-                [
-                  _c("b-form-input", {
-                    attrs: {
-                      id: "input-2",
-                      placeholder: "Username",
-                      autocomplete: "off",
-                      readonly: _vm.accion == "Mostrar",
-                    },
-                    model: {
-                      value: _vm.usuariosForm.username,
-                      callback: function ($$v) {
-                        _vm.$set(_vm.usuariosForm, "username", $$v)
-                      },
-                      expression: "usuariosForm.username",
-                    },
-                  }),
-                  _vm._v(" "),
-                  _vm.$page.props.errors.descripcion
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          "\n            " +
-                            _vm._s(_vm.$page.props.errors.descripcion) +
-                            "\n          "
-                        ),
-                      ])
-                    : _vm._e(),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-form-group",
-                {
-                  attrs: {
-                    id: "input-group-3",
-                    label: "email:",
-                    "label-for": "input-2",
-                  },
-                },
-                [
-                  _c("b-form-input", {
-                    attrs: {
-                      id: "input-2",
-                      placeholder: "Email",
-                      autocomplete: "off",
-                      readonly: _vm.accion == "Mostrar",
-                    },
-                    model: {
-                      value: _vm.usuariosForm.email,
-                      callback: function ($$v) {
-                        _vm.$set(_vm.usuariosForm, "email", $$v)
-                      },
-                      expression: "usuariosForm.email",
-                    },
-                  }),
-                  _vm._v(" "),
-                  _vm.$page.props.errors.sigla
-                    ? _c("div", { staticClass: "text-danger" }, [
-                        _vm._v(
-                          "\n            " +
-                            _vm._s(_vm.$page.props.errors.sigla) +
-                            "\n          "
-                        ),
-                      ])
-                    : _vm._e(),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _vm.accion == "Crear"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "success" },
-                      on: { click: _vm.registrar },
-                    },
-                    [_vm._v("\n          Registrar\n        ")]
-                  )
-                : _vm.accion == "Mostrar"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "warning" },
-                      on: {
-                        click: function ($event) {
-                          _vm.accion = "Editar"
-                        },
-                      },
-                    },
-                    [_vm._v("Editar")]
-                  )
-                : _vm.accion == "Editar"
-                ? _c(
-                    "b-button",
-                    {
-                      attrs: { variant: "success" },
-                      on: { click: _vm.actualizar },
-                    },
-                    [_vm._v("\n          Actualizar\n        ")]
-                  )
-                : _vm._e(),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Auth/ConfirmPassword.vue?vue&type=template&id=475ae21d&":
 /*!***************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Auth/ConfirmPassword.vue?vue&type=template&id=475ae21d& ***!
@@ -221908,8 +219320,15 @@ var render = function () {
                       _c("jet-validation-errors", { staticClass: "mb-4" }),
                       _vm._v(" "),
                       _c(
-                        "div",
-                        { staticClass: "m-4 text-center" },
+                        "form",
+                        {
+                          on: {
+                            submit: function ($event) {
+                              $event.preventDefault()
+                              return _vm.submit.apply(null, arguments)
+                            },
+                          },
+                        },
                         [
                           _c(
                             "b-button",
@@ -221924,33 +219343,51 @@ var render = function () {
                               },
                             },
                             [
-                              _c("b-icon", { attrs: { icon: "google" } }),
-                              _vm._v(
-                                " Iniciar sesion con Google\n                    "
+                              _c(
+                                "b-button",
+                                {
+                                  staticClass: "mb-4",
+                                  attrs: {
+                                    size: "lg",
+                                    pill: "",
+                                    inline: "",
+                                    variant: "danger",
+                                    href: "google",
+                                  },
+                                },
+                                [
+                                  _c("b-icon", { attrs: { icon: "google" } }),
+                                  _vm._v(
+                                    " Iniciar sesion con Google\n                    "
+                                  ),
+                                ],
+                                1
                               ),
+                              _vm._v(" "),
+                              _vm.$page.props.errorLoginMessage
+                                ? _c("div", { staticClass: "mt-3" }, [
+                                    _c(
+                                      "p",
+                                      {
+                                        staticClass:
+                                          "text-danger font-weight-bold",
+                                      },
+                                      [_vm._v("¡Acceso denegado!")]
+                                    ),
+                                    _vm._v(" "),
+                                    _c("p", { staticClass: "text-danger" }, [
+                                      _vm._v(
+                                        _vm._s(
+                                          _vm.$page.props.errorLoginMessage
+                                        )
+                                      ),
+                                    ]),
+                                  ])
+                                : _vm._e(),
                             ],
                             1
                           ),
-                          _vm._v(" "),
-                          _vm.$page.props.errorLoginMessage
-                            ? _c("div", { staticClass: "mt-3" }, [
-                                _c(
-                                  "p",
-                                  {
-                                    staticClass: "text-danger font-weight-bold",
-                                  },
-                                  [_vm._v("¡Acceso denegado!")]
-                                ),
-                                _vm._v(" "),
-                                _c("p", { staticClass: "text-danger" }, [
-                                  _vm._v(
-                                    _vm._s(_vm.$page.props.errorLoginMessage)
-                                  ),
-                                ]),
-                              ])
-                            : _vm._e(),
-                        ],
-                        1
+                        ]
                       ),
                       _vm._v(" "),
                       _vm._m(2),
@@ -244605,1058 +242042,8 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("div", { staticClass: "card" }, [
-      _c(
-        "div",
-        { staticClass: "mt-3 mr-3 pr-1" },
-        [
-          _c(
-            "inertia-link",
-            {
-              staticClass: "btn btn-success float-right",
-              attrs: { href: _vm.route("escalafon.legajos.create") },
-            },
-            [_vm._v("\n        Nuevo\n      ")]
-          ),
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _vm.$page.props.successMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "success" } }, [
-                _vm._v("\n        " + _vm._s(_vm.$page.props.successMessage)),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _vm.$page.props.errorMessage
-            ? _c("b-alert", { attrs: { show: "", variant: "danger" } }, [
-                _vm._v(
-                  "\n        " +
-                    _vm._s(_vm.$page.props.errorMessage) +
-                    "\n      "
-                ),
-              ])
-            : _vm._e(),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { sm: "12", md: "4", lg: "4" } },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Registros por página: ",
-                        "label-cols-sm": "6",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "perPageSelect",
-                      },
-                    },
-                    [
-                      _c("b-form-select", {
-                        attrs: {
-                          id: "perPageSelect",
-                          size: "sm",
-                          options: _vm.pageOptions,
-                        },
-                        model: {
-                          value: _vm.perPage,
-                          callback: function ($$v) {
-                            _vm.perPage = $$v
-                          },
-                          expression: "perPage",
-                        },
-                      }),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "b-col",
-                {
-                  staticClass: "my-1",
-                  attrs: { sm: "12", "offset-md": "3", md: "5", lg: "5" },
-                },
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "mb-0",
-                      attrs: {
-                        label: "Buscar: ",
-                        "label-cols-sm": "3",
-                        "label-align-sm": "right",
-                        "label-size": "sm",
-                        "label-for": "filterInput",
-                      },
-                    },
-                    [
-                      _c(
-                        "b-input-group",
-                        { attrs: { size: "sm" } },
-                        [
-                          _c("b-form-input", {
-                            attrs: {
-                              type: "search",
-                              id: "filterInput",
-                              placeholder: "Escriba el texto a buscar...",
-                            },
-                            model: {
-                              value: _vm.filter,
-                              callback: function ($$v) {
-                                _vm.filter = $$v
-                              },
-                              expression: "filter",
-                            },
-                          }),
-                          _vm._v(" "),
-                          _c(
-                            "b-input-group-append",
-                            [
-                              _c(
-                                "b-button",
-                                {
-                                  attrs: { disabled: !_vm.filter },
-                                  on: {
-                                    click: function ($event) {
-                                      _vm.filter = ""
-                                    },
-                                  },
-                                },
-                                [_vm._v("Limpiar")]
-                              ),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c("b-table", {
-            ref: "tbl_personas",
-            attrs: {
-              "show-empty": "",
-              striped: "",
-              hover: "",
-              bordered: "",
-              small: "",
-              responsive: "",
-              stacked: "md",
-              items: _vm.myProvider,
-              fields: _vm.fields,
-              "current-page": _vm.currentPage,
-              "per-page": _vm.perPage,
-              filter: _vm.filter,
-              "sort-by:sync": _vm.sortBy,
-              "sort-desc:sync": _vm.sortDesc,
-              "sort-direction": _vm.sortDirection,
-              "empty-text": "No hay legajos para mostrar",
-              "empty-filtered-text":
-                "No hay legajos que coincidan con su búsqueda.",
-            },
-            on: { filtered: _vm.onFiltered },
-            scopedSlots: _vm._u([
-              {
-                key: "cell(condicion)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c("b-badge", { attrs: { variant: "success" } }, [
-                          _vm._v("Activo"),
-                        ])
-                      : _c("b-badge", { attrs: { variant: "secondary" } }, [
-                          _vm._v("Inactivo"),
-                        ]),
-                  ]
-                },
-              },
-              {
-                key: "cell(acciones)",
-                fn: function (row) {
-                  return [
-                    !row.item.deleted_at
-                      ? _c(
-                          "inertia-link",
-                          {
-                            staticClass: "btn btn-primary btn-sm",
-                            attrs: {
-                              href: _vm.route(
-                                "escalafon.legajos.show",
-                                row.item.id
-                              ),
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "eye" } })],
-                          1
-                        )
-                      : _vm._e(),
-                    _vm._v(" "),
-                    !row.item.deleted_at
-                      ? _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "danger",
-                              size: "sm",
-                              title: "Eliminar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.eliminar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "trash" } })],
-                          1
-                        )
-                      : _c(
-                          "b-button",
-                          {
-                            attrs: {
-                              variant: "success",
-                              size: "sm",
-                              title: "Restaurar",
-                            },
-                            on: {
-                              click: function ($event) {
-                                return _vm.restaurar(row.item)
-                              },
-                            },
-                          },
-                          [_c("b-icon", { attrs: { icon: "check" } })],
-                          1
-                        ),
-                  ]
-                },
-              },
-            ]),
-          }),
-          _vm._v(" "),
-          _c(
-            "b-row",
-            [
-              _c(
-                "b-col",
-                { staticClass: "my-1", attrs: { "offset-md": "8", md: "4" } },
-                [
-                  _c("b-pagination", {
-                    staticClass: "my-0",
-                    attrs: {
-                      "total-rows": _vm.totalRows,
-                      "per-page": _vm.perPage,
-                      align: "fill",
-                      size: "sm",
-                    },
-                    model: {
-                      value: _vm.currentPage,
-                      callback: function ($$v) {
-                        _vm.currentPage = $$v
-                      },
-                      expression: "currentPage",
-                    },
-                  }),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Escalafon/NuevoLegajo.vue?vue&type=template&id=2d3c8dcb&":
-/*!****************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Escalafon/NuevoLegajo.vue?vue&type=template&id=2d3c8dcb& ***!
-  \****************************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("admin-layout", [
-    _c("div", { staticClass: "card" }, [
-      _c(
-        "div",
-        { staticClass: "card-body" },
-        [
-          _c(
-            "b-form",
-            [
-              _c(
-                "b-container",
-                [
-                  _c(
-                    "b-row",
-                    [
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-2",
-                                label: "Codigo:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese código",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.codigo,
-                                  callback: function ($$v) {
-                                    _vm.$set(_vm.legajoForm, "codigo", $$v)
-                                  },
-                                  expression: "legajoForm.codigo",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.codigo
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.codigo) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-row",
-                    [
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-3",
-                                label: "Primer Nombre:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese primer nombre",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.primer_nombre,
-                                  callback: function ($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "primer_nombre",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.primer_nombre",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.primer_nombre
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.primer_nombre
-                                        ) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-4",
-                                label: "Segundo Nombre:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese segundo nombre",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.segundo_nombre,
-                                  callback: function ($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "segundo_nombre",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.segundo_nombre",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.segundo_nombre
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.segundo_nombre
-                                        ) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-5",
-                                label: "Telefono:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese telefono",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.telefono,
-                                  callback: function ($$v) {
-                                    _vm.$set(_vm.legajoForm, "telefono", $$v)
-                                  },
-                                  expression: "legajoForm.telefono",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.telefono
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.telefono
-                                        ) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-row",
-                    [
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-6",
-                                label: "Primer Apellido:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese primer apellido",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.primer_apellido,
-                                  callback: function ($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "primer_apellido",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.primer_apellido",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.primer_apellido
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.primer_apellido
-                                        ) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-7",
-                                label: "Segundo Apellido:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese segundo apellido",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.segundo_apellido,
-                                  callback: function ($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "segundo_apellido",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.segundo_apellido",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.segundo_apellido
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors
-                                            .segundo_apellido
-                                        ) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-8",
-                                label: "Celular:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese celular",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.celular,
-                                  callback: function ($$v) {
-                                    _vm.$set(_vm.legajoForm, "celular", $$v)
-                                  },
-                                  expression: "legajoForm.celular",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.celular
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.celular) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-row",
-                    [
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-9",
-                                label: "Sexo:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese sexo",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.sexo,
-                                  callback: function ($$v) {
-                                    _vm.$set(_vm.legajoForm, "sexo", $$v)
-                                  },
-                                  expression: "legajoForm.sexo",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.sexo
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.sexo) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-10",
-                                label: "Correo Institucional:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese correo institucional",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.correo_insitucional,
-                                  callback: function ($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "correo_insitucional",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.correo_insitucional",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.correo_insitucional
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors
-                                            .correo_insitucional
-                                        ) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-11",
-                                label: "Correo Personal:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese correo personal",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.correo_personal,
-                                  callback: function ($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "correo_personal",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.correo_personal",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.correo_personal
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.correo_personal
-                                        ) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-row",
-                    [
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-12",
-                                label: "Nacionalidad:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese nacionalidad",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.nacionalidad,
-                                  callback: function ($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "nacionalidad",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.nacionalidad",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.nacionalidad
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.nacionalidad
-                                        ) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-13",
-                                label: "Estado Civil:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese estado civil",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.estado_civil,
-                                  callback: function ($$v) {
-                                    _vm.$set(
-                                      _vm.legajoForm,
-                                      "estado_civil",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "legajoForm.estado_civil",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.estado_civil
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(
-                                          _vm.$page.props.errors.estado_civil
-                                        ) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              attrs: {
-                                id: "input-group-14",
-                                label: "Edad:",
-                                "label-for": "input-2",
-                              },
-                            },
-                            [
-                              _c("b-form-input", {
-                                attrs: {
-                                  id: "input-2",
-                                  placeholder: "Ingrese edad",
-                                  autocomplete: "off",
-                                  readonly: _vm.accion == "Mostrar",
-                                },
-                                model: {
-                                  value: _vm.legajoForm.edad,
-                                  callback: function ($$v) {
-                                    _vm.$set(_vm.legajoForm, "edad", $$v)
-                                  },
-                                  expression: "legajoForm.edad",
-                                },
-                              }),
-                              _vm._v(" "),
-                              _vm.$page.props.errors.edad
-                                ? _c("div", { staticClass: "text-danger" }, [
-                                    _vm._v(
-                                      "\n                          " +
-                                        _vm._s(_vm.$page.props.errors.edad) +
-                                        "\n                          "
-                                    ),
-                                  ])
-                                : _vm._e(),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "b-row",
-                    [
-                      _c("b-col"),
-                      _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _vm.accion == "Crear"
-                            ? _c(
-                                "b-button",
-                                {
-                                  attrs: { variant: "success" },
-                                  on: { click: _vm.registrar },
-                                },
-                                [
-                                  _vm._v(
-                                    "\n                    Registrar\n                  "
-                                  ),
-                                ]
-                              )
-                            : _vm.accion == "Mostrar"
-                            ? _c(
-                                "b-button",
-                                {
-                                  attrs: { variant: "warning" },
-                                  on: {
-                                    click: function ($event) {
-                                      _vm.accion = "Editar"
-                                    },
-                                  },
-                                },
-                                [_vm._v("Editar")]
-                              )
-                            : _vm.accion == "Editar"
-                            ? _c(
-                                "b-button",
-                                {
-                                  attrs: { variant: "success" },
-                                  on: { click: _vm.actualizar },
-                                },
-                                [
-                                  _vm._v(
-                                    "\n                    Actualizar\n                  "
-                                  ),
-                                ]
-                              )
-                            : _vm._e(),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c("b-col"),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ]),
+  return _c("admin-layout", { staticStyle: { "background-color": "white" } }, [
+    _c("h1", [_vm._v(" vista de legajos")]),
   ])
 }
 var staticRenderFns = []
