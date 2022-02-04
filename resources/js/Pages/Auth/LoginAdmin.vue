@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="account-pages my-4 pt-sm-4">
+    <div class="my-4 account-pages pt-sm-4">
       <div class="container">
         <div class="row">
           <div class="col-lg-12">
@@ -19,8 +19,8 @@
         <div class="row align-items-center justify-content-center" >
           <div class="col-md-8 col-lg-6 col-xl-5">
             <div class="card">
-              <div class="card-body p-3">
-                <div class="text-center mt-2">
+              <div class="p-3 card-body">
+                <div class="mt-2 text-center">
                   <h5 style="color:#64001D; font-weight:500; font-size:1.125rem; line-heigth:1.2;">Bienvenid@!</h5>
                   <p class="text-muted" style="color: #74788D; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
                     Inicie sesión para ingresar al SISTEMA DE <br> SUBDIRECCION DE RECURSOS HUMANOS.
@@ -28,7 +28,6 @@
                 </div>
                 <div class="p-2 mt-3">
                   <jet-validation-errors class="mb-4" />
-                  <form @submit.prevent="submit">
                     <div class="m-4 text-center">
                       <b-button
                         class="mb-4"
@@ -46,7 +45,6 @@
                         <p class="text-danger">{{ $page.props.errorLoginMessage }}</p>
                       </div>
                     </div>
-                  </form>
                   <div class="mt-4 text-center">
                     <p class="mb-0" style="color: #000000; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
                       Si no tiene correo institucional, no conoce su contraseña o tiene
@@ -88,39 +86,6 @@ export default {
     JetCheckbox,
     JetLabel,
     JetValidationErrors,
-  },
-
-  props: {
-    canResetPassword: Boolean,
-    status: String,
-  },
-
-  data() {
-    return {
-      form: this.$inertia.form({
-        email: "",
-        password: "",
-        remember: false,
-      }),
-    };
-  },
-
-  created() {
-    let sitebody = document.body;
-    sitebody.classList.add("authentication-bg");
-  },
-
-  methods: {
-    submit() {
-      this.form
-        .transform((data) => ({
-          ...data,
-          remember: this.form.remember ? "on" : "",
-        }))
-        .post(this.route("login"), {
-          onFinish: () => this.form.reset("password"),
-        });
-    },
   },
 };
 </script>

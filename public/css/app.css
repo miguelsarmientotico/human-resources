@@ -1,4 +1,4 @@
-/*! tailwindcss v2.2.9 | MIT License | https://tailwindcss.com */
+/*! tailwindcss v2.2.19 | MIT License | https://tailwindcss.com */
 
 /*! modern-normalize v1.1.0 | MIT License | https://github.com/sindresorhus/modern-normalize */
 
@@ -2193,6 +2193,7 @@ select {
 }
 
 .tw-sticky {
+  position: -webkit-sticky;
   position: sticky;
 }
 
@@ -34875,6 +34876,7 @@ select {
   }
 
   .sm\:tw-sticky {
+    position: -webkit-sticky;
     position: sticky;
   }
 
@@ -67479,6 +67481,7 @@ select {
   }
 
   .md\:tw-sticky {
+    position: -webkit-sticky;
     position: sticky;
   }
 
@@ -100083,6 +100086,7 @@ select {
   }
 
   .lg\:tw-sticky {
+    position: -webkit-sticky;
     position: sticky;
   }
 
@@ -132687,6 +132691,7 @@ select {
   }
 
   .xl\:tw-sticky {
+    position: -webkit-sticky;
     position: sticky;
   }
 
@@ -165291,6 +165296,7 @@ select {
   }
 
   .\32xl\:tw-sticky {
+    position: -webkit-sticky;
     position: sticky;
   }
 

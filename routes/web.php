@@ -3,51 +3,15 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
-// use App\Http\Controllers\UbigeoController;// 
-// use App\Http\Controllers\AdmisionEscuelaController;
-// use App\Http\Controllers\ProcesoFaseController;
-// use App\Http\Controllers\PreInscripcionController;
-// use App\Http\Controllers\PostulanteController;
-// use App\Http\Controllers\TipoDocController;
-// use App\Http\Controllers\FileController;
-// use App\Http\Controllers\InscripcionController;
-// use App\Http\Controllers\AdminController;
-// use App\Http\Controllers\OperadorController;
-// use App\Http\Controllers\DocuTipoController;
-// use App\Http\Controllers\ProcesoController;
-// use App\Http\Controllers\FaseController;
-// use App\Http\Controllers\EscuelaController;
-// use App\Http\Controllers\EspecialidadController;
-// use App\Http\Controllers\InstrumentoController;
-// use App\Http\Controllers\ColegioController;
-// use App\Http\Controllers\TipoExtraordinarioController;
-// use App\Http\Controllers\DocumentacionProcesoController;
 use App\Http\Controllers\LoginWithGoogleController;
 use App\Http\Controllers\LegajoController;
 use App\Http\Controllers\UnavaibleController;
 use App\Http\Controllers\LinkController;
-// use App\Http\Controllers\ConceptoMontoController;
-// use App\Http\Controllers\CorrecionController;
-// use App\Http\Controllers\AtencionController;
-// use App\Http\Controllers\ReporteController;
-// use App\Http\Controllers\TurnoController;
-// use App\Http\Controllers\VerifyEmailController;
-// use App\Http\Controllers\SedeController;
-// use App\Http\Controllers\AreaController;
-// use App\Http\Controllers\PabellonController;
-// use App\Http\Controllers\ProcesoFaseAulaController;
-// use App\Http\Controllers\AulaController;
-// use App\Http\Controllers\EmailController;
-// use App\Http\Controllers\UsuarioController;
-// use App\Http\Controllers\RolController;
-// use App\Http\Controllers\ValidacionController;
-// use App\Http\Controllers\DescuentoController;
-// use App\Http\Controllers\SolicitudController;
-// use App\Http\Controllers\TipoSolicitudController;
 use App\Http\Controllers\SupervisionController;
-// use App\Http\Controllers\UniversidadController;
-// use App\Http\Controllers\ProcesoEscuelaController;
-// use App\Http\Controllers\ImportExcelController;
+use App\Http\Controllers\UsuariosController;
+use App\Http\Controllers\RolesController;
+use App\Http\Controllers\PermisosController;
+use App\Http\Controllers\UsuariosRolesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -61,27 +25,39 @@ use App\Http\Controllers\SupervisionController;
 */
 
 Route::get('/', function () {
-    return Inertia::render('Auth/LoginAdmin', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+  return redirect('/acceso-admin');
 });
 
 Route::get('/acceso-admin', function () {
-    return Inertia::render('Auth/LoginAdmin');
+  return Inertia::render('Auth/LoginAdmin');
 })->name('admin.login');
 
-Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
-    Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
-});
-Route::name('escalafon.')->prefix('escalafon')->group(function () {
-    Route::post('/legajos/{legajo}/restaurar', [LegajoController::class, 'restore'])->name('legajos.restore');
-    Route::resource('legajos', LegajoController::class);
+Route::name('admin.')->prefix('admin')->group(function () {
+  Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+  Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios');
+  Route::get('/usuarios/nuevo', [UsuariosController::class, 'create'])->name('usuarios.nuevo');
+  Route::get('/usuarios/modificar', [UsuariosController::class, 'create'])->name('usuarios.show');
+
+  Route::post('/roles/{rol}/restaurar', [RolesController::class, 'restore'])->name('roles.restore');
+  Route::resource('roles', RolesController::class);
+  Route::post('/permisos/{permiso}/restaurar', [PermisosController::class, 'restore'])->name('permisos.restore');
+  Route::resource('permisos', PermisosController::class);
+  Route::post('/usuariosroles/{usuariosroles}/restaurar', [UsuariosRolesController::class, 'restore'])->name('usuariosroles.restore');
+  Route::resource('usuariosroles', UsuariosRolesController::class);
 });
 
 
-Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');
+Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
 Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
 
+Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->name('SendTestEmail');
+Route::get('/usuarios/get_email',  [UsuarioController::class, 'get_user_email'])->name('usuarios.get_email');
+
+Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
+
+
+Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
+Route::name('escalafon.')->prefix('escalafon')->group(function () {
+  Route::post('/legajos/{legajo}/restaurar', [LegajoController::class, 'restore'])->name('legajos.restore');
+  Route::resource('legajos', LegajoController::class);
+});

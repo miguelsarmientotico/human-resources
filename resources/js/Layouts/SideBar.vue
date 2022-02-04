@@ -1,3 +1,5 @@
+              <!-- :href="route('admin.dashboard')" -->
+              <!-- v-if="$permissions.can([{ name: 'Listar Dashboard' }])"-->
 <template>
   <div class="vertical-menu">
     <!-- LOGO -->
@@ -68,6 +70,31 @@
               <span style="color:white;">Dashboard</span>
             </inertia-link>
           </li>
+          <li
+          >
+            <a
+              href="javascript: void(0);"
+              class="has-arrow waves-effect"
+              @click="mostrarMenu(0)"
+              :class="{
+                'mm-active':
+                  path == 'usuarios' 
+              }"
+            >
+              <i class="uil-window-section"></i>
+              <span>Administracion</span>
+            </a>
+            <ul class="sub-menu" aria-expanded="false" v-show="show_menus[0]">
+              <li :class="{ 'mm-active': path == 'usuarios' }">
+                <inertia-link
+                  :href="route('admin.usuarios')"
+                  :class="{ active: path == 'usuarios' }"
+                >
+                  Usuarios
+                </inertia-link>
+              </li>
+            </ul>
+          </li>
           <li :class="{ 'mm-active': path == 'legajos' }">
             <inertia-link
               :class="{ active: path == 'legajos' }"
@@ -102,6 +129,28 @@ export default {
           icon: "uil-home-alt",
           children: null,
           path: route("admin.dashboard"), // Si no tiene children debe tener rutas
+        },
+        {
+          name: "administracion",
+          children: [
+            {
+              name: "Usuarios ",
+              path: route("admin.usuarios"),
+            },
+            {
+              name: "Roles",
+              path: route("admin.roles.index"),
+            },
+            {
+              name: "Permisos",
+              path: route("admin.permisos.index"),
+            },
+            {
+              name: "UsuariosRoles",
+              path: route("admin.usuariosroles.index"),
+            },
+          ],
+          icon: "uil-home-alt",
         },
         {
           name: "escalafon",
