@@ -32846,6 +32846,342 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.legajos.show",
@@ -32856,7 +33192,14 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       accion: "",
-      legajoForm: {}
+      legajoForm: {},
+      // ejemplo para los selects
+      selected: null,
+      options: [{
+        value: null,
+        text: 'Seleccione una opcion'
+      }] // datapicker'
+
     };
   },
   created: function created() {
@@ -114035,7 +114378,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n[data-v-2d3c8dcb] .nav-pills .mytab .nav-link:not(.active) {\n  background-color: #F6F6F6 !important;\n}\n[data-v-2d3c8dcb] .nav-pills .mytab .nav-link {\n  background-color: #64001D !important;\n}\n\n/* .tab-content > .tab-pane {\n  border: 1px solid;\n  border-left: 0px none;\n} */\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n[data-v-2d3c8dcb] .nav-pills .mytab .nav-link:not(.active) {\n  background-color: #F6F6F6 !important;\n}\n[data-v-2d3c8dcb] .nav-pills .mytab .nav-link {\n  background-color: #64001D !important;\n}\n.tab-content > .tab-pane[data-v-2d3c8dcb] {\n  border: 1px solid;\n  border-left: 0px none;\n  border-color: #F6F6F6;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -241095,7 +241438,7 @@ var render = function() {
                         "b-tab",
                         {
                           attrs: {
-                            title: "Datos Personales",
+                            title: "Datos Generales",
                             active: "",
                             "title-item-class": "mytab"
                           }
@@ -242113,7 +242456,7 @@ var render = function() {
                         "b-tab",
                         {
                           attrs: {
-                            title: "Datos Familiares",
+                            title: "Datos Principales",
                             "title-item-class": "mytab"
                           }
                         },
@@ -242126,69 +242469,991 @@ var render = function() {
                                 { attrs: { fluid: "" } },
                                 [
                                   _c(
+                                    "h5",
+                                    { staticStyle: { color: "#64001D" } },
+                                    [_vm._v("Datos Principales del Personal")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
                                     "b-row",
-                                    { attrs: { "align-h": "center" } },
                                     [
-                                      _c("b-col", { attrs: { cols: "9" } }, [
-                                        _c("form", [
+                                      _c(
+                                        "b-col",
+                                        [
                                           _c(
-                                            "div",
-                                            { staticClass: "form-row" },
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-2",
+                                                label: "Código:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
                                             [
-                                              _c(
-                                                "div",
-                                                {
-                                                  staticClass:
-                                                    "form-group col-md-3"
-                                                },
-                                                [
-                                                  _c(
-                                                    "label",
-                                                    {
-                                                      attrs: { for: "input01" }
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "Fecha de Nacimiento"
-                                                      )
-                                                    ]
-                                                  ),
-                                                  _vm._v(" "),
-                                                  _c("input", {
-                                                    staticClass: "form-control",
-                                                    attrs: { type: "date" }
-                                                  })
-                                                ]
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "div",
-                                                {
-                                                  staticClass:
-                                                    "form-group col-md-2"
-                                                },
-                                                [
-                                                  _c(
-                                                    "label",
-                                                    {
-                                                      attrs: { for: "input01" }
-                                                    },
-                                                    [_vm._v("Edad")]
-                                                  ),
-                                                  _vm._v(" "),
-                                                  _c("input", {
-                                                    staticClass: "form-control",
-                                                    staticStyle: {
-                                                      "text-align": "center"
-                                                    },
-                                                    attrs: { type: "number" }
-                                                  })
-                                                ]
-                                              )
-                                            ]
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese código del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
                                           )
-                                        ])
-                                      ])
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-2",
+                                                label: "Categoría:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-1",
+                                                label: "Fecha Ingreso:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-datepicker", {
+                                                staticClass: "mb-2",
+                                                attrs: { size: "sm" }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-2",
+                                                label: "Seleccione el cargo:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-2",
+                                                label: "Fecha ingreso cargo:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-datepicker", {
+                                                staticClass: "mb-2",
+                                                attrs: { size: "sm" }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-4",
+                                                label: "Fecha cese:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-datepicker", {
+                                                staticClass: "mb-2",
+                                                attrs: { size: "sm" }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "b-tab",
+                        {
+                          attrs: {
+                            title: "Datos Personales",
+                            "title-item-class": "mytab"
+                          }
+                        },
+                        [
+                          _c(
+                            "b-card-text",
+                            [
+                              _c(
+                                "b-container",
+                                { attrs: { fluid: "" } },
+                                [
+                                  _c(
+                                    "h5",
+                                    { staticStyle: { color: "#64001D" } },
+                                    [_vm._v("Datos del Personal")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-2",
+                                                label: "Domicilio:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese domicilio del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-5",
+                                                label: "Fecha nacimiento:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-datepicker", {
+                                                staticClass: "mb-2",
+                                                attrs: { size: "sm" }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-4",
+                                                label: "Lugar:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese lugar del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-5",
+                                                label: "Telefono:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese telefono del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-6",
+                                                label:
+                                                  "Seleccione grupo sanguineo:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-7",
+                                                label: "Seleccione sexo:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-8",
+                                                label:
+                                                  "Seleccione tipo brevete:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-9",
+                                                label:
+                                                  "Seleccione documento de identidad:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-10",
+                                                label:
+                                                  "Ingrese numero de documento:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese numero de documento del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-11",
+                                                label: "Ingrese domicilio:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese domicilio del dni del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-11",
+                                                label:
+                                                  "Ingrese lugar nacimiento:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese lugar nacimiento del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-11",
+                                                label: "Ingrese ubicacion:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese domicilio actual del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "b-tab",
+                        {
+                          attrs: {
+                            title: "Datos Familiares",
+                            "title-item-class": "mytab"
+                          }
+                        },
+                        [
+                          _c(
+                            "b-card-text",
+                            [
+                              _c("h5", { staticStyle: { color: "#64001D" } }, [
+                                _vm._v("Datos Familiares del Personal")
+                              ]),
+                              _vm._v(" "),
+                              _c(
+                                "b-container",
+                                { attrs: { fluid: "" } },
+                                [
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-12",
+                                                label:
+                                                  "Seleccione estado civil:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-13",
+                                                label:
+                                                  "Ingrese carga familiar:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese carga familiar del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-13",
+                                                label:
+                                                  "Ingrese nombre conyugue:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese nombre conyugue del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-14",
+                                                label: "Fecha nacimiento:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-datepicker", {
+                                                staticClass: "mb-2",
+                                                attrs: { size: "sm" }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-15",
+                                                label:
+                                                  "Ingrese lugar de nacimiento:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese lugar de nacimiento del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-16",
+                                                label:
+                                                  "Selecciona grado instruccion:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "b-tab",
+                        {
+                          attrs: {
+                            title: "Datos de Ubicación",
+                            "title-item-class": "mytab"
+                          }
+                        },
+                        [
+                          _c(
+                            "b-card-text",
+                            [
+                              _c("h5", { staticStyle: { color: "#64001D" } }, [
+                                _vm._v("Datos Ubicación del Personal")
+                              ]),
+                              _vm._v(" "),
+                              _c(
+                                "b-container",
+                                { attrs: { fluid: "" } },
+                                [
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-17",
+                                                label: "Seleccione zona:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-18",
+                                                label:
+                                                  "Seleccione FACULTAD/DEPENDENCIA:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-18",
+                                                label:
+                                                  "Seleccione DEPARTAMENTO/SUBDPTO.:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
                                     ],
                                     1
                                   )
@@ -242210,7 +243475,130 @@ var render = function() {
                             "title-item-class": "mytab"
                           }
                         },
-                        [_c("b-card-text", [_vm._v("Tab contents 2")])],
+                        [
+                          _c(
+                            "b-card-text",
+                            [
+                              _c("h5", { staticStyle: { color: "#64001D" } }, [
+                                _vm._v("Estudios Realizados del Personal")
+                              ]),
+                              _vm._v(" "),
+                              _c(
+                                "b-container",
+                                { attrs: { fluid: "" } },
+                                [
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-19",
+                                                label: "Seleccione grado:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-20",
+                                                label:
+                                                  "Ingrese descripcion del grado:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-2",
+                                                  size: "sm",
+                                                  placeholder:
+                                                    "Ingrese descripcion del grado del personal",
+                                                  autocomplete: "off"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-21",
+                                                label:
+                                                  "Seleccione institucion:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
                         1
                       ),
                       _vm._v(" "),
@@ -242218,11 +243606,79 @@ var render = function() {
                         "b-tab",
                         {
                           attrs: {
-                            title: "Tiempo Servicios",
+                            title: "Tiempo de Servicios",
                             "title-item-class": "mytab"
                           }
                         },
-                        [_c("b-card-text", [_vm._v("Tab contents 3")])],
+                        [
+                          _c(
+                            "b-card-text",
+                            [
+                              _c("h5", { staticStyle: { color: "#64001D" } }, [
+                                _vm._v("Tiempo de Servicios del Personal")
+                              ]),
+                              _vm._v(" "),
+                              _c(
+                                "b-container",
+                                { attrs: { fluid: "" } },
+                                [
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-14",
+                                                label: "Fecha Ingreso:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-datepicker", {
+                                                staticClass: "mb-2",
+                                                attrs: { size: "sm" }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c("b-col"),
+                                      _vm._v(" "),
+                                      _c("b-col")
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "b-tab",
+                        {
+                          attrs: {
+                            title: "Subir Archivos",
+                            "title-item-class": "mytab"
+                          }
+                        },
+                        [
+                          _c("b-card-text", [
+                            _vm._v("Panel para la Subida de Archivos")
+                          ])
+                        ],
                         1
                       )
                     ],

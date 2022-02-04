@@ -5,7 +5,7 @@
         <div>
           <b-card no-body>
             <b-tabs pills card vertical>
-              <b-tab title="Datos Personales" active title-item-class="mytab"><b-card-text>
+              <b-tab title="Datos Generales" active title-item-class="mytab"><b-card-text>
                 <b-form>
                   <b-container fluid>
                       <b-alert show variant="secondary">
@@ -222,37 +222,373 @@
                 </b-form>  
               </b-card-text>
               </b-tab>
-              <b-tab title="Datos Familiares" title-item-class="mytab">
+              <b-tab title="Datos Principales" title-item-class="mytab">
                 <b-card-text>
+                  <!-- Tab datos Principales -->
                   <b-container fluid>
-                    <b-row align-h="center">
-                      <b-col cols="9">
-                        <form>
-                          <div class="form-row">
-                            <div class="form-group col-md-3">
-                              <label style for="input01">Fecha de Nacimiento</label>
-                              <input
-                                type="date"
-                                class="form-control"
-                              />
-                            </div>
-                            <div class="form-group col-md-2">
-                              <label for="input01">Edad</label>
-                              <input
-                                type="number"
-                                class="form-control"
-                                style="text-align:center"
-                              />
-                            </div>
-                          </div>
-                        </form>
+                    <!-- <b-alert show variant="dark">
+                      <h6 style="color: #64001D;">Ingrese todos los datos principales del trabajador</h6>
+                    </b-alert> -->
+                    <h5 style="color: #64001D;">Datos Principales del Personal</h5>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-2" label="Código:" label-for="input-2">
+                          <b-form-input
+                          id="input-2"
+                          size="sm"
+                          placeholder="Ingrese código del personal"
+                          autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-2" label="Categoría:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-1" label="Fecha Ingreso:" label-for="input-2">
+                          <b-form-datepicker
+                          size="sm"
+                          class="mb-2">
+                          </b-form-datepicker>
+                        </b-form-group> 
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-2" label="Seleccione el cargo:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-2" label="Fecha ingreso cargo:" label-for="input-2">
+                          <b-form-datepicker 
+                          size="sm"
+                          class="mb-2">
+                          </b-form-datepicker>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-4" label="Fecha cese:" label-for="input-2">
+                          <b-form-datepicker 
+                          size="sm"
+                          class="mb-2">
+                          </b-form-datepicker>
+                        </b-form-group> 
                       </b-col>
                     </b-row>
                   </b-container>
                 </b-card-text>
               </b-tab>
-              <b-tab title="Estudios Realizados" title-item-class="mytab"><b-card-text>Tab contents 2</b-card-text></b-tab>
-              <b-tab title="Tiempo Servicios" title-item-class="mytab"><b-card-text>Tab contents 3</b-card-text></b-tab>
+              <b-tab title="Datos Personales" title-item-class="mytab">
+                <b-card-text>
+                  <!-- Tab Datos Personales -->
+                  <b-container fluid>
+                    <h5 style="color: #64001D;">Datos del Personal</h5>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-2" label="Domicilio:" label-for="input-2">
+                          <b-form-input
+                          id="input-2"
+                          size="sm"
+                          placeholder="Ingrese domicilio del personal"
+                          autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-5" label="Fecha nacimiento:" label-for="input-2">
+                          <b-form-datepicker 
+                          size="sm"
+                          class="mb-2">
+                          </b-form-datepicker>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-4" label="Lugar:" label-for="input-2">
+                          <b-form-input
+                          id="input-2"
+                          size="sm"
+                          placeholder="Ingrese lugar del personal"
+                          autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group> 
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-5" label="Telefono:" label-for="input-2">
+                          <b-form-input
+                          id="input-2"
+                          size="sm"
+                          placeholder="Ingrese telefono del personal"
+                          autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-6" label="Seleccione grupo sanguineo:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-7" label="Seleccione sexo:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-8" label="Seleccione tipo brevete:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-9" label="Seleccione documento de identidad:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-10" label="Ingrese numero de documento:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese numero de documento del personal"
+                            autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group> 
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-11" label="Ingrese domicilio:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese domicilio del dni del personal"
+                            autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-11" label="Ingrese lugar nacimiento:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese lugar nacimiento del personal"
+                            autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-11" label="Ingrese ubicacion:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese domicilio actual del personal"
+                            autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group> 
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+              <b-tab title="Datos Familiares" title-item-class="mytab">
+                <b-card-text>
+                  <!-- Tab Datos Familiares -->
+                  <h5 style="color: #64001D;">Datos Familiares del Personal</h5>
+                  <b-container fluid>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-12" label="Seleccione estado civil:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-13" label="Ingrese carga familiar:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese carga familiar del personal"
+                            autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-13" label="Ingrese nombre conyugue:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese nombre conyugue del personal"
+                            autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha nacimiento:" label-for="input-2">
+                            <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-15" label="Ingrese lugar de nacimiento:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese lugar de nacimiento del personal"
+                            autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-16" label="Selecciona grado instruccion:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+              <b-tab title="Datos de Ubicación" title-item-class="mytab">
+                <b-card-text>
+                  <!-- Tab Estudios Realizados -->
+                  <h5 style="color: #64001D;">Datos Ubicación del Personal</h5>
+                  <b-container fluid>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-17" label="Seleccione zona:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-18" label="Seleccione FACULTAD/DEPENDENCIA:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-18" label="Seleccione DEPARTAMENTO/SUBDPTO.:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+              <b-tab title="Estudios Realizados" title-item-class="mytab">
+                <b-card-text>
+                  <!-- Tab Estudios Realizados -->
+                  <h5 style="color: #64001D;">Estudios Realizados del Personal</h5>
+                  <b-container fluid>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-19" label="Seleccione grado:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-20" label="Ingrese descripcion del grado:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese descripcion del grado del personal"
+                            autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-21" label="Seleccione institucion:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+              <b-tab title="Tiempo de Servicios" title-item-class="mytab">
+                <b-card-text>
+                  <!-- Tab Tiempo de Servicios -->
+                  <h5 style="color: #64001D;">Tiempo de Servicios del Personal</h5>
+                  <b-container fluid>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Ingreso:" label-for="input-2">
+                            <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        
+                      </b-col>
+                      <b-col>
+                        
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+              <b-tab title="Subir Archivos" title-item-class="mytab">
+                <b-card-text>Panel para la Subida de Archivos</b-card-text>
+              </b-tab>
             </b-tabs>
           </b-card>
         </div>
@@ -297,6 +633,13 @@ export default {
     return {
       accion: "",
       legajoForm: {},
+
+      // ejemplo para los selects
+      selected: null,
+      options: [
+          { value: null, text: 'Seleccione una opcion' }
+      ]
+      // datapicker'
     };
   },
   created() {
@@ -348,8 +691,9 @@ export default {
     background-color: #64001D !important;
   }
 
-  /* .tab-content > .tab-pane {
+  .tab-content > .tab-pane {
     border: 1px solid;
     border-left: 0px none;
-  } */
+    border-color: #F6F6F6;
+  }
 </style>
