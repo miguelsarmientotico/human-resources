@@ -28969,7 +28969,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       select_colegio: false,
       select_anho: false,
       errores_validacion: [],
-      proxyUrl: "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/"
+      proxyUrl: "https://desarrollo.unsa.edu.pe/rrhh/jean/rrhh/public/"
     };
   },
   created: function created() {
@@ -30646,7 +30646,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       select_colegio: false,
       select_anho: false,
       errores_validacion: [],
-      proxyUrl: "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/"
+      proxyUrl: "https://desarrollo.unsa.edu.pe/rrhh/jean/rrhh/public/"
     };
   },
   created: function created() {
@@ -35240,6 +35240,197 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.legajos.show",
@@ -39041,16 +39232,16 @@ __webpack_require__.r(__webpack_exports__);
     },
     getReporteAsignacionCorreos: function getReporteAsignacionCorreos() {
       if (!this.modalidad.id) return;
-      var URL = "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/" + "/operador/reportes/correos-ceprunsa/".concat(this.modalidad.id);
+      var URL = "https://desarrollo.unsa.edu.pe/rrhh/jean/rrhh/public/" + "/operador/reportes/correos-ceprunsa/".concat(this.modalidad.id);
       window.open(URL, "_blank");
     },
     getReportePorAulas: function getReportePorAulas() {
       if (!this.modalidad.id) return;
-      var URL = "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/" + "/operador/reportes/inscritos-ceprunsa/".concat(this.modalidad.id);
+      var URL = "https://desarrollo.unsa.edu.pe/rrhh/jean/rrhh/public/" + "/operador/reportes/inscritos-ceprunsa/".concat(this.modalidad.id);
       window.open(URL, "_blank");
     },
     getReporteCeprunsaGeneral: function getReporteCeprunsaGeneral() {
-      var URL = "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/" + "/operador/reportes/inscritos-ceprunsa-general/".concat(this.modalidad.id);
+      var URL = "https://desarrollo.unsa.edu.pe/rrhh/jean/rrhh/public/" + "/operador/reportes/inscritos-ceprunsa-general/".concat(this.modalidad.id);
       window.open(URL, "_blank");
     },
     getReporteIngresantes: function getReporteIngresantes() {
@@ -55323,7 +55514,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 var config = {
-  APP_URL: "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/"
+  APP_URL: "https://desarrollo.unsa.edu.pe/rrhh/jean/rrhh/public/"
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (config);
 
@@ -246599,1024 +246790,6 @@ var render = function() {
                         "b-tab",
                         {
                           attrs: {
-                            title: "Datos Generales",
-                            active: "",
-                            "title-item-class": "mytab"
-                          }
-                        },
-                        [
-                          _c(
-                            "b-card-text",
-                            [
-                              _c(
-                                "b-form",
-                                [
-                                  _c(
-                                    "b-container",
-                                    { attrs: { fluid: "" } },
-                                    [
-                                      _c(
-                                        "b-alert",
-                                        {
-                                          attrs: {
-                                            show: "",
-                                            variant: "secondary"
-                                          }
-                                        },
-                                        [
-                                          _c(
-                                            "b-row",
-                                            [
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-2",
-                                                        label:
-                                                          "Codigo del Personal:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese código",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .codigo,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "codigo",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.codigo"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .codigo
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .codigo
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-alert",
-                                        {
-                                          attrs: {
-                                            show: "",
-                                            variant: "secondary"
-                                          }
-                                        },
-                                        [
-                                          _c(
-                                            "b-row",
-                                            [
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-3",
-                                                        label: "Primer Nombre:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese primer nombre",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .primer_nombre,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "primer_nombre",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.primer_nombre"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .primer_nombre
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .primer_nombre
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-4",
-                                                        label:
-                                                          "Segundo Nombre:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese segundo nombre",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .segundo_nombre,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "segundo_nombre",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.segundo_nombre"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .segundo_nombre
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .segundo_nombre
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-6",
-                                                        label:
-                                                          "Primer Apellido:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese primer apellido",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .primer_apellido,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "primer_apellido",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.primer_apellido"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .primer_apellido
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .primer_apellido
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-7",
-                                                        label:
-                                                          "Segundo Apellido:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese segundo apellido",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .segundo_apellido,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "segundo_apellido",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.segundo_apellido"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .segundo_apellido
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .segundo_apellido
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-alert",
-                                        {
-                                          attrs: {
-                                            show: "",
-                                            variant: "secondary"
-                                          }
-                                        },
-                                        [
-                                          _c(
-                                            "b-row",
-                                            [
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-5",
-                                                        label: "Telefono:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese telefono",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .telefono,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "telefono",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.telefono"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .telefono
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .telefono
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-8",
-                                                        label: "Celular:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese celular",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .celular,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "celular",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.celular"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .celular
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .celular
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-10",
-                                                        label:
-                                                          "Correo Institucional:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese correo institucional",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .correo_insitucional,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "correo_insitucional",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.correo_insitucional"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .correo_insitucional
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .correo_insitucional
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-11",
-                                                        label:
-                                                          "Correo Personal:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese correo personal",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .correo_personal,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "correo_personal",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.correo_personal"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .correo_personal
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .correo_personal
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-alert",
-                                        {
-                                          attrs: {
-                                            show: "",
-                                            variant: "secondary"
-                                          }
-                                        },
-                                        [
-                                          _c(
-                                            "b-row",
-                                            [
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-9",
-                                                        label: "Sexo:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese sexo",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm.sexo,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "sexo",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.sexo"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .sexo
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .sexo
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-12",
-                                                        label: "Nacionalidad:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese nacionalidad",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .nacionalidad,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "nacionalidad",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.nacionalidad"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .nacionalidad
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .nacionalidad
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-13",
-                                                        label: "Estado Civil:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese estado civil",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm
-                                                              .estado_civil,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "estado_civil",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.estado_civil"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .estado_civil
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .estado_civil
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "b-col",
-                                                [
-                                                  _c(
-                                                    "b-form-group",
-                                                    {
-                                                      attrs: {
-                                                        id: "input-group-14",
-                                                        label: "Edad:",
-                                                        "label-for": "input-2"
-                                                      }
-                                                    },
-                                                    [
-                                                      _c("b-form-input", {
-                                                        attrs: {
-                                                          id: "input-2",
-                                                          placeholder:
-                                                            "Ingrese edad",
-                                                          autocomplete: "off",
-                                                          readonly:
-                                                            _vm.accion ==
-                                                            "Mostrar"
-                                                        },
-                                                        model: {
-                                                          value:
-                                                            _vm.legajoForm.edad,
-                                                          callback: function(
-                                                            $$v
-                                                          ) {
-                                                            _vm.$set(
-                                                              _vm.legajoForm,
-                                                              "edad",
-                                                              $$v
-                                                            )
-                                                          },
-                                                          expression:
-                                                            "legajoForm.edad"
-                                                        }
-                                                      }),
-                                                      _vm._v(" "),
-                                                      _vm.$page.props.errors
-                                                        .edad
-                                                        ? _c(
-                                                            "div",
-                                                            {
-                                                              staticClass:
-                                                                "text-danger"
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "\n                                  " +
-                                                                  _vm._s(
-                                                                    _vm.$page
-                                                                      .props
-                                                                      .errors
-                                                                      .edad
-                                                                  ) +
-                                                                  "\n                                  "
-                                                              )
-                                                            ]
-                                                          )
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    ],
-                                    1
-                                  )
-                                ],
-                                1
-                              )
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-tab",
-                        {
-                          attrs: {
                             title: "Datos Principales",
                             "title-item-class": "mytab"
                           }
@@ -247645,9 +246818,68 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
+                                                id: "input-group-1",
+                                                label: "Codigo:",
+                                                "label-for": "input-1"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-1",
+                                                  placeholder: "Ingrese código",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
                                                 id: "input-group-2",
-                                                label: "Código:",
+                                                label: "Estado:",
                                                 "label-for": "input-2"
                                               }
                                             },
@@ -247655,46 +246887,43 @@ var render = function() {
                                               _c("b-form-input", {
                                                 attrs: {
                                                   id: "input-2",
-                                                  size: "sm",
-                                                  placeholder:
-                                                    "Ingrese código del personal",
-                                                  autocomplete: "off"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-2",
-                                                label: "Categoría:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-select", {
-                                                attrs: {
-                                                  size: "sm",
-                                                  options: _vm.options
+                                                  placeholder: "Ingrese estado",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
                                                 },
                                                 model: {
-                                                  value: _vm.selected,
+                                                  value: _vm.legajoForm.codigo,
                                                   callback: function($$v) {
-                                                    _vm.selected = $$v
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
                                                   },
-                                                  expression: "selected"
+                                                  expression:
+                                                    "legajoForm.codigo"
                                                 }
-                                              })
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
@@ -247709,17 +246938,53 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-1",
-                                                label: "Fecha Ingreso:",
-                                                "label-for": "input-2"
+                                                id: "input-group-3",
+                                                label: "Vinculo Laboral:",
+                                                "label-for": "input-3"
                                               }
                                             },
                                             [
-                                              _c("b-form-datepicker", {
-                                                staticClass: "mb-2",
-                                                attrs: { size: "sm" }
-                                              })
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-3",
+                                                  placeholder:
+                                                    "Ingrese vinculo laboral",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
@@ -247740,26 +247005,53 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-2",
-                                                label: "Seleccione el cargo:",
-                                                "label-for": "input-2"
+                                                id: "input-group-4",
+                                                label: "Horas Semanales:",
+                                                "label-for": "input-4"
                                               }
                                             },
                                             [
-                                              _c("b-form-select", {
+                                              _c("b-form-input", {
                                                 attrs: {
-                                                  size: "sm",
-                                                  options: _vm.options
+                                                  id: "input-4",
+                                                  placeholder:
+                                                    "Ingrese horas semanales",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
                                                 },
                                                 model: {
-                                                  value: _vm.selected,
+                                                  value: _vm.legajoForm.codigo,
                                                   callback: function($$v) {
-                                                    _vm.selected = $$v
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
                                                   },
-                                                  expression: "selected"
+                                                  expression:
+                                                    "legajoForm.codigo"
                                                 }
-                                              })
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
@@ -247774,17 +247066,53 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-2",
-                                                label: "Fecha ingreso cargo:",
-                                                "label-for": "input-2"
+                                                id: "input-group-5",
+                                                label: "Categoría:",
+                                                "label-for": "input-5"
                                               }
                                             },
                                             [
-                                              _c("b-form-datepicker", {
-                                                staticClass: "mb-2",
-                                                attrs: { size: "sm" }
-                                              })
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-5",
+                                                  placeholder:
+                                                    "Ingrese categoría",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
@@ -247799,17 +247127,53 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-4",
-                                                label: "Fecha cese:",
-                                                "label-for": "input-2"
+                                                id: "input-group-6",
+                                                label: "Observación:",
+                                                "label-for": "input-6"
                                               }
                                             },
                                             [
-                                              _c("b-form-datepicker", {
-                                                staticClass: "mb-2",
-                                                attrs: { size: "sm" }
-                                              })
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-6",
+                                                  placeholder:
+                                                    "Ingrese observación",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
@@ -247861,195 +247225,60 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-2",
-                                                label: "Domicilio:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-input", {
-                                                attrs: {
-                                                  id: "input-2",
-                                                  size: "sm",
-                                                  placeholder:
-                                                    "Ingrese domicilio del personal",
-                                                  autocomplete: "off"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-5",
-                                                label: "Fecha nacimiento:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-datepicker", {
-                                                staticClass: "mb-2",
-                                                attrs: { size: "sm" }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-4",
-                                                label: "Lugar:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-input", {
-                                                attrs: {
-                                                  id: "input-2",
-                                                  size: "sm",
-                                                  placeholder:
-                                                    "Ingrese lugar del personal",
-                                                  autocomplete: "off"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "b-row",
-                                    [
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-5",
-                                                label: "Telefono:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-input", {
-                                                attrs: {
-                                                  id: "input-2",
-                                                  size: "sm",
-                                                  placeholder:
-                                                    "Ingrese telefono del personal",
-                                                  autocomplete: "off"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-6",
-                                                label:
-                                                  "Seleccione grupo sanguineo:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-select", {
-                                                attrs: {
-                                                  size: "sm",
-                                                  options: _vm.options
-                                                },
-                                                model: {
-                                                  value: _vm.selected,
-                                                  callback: function($$v) {
-                                                    _vm.selected = $$v
-                                                  },
-                                                  expression: "selected"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
                                                 id: "input-group-7",
-                                                label: "Seleccione sexo:",
-                                                "label-for": "input-2"
+                                                label: "Tipo Documento:",
+                                                "label-for": "input-7"
                                               }
                                             },
                                             [
-                                              _c("b-form-select", {
+                                              _c("b-form-input", {
                                                 attrs: {
-                                                  size: "sm",
-                                                  options: _vm.options
+                                                  id: "input-7",
+                                                  placeholder:
+                                                    "Ingrese tipo documento",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
                                                 },
                                                 model: {
-                                                  value: _vm.selected,
+                                                  value: _vm.legajoForm.codigo,
                                                   callback: function($$v) {
-                                                    _vm.selected = $$v
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
                                                   },
-                                                  expression: "selected"
+                                                  expression:
+                                                    "legajoForm.codigo"
                                                 }
-                                              })
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
                                         ],
                                         1
-                                      )
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "b-row",
-                                    [
+                                      ),
+                                      _vm._v(" "),
                                       _c(
                                         "b-col",
                                         [
@@ -248057,93 +247286,113 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
                                                 id: "input-group-8",
-                                                label:
-                                                  "Seleccione tipo brevete:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-select", {
-                                                attrs: {
-                                                  size: "sm",
-                                                  options: _vm.options
-                                                },
-                                                model: {
-                                                  value: _vm.selected,
-                                                  callback: function($$v) {
-                                                    _vm.selected = $$v
-                                                  },
-                                                  expression: "selected"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-9",
-                                                label:
-                                                  "Seleccione tipo de documento:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-select", {
-                                                attrs: {
-                                                  size: "sm",
-                                                  options: _vm.options
-                                                },
-                                                model: {
-                                                  value: _vm.selected,
-                                                  callback: function($$v) {
-                                                    _vm.selected = $$v
-                                                  },
-                                                  expression: "selected"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-10",
-                                                label:
-                                                  "Ingrese numero de documento:",
-                                                "label-for": "input-2"
+                                                label: "Número Documento:",
+                                                "label-for": "input-8"
                                               }
                                             },
                                             [
                                               _c("b-form-input", {
                                                 attrs: {
-                                                  id: "input-2",
-                                                  size: "sm",
+                                                  id: "input-8",
                                                   placeholder:
-                                                    "Ingrese numero de documento del personal",
-                                                  autocomplete: "off"
+                                                    "Ingrese numero documento",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
                                                 }
-                                              })
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-9",
+                                                label: "Nombres:",
+                                                "label-for": "input-9"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-9",
+                                                  placeholder: "Ingrese nombre",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
@@ -248164,22 +247413,53 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-11",
-                                                label: "Ingrese domicilio:",
-                                                "label-for": "input-2"
+                                                id: "input-group-10",
+                                                label: "Apellido Paterno:",
+                                                "label-for": "input-10"
                                               }
                                             },
                                             [
                                               _c("b-form-input", {
                                                 attrs: {
-                                                  id: "input-2",
-                                                  size: "sm",
+                                                  id: "input-10",
                                                   placeholder:
-                                                    "Ingrese domicilio del dni del personal",
-                                                  autocomplete: "off"
+                                                    "Ingrese apellido paterno",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
                                                 }
-                                              })
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
@@ -248194,23 +247474,53 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
                                                 id: "input-group-11",
-                                                label:
-                                                  "Ingrese lugar nacimiento:",
-                                                "label-for": "input-2"
+                                                label: "Apellido Materno:",
+                                                "label-for": "input-11"
                                               }
                                             },
                                             [
                                               _c("b-form-input", {
                                                 attrs: {
-                                                  id: "input-2",
-                                                  size: "sm",
+                                                  id: "input-11",
                                                   placeholder:
-                                                    "Ingrese lugar nacimiento del personal",
-                                                  autocomplete: "off"
+                                                    "Ingrese apellido materno",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
                                                 }
-                                              })
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
@@ -248225,28 +247535,943 @@ var render = function() {
                                             "b-form-group",
                                             {
                                               attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-11",
-                                                label: "Ingrese ubicacion:",
-                                                "label-for": "input-2"
+                                                id: "input-group-12",
+                                                label: "Ubigeo:",
+                                                "label-for": "input-12"
                                               }
                                             },
                                             [
                                               _c("b-form-input", {
                                                 attrs: {
-                                                  id: "input-2",
-                                                  size: "sm",
+                                                  id: "input-11",
                                                   placeholder:
-                                                    "Ingrese domicilio actual del personal",
-                                                  autocomplete: "off"
+                                                    "Ingrese codigo ubigeo",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
                                                 }
-                                              })
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
                                             ],
                                             1
                                           )
                                         ],
                                         1
                                       )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-13",
+                                                label: "Pais Nacimiento:",
+                                                "label-for": "input-13"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-13",
+                                                  placeholder:
+                                                    "Ingrese pais nacimiento",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-14",
+                                                label: "Pais Actual:",
+                                                "label-for": "input-14"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-14",
+                                                  placeholder:
+                                                    "Ingrese pais donde reside actualmente",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-15",
+                                                label: "Direccion Actual:",
+                                                "label-for": "input-15"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-15",
+                                                  placeholder:
+                                                    "Ingrese direccion donde reside actualmente",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-16",
+                                                label: "Referencia Actual:",
+                                                "label-for": "input-16"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-16",
+                                                  placeholder:
+                                                    "Ingrese referencia donde reside actualmente",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-17",
+                                                label: "Direccion DNI:",
+                                                "label-for": "input-17"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-17",
+                                                  placeholder:
+                                                    "Ingrese direccion que registra en el dni",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-18",
+                                                label: "Nacionalidad:",
+                                                "label-for": "input-18"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-18",
+                                                  placeholder:
+                                                    "Ingrese nacionalidad",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-19",
+                                                label: "Sexo:",
+                                                "label-for": "input-19"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-19",
+                                                  placeholder: "Ingrese sexo",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-20",
+                                                label: "Edad:",
+                                                "label-for": "input-20"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-20",
+                                                  placeholder: "Ingrese edad",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-21",
+                                                label: "Correo Institucional:",
+                                                "label-for": "input-21"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-21",
+                                                  placeholder:
+                                                    "Ingrese correo insitucional",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-22",
+                                                label: "Correo Personal:",
+                                                "label-for": "input-22"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-22",
+                                                  placeholder:
+                                                    "Ingrese correo personal",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-23",
+                                                label: "Telefóno:",
+                                                "label-for": "input-23"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-23",
+                                                  placeholder:
+                                                    "Ingrese numero de telefóno",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-24",
+                                                label: "Celular:",
+                                                "label-for": "input-24"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-24",
+                                                  placeholder:
+                                                    "Ingrese numero celular",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "b-row",
+                                    [
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-25",
+                                                label: "Estado Civil:",
+                                                "label-for": "input-25"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-25",
+                                                  placeholder:
+                                                    "Ingrese estado civil",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                id: "input-group-26",
+                                                label: "Grupo Sanguineo:",
+                                                "label-for": "input-26"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-input", {
+                                                attrs: {
+                                                  id: "input-26",
+                                                  placeholder:
+                                                    "Ingrese grupo sanguineo",
+                                                  autocomplete: "off",
+                                                  readonly:
+                                                    _vm.accion == "Mostrar"
+                                                },
+                                                model: {
+                                                  value: _vm.legajoForm.codigo,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.legajoForm,
+                                                      "codigo",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "legajoForm.codigo"
+                                                }
+                                              }),
+                                              _vm._v(" "),
+                                              _vm.$page.props.errors.codigo
+                                                ? _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "text-danger"
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          " +
+                                                          _vm._s(
+                                                            _vm.$page.props
+                                                              .errors.codigo
+                                                          ) +
+                                                          "\n                          "
+                                                      )
+                                                    ]
+                                                  )
+                                                : _vm._e()
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c("b-col")
                                     ],
                                     1
                                   )
