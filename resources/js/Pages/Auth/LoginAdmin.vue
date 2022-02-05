@@ -2,16 +2,18 @@
   <div>
     <div class="my-4 account-pages pt-sm-4">
       <div class="container">
-        <div class="row">
+        <div class="row align-items-center justify-content-center" >
           <div class="col-lg-12">
             <div class="text-center">
-              <a href="#" class="mb-4 d-block auth-logo">
+              <a href="#" class="mx-auto d-block auth-logo">
+        <div class="row align-items-center justify-content-center mb-4" >
                 <img
                   src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/recursoshumanos/recursoshumanos_guinda_negro_recortada.png"
                   alt=""
                   height="85"
                   class="logo logo-dark"
                 />
+              </div>
               </a>
             </div>
           </div>
