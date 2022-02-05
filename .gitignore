@@ -15,10 +15,3 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 /storage/framework/laravel-excel/*
-/.idea
-/.vscode
-Dockerfile.dev
-index.php
-Dockerfile.dev
-modelos.sh
-/public/js/app.js
