@@ -28969,7 +28969,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       select_colegio: false,
       select_anho: false,
       errores_validacion: [],
-      proxyUrl: "http://rrhh.dev"
+      proxyUrl: "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/"
     };
   },
   created: function created() {
@@ -30646,7 +30646,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       select_colegio: false,
       select_anho: false,
       errores_validacion: [],
-      proxyUrl: "http://rrhh.dev"
+      proxyUrl: "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/"
     };
   },
   created: function created() {
@@ -39041,16 +39041,16 @@ __webpack_require__.r(__webpack_exports__);
     },
     getReporteAsignacionCorreos: function getReporteAsignacionCorreos() {
       if (!this.modalidad.id) return;
-      var URL = "http://rrhh.dev" + "/operador/reportes/correos-ceprunsa/".concat(this.modalidad.id);
+      var URL = "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/" + "/operador/reportes/correos-ceprunsa/".concat(this.modalidad.id);
       window.open(URL, "_blank");
     },
     getReportePorAulas: function getReportePorAulas() {
       if (!this.modalidad.id) return;
-      var URL = "http://rrhh.dev" + "/operador/reportes/inscritos-ceprunsa/".concat(this.modalidad.id);
+      var URL = "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/" + "/operador/reportes/inscritos-ceprunsa/".concat(this.modalidad.id);
       window.open(URL, "_blank");
     },
     getReporteCeprunsaGeneral: function getReporteCeprunsaGeneral() {
-      var URL = "http://rrhh.dev" + "/operador/reportes/inscritos-ceprunsa-general/".concat(this.modalidad.id);
+      var URL = "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/" + "/operador/reportes/inscritos-ceprunsa-general/".concat(this.modalidad.id);
       window.open(URL, "_blank");
     },
     getReporteIngresantes: function getReporteIngresantes() {
@@ -55323,7 +55323,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 var config = {
-  APP_URL: "http://rrhh.dev"
+  APP_URL: "https://desarrollo.unsa.edu.pe/rrhh/luis/rrhh/public/"
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (config);
 
