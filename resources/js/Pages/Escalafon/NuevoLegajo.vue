@@ -365,7 +365,7 @@
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-9" label="Seleccione documento de identidad:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-9" label="Seleccione tipo de documento:" label-for="input-2">
                           <b-form-select
                             size="sm"
                             v-model="selected"

@@ -242934,7 +242934,7 @@ var render = function() {
                                                 "label-size": "sm",
                                                 id: "input-group-9",
                                                 label:
-                                                  "Seleccione documento de identidad:",
+                                                  "Seleccione tipo de documento:",
                                                 "label-for": "input-2"
                                               }
                                             },
