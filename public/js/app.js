@@ -34446,66 +34446,73 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         "class": "text-center",
         sortable: true
       }, {
-        key: "primer_nombre",
-        label: "NOMBRE(1)",
+        key: "estado",
+        label: "ESTADO",
         "class": "text-center",
         sortable: true
       }, {
-        key: "segundo_nombre",
-        label: "NOMBRE(2)",
+        key: "vinculo_laboral",
+        label: "VINCULO LABORAL",
         "class": "text-center",
         sortable: true
       }, {
-        key: "primer_apellido",
-        label: "APELLIDO(1)",
+        key: "duracion_semanal_actividades",
+        label: "HRS. X SEM.",
         "class": "text-center",
         sortable: true
       }, {
-        key: "segundo_apellido",
-        label: "APELLIDO(2)",
+        key: "categoria",
+        label: "CATEGORÍA",
         "class": "text-center",
         sortable: true
       }, {
-        key: "nacionalidad",
-        label: "NACIONALIDAD",
+        key: "observacion",
+        label: "OBSERVACIÓN",
         "class": "text-center",
         sortable: true
-      }, {
-        key: "sexo",
-        label: "SEXO",
-        "class": "text-center",
-        sortable: true
-      }, {
-        key: "correo_insitucional",
-        label: "CORREO-UNSA",
-        "class": "text-center",
-        sortable: true
-      }, {
-        key: "correo_personal",
-        label: "CORREO",
-        "class": "text-center",
-        sortable: true
-      }, {
-        key: "telefono",
-        label: "TELEFONO",
-        "class": "text-center",
-        sortable: true
-      }, {
-        key: "celular",
-        label: "CELULAR",
-        "class": "text-center",
-        sortable: true
-      }, {
-        key: "estado_civil",
-        label: "ESTADO CIVIL",
-        "class": "text-center",
-        sortable: true
-      }, {
-        key: "edad",
-        label: "EDAD",
-        "class": "text-center",
-        sortable: true
-      }, {
+      }, // {
+      //   key: "sexo",
+      //   label: "SEXO",
+      //   class: "text-center",
+      //   sortable: true,
+      // },
+      // {
+      //   key: "correo_insitucional",
+      //   label: "CORREO-UNSA",
+      //   class: "text-center",
+      //   sortable: true,
+      // },
+      // {
+      //   key: "correo_personal",
+      //   label: "CORREO",
+      //   class: "text-center",
+      //   sortable: true,
+      // },
+      // {
+      //   key: "telefono",
+      //   label: "TELEFONO",
+      //   class: "text-center",
+      //   sortable: true,
+      // },
+      // {
+      //   key: "celular",
+      //   label: "CELULAR",
+      //   class: "text-center",
+      //   sortable: true,
+      // },
+      // {
+      //   key: "estado_civil",
+      //   label: "ESTADO CIVIL",
+      //   class: "text-center",
+      //   sortable: true,
+      // },
+      // {
+      //   key: "edad",
+      //   label: "EDAD",
+      //   class: "text-center",
+      //   sortable: true,
+      // },
+      {
         key: "condicion",
         label: "Condicion",
         "class": "text-center",
@@ -35411,26 +35418,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.legajos.show",
@@ -35456,19 +35443,29 @@ __webpack_require__.r(__webpack_exports__);
       this.accion = "Crear";
     } else {
       this.legajoForm = {
+        id: 3,
         codigo: this.legajo.codigo,
-        primer_nombre: this.legajo.primer_nombre,
-        segundo_nombre: this.legajo.segundo_nombre,
-        primer_apellido: this.legajo.primer_apellido,
-        segundo_apellido: this.legajo.segundo_apellido,
-        nacionalidad: this.legajo.nacionalidad,
-        sexo: this.legajo.sexo,
-        correo_insitucional: this.legajo.correo_insitucional,
-        correo_personal: this.legajo.correo_personal,
-        telefono: this.legajo.telefono,
-        celular: this.legajo.celular,
-        estado_civil: this.legajo.estado_civil,
-        edad: this.legajo.edad
+        estado: this.legajo.estado,
+        vinculo_laboral: this.legajo.vinculo_laboral,
+        duracion_semanal_actividades: this.legajo.duracion_semanal_actividades,
+        categoria: this.legajo.categoria,
+        observacion: this.legajo.observacion,
+        cargo_laboral_id: 1,
+        estudio_id: 1,
+        historial_id: 1 // codigo: this.legajo.codigo,
+        // primer_nombre: this.legajo.primer_nombre,
+        // segundo_nombre: this.legajo.segundo_nombre,
+        // primer_apellido: this.legajo.primer_apellido,
+        // segundo_apellido: this.legajo.segundo_apellido,
+        // nacionalidad: this.legajo.nacionalidad,
+        // sexo: this.legajo.sexo,
+        // correo_insitucional: this.legajo.correo_insitucional,
+        // correo_personal: this.legajo.correo_personal,
+        // telefono: this.legajo.telefono,        
+        // celular: this.legajo.celular,
+        // estado_civil: this.legajo.estado_civil,
+        // edad: this.legajo.edad,
+
       };
       this.accion = "Mostrar";
     }
@@ -246893,20 +246890,20 @@ var render = function() {
                                                     _vm.accion == "Mostrar"
                                                 },
                                                 model: {
-                                                  value: _vm.legajoForm.codigo,
+                                                  value: _vm.legajoForm.estado,
                                                   callback: function($$v) {
                                                     _vm.$set(
                                                       _vm.legajoForm,
-                                                      "codigo",
+                                                      "estado",
                                                       $$v
                                                     )
                                                   },
                                                   expression:
-                                                    "legajoForm.codigo"
+                                                    "legajoForm.estado"
                                                 }
                                               }),
                                               _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
+                                              _vm.$page.props.errors.estado
                                                 ? _c(
                                                     "div",
                                                     {
@@ -246917,7 +246914,7 @@ var render = function() {
                                                         "\n                          " +
                                                           _vm._s(
                                                             _vm.$page.props
-                                                              .errors.codigo
+                                                              .errors.estado
                                                           ) +
                                                           "\n                          "
                                                       )
@@ -246954,20 +246951,23 @@ var render = function() {
                                                     _vm.accion == "Mostrar"
                                                 },
                                                 model: {
-                                                  value: _vm.legajoForm.codigo,
+                                                  value:
+                                                    _vm.legajoForm
+                                                      .vinculo_laboral,
                                                   callback: function($$v) {
                                                     _vm.$set(
                                                       _vm.legajoForm,
-                                                      "codigo",
+                                                      "vinculo_laboral",
                                                       $$v
                                                     )
                                                   },
                                                   expression:
-                                                    "legajoForm.codigo"
+                                                    "legajoForm.vinculo_laboral"
                                                 }
                                               }),
                                               _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
+                                              _vm.$page.props.errors
+                                                .vinculo_laboral
                                                 ? _c(
                                                     "div",
                                                     {
@@ -246978,7 +246978,8 @@ var render = function() {
                                                         "\n                          " +
                                                           _vm._s(
                                                             _vm.$page.props
-                                                              .errors.codigo
+                                                              .errors
+                                                              .vinculo_laboral
                                                           ) +
                                                           "\n                          "
                                                       )
@@ -247021,20 +247022,23 @@ var render = function() {
                                                     _vm.accion == "Mostrar"
                                                 },
                                                 model: {
-                                                  value: _vm.legajoForm.codigo,
+                                                  value:
+                                                    _vm.legajoForm
+                                                      .duracion_semanal_actividades,
                                                   callback: function($$v) {
                                                     _vm.$set(
                                                       _vm.legajoForm,
-                                                      "codigo",
+                                                      "duracion_semanal_actividades",
                                                       $$v
                                                     )
                                                   },
                                                   expression:
-                                                    "legajoForm.codigo"
+                                                    "legajoForm.duracion_semanal_actividades"
                                                 }
                                               }),
                                               _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
+                                              _vm.$page.props.errors
+                                                .duracion_semanal_actividades
                                                 ? _c(
                                                     "div",
                                                     {
@@ -247045,7 +247049,8 @@ var render = function() {
                                                         "\n                          " +
                                                           _vm._s(
                                                             _vm.$page.props
-                                                              .errors.codigo
+                                                              .errors
+                                                              .duracion_semanal_actividades
                                                           ) +
                                                           "\n                          "
                                                       )
@@ -247082,20 +247087,21 @@ var render = function() {
                                                     _vm.accion == "Mostrar"
                                                 },
                                                 model: {
-                                                  value: _vm.legajoForm.codigo,
+                                                  value:
+                                                    _vm.legajoForm.categoria,
                                                   callback: function($$v) {
                                                     _vm.$set(
                                                       _vm.legajoForm,
-                                                      "codigo",
+                                                      "categoria",
                                                       $$v
                                                     )
                                                   },
                                                   expression:
-                                                    "legajoForm.codigo"
+                                                    "legajoForm.categoria"
                                                 }
                                               }),
                                               _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
+                                              _vm.$page.props.errors.categoria
                                                 ? _c(
                                                     "div",
                                                     {
@@ -247106,7 +247112,7 @@ var render = function() {
                                                         "\n                          " +
                                                           _vm._s(
                                                             _vm.$page.props
-                                                              .errors.codigo
+                                                              .errors.categoria
                                                           ) +
                                                           "\n                          "
                                                       )
@@ -247143,20 +247149,21 @@ var render = function() {
                                                     _vm.accion == "Mostrar"
                                                 },
                                                 model: {
-                                                  value: _vm.legajoForm.codigo,
+                                                  value:
+                                                    _vm.legajoForm.observacion,
                                                   callback: function($$v) {
                                                     _vm.$set(
                                                       _vm.legajoForm,
-                                                      "codigo",
+                                                      "observacion",
                                                       $$v
                                                     )
                                                   },
                                                   expression:
-                                                    "legajoForm.codigo"
+                                                    "legajoForm.observacion"
                                                 }
                                               }),
                                               _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
+                                              _vm.$page.props.errors.observacion
                                                 ? _c(
                                                     "div",
                                                     {
@@ -247167,7 +247174,8 @@ var render = function() {
                                                         "\n                          " +
                                                           _vm._s(
                                                             _vm.$page.props
-                                                              .errors.codigo
+                                                              .errors
+                                                              .observacion
                                                           ) +
                                                           "\n                          "
                                                       )
@@ -247239,39 +247247,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247300,39 +247277,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247360,39 +247306,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247427,39 +247342,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247488,39 +247372,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247549,39 +247402,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247616,39 +247438,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247677,39 +247468,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247738,39 +247498,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247805,39 +247534,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247866,39 +247564,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247927,39 +247594,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -247993,39 +247629,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -248053,39 +247658,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -248114,39 +247688,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -248181,39 +247724,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -248242,39 +247754,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -248303,39 +247784,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -248370,39 +247820,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -248431,39 +247850,8 @@ var render = function() {
                                                   autocomplete: "off",
                                                   readonly:
                                                     _vm.accion == "Mostrar"
-                                                },
-                                                model: {
-                                                  value: _vm.legajoForm.codigo,
-                                                  callback: function($$v) {
-                                                    _vm.$set(
-                                                      _vm.legajoForm,
-                                                      "codigo",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression:
-                                                    "legajoForm.codigo"
                                                 }
-                                              }),
-                                              _vm._v(" "),
-                                              _vm.$page.props.errors.codigo
-                                                ? _c(
-                                                    "div",
-                                                    {
-                                                      staticClass: "text-danger"
-                                                    },
-                                                    [
-                                                      _vm._v(
-                                                        "\n                          " +
-                                                          _vm._s(
-                                                            _vm.$page.props
-                                                              .errors.codigo
-                                                          ) +
-                                                          "\n                          "
-                                                      )
-                                                    ]
-                                                  )
-                                                : _vm._e()
+                                              })
                                             ],
                                             1
                                           )
@@ -249048,22 +248436,6 @@ var render = function() {
                             ],
                             1
                           )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "b-tab",
-                        {
-                          attrs: {
-                            title: "Subir Archivos",
-                            "title-item-class": "mytab"
-                          }
-                        },
-                        [
-                          _c("b-card-text", [
-                            _vm._v("Panel para la Subida de Archivos")
-                          ])
                         ],
                         1
                       )

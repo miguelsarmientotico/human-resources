@@ -12,6 +12,7 @@ use App\Http\Controllers\UsuariosController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\PermisosController;
 use App\Http\Controllers\UsuariosRolesController;
+use App\Http\Controllers\DatosPersonalController;
 
 /*
 |--------------------------------------------------------------------------
@@ -57,7 +58,8 @@ Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
 
 Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
+
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
-  Route::post('/legajos/{legajo}/restaurar', [LegajoController::class, 'restore'])->name('legajos.restore');
-  Route::resource('legajos', LegajoController::class);
+  Route::post('/legajos/{legajo}/restaurar', [DatosPersonalController::class, 'restore'])->name('legajos.restore');
+  Route::resource('legajos', DatosPersonalController::class);
 });
