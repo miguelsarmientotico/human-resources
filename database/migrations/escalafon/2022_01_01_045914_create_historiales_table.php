@@ -17,7 +17,8 @@ class CreateHistorialesTable extends Migration
             $table->id();
             $table->unsignedBigInteger('tipo_periodo_id');
             $table->foreign('tipo_periodo_id')->references('id')->on('tipo_periodos')->comment("Tipo de periodo");
-            $table->date('fecha');
+            $table->date('fecha_inicio');
+            $table->date('fecha_fin');
             $table->timestamps();
             $table->softDeletes();            
         });
