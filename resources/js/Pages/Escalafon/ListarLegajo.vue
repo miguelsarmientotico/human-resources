@@ -48,7 +48,7 @@
                   v-model="filter"
                   type="search"
                   id="filterInput"
-                  placeholder="Escriba el texto a buscar..."
+                  placeholder="Escriba el codigo del personal a buscar..."
                 ></b-form-input>
                 <b-input-group-append>
                   <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
@@ -108,6 +108,16 @@
             >
               <b-icon icon="check"></b-icon>
             </b-button>
+            <b-button
+                size="sm"
+                @click="row.toggleDetails"
+                class="mr-2"
+            >
+                {{ row.detailsShowing ? "Ocultar" : "Mostrar" }} Detalles
+            </b-button>
+          </template>
+          <template v-slot:row-details="row">
+              <data_form_legajo :consulta="row.item"></data_form_legajo>
           </template>
          </b-table>
         <b-row>
@@ -129,10 +139,13 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import data_form_legajo from "@/Components/data-legajo.vue";
+
 export default {
   name: "escalafon.legajo.index",
   components: {
     AdminLayout,
+    data_form_legajo,
   },
   data() {
     return {
