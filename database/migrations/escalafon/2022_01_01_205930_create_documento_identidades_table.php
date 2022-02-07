@@ -18,10 +18,10 @@ class CreateDocumentoIdentidadesTable extends Migration
             $table->unsignedBigInteger('tipo_documento_id');
             $table->foreign('tipo_documento_id')->references('id')->on('tipo_documentos')->comment("id tipo documento");
             $table->string('numero_documento')->comment("nombre del archivo");
-            $table->string('servicio_militar')->comment("nombre del archivo");
-            $table->string('arma_militar')->comment("nombre del archivo");
-            $table->string('clase_militar')->comment("nombre del archivo");
-            $table->string('grado_militar')->comment("nombre del archivo");
+            $table->string('servicio_militar')->nullable()->comment("nombre del archivo");
+            $table->string('arma_militar')->nullable()->comment("nombre del archivo");
+            $table->string('clase_militar')->nullable()->comment("nombre del archivo");
+            $table->string('grado_militar')->nullable()->comment("nombre del archivo");
             $table->timestamps();
             $table->softDeletes();            
         });

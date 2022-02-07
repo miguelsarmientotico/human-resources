@@ -248579,7 +248579,8 @@ var render = function() {
                                               attrs: {
                                                 "label-size": "sm",
                                                 id: "input-group-17",
-                                                label: "Seleccione zona:",
+                                                label:
+                                                  "Seleccione nombre del Cargo:",
                                                 "label-for": "input-2"
                                               }
                                             },
@@ -248614,42 +248615,7 @@ var render = function() {
                                                 "label-size": "sm",
                                                 id: "input-group-18",
                                                 label:
-                                                  "Seleccione FACULTAD/DEPENDENCIA:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-select", {
-                                                attrs: {
-                                                  size: "sm",
-                                                  options: _vm.options
-                                                },
-                                                model: {
-                                                  value: _vm.selected,
-                                                  callback: function($$v) {
-                                                    _vm.selected = $$v
-                                                  },
-                                                  expression: "selected"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-18",
-                                                label:
-                                                  "Seleccione DEPARTAMENTO/SUBDPTO.:",
+                                                  "Seleccione DEPENDENCIA:",
                                                 "label-for": "input-2"
                                               }
                                             },
@@ -248955,6 +248921,41 @@ var render = function() {
                                                 id: "input-group-21",
                                                 label:
                                                   "Seleccione institucion:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-21",
+                                                label:
+                                                  "Seleccione Fecha de Obtencion:",
                                                 "label-for": "input-2"
                                               }
                                             },

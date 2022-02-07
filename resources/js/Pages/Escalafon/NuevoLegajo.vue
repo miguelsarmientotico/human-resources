@@ -494,7 +494,7 @@
                   <b-container fluid>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-17" label="Seleccione zona:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-17" label="Seleccione nombre del Cargo:" label-for="input-2">
                           <b-form-select
                             size="sm"
                             v-model="selected"
@@ -503,16 +503,7 @@
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-18" label="Seleccione FACULTAD/DEPENDENCIA:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-18" label="Seleccione DEPARTAMENTO/SUBDPTO.:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-18" label="Seleccione DEPENDENCIA:" label-for="input-2">
                           <b-form-select
                             size="sm"
                             v-model="selected"
@@ -609,6 +600,15 @@
                       </b-col>
                       <b-col>
                         <b-form-group label-size="sm" id="input-group-21" label="Seleccione institucion:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-21" label="Seleccione Fecha de Obtencion:" label-for="input-2">
                           <b-form-select
                             size="sm"
                             v-model="selected"
