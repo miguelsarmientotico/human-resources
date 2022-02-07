@@ -35318,6 +35318,36 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.legajos.show",
@@ -35334,6 +35364,111 @@ __webpack_require__.r(__webpack_exports__);
       options: [{
         value: null,
         text: 'Seleccione una opcion'
+      }],
+      optionsSexo: [{
+        value: 'MASCULINO',
+        text: 'MASCULINO'
+      }, {
+        value: 'FEMENINO',
+        text: 'FEMENINO'
+      }],
+      optionEstadoCivil: [{
+        value: 'SOLTERO',
+        text: 'SOLTERO'
+      }, {
+        value: 'CASADO',
+        text: 'CASADO'
+      }, {
+        value: 'VIUDO',
+        text: 'VIUDO'
+      }, {
+        value: 'DIVORCIADO',
+        text: 'DIVORCIADO'
+      }],
+      optionGrupoSanguineo: [{
+        value: 'A',
+        text: 'A'
+      }, {
+        value: 'B',
+        text: 'B'
+      }, {
+        value: 'AB',
+        text: 'AB'
+      }, {
+        value: 'O',
+        text: 'O'
+      }, {
+        value: 'O-',
+        text: 'O-'
+      }, {
+        value: 'O+',
+        text: 'O+'
+      }, {
+        value: 'A-',
+        text: 'A-'
+      }, {
+        value: 'A+',
+        text: 'A+'
+      }, {
+        value: 'B-',
+        text: 'B-'
+      }, {
+        value: 'B+',
+        text: 'B+'
+      }, {
+        value: 'AB-',
+        text: 'AB-'
+      }, {
+        value: 'AB+',
+        text: 'AB+'
+      }],
+      optionsEstado: [{
+        value: 'HABILITADO',
+        text: 'HABILITADO'
+      }, {
+        value: 'DESHABILITADO',
+        text: 'DESHABILITADO'
+      }],
+      optionsVinculoLaboral: [{
+        value: 'ORDINARIO AUXILIAR',
+        text: 'ORDINARIO AUXILIAR'
+      }, {
+        value: 'ORDINARIO ASOCIADO',
+        text: 'ORDINARIO ASOCIADO'
+      }, {
+        value: 'ORDINARIO PRINCIPAL',
+        text: 'ORDINARIO PRINCIPAL'
+      }, {
+        value: 'EXTRAORDINARIO',
+        text: 'EXTRAORDINARIO'
+      }, {
+        value: 'CONTRATADO TIPO A-1',
+        text: 'CONTRATADO TIPO A-1'
+      }, {
+        value: 'CONTRATADO TIPO A-2',
+        text: 'CONTRATADO TIPO A-2'
+      }, {
+        value: 'CONTRATADO TIPO A-3',
+        text: 'CONTRATADO TIPO A-3'
+      }, {
+        value: 'CONTRATADO TIPO B-1',
+        text: 'CONTRATADO TIPO B-1'
+      }, {
+        value: 'CONTRATADO TIPO B-2',
+        text: 'CONTRATADO TIPO B-2'
+      }, {
+        value: 'CONTRATADO TIPO B-3',
+        text: 'CONTRATADO TIPO B-3'
+      }],
+      optionsCategoria: [{
+        value: 'TIEMPO PARCIAL',
+        text: 'TIEMPO PARCIAL'
+      }, {
+        value: 'TIEMPO COMPLETO',
+        text: 'TIEMPO COMPLETO'
+      }, {
+        value: 'DEDICACION EXCLUSIVA',
+        text: 'DEDICACION EXCLUSIVA'
       }] // datapicker'
 
     };
@@ -246793,13 +246928,10 @@ var render = function() {
                                               }
                                             },
                                             [
-                                              _c("b-form-input", {
+                                              _c("b-form-select", {
+                                                staticClass: "mt-0",
                                                 attrs: {
-                                                  id: "input-2",
-                                                  placeholder: "Ingrese estado",
-                                                  autocomplete: "off",
-                                                  readonly:
-                                                    _vm.accion == "Mostrar"
+                                                  options: _vm.optionsEstado
                                                 },
                                                 model: {
                                                   value: _vm.legajoForm.estado,
@@ -246853,14 +246985,11 @@ var render = function() {
                                               }
                                             },
                                             [
-                                              _c("b-form-input", {
+                                              _c("b-form-select", {
+                                                staticClass: "mt-0",
                                                 attrs: {
-                                                  id: "input-3",
-                                                  placeholder:
-                                                    "Ingrese vinculo laboral",
-                                                  autocomplete: "off",
-                                                  readonly:
-                                                    _vm.accion == "Mostrar"
+                                                  options:
+                                                    _vm.optionsVinculoLaboral
                                                 },
                                                 model: {
                                                   value:
@@ -246989,14 +247118,10 @@ var render = function() {
                                               }
                                             },
                                             [
-                                              _c("b-form-input", {
+                                              _c("b-form-select", {
+                                                staticClass: "mt-0",
                                                 attrs: {
-                                                  id: "input-5",
-                                                  placeholder:
-                                                    "Ingrese categoría",
-                                                  autocomplete: "off",
-                                                  readonly:
-                                                    _vm.accion == "Mostrar"
+                                                  options: _vm.optionsCategoria
                                                 },
                                                 model: {
                                                   value:
@@ -247411,13 +247536,10 @@ var render = function() {
                                               }
                                             },
                                             [
-                                              _c("b-form-input", {
+                                              _c("b-form-select", {
+                                                staticClass: "mt-0",
                                                 attrs: {
-                                                  id: "input-11",
-                                                  placeholder: "Ingrese sexo",
-                                                  autocomplete: "off",
-                                                  readonly:
-                                                    _vm.accion == "Mostrar"
+                                                  options: _vm.optionsSexo
                                                 },
                                                 model: {
                                                   value: _vm.legajoForm.sexo,
@@ -247794,14 +247916,10 @@ var render = function() {
                                               }
                                             },
                                             [
-                                              _c("b-form-input", {
+                                              _c("b-form-select", {
+                                                staticClass: "mt-0",
                                                 attrs: {
-                                                  id: "input-17",
-                                                  placeholder:
-                                                    "Ingrese estado civil",
-                                                  autocomplete: "off",
-                                                  readonly:
-                                                    _vm.accion == "Mostrar"
+                                                  options: _vm.optionEstadoCivil
                                                 },
                                                 model: {
                                                   value:
@@ -247858,14 +247976,11 @@ var render = function() {
                                               }
                                             },
                                             [
-                                              _c("b-form-input", {
+                                              _c("b-form-select", {
+                                                staticClass: "mt-0",
                                                 attrs: {
-                                                  id: "input-18",
-                                                  placeholder:
-                                                    "Ingrese grupo sanguineo",
-                                                  autocomplete: "off",
-                                                  readonly:
-                                                    _vm.accion == "Mostrar"
+                                                  options:
+                                                    _vm.optionGrupoSanguineo
                                                 },
                                                 model: {
                                                   value:

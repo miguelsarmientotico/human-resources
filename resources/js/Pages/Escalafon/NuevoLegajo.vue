@@ -232,13 +232,18 @@
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-                            <b-form-input
+                            <!-- <b-form-input
                             id="input-2"
                             v-model="legajoForm.estado"
                             placeholder="Ingrese estado"
                             autocomplete="off"
                             :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
+                            ></b-form-input> -->
+                            <b-form-select 
+                              v-model="legajoForm.estado" 
+                              :options="optionsEstado" 
+                              class="mt-0">
+                            </b-form-select>
                             <div v-if="$page.props.errors.estado" class="text-danger">
                             {{ $page.props.errors.estado }}
                             </div>
@@ -246,13 +251,18 @@
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-3" label="Vinculo Laboral:" label-for="input-3">
-                            <b-form-input
+                            <!-- <b-form-input
                             id="input-3"
                             v-model="legajoForm.vinculo_laboral"
                             placeholder="Ingrese vinculo laboral"
                             autocomplete="off"
                             :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
+                            ></b-form-input> -->
+                            <b-form-select 
+                              v-model="legajoForm.vinculo_laboral" 
+                              :options="optionsVinculoLaboral" 
+                              class="mt-0">
+                            </b-form-select>
                             <div v-if="$page.props.errors.vinculo_laboral" class="text-danger">
                             {{ $page.props.errors.vinculo_laboral }}
                             </div>
@@ -276,13 +286,18 @@
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-5" label="Categoría:" label-for="input-5">
-                            <b-form-input
+                            <!-- <b-form-input
                             id="input-5"
                             v-model="legajoForm.categoria"
                             placeholder="Ingrese categoría"
                             autocomplete="off"
                             :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
+                            ></b-form-input> -->
+                            <b-form-select 
+                              v-model="legajoForm.categoria" 
+                              :options="optionsCategoria" 
+                              class="mt-0">
+                            </b-form-select>
                             <div v-if="$page.props.errors.categoria" class="text-danger">
                             {{ $page.props.errors.categoria }}
                             </div>
@@ -372,13 +387,18 @@
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-11" label="Sexo:" label-for="input-11">
-                            <b-form-input
+                            <!-- <b-form-input
                             id="input-11"
                             v-model="legajoForm.sexo"
                             placeholder="Ingrese sexo"
                             autocomplete="off"
                             :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
+                            ></b-form-input> -->
+                            <b-form-select 
+                              v-model="legajoForm.sexo" 
+                              :options="optionsSexo" 
+                              class="mt-0">
+                            </b-form-select>
                             <div v-if="$page.props.errors.sexo" class="text-danger">
                             {{ $page.props.errors.sexo }}
                             </div>
@@ -460,13 +480,18 @@
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17">
-                          <b-form-input
+                          <!-- <b-form-input
                             id="input-17"
                             v-model="legajoForm.estado_civil"
                             placeholder="Ingrese estado civil"
                             autocomplete="off"
                             :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
+                            ></b-form-input> -->
+                            <b-form-select 
+                              v-model="legajoForm.estado_civil" 
+                              :options="optionEstadoCivil" 
+                              class="mt-0">
+                            </b-form-select>
                             <div v-if="$page.props.errors.estado_civil" class="text-danger">
                             {{ $page.props.errors.estado_civil }}
                             </div>
@@ -474,13 +499,18 @@
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18">
-                          <b-form-input
+                            <!-- <b-form-input
                             id="input-18"
                             v-model="legajoForm.grupo_sanguineo"
                             placeholder="Ingrese grupo sanguineo"
                             autocomplete="off"
                             :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
+                            ></b-form-input> -->
+                            <b-form-select 
+                              v-model="legajoForm.grupo_sanguineo" 
+                              :options="optionGrupoSanguineo" 
+                              class="mt-0">
+                            </b-form-select>
                             <div v-if="$page.props.errors.grupo_sanguineo" class="text-danger">
                             {{ $page.props.errors.grupo_sanguineo }}
                             </div>
@@ -709,7 +739,54 @@ export default {
       selected: null,
       options: [
           { value: null, text: 'Seleccione una opcion' }
+      ],
+      optionsSexo: [
+          { value: 'MASCULINO', text: 'MASCULINO' },
+          { value: 'FEMENINO', text: 'FEMENINO' }
+      ],
+      optionEstadoCivil: [
+          { value: 'SOLTERO', text: 'SOLTERO' },
+          { value: 'CASADO', text: 'CASADO' },
+          { value: 'VIUDO', text: 'VIUDO' },
+          { value: 'DIVORCIADO', text: 'DIVORCIADO' },
+      ],
+      optionGrupoSanguineo: [
+          { value: 'A', text: 'A' },
+          { value: 'B', text: 'B' },
+          { value: 'AB', text: 'AB' },
+          { value: 'O', text: 'O' },
+          { value: 'O-', text: 'O-' },
+          { value: 'O+', text: 'O+' },
+          { value: 'A-', text: 'A-' },
+          { value: 'A+', text: 'A+' },
+          { value: 'B-', text: 'B-' },
+          { value: 'B+', text: 'B+' },
+          { value: 'AB-', text: 'AB-' },
+          { value: 'AB+', text: 'AB+' },
+      ],
+      optionsEstado: [        
+        { value: 'HABILITADO', text: 'HABILITADO' },
+        { value: 'DESHABILITADO', text: 'DESHABILITADO' },
+      ],
+      optionsVinculoLaboral: [        
+        { value: 'ORDINARIO AUXILIAR', text: 'ORDINARIO AUXILIAR' },
+        { value: 'ORDINARIO ASOCIADO', text: 'ORDINARIO ASOCIADO' },
+        { value: 'ORDINARIO PRINCIPAL', text: 'ORDINARIO PRINCIPAL' },
+        { value: 'EXTRAORDINARIO', text: 'EXTRAORDINARIO' },
+        { value: 'CONTRATADO TIPO A-1', text: 'CONTRATADO TIPO A-1' },
+        { value: 'CONTRATADO TIPO A-2', text: 'CONTRATADO TIPO A-2' },
+        { value: 'CONTRATADO TIPO A-3', text: 'CONTRATADO TIPO A-3' },
+        { value: 'CONTRATADO TIPO B-1', text: 'CONTRATADO TIPO B-1' },
+        { value: 'CONTRATADO TIPO B-2', text: 'CONTRATADO TIPO B-2' },
+        { value: 'CONTRATADO TIPO B-3', text: 'CONTRATADO TIPO B-3' },
+      ],
+      optionsCategoria: [
+        { value: 'TIEMPO PARCIAL', text: 'TIEMPO PARCIAL' },
+        { value: 'TIEMPO COMPLETO', text: 'TIEMPO COMPLETO' },
+        { value: 'DEDICACION EXCLUSIVA', text: 'DEDICACION EXCLUSIVA' },
+        
       ]
+      
       // datapicker'
     };
   },
