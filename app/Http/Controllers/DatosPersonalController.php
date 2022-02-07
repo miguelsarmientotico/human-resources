@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\InformacionRoles;
+use App\Models\Personas;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -68,7 +69,7 @@ class DatosPersonalController extends Controller
         //     'id' => 'required',
         // ]);
         $legajo = new InformacionRoles;
-        $legajo->id = 3;
+        // $legajo->id = 3;
         $legajo->codigo = $request->codigo;
         $legajo->estado = $request->estado;
         $legajo->vinculo_laboral = $request->vinculo_laboral;
@@ -79,6 +80,23 @@ class DatosPersonalController extends Controller
         $legajo->estudio_id = 1;
         $legajo->historial_id = 1;
         if ($legajo->save()) {
+            $persona = new Personas;
+            $persona->nombres = $request->nombres;
+            $persona->documento_identidad_id = 1;
+            $persona->apellido_paterno = $request->apellido_paterno;
+            $persona->apellido_materno = $request->apellido_materno;
+            $persona->apellido_materno = $request->apellido_materno;
+            $persona->info_adicional_id = 1;
+            $persona->nacionalidad = $request->nacionalidad;
+            $persona->sexo = $request->sexo;
+            $persona->edad = $request->edad;
+            $persona->correo_institucional = $request->correo_institucional;
+            $persona->correo_principal = $request->correo_principal;
+            $persona->telefono = $request->telefono;
+            $persona->celular = $request->celular;
+            $persona->estado_civil = $request->estado_civil;
+            $persona->grupo_sanguineo = $request->grupo_sanguineo;
+            $persona->save();
             $result = ['successMessage' => 'Legajo creado con éxito'];
         } else {
             $result = ['errorMessage' => 'No se pudo crear el legajo'];
