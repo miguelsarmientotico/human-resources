@@ -14,7 +14,7 @@ class CreateTipoPeriodosTable extends Migration
     public function up()
     {
         Schema::create('tipo_periodos', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('descripcion', 100)->comment("Descipcion del tipo periodo");
             $table->timestamps();
             $table->softDeletes();            

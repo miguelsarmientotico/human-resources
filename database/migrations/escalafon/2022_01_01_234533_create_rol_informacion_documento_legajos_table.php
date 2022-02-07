@@ -14,7 +14,7 @@ class CreateRolInformacionDocumentoLegajosTable extends Migration
     public function up()
     {
         Schema::create('rol_informacion_documento_legajos', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('persona_id');
             $table->foreign('persona_id')->references('id')->on('personas')->comment("Descipcion del tipo Institucion");
             $table->unsignedBigInteger('documento_legajo_id');

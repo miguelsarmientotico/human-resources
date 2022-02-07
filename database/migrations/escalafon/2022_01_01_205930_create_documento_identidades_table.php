@@ -14,7 +14,7 @@ class CreateDocumentoIdentidadesTable extends Migration
     public function up()
     {
         Schema::create('documento_identidades', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('tipo_documento_id');
             $table->foreign('tipo_documento_id')->references('id')->on('tipo_documentos')->comment("id tipo documento");
             $table->string('numero_documento')->comment("nombre del archivo");

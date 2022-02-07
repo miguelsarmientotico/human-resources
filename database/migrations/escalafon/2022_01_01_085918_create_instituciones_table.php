@@ -14,7 +14,7 @@ class CreateInstitucionesTable extends Migration
     public function up()
     {
         Schema::create('instituciones', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('descripcion', 100)->comment("Descipcion del tipo Institucion");
             $table->unsignedBigInteger('tipo_institucion_id');
             $table->foreign('tipo_institucion_id')->references('id')->on('tipo_instituciones')->comment("Descipcion del tipo Institucion");

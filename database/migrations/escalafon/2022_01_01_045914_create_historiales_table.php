@@ -14,7 +14,7 @@ class CreateHistorialesTable extends Migration
     public function up()
     {
         Schema::create('historiales', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('tipo_periodo_id');
             $table->foreign('tipo_periodo_id')->references('id')->on('tipo_periodos')->comment("Tipo de periodo");
             $table->date('fecha_inicio');

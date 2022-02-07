@@ -6,7 +6,7 @@
           <div class="col-lg-12">
             <div class="text-center">
               <a href="#" class="mx-auto d-block auth-logo">
-        <div class="row align-items-center justify-content-center mb-4" >
+        <div class="mb-4 row align-items-center justify-content-center" >
                 <img
                   src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/recursoshumanos/recursoshumanos_guinda_negro_recortada.png"
                   alt=""

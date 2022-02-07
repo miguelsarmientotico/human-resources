@@ -14,7 +14,7 @@ class CreateInfoIdiomasTable extends Migration
     public function up()
     {
         Schema::create('info_idiomas', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('idioma_id');
             $table->foreign('idioma_id')->references('id')->on('idiomas')->comment("Idioma ");
             $table->boolean('es_principal')->comment("el idioma es principal");

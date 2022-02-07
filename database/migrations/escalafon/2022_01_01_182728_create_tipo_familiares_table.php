@@ -14,7 +14,7 @@ class CreateTipoFamiliaresTable extends Migration
     public function up()
     {
         Schema::create('tipo_familiares', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('descripcion')->comment("descripcion de tipo familiares");
             $table->timestamps();
             $table->softDeletes();            

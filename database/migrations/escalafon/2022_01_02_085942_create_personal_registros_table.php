@@ -14,7 +14,7 @@ class CreatePersonalRegistrosTable extends Migration
     public function up()
     {
         Schema::create('personal_registros', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('info_reconocimiento_id');
             $table->foreign('info_reconocimiento_id')->references('id')->on('reconocimientos')->comment("Descipcion del tipo Institucion");
             $table->unsignedBigInteger('info_licencia_id');

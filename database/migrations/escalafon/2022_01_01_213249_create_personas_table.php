@@ -14,7 +14,7 @@ class CreatePersonasTable extends Migration
     public function up()
     {
         Schema::create('personas', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('documento_identidad_id');
             $table->foreign('documento_identidad_id')->references('id')->on('documento_identidades')->comment("Descipcion del tipo Institucion");
             $table->string('nombres', 50)->comment("Descipcion del tipo discapacidad");

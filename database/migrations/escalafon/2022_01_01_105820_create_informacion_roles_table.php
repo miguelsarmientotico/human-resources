@@ -14,7 +14,7 @@ class CreateInformacionRolesTable extends Migration
     public function up()
     {
         Schema::create('informacion_roles', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('codigo', 20)->comment("Codigo del rol");
             $table->string('estado', 20)->comment("Estado del rol");
             $table->string('vinculo_laboral')->comment("Vinculo Laboral");

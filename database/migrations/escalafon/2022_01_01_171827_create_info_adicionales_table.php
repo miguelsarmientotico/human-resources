@@ -14,7 +14,7 @@ class CreateInfoAdicionalesTable extends Migration
     public function up()
     {
         Schema::create('info_adicionales', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('ubigeo_id');
             $table->foreign('ubigeo_id')->references('id')->on('ubigeos')->comment("Ubigeo");
             $table->string('pais_nacimiento')->comment("pais de nacimiento");

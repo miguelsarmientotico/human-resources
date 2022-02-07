@@ -14,7 +14,7 @@ class CreateInfoDiscapacidadesTable extends Migration
     public function up()
     {
         Schema::create('info_discapacidades', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('tipo_discapacidad_id');
             $table->foreign('tipo_discapacidad_id')->references('id')->on('tipo_discapacidades')->comment("Tipo discapacidades");
             $table->timestamps();

@@ -14,7 +14,7 @@ class CreateArchivosTable extends Migration
     public function up()
     {
         Schema::create('archivos', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('nombre')->comment("nombre del archivo");
             $table->string('descripcion')->comment("descripcion del archivo");
             $table->unsignedBigInteger('tipo_documento_archivo_id');
