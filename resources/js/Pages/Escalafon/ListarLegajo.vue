@@ -111,7 +111,7 @@
             <b-button
                 size="sm"
                 @click="row.toggleDetails"
-                class="mr-2"
+                class="mr-2 mt-1"
             >
                 {{ row.detailsShowing ? "Ocultar" : "Mostrar" }} Detalles
             </b-button>
@@ -234,7 +234,7 @@ export default {
         //   class: "text-center",
         //   sortable: true,
         // },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,

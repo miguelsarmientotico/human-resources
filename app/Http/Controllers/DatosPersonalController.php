@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\InformacionRoles;
 use App\Models\Personas;
+use App\Models\Familias;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -85,7 +86,6 @@ class DatosPersonalController extends Controller
             $persona->documento_identidad_id = 1;
             $persona->apellido_paterno = $request->apellido_paterno;
             $persona->apellido_materno = $request->apellido_materno;
-            $persona->apellido_materno = $request->apellido_materno;
             $persona->info_adicional_id = 1;
             $persona->nacionalidad = $request->nacionalidad;
             $persona->sexo = $request->sexo;
@@ -96,7 +96,37 @@ class DatosPersonalController extends Controller
             $persona->celular = $request->celular;
             $persona->estado_civil = $request->estado_civil;
             $persona->grupo_sanguineo = $request->grupo_sanguineo;
-            $persona->save();
+            if($persona->save()){
+                $familiar = new Familias;
+                // TITULAR TRABAJADOR UNSA
+                $familiar->persona_id=1;
+                // FAMILIAR CONYUGUE 
+                $familiar->familiar_id=1;
+                $familiar->tipo_familiar_id=1;
+                $conyuge = new Personas;
+                $conyuge->nombres = $request->nombresC;
+                $conyuge->documento_identidad_id = 1;
+                $conyuge->apellido_paterno = $request->apellido_paternoC;
+                $conyuge->apellido_materno = $request->apellido_maternoC;
+                $conyuge->info_adicional_id = 1;
+                $conyuge->nacionalidad = $request->nacionalidadC;
+                $conyuge->sexo = $request->sexoC;
+                $conyuge->edad = $request->edadC;
+                $conyuge->correo_institucional = "N/D";
+                $conyuge->correo_principal = $request->correo_principalC;
+                $conyuge->telefono = $request->telefonoC;
+                $conyuge->celular = $request->celularC;
+                $conyuge->estado_civil = "N/D";
+                $conyuge->grupo_sanguineo = "N/D";
+                $familiar->save();
+                $conyuge->save();
+                $result = ['successMessage' => 'Familiar creado con éxito'];
+            }
+            else{
+
+                $result = ['errorMessage' => 'No se pudo crear el Familiar'];
+            }
+            
             $result = ['successMessage' => 'Legajo creado con éxito'];
         } else {
             $result = ['errorMessage' => 'No se pudo crear el legajo'];
