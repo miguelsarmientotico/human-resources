@@ -1,0 +1,156 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Persona;
+use Inertia\Inertia;
+use Illuminate\Support\Facades\Hash;
+
+class PersonaController extends Controller
+{
+    //
+  public function index(Request $request)
+  {
+    if(!$request->has('page')){
+      return Inertia::render('Admin/UsuariosSistema/Listar');
+    }
+
+    $query = Persona::where('email', 'like', '%' . $request->filter . '%')
+      ->orderBy('id', 'ASC');
+
+    $sortby = $request->sortby;
+
+    if ($sortby && !empty($sortby)) {                        
+      $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+      $query = $query->orderBy($sortby, $sortdirection);
+    }
+    else {
+      $query = $query->withTrashed();
+    }      
+
+    return $query->paginate($request->size);
+  }  
+
+  public function show(Persona $persona){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('persona'));
+  }
+
+  public function create()
+  {
+    $persona = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('persona'));
+  }
+
+  public function store(Request $request)
+  {
+    $input = $request->validate([
+      'documento_identidad_id' => 'required',
+      'nombres' => 'required',
+      'apellido_paternidad' => 'required',
+      'apellido_maternidad' => 'required',
+      'info_adicionales_id' => 'required',
+      'nacionalidad' => 'required',
+      'sexo' => 'required',
+      'edad' => 'required',
+      'correo_insitucional' => 'required',
+      'correo_principal' => 'required',
+      'telefono' => 'required',
+      'celular' => 'required',
+      'estado_civil' => 'required',
+      'grupo_sanguineo' => 'required',
+    ]);
+
+    $persona = new Persona;
+    $persona->documento_identidad_id = $request->documento_identidad_id;
+    $persona->nombres = $request->nombres;
+    $persona->apellido_paternidad = $request->apellido_paternidad;
+    $persona->apellido_maternidad = $request->apellido_maternidad;
+    $persona->info_adicionales_id = $request->info_adicionales_id;
+    $persona->nacionalidad = $request->nacionalidad;
+    $persona->sexo = $request->sexo;
+    $persona->edad = $request->edad;
+    $persona->correo_insitucional = $request->correo_insitucional;
+    $persona->correo_principal = $request->correo_principal;
+    $persona->telefono = $request->telefono;
+    $persona->celular = $request->celular;
+    $persona->estado_civil = $request->estado_civil;
+    $persona->grupo_sanguineo = $request->grupo_sanguineo;
+
+    if ($persona->save()) {
+      $result = ['successMessage' => 'Usuario creada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+    }
+
+    return redirect()->route('admin.persona.index')->with($result);
+  }
+
+  public function update(Request $request, Persona $persona)
+  {
+    $input = $request->validate([
+      'documento_identidad_id' => 'required',
+      'nombres' => 'required',
+      'apellido_paternidad' => 'required',
+      'apellido_maternidad' => 'required',
+      'info_adicionales_id' => 'required',
+      'nacionalidad' => 'required',
+      'sexo' => 'required',
+      'edad' => 'required',
+      'correo_insitucional' => 'required',
+      'correo_principal' => 'required',
+      'telefono' => 'required',
+      'celular' => 'required',
+      'estado_civil' => 'required',
+      'grupo_sanguineo' => 'required',
+    ]);
+
+    $persona->documento_identidad_id = $request->documento_identidad_id;
+    $persona->nombres = $request->nombres;
+    $persona->apellido_paternidad = $request->apellido_paternidad;
+    $persona->apellido_maternidad = $request->apellido_maternidad;
+    $persona->info_adicionales_id = $request->info_adicionales_id;
+    $persona->nacionalidad = $request->nacionalidad;
+    $persona->sexo = $request->sexo;
+    $persona->edad = $request->edad;
+    $persona->correo_insitucional = $request->correo_insitucional;
+    $persona->correo_principal = $request->correo_principal;
+    $persona->telefono = $request->telefono;
+    $persona->celular = $request->celular;
+    $persona->estado_civil = $request->estado_civil;
+    $persona->grupo_sanguineo = $request->grupo_sanguineo;
+
+    if ($persona->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
+    return redirect()->route('admin.persona.index')->with($result);
+  }
+
+  public function destroy(Persona $persona){
+    if ($persona->delete()) {
+      $result = ['successMessage' => 'Area eliminada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+    }
+
+    return redirect()->back()->with($result);
+  }
+
+  public function restore($id) 
+  {                   
+    try {
+      $persona = Persona::withTrashed()->findOrFail($id);
+      $persona->restore();
+      $result = ['successMessage' => 'Area restaurada con éxito'];
+    }
+    catch(\Exception $e) {
+      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      \Log::warning('PersonaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+    }        
+
+    return redirect()->back()->with($result);
+  }
+}

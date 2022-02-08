@@ -3,20 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\TipoInstituciones;
+use App\Models\Rol;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class TipoInstitucionesController extends Controller
+class RolController extends Controller
 {
-    //
+
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/TipoInstitucion/Listar');
+      return Inertia::render('Admin/Rol/Listar');
     }
 
-    $query = TipoInstituciones::where('descripcion', 'like', '%' . $request->filter . '%')
+    $query = Rol::where('nombre_rol', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,53 +32,57 @@ class TipoInstitucionesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoInstituciones $tipoinstitucion){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipoinstitucion'));
+  public function show(Rol $rol){
+    return Inertia::render('Admin/Rol/Listar', compact('rol'));
   }
 
   public function create()
   {
-    $tipoinstitucion = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipoinstitucion'));
+    $rol = null;
+    return Inertia::render('Admin/Rol/NuevoMostrar', compact('rol'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'descripcion' => 'required',
+      'nombre_rol' => 'required',
+      'descripcion_rol' => 'required',
     ]);
 
-    $tipoinstitucion = new TipoInstituciones;
-    $tipoinstitucion->descripcion = $request->descripcion;
+    $rol = new Rol;
+    $rol->nombre_rol = $request->nombre_rol;
+    $rol->descripcion_rol = $request->descripcion_rol;
 
-    if ($tipoinstitucion->save()) {
+    if ($rol->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipoinstituciones.index')->with($result);
+    return redirect()->route('admin.rol.index')->with($result);
   }
 
-  public function update(Request $request, TipoInstituciones $tipoinstitucion)
+  public function update(Request $request, Rol $rol)
   {
     $input = $request->validate([
-      'descripcion' => 'required',
+      'nombre_rol' => 'required',
+      'descripcion_rol' => 'required',
     ]);
 
-    $tipoinstitucion->descripcion = $request->descripcion;
+    $rol->nombre_rol = $request->nombre_rol;
+    $rol->descripcion_rol = $request->descripcion_rol;
 
-    if ($tipoinstitucion->update()) {
+    if ($rol->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipoinstituciones.index')->with($result);
+    return redirect()->route('admin.rol.index')->with($result);
   }
 
-  public function destroy(TipoInstituciones $tipoinstitucion){
-    if ($tipoinstitucion->delete()) {
+  public function destroy(Rol $rol){
+    if ($rol->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -90,13 +94,13 @@ class TipoInstitucionesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $tipoinstitucion = TipoInstituciones::withTrashed()->findOrFail($id);
-      $tipoinstitucion->restore();
+      $rol = Rol::withTrashed()->findOrFail($id);
+      $rol->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('TipoInstitucionesController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('RolController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

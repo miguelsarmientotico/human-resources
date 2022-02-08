@@ -3,20 +3,19 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Roles;
+use App\Models\InfoLicencia;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class RolesController extends Controller
+class InfoLicenciaController extends Controller
 {
-
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/Roles/Listar');
+      return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = Roles::where('name', 'like', '%' . $request->filter . '%')
+    $query = InfoLicencia::where('tipo_licencia_id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +31,53 @@ class RolesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Roles $usuarios){
-    return Inertia::render('Admin/Roles/Listar', compact('roles'));
+  public function show(InfoLicencia $info_licencia){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('info_licencia'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/Roles/NuevoMostrar', compact('Roles'));
+    $info_licencia = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('info_licencia'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'name' => 'required',
-      'description' => 'required',
+      'tipo_licencia_id' => 'required',
     ]);
 
-    $roles = new Roles;
-    $roles->name = $request->name;
-    $roles->description = $request->description;
+    $info_licencia = new InfoLicencia;
+    $info_licencia->tipo_licencia_id = $request->tipo_licencia_id;
 
-    if ($roles->save()) {
+    if ($info_licencia->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.roles.index')->with($result);
+    return redirect()->route('admin.info_licencia.index')->with($result);
   }
 
-  public function update(Request $request, Roles $usuarios)
+  public function update(Request $request, InfoLicencia $info_licencia)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'tipo_licencia_id' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $info_licencia->tipo_licencia_id = $request->tipo_licencia_id;
 
-    if ($usuarios->update()) {
+    if ($info_licencia->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.info_licencia.index')->with($result);
   }
 
-  public function destroy(Usuarios $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(InfoLicencia $info_licencia){
+    if ($info_licencia->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +89,13 @@ class RolesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = Roles::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $info_licencia = InfoLicencia::withTrashed()->findOrFail($id);
+      $info_licencia->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('InfoLicenciaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

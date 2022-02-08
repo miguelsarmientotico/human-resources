@@ -3,20 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\TipoPeriodos;
+use App\Models\Estudio;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class TipoPeriodosController extends Controller
+class EstudioController extends Controller
 {
     //
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/TipoPeriodo/Listar');
+      return Inertia::render('Escalafon/EstudioRealizado/Listar');
     }
 
-    $query = TipoPeriodos::where('descripcion', 'like', '%' . $request->filter . '%')
+    $query = Estudio::where('fecha_obtencion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,53 +32,61 @@ class TipoPeriodosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoPeriodos $tipoperiodos){
-    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipoperiodos'));
+  public function show(Estudio $estudio){
+    return Inertia::render('Escalafon/EstudioRealizado/Nuevo', compact('estudio'));
   }
 
   public function create()
   {
-    $tipoperiodos = null;
-    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipoperiodos'));
+    $estudio = null;
+    return Inertia::render('Escalafon/EstudioRealizado/Nuevo', compact('estudio'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'descripcion' => 'required',
+      'grado_id' => 'required',
+      'institucion_id' => 'required',
+      'fecha_obtencion' => 'required',
     ]);
 
-    $tipoperiodos = new TipoPeriodos;
-    $tipoperiodos->descripcion = $request->descripcion;
+    $estudio = new Estudio;
+    $estudio->grado_id = $request->grado_id;
+    $estudio->institucion_id = $request->institucion_id;
+    $estudio->fecha_obtencion = $request->fecha_obtencion;
 
-    if ($tipoperiodos->save()) {
+    if ($estudio->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipoperiodos.index')->with($result);
+    return redirect()->route('escalafon.estudios.index')->with($result);
   }
 
-  public function update(Request $request, TipoPeriodos $tipoperiodos)
+  public function update(Request $request, Estudio $estudio)
   {
     $input = $request->validate([
-      'descripcion' => 'required',
+      'grado_id' => 'required',
+      'institucion_id' => 'required',
+      'fecha_obtencion' => 'required',
     ]);
 
-    $tipoperiodos->descripcion = $request->descripcion;
+    $estudio->grado_id = $request->grado_id;
+    $estudio->institucion_id = $request->institucion_id;
+    $estudio->fecha_obtencion = $request->fecha_obtencion;
 
-    if ($tipoperiodos->update()) {
+    if ($estudio->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipoperiodos.index')->with($result);
+    return redirect()->route('escalafon.estudios.index')->with($result);
   }
 
-  public function destroy(TipoPeriodos $tipoperiodos){
-    if ($tipoperiodos->delete()) {
+  public function destroy(Estudio $estudio){
+    if ($estudio->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -90,13 +98,13 @@ class TipoPeriodosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $tipoperiodos = TipoPeriodos::withTrashed()->findOrFail($id);
-      $tipoperiodos->restore();
+      $estudio = Estudio::withTrashed()->findOrFail($id);
+      $estudio->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('TipoPeriodosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('EstudioController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

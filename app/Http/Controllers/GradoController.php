@@ -3,20 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\InfoDiscapacidades;
+use App\Models\Grado;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class InfoDiscapacidadesController extends Controller
+class GradoController extends Controller
 {
     //
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Admin/General/Grados/Listar');
     }
 
-    $query = InfoDiscapacidades::where('email', 'like', '%' . $request->filter . '%')
+    $query = Grados::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,55 @@ class InfoDiscapacidadesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(InfoDiscapacidades $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(Grado $grados){
+    return Inertia::render('Admin/General/Grado/Listar', compact('grados'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $grados = null;
+    return Inertia::render('Admin/General/Grado/NuevoMostrar', compact('grados'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new InfoDiscapacidades;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $grados = new Grado;
+    $grados->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($grados->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.grados.index')->with($result);
   }
 
-  public function update(Request $request, InfoDiscapacidades $usuarios)
+  public function update(Request $request, Grado $grados)
   {
     $input = $request->validate([
       'username' => 'required',
       'email' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $grados->username = $request->grados;
+    $grados->email = $request->email;
 
-    if ($usuarios->update()) {
+    if ($grados->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.grados.index')->with($result);
   }
 
-  public function destroy(InfoDiscapacidades $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(Grado $grados){
+    if ($grados->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +92,13 @@ class InfoDiscapacidadesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = InfoDiscapacidades::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $grados = Grado::withTrashed()->findOrFail($id);
+      $grados->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('GradoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

@@ -3,19 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Dependencias;
+use App\Models\TipoPeriodo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class DependenciasController extends Controller
+class TipoPeriodoController extends Controller
 {
+    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/Dependencia/Listar');
+      return Inertia::render('Admin/General/TipoPeriodo/Listar');
     }
 
-    $query = Dependencias::where('nombre', 'like', '%' . $request->filter . '%')
+    $query = TipoPeriodo::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -31,59 +32,53 @@ class DependenciasController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Dependencias $dependencia){
-    //dd($dependencia);
-    return Inertia::render('Admin/General/Dependencia/Nuevo', compact('dependencia'));
+  public function show(TipoPeriodo $tipo_periodo){
+    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipo_periodo'));
   }
 
   public function create()
   {
-    $dependencias = null;
-    return Inertia::render('Admin/General/Dependencia/Nuevo', compact('dependencias'));
+    $tipo_periodo = null;
+    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipo_periodo'));
   }
 
   public function store(Request $request)
   {
-
     $input = $request->validate([
-      'nombre' => 'required',
-      'dependencia_parent_id' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $dependencias = new Dependencias;
-    $dependencias->nombre = $request->nombre;
-    $dependencias->dependencia_parent_id = $request->dependencia_parent_id;
+    $tipo_periodo = new TipoPeriodo;
+    $tipo_periodo->descripcion = $request->descripcion;
 
-    if ($dependencias->save()) {
+    if ($tipo_periodo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.dependencias.index')->with($result);
+    return redirect()->route('general.tipo_periodo.index')->with($result);
   }
 
-  public function update(Request $request, Dependencias $dependencias)
+  public function update(Request $request, TipoPeriodo $tipo_periodo)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $dependencias->nombre = $request->nombre;
-    $dependencias->dependencia_parent_id = $request->dependencia_parent_id;
+    $tipo_periodo->descripcion = $request->descripcion;
 
-    if ($dependencias->update()) {
+    if ($tipo_periodo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.dependencias.index')->with($result);
+    return redirect()->route('general.tipo_periodo.index')->with($result);
   }
 
-  public function destroy(Dependencias $dependencias){
-    if ($dependencias->delete()) {
+  public function destroy(TipoPeriodo $tipo_periodo){
+    if ($tipo_periodo->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -95,13 +90,13 @@ class DependenciasController extends Controller
   public function restore($id) 
   {                   
     try {
-      $dependencias = Dependencias::withTrashed()->findOrFail($id);
-      $dependencias->restore();
+      $tipo_periodo = TipoPeriodo::withTrashed()->findOrFail($id);
+      $tipo_periodo->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('DependenciasController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoPeriodoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

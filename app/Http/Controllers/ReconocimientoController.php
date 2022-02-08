@@ -3,20 +3,19 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Instituciones;
+use App\Models\Reconocimiento;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class InstitucionesController extends Controller
+class ReconocimientoController extends Controller
 {
-    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = Instituciones::where('email', 'like', '%' . $request->filter . '%')
+    $query = Reconocimiento::where('tipo_reconocimiento_id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +31,57 @@ class InstitucionesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Instituciones $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(Reconocimiento $reconocimiento){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('reconocimiento'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $reconocimiento = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('reconocimiento'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'tipo_reconocimiento_id' => 'required',
+      'tiempo_efectivo_unsa' => 'required',
     ]);
 
-    $usuarios = new Instituciones;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $reconocimiento = new Reconocimiento;
+    $reconocimiento->tipo_reconocimiento_id = $request->tipo_reconocimiento_id;
+    $reconocimiento->tiempo_efectivo_unsa = $request->tiempo_efectivo_unsa;
 
-    if ($usuarios->save()) {
+    if ($reconocimiento->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.reconocimiento.index')->with($result);
   }
 
-  public function update(Request $request, Instituciones $usuarios)
+  public function update(Request $request, Reconocimiento $reconocimiento)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'tipo_reconocimiento_id' => 'required',
+      'tiempo_efectivo_unsa' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $reconocimiento->tipo_reconocimiento_id = $request->tipo_reconocimiento_id;
+    $reconocimiento->tiempo_efectivo_unsa = $request->tiempo_efectivo_unsa;
 
-    if ($usuarios->update()) {
+    if ($reconocimiento->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.reconocimiento.index')->with($result);
   }
 
-  public function destroy(Instituciones $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(Reconocimiento $reconocimiento){
+    if ($reconocimiento->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +93,13 @@ class InstitucionesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = Instituciones::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $reconocimiento = Reconocimiento::withTrashed()->findOrFail($id);
+      $reconocimiento->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('ReconocimientoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Archivos;
+use App\Models\Archivo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class ArchivosController extends Controller
+class ArchivoController extends Controller
 {
   public function index(Request $request)
   {
@@ -15,7 +15,7 @@ class ArchivosController extends Controller
       return Inertia::render('Escalafon/Archivo/Listar');
     }
 
-    $query = Archivos::where('nombre', 'like', '%' . $request->filter . '%')
+    $query = Archivo::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -31,7 +31,7 @@ class ArchivosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Archivos $archivo){
+  public function show(Archivo $archivo){
     return Inertia::render('Escalafon/Archivo/Nuevo', compact('archivo'));
   }
 
@@ -51,7 +51,7 @@ class ArchivosController extends Controller
       'enlace' => 'required',
     ]);
 
-    $archivo = new Archivos;
+    $archivo = new Archivo;
     $archivo->nombre = $request->nombre;
     $archivo->descripcion = $request->descripcion;
     $archivo->tipo_documento_archivo_id = $request->tipo_documento_archivo_id;
@@ -67,7 +67,7 @@ class ArchivosController extends Controller
     return redirect()->route('escalafon.archivos.index')->with($result);
   }
 
-  public function update(Request $request, Archivos $archivo)
+  public function update(Request $request, Archivo $archivo)
   {
     $input = $request->validate([
       'nombre' => 'required',
@@ -92,7 +92,7 @@ class ArchivosController extends Controller
     return redirect()->route('escalafon.archivos.index')->with($result);
   }
 
-  public function destroy(Archivos $archivo){
+  public function destroy(Archivo $archivo){
     if ($archivo->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
@@ -105,13 +105,13 @@ class ArchivosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $archivo = Archivos::withTrashed()->findOrFail($id);
+      $archivo = Archivo::withTrashed()->findOrFail($id);
       $archivo->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('ArchivosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('ArchivoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);
