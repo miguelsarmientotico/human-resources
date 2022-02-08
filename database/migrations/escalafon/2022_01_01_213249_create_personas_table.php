@@ -15,11 +15,9 @@ class CreatePersonasTable extends Migration
     {
         Schema::create('personas', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de registro de persona');
-            $table->unsignedTinyInteger('documento_identidad_id')->comment('Identificador del tipo de documento');
             $table->string('nombres', 50)->comment("Nombre de la persona");
             $table->string('apellido_paterno', 50)->comment("Apellido paterno de la persona");
             $table->string('apellido_materno', 50)->comment("Apellido materno de la persona");
-            $table->unsignedTinyInteger('info_direccion_id')->comment('Identificador del información adicional');
             $table->string('nacionalidad', 50)->comment("Nacionalidad de la persona");
             $table->enum('sexo', ['M', 'F'])->comment('Sexo de la persona');
             $table->date('fecha_nacimiento')->comment("Fecha de nacimiento");
@@ -33,9 +31,6 @@ class CreatePersonasTable extends Migration
             
             $table->timestamps();
             $table->softDeletes()->comment('Fecha de eliminación del legajo');
-
-            $table->foreign('documento_identidad_id')->references('id')->on('documento_identidades')->onUpdate('cascade');
-            $table->foreign('info_direccion_id')->references('id')->on('info_direcciones')->onUpdate('cascade');
         });
     }
 

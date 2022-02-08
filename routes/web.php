@@ -44,6 +44,7 @@ use App\Http\Controllers\TipoPeriodoController;
 use App\Http\Controllers\TipoReconocimientoController;
 use App\Http\Controllers\UbigeoController;
 use App\Http\Controllers\DependenciaController;
+use App\Http\Controllers\PersonalController;
 
 
 /*
@@ -92,9 +93,9 @@ Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
 
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
-
-  Route::post('/legajos/{legajo}/restaurar', [LegajoController::class, 'restore'])->name('legajos.restore');
-  Route::resource('legajos', LegajoController::class);
+  /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
+  Route::post('/legajos/{legajo}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
+  Route::resource('legajos', PersonalController::class);
 
   Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
   Route::resource('cargolaborales', CargoLaboralesController::class);
@@ -108,8 +109,6 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/archivos/{archivo}/restaurar', [ArchivosController::class, 'restore'])->name('archivos.restore');
   Route::resource('archivos', ArchivosController::class);
 
-  Route::post('/legajos/{legajo}/restaurar', [DatosPersonalController::class, 'restore'])->name('legajos.restore');
-  Route::resource('legajos', DatosPersonalController::class);
 });
 
 
