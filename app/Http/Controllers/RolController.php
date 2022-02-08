@@ -3,20 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\TipoDocumentos;
+use App\Models\Rol;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class TipoDocumentosController extends Controller
+class RolController extends Controller
 {
-    //
+
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Admin/Rol/Listar');
     }
 
-    $query = TipoDocumentos::where('email', 'like', '%' . $request->filter . '%')
+    $query = Rol::where('nombre_rol', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,57 @@ class TipoDocumentosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoDocumentos $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(Rol $rol){
+    return Inertia::render('Admin/Rol/Listar', compact('rol'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $rol = null;
+    return Inertia::render('Admin/Rol/NuevoMostrar', compact('rol'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre_rol' => 'required',
+      'descripcion_rol' => 'required',
     ]);
 
-    $usuarios = new TipoDocumentos;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $rol = new Rol;
+    $rol->nombre_rol = $request->nombre_rol;
+    $rol->descripcion_rol = $request->descripcion_rol;
 
-    if ($usuarios->save()) {
+    if ($rol->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.rol.index')->with($result);
   }
 
-  public function update(Request $request, TipoDocumentos $usuarios)
+  public function update(Request $request, Rol $rol)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre_rol' => 'required',
+      'descripcion_rol' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $rol->nombre_rol = $request->nombre_rol;
+    $rol->descripcion_rol = $request->descripcion_rol;
 
-    if ($usuarios->update()) {
+    if ($rol->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.rol.index')->with($result);
   }
 
-  public function destroy(TipoDocumentos $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(Rol $rol){
+    if ($rol->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +94,13 @@ class TipoDocumentosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = TipoDocumentos::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $rol = Rol::withTrashed()->findOrFail($id);
+      $rol->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('RolController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

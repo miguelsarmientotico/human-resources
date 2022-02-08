@@ -3,20 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\TipoInstituciones;
+use App\Models\Estudio;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class TipoInstitucionesController extends Controller
+class EstudioController extends Controller
 {
     //
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/TipoInstitucion/Listar');
+      return Inertia::render('Escalafon/EstudioRealizado/Listar');
     }
 
-    $query = TipoInstituciones::where('descripcion', 'like', '%' . $request->filter . '%')
+    $query = Estudio::where('fecha_obtencion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,53 +32,61 @@ class TipoInstitucionesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoInstituciones $tipoinstitucion){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipoinstitucion'));
+  public function show(Estudio $estudio){
+    return Inertia::render('Escalafon/EstudioRealizado/Nuevo', compact('estudio'));
   }
 
   public function create()
   {
-    $tipoinstitucion = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipoinstitucion'));
+    $estudio = null;
+    return Inertia::render('Escalafon/EstudioRealizado/Nuevo', compact('estudio'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'descripcion' => 'required',
+      'grado_id' => 'required',
+      'institucion_id' => 'required',
+      'fecha_obtencion' => 'required',
     ]);
 
-    $tipoinstitucion = new TipoInstituciones;
-    $tipoinstitucion->descripcion = $request->descripcion;
+    $estudio = new Estudio;
+    $estudio->grado_id = $request->grado_id;
+    $estudio->institucion_id = $request->institucion_id;
+    $estudio->fecha_obtencion = $request->fecha_obtencion;
 
-    if ($tipoinstitucion->save()) {
+    if ($estudio->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipoinstituciones.index')->with($result);
+    return redirect()->route('escalafon.estudios.index')->with($result);
   }
 
-  public function update(Request $request, TipoInstituciones $tipoinstitucion)
+  public function update(Request $request, Estudio $estudio)
   {
     $input = $request->validate([
-      'descripcion' => 'required',
+      'grado_id' => 'required',
+      'institucion_id' => 'required',
+      'fecha_obtencion' => 'required',
     ]);
 
-    $tipoinstitucion->descripcion = $request->descripcion;
+    $estudio->grado_id = $request->grado_id;
+    $estudio->institucion_id = $request->institucion_id;
+    $estudio->fecha_obtencion = $request->fecha_obtencion;
 
-    if ($tipoinstitucion->update()) {
+    if ($estudio->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipoinstituciones.index')->with($result);
+    return redirect()->route('escalafon.estudios.index')->with($result);
   }
 
-  public function destroy(TipoInstituciones $tipoinstitucion){
-    if ($tipoinstitucion->delete()) {
+  public function destroy(Estudio $estudio){
+    if ($estudio->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -90,13 +98,13 @@ class TipoInstitucionesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $tipoinstitucion = TipoInstituciones::withTrashed()->findOrFail($id);
-      $tipoinstitucion->restore();
+      $estudio = Estudio::withTrashed()->findOrFail($id);
+      $estudio->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('TipoInstitucionesController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('EstudioController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

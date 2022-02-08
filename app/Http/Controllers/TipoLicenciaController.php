@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\InformacionRoles;
+use App\Models\TipoLicencia;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class InformacionRolesController extends Controller
+class TipoLicenciaController extends Controller
 {
     //
   public function index(Request $request)
@@ -16,7 +16,7 @@ class InformacionRolesController extends Controller
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = InformacionRoles::where('email', 'like', '%' . $request->filter . '%')
+    $query = TipoLicencia::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,53 @@ class InformacionRolesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(InformacionRoles $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(TipoLicencia $tipo_licencia){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_licencia'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $tipo_licencia = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_licencia'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new InformacionRoles;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $tipo_licencia = new TipoLicencia;
+    $tipo_licencia->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($tipo_licencia->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.tipo_licencia.index')->with($result);
   }
 
-  public function update(Request $request, InformacionRoles $usuarios)
+  public function update(Request $request, TipoLicencia $tipo_licencia)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $tipo_licencia->descripcion = $request->descripcion;
 
-    if ($usuarios->update()) {
+    if ($tipo_licencia->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.tipo_licencia.index')->with($result);
   }
 
-  public function destroy(InformacionRoles $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(TipoLicencia $tipo_licencia){
+    if ($tipo_licencia->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +90,13 @@ class InformacionRolesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = InformacionRoles::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $tipo_licencia = TipoLicencia::withTrashed()->findOrFail($id);
+      $tipo_licencia->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoLicenciaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

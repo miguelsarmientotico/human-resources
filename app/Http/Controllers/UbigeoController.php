@@ -3,20 +3,19 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Ubigeos;
+use App\Models\Ubigeo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class UbigeosController extends Controller
+class UbigeoController extends Controller
 {
-    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
       return Inertia::render('Admin/General/Ubigeo/Listar');
     }
 
-    $query = Ubigeos::where('codigo', 'like', '%' . $request->filter . '%')
+    $query = Ubigeo::where('departamento', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,14 +31,14 @@ class UbigeosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Ubigeos $ubigeos){
-    return Inertia::render('Admin/General/Ubigeo/Listar', compact('ubigeos'));
+  public function show(Ubigeo $ubigeo){
+    return Inertia::render('Admin/General/Ubigeo/Listar', compact('ubigeo'));
   }
 
   public function create()
   {
-    $ubigeos = null;
-    return Inertia::render('Admin/General/Ubigeo/Nuevo', compact('ubigeos'));
+    $ubigeo = null;
+    return Inertia::render('Admin/General/Ubigeo/Nuevo', compact('ubigeo'));
   }
 
   public function store(Request $request)
@@ -51,22 +50,22 @@ class UbigeosController extends Controller
       'distrito' => 'required',
     ]);
 
-    $ubigeos = new Ubigeos;
-    $ubigeos->codigo = $request->codigo;
-    $ubigeos->departamento = $request->departamento;
-    $ubigeos->provincia = $request->provincia;
-    $ubigeos->distrito = $request->distrito;
+    $ubigeo = new Ubigeo;
+    $ubigeo->codigo = $request->codigo;
+    $ubigeo->departamento = $request->departamento;
+    $ubigeo->provincia = $request->provincia;
+    $ubigeo->distrito = $request->distrito;
 
-    if ($ubigeos->save()) {
+    if ($ubigeo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.ubigeos.index')->with($result);
+    return redirect()->route('general.ubigeo.index')->with($result);
   }
 
-  public function update(Request $request, Ubigeos $ubigeos)
+  public function update(Request $request, Ubigeo $ubigeo)
   {
     $input = $request->validate([
       'codigo' => 'required',
@@ -75,22 +74,22 @@ class UbigeosController extends Controller
       'distrito' => 'required',
     ]);
 
-    $ubigeos->codigo = $request->codigo;
-    $ubigeos->departamento = $request->departamento;
-    $ubigeos->provincia = $request->provincia;
-    $ubigeos->distrito = $request->distrito;
+    $ubigeo->codigo = $request->codigo;
+    $ubigeo->departamento = $request->departamento;
+    $ubigeo->provincia = $request->provincia;
+    $ubigeo->distrito = $request->distrito;
 
-    if ($ubigeos->update()) {
+    if ($ubigeo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.ubigeos.index')->with($result);
+    return redirect()->route('general.ubigeo.index')->with($result);
   }
 
-  public function destroy(Ubigeos $ubigeos){
-    if ($ubigeos->delete()) {
+  public function destroy(Ubigeo $ubigeo){
+    if ($ubigeo->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -102,13 +101,13 @@ class UbigeosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $ubigeos = Ubigeos::withTrashed()->findOrFail($id);
-      $ubigeos->restore();
+      $ubigeo = Ubigeo::withTrashed()->findOrFail($id);
+      $ubigeo->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UbigeosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('UbigeoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

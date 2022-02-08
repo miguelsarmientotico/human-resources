@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Idiomas;
+use App\Models\TipoReconocimiento;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class IdiomasController extends Controller
+class TipoReconocimientoController extends Controller
 {
     //
   public function index(Request $request)
@@ -16,7 +16,7 @@ class IdiomasController extends Controller
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = Idiomas::where('email', 'like', '%' . $request->filter . '%')
+    $query = TipoReconocimiento::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,57 @@ class IdiomasController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Idiomas $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(TipoReconocimiento $tipo_reconocimiento){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_reconocimiento'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $tipo_reconocimiento = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_reconocimiento'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
+      'fecha' => 'required',
     ]);
 
-    $usuarios = new Idiomas;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $tipo_reconocimiento = new TipoReconocimiento;
+    $tipo_reconocimiento->descripcion = $request->descripcion;
+    $tipo_reconocimiento->fecha = $request->fecha;
 
-    if ($usuarios->save()) {
+    if ($tipo_reconocimiento->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.tipo_reconocimiento.index')->with($result);
   }
 
-  public function update(Request $request, Idiomas $usuarios)
+  public function update(Request $request, TipoReconocimiento $tipo_reconocimiento)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
+      'fecha' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $tipo_reconocimiento->descripcion = $request->descripcion;
+    $tipo_reconocimiento->fecha = $request->fecha;
 
-    if ($usuarios->update()) {
+    if ($tipo_reconocimiento->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.tipo_reconocimiento.index')->with($result);
   }
 
-  public function destroy(Idiomas $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(TipoReconocimiento $tipo_reconocimiento){
+    if ($tipo_reconocimiento->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +94,13 @@ class IdiomasController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = Idiomas::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $tipo_reconocimiento = TipoReconocimiento::withTrashed()->findOrFail($id);
+      $tipo_reconocimiento->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoReconocimientoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

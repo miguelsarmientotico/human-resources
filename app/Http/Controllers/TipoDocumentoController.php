@@ -3,20 +3,19 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\TipoDocumentoArchivos;
+use App\Models\TipoDocumento;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class TipoDocumentoArchivosController extends Controller
+class TipoDocumentoController extends Controller
 {
-    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/TipoDocumentoArchivo/Listar');
+      return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = TipoDocumentoArchivos::where('nombre', 'like', '%' . $request->filter . '%')
+    $query = TipoDocumento::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,53 +31,53 @@ class TipoDocumentoArchivosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoDocumentoArchivos $tipodocumentoarchivos){
-    return Inertia::render('Admin/General/TipoDocumentoArchivo/Listar', compact('tipodocumentoarchivos'));
+  public function show(TipoDocumento $tipo_documento){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_documento'));
   }
 
   public function create()
   {
-    $tipodocumentoarchivos = null;
-    return Inertia::render('Admin/General/TipoDocumentoArchivo/Nuevo', compact('tipodocumentoarchivos'));
+    $tipo_documento = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_documento'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'nombre' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $tipodocumentoarchivos = new TipoDocumentoArchivos;
-    $tipodocumentoarchivos->nombre = $request->nombre;
+    $tipo_documento = new TipoDocumento;
+    $tipo_documento->descripcion = $request->descripcion;
 
-    if ($tipodocumentoarchivos->save()) {
+    if ($tipo_documento->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipodocumentoarchivos.index')->with($result);
+    return redirect()->route('admin.tipo_documento.index')->with($result);
   }
 
-  public function update(Request $request, TipoDocumentoArchivos $tipodocumentoarchivos)
+  public function update(Request $request, TipoDocumento $tipo_documento)
   {
     $input = $request->validate([
-      'nombre' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $tipodocumentoarchivos->nombre = $request->nombre;
+    $tipo_documento->descripcion = $request->descripcion;
 
-    if ($tipodocumentoarchivos->update()) {
+    if ($tipo_documento->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipodocumentoarchivos.index')->with($result);
+    return redirect()->route('admin.tipo_documento.index')->with($result);
   }
 
-  public function destroy(TipoDocumentoArchivos $tipodocumentoarchivos){
-    if ($tipodocumentoarchivos->delete()) {
+  public function destroy(TipoDocumento $tipo_documento){
+    if ($tipo_documento->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -90,13 +89,13 @@ class TipoDocumentoArchivosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $tipodocumentoarchivos = TipoDocumentoArchivos::withTrashed()->findOrFail($id);
-      $tipodocumentoarchivos->restore();
+      $tipo_documento = TipoDocumento::withTrashed()->findOrFail($id);
+      $tipo_documento->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('TipoDocumentoArchivosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoDocumentoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

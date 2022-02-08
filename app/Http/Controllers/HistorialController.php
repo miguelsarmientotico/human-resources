@@ -7,16 +7,15 @@ use App\Models\Historial;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class HistorialesController extends Controller
+class HistorialController extends Controller
 {
-    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
       return Inertia::render('Escalafon/Historiales/Listar');
     }
 
-    $query = Historiales::where('fecha_inicio', 'like', '%' . $request->filter . '%')
+    $query = Historial::where('fecha_inicio', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,7 +31,7 @@ class HistorialesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Historiales $historial){
+  public function show(Historial $historial){
     return Inertia::render('Escalafon/TiempoServicio/Nuevo', compact('historial'));
   }
 
@@ -50,7 +49,7 @@ class HistorialesController extends Controller
       'fecha_fin' => 'required',
     ]);
 
-    $historial = new Historiales;
+    $historial = new Historial;
     $historial->tipo_periodo_id = $request->tipo_periodo_id;
     $historial->fecha_inicio = $request->fecha_inicio;
     $historial->fecha_fin = $request->fecha_fin;
@@ -64,7 +63,7 @@ class HistorialesController extends Controller
     return redirect()->route('escalafon.historiales.index')->with($result);
   }
 
-  public function update(Request $request, Historiales $historial)
+  public function update(Request $request, Historial $historial)
   {
     $input = $request->validate([
       'tipo_periodo_id' => 'required',
@@ -85,7 +84,7 @@ class HistorialesController extends Controller
     return redirect()->route('escalafon.historiales.index')->with($result);
   }
 
-  public function destroy(Historiales $historial){
+  public function destroy(Historial $historial){
     if ($historial->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
@@ -98,13 +97,13 @@ class HistorialesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $historial = Historiales::withTrashed()->findOrFail($id);
+      $historial = Historial::withTrashed()->findOrFail($id);
       $historial->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('HistorialesController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('HistorialController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

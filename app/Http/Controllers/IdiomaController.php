@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\InfoLicencias;
+use App\Models\Idioma;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class InfoLicenciasController extends Controller
+class IdiomaController extends Controller
 {
     //
   public function index(Request $request)
@@ -16,7 +16,7 @@ class InfoLicenciasController extends Controller
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = InfoLicencias::where('email', 'like', '%' . $request->filter . '%')
+    $query = Idioma::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,53 @@ class InfoLicenciasController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(InfoLicencias $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(Idioma $idioma){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('idioma'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $idioma = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('idioma'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new InfoLicencias;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $idioma = new Idioma;
+    $idioma->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($idioma->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.idioma.index')->with($result);
   }
 
-  public function update(Request $request, InfoLicencias $usuarios)
+  public function update(Request $request, Idioma $idioma)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $idioma->descripcion = $request->descripcion;
 
-    if ($usuarios->update()) {
+    if ($idioma->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.idioma.index')->with($result);
   }
 
-  public function destroy(InfoLicencias $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(Idioma $idioma){
+    if ($idioma->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +90,13 @@ class InfoLicenciasController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = InfoLicencias::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $idioma = Idioma::withTrashed()->findOrFail($id);
+      $idioma->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('IdiomaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

@@ -3,20 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\InfoAdicionales;
+use App\Models\TipoInstitucion;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class InfoAdicionalesController extends Controller
+class TipoInstitucionController extends Controller
 {
     //
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Admin/General/TipoInstitucion/Listar');
     }
 
-    $query = InfoAdicionales::where('email', 'like', '%' . $request->filter . '%')
+    $query = TipoInstitucion::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,53 @@ class InfoAdicionalesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(InfoAdicionales $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(TipoInstitucion $tipo_institucion){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_institucion'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $tipo_institucion = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_institucion'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new InfoAdicionales;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $tipo_institucion = new TipoInstitucion;
+    $tipo_institucion->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($tipo_institucion->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.tipo_institucion.index')->with($result);
   }
 
-  public function update(Request $request, InfoAdicionales $usuarios)
+  public function update(Request $request, TipoInstitucion $tipo_institucion)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $tipo_institucion->descripcion = $request->descripcion;
 
-    if ($usuarios->update()) {
+    if ($tipo_institucion->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.tipo_instituciones.index')->with($result);
   }
 
-  public function destroy(InfoAdicionales $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(TipoInstitucion $tipo_institucion){
+    if ($tipo_institucion->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +90,13 @@ class InfoAdicionalesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = InfoAdicionales::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $tipo_institucion = TipoInstitucion::withTrashed()->findOrFail($id);
+      $tipo_institucion->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoInstitucionController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

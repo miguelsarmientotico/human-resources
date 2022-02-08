@@ -3,20 +3,19 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\TipoLicencias;
+use App\Models\Familia;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class TipoLicenciasController extends Controller
+class FamiliaController extends Controller
 {
-    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = TipoLicencias::where('email', 'like', '%' . $request->filter . '%')
+    $query = Familia::where('titular_persona_id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +31,61 @@ class TipoLicenciasController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoLicencias $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(Familia $familia){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('familia'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $familia = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('familia'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'titular_persona_id' => 'required',
+      'familiar_persona_id' => 'required',
+      'tipo_familia_id' => 'required',
     ]);
 
-    $usuarios = new TipoLicencias;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $familia = new Familia;
+    $familia->titular_persona_id = $request->titular_persona_id;
+    $familia->familiar_persona_id = $request->familiar_persona_id;
+    $familia->tipo_familia_id = $request->tipo_familia_id;
 
-    if ($usuarios->save()) {
+    if ($familia->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.familia.index')->with($result);
   }
 
-  public function update(Request $request, TipoLicencias $usuarios)
+  public function update(Request $request, Familia $familia)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'titular_persona_id' => 'required',
+      'familiar_persona_id' => 'required',
+      'tipo_familia_id' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $familia->titular_persona_id = $request->titular_persona_id;
+    $familia->familiar_persona_id = $request->familiar_persona_id;
+    $familia->tipo_familia_id = $request->tipo_familia_id;
 
-    if ($usuarios->update()) {
+    if ($familia->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.familia.index')->with($result);
   }
 
-  public function destroy(TipoLicencias $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(Familia $familia){
+    if ($familia->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +97,13 @@ class TipoLicenciasController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = TipoLicencias::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $familia = Familia::withTrashed()->findOrFail($id);
+      $familia->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('FamiliaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

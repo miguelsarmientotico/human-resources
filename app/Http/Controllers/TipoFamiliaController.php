@@ -3,19 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Dependencias;
+use App\Models\TipoFamilia;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class DependenciasController extends Controller
+class TipoFamiliaController extends Controller
 {
+    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/Dependencia/Listar');
+      return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = Dependencias::where('nombre', 'like', '%' . $request->filter . '%')
+    $query = TipoFamilia::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -31,59 +32,53 @@ class DependenciasController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Dependencias $dependencia){
-    //dd($dependencia);
-    return Inertia::render('Admin/General/Dependencia/Nuevo', compact('dependencia'));
+  public function show(TipoFamilia $tipo_familia){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_familia'));
   }
 
   public function create()
   {
-    $dependencias = null;
-    return Inertia::render('Admin/General/Dependencia/Nuevo', compact('dependencias'));
+    $tipo_familia = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_familia'));
   }
 
   public function store(Request $request)
   {
-
     $input = $request->validate([
-      'nombre' => 'required',
-      'dependencia_parent_id' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $dependencias = new Dependencias;
-    $dependencias->nombre = $request->nombre;
-    $dependencias->dependencia_parent_id = $request->dependencia_parent_id;
+    $tipo_familia = new TipoFamilia;
+    $tipo_familia->descripcion = $request->descripcion;
 
-    if ($dependencias->save()) {
+    if ($tipo_familia->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.dependencias.index')->with($result);
+    return redirect()->route('admin.tipo_familia.index')->with($result);
   }
 
-  public function update(Request $request, Dependencias $dependencias)
+  public function update(Request $request, TipoFamilia $tipo_familia)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $dependencias->nombre = $request->nombre;
-    $dependencias->dependencia_parent_id = $request->dependencia_parent_id;
+    $tipo_familia->descripcion = $request->descripcion;
 
-    if ($dependencias->update()) {
+    if ($tipo_familia->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.dependencias.index')->with($result);
+    return redirect()->route('admin.tipo_familia.index')->with($result);
   }
 
-  public function destroy(Dependencias $dependencias){
-    if ($dependencias->delete()) {
+  public function destroy(TipoFamilia $tipo_familia){
+    if ($tipo_familia->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -95,13 +90,13 @@ class DependenciasController extends Controller
   public function restore($id) 
   {                   
     try {
-      $dependencias = Dependencias::withTrashed()->findOrFail($id);
-      $dependencias->restore();
+      $tipo_familia = TipoFamilia::withTrashed()->findOrFail($id);
+      $tipo_familia->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('DependenciasController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoFamiliaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

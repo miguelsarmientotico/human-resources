@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\TipoFamiliares;
+use App\Models\TipoDiscapacidad;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class TipoFamiliaresController extends Controller
+class TipoDiscapacidadController extends Controller
 {
     //
   public function index(Request $request)
@@ -16,7 +16,7 @@ class TipoFamiliaresController extends Controller
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = TipoFamiliares::where('email', 'like', '%' . $request->filter . '%')
+    $query = TipoDiscapacidad::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,53 @@ class TipoFamiliaresController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoFamiliares $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(TipoDiscapacidad $tipo_discapacidad){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_discapacidad'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $tipo_discapacidad = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_discapacidad'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new TipoFamiliares;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $tipo_discapacidad = new TipoDiscapacidad;
+    $tipo_discapacidad->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($tipo_discapacidad->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.tipo_discapacidad.index')->with($result);
   }
 
-  public function update(Request $request, TipoFamiliares $usuarios)
+  public function update(Request $request, TipoDiscapacidad $tipo_discapacidad)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $tipo_discapacidad->descripcion = $request->descripcion;
 
-    if ($usuarios->update()) {
+    if ($tipo_discapacidad->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.tipo_discapacidad.index')->with($result);
   }
 
-  public function destroy(TipoFamiliares $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(TipoDiscapacidad $tipo_discapacidad){
+    if ($tipo_discapacidad->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +90,13 @@ class TipoFamiliaresController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = TipoFamiliares::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $tipo_discapacidad = TipoDiscapacidad::withTrashed()->findOrFail($id);
+      $tipo_discapacidad->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoDiscapacidadController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

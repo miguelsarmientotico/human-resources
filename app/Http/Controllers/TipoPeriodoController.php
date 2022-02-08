@@ -16,7 +16,8 @@ class TipoPeriodoController extends Controller
       return Inertia::render('Admin/General/TipoPeriodo/Listar');
     }
 
-    $query = TipoPeriodos::join('')->where('descripcion', 'like', '%' . $request->filter . '%')
+    $query = TipoPeriodo::where('descripcion', 'like', '%' . $request->filter . '%')
+    //$query = TipoPeriodos::join('')->where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,14 +33,14 @@ class TipoPeriodoController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoPeriodos $tipoperiodos){
-    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipoperiodos'));
+  public function show(TipoPeriodo $tipo_periodo){
+    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipo_periodo'));
   }
 
   public function create()
   {
-    $tipoperiodos = null;
-    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipoperiodos'));
+    $tipo_periodo = null;
+    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipo_periodo'));
   }
 
   public function store(Request $request)
@@ -48,37 +49,37 @@ class TipoPeriodoController extends Controller
       'descripcion' => 'required',
     ]);
 
-    $tipoperiodos = new TipoPeriodos;
-    $tipoperiodos->descripcion = $request->descripcion;
+    $tipo_periodo = new TipoPeriodo;
+    $tipo_periodo->descripcion = $request->descripcion;
 
-    if ($tipoperiodos->save()) {
+    if ($tipo_periodo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipoperiodos.index')->with($result);
+    return redirect()->route('general.tipo_periodo.index')->with($result);
   }
 
-  public function update(Request $request, TipoPeriodos $tipoperiodos)
+  public function update(Request $request, TipoPeriodo $tipo_periodo)
   {
     $input = $request->validate([
       'descripcion' => 'required',
     ]);
 
-    $tipoperiodos->descripcion = $request->descripcion;
+    $tipo_periodo->descripcion = $request->descripcion;
 
-    if ($tipoperiodos->update()) {
+    if ($tipo_periodo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipoperiodos.index')->with($result);
+    return redirect()->route('general.tipo_periodo.index')->with($result);
   }
 
-  public function destroy(TipoPeriodos $tipoperiodos){
-    if ($tipoperiodos->delete()) {
+  public function destroy(TipoPeriodo $tipo_periodo){
+    if ($tipo_periodo->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -90,13 +91,13 @@ class TipoPeriodoController extends Controller
   public function restore($id) 
   {                   
     try {
-      $tipoperiodos = TipoPeriodos::withTrashed()->findOrFail($id);
-      $tipoperiodos->restore();
+      $tipo_periodo = TipoPeriodo::withTrashed()->findOrFail($id);
+      $tipo_periodo->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('TipoPeriodosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoPeriodoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);
