@@ -5,101 +5,11 @@
         <div>
           <b-card no-body>
             <b-tabs pills card vertical>
-              <b-tab title="Datos Principales" title-item-class="mytab">
+              <b-tab title="Datos Personales" title-item-class="mytab">
                 <!-- ASOCIANDOLO CON LA TABLA INFORMACION_ROL -->
                 <b-card-text>
                   <b-container fluid>
-                    <h5 style="color: #64001D;">Datos Principales del Personal</h5>
-                    <b-row>
-                      <b-col>
-                        <b-form-group id="input-group-1" label="Codigo:" label-for="input-1">
-                            <b-form-input
-                            id="input-1"
-                            v-model="legajoForm.codigo"
-                            placeholder="Ingrese código"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
-                            <div v-if="$page.props.errors.codigo" class="text-danger">
-                            {{ $page.props.errors.codigo }}
-                            </div>
-                        </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-                            <b-form-select 
-                              v-model="legajoForm.estado" 
-                              :options="optionsEstado" 
-                              class="mt-0">
-                            </b-form-select>
-                            <div v-if="$page.props.errors.estado" class="text-danger">
-                            {{ $page.props.errors.estado }}
-                            </div>
-                        </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group id="input-group-3" label="Vinculo Laboral:" label-for="input-3">
-                            <b-form-select 
-                              v-model="legajoForm.vinculo_laboral" 
-                              :options="optionsVinculoLaboral" 
-                              class="mt-0">
-                            </b-form-select>
-                            <div v-if="$page.props.errors.vinculo_laboral" class="text-danger">
-                            {{ $page.props.errors.vinculo_laboral }}
-                            </div>
-                        </b-form-group> 
-                      </b-col>
-                    </b-row>
-                    <b-row>
-                      <b-col>
-                        <b-form-group id="input-group-4" label="Horas Semanales:" label-for="input-4">
-                            <b-form-input
-                            id="input-4"
-                            v-model="legajoForm.duracion_semanal_actividades"
-                            placeholder="Ingrese horas semanales"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
-                            <div v-if="$page.props.errors.duracion_semanal_actividades" class="text-danger">
-                            {{ $page.props.errors.duracion_semanal_actividades }}
-                            </div>
-                        </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group id="input-group-5" label="Categoría:" label-for="input-5">
-                            <b-form-select 
-                              v-model="legajoForm.categoria" 
-                              :options="optionsCategoria" 
-                              class="mt-0">
-                            </b-form-select>
-                            <div v-if="$page.props.errors.categoria" class="text-danger">
-                            {{ $page.props.errors.categoria }}
-                            </div>
-                        </b-form-group>  
-                      </b-col>
-                      <b-col>
-                        <b-form-group id="input-group-6" label="Observación:" label-for="input-6">
-                            <b-form-input
-                            id="input-6"
-                            v-model="legajoForm.observacion"
-                            placeholder="Ingrese observación"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
-                            <div v-if="$page.props.errors.observacion" class="text-danger">
-                            {{ $page.props.errors.observacion }}
-                            </div>
-                        </b-form-group>
-                      </b-col>
-                    </b-row>
-                  </b-container>
-                </b-card-text>
-              </b-tab>
-              <b-tab title="Datos Personales" title-item-class="mytab">
-                <b-card-text>
-                  <!-- Tab Datos Personales -->
-                  <b-container fluid>
-                    <h5 style="color: #64001D;">Datos del Personal</h5>
+                    <h5 style="color: #64001D;">Datos Personales del Trabajador</h5>
                     <b-row>
                       <b-col>
                         <b-form-group id="input-group-7" label="Nombres:" label-for="input-7">
@@ -270,6 +180,117 @@
                         </b-form-group>
                       </b-col>
                     </b-row>
+                    <b-row>
+                      <b-col cols="4">
+                      </b-col>
+                      <b-col>
+                        <b-button variant="danger"  @click="limpiar">Limpiar</b-button>
+                        <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+                          Registrar
+                        </b-button>
+                        <b-button
+                          v-else-if="accion == 'Mostrar'"
+                          @click="accion = 'Editar'"
+                          variant="warning"
+                          >Editar</b-button
+                        >
+                        <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                          Actualizar
+                        </b-button>
+                      </b-col>
+                      <b-col>
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+              <b-tab title="Documento Indentidad" title-item-class="mytab">
+                <b-card-text>
+                  <!-- Tab Datos Personales -->
+                  <b-container fluid>
+                    <h5 style="color: #64001D;">Documento de Indentidad del Personal</h5>
+                    <b-row>
+                      <b-col>
+                        <b-form-group id="input-group-1" label="Codigo:" label-for="input-1">
+                            <b-form-input
+                            id="input-1"
+                            v-model="legajoForm.codigo"
+                            placeholder="Ingrese código"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.codigo" class="text-danger">
+                            {{ $page.props.errors.codigo }}
+                            </div>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
+                            <b-form-select 
+                              v-model="legajoForm.estado" 
+                              :options="optionsEstado" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.estado" class="text-danger">
+                            {{ $page.props.errors.estado }}
+                            </div>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-3" label="Vinculo Laboral:" label-for="input-3">
+                            <b-form-select 
+                              v-model="legajoForm.vinculo_laboral" 
+                              :options="optionsVinculoLaboral" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.vinculo_laboral" class="text-danger">
+                            {{ $page.props.errors.vinculo_laboral }}
+                            </div>
+                        </b-form-group> 
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group id="input-group-4" label="Horas Semanales:" label-for="input-4">
+                            <b-form-input
+                            id="input-4"
+                            v-model="legajoForm.duracion_semanal_actividades"
+                            placeholder="Ingrese horas semanales"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.duracion_semanal_actividades" class="text-danger">
+                            {{ $page.props.errors.duracion_semanal_actividades }}
+                            </div>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-5" label="Categoría:" label-for="input-5">
+                            <b-form-select 
+                              v-model="legajoForm.categoria" 
+                              :options="optionsCategoria" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.categoria" class="text-danger">
+                            {{ $page.props.errors.categoria }}
+                            </div>
+                        </b-form-group>  
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-6" label="Observación:" label-for="input-6">
+                            <b-form-input
+                            id="input-6"
+                            v-model="legajoForm.observacion"
+                            placeholder="Ingrese observación"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.observacion" class="text-danger">
+                            {{ $page.props.errors.observacion }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
                   </b-container>
                 </b-card-text>
               </b-tab>
@@ -413,48 +434,6 @@
                   <b-container fluid>
                     <tabs-familia></tabs-familia>
                   </b-container>
-                </b-card-text>
-              </b-tab>
-              <b-tab title="Datos del Cargo" title-item-class="mytab">
-                <b-card-text>
-                  <!-- Tab Estudios Realizados -->
-                  <h5 style="color: #64001D;">Datos del Cargo</h5>
-                  <b-container fluid>
-                    <div class="card-body">
-                      <b-form>
-                        <b-form-group id="input-group-2" label="Nombre del Cargo:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            v-model="cargoLaboralForm.nombre"
-                            placeholder="Cargo Laboral"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                          >
-                          </b-form-input>
-                          <div v-if="$page.props.errors.descripcion" class="text-danger">
-                            {{ $page.props.errors.descripcion }}
-                          </div>
-                        </b-form-group>
-                        <b-form-group id="input-group-3" label="Dependencia:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            v-model="cargoLaboralForm.dependencia"
-                            placeholder="Dependencia"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                          ></b-form-input>
-                          <div v-if="$page.props.errors.sigla" class="text-danger">
-                            {{ $page.props.errors.sigla }}
-                          </div>
-                        </b-form-group>
-                        <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
-                          Registrar
-                        </b-button>
-                      </b-form>
-                    </div>
-                    <table-cargo-laboral/>
-                  </b-container>
-
                 </b-card-text>
               </b-tab>
               <b-tab title="Estudios Realizados" title-item-class="mytab">
@@ -730,29 +709,6 @@
             </b-tabs>
           </b-card>
         </div>
-        <b-container fluid>
-          <b-row>
-            <b-col cols="5">
-            </b-col>
-            <b-col>
-              <b-button variant="danger"  @click="cancelar">Cancelar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
-                Registrar
-              </b-button>
-              <b-button
-                v-else-if="accion == 'Mostrar'"
-                @click="accion = 'Editar'"
-                variant="warning"
-                >Editar</b-button
-              >
-              <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
-                Actualizar
-              </b-button>
-            </b-col>
-            <b-col>
-            </b-col>
-          </b-row>
-        </b-container>
       </div>
     </div>
   </admin-layout>
@@ -760,23 +716,24 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
-import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
-import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
+// import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
+// import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 import TabsFamilia from "@/Layouts/TabsFamilia";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["legajo", "persona"],
+  props: ["legajo"],
   components: {
     AdminLayout,
     TabsFamilia,
-    TableCargoLaboral,
-    FormCargoLaboral
+    // TableCargoLaboral,
+    // FormCargoLaboral
   },
   data() {
     return {
       accion: "",
       legajoForm: {},
+      cargoLaboralForm: {},
 
       // ejemplo para los selects
       selected: null,
@@ -788,10 +745,10 @@ export default {
           { value: 'FEMENINO', text: 'FEMENINO' }
       ],
       optionEstadoCivil: [
-          { value: 'SOLTERO', text: 'SOLTERO' },
-          { value: 'CASADO', text: 'CASADO' },
-          { value: 'VIUDO', text: 'VIUDO' },
-          { value: 'DIVORCIADO', text: 'DIVORCIADO' },
+          { value: 'S', text: 'SOLTERO' },
+          { value: 'C', text: 'CASADO' },
+          { value: 'V', text: 'VIUDO' },
+          { value: 'D', text: 'DIVORCIADO' },
       ],
       optionGrupoSanguineo: [
           { value: 'A', text: 'A' },
@@ -898,8 +855,8 @@ export default {
       // console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     },
-    cancelar() {
-      this.$inertia.get(route("escalafon.legajos.index"));
+    limpiar() {
+      // this.$inertia.get(route("escalafon.legajos.index"));
     }
   },
 };
