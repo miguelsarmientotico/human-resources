@@ -8,14 +8,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Historial extends Model
 {
-    use HasFactory;
-    use SoftDeletes;
-
+    use HasFactory,SoftDeletes;
     protected $table = 'historiales';
-    public $timestamps = false;
+    public $timestamps = true;
 
     protected $fillable = [
-        'id',
         'tipo_periodo_id',
         'fecha_inicio',
         'fecha_fin',
@@ -24,5 +21,4 @@ class Historial extends Model
     public function tipo_periodo(){
         return $this->belongsTo(TipoPeriodo::class, 'tipo_periodo_id', 'id');
     }
-
 }

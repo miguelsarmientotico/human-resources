@@ -6,21 +6,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class TipoPeriodos extends Model
+class TipoPeriodo extends Model
 {
-    use HasFactory;
-    use SoftDeletes;
-
+    use HasFactory,SoftDeletes;
     protected $table = 'tipo_periodos';
-    public $timestamps = false;
+    public $timestamps = true;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
     protected $fillable = [
-        'id',
         'descripcion',
     ];
 }
