@@ -17,8 +17,9 @@ class InformacionRol extends Model
         'estado',
         'cargo',
         'vinculo_laboral',
-        'duracion_semanal_actividades',
+        'horas_semanales',
         'cargo_laboral_id',
+        'tipo_categoria_id',
         'categoria',
         'estudio_id',
         'observacion',
@@ -33,5 +34,8 @@ class InformacionRol extends Model
     }
     public function historial(){
         return $this->belongsTo(Historial::class, 'historial_id', 'id');
+    }
+    public function categoria(){
+        return $this->belongsTo(TipoCategoria::class, 'tipo_categoria_id', 'id');
     }
 }

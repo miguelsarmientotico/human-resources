@@ -15,9 +15,9 @@ class Persona extends Model
     protected $fillable = [
         'documento_identidad_id',
         'nombres',
-        'apellido_paternidad',
-        'apellido_maternidad',
-        'info_adicionales_id',
+        'apellido_paterno',
+        'apellido_materno',
+        'info_direccion_id',
         'nacionalidad',
         'sexo',
         'edad',
@@ -27,6 +27,7 @@ class Persona extends Model
         'celular',
         'estado_civil',    
         'grupo_sanguineo',
+        'fecha_nacimiento',
     ];
 
     public function documento_identidad(){

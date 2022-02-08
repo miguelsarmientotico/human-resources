@@ -9,17 +9,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class InfoAdicional extends Model
 {
     use HasFactory,SoftDeletes;
-    protected $table = 'info_adicionales';
+    protected $table = 'info_direcciones';
     public $timestamps = true;
 
     protected $fillable = [
         'ubigeo_id',
-        'pais_nacimiento',
-        'fecha_nacimiento',
-        'pais_domicilio',
-        'direccion_domicilio',
-        'referencia_domicilio',
-        'referencia_ubicacion',
+        'direccion',
+        'referencia',
+        'tipo'
     ];
 
     public function ubigeo(){

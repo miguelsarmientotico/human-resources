@@ -13,13 +13,9 @@ class Archivo extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'nombre_archivo',
-        'descripcion_archivo',
-        'tipo_documento_archivo_id',
+        'nombre',
         'mime',
+        'path',
+        'ext'
     ];
-
-    public function tipo_documento_archivo(){
-        return $this->belongsTo(TipoDocumentoArchivo::class, 'tipo_documento_archivo_id', 'id');
-    }
 }
