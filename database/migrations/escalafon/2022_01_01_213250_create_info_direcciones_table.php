@@ -19,11 +19,13 @@ class CreateInfoDireccionesTable extends Migration
             $table->string('direccion', 250)->comment("Direccion domicilio actual");
             $table->string('referencia', 250)->comment("Referencia domicilio actual");
             $table->enum('tipo', ['N', 'U', 'D'])->comment("Tipo de informacion de direcciones: Nacimiento, Ubicación y DNI");
+            $table->unsignedTinyInteger('persona_id')->comment('Identificador del persona');
 
             $table->timestamps();
             $table->softDeletes();            
             
             $table->foreign('ubigeo_id')->references('id')->on('ubigeos')->onUpdate('cascade');
+            $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
         });
     }
 

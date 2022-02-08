@@ -21,11 +21,13 @@ class CreateDocumentoIdentidadesTable extends Migration
             $table->string('arma_militar')->nullable()->comment("Arma militar que maneja");
             $table->string('clase_militar')->nullable()->comment("Clase militar a la que pertenece");
             $table->string('grado_militar')->nullable()->comment("Grado militar obtenido");
+            $table->unsignedTinyInteger('persona_id')->comment('Identificador del persona');
 
             $table->timestamps();
             $table->softDeletes();            
 
             $table->foreign('tipo_documento_id')->references('id')->on('tipo_documentos')->onUpdate('cascade');
+            $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
         });
     }
 

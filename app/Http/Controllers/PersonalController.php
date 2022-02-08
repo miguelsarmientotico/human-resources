@@ -1,23 +1,21 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\InformacionRoles;
-use App\Models\Personas;
-use App\Models\Familias;
+use App\Models\InformacionRol;
+use App\Models\Persona;
+use App\Models\Familia;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class DatosPersonalController extends Controller
+class PersonalController extends Controller
 {
-    //
     public function index(Request $request)
     {
-        // Entra aca la primera vez que se carga la pagina
         if(!$request->has('page')){
             return Inertia::render('Escalafon/ListarLegajo');
         }
-        
-        $query = InformacionRoles::where('codigo', 'ilike', '%' . $request->filter . '%');
+        // busca por codigo de trabajador
+        $query = InformacionRol::where('codigo', 'ilike', '%' . $request->filter . '%');
         
         $sortby = $request->sortby;
 
@@ -31,10 +29,10 @@ class DatosPersonalController extends Controller
 
         return $query->paginate($request->size);
     }
-    public function show(InformacionRoles $legajo){
+    public function show(InformacionRol $legajo){
         return Inertia::render('Escalafon/NuevoLegajo', compact('legajo'));
     }
-    public function update(Request $request, InformacionRoles $legajo)
+    public function update(Request $request, InformacionRol $legajo)
     {
         // dd($request);
         $input = $request->validate([
@@ -61,15 +59,15 @@ class DatosPersonalController extends Controller
     }
     public function create()
     {
-        $legajo = null;
-        return Inertia::render('Escalafon/NuevoLegajo', compact('legajo'));
+        //$legajo = null;
+        return Inertia::render('Escalafon/NuevoLegajo');
     }
     public function store(Request $request)
     {
         // $input = $request->validate([
         //     'id' => 'required',
         // ]);
-        $legajo = new InformacionRoles;
+        $legajo = new InformacionRol;
         // $legajo->id = 3;
         $legajo->codigo = $request->codigo;
         $legajo->estado = $request->estado;
@@ -81,7 +79,7 @@ class DatosPersonalController extends Controller
         $legajo->estudio_id = 1;
         $legajo->historial_id = 1;
         if ($legajo->save()) {
-            $persona = new Personas;
+            $persona = new Persona;
             $persona->nombres = $request->nombres;
             $persona->documento_identidad_id = 1;
             $persona->apellido_paterno = $request->apellido_paterno;
@@ -97,13 +95,13 @@ class DatosPersonalController extends Controller
             $persona->estado_civil = $request->estado_civil;
             $persona->grupo_sanguineo = $request->grupo_sanguineo;
             if($persona->save()){
-                $familiar = new Familias;
+                $familiar = new Familia;
                 // TITULAR TRABAJADOR UNSA
                 $familiar->persona_id=1;
                 // FAMILIAR CONYUGUE 
                 $familiar->familiar_id=1;
                 $familiar->tipo_familiar_id=1;
-                $conyuge = new Personas;
+                $conyuge = new Persona;
                 $conyuge->nombres = $request->nombresC;
                 $conyuge->documento_identidad_id = 1;
                 $conyuge->apellido_paterno = $request->apellido_paternoC;
@@ -133,7 +131,7 @@ class DatosPersonalController extends Controller
         }
         return redirect()->route('escalafon.legajos.index')->with($result);
     }
-    public function destroy(InformacionRoles $legajo){
+    public function destroy(InformacionRol $legajo){
         if ($legajo->delete()) {
             $result = ['successMessage' => 'Legajo eliminado con éxito'];
         } else {
@@ -145,7 +143,7 @@ class DatosPersonalController extends Controller
     public function restore($id)
     {
         try {
-            $legajo = InformacionRoles::withTrashed()->findOrFail($id);
+            $legajo = InformacionRol::withTrashed()->findOrFail($id);
             $legajo->restore();
             $result = ['successMessage' => 'Legajo restaurado con éxito'];
         }

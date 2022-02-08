@@ -168,12 +168,12 @@ export default {
           class: "text-center",
           sortable: true,
         },
-        {
-          key: "vinculo_laboral",
-          label: "VINCULO LABORAL",
-          class: "text-center",
-          sortable: true,
-        },
+        // {
+        //   key: "vinculo_laboral",
+        //   label: "VINCULO LABORAL",
+        //   class: "text-center",
+        //   sortable: true,
+        // },
         {
           key: "duracion_semanal_actividades",
           label: "HRS. X SEM.",
