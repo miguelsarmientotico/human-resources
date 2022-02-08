@@ -1,0 +1,139 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\InformacionRol;
+use Inertia\Inertia;
+use Illuminate\Support\Facades\Hash;
+
+class InformacionRolController extends Controller
+{
+  public function index(Request $request)
+  {
+    if(!$request->has('page')){
+      return Inertia::render('Admin/UsuariosSistema/Listar');
+    }
+
+    $query = InformacionRol::where('codigo', 'like', '%' . $request->filter . '%')
+      ->orderBy('id', 'ASC');
+
+    $sortby = $request->sortby;
+
+    if ($sortby && !empty($sortby)) {                        
+      $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+      $query = $query->orderBy($sortby, $sortdirection);
+    }
+    else {
+      $query = $query->withTrashed();
+    }      
+
+    return $query->paginate($request->size);
+  }  
+
+  public function show(InformacionRol $informacion_rol){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('informacion_rol'));
+  }
+
+  public function create()
+  {
+    $informacion_rol = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('informacion_rol'));
+  }
+
+  public function store(Request $request)
+  {
+    $input = $request->validate([
+      'codigo' => 'required',
+      'estado' => 'required',
+      'cargo' => 'required',
+      'vinculo_laboral' => 'required',
+      'duracion_semanal_actividades' => 'required',
+      'cargo_laboral_id' => 'required',
+      'categoria' => 'required',
+      'estudios_id' => 'required',
+      'observacion' => 'required',
+      'historial_id' => 'required',
+    ]);
+
+    $informacion_rol = new InformacionRol;
+    $informacion_rol->codigo = $request->codigo;
+    $informacion_rol->estado = $request->estado;
+    $informacion_rol->cargo = $request->cargo;
+    $informacion_rol->vinculo_laboral = $request->vinculo_laboral;
+    $informacion_rol->duracion_semanal_actividades = $request->duracion_semanal_actividades;
+    $informacion_rol->cargo_laboral_id = $request->cargo_laboral_id;
+    $informacion_rol->categoria = $request->categoria;
+    $informacion_rol->estudios_id = $request->estudios_id;
+    $informacion_rol->observacion = $request->observacion;
+    $informacion_rol->historial_id = $request->historial_id;
+
+    if ($informacion_rol->save()) {
+      $result = ['successMessage' => 'Usuario creada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+    }
+
+    return redirect()->route('admin.informacion_rol.index')->with($result);
+  }
+
+  public function update(Request $request, InformacionRol $informacion_rol)
+  {
+    $input = $request->validate([
+      'codigo' => 'required',
+      'estado' => 'required',
+      'cargo' => 'required',
+      'vinculo_laboral' => 'required',
+      'duracion_semanal_actividades' => 'required',
+      'cargo_laboral_id' => 'required',
+      'categoria' => 'required',
+      'estudios_id' => 'required',
+      'observacion' => 'required',
+      'historial_id' => 'required',
+    ]);
+
+    $informacion_rol->codigo = $request->codigo;
+    $informacion_rol->estado = $request->estado;
+    $informacion_rol->cargo = $request->cargo;
+    $informacion_rol->vinculo_laboral = $request->vinculo_laboral;
+    $informacion_rol->duracion_semanal_actividades = $request->duracion_semanal_actividades;
+    $informacion_rol->cargo_laboral_id = $request->cargo_laboral_id;
+    $informacion_rol->categoria = $request->categoria;
+    $informacion_rol->estudios_id = $request->estudios_id;
+    $informacion_rol->observacion = $request->observacion;
+    $informacion_rol->historial_id = $request->historial_id;
+
+    if ($informacion_rol->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
+    return redirect()->route('admin.informacion_rol.index')->with($result);
+  }
+
+  public function destroy(InformacionRol $informacion_rol){
+    if ($informacion_rol->delete()) {
+      $result = ['successMessage' => 'Area eliminada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+    }
+
+    return redirect()->back()->with($result);
+  }
+
+  public function restore($id) 
+  {                   
+    try {
+      $informacion_rol = InformacionRol::withTrashed()->findOrFail($id);
+      $informacion_rol->restore();
+      $result = ['successMessage' => 'Area restaurada con éxito'];
+    }
+    catch(\Exception $e) {
+      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      \Log::warning('InformacionRolController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+    }        
+
+    return redirect()->back()->with($result);
+  }
+}
