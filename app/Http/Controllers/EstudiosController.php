@@ -13,10 +13,10 @@ class EstudiosController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/EstudioRealizado/Listar');
     }
 
-    $query = Estudios::where('email', 'like', '%' . $request->filter . '%')
+    $query = Estudios::where('fecha_obtencion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,61 @@ class EstudiosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Estudios $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(Estudios $estudio){
+    return Inertia::render('Escalafon/EstudioRealizado/Nuevo', compact('estudio'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $estudio = null;
+    return Inertia::render('Escalafon/EstudioRealizado/Nuevo', compact('estudio'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'grado_id' => 'required',
+      'institucion_id' => 'required',
+      'fecha_obtencion' => 'required',
     ]);
 
-    $usuarios = new Estudios;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $estudio = new Estudios;
+    $estudio->grado_id = $request->grado_id;
+    $estudio->institucion_id = $request->institucion_id;
+    $estudio->fecha_obtencion = $request->fecha_obtencion;
 
-    if ($usuarios->save()) {
+    if ($estudio->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('escalafon.estudios.index')->with($result);
   }
 
-  public function update(Request $request, Estudios $usuarios)
+  public function update(Request $request, Estudios $estudio)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'grado_id' => 'required',
+      'institucion_id' => 'required',
+      'fecha_obtencion' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $estudio->grado_id = $request->grado_id;
+    $estudio->institucion_id = $request->institucion_id;
+    $estudio->fecha_obtencion = $request->fecha_obtencion;
 
-    if ($usuarios->update()) {
+    if ($estudio->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('escalafon.estudios.index')->with($result);
   }
 
-  public function destroy(Estudios $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(Estudios $estudio){
+    if ($estudio->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +98,13 @@ class EstudiosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = Estudios::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $estudio = Estudios::withTrashed()->findOrFail($id);
+      $estudio->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('EstudiosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

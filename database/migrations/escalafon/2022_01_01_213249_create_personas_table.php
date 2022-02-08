@@ -25,12 +25,12 @@ class CreatePersonasTable extends Migration
             $table->string('nacionalidad', 50)->comment("Descipcion del tipo discapacidad");
             $table->string('sexo', 50)->comment("Descipcion del tipo discapacidad");
             $table->string('edad', 50)->comment("Descipcion del tipo discapacidad");
-            $table->string('correo_institucional', 50)->comment("Descipcion del tipo discapacidad");
+            $table->string('correo_institucional', 50)->nullable()->comment("Descipcion del tipo discapacidad");
             $table->string('correo_principal', 50)->comment("Descipcion del tipo discapacidad");
             $table->string('telefono', 50)->comment("Descipcion del tipo discapacidad");
             $table->string('celular', 50)->comment("Descipcion del tipo discapacidad");
-            $table->string('estado_civil', 50)->comment("Descipcion del tipo discapacidad");
-            $table->string('grupo_sanguineo', 50)->comment("Descipcion del tipo discapacidad");
+            $table->string('estado_civil', 50)->nullable()->comment("Descipcion del tipo discapacidad");
+            $table->string('grupo_sanguineo', 50)->nullable()->comment("Descipcion del tipo discapacidad");
             $table->timestamps();
         });
     }

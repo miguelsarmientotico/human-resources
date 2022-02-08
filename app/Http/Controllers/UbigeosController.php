@@ -13,10 +13,10 @@ class UbigeosController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Admin/General/Ubigeo/Listar');
     }
 
-    $query = Ubigeos::where('email', 'like', '%' . $request->filter . '%')
+    $query = Ubigeos::where('codigo', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,65 @@ class UbigeosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Ubigeos $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(Ubigeos $ubigeos){
+    return Inertia::render('Admin/General/Ubigeo/Listar', compact('ubigeos'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $ubigeos = null;
+    return Inertia::render('Admin/General/Ubigeo/Nuevo', compact('ubigeos'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'codigo' => 'required',
+      'departamento' => 'required',
+      'provincia' => 'required',
+      'distrito' => 'required',
     ]);
 
-    $usuarios = new Ubigeos;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $ubigeos = new Ubigeos;
+    $ubigeos->codigo = $request->codigo;
+    $ubigeos->departamento = $request->departamento;
+    $ubigeos->provincia = $request->provincia;
+    $ubigeos->distrito = $request->distrito;
 
-    if ($usuarios->save()) {
+    if ($ubigeos->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.ubigeos.index')->with($result);
   }
 
-  public function update(Request $request, Ubigeos $usuarios)
+  public function update(Request $request, Ubigeos $ubigeos)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'codigo' => 'required',
+      'departamento' => 'required',
+      'provincia' => 'required',
+      'distrito' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $ubigeos->codigo = $request->codigo;
+    $ubigeos->departamento = $request->departamento;
+    $ubigeos->provincia = $request->provincia;
+    $ubigeos->distrito = $request->distrito;
 
-    if ($usuarios->update()) {
+    if ($ubigeos->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.ubigeos.index')->with($result);
   }
 
-  public function destroy(Ubigeos $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(Ubigeos $ubigeos){
+    if ($ubigeos->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +102,13 @@ class UbigeosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = Ubigeos::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $ubigeos = Ubigeos::withTrashed()->findOrFail($id);
+      $ubigeos->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('UbigeosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

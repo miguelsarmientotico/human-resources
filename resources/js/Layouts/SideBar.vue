@@ -160,6 +160,22 @@ export default {
               path: route("escalafon.legajos.index"),
             },
             {
+              name: "Cargo Laboral",
+              path: route("escalafon.cargolaborales.index"),
+            },
+            {
+              name: "Estudio Realizado",
+              path: route("escalafon.estudiorealizados.index"),
+            },
+            {
+              name: "Tiempo Servicio",
+              path: route("escalafon.tiemposervicios.index"),
+            },
+            {
+              name: "Archivos",
+              path: route("escalafon.archivos.index"),
+            },
+            {
               name: "Informes",
               path: "#",
             },
@@ -179,20 +195,45 @@ export default {
               name: "Personal",
               path: "#",
             },
+            {
+              name: "Dependencias",
+              path: route("general.dependencias.index"),
+            },
+            {
+              name: "Grados",
+              path: route("general.grados.index"),
+            },
+            {
+              name: "Mimes",
+              path: route("general.mimes.index"),
+            },
+            {
+              name: "Rol",
+              path: route("general.roles.index"),
+            },
+            {
+              name: "Tipo Documento Archivo",
+              path: route("general.tipodocumentoarchivos.index"),
+            },
+            {
+              name: "Tipo Documento Legajo",
+              path: route("general.tipodocumentolegajos.index"),
+            },
+            {
+              name: "Tipo Institucion",
+              path: route("general.tipoinstituciones.index"),
+            },
+            {
+              name: "Tipo Periodo",
+              path: route("general.tipoperiodos.index"),
+            },
+            {
+              name: "Ubigeo",
+              path: route("general.ubigeos.index"),
+            },
           ],
           icon: "uil-home-alt",
         },
-        
-        // {
-        //   name: "escalafon",
-        //   children: [
-        //     {
-        //       name: "legajos",
-        //       path: route("escalafon.legajos"),
-        //     }
-        //   ],
-        //   icon: "fas fa-cubes"
-        // },
         {
           name: "Pensiones",
           icon: "uil-home-alt",
