@@ -24,6 +24,7 @@ use App\Http\Controllers\TipoDocumentoLegajosController;
 use App\Http\Controllers\TipoInstitucionesController;
 use App\Http\Controllers\TipoPeriodosController;
 use App\Http\Controllers\UbigeosController;
+use App\Http\Controllers\DatosPersonalController;
 
 /*
 |--------------------------------------------------------------------------
@@ -87,6 +88,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/archivos/{archivo}/restaurar', [ArchivosController::class, 'restore'])->name('archivos.restore');
   Route::resource('archivos', ArchivosController::class);
 
+  Route::post('/legajos/{legajo}/restaurar', [DatosPersonalController::class, 'restore'])->name('legajos.restore');
+  Route::resource('legajos', DatosPersonalController::class);
 });
 
 

@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Archivos;
+use App\Models\Archivo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class ArchivosController extends Controller
+class ArchivoController extends Controller
 {
   public function index(Request $request)
   {

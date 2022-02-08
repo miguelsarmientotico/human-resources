@@ -16,7 +16,7 @@ class TipoPeriodoController extends Controller
       return Inertia::render('Admin/General/TipoPeriodo/Listar');
     }
 
-    $query = TipoPeriodos::where('descripcion', 'like', '%' . $request->filter . '%')
+    $query = TipoPeriodos::join('')->where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
