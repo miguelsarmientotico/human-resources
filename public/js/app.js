@@ -116148,7 +116148,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.login_redes_sociales[data-v-9b528198] {\n  color: #a6b0cf;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.login_redes_sociales[data-v-9b528198] {\n  color: #e21c1c;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -223665,10 +223665,7 @@ var render = function() {
                 ])
               ]),
               _vm._v(" "),
-              _c("div", {
-                staticClass: "mt-3 text-center",
-                staticStyle: { color: "white" }
-              })
+              _vm._m(3)
             ])
           ]
         )
@@ -223742,7 +223739,7 @@ var staticRenderFns = [
         {
           staticClass: "text-muted",
           staticStyle: {
-            color: "#74788D",
+            color: "#e21c1c",
             "font-weight": "400",
             "font-size": "0.9rem",
             "line-heigth": "1.5"
@@ -223768,7 +223765,7 @@ var staticRenderFns = [
         {
           staticClass: "mb-0",
           staticStyle: {
-            color: "#000000",
+            color: "#64001D",
             "font-weight": "400",
             "font-size": "0.9rem",
             "line-heigth": "1.5"
@@ -223789,6 +223786,20 @@ var staticRenderFns = [
         ]
       )
     ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c(
+      "div",
+      { staticClass: "mt-3 text-center", staticStyle: { color: "#64001D" } },
+      [
+        _c("p", [
+          _vm._v("SISTEMA DE RECURSOS HUMANOS © 2022. Elaborado por OUIS-UNSA")
+        ])
+      ]
+    )
   }
 ]
 render._withStripped = true
