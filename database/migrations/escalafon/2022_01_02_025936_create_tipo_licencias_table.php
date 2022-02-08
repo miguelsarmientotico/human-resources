@@ -14,8 +14,9 @@ class CreateTipoLicenciasTable extends Migration
     public function up()
     {
         Schema::create('tipo_licencias', function (Blueprint $table) {
-            $table->tinyIncrements('id');
-            $table->string('descripcion', 50)->comment("Descipcion del tipo licencia");
+            $table->tinyIncrements('id')->comment('Identificador de registro de tipo de licencia del personal');
+            $table->string('descripcion', 50)->comment("Descripción del tipo de licencia");
+            
             $table->timestamps();
             $table->softDeletes();            
         });

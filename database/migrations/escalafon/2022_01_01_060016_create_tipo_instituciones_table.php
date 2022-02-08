@@ -14,8 +14,9 @@ class CreateTipoInstitucionesTable extends Migration
     public function up()
     {
         Schema::create('tipo_instituciones', function (Blueprint $table) {
-            $table->tinyIncrements('id');
-            $table->string('descripcion', 100)->comment("Descipcion del tipo Institucion");
+            $table->tinyIncrements('id')->comment('Identificador de registro de tipo de institución');
+            $table->string('descripcion', 100)->comment("Descripcion del tipo Institucion");
+            
             $table->timestamps();
             $table->softDeletes();            
         });

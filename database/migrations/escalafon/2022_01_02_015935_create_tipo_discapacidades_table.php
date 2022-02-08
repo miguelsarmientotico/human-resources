@@ -14,8 +14,9 @@ class CreateTipoDiscapacidadesTable extends Migration
     public function up()
     {
         Schema::create('tipo_discapacidades', function (Blueprint $table) {
-            $table->tinyIncrements('id');
-            $table->string('descripcion', 50)->comment("Descipcion del tipo discapacidad");
+            $table->tinyIncrements('id')->comment('Identificador de registro de tipo de discapacidad del personal');
+            $table->string('descripcion', 50)->comment("Descripción del tipo discapacidad");
+            
             $table->timestamps();
             $table->softDeletes();            
         });

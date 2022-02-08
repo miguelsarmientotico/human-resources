@@ -14,11 +14,13 @@ class CreateInfoLicenciasTable extends Migration
     public function up()
     {
         Schema::create('info_licencias', function (Blueprint $table) {
-            $table->tinyIncrements('id');
-            $table->unsignedBigInteger('tipo_licencia_id');
-            $table->foreign('tipo_licencia_id')->references('id')->on('tipo_licencias')->comment("licencias");
+            $table->tinyIncrements('id')->comment('Identificador de registro de licencias del personal');
+            $table->unsignedTinyInteger('tipo_licencia_id')->comment('Identificador de tipo de licencia del personal');
+
             $table->timestamps();
-            $table->softDeletes();            
+            $table->softDeletes();        
+
+            $table->foreign('tipo_licencia_id')->references('id')->on('tipo_licencias')->onUpdate('cascade');
         });
     }
 

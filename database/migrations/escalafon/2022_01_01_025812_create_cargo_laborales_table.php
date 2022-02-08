@@ -14,12 +14,14 @@ class CreateCargoLaboralesTable extends Migration
     public function up()
     {
         Schema::create('cargo_laborales', function (Blueprint $table) {
-            $table->tinyIncrements('id');
-            $table->string('nombre');
-            $table->unsignedBigInteger('dependencia_id');
-            $table->foreign('dependencia_id')->references('id')->on('dependencias')->nullable()->comment("id de la dependencia");
+            $table->tinyIncrements('id')->comment('Identificador del cargo laboral del personal');
+            $table->string('nombre', 70)->comment('Nombre del cargo');
+            $table->unsignedTinyInteger('dependencia_id')->comment('Identificador de dependencia');
+
             $table->timestamps();
             $table->softDeletes();            
+
+            $table->foreign('dependencia_id')->references('id')->on('dependencias')->onUpdate('cascade');
         });
     }
 

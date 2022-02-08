@@ -14,9 +14,10 @@ class CreateTipoDocumentoLegajosTable extends Migration
     public function up()
     {
         Schema::create('tipo_documento_legajos', function (Blueprint $table) {
-            $table->tinyIncrements('id');
-            $table->string('nombre')->comment("nombre del tipo de documento legajo");
-            $table->string('descripcion')->comment("descripcion del tipo de documanto legajo");
+            $table->tinyIncrements('id')->comment('Identificador de tipos documentos del legajo');
+            $table->string('nombre', 100)->comment("Nombre del tipo de documento legajo");
+            $table->string('descripcion', 250)->comment("Descripción del tipo de documanto legajo");
+
             $table->timestamps();
             $table->softDeletes();            
         });

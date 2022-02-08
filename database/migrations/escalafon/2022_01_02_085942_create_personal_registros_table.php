@@ -14,17 +14,21 @@ class CreatePersonalRegistrosTable extends Migration
     public function up()
     {
         Schema::create('personal_registros', function (Blueprint $table) {
-            $table->tinyIncrements('id');
-            $table->unsignedBigInteger('info_reconocimiento_id');
-            $table->foreign('info_reconocimiento_id')->references('id')->on('reconocimientos')->comment("Descipcion del tipo Institucion");
-            $table->unsignedBigInteger('info_licencia_id');
-            $table->foreign('info_licencia_id')->references('id')->on('info_licencias')->comment("Descipcion del tipo Institucion");
-            $table->unsignedBigInteger('info_discapacidad_id');
-            $table->foreign('info_discapacidad_id')->references('id')->on('info_discapacidades')->comment("Descipcion del tipo Institucion");
-            $table->unsignedBigInteger('info_idioma_id');
-            $table->foreign('info_idioma_id')->references('id')->on('info_idiomas')->comment("Descipcion del tipo Institucion");
+            $table->tinyIncrements('id')->comment('Identificador de registro de personal');
+            $table->unsignedTinyInteger('persona_id')->comment('Identificador de persona');
+            $table->unsignedTinyInteger('info_reconocimiento_id')->comment('Identificador de tipo de reconocimiento');
+            $table->unsignedTinyInteger('info_licencia_id')->comment('Identificador de información de lisencia');
+            $table->unsignedTinyInteger('info_discapacidad_id')->comment('Identificador de discapacidades');
+            $table->unsignedTinyInteger('info_idioma_id')->comment('Identificador de información de idioma');
+
             $table->timestamps();
-            $table->softDeletes();            
+            $table->softDeletes();
+            
+            $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
+            $table->foreign('info_reconocimiento_id')->references('id')->on('reconocimientos')->onUpdate('cascade');
+            $table->foreign('info_licencia_id')->references('id')->on('info_licencias')->onUpdate('cascade');
+            $table->foreign('info_discapacidad_id')->references('id')->on('info_discapacidades')->onUpdate('cascade');
+            $table->foreign('info_idioma_id')->references('id')->on('info_idiomas')->onUpdate('cascade');
         });
     }
 
