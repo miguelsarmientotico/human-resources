@@ -409,6 +409,10 @@
                       </b-col>
                     </b-row>
                   </b-container>
+                  <h5 style="color: #64001D;">Datos Familiares de los hijos</h5>
+                  <b-container fluid>
+                    <tabs-familia></tabs-familia>
+                  </b-container>
                 </b-card-text>
               </b-tab>
               <b-tab title="Datos del Cargo" title-item-class="mytab">
@@ -758,12 +762,14 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
+import TabsFamilia from "@/Layouts/TabsFamilia";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["legajo"],
+  props: ["legajo", "persona"],
   components: {
     AdminLayout,
+    TabsFamilia,
     TableCargoLaboral,
     FormCargoLaboral
   },
