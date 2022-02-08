@@ -17,6 +17,7 @@ class TipoPeriodoController extends Controller
     }
 
     $query = TipoPeriodo::where('descripcion', 'like', '%' . $request->filter . '%')
+    //$query = TipoPeriodos::join('')->where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;

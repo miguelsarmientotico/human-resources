@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class DocumentoIdentidad extends Model
+{
+    use HasFactory,SoftDeletes;
+    protected $table = 'documento_identidades';
+    public $timestamps = true;
+
+    protected $fillable = [
+        'tipo_documento_id',
+        'numero_documento',
+        'servicio_militar',
+        'arma_militar',
+        'clase_militar',
+        'grado_militar',
+    ];
+
+    public function tipo_documento(){
+        return $this->belongsTo(TipoDocumento::class, 'tipo_documento_id', 'id');
+    }
+}

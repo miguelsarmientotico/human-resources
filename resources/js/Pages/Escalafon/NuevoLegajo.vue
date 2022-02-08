@@ -5,285 +5,91 @@
         <div>
           <b-card no-body>
             <b-tabs pills card vertical>
-              <b-tab title="Datos Generales" active title-item-class="mytab"><b-card-text>
-                <b-form>
-                  <b-container fluid>
-                      <b-alert show variant="secondary">
-                        <b-row>
-                            <b-col>
-                                <b-form-group id="input-group-2" label="Codigo del Personal:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.codigo"
-                                    placeholder="Ingrese código"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.codigo" class="text-danger">
-                                    {{ $page.props.errors.codigo }}
-                                    </div>
-                                </b-form-group> 
-                            </b-col>
-                            <!-- <b-col>
-                              123
-                            </b-col>
-                            <b-col>
-                              123
-                            </b-col>                    
-                            <b-col>
-                              123
-                            </b-col> -->
-                        </b-row>
-                      </b-alert>
-                      <b-alert show variant="secondary">
-                        <!-- <h6 class="alert-heading">Información Personal</h6> -->
-                        <b-row>
-                            <b-col>
-                                <b-form-group id="input-group-3" label="Primer Nombre:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.primer_nombre"
-                                    placeholder="Ingrese primer nombre"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.primer_nombre" class="text-danger">
-                                    {{ $page.props.errors.primer_nombre }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                            <b-col>
-                                <b-form-group id="input-group-4" label="Segundo Nombre:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.segundo_nombre"
-                                    placeholder="Ingrese segundo nombre"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.segundo_nombre" class="text-danger">
-                                    {{ $page.props.errors.segundo_nombre }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                            <b-col>
-                                <b-form-group id="input-group-6" label="Primer Apellido:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.primer_apellido"
-                                    placeholder="Ingrese primer apellido"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.primer_apellido" class="text-danger">
-                                    {{ $page.props.errors.primer_apellido }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                            <b-col>
-                              <b-form-group id="input-group-7" label="Segundo Apellido:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.segundo_apellido"
-                                    placeholder="Ingrese segundo apellido"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.segundo_apellido" class="text-danger">
-                                    {{ $page.props.errors.segundo_apellido }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                        </b-row>
-                      </b-alert>
-                      <b-alert show variant="secondary">
-                        <!-- <h6 class="alert-heading">Contacto</h6> -->
-                        <b-row>
-                            <b-col>
-                                <b-form-group id="input-group-5" label="Telefono:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.telefono"
-                                    placeholder="Ingrese telefono"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.telefono" class="text-danger">
-                                    {{ $page.props.errors.telefono }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                            <b-col>
-                                <b-form-group id="input-group-8" label="Celular:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.celular"
-                                    placeholder="Ingrese celular"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.celular" class="text-danger">
-                                    {{ $page.props.errors.celular }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                            <b-col>
-                                <b-form-group id="input-group-10" label="Correo Institucional:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.correo_insitucional"
-                                    placeholder="Ingrese correo institucional"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.correo_insitucional" class="text-danger">
-                                    {{ $page.props.errors.correo_insitucional }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                            <b-col>
-                                <b-form-group id="input-group-11" label="Correo Personal:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.correo_personal"
-                                    placeholder="Ingrese correo personal"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.correo_personal" class="text-danger">
-                                    {{ $page.props.errors.correo_personal }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                        </b-row>
-                      </b-alert>
-                      <b-alert show variant="secondary">
-                        <!-- <h6 class="alert-heading">Datos del Personal</h6> -->
-                        <b-row>
-                            <b-col>
-                                <b-form-group id="input-group-9" label="Sexo:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.sexo"
-                                    placeholder="Ingrese sexo"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.sexo" class="text-danger">
-                                    {{ $page.props.errors.sexo }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                            <b-col>
-                                <b-form-group id="input-group-12" label="Nacionalidad:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.nacionalidad"
-                                    placeholder="Ingrese nacionalidad"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.nacionalidad" class="text-danger">
-                                    {{ $page.props.errors.nacionalidad }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                            <b-col>
-                                <b-form-group id="input-group-13" label="Estado Civil:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.estado_civil"
-                                    placeholder="Ingrese estado civil"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.estado_civil" class="text-danger">
-                                    {{ $page.props.errors.estado_civil }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                            <b-col>
-                              <b-form-group id="input-group-14" label="Edad:" label-for="input-2">
-                                    <b-form-input
-                                    id="input-2"
-                                    v-model="legajoForm.edad"
-                                    placeholder="Ingrese edad"
-                                    autocomplete="off"
-                                    :readonly="accion == 'Mostrar'"
-                                    ></b-form-input>
-                                    <div v-if="$page.props.errors.edad" class="text-danger">
-                                    {{ $page.props.errors.edad }}
-                                    </div>
-                                </b-form-group>
-                            </b-col>
-                        </b-row>
-                      </b-alert>
-                  </b-container>
-                </b-form>  
-              </b-card-text>
-              </b-tab>
               <b-tab title="Datos Principales" title-item-class="mytab">
+                <!-- ASOCIANDOLO CON LA TABLA INFORMACION_ROL -->
                 <b-card-text>
-                  <!-- Tab datos Principales -->
                   <b-container fluid>
-                    <!-- <b-alert show variant="dark">
-                      <h6 style="color: #64001D;">Ingrese todos los datos principales del trabajador</h6>
-                    </b-alert> -->
                     <h5 style="color: #64001D;">Datos Principales del Personal</h5>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-2" label="Código:" label-for="input-2">
-                          <b-form-input
-                          id="input-2"
-                          size="sm"
-                          placeholder="Ingrese código del personal"
-                          autocomplete="off"
-                          ></b-form-input>
+                        <b-form-group id="input-group-1" label="Codigo:" label-for="input-1">
+                            <b-form-input
+                            id="input-1"
+                            v-model="legajoForm.codigo"
+                            placeholder="Ingrese código"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.codigo" class="text-danger">
+                            {{ $page.props.errors.codigo }}
+                            </div>
                         </b-form-group> 
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-2" label="Categoría:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
+                        <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
+                            <b-form-select 
+                              v-model="legajoForm.estado" 
+                              :options="optionsEstado" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.estado" class="text-danger">
+                            {{ $page.props.errors.estado }}
+                            </div>
                         </b-form-group> 
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-1" label="Fecha Ingreso:" label-for="input-2">
-                          <b-form-datepicker
-                          size="sm"
-                          class="mb-2">
-                          </b-form-datepicker>
+                        <b-form-group id="input-group-3" label="Vinculo Laboral:" label-for="input-3">
+                            <b-form-select 
+                              v-model="legajoForm.vinculo_laboral" 
+                              :options="optionsVinculoLaboral" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.vinculo_laboral" class="text-danger">
+                            {{ $page.props.errors.vinculo_laboral }}
+                            </div>
                         </b-form-group> 
                       </b-col>
                     </b-row>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-2" label="Seleccione el cargo:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
+                        <b-form-group id="input-group-4" label="Horas Semanales:" label-for="input-4">
+                            <b-form-input
+                            id="input-4"
+                            v-model="legajoForm.duracion_semanal_actividades"
+                            placeholder="Ingrese horas semanales"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.duracion_semanal_actividades" class="text-danger">
+                            {{ $page.props.errors.duracion_semanal_actividades }}
+                            </div>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-5" label="Categoría:" label-for="input-5">
+                            <b-form-select 
+                              v-model="legajoForm.categoria" 
+                              :options="optionsCategoria" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.categoria" class="text-danger">
+                            {{ $page.props.errors.categoria }}
+                            </div>
+                        </b-form-group>  
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-6" label="Observación:" label-for="input-6">
+                            <b-form-input
+                            id="input-6"
+                            v-model="legajoForm.observacion"
+                            placeholder="Ingrese observación"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.observacion" class="text-danger">
+                            {{ $page.props.errors.observacion }}
+                            </div>
                         </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-2" label="Fecha ingreso cargo:" label-for="input-2">
-                          <b-form-datepicker 
-                          size="sm"
-                          class="mb-2">
-                          </b-form-datepicker>
-                        </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-4" label="Fecha cese:" label-for="input-2">
-                          <b-form-datepicker 
-                          size="sm"
-                          class="mb-2">
-                          </b-form-datepicker>
-                        </b-form-group> 
                       </b-col>
                     </b-row>
                   </b-container>
@@ -296,124 +102,172 @@
                     <h5 style="color: #64001D;">Datos del Personal</h5>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-2" label="Domicilio:" label-for="input-2">
-                          <b-form-input
-                          id="input-2"
-                          size="sm"
-                          placeholder="Ingrese domicilio del personal"
-                          autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-5" label="Fecha nacimiento:" label-for="input-2">
-                          <b-form-datepicker 
-                          size="sm"
-                          class="mb-2">
-                          </b-form-datepicker>
-                        </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-4" label="Lugar:" label-for="input-2">
-                          <b-form-input
-                          id="input-2"
-                          size="sm"
-                          placeholder="Ingrese lugar del personal"
-                          autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group> 
-                      </b-col>
-                    </b-row>
-                    <b-row>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-5" label="Telefono:" label-for="input-2">
-                          <b-form-input
-                          id="input-2"
-                          size="sm"
-                          placeholder="Ingrese telefono del personal"
-                          autocomplete="off"
-                          ></b-form-input>
+                        <b-form-group id="input-group-7" label="Nombres:" label-for="input-7">
+                            <b-form-input
+                            id="input-7"
+                            v-model="legajoForm.nombres"
+                            placeholder="Ingrese nombre"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.nombres" class="text-danger">
+                            {{ $page.props.errors.nombres }}
+                            </div>
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-6" label="Seleccione grupo sanguineo:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
+                        <b-form-group id="input-group-8" label="Apellido Paterno:" label-for="input-8">
+                            <b-form-input
+                            id="input-8"
+                            v-model="legajoForm.apellido_paterno"
+                            placeholder="Ingrese apellido paterno"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.apellido_paterno" class="text-danger">
+                            {{ $page.props.errors.apellido_paterno }}
+                            </div>
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-7" label="Seleccione sexo:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
+                        <b-form-group id="input-group-9" label="Apellido Materno:" label-for="input-9">
+                            <b-form-input
+                            id="input-9"
+                            v-model="legajoForm.apellido_materno"
+                            placeholder="Ingrese apellido materno"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.apellido_materno" class="text-danger">
+                            {{ $page.props.errors.apellido_materno }}
+                            </div>
                         </b-form-group>
                       </b-col>
                     </b-row>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-8" label="Seleccione tipo brevete:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-9" label="Seleccione tipo de documento:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-10" label="Ingrese numero de documento:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese numero de documento del personal"
+                        <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10">
+                            <b-form-input
+                            id="input-10"
+                            v-model="legajoForm.nacionalidad"
+                            placeholder="Ingrese nacionalidad"
                             autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group> 
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.nacionalidad" class="text-danger">
+                            {{ $page.props.errors.nacionalidad }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-11" label="Sexo:" label-for="input-11">
+                            <b-form-select 
+                              v-model="legajoForm.sexo" 
+                              :options="optionsSexo" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.sexo" class="text-danger">
+                            {{ $page.props.errors.sexo }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-12" label="Edad:" label-for="input-12">
+                            <b-form-input
+                            id="input-12"
+                            v-model="legajoForm.edad"
+                            placeholder="Ingrese edad"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.edad" class="text-danger">
+                            {{ $page.props.errors.edad }}
+                            </div>
+                        </b-form-group>
                       </b-col>
                     </b-row>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-11" label="Ingrese domicilio:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese domicilio del dni del personal"
+                        <b-form-group id="input-group-13" label="Correo Institucional:" label-for="input-13">
+                            <b-form-input
+                            id="input-13"
+                            v-model="legajoForm.correo_institucional"
+                            placeholder="Ingrese correo insitucional"
                             autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group> 
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.correo_institucional" class="text-danger">
+                            {{ $page.props.errors.correo_institucional }}
+                            </div>
+                        </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-11" label="Ingrese lugar nacimiento:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese lugar nacimiento del personal"
+                        <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14">
+                            <b-form-input
+                            id="input-14"
+                            v-model="legajoForm.correo_principal"
+                            placeholder="Ingrese correo personal"
                             autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group> 
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.correo_principal" class="text-danger">
+                            {{ $page.props.errors.correo_principal }}
+                            </div>
+                        </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-11" label="Ingrese ubicacion:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese domicilio actual del personal"
+                        <b-form-group id="input-group-15" label="Telefóno:" label-for="input-15">
+                            <b-form-input
+                            id="input-15"
+                            v-model="legajoForm.telefono"
+                            placeholder="Ingrese numero de telefóno"
                             autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group> 
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.telefono" class="text-danger">
+                            {{ $page.props.errors.telefono }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group id="input-group-16" label="Celular:" label-for="input-16">
+                            <b-form-input
+                            id="input-16"
+                            v-model="legajoForm.celular"
+                            placeholder="Ingrese numero celular"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.celular" class="text-danger">
+                            {{ $page.props.errors.celular }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17">
+                            <b-form-select 
+                              v-model="legajoForm.estado_civil" 
+                              :options="optionEstadoCivil" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.estado_civil" class="text-danger">
+                            {{ $page.props.errors.estado_civil }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18">
+                            <b-form-select 
+                              v-model="legajoForm.grupo_sanguineo" 
+                              :options="optionGrupoSanguineo" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.grupo_sanguineo" class="text-danger">
+                            {{ $page.props.errors.grupo_sanguineo }}
+                            </div>
+                        </b-form-group>
                       </b-col>
                     </b-row>
                   </b-container>
@@ -422,68 +276,142 @@
               <b-tab title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
                   <!-- Tab Datos Familiares -->
-                  <h5 style="color: #64001D;">Datos Familiares del Personal</h5>
+                  <h5 style="color: #64001D;">Datos Familiares del Cónyuge</h5>
                   <b-container fluid>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-12" label="Seleccione estado civil:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
+                        <b-form-group id="input-group-19" label="Nombres:" label-for="input-19">
+                            <b-form-input
+                            id="input-19"
+                            v-model="legajoForm.nombresC"
+                            placeholder="Ingrese nombre del cónyuge"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.nombresC" class="text-danger">
+                            {{ $page.props.errors.nombresC }}
+                            </div>
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-13" label="Ingrese carga familiar:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese carga familiar del personal"
+                        <b-form-group id="input-group-20" label="Apellido Paterno:" label-for="input-20">
+                            <b-form-input
+                            id="input-20"
+                            v-model="legajoForm.apellido_paternoC"
+                            placeholder="Ingrese apellido paterno del cónyuge"
                             autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group> 
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.apellido_paternoC" class="text-danger">
+                            {{ $page.props.errors.apellido_paternoC }}
+                            </div>
+                        </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-13" label="Ingrese nombre conyugue:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese nombre conyugue del personal"
+                        <b-form-group id="input-group-21" label="Apellido Materno:" label-for="input-21">
+                            <b-form-input
+                            id="input-21"
+                            v-model="legajoForm.apellido_maternoC"
+                            placeholder="Ingrese apellido materno del cónyuge"
                             autocomplete="off"
-                          ></b-form-input>
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.apellido_maternoC" class="text-danger">
+                            {{ $page.props.errors.apellido_maternoC }}
+                            </div>
                         </b-form-group>
                       </b-col>
                     </b-row>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha nacimiento:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                        </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-15" label="Ingrese lugar de nacimiento:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese lugar de nacimiento del personal"
-                            autocomplete="off"
-                          ></b-form-input>
+                        <b-form-group id="input-group-22" label="Nacionalidad:" label-for="input-22">
+                            <b-form-input
+                              id="input-22"
+                              v-model="legajoForm.nacionalidadC"
+                              placeholder="Ingrese nacionalidad del cónyuge"
+                              autocomplete="off"
+                              :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.nacionalidadC" class="text-danger">
+                            {{ $page.props.errors.nacionalidadC }}
+                            </div>
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-16" label="Selecciona grado instruccion:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
+                        <b-form-group id="input-group-23" label="Sexo:" label-for="input-23">
+                            <b-form-select 
+                              v-model="legajoForm.sexoC" 
+                              :options="optionsSexo" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.sexoC" class="text-danger">
+                            {{ $page.props.errors.sexoC }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-24" label="Edad:" label-for="input-24">
+                            <b-form-input
+                              id="input-24"
+                              v-model="legajoForm.edadC"
+                              placeholder="Ingrese edad del cónyuge"
+                              autocomplete="off"
+                              :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.edadC" class="text-danger">
+                            {{ $page.props.errors.edadC }}
+                            </div>
                         </b-form-group>
                       </b-col>
                     </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group id="input-group-25" label="Correo Personal:" label-for="input-25">
+                            <b-form-input
+                            id="input-25"
+                            v-model="legajoForm.correo_principalC"
+                            placeholder="Ingrese correo personal del cónyuge"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.correo_principalC" class="text-danger">
+                            {{ $page.props.errors.correo_principalC }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-26" label="Telefóno:" label-for="input-26">
+                            <b-form-input
+                            id="input-26"
+                            v-model="legajoForm.telefonoC"
+                            placeholder="Ingrese numero de telefóno del cónyuge"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.telefonoC" class="text-danger">
+                            {{ $page.props.errors.telefonoC }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-27" label="Celular:" label-for="input-27">
+                            <b-form-input
+                            id="input-27"
+                            v-model="legajoForm.celularC"
+                            placeholder="Ingrese numero celular del cónyuge"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.celularC" class="text-danger">
+                            {{ $page.props.errors.celularC }}
+                            </div>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                  <h5 style="color: #64001D;">Datos Familiares de los hijos</h5>
+                  <b-container fluid>
+                    <tabs-familia></tabs-familia>
                   </b-container>
                 </b-card-text>
               </b-tab>
@@ -834,12 +762,14 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
+import TabsFamilia from "@/Layouts/TabsFamilia";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["legajo"],
+  props: ["legajo", "persona"],
   components: {
     AdminLayout,
+    TabsFamilia,
     TableCargoLaboral,
     FormCargoLaboral
   },
@@ -852,7 +782,54 @@ export default {
       selected: null,
       options: [
           { value: null, text: 'Seleccione una opcion' }
+      ],
+      optionsSexo: [
+          { value: 'MASCULINO', text: 'MASCULINO' },
+          { value: 'FEMENINO', text: 'FEMENINO' }
+      ],
+      optionEstadoCivil: [
+          { value: 'SOLTERO', text: 'SOLTERO' },
+          { value: 'CASADO', text: 'CASADO' },
+          { value: 'VIUDO', text: 'VIUDO' },
+          { value: 'DIVORCIADO', text: 'DIVORCIADO' },
+      ],
+      optionGrupoSanguineo: [
+          { value: 'A', text: 'A' },
+          { value: 'B', text: 'B' },
+          { value: 'AB', text: 'AB' },
+          { value: 'O', text: 'O' },
+          { value: 'O-', text: 'O-' },
+          { value: 'O+', text: 'O+' },
+          { value: 'A-', text: 'A-' },
+          { value: 'A+', text: 'A+' },
+          { value: 'B-', text: 'B-' },
+          { value: 'B+', text: 'B+' },
+          { value: 'AB-', text: 'AB-' },
+          { value: 'AB+', text: 'AB+' },
+      ],
+      optionsEstado: [        
+        { value: 'HABILITADO', text: 'HABILITADO' },
+        { value: 'DESHABILITADO', text: 'DESHABILITADO' },
+      ],
+      optionsVinculoLaboral: [        
+        { value: 'ORDINARIO AUXILIAR', text: 'ORDINARIO AUXILIAR' },
+        { value: 'ORDINARIO ASOCIADO', text: 'ORDINARIO ASOCIADO' },
+        { value: 'ORDINARIO PRINCIPAL', text: 'ORDINARIO PRINCIPAL' },
+        { value: 'EXTRAORDINARIO', text: 'EXTRAORDINARIO' },
+        { value: 'CONTRATADO TIPO A-1', text: 'CONTRATADO TIPO A-1' },
+        { value: 'CONTRATADO TIPO A-2', text: 'CONTRATADO TIPO A-2' },
+        { value: 'CONTRATADO TIPO A-3', text: 'CONTRATADO TIPO A-3' },
+        { value: 'CONTRATADO TIPO B-1', text: 'CONTRATADO TIPO B-1' },
+        { value: 'CONTRATADO TIPO B-2', text: 'CONTRATADO TIPO B-2' },
+        { value: 'CONTRATADO TIPO B-3', text: 'CONTRATADO TIPO B-3' },
+      ],
+      optionsCategoria: [
+        { value: 'TIEMPO PARCIAL', text: 'TIEMPO PARCIAL' },
+        { value: 'TIEMPO COMPLETO', text: 'TIEMPO COMPLETO' },
+        { value: 'DEDICACION EXCLUSIVA', text: 'DEDICACION EXCLUSIVA' },
+        
       ]
+      
       // datapicker'
     };
   },
@@ -862,19 +839,51 @@ export default {
       this.accion = "Crear";
     } else {
       this.legajoForm = {
+        id: 1,
         codigo: this.legajo.codigo,
-        primer_nombre: this.legajo.primer_nombre,
-        segundo_nombre: this.legajo.segundo_nombre,
-        primer_apellido: this.legajo.primer_apellido,
-        segundo_apellido: this.legajo.segundo_apellido,
+        estado: this.legajo.estado,
+        vinculo_laboral: this.legajo.vinculo_laboral,
+        duracion_semanal_actividades: this.legajo.duracion_semanal_actividades,
+        categoria: this.legajo.categoria,
+        observacion: this.legajo.observacion,
+        cargo_laboral_id: 1,
+        estudio_id: 1,
+        historial_id: 1,
+        nombres: this.legajo.nombres,
+        apellido_paterno: this.legajo.apellido_paterno,
+        apellido_materno: this.legajo.apellido_materno,
         nacionalidad: this.legajo.nacionalidad,
         sexo: this.legajo.sexo,
-        correo_insitucional: this.legajo.correo_insitucional,
-        correo_personal: this.legajo.correo_personal,
-        telefono: this.legajo.telefono,        
+        edad: this.legajo.edad,
+        correo_institucional: this.legajo.correo_institucional,
+        correo_principal: this.legajo.correo_principal,
+        telefono: this.legajo.telefono,
         celular: this.legajo.celular,
         estado_civil: this.legajo.estado_civil,
-        edad: this.legajo.edad,
+        grupo_sanguineo: this.legajo.grupo_sanguineo,
+//      CONYUGUE
+        nombresC: this.legajo.nombresC,
+        apellido_paternoC: this.legajo.apellido_paternoC,
+        apellido_maternoC: this.legajo.apellido_maternoC,
+        nacionalidadC: this.legajo.nacionalidadC,
+        sexoC: this.legajo.sexoC,
+        edadC: this.legajo.edadC,
+        correo_principalC: this.legajo.correo_principalC,
+        telefonoC: this.legajo.telefonoC,
+        celularC: this.legajo.celularC,
+        // codigo: this.legajo.codigo,
+        // primer_nombre: this.legajo.primer_nombre,
+        // segundo_nombre: this.legajo.segundo_nombre,
+        // primer_apellido: this.legajo.primer_apellido,
+        // segundo_apellido: this.legajo.segundo_apellido,
+        // nacionalidad: this.legajo.nacionalidad,
+        // sexo: this.legajo.sexo,
+        // correo_insitucional: this.legajo.correo_insitucional,
+        // correo_personal: this.legajo.correo_personal,
+        // telefono: this.legajo.telefono,        
+        // celular: this.legajo.celular,
+        // estado_civil: this.legajo.estado_civil,
+        // edad: this.legajo.edad,
       };
 
       this.accion = "Mostrar";

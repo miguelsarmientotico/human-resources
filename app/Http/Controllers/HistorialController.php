@@ -12,7 +12,7 @@ class HistorialController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/TiempoServicio/Listar');
+      return Inertia::render('Escalafon/Historiales/Listar');
     }
 
     $query = Historial::where('fecha_inicio', 'like', '%' . $request->filter . '%')

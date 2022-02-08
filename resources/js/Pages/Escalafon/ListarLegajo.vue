@@ -48,7 +48,7 @@
                   v-model="filter"
                   type="search"
                   id="filterInput"
-                  placeholder="Escriba el texto a buscar..."
+                  placeholder="Escriba el codigo del personal a buscar..."
                 ></b-form-input>
                 <b-input-group-append>
                   <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
@@ -108,6 +108,16 @@
             >
               <b-icon icon="check"></b-icon>
             </b-button>
+            <b-button
+                size="sm"
+                @click="row.toggleDetails"
+                class="mr-2 mt-1"
+            >
+                {{ row.detailsShowing ? "Ocultar" : "Mostrar" }} Detalles
+            </b-button>
+          </template>
+          <template v-slot:row-details="row">
+              <data_form_legajo :consulta="row.item"></data_form_legajo>
           </template>
          </b-table>
         <b-row>
@@ -129,10 +139,13 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import data_form_legajo from "@/Components/data-legajo.vue";
+
 export default {
   name: "escalafon.legajo.index",
   components: {
     AdminLayout,
+    data_form_legajo,
   },
   data() {
     return {
@@ -150,78 +163,36 @@ export default {
           sortable: true,
         },
         {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
+          key: "estado",
+          label: "ESTADO",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
+          key: "vinculo_laboral",
+          label: "VINCULO LABORAL",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
+          key: "duracion_semanal_actividades",
+          label: "HRS. X SEM.",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
+          key: "categoria",
+          label: "CATEGORÍA",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
+          key: "observacion",
+          label: "OBSERVACIÓN",
           class: "text-center",
           sortable: true,
         },
-        {
-          key: "sexo",
-          label: "SEXO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_personal",
-          label: "CORREO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
-          class: "text-center",
-          sortable: true,
-        },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
