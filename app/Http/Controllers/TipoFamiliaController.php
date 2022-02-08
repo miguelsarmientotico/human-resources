@@ -57,7 +57,7 @@ class TipoFamiliaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.tipo_familia.index')->with($result);
+    return redirect()->route('general.tipo_familias.index')->with($result);
   }
 
   public function update(Request $request, TipoFamilia $tipo_familia)
@@ -74,7 +74,7 @@ class TipoFamiliaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.tipo_familia.index')->with($result);
+    return redirect()->route('general.tipo_familias.index')->with($result);
   }
 
   public function destroy(TipoFamilia $tipo_familia){

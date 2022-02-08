@@ -67,7 +67,7 @@ class DocumentoIdentidadController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.documento_identidad.index')->with($result);
+    return redirect()->route('admin.documento_identidades.index')->with($result);
   }
 
   public function update(Request $request, DocumentoIdentidad $documento_identidad)
@@ -94,7 +94,7 @@ class DocumentoIdentidadController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.documento_identidad.index')->with($result);
+    return redirect()->route('admin.documento_identidades.index')->with($result);
   }
 
   public function destroy(DocumentoIdentidad $documento_identidad){

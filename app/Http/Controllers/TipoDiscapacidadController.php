@@ -57,7 +57,7 @@ class TipoDiscapacidadController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.tipo_discapacidad.index')->with($result);
+    return redirect()->route('general.tipo_discapacidades.index')->with($result);
   }
 
   public function update(Request $request, TipoDiscapacidad $tipo_discapacidad)
@@ -74,7 +74,7 @@ class TipoDiscapacidadController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.tipo_discapacidad.index')->with($result);
+    return redirect()->route('general.tipo_discapacidades.index')->with($result);
   }
 
   public function destroy(TipoDiscapacidad $tipo_discapacidad){

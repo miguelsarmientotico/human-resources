@@ -85,7 +85,7 @@ class PersonaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.persona.index')->with($result);
+    return redirect()->route('general.personas.index')->with($result);
   }
 
   public function update(Request $request, Persona $persona)
@@ -130,7 +130,7 @@ class PersonaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.persona.index')->with($result);
+    return redirect()->route('general.personas.index')->with($result);
   }
 
   public function destroy(Persona $persona){

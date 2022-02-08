@@ -58,7 +58,7 @@ class ReconocimientoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.reconocimiento.index')->with($result);
+    return redirect()->route('general.reconocimientos.index')->with($result);
   }
 
   public function update(Request $request, Reconocimiento $reconocimiento)
@@ -77,7 +77,7 @@ class ReconocimientoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.reconocimiento.index')->with($result);
+    return redirect()->route('general.reconocimientos.index')->with($result);
   }
 
   public function destroy(Reconocimiento $reconocimiento){

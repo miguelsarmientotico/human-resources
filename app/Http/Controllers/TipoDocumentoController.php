@@ -56,7 +56,7 @@ class TipoDocumentoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.tipo_documento.index')->with($result);
+    return redirect()->route('general.tipo_documentos.index')->with($result);
   }
 
   public function update(Request $request, TipoDocumento $tipo_documento)
@@ -73,7 +73,7 @@ class TipoDocumentoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.tipo_documento.index')->with($result);
+    return redirect()->route('general.tipo_documentos.index')->with($result);
   }
 
   public function destroy(TipoDocumento $tipo_documento){

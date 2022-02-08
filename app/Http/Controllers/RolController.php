@@ -59,7 +59,7 @@ class RolController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.rol.index')->with($result);
+    return redirect()->route('general.roles.index')->with($result);
   }
 
   public function update(Request $request, Rol $rol)
@@ -78,7 +78,7 @@ class RolController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.rol.index')->with($result);
+    return redirect()->route('general.roles.index')->with($result);
   }
 
   public function destroy(Rol $rol){

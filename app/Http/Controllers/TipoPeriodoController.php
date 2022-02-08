@@ -58,7 +58,7 @@ class TipoPeriodoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipo_periodo.index')->with($result);
+    return redirect()->route('general.tipo_periodos.index')->with($result);
   }
 
   public function update(Request $request, TipoPeriodo $tipo_periodo)
@@ -75,7 +75,7 @@ class TipoPeriodoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipo_periodo.index')->with($result);
+    return redirect()->route('general.tipo_periodos.index')->with($result);
   }
 
   public function destroy(TipoPeriodo $tipo_periodo){

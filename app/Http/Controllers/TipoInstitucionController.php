@@ -57,7 +57,7 @@ class TipoInstitucionController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipo_institucion.index')->with($result);
+    return redirect()->route('general.tipo_instituciones.index')->with($result);
   }
 
   public function update(Request $request, TipoInstitucion $tipo_institucion)

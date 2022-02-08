@@ -57,7 +57,7 @@ class TipoLicenciaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.tipo_licencia.index')->with($result);
+    return redirect()->route('general.tipo_licencias.index')->with($result);
   }
 
   public function update(Request $request, TipoLicencia $tipo_licencia)
@@ -74,7 +74,7 @@ class TipoLicenciaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.tipo_licencia.index')->with($result);
+    return redirect()->route('general.tipo_licencias.index')->with($result);
   }
 
   public function destroy(TipoLicencia $tipo_licencia){

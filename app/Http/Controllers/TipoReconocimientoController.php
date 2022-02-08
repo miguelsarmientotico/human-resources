@@ -59,7 +59,7 @@ class TipoReconocimientoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.tipo_reconocimiento.index')->with($result);
+    return redirect()->route('general.tipo_reconocimientos.index')->with($result);
   }
 
   public function update(Request $request, TipoReconocimiento $tipo_reconocimiento)
@@ -78,7 +78,7 @@ class TipoReconocimientoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.tipo_reconocimiento.index')->with($result);
+    return redirect()->route('general.tipo_reconocimientos.index')->with($result);
   }
 
   public function destroy(TipoReconocimiento $tipo_reconocimiento){

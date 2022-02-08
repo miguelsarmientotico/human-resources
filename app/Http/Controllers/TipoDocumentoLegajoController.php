@@ -58,7 +58,7 @@ class TipoDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.tipo_documento_legajo.index')->with($result);
+    return redirect()->route('general.tipo_documento_legajos.index')->with($result);
   }
 
   public function update(Request $request, TipoDocumentoLegajo $tipo_documento_legajo)
@@ -77,7 +77,7 @@ class TipoDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipo_documento_legajo.index')->with($result);
+    return redirect()->route('general.tipo_documento_legajos.index')->with($result);
   }
 
   public function destroy(TipoDocumentoLegajo $tipo_documento_legajo){

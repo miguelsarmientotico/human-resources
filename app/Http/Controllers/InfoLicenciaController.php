@@ -56,7 +56,7 @@ class InfoLicenciaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.info_licencia.index')->with($result);
+    return redirect()->route('general.info_licencias.index')->with($result);
   }
 
   public function update(Request $request, InfoLicencia $info_licencia)
@@ -73,7 +73,7 @@ class InfoLicenciaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.info_licencia.index')->with($result);
+    return redirect()->route('general.info_licencias.index')->with($result);
   }
 
   public function destroy(InfoLicencia $info_licencia){

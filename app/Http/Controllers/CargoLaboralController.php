@@ -58,7 +58,7 @@ class CargoLaboralController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el cargo laboral'];
     }
 
-    return redirect()->route('escalafon.cargolaborales.index')->with($result);
+    return redirect()->route('general.cargo_laborales.index')->with($result);
   }
 
   public function update(Request $request, CargoLaboral $cargolaboral)
@@ -77,7 +77,7 @@ class CargoLaboralController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.cargolaboral.index')->with($result);
+    return redirect()->route('general.cargo_laborales.index')->with($result);
   }
 
   public function destroy(CargoLaboral $cargolaboral){

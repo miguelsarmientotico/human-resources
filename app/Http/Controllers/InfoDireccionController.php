@@ -63,7 +63,7 @@ class InfoDireccionController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.info_direccion.index')->with($result);
+    return redirect()->route('general.info_direcciones.index')->with($result);
   }
 
   public function update(Request $request, InfoDireccion $info_direccion)
@@ -86,7 +86,7 @@ class InfoDireccionController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.info_direccion.index')->with($result);
+    return redirect()->route('general.info_direcciones.index')->with($result);
   }
 
   public function destroy(InfoDireccion $info_direccion){

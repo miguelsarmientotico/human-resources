@@ -62,7 +62,7 @@ class ArchivoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('escalafon.archivos.index')->with($result);
+    return redirect()->route('general.archivos.index')->with($result);
   }
 
   public function update(Request $request, Archivo $archivo)
@@ -85,7 +85,7 @@ class ArchivoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('escalafon.archivos.index')->with($result);
+    return redirect()->route('general.archivos.index')->with($result);
   }
 
   public function destroy(Archivo $archivo){

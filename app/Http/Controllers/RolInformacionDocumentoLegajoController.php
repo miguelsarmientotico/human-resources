@@ -63,7 +63,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.rol_informacion_documento_legajo.index')->with($result);
+    return redirect()->route('general.rol_informacion_documento_legajos.index')->with($result);
   }
 
   public function update(Request $request, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
@@ -86,7 +86,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.rol_informacion_documento_legajo.index')->with($result);
+    return redirect()->route('general.rol_informacion_documento_legajos.index')->with($result);
   }
 
   public function destroy(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
