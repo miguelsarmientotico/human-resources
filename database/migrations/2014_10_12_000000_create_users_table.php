@@ -23,10 +23,7 @@ class CreateUsersTable extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
-            $table->integer('tipo_id')->nullable();
             $table->string('google_id', 199)->nullable();
-            //$table->foreignId('current_team_id')->nullable();
-            $table->string('profile_photo_url', 255)->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

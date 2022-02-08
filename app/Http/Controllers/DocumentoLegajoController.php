@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\DocumentoLegajos;
+use App\Models\DocumentoLegajo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class DocumentoLegajosController extends Controller
+class DocumentoLegajoController extends Controller
 {
     //
   public function index(Request $request)

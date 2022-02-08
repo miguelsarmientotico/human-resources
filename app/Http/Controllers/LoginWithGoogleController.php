@@ -26,9 +26,8 @@ class LoginWithGoogleController extends Controller
             \Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
-                if(!$finduser->google_id || !$finduser->profile_photo_url){
+                if(!$finduser->google_id){
                     $finduser->google_id = $google_user->id;
-                    $finduser->profile_photo_url = $google_user->getAvatar();
                     $finduser->save();
                 }
 

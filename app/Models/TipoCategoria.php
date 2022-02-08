@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class TipoPeriodo extends Model
+class TipoCategoria extends Model
 {
     use HasFactory,SoftDeletes;
     protected $table = 'tipo_categorias';

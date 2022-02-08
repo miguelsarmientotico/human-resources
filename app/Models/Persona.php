@@ -33,4 +33,6 @@ class Persona extends Model
     public function documento_identidad(){
         return $this->belongsTo(DocumentoIdentidad::class, 'documento_identidad_id', 'id');
     }
+
+
 }
