@@ -12,10 +12,10 @@ class ArchivosController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/Archivo/Listar');
     }
 
-    $query = Archivos::where('email', 'like', '%' . $request->filter . '%')
+    $query = Archivos::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -31,57 +31,69 @@ class ArchivosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Archivos $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(Archivos $archivo){
+    return Inertia::render('Escalafon/Archivo/Nuevo', compact('archivo'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $archivo = null;
+    return Inertia::render('Escalafon/Archivo/NuevoArchivo', compact('archivo'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre' => 'required',
+      'descripcion' => 'required',
+      'tipo_documento_archivo_id' => 'required',
+      'mime_id' => 'required',
+      'enlace' => 'required',
     ]);
 
-    $usuarios = new Archivos;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $archivo = new Archivos;
+    $archivo->nombre = $request->nombre;
+    $archivo->descripcion = $request->descripcion;
+    $archivo->tipo_documento_archivo_id = $request->tipo_documento_archivo_id;
+    $archivo->mime_id = $request->mime_id;
+    $archivo->enlace = $request->enlace;
 
-    if ($usuarios->save()) {
+    if ($archivo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('escalafon.archivos.index')->with($result);
   }
 
-  public function update(Request $request, Archivos $usuarios)
+  public function update(Request $request, Archivos $archivo)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre' => 'required',
+      'descripcion' => 'required',
+      'tipo_documento_archivo_id' => 'required',
+      'mime_id' => 'required',
+      'enlace' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $archivo->nombre = $request->nombre;
+    $archivo->descripcion = $request->descripcion;
+    $archivo->tipo_documento_archivo_id = $request->tipo_documento_archivo_id;
+    $archivo->mime_id = $request->mime_id;
+    $archivo->enlace = $request->enlace;
 
-    if ($usuarios->update()) {
+    if ($archivo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('escalafon.archivos.index')->with($result);
   }
 
-  public function destroy(Archivos $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(Archivos $archivo){
+    if ($archivo->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -93,13 +105,13 @@ class ArchivosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = Archivos::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $archivo = Archivos::withTrashed()->findOrFail($id);
+      $archivo->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('ArchivosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

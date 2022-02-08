@@ -14,7 +14,7 @@ class CreateDocumentoLegajosTable extends Migration
     public function up()
     {
         Schema::create('documento_legajos', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('archivo_id');
             $table->foreign('archivo_id')->references('id')->on('archivos')->comment("Descipcion del tipo Institucion");
             $table->unsignedBigInteger('tipo_documento_legajo_id');

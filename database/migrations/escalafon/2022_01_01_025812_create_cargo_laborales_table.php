@@ -14,7 +14,7 @@ class CreateCargoLaboralesTable extends Migration
     public function up()
     {
         Schema::create('cargo_laborales', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('nombre');
             $table->unsignedBigInteger('dependencia_id');
             $table->foreign('dependencia_id')->references('id')->on('dependencias')->nullable()->comment("id de la dependencia");

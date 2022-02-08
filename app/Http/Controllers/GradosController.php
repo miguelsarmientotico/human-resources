@@ -13,10 +13,10 @@ class GradosController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Admin/General/Grados/Listar');
     }
 
-    $query = Grados::where('email', 'like', '%' . $request->filter . '%')
+    $query = Grados::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,55 @@ class GradosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Grados $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(Grados $grados){
+    return Inertia::render('Admin/General/Grado/Listar', compact('grados'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $grados = null;
+    return Inertia::render('Admin/General/Grado/NuevoMostrar', compact('grados'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new Grados;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $grados = new Grados;
+    $grados->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($grados->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.grados.index')->with($result);
   }
 
-  public function update(Request $request, Grados $usuarios)
+  public function update(Request $request, Grados $grados)
   {
     $input = $request->validate([
       'username' => 'required',
       'email' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $grados->username = $request->grados;
+    $grados->email = $request->email;
 
-    if ($usuarios->update()) {
+    if ($grados->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.grados.index')->with($result);
   }
 
-  public function destroy(Grados $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(Grados $grados){
+    if ($grados->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +92,13 @@ class GradosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = Grados::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $grados = Grados::withTrashed()->findOrFail($id);
+      $grados->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('GradosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

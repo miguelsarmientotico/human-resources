@@ -14,9 +14,9 @@ class CreateDependenciasTable extends Migration
     public function up()
     {
         Schema::create('dependencias', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('nombre', 100)->comment("nombre de la dependencia");
-            $table->unsignedBigInteger('dependencia_parent_id');
+            $table->unsignedBigInteger('dependencia_parent_id')->nullable();
             $table->foreign('dependencia_parent_id')->references('id')->on('dependencias')->comment("Descipcion del tipo Institucion");
             $table->timestamps();
             $table->softDeletes();            

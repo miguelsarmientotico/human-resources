@@ -14,7 +14,7 @@ class CreateEstudiosTable extends Migration
     public function up()
     {
         Schema::create('estudios', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('grado_id');
             $table->foreign('grado_id')->references('id')->on('grados')->comment("Descipcion del tipo Institucion");
             $table->unsignedBigInteger('institucion_id');

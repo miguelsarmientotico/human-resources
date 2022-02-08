@@ -13,10 +13,10 @@ class TipoDocumentoLegajosController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Admin/General/TipoDocumentoLegajo/Listar');
     }
 
-    $query = TipoDocumentoLegajos::where('email', 'like', '%' . $request->filter . '%')
+    $query = TipoDocumentoLegajos::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,57 @@ class TipoDocumentoLegajosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoDocumentoLegajos $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(TipoDocumentoLegajos $tipodocumentolegajo){
+    return Inertia::render('Admin/General/TipoDocumentoLegajo/Nuevo', compact('tipodocumentolegajo'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $tipodocumentolegajo = null;
+    return Inertia::render('Admin/General/TipoDocumentoLegajo/Nuevo', compact('tipodocumentolegajo'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new TipoDocumentoLegajos;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $tipodocumentolegajo = new TipoDocumentoLegajos;
+    $tipodocumentolegajo->nombre = $request->nombre;
+    $tipodocumentolegajo->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($tipodocumentolegajo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.tipodocumentolegajo.index')->with($result);
   }
 
-  public function update(Request $request, TipoDocumentoLegajos $usuarios)
+  public function update(Request $request, TipoDocumentoLegajos $tipodocumentolegajo)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $tipodocumentolegajo->nombre = $request->nombre;
+    $tipodocumentolegajo->descripcion = $request->descripcion;
 
-    if ($usuarios->update()) {
+    if ($tipodocumentolegajo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.tipodocumentolegajo.index')->with($result);
   }
 
-  public function destroy(TipoDocumentoLegajos $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(TipoDocumentoLegajos $tipodocumentolegajo){
+    if ($tipodocumentolegajo->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +94,13 @@ class TipoDocumentoLegajosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = TipoDocumentoLegajos::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $tipodocumentolegajo = TipoDocumentoLegajos::withTrashed()->findOrFail($id);
+      $tipodocumentolegajo->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoDocumentoLegajosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

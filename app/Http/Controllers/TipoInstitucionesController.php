@@ -13,10 +13,10 @@ class TipoInstitucionesController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Admin/General/TipoInstitucion/Listar');
     }
 
-    $query = TipoInstituciones::where('email', 'like', '%' . $request->filter . '%')
+    $query = TipoInstituciones::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,53 @@ class TipoInstitucionesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoInstituciones $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(TipoInstituciones $tipoinstitucion){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipoinstitucion'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $tipoinstitucion = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipoinstitucion'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new TipoInstituciones;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $tipoinstitucion = new TipoInstituciones;
+    $tipoinstitucion->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($tipoinstitucion->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.tipoinstituciones.index')->with($result);
   }
 
-  public function update(Request $request, TipoInstituciones $usuarios)
+  public function update(Request $request, TipoInstituciones $tipoinstitucion)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $tipoinstitucion->descripcion = $request->descripcion;
 
-    if ($usuarios->update()) {
+    if ($tipoinstitucion->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.tipoinstituciones.index')->with($result);
   }
 
-  public function destroy(TipoInstituciones $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(TipoInstituciones $tipoinstitucion){
+    if ($tipoinstitucion->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +90,13 @@ class TipoInstitucionesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = TipoInstituciones::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $tipoinstitucion = TipoInstituciones::withTrashed()->findOrFail($id);
+      $tipoinstitucion->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoInstitucionesController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

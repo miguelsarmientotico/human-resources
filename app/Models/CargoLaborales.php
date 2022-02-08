@@ -12,7 +12,7 @@ class CargoLaborales extends Model
     use SoftDeletes;
 
     protected $table = 'cargo_laborales';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $fillable = [
         'id',
         'nombre',

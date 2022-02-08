@@ -487,41 +487,46 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
-              <b-tab title="Datos de Ubicación" title-item-class="mytab">
+              <b-tab title="Datos del Cargo" title-item-class="mytab">
                 <b-card-text>
                   <!-- Tab Estudios Realizados -->
-                  <h5 style="color: #64001D;">Datos Ubicación del Personal</h5>
+                  <h5 style="color: #64001D;">Datos del Cargo</h5>
                   <b-container fluid>
-                    <b-row>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-17" label="Seleccione zona:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
+                    <div class="card-body">
+                      <b-form>
+                        <b-form-group id="input-group-2" label="Nombre del Cargo:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            v-model="cargoLaboralForm.nombre"
+                            placeholder="Cargo Laboral"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                          >
+                          </b-form-input>
+                          <div v-if="$page.props.errors.descripcion" class="text-danger">
+                            {{ $page.props.errors.descripcion }}
+                          </div>
                         </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-18" label="Seleccione FACULTAD/DEPENDENCIA:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
+                        <b-form-group id="input-group-3" label="Dependencia:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            v-model="cargoLaboralForm.dependencia"
+                            placeholder="Dependencia"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                          ></b-form-input>
+                          <div v-if="$page.props.errors.sigla" class="text-danger">
+                            {{ $page.props.errors.sigla }}
+                          </div>
                         </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-18" label="Seleccione DEPARTAMENTO/SUBDPTO.:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            v-model="selected"
-                            :options="options">
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                    </b-row>
+                        <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+                          Registrar
+                        </b-button>
+                      </b-form>
+                    </div>
+                    <table-cargo-laboral/>
                   </b-container>
+
                 </b-card-text>
               </b-tab>
               <b-tab title="Estudios Realizados" title-item-class="mytab">
@@ -558,7 +563,73 @@
                           </b-form-select>
                         </b-form-group>
                       </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-21" label="Seleccione Fecha de Obtencion:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            v-model="selected"
+                            :options="options">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
                     </b-row>
+                    <b-table
+                      ref="tbl_cargos"
+                      show-empty
+                      striped
+                      hover
+                      bordered
+                      small
+                      responsive
+                      stacked="md"
+                      :items="myProviderCargos"
+                      :fields="fields"
+                      :current-page="currentPage"
+                      :per-page="perPage"
+                      :filter="filter"
+                      :sort-by.sync="sortBy"
+                      :sort-desc.sync="sortDesc"
+                      :sort-direction="sortDirection"
+                      @filtered="onFiltered"
+                      empty-text="No hay Usuarios para mostrar"
+                      empty-filtered-text="No hay usuarios que coincidan con su búsqueda."
+                    >
+                      <template v-slot:cell(condicion)="row">
+                        <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+                        <b-badge v-else variant="secondary">Inactivo</b-badge>
+                      </template>
+                      <template v-slot:cell(estado)="row">
+                        <b-badge v-if="row.item.estado" variant="success">Activo</b-badge>
+                        <b-badge v-else variant="secondary">Inactivo</b-badge>
+                      </template>
+                      <template v-slot:cell(acciones)="row">
+                        <inertia-link
+                          v-if="!row.item.deleted_at"
+                          class="btn btn-primary btn-sm"
+                          :href="route('admin.usuarios', row.item.id)"
+                        >
+                          <b-icon icon="eye"></b-icon>
+                        </inertia-link>
+                        <b-button
+                          v-if="!row.item.deleted_at"
+                          variant="danger"
+                          size="sm"
+                          title="Eliminar"
+                          @click="eliminar(row.item)"
+                        >
+                          <b-icon icon="trash"></b-icon>
+                        </b-button>
+                        <b-button
+                          v-else
+                          variant="success"
+                          size="sm"
+                          title="Restaurar"
+                          @click="restaurar(row.item)"
+                        >
+                          <b-icon icon="check"></b-icon>
+                        </b-button>
+                      </template>
+                    </b-table>
                   </b-container>
                 </b-card-text>
               </b-tab>
@@ -569,7 +640,7 @@
                   <b-container fluid>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Ingreso:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio de Contrato:" label-for="input-2">
                             <b-form-datepicker
                             size="sm"
                             class="mb-2">
@@ -577,17 +648,156 @@
                         </b-form-group> 
                       </b-col>
                       <b-col>
-                        
-                      </b-col>
-                      <b-col>
-                        
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin de Contrato:" label-for="input-2">
+                            <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                        </b-form-group> 
                       </b-col>
                     </b-row>
+                    <b-table
+                      ref="tbl_cargos"
+                      show-empty
+                      striped
+                      hover
+                      bordered
+                      small
+                      responsive
+                      stacked="md"
+                      :items="myProviderCargos"
+                      :fields="fields"
+                      :current-page="currentPage"
+                      :per-page="perPage"
+                      :filter="filter"
+                      :sort-by.sync="sortBy"
+                      :sort-desc.sync="sortDesc"
+                      :sort-direction="sortDirection"
+                      @filtered="onFiltered"
+                      empty-text="No hay Usuarios para mostrar"
+                      empty-filtered-text="No hay usuarios que coincidan con su búsqueda."
+                    >
+                      <template v-slot:cell(condicion)="row">
+                        <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+                        <b-badge v-else variant="secondary">Inactivo</b-badge>
+                      </template>
+                      <template v-slot:cell(estado)="row">
+                        <b-badge v-if="row.item.estado" variant="success">Activo</b-badge>
+                        <b-badge v-else variant="secondary">Inactivo</b-badge>
+                      </template>
+                      <template v-slot:cell(acciones)="row">
+                        <inertia-link
+                          v-if="!row.item.deleted_at"
+                          class="btn btn-primary btn-sm"
+                          :href="route('admin.usuarios', row.item.id)"
+                        >
+                          <b-icon icon="eye"></b-icon>
+                        </inertia-link>
+                        <b-button
+                          v-if="!row.item.deleted_at"
+                          variant="danger"
+                          size="sm"
+                          title="Eliminar"
+                          @click="eliminar(row.item)"
+                        >
+                          <b-icon icon="trash"></b-icon>
+                        </b-button>
+                        <b-button
+                          v-else
+                          variant="success"
+                          size="sm"
+                          title="Restaurar"
+                          @click="restaurar(row.item)"
+                        >
+                          <b-icon icon="check"></b-icon>
+                        </b-button>
+                      </template>
+                    </b-table>
                   </b-container>
                 </b-card-text>
               </b-tab>
               <b-tab title="Subir Archivos" title-item-class="mytab">
-                <b-card-text>Panel para la Subida de Archivos</b-card-text>
+                <b-card-text>
+                  <!-- Tab Tiempo de Servicios -->
+                  <h5 style="color: #64001D;">Tiempo de Servicios del Personal</h5>
+                  <b-container fluid>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio de Contrato:" label-for="input-2">
+                            <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                        </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin de Contrato:" label-for="input-2">
+                            <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                        </b-form-group> 
+                      </b-col>
+                    </b-row>
+                    <b-table
+                      ref="tbl_cargos"
+                      show-empty
+                      striped
+                      hover
+                      bordered
+                      small
+                      responsive
+                      stacked="md"
+                      :items="myProviderCargos"
+                      :fields="fields"
+                      :current-page="currentPage"
+                      :per-page="perPage"
+                      :filter="filter"
+                      :sort-by.sync="sortBy"
+                      :sort-desc.sync="sortDesc"
+                      :sort-direction="sortDirection"
+                      @filtered="onFiltered"
+                      empty-text="No hay Usuarios para mostrar"
+                      empty-filtered-text="No hay usuarios que coincidan con su búsqueda."
+                    >
+                      <template v-slot:cell(condicion)="row">
+                        <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+                        <b-badge v-else variant="secondary">Inactivo</b-badge>
+                      </template>
+                      <template v-slot:cell(estado)="row">
+                        <b-badge v-if="row.item.estado" variant="success">Activo</b-badge>
+                        <b-badge v-else variant="secondary">Inactivo</b-badge>
+                      </template>
+                      <template v-slot:cell(acciones)="row">
+                        <inertia-link
+                          v-if="!row.item.deleted_at"
+                          class="btn btn-primary btn-sm"
+                          :href="route('admin.usuarios', row.item.id)"
+                        >
+                          <b-icon icon="eye"></b-icon>
+                        </inertia-link>
+                        <b-button
+                          v-if="!row.item.deleted_at"
+                          variant="danger"
+                          size="sm"
+                          title="Eliminar"
+                          @click="eliminar(row.item)"
+                        >
+                          <b-icon icon="trash"></b-icon>
+                        </b-button>
+                        <b-button
+                          v-else
+                          variant="success"
+                          size="sm"
+                          title="Restaurar"
+                          @click="restaurar(row.item)"
+                        >
+                          <b-icon icon="check"></b-icon>
+                        </b-button>
+                      </template>
+                    </b-table>
+                  </b-container>
+                </b-card-text>
               </b-tab>
             </b-tabs>
           </b-card>
@@ -622,12 +832,16 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
+import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.legajos.show",
   props: ["legajo"],
   components: {
     AdminLayout,
+    TableCargoLaboral,
+    FormCargoLaboral
   },
   data() {
     return {

@@ -14,7 +14,7 @@ class CreateUbigeosTable extends Migration
     public function up()
     {
         Schema::create('ubigeos', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('codigo', 10);
             $table->string('departamento', 10);
             $table->string('provincia', 10);

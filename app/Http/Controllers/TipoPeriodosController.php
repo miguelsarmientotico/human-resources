@@ -13,10 +13,10 @@ class TipoPeriodosController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Admin/General/TipoPeriodo/Listar');
     }
 
-    $query = TipoPeriodos::where('email', 'like', '%' . $request->filter . '%')
+    $query = TipoPeriodos::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,53 @@ class TipoPeriodosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoPeriodos $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(TipoPeriodos $tipoperiodos){
+    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipoperiodos'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $tipoperiodos = null;
+    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipoperiodos'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new TipoPeriodos;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $tipoperiodos = new TipoPeriodos;
+    $tipoperiodos->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($tipoperiodos->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.tipoperiodos.index')->with($result);
   }
 
-  public function update(Request $request, TipoPeriodos $usuarios)
+  public function update(Request $request, TipoPeriodos $tipoperiodos)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $tipoperiodos->descripcion = $request->descripcion;
 
-    if ($usuarios->update()) {
+    if ($tipoperiodos->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.tipoperiodos.index')->with($result);
   }
 
-  public function destroy(TipoPeriodos $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(TipoPeriodos $tipoperiodos){
+    if ($tipoperiodos->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +90,13 @@ class TipoPeriodosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = TipoPeriodos::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $tipoperiodos = TipoPeriodos::withTrashed()->findOrFail($id);
+      $tipoperiodos->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoPeriodosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

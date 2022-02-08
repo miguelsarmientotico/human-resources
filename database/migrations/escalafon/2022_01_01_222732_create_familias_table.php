@@ -14,7 +14,7 @@ class CreateFamiliasTable extends Migration
     public function up()
     {
         Schema::create('familias', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('persona_id');
             $table->foreign('persona_id')->references('id')->on('personas')->comment("Persona Id");
             $table->unsignedBigInteger('familiar_id');

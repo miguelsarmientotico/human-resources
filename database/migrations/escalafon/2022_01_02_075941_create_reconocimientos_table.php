@@ -14,7 +14,7 @@ class CreateReconocimientosTable extends Migration
     public function up()
     {
         Schema::create('reconocimientos', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->unsignedBigInteger('tipo_reconocimiento_id');
             $table->foreign('tipo_reconocimiento_id')->references('id')->on('tipo_reconocimientos')->comment("Descipcion del tipo Reconocimiento");
             $table->integer('tiempo_efectivo')->comment('tiempo efectivo laboral');

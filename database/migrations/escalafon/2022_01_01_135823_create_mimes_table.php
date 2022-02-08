@@ -14,7 +14,7 @@ class CreateMimesTable extends Migration
     public function up()
     {
         Schema::create('mimes', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('mime')->comment("Extension web del archivo");
             $table->timestamps();
             $table->softDeletes();            

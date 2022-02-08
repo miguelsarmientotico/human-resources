@@ -35240,6 +35240,64 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.legajos.show",
@@ -223695,7 +223753,7 @@ var staticRenderFns = [
                   "div",
                   {
                     staticClass:
-                      "row align-items-center justify-content-center mb-4"
+                      "mb-4 row align-items-center justify-content-center"
                   },
                   [
                     _c("img", {
@@ -248504,7 +248562,7 @@ var render = function() {
                         "b-tab",
                         {
                           attrs: {
-                            title: "Datos de Ubicación",
+                            title: "Datos del Cargo",
                             "title-item-class": "mytab"
                           }
                         },
@@ -248513,7 +248571,7 @@ var render = function() {
                             "b-card-text",
                             [
                               _c("h5", { staticStyle: { color: "#64001D" } }, [
-                                _vm._v("Datos Ubicación del Personal")
+                                _vm._v("Datos del Cargo")
                               ]),
                               _vm._v(" "),
                               _c(
@@ -248532,7 +248590,8 @@ var render = function() {
                                               attrs: {
                                                 "label-size": "sm",
                                                 id: "input-group-17",
-                                                label: "Seleccione zona:",
+                                                label:
+                                                  "Seleccione nombre del Cargo:",
                                                 "label-for": "input-2"
                                               }
                                             },
@@ -248567,42 +248626,7 @@ var render = function() {
                                                 "label-size": "sm",
                                                 id: "input-group-18",
                                                 label:
-                                                  "Seleccione FACULTAD/DEPENDENCIA:",
-                                                "label-for": "input-2"
-                                              }
-                                            },
-                                            [
-                                              _c("b-form-select", {
-                                                attrs: {
-                                                  size: "sm",
-                                                  options: _vm.options
-                                                },
-                                                model: {
-                                                  value: _vm.selected,
-                                                  callback: function($$v) {
-                                                    _vm.selected = $$v
-                                                  },
-                                                  expression: "selected"
-                                                }
-                                              })
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c(
-                                        "b-col",
-                                        [
-                                          _c(
-                                            "b-form-group",
-                                            {
-                                              attrs: {
-                                                "label-size": "sm",
-                                                id: "input-group-18",
-                                                label:
-                                                  "Seleccione DEPARTAMENTO/SUBDPTO.:",
+                                                  "Seleccione DEPENDENCIA:",
                                                 "label-for": "input-2"
                                               }
                                             },
@@ -248628,7 +248652,177 @@ var render = function() {
                                       )
                                     ],
                                     1
-                                  )
+                                  ),
+                                  _vm._v(" "),
+                                  _c("b-table", {
+                                    ref: "tbl_cargos",
+                                    attrs: {
+                                      "show-empty": "",
+                                      striped: "",
+                                      hover: "",
+                                      bordered: "",
+                                      small: "",
+                                      responsive: "",
+                                      stacked: "md",
+                                      items: _vm.myProviderCargos,
+                                      fields: _vm.fields,
+                                      "current-page": _vm.currentPage,
+                                      "per-page": _vm.perPage,
+                                      filter: _vm.filter,
+                                      "sort-by": _vm.sortBy,
+                                      "sort-desc": _vm.sortDesc,
+                                      "sort-direction": _vm.sortDirection,
+                                      "empty-text":
+                                        "No hay Usuarios para mostrar",
+                                      "empty-filtered-text":
+                                        "No hay usuarios que coincidan con su búsqueda."
+                                    },
+                                    on: {
+                                      "update:sortBy": function($event) {
+                                        _vm.sortBy = $event
+                                      },
+                                      "update:sort-by": function($event) {
+                                        _vm.sortBy = $event
+                                      },
+                                      "update:sortDesc": function($event) {
+                                        _vm.sortDesc = $event
+                                      },
+                                      "update:sort-desc": function($event) {
+                                        _vm.sortDesc = $event
+                                      },
+                                      filtered: _vm.onFiltered
+                                    },
+                                    scopedSlots: _vm._u([
+                                      {
+                                        key: "cell(condicion)",
+                                        fn: function(row) {
+                                          return [
+                                            !row.item.deleted_at
+                                              ? _c(
+                                                  "b-badge",
+                                                  {
+                                                    attrs: {
+                                                      variant: "success"
+                                                    }
+                                                  },
+                                                  [_vm._v("Activo")]
+                                                )
+                                              : _c(
+                                                  "b-badge",
+                                                  {
+                                                    attrs: {
+                                                      variant: "secondary"
+                                                    }
+                                                  },
+                                                  [_vm._v("Inactivo")]
+                                                )
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        key: "cell(estado)",
+                                        fn: function(row) {
+                                          return [
+                                            row.item.estado
+                                              ? _c(
+                                                  "b-badge",
+                                                  {
+                                                    attrs: {
+                                                      variant: "success"
+                                                    }
+                                                  },
+                                                  [_vm._v("Activo")]
+                                                )
+                                              : _c(
+                                                  "b-badge",
+                                                  {
+                                                    attrs: {
+                                                      variant: "secondary"
+                                                    }
+                                                  },
+                                                  [_vm._v("Inactivo")]
+                                                )
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        key: "cell(acciones)",
+                                        fn: function(row) {
+                                          return [
+                                            !row.item.deleted_at
+                                              ? _c(
+                                                  "inertia-link",
+                                                  {
+                                                    staticClass:
+                                                      "btn btn-primary btn-sm",
+                                                    attrs: {
+                                                      href: _vm.route(
+                                                        "admin.usuarios",
+                                                        row.item.id
+                                                      )
+                                                    }
+                                                  },
+                                                  [
+                                                    _c("b-icon", {
+                                                      attrs: { icon: "eye" }
+                                                    })
+                                                  ],
+                                                  1
+                                                )
+                                              : _vm._e(),
+                                            _vm._v(" "),
+                                            !row.item.deleted_at
+                                              ? _c(
+                                                  "b-button",
+                                                  {
+                                                    attrs: {
+                                                      variant: "danger",
+                                                      size: "sm",
+                                                      title: "Eliminar"
+                                                    },
+                                                    on: {
+                                                      click: function($event) {
+                                                        return _vm.eliminar(
+                                                          row.item
+                                                        )
+                                                      }
+                                                    }
+                                                  },
+                                                  [
+                                                    _c("b-icon", {
+                                                      attrs: { icon: "trash" }
+                                                    })
+                                                  ],
+                                                  1
+                                                )
+                                              : _c(
+                                                  "b-button",
+                                                  {
+                                                    attrs: {
+                                                      variant: "success",
+                                                      size: "sm",
+                                                      title: "Restaurar"
+                                                    },
+                                                    on: {
+                                                      click: function($event) {
+                                                        return _vm.restaurar(
+                                                          row.item
+                                                        )
+                                                      }
+                                                    }
+                                                  },
+                                                  [
+                                                    _c("b-icon", {
+                                                      attrs: { icon: "check" }
+                                                    })
+                                                  ],
+                                                  1
+                                                )
+                                          ]
+                                        }
+                                      }
+                                    ])
+                                  })
                                 ],
                                 1
                               )
@@ -248738,6 +248932,41 @@ var render = function() {
                                                 id: "input-group-21",
                                                 label:
                                                   "Seleccione institucion:",
+                                                "label-for": "input-2"
+                                              }
+                                            },
+                                            [
+                                              _c("b-form-select", {
+                                                attrs: {
+                                                  size: "sm",
+                                                  options: _vm.options
+                                                },
+                                                model: {
+                                                  value: _vm.selected,
+                                                  callback: function($$v) {
+                                                    _vm.selected = $$v
+                                                  },
+                                                  expression: "selected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      ),
+                                      _vm._v(" "),
+                                      _c(
+                                        "b-col",
+                                        [
+                                          _c(
+                                            "b-form-group",
+                                            {
+                                              attrs: {
+                                                "label-size": "sm",
+                                                id: "input-group-21",
+                                                label:
+                                                  "Seleccione Fecha de Obtencion:",
                                                 "label-for": "input-2"
                                               }
                                             },

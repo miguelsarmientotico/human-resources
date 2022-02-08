@@ -13,10 +13,10 @@ class TipoDocumentoArchivosController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Admin/General/TipoDocumentoArchivo/Listar');
     }
 
-    $query = TipoDocumentoArchivos::where('email', 'like', '%' . $request->filter . '%')
+    $query = TipoDocumentoArchivos::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,53 @@ class TipoDocumentoArchivosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoDocumentoArchivos $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(TipoDocumentoArchivos $tipodocumentoarchivos){
+    return Inertia::render('Admin/General/TipoDocumentoArchivo/Listar', compact('tipodocumentoarchivos'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $tipodocumentoarchivos = null;
+    return Inertia::render('Admin/General/TipoDocumentoArchivo/Nuevo', compact('tipodocumentoarchivos'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre' => 'required',
     ]);
 
-    $usuarios = new TipoDocumentoArchivos;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $tipodocumentoarchivos = new TipoDocumentoArchivos;
+    $tipodocumentoarchivos->nombre = $request->nombre;
 
-    if ($usuarios->save()) {
+    if ($tipodocumentoarchivos->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.tipodocumentoarchivos.index')->with($result);
   }
 
-  public function update(Request $request, TipoDocumentoArchivos $usuarios)
+  public function update(Request $request, TipoDocumentoArchivos $tipodocumentoarchivos)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $tipodocumentoarchivos->nombre = $request->nombre;
 
-    if ($usuarios->update()) {
+    if ($tipodocumentoarchivos->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('general.tipodocumentoarchivos.index')->with($result);
   }
 
-  public function destroy(TipoDocumentoArchivos $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(TipoDocumentoArchivos $tipodocumentoarchivos){
+    if ($tipodocumentoarchivos->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +90,13 @@ class TipoDocumentoArchivosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = TipoDocumentoArchivos::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $tipodocumentoarchivos = TipoDocumentoArchivos::withTrashed()->findOrFail($id);
+      $tipodocumentoarchivos->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoDocumentoArchivosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

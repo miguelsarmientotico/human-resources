@@ -17,6 +17,7 @@ class Historiales extends Model
     protected $fillable = [
         'id',
         'tipo_periodo_id',
-        'fecha',
+        'fecha_inicio',
+        'fecha_fin',
     ];
 }

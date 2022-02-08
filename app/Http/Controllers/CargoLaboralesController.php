@@ -9,14 +9,13 @@ use Illuminate\Support\Facades\Hash;
 
 class CargoLaboralesController extends Controller
 {
-    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/CargoLaboral/Listar');
     }
 
-    $query = CargoLaborales::where('email', 'like', '%' . $request->filter . '%')
+    $query = CargoLaborales::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +31,57 @@ class CargoLaboralesController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(CargoLaborales $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(CargoLaborales $cargolaboral){
+    return Inertia::render('Escalafon/CargoLaboral/Nuevo', compact('cargolaboral'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $cargolaboral = null;
+    return Inertia::render('Escalafon/CargoLaboral/NuevoCargoLaboral', compact('cargolaboral'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre' => 'required',
+      'dependencia_id' => 'required',
     ]);
 
-    $usuarios = new CargoLaborales;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $cargolaboral = new CargoLaborales;
+    $cargolaboral->nombre = $request->nombre;
+    $cargolaboral->dependencia_id = $request->dependencia_id;
 
-    if ($usuarios->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+    if ($cargolaboral->save()) {
+      $result = ['successMessage' => 'cargo laboral creado exitosamente'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el cargo laboral'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('escalafon.cargolaborales.index')->with($result);
   }
 
-  public function update(Request $request, CargoLaborales $usuarios)
+  public function update(Request $request, CargoLaborales $cargolaboral)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre' => 'required',
+      'dependencia_id' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $cargolaboral->nombre = $request->nombre;
+    $cargolaboral->dependencia_id = $request->dependencia_id;
 
-    if ($usuarios->update()) {
+    if ($cargolaboral->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.cargolaboral.index')->with($result);
   }
 
-  public function destroy(CargoLaborales $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(CargoLaborales $cargolaboral){
+    if ($cargolaboral->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +93,13 @@ class CargoLaboralesController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = CargoLaborales::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $cargolaboral = CargoLaborales::withTrashed()->findOrFail($id);
+      $cargolaboral->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('CargoLaboralesController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);
