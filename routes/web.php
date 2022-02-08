@@ -32,7 +32,7 @@ use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\PersonalRegistroController;
 use App\Http\Controllers\ReconocimientoController;
 use App\Http\Controllers\RolController;
-use App\Http\Controllers\RolInformacionDocumentoLegajosController;
+use App\Http\Controllers\RolInformacionDocumentoLegajoController;
 use App\Http\Controllers\TipoDiscapacidadController;
 use App\Http\Controllers\TipoDocumentoArchivoController;
 use App\Http\Controllers\TipoDocumentoController;
@@ -198,6 +198,9 @@ Route::name('general.')->prefix('general')->group(function () {
 
   Route::post('/informacion_roles/{informacion_rol}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
   Route::resource('informacion_roles', InformacionRolController::class);
+
+  Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [InformacionRolController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
+  Route::resource('rol_informacion_documento_legajos', InformacionRolController::class);
 });
 
 
