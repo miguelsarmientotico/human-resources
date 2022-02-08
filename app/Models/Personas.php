@@ -20,7 +20,7 @@ class Personas extends Model
         'nombres',
         'apellido_paterno',
         'apellido_materno',
-        'info_adicional_id',
+        'info_direccion_id',
         'nacionalidad',
         'sexo',
         'edad',

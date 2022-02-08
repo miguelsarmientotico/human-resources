@@ -14,7 +14,7 @@ class CreateRolInformacionDocumentoLegajosTable extends Migration
     public function up()
     {
         Schema::create('rol_informacion_documento_legajos', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de rol de documentos legajos');
+            $table->tinyIncrements('id')->comment('Identificador de registro de rol de documentos legajos');
             $table->unsignedTinyInteger('persona_id')->comment('Identificador de persona');
             $table->unsignedTinyInteger('documento_legajo_id')->comment('Identificador de documento legajo');
             $table->unsignedTinyInteger('rol_id')->comment('Identificador de rol');

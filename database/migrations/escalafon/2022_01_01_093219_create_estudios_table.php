@@ -15,10 +15,10 @@ class CreateEstudiosTable extends Migration
     {
         Schema::create('estudios', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de registro de estudios');
-            $table>unsignedTinyInteger('grado_id')->comment('Identificador de id de grado');
+            $table->unsignedTinyInteger('grado_id')->comment('Identificador de id de grado');
             $table->string('escuela_grado', 100)->comment("Descripcion de la escuela del grado obtenido");
-            $table>unsignedTinyInteger('institucion_id')->comment('Identificador de id de institucion');
-            $table->date('fecha_obtencion')->comment("Fecha de la Obtencion del Grado de Estudios");
+            $table->unsignedTinyInteger('institucion_id')->comment('Identificador de id de institución');
+            $table->date('fecha_obtencion')->comment("Fecha de la Obtención del Grado de Estudios");
             
             $table->timestamps();
             $table->softDeletes();

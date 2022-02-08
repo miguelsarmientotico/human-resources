@@ -14,14 +14,14 @@ class CreateDependenciasTable extends Migration
     public function up()
     {
         Schema::create('dependencias', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de dependencias');
+            $table->tinyIncrements('id')->comment('Identificador de dependencia');
             $table->string('nombre', 100)->comment("nombre de la dependencia");
-            $table->unsignedBigInteger('dependencia_parent_id')->comment("nombre de la dependencia");
+            $table->unsignedBigInteger('parent_id')->comment("Identificador de parent_id de la dependencia");
 
             $table->timestamps();
             $table->softDeletes();       
             
-            // $table->foreign('dependencia_parent_id')->references('id')->on('dependencias')->comment("Descripcion del tipo de dependencias");
+            // $table->foreign('parent_id')->references('id')->on('dependencias')->comment("Descripcion del tipo de dependencias");
         });
     }
 

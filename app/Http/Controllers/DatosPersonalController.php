@@ -86,7 +86,7 @@ class DatosPersonalController extends Controller
             $persona->documento_identidad_id = 1;
             $persona->apellido_paterno = $request->apellido_paterno;
             $persona->apellido_materno = $request->apellido_materno;
-            $persona->info_adicional_id = 1;
+            $persona->info_direccion_id = 1;
             $persona->nacionalidad = $request->nacionalidad;
             $persona->sexo = $request->sexo;
             $persona->edad = $request->edad;
@@ -108,7 +108,7 @@ class DatosPersonalController extends Controller
                 $conyuge->documento_identidad_id = 1;
                 $conyuge->apellido_paterno = $request->apellido_paternoC;
                 $conyuge->apellido_materno = $request->apellido_maternoC;
-                $conyuge->info_adicional_id = 1;
+                $conyuge->info_direccion_id = 1;
                 $conyuge->nacionalidad = $request->nacionalidadC;
                 $conyuge->sexo = $request->sexoC;
                 $conyuge->edad = $request->edadC;

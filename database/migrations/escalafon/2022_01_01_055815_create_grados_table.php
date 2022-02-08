@@ -14,7 +14,7 @@ class CreateGradosTable extends Migration
     public function up()
     {
         Schema::create('grados', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de registro grados');
+            $table->tinyIncrements('id')->comment('Identificador de registro de grado');
             $table->string('descripcion', 100)->comment("Descripcion del Grado");
 
             $table->timestamps();

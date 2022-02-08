@@ -14,17 +14,17 @@ class CreateFamiliaresTable extends Migration
     public function up()
     {
         Schema::create('familiares', function (Blueprint $table) {
-            $table>tinyIncrements('id')->comment('Identificador de familiares');
-            $table>unsignedTinyInteger('titular_persona_id')->comment('Identificador de titular persona');
-            $table>unsignedTinyInteger('familiar_persona_id')->comment('Identificador de familiar persona');
-            $table>unsignedTinyInteger('tipo_familiares_id')->comment('Identificador de tipo de familia');
+            $table->tinyIncrements('id')->comment('Identificador de registro de familia');
+            $table->unsignedTinyInteger('titular_persona_id')->comment('Identificador de titular persona');
+            $table->unsignedTinyInteger('familiar_persona_id')->comment('Identificador del familiar de la persona');
+            $table->unsignedTinyInteger('tipo_familiar_id')->comment('Identificador de tipo de vínculo familiar');
             
             $table->timestamps();
             $table->softDeletes();    
             
             $table->foreign('titular_persona_id')->references('id')->on('personas')->onUpdate('cascade');
             $table->foreign('familiar_persona_id')->references('id')->on('personas')->onUpdate('cascade');
-            $table->foreign('tipo_familiares_id')->references('id')->on('tipo_familiares')->onUpdate('cascade');
+            $table->foreign('tipo_familiar_id')->references('id')->on('tipo_familiares')->onUpdate('cascade');
 
         });
     }

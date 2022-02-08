@@ -24,7 +24,7 @@ orden=(\
   create_archivos \
   create_documento_legajos \
   ###info adicional
-  create_info_adicionales \
+  create_info_direcciones \
   ###familias
   create_tipo_familiares \
   create_tipo_documentos \

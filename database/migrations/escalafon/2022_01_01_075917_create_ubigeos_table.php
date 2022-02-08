@@ -14,11 +14,13 @@ class CreateUbigeosTable extends Migration
     public function up()
     {
         Schema::create('ubigeos', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de ubigeo');
-            $table->string('codigo', 10)->comment('codigo de ubigeo');
-            $table->string('departamento', 10)->comment('codigo de departamento');
-            $table->string('provincia', 10)->comment('codigo de provincia');
-            $table->string('distrito', 10)->comment('codigo de distrito');
+            $table->tinyIncrements('id')->comment('Identificador de registro de ubigeo');
+            $table->char('codigo', 6)->comment('Código completo de ubigeo');
+            $table->char('pais', 3)->comment('Código ubigeo del pais');
+            $table->char('departamento', 2)->comment('codigo de departamento');
+            $table->char('provincia', 2)->comment('codigo de provincia');
+            $table->char('distrito', 2)->comment('codigo de distrito');
+            $table->string('descripcion', 100)->comment("Descripción del ubigeo");
             
             $table->timestamps();
             $table->softDeletes();            

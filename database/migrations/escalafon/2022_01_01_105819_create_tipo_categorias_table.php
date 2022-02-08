@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateMimesTable extends Migration
+class CreateTipoCategoriasTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,12 @@ class CreateMimesTable extends Migration
      */
     public function up()
     {
-        Schema::create('mimes', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador mime del legajo');
-            $table->string('mime')->comment("Extension web del archivo");
+        Schema::create('tipo_categorias', function (Blueprint $table) {
+            $table->tinyIncrements('id')->comment('Identificador de registro de tipo de categorias');
+            $table->string('descripcion', 50)->comment("Descripción del tipo de categoria");
             
             $table->timestamps();
-            $table->softDeletes();            
+            $table->softDeletes(); 
         });
     }
 
@@ -29,6 +29,6 @@ class CreateMimesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('mimes');
+        Schema::dropIfExists('tipo_categorias');
     }
 }

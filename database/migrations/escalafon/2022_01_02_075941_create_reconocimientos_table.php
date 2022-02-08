@@ -14,14 +14,14 @@ class CreateReconocimientosTable extends Migration
     public function up()
     {
         Schema::create('reconocimientos', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de los reconocimientos del personal');            
-            $table->unsignedTinyInteger('tipo_reconocimiento_id')->comment('Identificador de informacion de tipos de reconocimiento del personal');
+            $table->tinyIncrements('id')->comment('Identificador de registro de los reconocimientos del personal');            
+            $table->unsignedTinyInteger('tipo_reconocimiento_id')->comment('Identificador de tipos de reconocimiento del personal');
             $table->integer('tiempo_efectivo')->comment('tiempo efectivo laboral');
 
             $table->timestamps();
             $table->softDeletes();            
 
-            $table->foreign('tipo_reconocimiento_id')->references('id')->on('tipo_reconocimientos')->comment("Descipcion del tipo Reconocimiento");
+            $table->foreign('tipo_reconocimiento_id')->references('id')->on('tipo_reconocimientos')->onUpdate('cascade');
         });
     }
 

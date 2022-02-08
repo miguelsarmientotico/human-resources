@@ -6,12 +6,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class InfoAdicionales extends Model
+class InfoDirecciones extends Model
 {
     use HasFactory;
     use SoftDeletes;
 
-    protected $table = 'info_adicionales';
+    protected $table = 'info_direcciones';
     public $timestamps = false;
 
     protected $fillable = [

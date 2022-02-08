@@ -14,8 +14,8 @@ class CreateIdiomasTable extends Migration
     public function up()
     {
         Schema::create('idiomas', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de idiomas');
-            $table->string('descripcion', 50)->comment("Descipcion de Idioma");
+            $table->tinyIncrements('id')->comment('Identificador de registro de idioma');
+            $table->string('descripcion', 50)->comment("Descripción del Idioma");
             
             $table->timestamps();
             $table->softDeletes();            

@@ -14,17 +14,14 @@ class CreateArchivosTable extends Migration
     public function up()
     {
         Schema::create('archivos', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de archivos del legajo');
-            $table->unsignedTinyInteger('tipo_documento_archivo_id')->comment('Identificador de tipo documento archivo del legajo');
-            $table->unsignedTinyInteger('mime_id')->comment('Identificador de mime del legajo');
-            $table->string('nombre')->comment("nombre del archivo");
-            $table->string('descripcion')->comment("descripcion del archivo");
+            $table->tinyIncrements('id')->comment('Identificador del registro de archivo');
+            $table->string('path', 255)->comment('Dirección de la ruta del archivo');
+            $table->string('nombre', 255)->comment("Nombre del archivo");
+            $table->char('ext', 4)->comment('Extensión del archivo');
+            $table->string('mime', 255)->comment('tipo de archivo');
                        
             $table->timestamps();
-            $table->softDeletes();            
-            
-            $table->foreign('tipo_documento_archivo_id')->references('id')->on('tipo_documento_archivos')->comment("Descipcion del tipo Institucion");
-            $table->foreign('mime_id')->references('id')->on('mimes')->comment("Descripcion del tipo Institucion");
+            $table->softDeletes();
         });
     }
 

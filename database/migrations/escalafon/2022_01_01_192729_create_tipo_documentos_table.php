@@ -14,11 +14,11 @@ class CreateTipoDocumentosTable extends Migration
     public function up()
     {
         Schema::create('tipo_documentos', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de tipo documento');
-            $table->string('descripcion')->comment("descripcion de tipo documento");
+            $table->tinyIncrements('id')->comment('Identificador de tipo de documento');
+            $table->string('descripcion', 50)->comment("Descripción de tipo de documento");
         
             $table->timestamps();
-            $table->softDeletes();            
+            $table->softDeletes();        
         });
     }
 
