@@ -14,8 +14,9 @@ class CreateTipoDocumentoArchivosTable extends Migration
     public function up()
     {
         Schema::create('tipo_documento_archivos', function (Blueprint $table) {
-            $table->id();
-            $table->string('nombre')->comment("nombre del tipo de archivo");
+            $table->tinyIncrements('id')->comment('Identificador de tipos documento de archivos del legajo');
+            $table->string('nombre_tipo_documento_archivo')->comment("nombre del tipo de archivo");
+
             $table->timestamps();
             $table->softDeletes();            
         });

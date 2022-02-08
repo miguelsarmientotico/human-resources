@@ -14,8 +14,9 @@ class CreateTipoReconocimientosTable extends Migration
     public function up()
     {
         Schema::create('tipo_reconocimientos', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id')->comment('Identificador de informacion de tipos de reconocimiento del personal');
             $table->string('descripcion', 50)->comment("Descipcion del tipo Reconocimiento");
+
             $table->timestamps();
             $table->softDeletes();            
         });

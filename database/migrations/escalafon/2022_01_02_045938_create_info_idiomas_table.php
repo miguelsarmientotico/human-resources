@@ -14,14 +14,16 @@ class CreateInfoIdiomasTable extends Migration
     public function up()
     {
         Schema::create('info_idiomas', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('idioma_id');
-            $table->foreign('idioma_id')->references('id')->on('idiomas')->comment("Idioma ");
+            $table->tinyIncrements('id')->comment('Identificador de idiomas del personal');
+            $table->unsignedTinyInteger('idioma_id')->comment('Identificador de idioma');
             $table->boolean('es_principal')->comment("el idioma es principal");
             $table->integer('nivel_conversacion')->comment("nivel de conversacion");
             $table->integer('nivel_escritura')->comment("nivel de escritura");
+
             $table->timestamps();
-            $table->softDeletes();            
+            $table->softDeletes();  
+
+            $table->foreign('idioma_id')->references('id')->on('idiomas');          
         });
     }
 

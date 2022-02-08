@@ -14,21 +14,23 @@ class CreateInformacionRolesTable extends Migration
     public function up()
     {
         Schema::create('informacion_roles', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id')->comment('Identificador de registro de información de roles');
             $table->string('codigo', 20)->comment("Codigo del rol");
             $table->string('estado', 20)->comment("Estado del rol");
             $table->string('vinculo_laboral')->comment("Vinculo Laboral");
             $table->string('duracion_semanal_actividades')->comment("Duracion semanal de actividades");
-            $table->string('categoria')->comment("categoria");
+            $table->string('categoria')->comment("Categoria");
             $table->string('observacion')->comment("Observacion");
-            $table->unsignedBigInteger('cargo_laboral_id');
-            $table->foreign('cargo_laboral_id')->references('id')->on('cargo_laborales')->comment("id del cargo lavboral");
-            $table->unsignedBigInteger('estudio_id');
-            $table->foreign('estudio_id')->references('id')->on('estudios')->comment("Id de detalles sobre su estudio");
-            $table->unsignedBigInteger('historial_id');
-            $table->foreign('historial_id')->references('id')->on('historiales')->comment("Id del historial");
+            $table>unsignedTinyInteger('cargo_laboral_id')->comment('Identificador de carga laboral');
+            $table>unsignedTinyInteger('estudio_id')->comment('Identificador de estudios');
+            $table>unsignedTinyInteger('historial_id')->comment('Identificador de historial');
+
             $table->timestamps();
-            $table->softDeletes();            
+            $table->softDeletes();
+            
+            $table->foreign('cargo_laboral_id')->references('id')->on('cargo_laborales')->onUpdate('cascade');
+            $table->foreign('estudio_id')->references('id')->on('estudios')->onUpdate('cascade');
+            $table->foreign('historial_id')->references('id')->on('historiales')->onUpdate('cascade');
         });
     }
 

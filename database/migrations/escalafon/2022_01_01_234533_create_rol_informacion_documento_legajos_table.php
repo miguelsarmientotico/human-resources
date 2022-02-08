@@ -14,17 +14,19 @@ class CreateRolInformacionDocumentoLegajosTable extends Migration
     public function up()
     {
         Schema::create('rol_informacion_documento_legajos', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('persona_id');
-            $table->foreign('persona_id')->references('id')->on('personas')->comment("Descipcion del tipo Institucion");
-            $table->unsignedBigInteger('documento_legajo_id');
-            $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->comment("Descipcion del tipo Institucion");
-            $table->unsignedBigInteger('rol_id');
-            $table->foreign('rol_id')->references('id')->on('roles')->comment("Descipcion del tipo Institucion");
-            $table->unsignedBigInteger('informacion_rol_id');
-            $table->foreign('informacion_rol_id')->references('id')->on('informacion_roles')->comment("Descipcion del tipo Institucion");
+            $table->tinyIncrements('id')->comment('Identificador de rol de documentos legajos');
+            $table->unsignedTinyInteger('persona_id')->comment('Identificador de persona');
+            $table->unsignedTinyInteger('documento_legajo_id')->comment('Identificador de documento legajo');
+            $table->unsignedTinyInteger('rol_id')->comment('Identificador de rol');
+            $table->unsignedTinyInteger('informacion_rol_id')->comment('Identificador de información de rol');
+            
             $table->timestamps();
-            $table->softDeletes();            
+            $table->softDeletes();
+            
+            $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
+            $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->onUpdate('cascade');
+            $table->foreign('rol_id')->references('id')->on('roles')->onUpdate('cascade');
+            $table->foreign('informacion_rol_id')->references('id')->on('informacion_roles')->onUpdate('cascade');
         });
     }
 

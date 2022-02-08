@@ -14,17 +14,20 @@ class CreateInfoAdicionalesTable extends Migration
     public function up()
     {
         Schema::create('info_adicionales', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('ubigeo_id');
-            $table->foreign('ubigeo_id')->references('id')->on('ubigeos')->comment("Ubigeo");
-            $table->string('pais_nacimiento')->comment("pais de nacimiento");
-            $table->string('fecha_nacimiento')->comment("fecha de nacimiento");
-            $table->string('pais_domicilio')->comment("pais domicilio");
-            $table->string('direccion_domicilio')->comment("direccion domicilio");
-            $table->string('referencia_domicilio')->comment("referencia domicilio");
-            $table->string('referencia_ubicacion')->comment("referecia ubicacion");
+            $table->tinyIncrements('id')->comment('Identificador de informacion adicional del personal');
+            $table->unsignedTinyInteger('ubigeo_id')->comment('Identificador del ubigeo');
+
+            $table->string('pais_nacimiento')->nullable()->comment("Pais de nacimiento");
+            $table->string('fecha_nacimiento')->nullable()->comment("fecha de nacimiento");
+            $table->string('pais_domicilio')->nullable()->comment("pais domicilio actual");
+            $table->string('direccion_domicilio')->nullable()->comment("direccion domicilio actual");
+            $table->string('referencia_domicilio')->nullable()->comment("referencia domicilio actual");
+            $table->string('referencia_ubicacion')->nullable()->comment("referecia ubicacion dni");
+
             $table->timestamps();
             $table->softDeletes();            
+            
+            $table->foreign('ubigeo_id')->references('id')->on('ubigeos');
         });
     }
 

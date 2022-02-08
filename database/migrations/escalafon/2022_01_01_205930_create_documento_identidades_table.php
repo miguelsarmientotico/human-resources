@@ -14,16 +14,18 @@ class CreateDocumentoIdentidadesTable extends Migration
     public function up()
     {
         Schema::create('documento_identidades', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('tipo_documento_id');
-            $table->foreign('tipo_documento_id')->references('id')->on('tipo_documentos')->comment("id tipo documento");
-            $table->string('numero_documento')->comment("nombre del archivo");
-            $table->string('servicio_militar')->comment("nombre del archivo");
-            $table->string('arma_militar')->comment("nombre del archivo");
-            $table->string('clase_militar')->comment("nombre del archivo");
-            $table->string('grado_militar')->comment("nombre del archivo");
+            $table->tinyIncrements('id')->comment('Identificador de documento');
+            $table->unsignedTinyInteger('tipo_documento_id')->comment("Identificador de tipo documento");
+            $table->string('numero_documento')->comment("numero del documento");
+            $table->string('servicio_militar')->nullable()->comment("hizo servicio militar");
+            $table->string('arma_militar')->nullable()->comment("arma donde pertenecio");
+            $table->string('clase_militar')->nullable()->comment("clase militar");
+            $table->string('grado_militar')->nullable()->comment("grado militar");
+
             $table->timestamps();
             $table->softDeletes();            
+
+            $table->foreign('tipo_documento_id')->references('id')->on('tipo_documentos')->onUpdate('cascade');
         });
     }
 

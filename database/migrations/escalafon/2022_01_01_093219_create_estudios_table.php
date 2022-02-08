@@ -14,14 +14,17 @@ class CreateEstudiosTable extends Migration
     public function up()
     {
         Schema::create('estudios', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('grado_id');
-            $table->foreign('grado_id')->references('id')->on('grados')->comment("Descipcion del tipo Institucion");
-            $table->unsignedBigInteger('institucion_id');
-            $table->foreign('institucion_id')->references('id')->on('instituciones')->comment("Descipcion del tipo Institucion");
+            $table->tinyIncrements('id')->comment('Identificador de registro de estudios');
+            $table>unsignedTinyInteger('grado_id')->comment('Identificador de id de grado');
+            $table->string('escuela_grado', 100)->comment("Descripcion de la escuela del grado obtenido");
+            $table>unsignedTinyInteger('institucion_id')->comment('Identificador de id de institucion');
             $table->date('fecha_obtencion')->comment("Fecha de la Obtencion del Grado de Estudios");
+            
             $table->timestamps();
-            $table->softDeletes();            
+            $table->softDeletes();
+            
+            $table->foreign('grado_id')->references('id')->on('grados')->onUpdate('cascade');
+            $table->foreign('institucion_id')->references('id')->on('instituciones')->onUpdate('cascade');
         });
     }
 

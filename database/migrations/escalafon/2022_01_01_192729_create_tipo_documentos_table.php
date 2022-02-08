@@ -14,8 +14,9 @@ class CreateTipoDocumentosTable extends Migration
     public function up()
     {
         Schema::create('tipo_documentos', function (Blueprint $table) {
-            $table->id();
-            $table->string('descripcion')->comment("descripcion del tipo documentos");
+            $table->tinyIncrements('id')->comment('Identificador de tipo documento');
+            $table->string('descripcion')->comment("descripcion de tipo documento");
+        
             $table->timestamps();
             $table->softDeletes();            
         });

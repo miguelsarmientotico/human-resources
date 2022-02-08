@@ -14,13 +14,17 @@ class CreateDocumentoLegajosTable extends Migration
     public function up()
     {
         Schema::create('documento_legajos', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('archivo_id');
-            $table->foreign('archivo_id')->references('id')->on('archivos')->comment("Descipcion del tipo Institucion");
-            $table->unsignedBigInteger('tipo_documento_legajo_id');
-            $table->foreign('tipo_documento_legajo_id')->references('id')->on('tipo_documento_legajos')->comment("Descipcion del tipo Institucion");
+            $table->tinyIncrements('id')->comment('Identificador de documentos del legajo');
+            $table->unsignedTinyInteger('archivo_id')->comment('Identificador de archivo del legajo');
+            $table->unsignedTinyInteger('tipo_documento_legajo_id')->comment('Identificador de tipos documentos del legajo');
+
             $table->timestamps();
-            $table->softDeletes();            
+            $table->softDeletes();          
+            
+            $table->foreign('archivo_id')->references('id')->on('archivos');
+            $table->foreign('tipo_documento_legajo_id')->references('id')->on('tipo_documento_legajos');
+
+
         });
     }
 
