@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Historiales extends Model
+class Historial extends Model
 {
     use HasFactory;
     use SoftDeletes;
@@ -20,4 +20,9 @@ class Historiales extends Model
         'fecha_inicio',
         'fecha_fin',
     ];
+
+    public function tipo_periodo(){
+        return $this->belongsTo(TipoPeriodo::class, 'tipo_periodo_id', 'id');
+    }
+
 }

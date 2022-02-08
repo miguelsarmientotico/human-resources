@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\TipoPeriodos;
+use App\Models\TipoPeriodo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class TipoPeriodosController extends Controller
+class TipoPeriodoController extends Controller
 {
     //
   public function index(Request $request)
