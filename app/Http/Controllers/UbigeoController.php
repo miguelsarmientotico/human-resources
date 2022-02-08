@@ -64,7 +64,7 @@ class UbigeoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.ubigeo.index')->with($result);
+    return redirect()->route('general.ubigeos.index')->with($result);
   }
 
   public function update(Request $request, Ubigeo $ubigeo)
@@ -89,7 +89,7 @@ class UbigeoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.ubigeo.index')->with($result);
+    return redirect()->route('general.ubigeos.index')->with($result);
   }
 
   public function destroy(Ubigeo $ubigeo){
