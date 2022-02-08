@@ -15,7 +15,7 @@ class InstitucionController extends Controller
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = Institucion::where('tipo_instituciones_id', 'like', '%' . $request->filter . '%')
+    $query = Institucion::where('tipo_institucion_id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -45,13 +45,13 @@ class InstitucionController extends Controller
   {
     $input = $request->validate([
       'descripcion' => 'required',
-      'tipo_instituciones_id' => 'required',
+      'tipo_institucion_id' => 'required',
       'ubigeo_id' => 'required',
     ]);
 
     $institucion = new Institucion;
     $institucion->descripcion = $request->descripcion;
-    $institucion->tipo_instituciones_id = $request->tipo_instituciones_id;
+    $institucion->tipo_institucion_id = $request->tipo_institucion_id;
     $institucion->ubigeo_id = $request->ubigeo_id;
 
     if ($institucion->save()) {
@@ -67,12 +67,12 @@ class InstitucionController extends Controller
   {
     $input = $request->validate([
       'descripcion' => 'required',
-      'tipo_instituciones_id' => 'required',
+      'tipo_institucion_id' => 'required',
       'ubigeo_id' => 'required',
     ]);
 
     $institucion->descripcion = $request->descripcion;
-    $institucion->tipo_instituciones_id = $request->tipo_instituciones_id;
+    $institucion->tipo_institucion_id = $request->tipo_institucion_id;
     $institucion->ubigeo_id = $request->ubigeo_id;
 
     if ($institucion->update()) {

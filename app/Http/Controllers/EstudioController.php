@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class EstudioController extends Controller
 {
-    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
@@ -46,12 +45,14 @@ class EstudioController extends Controller
   {
     $input = $request->validate([
       'grado_id' => 'required',
+      'descripcion_grado' => 'required',
       'institucion_id' => 'required',
       'fecha_obtencion' => 'required',
     ]);
 
     $estudio = new Estudio;
     $estudio->grado_id = $request->grado_id;
+    $estudio->descripcion_grado = $request->descripcion_grado;
     $estudio->institucion_id = $request->institucion_id;
     $estudio->fecha_obtencion = $request->fecha_obtencion;
 
@@ -68,11 +69,13 @@ class EstudioController extends Controller
   {
     $input = $request->validate([
       'grado_id' => 'required',
+      'descripcion_grado' => 'required',
       'institucion_id' => 'required',
       'fecha_obtencion' => 'required',
     ]);
 
     $estudio->grado_id = $request->grado_id;
+    $estudio->descripcion_grado = $request->descripcion_grado;
     $estudio->institucion_id = $request->institucion_id;
     $estudio->fecha_obtencion = $request->fecha_obtencion;
 

@@ -16,7 +16,7 @@ class PersonaController extends Controller
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = Persona::where('email', 'like', '%' . $request->filter . '%')
+    $query = Persona::where('apellido_paterno', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -47,9 +47,9 @@ class PersonaController extends Controller
     $input = $request->validate([
       'documento_identidad_id' => 'required',
       'nombres' => 'required',
-      'apellido_paternidad' => 'required',
-      'apellido_maternidad' => 'required',
-      'info_adicionales_id' => 'required',
+      'apellido_paterno' => 'required',
+      'apellido_materno' => 'required',
+      'info_direccion_id' => 'required',
       'nacionalidad' => 'required',
       'sexo' => 'required',
       'edad' => 'required',
@@ -59,14 +59,15 @@ class PersonaController extends Controller
       'celular' => 'required',
       'estado_civil' => 'required',
       'grupo_sanguineo' => 'required',
+      'fecha_nacimiento' => 'required',
     ]);
 
     $persona = new Persona;
     $persona->documento_identidad_id = $request->documento_identidad_id;
     $persona->nombres = $request->nombres;
-    $persona->apellido_paternidad = $request->apellido_paternidad;
-    $persona->apellido_maternidad = $request->apellido_maternidad;
-    $persona->info_adicionales_id = $request->info_adicionales_id;
+    $persona->apellido_paterno = $request->apellido_paterno;
+    $persona->apellido_materno = $request->apellido_materno;
+    $persona->info_direccion_id = $request->info_direccion_id;
     $persona->nacionalidad = $request->nacionalidad;
     $persona->sexo = $request->sexo;
     $persona->edad = $request->edad;
@@ -76,6 +77,7 @@ class PersonaController extends Controller
     $persona->celular = $request->celular;
     $persona->estado_civil = $request->estado_civil;
     $persona->grupo_sanguineo = $request->grupo_sanguineo;
+    $persona->fecha_nacimiento = $request->fecha_nacimiento;
 
     if ($persona->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -91,9 +93,9 @@ class PersonaController extends Controller
     $input = $request->validate([
       'documento_identidad_id' => 'required',
       'nombres' => 'required',
-      'apellido_paternidad' => 'required',
-      'apellido_maternidad' => 'required',
-      'info_adicionales_id' => 'required',
+      'apellido_paterno' => 'required',
+      'apellido_materno' => 'required',
+      'info_direccion_id' => 'required',
       'nacionalidad' => 'required',
       'sexo' => 'required',
       'edad' => 'required',
@@ -103,13 +105,14 @@ class PersonaController extends Controller
       'celular' => 'required',
       'estado_civil' => 'required',
       'grupo_sanguineo' => 'required',
+      'fecha_nacimiento' => 'required',
     ]);
 
     $persona->documento_identidad_id = $request->documento_identidad_id;
     $persona->nombres = $request->nombres;
-    $persona->apellido_paternidad = $request->apellido_paternidad;
-    $persona->apellido_maternidad = $request->apellido_maternidad;
-    $persona->info_adicionales_id = $request->info_adicionales_id;
+    $persona->apellido_paterno = $request->apellido_paterno;
+    $persona->apellido_materno = $request->apellido_materno;
+    $persona->info_direccion_id = $request->info_direccion_id;
     $persona->nacionalidad = $request->nacionalidad;
     $persona->sexo = $request->sexo;
     $persona->edad = $request->edad;
@@ -119,6 +122,7 @@ class PersonaController extends Controller
     $persona->celular = $request->celular;
     $persona->estado_civil = $request->estado_civil;
     $persona->grupo_sanguineo = $request->grupo_sanguineo;
+    $persona->fecha_nacimiento = $request->fecha_nacimiento;
 
     if ($persona->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

@@ -45,13 +45,21 @@ class DocumentoIdentidadController extends Controller
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'tipo_documento_id' => 'required',
+      'numero_documento' => 'required',
+      'servicio_militar' => 'required',
+      'arma_militar' => 'required',
+      'clase_militar' => 'required',
+      'grado_militar' => 'required',
     ]);
 
     $documento_identidad = new DocumentoIdentidad;
-    $documento_identidad->username = $request->username;
-    $documento_identidad->email = $request->email;
+    $documento_identidad->tipo_documento_id = $request->tipo_documento_id;
+    $documento_identidad->numero_documento = $request->numero_documento;
+    $documento_identidad->servicio_militar = $request->servicio_militar;
+    $documento_identidad->arma_militar = $request->arma_militar;
+    $documento_identidad->clase_militar = $request->clase_militar;
+    $documento_identidad->grado_militar = $request->grado_militar;
 
     if ($documento_identidad->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];

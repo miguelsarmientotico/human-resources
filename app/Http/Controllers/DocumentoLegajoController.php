@@ -16,7 +16,7 @@ class DocumentoLegajoController extends Controller
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = DocumentoLegajos::where('email', 'like', '%' . $request->filter . '%')
+    $query = DocumentoLegajo::where('email', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +32,57 @@ class DocumentoLegajoController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(DocumentoLegajos $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(DocumentoLegajo $documento_legajo){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('documento_legajo'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $documento_legajo = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('documento_legajo'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'archivo_id' => 'required',
+      'tipo_documento_legajo_id' => 'required',
     ]);
 
-    $usuarios = new DocumentoLegajos;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $documento_legajo = new DocumentoLegajo;
+    $documento_legajo->archivo_id = $request->archivo_id;
+    $documento_legajo->tipo_documento_legajo_id = $request->tipo_documento_legajo_id;
 
-    if ($usuarios->save()) {
+    if ($documento_legajo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.documento_legajo.index')->with($result);
   }
 
-  public function update(Request $request, DocumentoLegajos $usuarios)
+  public function update(Request $request, DocumentoLegajo $documento_legajo)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'archivo_id' => 'required',
+      'tipo_documento_legajo_id' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $documento_legajo->archivo_id = $request->archivo_id;
+    $documento_legajo->tipo_documento_legajo_id = $request->tipo_documento_legajo_id;
 
-    if ($usuarios->update()) {
+    if ($documento_legajo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.documento_legajo.index')->with($result);
   }
 
-  public function destroy(DocumentoLegajos $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(DocumentoLegajo $documento_legajo){
+    if ($documento_legajo->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +94,13 @@ class DocumentoLegajoController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = DocumentoLegajos::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $documento_legajo = DocumentoLegajo::withTrashed()->findOrFail($id);
+      $documento_legajo->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('DocumentoLegajoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

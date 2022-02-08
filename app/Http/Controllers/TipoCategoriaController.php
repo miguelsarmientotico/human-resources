@@ -3,20 +3,19 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\HistorialCambios;
+use App\Models\TipoCategoria;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
-class HistorialCambiosController extends Controller
+class TipoCategoriaController extends Controller
 {
-    //
   public function index(Request $request)
   {
     if(!$request->has('page')){
       return Inertia::render('Admin/UsuariosSistema/Listar');
     }
 
-    $query = Usuarios::where('email', 'like', '%' . $request->filter . '%')
+    $query = TipoCategoria::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,57 +31,53 @@ class HistorialCambiosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Usuarios $usuarios){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('usuarios'));
+  public function show(TipoCategoria $tipo_categoria){
+    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_categoria'));
   }
 
   public function create()
   {
-    $usuarios = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('usuarios'));
+    $tipo_categoria = null;
+    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_categoria'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios = new Usuarios;
-    $usuarios->username = $request->username;
-    $usuarios->email = $request->email;
+    $tipo_categoria = new TipoCategoria;
+    $tipo_categoria->descripcion = $request->descripcion;
 
-    if ($usuarios->save()) {
+    if ($tipo_categoria->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.tipo_categoria.index')->with($result);
   }
 
-  public function update(Request $request, Usuarios $usuarios)
+  public function update(Request $request, TipoCategoria $tipo_categoria)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $usuarios->username = $request->usuarios;
-    $usuarios->email = $request->email;
+    $tipo_categoria->descripcion = $request->descripcion;
 
-    if ($usuarios->update()) {
+    if ($tipo_categoria->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('admin.usuarios.index')->with($result);
+    return redirect()->route('admin.tipo_categoria.index')->with($result);
   }
 
-  public function destroy(Usuarios $usuarios){
-    if ($usuarios->delete()) {
+  public function destroy(TipoCategoria $tipo_categoria){
+    if ($tipo_categoria->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,13 +89,13 @@ class HistorialCambiosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $usuarios = Usuarios::withTrashed()->findOrFail($id);
-      $usuarios->restore();
+      $tipo_categoria = TipoCategoria::withTrashed()->findOrFail($id);
+      $tipo_categoria->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('UsuariosController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      \Log::warning('TipoCategoriaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

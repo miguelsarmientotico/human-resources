@@ -45,18 +45,16 @@ class ArchivoController extends Controller
   {
     $input = $request->validate([
       'nombre' => 'required',
-      'descripcion' => 'required',
-      'tipo_documento_archivo_id' => 'required',
-      'mime_id' => 'required',
-      'enlace' => 'required',
+      'mime' => 'required',
+      'path' => 'required',
+      'ext' => 'required',
     ]);
 
     $archivo = new Archivo;
     $archivo->nombre = $request->nombre;
-    $archivo->descripcion = $request->descripcion;
-    $archivo->tipo_documento_archivo_id = $request->tipo_documento_archivo_id;
-    $archivo->mime_id = $request->mime_id;
-    $archivo->enlace = $request->enlace;
+    $archivo->mime = $request->mime;
+    $archivo->path = $request->path;
+    $archivo->ext = $request->ext;
 
     if ($archivo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -71,17 +69,15 @@ class ArchivoController extends Controller
   {
     $input = $request->validate([
       'nombre' => 'required',
-      'descripcion' => 'required',
-      'tipo_documento_archivo_id' => 'required',
-      'mime_id' => 'required',
-      'enlace' => 'required',
+      'mime' => 'required',
+      'path' => 'required',
+      'ext' => 'required',
     ]);
 
     $archivo->nombre = $request->nombre;
-    $archivo->descripcion = $request->descripcion;
-    $archivo->tipo_documento_archivo_id = $request->tipo_documento_archivo_id;
-    $archivo->mime_id = $request->mime_id;
-    $archivo->enlace = $request->enlace;
+    $archivo->mime = $request->mime;
+    $archivo->path = $request->path;
+    $archivo->ext = $request->ext;
 
     if ($archivo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

@@ -63,12 +63,10 @@ class GradoController extends Controller
   public function update(Request $request, Grado $grados)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $grados->username = $request->grados;
-    $grados->email = $request->email;
+    $grados->descripcion = $request->descripcion;
 
     if ($grados->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

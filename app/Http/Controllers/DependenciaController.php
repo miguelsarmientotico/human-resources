@@ -47,12 +47,12 @@ class DependenciaController extends Controller
 
     $input = $request->validate([
       'nombre' => 'required',
-      'dependencia_parent_id' => 'required',
+      'parent_id' => 'required',
     ]);
 
     $dependencias = new Dependencia;
     $dependencias->nombre = $request->nombre;
-    $dependencias->dependencia_parent_id = $request->dependencia_parent_id;
+    $dependencias->parent_id = $request->parent_id;
 
     if ($dependencias->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -66,12 +66,12 @@ class DependenciaController extends Controller
   public function update(Request $request, Dependencia $dependencias)
   {
     $input = $request->validate([
-      'username' => 'required',
-      'email' => 'required',
+      'nombre' => 'required',
+      'parent_id' => 'required',
     ]);
 
     $dependencias->nombre = $request->nombre;
-    $dependencias->dependencia_parent_id = $request->dependencia_parent_id;
+    $dependencias->parent_id = $request->parent_id;
 
     if ($dependencias->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

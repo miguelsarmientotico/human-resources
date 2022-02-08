@@ -45,13 +45,13 @@ class RolController extends Controller
   public function store(Request $request)
   {
     $input = $request->validate([
-      'nombre_rol' => 'required',
-      'descripcion_rol' => 'required',
+      'nombre' => 'required',
+      'descripcion' => 'required',
     ]);
 
     $rol = new Rol;
-    $rol->nombre_rol = $request->nombre_rol;
-    $rol->descripcion_rol = $request->descripcion_rol;
+    $rol->nombre = $request->nombre;
+    $rol->descripcion = $request->descripcion;
 
     if ($rol->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -65,12 +65,12 @@ class RolController extends Controller
   public function update(Request $request, Rol $rol)
   {
     $input = $request->validate([
-      'nombre_rol' => 'required',
-      'descripcion_rol' => 'required',
+      'nombre' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $rol->nombre_rol = $request->nombre_rol;
-    $rol->descripcion_rol = $request->descripcion_rol;
+    $rol->nombre = $request->nombre;
+    $rol->descripcion = $request->descripcion;
 
     if ($rol->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

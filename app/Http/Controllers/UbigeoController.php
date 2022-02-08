@@ -48,6 +48,7 @@ class UbigeoController extends Controller
       'departamento' => 'required',
       'provincia' => 'required',
       'distrito' => 'required',
+      'parent_id' => 'required',
     ]);
 
     $ubigeo = new Ubigeo;
@@ -55,6 +56,7 @@ class UbigeoController extends Controller
     $ubigeo->departamento = $request->departamento;
     $ubigeo->provincia = $request->provincia;
     $ubigeo->distrito = $request->distrito;
+    $ubigeo->parent_id = $request->parent_id;
 
     if ($ubigeo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -72,12 +74,14 @@ class UbigeoController extends Controller
       'departamento' => 'required',
       'provincia' => 'required',
       'distrito' => 'required',
+      'parent_id' => 'required',
     ]);
 
     $ubigeo->codigo = $request->codigo;
     $ubigeo->departamento = $request->departamento;
     $ubigeo->provincia = $request->provincia;
     $ubigeo->distrito = $request->distrito;
+    $ubigeo->parent_id = $request->parent_id;
 
     if ($ubigeo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
