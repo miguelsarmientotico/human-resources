@@ -74,6 +74,7 @@
                             <b-form-select 
                               v-model="legajoForm.sexo" 
                               :options="optionsSexo" 
+                              :readonly="accion == 'Mostrar'"
                               class="mt-0">
                             </b-form-select>
                             <div v-if="$page.props.errors.sexo" class="text-danger">
@@ -160,6 +161,7 @@
                             <b-form-select 
                               v-model="legajoForm.estado_civil" 
                               :options="optionEstadoCivil" 
+                              :readonly="accion == 'Mostrar'"
                               class="mt-0">
                             </b-form-select>
                             <div v-if="$page.props.errors.estado_civil" class="text-danger">
@@ -172,6 +174,7 @@
                             <b-form-select 
                               v-model="legajoForm.grupo_sanguineo" 
                               :options="optionGrupoSanguineo" 
+                              :readonly="accion == 'Mostrar'"
                               class="mt-0">
                             </b-form-select>
                             <div v-if="$page.props.errors.grupo_sanguineo" class="text-danger">
@@ -183,11 +186,12 @@
                     <b-row>
                       <b-col>
                         <!-- EL PIKER -->
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha nacimiento:" label-for="input-2">
+                        <b-form-group id="input-group-14" label="Fecha nacimiento:" label-for="input-2">
                           <b-form-datepicker
                             id="example-datepicker"
                             v-model="legajoForm.fecha_nacimiento"
-                            locale="es"
+                            :readonly="accion == 'Mostrar'"
+                            locale="es-ES"
                           ></b-form-datepicker> 
                         </b-form-group>
                         
@@ -197,6 +201,7 @@
                             <b-form-select 
                               v-model="legajoForm.tipo_documento" 
                               :options="optionsDocumentoI" 
+                              :readonly="accion == 'Mostrar'"
                               class="mt-0">
                             </b-form-select>
                             <div v-if="$page.props.errors.tipo_documento" class="text-danger">
@@ -688,10 +693,10 @@ export default {
           { value: 'AB+', text: 'AB+' },
       ],
       optionsDocumentoI: [        
-        { value: 'D.N.I.', text: 'D.N.I.' },
-        { value: 'L.M.', text: 'L.M.' },
-        { value: 'C.E.', text: 'C.E.' },
-        { value: 'PASAPORTE', text: 'PASAPORTE' },
+        { value: '1', text: 'D.N.I.' },
+        { value: '2', text: 'L.M.' },
+        { value: '3', text: 'C.E.' },
+        { value: '4', text: 'PASAPORTE' },
       ],
       optionPais:[
         { value: 'PERÚ', text: 'PERÚ' },
@@ -749,21 +754,10 @@ export default {
     };
   },
   created() {
-    
     if (!this.legajo || !this.legajo.id) {
       this.accion = "Crear";
     } else {
       this.legajoForm = {
-        // id: 1,
-        // codigo: this.legajo.codigo,
-        // estado: this.legajo.estado,
-        // vinculo_laboral: this.legajo.vinculo_laboral,
-        // duracion_semanal_actividades: this.legajo.duracion_semanal_actividades,
-        // categoria: this.legajo.categoria,
-        // observacion: this.legajo.observacion,
-        // cargo_laboral_id: 1,
-        // estudio_id: 1,
-        // historial_id: 1,
         nombres: this.legajo.nombres,
         apellido_paterno: this.legajo.apellido_paterno,
         apellido_materno: this.legajo.apellido_materno,
@@ -779,29 +773,6 @@ export default {
         tipo_documento: this.legajo.tipo_documento,
         numero_documento: this.legajo.numero_documento,
         fecha_nacimiento: this.legajo.fecha_nacimiento,
-//      CONYUGUE
-        // nombresC: this.legajo.nombresC,
-        // apellido_paternoC: this.legajo.apellido_paternoC,
-        // apellido_maternoC: this.legajo.apellido_maternoC,
-        // nacionalidadC: this.legajo.nacionalidadC,
-        // sexoC: this.legajo.sexoC,
-        // edadC: this.legajo.edadC,
-        // correo_principalC: this.legajo.correo_principalC,
-        // telefonoC: this.legajo.telefonoC,
-        // celularC: this.legajo.celularC,
-        // codigo: this.legajo.codigo,
-        // primer_nombre: this.legajo.primer_nombre,
-        // segundo_nombre: this.legajo.segundo_nombre,
-        // primer_apellido: this.legajo.primer_apellido,
-        // segundo_apellido: this.legajo.segundo_apellido,
-        // nacionalidad: this.legajo.nacionalidad,
-        // sexo: this.legajo.sexo,
-        // correo_insitucional: this.legajo.correo_insitucional,
-        // correo_personal: this.legajo.correo_personal,
-        // telefono: this.legajo.telefono,        
-        // celular: this.legajo.celular,
-        // estado_civil: this.legajo.estado_civil,
-        // edad: this.legajo.edad,
       };
 
       this.accion = "Mostrar";
@@ -812,8 +783,6 @@ export default {
       this.$inertia.post(route("escalafon.legajos.store"), this.legajoForm);
     },
     actualizar() {
-      // debugger;
-      // console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     },
     limpiar() {

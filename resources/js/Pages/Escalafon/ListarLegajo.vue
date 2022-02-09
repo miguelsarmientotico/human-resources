@@ -78,19 +78,19 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
-          <template v-slot:cell(condicion)="row">
+          <!-- <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
-          </template>
+          </template> -->
           <template v-slot:cell(acciones)="row">
-            <inertia-link
+            <!-- <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
               :href="route('escalafon.legajos.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
-            </inertia-link>
-            <b-button
+            </inertia-link> -->
+            <!-- <b-button
               v-if="!row.item.deleted_at"
               variant="danger"
               size="sm"
@@ -107,7 +107,7 @@
               @click="restaurar(row.item)"
             >
               <b-icon icon="check"></b-icon>
-            </b-button>
+            </b-button> -->
             <b-button
                 size="sm"
                 @click="row.toggleDetails"
@@ -157,13 +157,13 @@ export default {
           class: "text-center",
         },
         {
-          key: "codigo",
+          key: "nombres",
           label: "CODIGO",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "estado",
+          key: "apellido_paterno",
           label: "ESTADO",
           class: "text-center",
           sortable: true,
@@ -175,24 +175,24 @@ export default {
         //   sortable: true,
         // },
         {
-          key: "duracion_semanal_actividades",
+          key: "apellido_materno",
           label: "HRS. X SEM.",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "categoria",
+          key: "nacionalidad",
           label: "CATEGORÍA",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "observacion",
+          key: "sexo",
           label: "OBSERVACIÓN",
           class: "text-center",
           sortable: true,
         },
-        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
+        // { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
