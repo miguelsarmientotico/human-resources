@@ -12,7 +12,7 @@ class TipoDocumentoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/TipoDocumentos/Listar');
     }
 
     $query = TipoDocumento::where('descripcion', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class TipoDocumentoController extends Controller
   }  
 
   public function show(TipoDocumento $tipo_documento){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_documento'));
+    return Inertia::render('Escalafon/TipoDocumentos/NuevoMostrar', compact('tipo_documento'));
   }
 
   public function create()
   {
     $tipo_documento = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_documento'));
+    return Inertia::render('Escalafon/TipoDocumentos/NuevoMostrar', compact('tipo_documento'));
   }
 
   public function store(Request $request)
@@ -56,7 +56,7 @@ class TipoDocumentoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipo_documentos.index')->with($result);
+    return redirect()->route('escalafon.tipo_documentos.index')->with($result);
   }
 
   public function update(Request $request, TipoDocumento $tipo_documento)
@@ -73,7 +73,7 @@ class TipoDocumentoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipo_documentos.index')->with($result);
+    return redirect()->route('escalafon.tipo_documentos.index')->with($result);
   }
 
   public function destroy(TipoDocumento $tipo_documento){

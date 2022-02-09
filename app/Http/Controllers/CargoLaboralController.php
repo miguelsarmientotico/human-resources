@@ -12,7 +12,7 @@ class CargoLaboralController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/CargoLaboral/Listar');
+      return Inertia::render('Escalafon/CargoLaborales/Listar');
     }
 
     $query = CargoLaboral::where('nombre', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class CargoLaboralController extends Controller
   }  
 
   public function show(CargoLaboral $cargolaboral){
-    return Inertia::render('Escalafon/CargoLaboral/Nuevo', compact('cargolaboral'));
+    return Inertia::render('Escalafon/CargoLaborales/NuevoMostrar', compact('cargolaboral'));
   }
 
   public function create()
   {
     $cargolaboral = null;
-    return Inertia::render('Escalafon/CargoLaboral/NuevoCargoLaboral', compact('cargolaboral'));
+    return Inertia::render('Escalafon/CargoLaborales/NuevoMostrar', compact('cargolaboral'));
   }
 
   public function store(Request $request)
@@ -58,7 +58,7 @@ class CargoLaboralController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el cargo laboral'];
     }
 
-    return redirect()->route('general.cargo_laborales.index')->with($result);
+    return redirect()->route('escalafon.cargo_laborales.index')->with($result);
   }
 
   public function update(Request $request, CargoLaboral $cargolaboral)
@@ -77,7 +77,7 @@ class CargoLaboralController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.cargo_laborales.index')->with($result);
+    return redirect()->route('escalafon.cargo_laborales.index')->with($result);
   }
 
   public function destroy(CargoLaboral $cargolaboral){

@@ -12,7 +12,7 @@ class InstitucionController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/Instituciones/Listar');
     }
 
     $query = Institucion::where('tipo_institucion_id', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class InstitucionController extends Controller
   }  
 
   public function show(Institucion $institucion){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('institucion'));
+    return Inertia::render('Escalafon/Instituciones/Listar', compact('institucion'));
   }
 
   public function create()
   {
     $institucion = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('institucion'));
+    return Inertia::render('Escalafon/Instituciones/NuevoMostrar', compact('institucion'));
   }
 
   public function store(Request $request)
@@ -60,7 +60,7 @@ class InstitucionController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.instituciones.index')->with($result);
+    return redirect()->route('escalafon.instituciones.index')->with($result);
   }
 
   public function update(Request $request, Institucion $institucion)
@@ -81,7 +81,7 @@ class InstitucionController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.instituciones.index')->with($result);
+    return redirect()->route('escalafon.instituciones.index')->with($result);
   }
 
   public function destroy(Institucion $institucion){

@@ -13,7 +13,7 @@ class PersonalRegistroController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/PersonalRegistros/Listar');
     }
 
     $query = PersonalRegistro::where('persona_id', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class PersonalRegistroController extends Controller
   }  
 
   public function show(PersonalRegistro $personal_registro){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('personal_registro'));
+    return Inertia::render('Escalafon/PersonalRegistros/NuevoMostrar', compact('personal_registro'));
   }
 
   public function create()
   {
     $personal_registro = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('personal_registro'));
+    return Inertia::render('Escalafon/PersonalRegistros/NuevoMostrar', compact('personal_registro'));
   }
 
   public function store(Request $request)
@@ -65,7 +65,7 @@ class PersonalRegistroController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.personal_registros.index')->with($result);
+    return redirect()->route('escalafon.personal_registros.index')->with($result);
   }
 
   public function update(Request $request, PersonalRegistro $personal_registro)
@@ -90,7 +90,7 @@ class PersonalRegistroController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.personal_registros.index')->with($result);
+    return redirect()->route('escalafon.personal_registros.index')->with($result);
   }
 
   public function destroy(PersonalRegistro $personal_registro){

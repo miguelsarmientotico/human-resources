@@ -13,7 +13,7 @@ class DocumentoIdentidadController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/DocumentoIdentidades/Listar');
     }
 
     $query = DocumentoIdentidad::where('numero_documento', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class DocumentoIdentidadController extends Controller
   }  
 
   public function show(DocumentoIdentidad $documento_identidad){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('documento_identidad'));
+    return Inertia::render('Escalafon/DocumentoIdentidades/NuevoMostrar', compact('documento_identidad'));
   }
 
   public function create()
   {
     $documento_identidad = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('documento_identidad'));
+    return Inertia::render('Escalafon/DocumentoIdentidades/NuevoMostrar', compact('documento_identidad'));
   }
 
   public function store(Request $request)

@@ -13,7 +13,7 @@ class InfoIdiomaController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/InfoIdiomas/Listar');
     }
 
     $query = InfoIdioma::where('es_principal', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class InfoIdiomaController extends Controller
   }  
 
   public function show(InfoIdioma $info_idioma){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('info_idioma'));
+    return Inertia::render('Escalafon/InfoIdiomas/NuevoMostrar', compact('info_idioma'));
   }
 
   public function create()
   {
     $info_idioma = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('info_idioma'));
+    return Inertia::render('Escalafon/InfoIdiomas/NuevoMostrar', compact('info_idioma'));
   }
 
   public function store(Request $request)
@@ -63,7 +63,7 @@ class InfoIdiomaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.info_idiomas.index')->with($result);
+    return redirect()->route('escalafon.info_idiomas.index')->with($result);
   }
 
   public function update(Request $request, InfoIdioma $info_idioma)
@@ -86,7 +86,7 @@ class InfoIdiomaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.info_idiomas.index')->with($result);
+    return redirect()->route('escalafon.info_idiomas.index')->with($result);
   }
 
   public function destroy(InfoIdioma $info_idioma){

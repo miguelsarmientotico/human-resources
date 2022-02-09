@@ -13,7 +13,7 @@ class InfoDireccionController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/InfoDirecciones/Listar');
     }
 
     $query = InfoDireccion::where('fecha_nacimiento', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class InfoDireccionController extends Controller
   }  
 
   public function show(InfoDireccion $info_direccion){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('info_direccion'));
+    return Inertia::render('Escalafon/InfoDirecciones/NuevoMostrar', compact('info_direccion'));
   }
 
   public function create()
   {
     $info_direccion = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('info_direccion'));
+    return Inertia::render('Escalafon/InfoDirecciones/NuevoMostrar', compact('info_direccion'));
   }
 
   public function store(Request $request)
@@ -63,7 +63,7 @@ class InfoDireccionController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.info_direcciones.index')->with($result);
+    return redirect()->route('escalafon.info_direcciones.index')->with($result);
   }
 
   public function update(Request $request, InfoDireccion $info_direccion)
@@ -86,7 +86,7 @@ class InfoDireccionController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.info_direcciones.index')->with($result);
+    return redirect()->route('escalafon.info_direcciones.index')->with($result);
   }
 
   public function destroy(InfoDireccion $info_direccion){

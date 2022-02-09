@@ -13,7 +13,7 @@ class PersonaController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/Personas/Listar');
     }
 
     $query = Persona::where('apellido_paterno', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class PersonaController extends Controller
   }  
 
   public function show(Persona $persona){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('persona'));
+    return Inertia::render('Escalafon/Personas/NuevoMostrar', compact('persona'));
   }
 
   public function create()
   {
     $persona = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('persona'));
+    return Inertia::render('Escalafon/Personas/NuevoMostrar', compact('persona'));
   }
 
   public function store(Request $request)
@@ -85,7 +85,7 @@ class PersonaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.personas.index')->with($result);
+    return redirect()->route('escalafon.personas.index')->with($result);
   }
 
   public function update(Request $request, Persona $persona)
@@ -130,7 +130,7 @@ class PersonaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.personas.index')->with($result);
+    return redirect()->route('escalafon.personas.index')->with($result);
   }
 
   public function destroy(Persona $persona){

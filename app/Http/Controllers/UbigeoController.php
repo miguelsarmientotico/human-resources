@@ -12,7 +12,7 @@ class UbigeoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/Ubigeo/Listar');
+      return Inertia::render('Escalafon/Ubigeos/Listar');
     }
 
     $query = Ubigeo::where('departamento', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class UbigeoController extends Controller
   }  
 
   public function show(Ubigeo $ubigeo){
-    return Inertia::render('Admin/General/Ubigeo/Listar', compact('ubigeo'));
+    return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo'));
   }
 
   public function create()
   {
     $ubigeo = null;
-    return Inertia::render('Admin/General/Ubigeo/Nuevo', compact('ubigeo'));
+    return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo'));
   }
 
   public function store(Request $request)
@@ -64,7 +64,7 @@ class UbigeoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.ubigeos.index')->with($result);
+    return redirect()->route('escalafon.ubigeos.index')->with($result);
   }
 
   public function update(Request $request, Ubigeo $ubigeo)
@@ -89,7 +89,7 @@ class UbigeoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.ubigeos.index')->with($result);
+    return redirect()->route('escalafon.ubigeos.index')->with($result);
   }
 
   public function destroy(Ubigeo $ubigeo){

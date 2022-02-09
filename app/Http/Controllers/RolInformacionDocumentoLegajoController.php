@@ -13,7 +13,7 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Listar');
     }
 
     $query = RolInformacionDocumentoLegajo::where('rol_id', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class RolInformacionDocumentoLegajoController extends Controller
   }  
 
   public function show(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('rol_informacion_documento_legajo'));
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrar', compact('rol_informacion_documento_legajo'));
   }
 
   public function create()
   {
     $rol_informacion_documento_legajo = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('rol_informacion_documento_legajo'));
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrar', compact('rol_informacion_documento_legajo'));
   }
 
   public function store(Request $request)
@@ -63,7 +63,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.rol_informacion_documento_legajos.index')->with($result);
+    return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
   public function update(Request $request, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
@@ -86,7 +86,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.rol_informacion_documento_legajos.index')->with($result);
+    return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
   public function destroy(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){

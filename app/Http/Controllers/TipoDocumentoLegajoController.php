@@ -12,7 +12,7 @@ class TipoDocumentoLegajoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/TipoDocumentoLegajo/Listar');
+      return Inertia::render('Escalafon/TipoDocumentoLegajos/Listar');
     }
 
     $query = TipoDocumentoLegajo::where('nombre', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class TipoDocumentoLegajoController extends Controller
   }  
 
   public function show(TipoDocumentoLegajo $tipo_documento_legajo){
-    return Inertia::render('Admin/General/TipoDocumentoLegajo/Nuevo', compact('tipo_documento_legajo'));
+    return Inertia::render('Escalafon/TipoDocumentoLegajos/NuevoMostrar', compact('tipo_documento_legajo'));
   }
 
   public function create()
   {
     $tipo_documento_legajo = null;
-    return Inertia::render('Admin/General/TipoDocumentoLegajo/Nuevo', compact('tipo_documento_legajo'));
+    return Inertia::render('Escalafon/TipoDocumentoLegajos/NuevoMostrar', compact('tipo_documento_legajo'));
   }
 
   public function store(Request $request)
@@ -58,7 +58,7 @@ class TipoDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipo_documento_legajos.index')->with($result);
+    return redirect()->route('escalafon.tipo_documento_legajos.index')->with($result);
   }
 
   public function update(Request $request, TipoDocumentoLegajo $tipo_documento_legajo)
@@ -77,7 +77,7 @@ class TipoDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipo_documento_legajos.index')->with($result);
+    return redirect()->route('escalafon.tipo_documento_legajos.index')->with($result);
   }
 
   public function destroy(TipoDocumentoLegajo $tipo_documento_legajo){

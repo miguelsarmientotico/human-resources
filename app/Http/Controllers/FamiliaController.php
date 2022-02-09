@@ -12,7 +12,7 @@ class FamiliaController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/Familias/Listar');
     }
 
     $query = Familia::where('titular_persona_id', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class FamiliaController extends Controller
   }  
 
   public function show(Familia $familia){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('familia'));
+    return Inertia::render('Escalafon/Familias/NuevoMostrar', compact('familia'));
   }
 
   public function create()
   {
     $familia = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('familia'));
+    return Inertia::render('Escalafon/Familias/NuevoMostrar', compact('familia'));
   }
 
   public function store(Request $request)
@@ -60,7 +60,7 @@ class FamiliaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.familia.index')->with($result);
+    return redirect()->route('escalafon.familias.index')->with($result);
   }
 
   public function update(Request $request, Familia $familia)
@@ -81,7 +81,7 @@ class FamiliaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.familia.index')->with($result);
+    return redirect()->route('escalafon.familias.index')->with($result);
   }
 
   public function destroy(Familia $familia){

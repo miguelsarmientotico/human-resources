@@ -13,7 +13,7 @@ class TipoReconocimientoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/TipoReconocimientos/Listar');
     }
 
     $query = TipoReconocimiento::where('descripcion', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class TipoReconocimientoController extends Controller
   }  
 
   public function show(TipoReconocimiento $tipo_reconocimiento){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_reconocimiento'));
+    return Inertia::render('Escalafon/TipoReconocimientos/NuevoMostrar', compact('tipo_reconocimiento'));
   }
 
   public function create()
   {
     $tipo_reconocimiento = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_reconocimiento'));
+    return Inertia::render('Escalafon/TipoReconocimientos/NuevoMostrar', compact('tipo_reconocimiento'));
   }
 
   public function store(Request $request)
@@ -59,7 +59,7 @@ class TipoReconocimientoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipo_reconocimientos.index')->with($result);
+    return redirect()->route('escalafon.tipo_reconocimientos.index')->with($result);
   }
 
   public function update(Request $request, TipoReconocimiento $tipo_reconocimiento)
@@ -78,7 +78,7 @@ class TipoReconocimientoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipo_reconocimientos.index')->with($result);
+    return redirect()->route('escalafon.tipo_reconocimientos.index')->with($result);
   }
 
   public function destroy(TipoReconocimiento $tipo_reconocimiento){

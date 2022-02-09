@@ -12,7 +12,7 @@ class ArchivoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/Archivo/Listar');
+      return Inertia::render('Escalafon/Archivos/Listar');
     }
 
     $query = Archivo::where('nombre', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class ArchivoController extends Controller
   }  
 
   public function show(Archivo $archivo){
-    return Inertia::render('Escalafon/Archivo/Nuevo', compact('archivo'));
+    return Inertia::render('Escalafon/Archivos/NuevoMostrar', compact('archivo'));
   }
 
   public function create()
   {
     $archivo = null;
-    return Inertia::render('Escalafon/Archivo/NuevoArchivo', compact('archivo'));
+    return Inertia::render('Escalafon/Archivos/NuevoMostrar', compact('archivo'));
   }
 
   public function store(Request $request)
@@ -62,7 +62,7 @@ class ArchivoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.archivos.index')->with($result);
+    return redirect()->route('escalafon.archivos.index')->with($result);
   }
 
   public function update(Request $request, Archivo $archivo)
@@ -85,7 +85,7 @@ class ArchivoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.archivos.index')->with($result);
+    return redirect()->route('escalafon.archivos.index')->with($result);
   }
 
   public function destroy(Archivo $archivo){

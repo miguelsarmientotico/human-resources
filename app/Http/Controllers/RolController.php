@@ -13,10 +13,10 @@ class RolController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/Rol/Listar');
+      return Inertia::render('Escalafon/Roles/Listar');
     }
 
-    $query = Rol::where('nombre_rol', 'like', '%' . $request->filter . '%')
+    $query = Rol::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,14 +32,14 @@ class RolController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Rol $rol){
-    return Inertia::render('Admin/Rol/Listar', compact('rol'));
+  public function show(Rol $role){
+    return Inertia::render('Escalafon/Roles/NuevoMostrar', compact('role'));
   }
 
   public function create()
   {
-    $rol = null;
-    return Inertia::render('Admin/Rol/NuevoMostrar', compact('rol'));
+    $role = null;
+    return Inertia::render('Escalafon/Roles/NuevoMostrar', compact('role'));
   }
 
   public function store(Request $request)
@@ -49,40 +49,40 @@ class RolController extends Controller
       'descripcion' => 'required',
     ]);
 
-    $rol = new Rol;
-    $rol->nombre = $request->nombre;
-    $rol->descripcion = $request->descripcion;
+    $role = new Rol;
+    $role->nombre = $request->nombre;
+    $role->descripcion = $request->descripcion;
 
-    if ($rol->save()) {
+    if ($role->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.roles.index')->with($result);
+    return redirect()->route('escalafon.roles.index')->with($result);
   }
 
-  public function update(Request $request, Rol $rol)
+  public function update(Request $request, Rol $role)
   {
     $input = $request->validate([
       'nombre' => 'required',
       'descripcion' => 'required',
     ]);
 
-    $rol->nombre = $request->nombre;
-    $rol->descripcion = $request->descripcion;
+    $role->nombre = $request->nombre;
+    $role->descripcion = $request->descripcion;
 
-    if ($rol->update()) {
+    if ($role->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.roles.index')->with($result);
+    return redirect()->route('escalafon.roles.index')->with($result);
   }
 
-  public function destroy(Rol $rol){
-    if ($rol->delete()) {
+  public function destroy(Rol $role){
+    if ($role->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,8 +94,8 @@ class RolController extends Controller
   public function restore($id) 
   {                   
     try {
-      $rol = Rol::withTrashed()->findOrFail($id);
-      $rol->restore();
+      $role = Rol::withTrashed()->findOrFail($id);
+      $role->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {

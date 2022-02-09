@@ -13,7 +13,7 @@ class IdiomaController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/Idiomas/Listar');
     }
 
     $query = Idioma::where('descripcion', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class IdiomaController extends Controller
   }  
 
   public function show(Idioma $idioma){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('idioma'));
+    return Inertia::render('Escalafon/Idiomas/NuevoMostrar', compact('idioma'));
   }
 
   public function create()
   {
     $idioma = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('idioma'));
+    return Inertia::render('Escalafon/Idiomas/NuevoMostrar', compact('idioma'));
   }
 
   public function store(Request $request)

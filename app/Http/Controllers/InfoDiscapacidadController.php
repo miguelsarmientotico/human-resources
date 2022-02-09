@@ -13,7 +13,7 @@ class InfoDiscapacidadController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/InfoDiscapacidades/Listar');
     }
 
     $query = InfoDiscapacidad::where('tipo_discapacidad_id', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class InfoDiscapacidadController extends Controller
   }  
 
   public function show(InfoDiscapacidad $info_discapacidad){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('info_discapacidad'));
+    return Inertia::render('Escalafon/InfoDiscapacidades/NuevoMostrar', compact('info_discapacidad'));
   }
 
   public function create()
   {
     $info_discapacidad = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('info_discapacidad'));
+    return Inertia::render('Escalafon/InfoDiscapacidades/NuevoMostrar', compact('info_discapacidad'));
   }
 
   public function store(Request $request)
@@ -57,7 +57,7 @@ class InfoDiscapacidadController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.info_discapacidades.index')->with($result);
+    return redirect()->route('escalafon.info_discapacidades.index')->with($result);
   }
 
   public function update(Request $request, InfoDiscapacidad $info_discapacidad)
@@ -74,7 +74,7 @@ class InfoDiscapacidadController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.info_discapacidades.index')->with($result);
+    return redirect()->route('escalafon.info_discapacidades.index')->with($result);
   }
 
   public function destroy(InfoDiscapacidad $info_discapacidad){
