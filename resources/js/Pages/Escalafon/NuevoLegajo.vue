@@ -535,17 +535,125 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
-              <b-tab title="Datos Familiares" title-item-class="mytab">
+
+              <b-tab title="Datos Principales" title-item-class="mytab">
                 <b-card-text>
-                  <!-- Tab Datos Familiares -->
-                  <!-- <h5 style="color: #64001D;">Datos Familiares del Cónyuge</h5> -->
-                  
-                  <!-- <h5 style="color: #64001D;">Datos Familiares de los hijos</h5> -->
-                  <b-container fluid>
-                    <tabs-familia>
-                    </tabs-familia>
-                  </b-container>
-                </b-card-text>
+                  <h5 style="color: #64001D;">Datos Principales del Personal</h5>
+                    <b-container fluid>
+                      <b-row>
+                        <b-col>
+                          <b-form-group id="input-group-1" label="Codigo:" label-for="input-1">
+                            <b-form-input
+                                id="input-1"
+                                placeholder="Ingrese código"
+                                autocomplete="off"
+                                :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                              <div v-if="$page.props.errors.codigo" class="text-danger">
+                              {{ $page.props.errors.codigo }}
+                              </div>
+                          </b-form-group> 
+                        </b-col>
+                        <b-col>       
+                          <b-form-group label-size="sm" id="input-group-14" label="Tipo:" label-for="input-2">
+                            <b-form-select
+                              size="sm"
+                              :options="optionsTipo">
+                            </b-form-select>
+                          </b-form-group>                    
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-3" label="Régimen:" label-for="input-3">
+                            <b-form-select 
+                              :options="optionsVinculoLaboral" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.codigo" class="text-danger">
+                            {{ $page.props.errors.codigo }}
+                            </div>
+                          </b-form-group> 
+                        </b-col>
+                      </b-row>
+                      <b-row>
+                        <b-col>
+                          <b-form-group id="input-group-4" label="Horas Semanales:" label-for="input-4">
+                            <b-form-input
+                              id="input-4"
+                              placeholder="Ingrese horas semanales"
+                              autocomplete="off"
+                              :readonly="accion == 'Mostrar'"
+                              type="number"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.codigo" class="text-danger">
+                            {{ $page.props.errors.codigo }}
+                            </div>
+                        </b-form-group> 
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-5" label="Categoría:" label-for="input-5">
+                            <b-form-select 
+                              :options="optionsCategoria" 
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.codigo" class="text-danger">
+                            {{ $page.props.errors.codigo }}
+                            </div>
+                        </b-form-group>  
+                        </b-col>
+                        <b-col>
+                          <b-form-group label-size="sm" id="input-group-14" label="Cargo:" label-for="input-2">
+                            <b-form-select
+                              size="sm"
+                              :options="optionsCargo">
+                            </b-form-select>
+                          </b-form-group> 
+                        </b-col>
+                      </b-row>
+                      <b-row>
+                        <b-col>
+                          <b-form-group label-size="sm" id="input-group-14" label="Funcionario:" label-for="input-2">
+                            <b-form-select
+                              size="sm"
+                              :options="optionsSINO">
+                            </b-form-select>
+                          </b-form-group> 
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
+                              <b-form-select 
+                              :options="optionsEstado" 
+                              class="mt-0">
+                              </b-form-select>
+                              <div v-if="$page.props.errors.codigo" class="text-danger">
+                              {{ $page.props.errors.codigo }}
+                              </div>
+                          </b-form-group>
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-6" label="Observación:" label-for="input-6">
+                            <b-form-input
+                            id="input-6"
+                            placeholder="Ingrese observación"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar'"
+                            ></b-form-input>
+                              <div v-if="$page.props.errors.codigo" class="text-danger">
+                              {{ $page.props.errors.codigo }}
+                              </div>
+                          </b-form-group>
+                        </b-col>
+                      </b-row>
+                      <b-row>
+                        <b-col>
+                          
+                        </b-col>
+                        <b-col>
+                        </b-col>
+                        <b-col>
+                        </b-col>
+                      </b-row>
+                    </b-container>
+                </b-card-text>  
               </b-tab>
               <b-tab title="Estudios Realizados" title-item-class="mytab">
                 <b-card-text>
@@ -554,40 +662,67 @@
                   <b-container fluid>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-19" label="Seleccione grado:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-19" label="Seleccione Grado:" label-for="input-2">
                           <b-form-select
                             size="sm"
-                            v-model="selected"
-                            :options="options">
+                            :options="optionsGrado">
                           </b-form-select>
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-20" label="Ingrese descripcion del grado:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2">
                           <b-form-input
                             id="input-2"
                             size="sm"
-                            placeholder="Ingrese descripcion del grado del personal"
+                            placeholder="Ingrese descripcion del grado"
                             autocomplete="off"
                           ></b-form-input>
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-21" label="Seleccione institucion:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2">
                           <b-form-select
                             size="sm"
-                            v-model="selected"
-                            :options="options">
+                            :options="optionsInstitucion">
+                          </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtencion:" label-for="input-2">
+                          <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-19" label="País:" label-for="input-2">
+                          <b-form-select
+                            size="sm"
+                            :options="optionPais">
                           </b-form-select>
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-21" label="Seleccione Fecha de Obtencion:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-19" label="Realiza Investigación:" label-for="input-2">
                           <b-form-select
                             size="sm"
-                            v-model="selected"
-                            :options="options">
+                            :options="optionsSINO">
                           </b-form-select>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-20" label="Observación:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese observación"
+                            autocomplete="off"
+                          ></b-form-input>
                         </b-form-group>
                       </b-col>
                     </b-row>
@@ -601,7 +736,15 @@
                   <b-container fluid>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio de Contrato:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Ingreso:" label-for="input-2">
+                            <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                          </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio Contrato:" label-for="input-2">
                             <b-form-datepicker
                             size="sm"
                             class="mb-2">
@@ -609,12 +752,38 @@
                         </b-form-group> 
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin de Contrato:" label-for="input-2">
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin Contrato:" label-for="input-2">
                             <b-form-datepicker
                             size="sm"
                             class="mb-2">
                             </b-form-datepicker>
                         </b-form-group> 
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                       <b-col>
+                          <b-form-group label-size="sm" id="input-group-14" label="Fecha Nombramiento:" label-for="input-2">
+                            <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                          </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio Cargo:" label-for="input-2">
+                            <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                          </b-form-group> 
+                      </b-col>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin Cargo:" label-for="input-2">
+                            <b-form-datepicker
+                            size="sm"
+                            class="mb-2">
+                            </b-form-datepicker>
+                          </b-form-group> 
                       </b-col>
                     </b-row>
                   </b-container>
@@ -623,26 +792,50 @@
               <b-tab title="Subir Archivos" title-item-class="mytab">
                 <b-card-text>
                   <!-- Tab Tiempo de Servicios -->
-                  <h5 style="color: #64001D;">Tiempo de Servicios del Personal</h5>
+                  <h5 style="color: #64001D;">Subir Documentos del Personal</h5>
                   <b-container fluid>
                     <b-row>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio de Contrato:" label-for="input-2">
-                            <b-form-datepicker
+                        <b-form-group label-size="sm" id="input-group-19" label="Tipo Documento Anexo:" label-for="input-2">
+                          <b-form-select
                             size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                        </b-form-group> 
+                            :options="optionsTipoDocumentoAnexo">
+                          </b-form-select>
+                        </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin de Contrato:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                        </b-form-group> 
+                      <b-form-group
+                          id="input-group-4"
+                          label="Adjuntar:"
+                          label-for="input-4">
+                          <input type="file" />
+                      </b-form-group>
                       </b-col>
                     </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-form-group label-size="sm" id="input-group-20" label="Observación:" label-for="input-2">
+                          <b-form-input
+                            id="input-2"
+                            size="sm"
+                            placeholder="Ingrese observación"
+                            autocomplete="off"
+                          ></b-form-input>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+              <b-tab title="Datos Familiares" title-item-class="mytab">
+                <b-card-text>
+                  <!-- Tab Datos Familiares -->
+                  <!-- <h5 style="color: #64001D;">Datos Familiares del Cónyuge</h5> -->
+                  
+                  <!-- <h5 style="color: #64001D;">Datos Familiares de los hijos</h5> -->
+                  <b-container fluid>
+                    <tabs-familia>
+                    </tabs-familia>
                   </b-container>
                 </b-card-text>
               </b-tab>
@@ -677,6 +870,20 @@ export default {
 
       // ejemplo para los selects
       selected: null,
+      optionsGrado:[
+          { value: 'SECUNDARIO', text: 'SECUNDARIO' },
+          { value: 'TECNICO', text: 'TECNICO' },
+          { value: 'BACHILLER', text: 'BACHILLER' },
+          { value: 'TITULO', text: 'TITULO' },
+          { value: 'MAESTRIA', text: 'MAESTRIA' },
+          { value: 'DOCTOR', text: 'DOCTOR' },
+      ],
+      optionsInstitucion:[
+          { value: 'UNIVERSIDAD NACIONAL SAN AGUSTIN', text: 'UNIVERSIDAD NACIONAL SAN AGUSTIN' },
+          { value: 'UNIVERSISDAD NACIONAL DE INGENIERIAS', text: 'UNIVERSISDAD NACIONAL DE INGENIERIAS' },
+          { value: 'UNIVERSIDAD TECNOLOGICA DEL PERU', text: 'UNIVERSIDAD TECNOLOGICA DEL PERU' },
+          { value: 'UNIVERSODAD CATOLICA SANTA MARIA', text: 'UNIVERSODAD CATOLICA SANTA MARIA' },
+      ],
       options: [
           { value: null, text: 'Seleccione una opcion' }
       ],
@@ -746,6 +953,8 @@ export default {
       optionsEstado: [        
         { value: 'HABILITADO', text: 'HABILITADO' },
         { value: 'DESHABILITADO', text: 'DESHABILITADO' },
+        { value: 'RETIRADO', text: 'RETIRADO' },
+        { value: 'CESE', text: 'CESE' },
       ],
       optionsVinculoLaboral: [        
         { value: 'ORDINARIO AUXILIAR', text: 'ORDINARIO AUXILIAR' },
@@ -763,7 +972,32 @@ export default {
         { value: 'TIEMPO PARCIAL', text: 'TIEMPO PARCIAL' },
         { value: 'TIEMPO COMPLETO', text: 'TIEMPO COMPLETO' },
         { value: 'DEDICACION EXCLUSIVA', text: 'DEDICACION EXCLUSIVA' },
-        
+      ],
+      optionsTipo:[
+        { value: 'DOCENTE', text: 'DOCENTE' },
+        { value: 'ADMINISTRATIVO', text: 'ADMINISTRATIVO' },        
+      ],
+      optionsSINO:[
+        { value: 'SI', text: 'SI' },
+        { value: 'NO', text: 'NO' },
+      ],
+      optionsTipoDocumentoAnexo:[
+        { value: 'CURRICULUM VITAE', text: 'CURRICULUM VITAE' },
+        { value: 'GRADO', text: 'GRADO' },
+        { value: 'RESOLUCION', text: 'RESOLUCION' },
+        { value: 'INFORME', text: 'INFORME' },
+        { value: 'MEMORANDUM', text: 'MEMORANDUM' },
+        { value: 'OFICIO', text: 'OFICIO' },
+      ],
+      optionsCargo:[
+        { value: 'RECTOR', text: 'RECTOR' },
+        { value: 'VICERRECTOR', text: 'VICERRECTOR' },
+        { value: 'DECANO', text: 'DECANO' },
+        { value: 'DIRECTOR', text: 'DIRECTOR' },
+        { value: 'JEFE', text: 'JEFE' },
+        { value: 'ADMINISTRADOR', text: 'ADMINISTRADOR' },
+        { value: 'SECRETARIO', text: 'SECRETARIO' },
+        { value: 'NINGUNO', text: 'NINGUNO' },
       ]
       
       // datapicker'

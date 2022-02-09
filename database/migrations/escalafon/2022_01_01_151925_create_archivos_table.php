@@ -19,6 +19,7 @@ class CreateArchivosTable extends Migration
             $table->string('nombre', 255)->comment("Nombre del archivo");
             $table->char('ext', 4)->comment('Extensión del archivo');
             $table->string('mime', 255)->comment('tipo de archivo');
+            $table->boolean('estado')->comment("Si el archivo esta activo, o si no es utilizado");
                        
             $table->timestamps();
             $table->softDeletes();

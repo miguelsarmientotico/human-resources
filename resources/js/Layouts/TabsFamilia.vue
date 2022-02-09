@@ -178,7 +178,10 @@
           <b-row>
             <b-col>
               <b-form-group id="input-group-19" label="Fecha Nacimiento:" label-for="input-19">
-                  
+                  <b-form-datepicker
+                  size="sm"
+                  class="mb-2">
+                  </b-form-datepicker>
                   <!-- EL PIKER -->
               </b-form-group>
             </b-col>
