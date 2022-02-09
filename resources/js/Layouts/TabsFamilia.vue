@@ -2,10 +2,485 @@
   <div>
     <b-card no-body>
       <b-tabs card lazy>
-        <b-tab title="Datos hijo(a)">
-          d
+        <b-tab title="Datos Conyúge">
+        <b-container fluid>
+          <h5 style="color: #64001D;">Datos Personales</h5>
+                    <b-row>
+            <b-col>
+              <b-form-group id="input-group-7" label="Nombres:" label-for="input-7">
+                  <b-form-input
+                    id="input-7"
+                    v-model="legajoForm.nombres"
+                    placeholder="Ingrese nombre"
+                    autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.nombres" class="text-danger">
+                  {{ $page.props.errors.nombres }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-8" label="Apellido Paterno:" label-for="input-8">
+                  <b-form-input
+                  id="input-8"
+                  v-model="legajoForm.apellido_paterno"
+                  placeholder="Ingrese apellido paterno"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.apellido_paterno" class="text-danger">
+                  {{ $page.props.errors.apellido_paterno }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-9" label="Apellido Materno:" label-for="input-9">
+                  <b-form-input
+                  id="input-9"
+                  v-model="legajoForm.apellido_materno"
+                  placeholder="Ingrese apellido materno"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.apellido_materno" class="text-danger">
+                  {{ $page.props.errors.apellido_materno }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10">
+                  <b-form-input
+                  id="input-10"
+                  v-model="legajoForm.nacionalidad"
+                  placeholder="Ingrese nacionalidad"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.nacionalidad" class="text-danger">
+                  {{ $page.props.errors.nacionalidad }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-11" label="Sexo:" label-for="input-11">
+                  <b-form-select 
+                    v-model="legajoForm.sexo" 
+                    :options="optionsSexo" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.sexo" class="text-danger">
+                  {{ $page.props.errors.sexo }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-12" label="Edad:" label-for="input-12">
+                  <b-form-input
+                  id="input-12"
+                  v-model="legajoForm.edad"
+                  placeholder="Ingrese edad"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.edad" class="text-danger">
+                  {{ $page.props.errors.edad }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-13" label="Correo Institucional:" label-for="input-13">
+                  <b-form-input
+                  id="input-13"
+                  v-model="legajoForm.correo_institucional"
+                  placeholder="Ingrese correo insitucional"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.correo_institucional" class="text-danger">
+                  {{ $page.props.errors.correo_institucional }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14">
+                  <b-form-input
+                  id="input-14"
+                  v-model="legajoForm.correo_principal"
+                  placeholder="Ingrese correo personal"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.correo_principal" class="text-danger">
+                  {{ $page.props.errors.correo_principal }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-15" label="Telefóno:" label-for="input-15">
+                  <b-form-input
+                  id="input-15"
+                  v-model="legajoForm.telefono"
+                  placeholder="Ingrese numero de telefóno"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.telefono" class="text-danger">
+                  {{ $page.props.errors.telefono }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-16" label="Celular:" label-for="input-16">
+                  <b-form-input
+                  id="input-16"
+                  v-model="legajoForm.celular"
+                  placeholder="Ingrese numero celular"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.celular" class="text-danger">
+                  {{ $page.props.errors.celular }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17">
+                  <b-form-select 
+                    v-model="legajoForm.estado_civil" 
+                    :options="optionEstadoCivil" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.estado_civil" class="text-danger">
+                  {{ $page.props.errors.estado_civil }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18">
+                  <b-form-select 
+                    v-model="legajoForm.grupo_sanguineo" 
+                    :options="optionGrupoSanguineo" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.grupo_sanguineo" class="text-danger">
+                  {{ $page.props.errors.grupo_sanguineo }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-19" label="Fecha Nacimiento:" label-for="input-19">
+                  
+                  <!-- EL PIKER -->
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19">
+                  <b-form-select 
+                    v-model="legajoForm.tipo_documento" 
+                    :options="optionsDocumentoI" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.tipo_documento" class="text-danger">
+                  {{ $page.props.errors.tipo_documento }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-20" label="Numero Documento:" label-for="input-20">
+                  <b-form-input
+                    id="input-20"
+                    v-model="legajoForm.numero_documento"
+                    placeholder="Ingrese numero documento"
+                    autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.numero_documento" class="text-danger">
+                  {{ $page.props.errors.numero_documento }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+        </b-container>
+        <b-container fluid>
+          <h5 style="color: #64001D;">Dirección Nacionamiento</h5>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-21" label="Seleccione País:" label-for="input-21">
+                  <b-form-select 
+                    v-model="legajoForm.paisN" 
+                    :options="optionPais" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.paisN" class="text-danger">
+                  {{ $page.props.errors.paisN }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-22" label="Seleccione Departamento:" label-for="input-22">
+                  <b-form-select 
+                    v-model="legajoForm.departamentoN" 
+                    :options="optionDepartamento" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.departamentoN" class="text-danger">
+                  {{ $page.props.errors.departamentoN }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-23" label="Seleccione Provincia:" label-for="input-23">
+                  <b-form-select 
+                    v-model="legajoForm.provinciaN" 
+                    :options="optionProvincia" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.provinciaN" class="text-danger">
+                  {{ $page.props.errors.provinciaN }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-24" label="Seleccione Distrito:" label-for="input-24">
+                  <b-form-select 
+                    v-model="legajoForm.distritoN" 
+                    :options="optionDistrito" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.distritoN" class="text-danger">
+                  {{ $page.props.errors.distritoN }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-25" label="Dirección:" label-for="input-25">
+                  <b-form-input
+                  id="input-25"
+                  v-model="legajoForm.direccionN"
+                  placeholder="Ingrese dirección"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.direccionN" class="text-danger">
+                  {{ $page.props.errors.direccionN }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-26" label="Referencia:" label-for="input-26">
+                  <b-form-input
+                  id="input-26"
+                  v-model="legajoForm.referenciaN"
+                  placeholder="Ingrese referencia"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.referenciaN" class="text-danger">
+                  {{ $page.props.errors.referenciaN }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+        </b-container>
+        <b-container fluid>
+          <h5 style="color: #64001D;">Dirección Domicilio Actual</h5>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-21" label="Seleccione País:" label-for="input-21">
+                  <b-form-select 
+                    v-model="legajoForm.paisDA" 
+                    :options="optionPais" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.paisDA" class="text-danger">
+                  {{ $page.props.errors.paisDA }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-22" label="Seleccione Departamento:" label-for="input-22">
+                  <b-form-select 
+                    v-model="legajoForm.departamentoDA" 
+                    :options="optionDepartamento" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.departamentoDA" class="text-danger">
+                  {{ $page.props.errors.departamentoDA }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-23" label="Seleccione Provincia:" label-for="input-23">
+                  <b-form-select 
+                    v-model="legajoForm.provinciaDA" 
+                    :options="optionProvincia" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.provinciaDA" class="text-danger">
+                  {{ $page.props.errors.provinciaDA }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-24" label="Seleccione Distrito:" label-for="input-24">
+                  <b-form-select 
+                    v-model="legajoForm.distritoDA" 
+                    :options="optionDistrito" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.distritoDA" class="text-danger">
+                  {{ $page.props.errors.distritoDA }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-25" label="Dirección:" label-for="input-25">
+                  <b-form-input
+                  id="input-25"
+                  v-model="legajoForm.direccionDA"
+                  placeholder="Ingrese dirección"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.direccionDA" class="text-danger">
+                  {{ $page.props.errors.direccionDA }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-26" label="Referencia:" label-for="input-26">
+                  <b-form-input
+                  id="input-26"
+                  v-model="legajoForm.referenciaDA"
+                  placeholder="Ingrese referencia"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.referenciaDA" class="text-danger">
+                  {{ $page.props.errors.referenciaDA }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+        </b-container>
+        <b-container fluid>
+          <h5 style="color: #64001D;">Dirección D.N.I.</h5>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-21" label="Seleccione País:" label-for="input-21">
+                  <b-form-select 
+                    v-model="legajoForm.paisDNI" 
+                    :options="optionPais" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.paisDNI" class="text-danger">
+                  {{ $page.props.errors.paisDNI }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-22" label="Seleccione Departamento:" label-for="input-22">
+                  <b-form-select 
+                    v-model="legajoForm.departamentoDNI" 
+                    :options="optionDepartamento" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.departamentoDNI" class="text-danger">
+                  {{ $page.props.errors.departamentoDNI }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-23" label="Seleccione Provincia:" label-for="input-23">
+                  <b-form-select 
+                    v-model="legajoForm.provinciaDNI" 
+                    :options="optionProvincia" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.provinciaDNI" class="text-danger">
+                  {{ $page.props.errors.provinciaDNI }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-24" label="Seleccione Distrito:" label-for="input-24">
+                  <b-form-select 
+                    v-model="legajoForm.distritoDNI" 
+                    :options="optionDistrito" 
+                    class="mt-0">
+                  </b-form-select>
+                  <div v-if="$page.props.errors.distritoDNI" class="text-danger">
+                  {{ $page.props.errors.distritoDNI }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-25" label="Dirección:" label-for="input-25">
+                  <b-form-input
+                  id="input-25"
+                  v-model="legajoForm.direccionDNI"
+                  placeholder="Ingrese dirección"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.direccionDNI" class="text-danger">
+                  {{ $page.props.errors.direccionDNI }}
+                  </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-26" label="Referencia:" label-for="input-26">
+                  <b-form-input
+                  id="input-26"
+                  v-model="legajoForm.referenciaDNI"
+                  placeholder="Ingrese referencia"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <div v-if="$page.props.errors.referenciaDNI" class="text-danger">
+                  {{ $page.props.errors.referenciaDNI }}
+                  </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col cols="4">
+            </b-col>
+            <b-col>
+              <b-button variant="danger"  @click="limpiar">Limpiar</b-button>
+              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+                Registrar
+              </b-button>
+              <b-button
+                v-else-if="accion == 'Mostrar'"
+                @click="accion = 'Editar'"
+                variant="warning"
+                >Editar</b-button
+              >
+              <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                Actualizar
+              </b-button>
+            </b-col>
+            <b-col>
+            </b-col>
+          </b-row>
+        </b-container>
         </b-tab>
-
         <!--<b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Familiar ' + i">
           <div class="row">
             <div class="col text-right mb-3">
@@ -41,6 +516,7 @@ export default {
   name: "tabs-familia",
   data() {
     return {
+      legajoForm: {},
       tabs: [],
       familiares: [],
       tabCounter: 1,
@@ -63,12 +539,58 @@ export default {
         provincia_id: null,
         distrito_id: null,
       },
+      optionsDocumentoI: [        
+        { value: 'D.N.I.', text: 'D.N.I.' },
+        { value: 'L.M.', text: 'L.M.' },
+        { value: 'C.E.', text: 'C.E.' },
+        { value: 'PASAPORTE', text: 'PASAPORTE' },
+      ],
+      optionPais:[
+        { value: 'PERÚ', text: 'PERÚ' },
+        { value: 'CHILE', text: 'CHILE' },
+        { value: 'COLOMBIA', text: 'COLOMBIA' },
+      ],
+      optionDepartamento:[
+        { value: 'AREQUIPA', text: 'AREQUIPA' },
+        { value: 'LIMA', text: 'LIMA' },
+        { value: 'AMAZONAS', text: 'AMAZONAS' },
+        { value: 'ICA', text: 'ICA' },
+        { value: 'LAMBAYEQUE', text: 'LAMBAYEQUE' },
+      ],
+      optionProvincia:[
+        { value: 'AREQUIPA', text: 'AREQUIPA' },
+        { value: 'LA UNIÓN', text: 'LA UNIÓN' },
+        { value: 'CASTILLA', text: 'CASTILLA' },
+        { value: 'APLAO', text: 'APLAO' },
+        { value: 'CAYLLONA', text: 'CAYLLONA' },
+        { value: 'CAMANA', text: 'CAMANA' },
+        { value: 'ISLAY', text: 'ISLAY' },
+      ],
+      optionDistrito: [
+        { value: 'MARIANO MELGAR', text: 'MARIANO MELGAR' },
+        { value: 'ALTO SELVA ALEGRE', text: 'ALTO SELVA ALEGRE' },
+        { value: 'HUNTER', text: 'HUNTER' },
+        { value: 'CONO NORTE', text: 'CONO NORTE' },
+        { value: 'PAUCARPATA', text: 'MARIANO MELGAR' },
+        { value: 'MARIANO MELGAR', text: 'MARIANO MELGAR' },
+      ],
     };
   },
   created() {
     
   },
   methods: {
+    registrar() {
+      // this.$inertia.post(route("escalafon.legajos.store"), this.legajoForm);
+    },
+    actualizar() {
+      // debugger;
+      // console.log("this.legajoForm:", this.legajoForm);
+      // this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
+    },
+    limpiar() {
+      // this.$inertia.get(route("escalafon.legajos.index"));
+    },
     closeTab(x) {
       this.tabs.splice(x - 1, 1);
       this.tabCounter--;
