@@ -32,14 +32,14 @@ class TipoDiscapacidadController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoDiscapacidad $tipo_discapacidad){
-    return Inertia::render('Escalafon/TipoDiscapacidades/NuevoMostrar', compact('tipo_discapacidad'));
+  public function show(TipoDiscapacidad $tipo_discapacidade){
+    return Inertia::render('Escalafon/TipoDiscapacidades/NuevoMostrar', compact('tipo_discapacidade'));
   }
 
   public function create()
   {
-    $tipo_discapacidad = null;
-    return Inertia::render('Escalafon/TipoDiscapacidades/NuevoMostrar', compact('tipo_discapacidad'));
+    $tipo_discapacidade = null;
+    return Inertia::render('Escalafon/TipoDiscapacidades/NuevoMostrar', compact('tipo_discapacidade'));
   }
 
   public function store(Request $request)
@@ -48,10 +48,10 @@ class TipoDiscapacidadController extends Controller
       'descripcion' => 'required',
     ]);
 
-    $tipo_discapacidad = new TipoDiscapacidad;
-    $tipo_discapacidad->descripcion = $request->descripcion;
+    $tipo_discapacidade = new TipoDiscapacidad;
+    $tipo_discapacidade->descripcion = $request->descripcion;
 
-    if ($tipo_discapacidad->save()) {
+    if ($tipo_discapacidade->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
@@ -60,15 +60,15 @@ class TipoDiscapacidadController extends Controller
     return redirect()->route('escalafon.tipo_discapacidades.index')->with($result);
   }
 
-  public function update(Request $request, TipoDiscapacidad $tipo_discapacidad)
+  public function update(Request $request, TipoDiscapacidad $tipo_discapacidade)
   {
     $input = $request->validate([
       'descripcion' => 'required',
     ]);
 
-    $tipo_discapacidad->descripcion = $request->descripcion;
+    $tipo_discapacidade->descripcion = $request->descripcion;
 
-    if ($tipo_discapacidad->update()) {
+    if ($tipo_discapacidade->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
@@ -77,8 +77,8 @@ class TipoDiscapacidadController extends Controller
     return redirect()->route('escalafon.tipo_discapacidades.index')->with($result);
   }
 
-  public function destroy(TipoDiscapacidad $tipo_discapacidad){
-    if ($tipo_discapacidad->delete()) {
+  public function destroy(TipoDiscapacidad $tipo_discapacidade){
+    if ($tipo_discapacidade->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -90,8 +90,8 @@ class TipoDiscapacidadController extends Controller
   public function restore($id) 
   {                   
     try {
-      $tipo_discapacidad = TipoDiscapacidad::withTrashed()->findOrFail($id);
-      $tipo_discapacidad->restore();
+      $tipo_discapacidade = TipoDiscapacidad::withTrashed()->findOrFail($id);
+      $tipo_discapacidade->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {

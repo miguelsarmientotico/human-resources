@@ -147,7 +147,7 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/tipo_documento_archivos/{tipo_documento_archivo}/restaurar', [TipoDocumentoArchivoController::class, 'restore'])->name('tipo_documento_archivos.restore');
   Route::resource('tipo_documento_archivos', TipoDocumentoArchivoController::class);
 
-  Route::post('/tipo_discapacidades/{tipo_discapacidad}/restaurar', [TipoDiscapacidadController::class, 'restore'])->name('tipo_discapacidades.restore');
+  Route::post('/tipo_discapacidades/{tipo_discapacidade}/restaurar', [TipoDiscapacidadController::class, 'restore'])->name('tipo_discapacidades.restore');
   Route::resource('tipo_discapacidades', TipoDiscapacidadController::class);
 
   Route::post('/roles/{role}/restaurar', [RolController::class, 'restore'])->name('roles.restore');

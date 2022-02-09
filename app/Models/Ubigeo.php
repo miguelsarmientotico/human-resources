@@ -13,14 +13,16 @@ class Ubigeo extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'codigo_ubigeo',
+        'codigo',
+        'pais',
         'departamento',
         'provincia',
         'distrito',
-        'parent_id',
+        'descripcion',
+        //'parent_id',
     ];
 
-    public function parent(){
-        return $this->belongsTo(Ubigeo::class, 'parent_id', 'id');
-    }
+    //public function parent(){
+        //return $this->belongsTo(Ubigeo::class, 'parent_id', 'id');
+    //}
 }

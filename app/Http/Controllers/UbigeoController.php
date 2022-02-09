@@ -45,25 +45,27 @@ class UbigeoController extends Controller
   {
     $input = $request->validate([
       'codigo' => 'required',
+      'pais' => 'required',
       'departamento' => 'required',
       'provincia' => 'required',
       'distrito' => 'required',
-      'parent_id' => 'required',
+      'descripcion' => 'required',
     ]);
 
     $ubigeo = new Ubigeo;
     $ubigeo->codigo = $request->codigo;
+    $ubigeo->pais = $request->pais;
     $ubigeo->departamento = $request->departamento;
     $ubigeo->provincia = $request->provincia;
     $ubigeo->distrito = $request->distrito;
-    $ubigeo->parent_id = $request->parent_id;
+    $ubigeo->descripcion = $request->descripcion;
 
     if ($ubigeo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
-
+    dd($result);
     return redirect()->route('escalafon.ubigeos.index')->with($result);
   }
 
@@ -71,17 +73,19 @@ class UbigeoController extends Controller
   {
     $input = $request->validate([
       'codigo' => 'required',
+      'pais' => 'required',
       'departamento' => 'required',
       'provincia' => 'required',
       'distrito' => 'required',
-      'parent_id' => 'required',
+      'descripcion' => 'descripcion',
     ]);
 
     $ubigeo->codigo = $request->codigo;
+    $ubigeo->pais = $request->pais;
     $ubigeo->departamento = $request->departamento;
     $ubigeo->provincia = $request->provincia;
     $ubigeo->distrito = $request->distrito;
-    $ubigeo->parent_id = $request->parent_id;
+    $ubigeo->descripcion = $request->descripcion;
 
     if ($ubigeo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
