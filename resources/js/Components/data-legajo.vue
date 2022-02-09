@@ -1,17 +1,85 @@
 <template>
   <div>
     <fieldset>
-      <legend>DATOS PRINCIPALES DEL PERSONAL</legend>
+      <legend>DATOS DEL PERSONAL</legend>
         <b-row class="mb-2">
           <b-col sm="3" class="text-sm-right">
-            <b>Código:</b>
+            <b>Nombres Completos:</b>
           </b-col>
-          <b-col>{{ consulta.codigo }}</b-col>
+          <b-col><span v-html="consulta.nombres" /></b-col>
+          <b-col sm="3" class="text-sm-right">
+            <b>Fecha Nacimiento:</b>
+          </b-col>
+          <b-col><span v-html="consulta.fecha_nacimiento" /></b-col>
+        </b-row>
+        <b-row class="mb-2">
+          <b-col sm="3" class="text-sm-right">
+            <b>Apellido Paterno:</b>
+          </b-col>
+          <b-col><span v-html="consulta.apellido_paterno" /></b-col>
+          <b-col sm="3" class="text-sm-right">
+            <b>Grupo Sanguineo:</b>
+          </b-col>
+          <b-col><span v-html="consulta.grupo_sanguineo" /></b-col>
+        </b-row>
+        <b-row class="mb-2">
+          <b-col sm="3" class="text-sm-right">
+            <b>Apellido Materno:</b>
+          </b-col>
+          <b-col><span v-html="consulta.apellido_materno" /></b-col>
+          <b-col sm="3" class="text-sm-right">
+            <b>Sexo:</b>
+          </b-col>
+          <b-col v-if="consulta.sexo == 'M' "> MASCULINO </b-col>
+          <b-col v-if="consulta.sexo == 'F' "> FEMENINO </b-col>
+        </b-row>
+        <b-row class="mb-2">
+          <b-col sm="3" class="text-sm-right">
+            <b>Correo Institucional:</b>
+          </b-col>
+          <b-col><span v-html="consulta.correo_institucional" /></b-col>
+          <b-col sm="3" class="text-sm-right">
+            <b>Edad:</b>
+          </b-col>
+          <b-col><span v-html="consulta.edad" /></b-col>
+        </b-row>
+        <b-row class="mb-2">
+          <b-col sm="3" class="text-sm-right">
+            <b>Correo Personal:</b>
+          </b-col>
+          <b-col><span v-html="consulta.correo_principal" /></b-col>
+          <b-col sm="3" class="text-sm-right">
+            <b>Teléfono:</b>
+          </b-col>
+          <b-col><span v-html="consulta.telefono" /></b-col>
+        </b-row>
+        <b-row class="mb-2">
+          <b-col sm="3" class="text-sm-right">
+            <b>Estado Civil:</b>
+          </b-col>
+          <b-col v-if="consulta.estado_civil == 'S' "> SOLTERO </b-col>
+          <b-col v-if="consulta.estado_civil == 'C' "> CASADO </b-col>
+          <b-col v-if="consulta.estado_civil == 'V' "> VIUDO </b-col>
+          <b-col v-if="consulta.estado_civil == 'D' "> DIVORCIADO </b-col>          <b-col sm="3" class="text-sm-right">
+            <b>Celular:</b>
+          </b-col>
+          <b-col><span v-html="consulta.celular" /></b-col>
+        </b-row>
+        <b-row class="mb-2">
+          <!-- <b-col sm="3" class="text-sm-right">
+            <b>Apellido Paterno:</b>
+          </b-col>
+          <b-col><span v-html="consulta.apellido_paterno" /></b-col> -->
+          <b-col sm="3" class="text-sm-right">
+            <b>Nacionalidad:</b>
+          </b-col>
+          <b-col><span v-html="consulta.nacionalidad" /></b-col>
+        </b-row>
           <!-- <b-col sm="3" class="text-sm-right">
             <b>Tipo de Convenio:</b>
           </b-col>
           <b-col>{{ consulta.tipo_convenio.nombre }}</b-col> -->
-        </b-row>
+        <!-- </b-row> -->
         <!-- <b-row class="mb-2" v-if="consulta.parent_id">
           <b-col sm="3" class="text-sm-right">
             <b>Nombre del convenio relacionado:</b>
@@ -22,26 +90,19 @@
           </b-col>
           <b-col>{{ consulta.parent_id.resolucion }}</b-col>
         </b-row> -->
-        <b-row class="mb-2">
+        <!-- <b-row class="mb-2">
+          <b-col>{{ consulta.nombres }}</b-col>
           <b-col sm="3" class="text-sm-right">
-            <b>Estado:</b>
+            <b>Apellido Paterno:</b>
           </b-col>
-          <b-col>{{ consulta.estado }}</b-col>
-          <b-col sm="3" class="text-sm-right">
-            <b>Vinculo Laboral:</b>
-          </b-col>
-          <b-col>{{ consulta.vinculo_laboral }}</b-col>
+
         </b-row>
         <b-row class="mb-2">
           <b-col sm="3" class="text-sm-right">
-            <b>Duración de horas/semana:</b>
+            <b>Nacionalidad:</b>
           </b-col>
-          <b-col>{{ consulta.duracion_semanal_actividades }}</b-col>
-          <b-col sm="3" class="text-sm-right">
-            <b>Categoría:</b>
-          </b-col>
-          <b-col>{{ consulta.categoria }}</b-col>
-        </b-row>
+          <b-col>{{ consulta.nacionalidad }}</b-col>
+        </b-row> -->
         <!-- <b-row class="mb-2">
           <b-col sm="3" class="text-sm-right">
             <b>Institución 1:</b>
@@ -62,12 +123,57 @@
           </b-col>
           <b-col>{{ consulta.firmante_2 }}</b-col>
         </b-row> -->
+        <!-- <b-row class="mb-2">
+          <b-col sm="3" class="text-sm-right">
+            <b>Sexo:</b>
+          </b-col>
+          <b-col v-if="consulta.sexo == 'M' "> MASCULINO </b-col>
+          <b-col v-if="consulta.sexo == 'F' "> FEMENINO </b-col>
+          <b-col sm="3" class="text-sm-right">
+            <b>Edad:</b>
+          </b-col>
+          <b-col><span v-html="consulta.edad" /></b-col>
+        </b-row>
         <b-row class="mb-2">
           <b-col sm="3" class="text-sm-right">
-            <b>Observaciones:</b>
+            <b>Correo Institucional:</b>
           </b-col>
-          <b-col><span v-html="consulta.observacion" /></b-col>
+          <b-col><span v-html="consulta.correo_institucional" /></b-col>
+          <b-col sm="3" class="text-sm-right">
+            <b>Correo Principal:</b>
+          </b-col>
+          <b-col><span v-html="consulta.correo_principal" /></b-col>
         </b-row>
+        <b-row class="mb-2">
+          <b-col sm="3" class="text-sm-right">
+            <b>Estado Civil:</b>
+          </b-col>
+          <b-col v-if="consulta.estado_civil == 'S' "> SOLTERO </b-col>
+          <b-col v-if="consulta.estado_civil == 'C' "> CASADO </b-col>
+          <b-col v-if="consulta.estado_civil == 'V' "> VIUDO </b-col>
+          <b-col v-if="consulta.estado_civil == 'D' "> DIVORCIADO </b-col>
+          <b-col sm="3" class="text-sm-right">
+            <b>Grupo Sanguineo:</b>
+          </b-col>
+          <b-col><span v-html="consulta.grupo_sanguineo" /></b-col>
+        </b-row>
+        <b-row class="mb-2">
+          <b-col sm="3" class="text-sm-right">
+            <b>Teléfono:</b>
+          </b-col>
+          <b-col><span v-html="consulta.telefono" /></b-col>
+          <b-col sm="3" class="text-sm-right">
+            <b>Celular:</b>
+          </b-col>
+          <b-col><span v-html="consulta.celular" /></b-col>
+        </b-row> -->
+        <!-- <b-row class="mb-2">
+           
+        </b-row> -->
+        <!-- <b-row class="mb-2">
+        </b-row>
+        <b-row class="mb-2">
+        </b-row> -->
         </fieldset>
         <!-- <fieldset v-if="consulta.children_id.length">
             <legend>CONVENIOS DEPENDIENTES</legend>

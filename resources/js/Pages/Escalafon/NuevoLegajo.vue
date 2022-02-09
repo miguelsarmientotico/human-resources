@@ -57,13 +57,21 @@
                     <b-row>
                       <b-col>
                         <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10">
-                            <b-form-input
+                            <!-- <b-form-input
                             id="input-10"
                             v-model="legajoForm.nacionalidad"
                             placeholder="Ingrese nacionalidad"
                             autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
+                            ></b-form-input> -->
+                            
+                            <b-form-select 
+                              v-model="legajoForm.nacionalidad" 
+                              placeholder="Ingrese nacionalidad"
+                              :options="optionPais" 
+                              :readonly="accion == 'Mostrar'"
+                              class="mt-0">
+                            </b-form-select>
+
                             <div v-if="$page.props.errors.nacionalidad" class="text-danger">
                             {{ $page.props.errors.nacionalidad }}
                             </div>
@@ -90,6 +98,7 @@
                             placeholder="Ingrese edad"
                             autocomplete="off"
                             :readonly="accion == 'Mostrar'"
+                            type="number"
                             ></b-form-input>
                             <div v-if="$page.props.errors.edad" class="text-danger">
                             {{ $page.props.errors.edad }}
@@ -134,6 +143,7 @@
                             placeholder="Ingrese numero de telefóno"
                             autocomplete="off"
                             :readonly="accion == 'Mostrar'"
+                            type="number"
                             ></b-form-input>
                             <div v-if="$page.props.errors.telefono" class="text-danger">
                             {{ $page.props.errors.telefono }}
@@ -150,6 +160,7 @@
                             placeholder="Ingrese numero celular"
                             autocomplete="off"
                             :readonly="accion == 'Mostrar'"
+                            type="number"
                             ></b-form-input>
                             <div v-if="$page.props.errors.celular" class="text-danger">
                             {{ $page.props.errors.celular }}
@@ -217,6 +228,7 @@
                               placeholder="Ingrese numero documento"
                               autocomplete="off"
                               :readonly="accion == 'Mostrar'"
+                              type="number"
                             ></b-form-input>
                             <div v-if="$page.props.errors.numero_documento" class="text-danger">
                             {{ $page.props.errors.numero_documento }}
@@ -702,6 +714,10 @@ export default {
         { value: 'PERÚ', text: 'PERÚ' },
         { value: 'CHILE', text: 'CHILE' },
         { value: 'COLOMBIA', text: 'COLOMBIA' },
+        { value: 'BRASIL', text: 'BRASIL' },
+        { value: 'PARAGUAY', text: 'PARAGUAY' },
+        { value: 'VENEZUELA', text: 'VENEZUELA' },
+        { value: 'BOLIVIA', text: 'BOLIVIA' },
       ],
       optionDepartamento:[
         { value: 'AREQUIPA', text: 'AREQUIPA' },
