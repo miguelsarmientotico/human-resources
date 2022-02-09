@@ -458,7 +458,7 @@
               </b-form-group>
             </b-col>
           </b-row>
-          <b-row>
+          <!-- <b-row>
             <b-col cols="4">
             </b-col>
             <b-col>
@@ -478,7 +478,7 @@
             </b-col>
             <b-col>
             </b-col>
-          </b-row>
+          </b-row> -->
         </b-container>
         </b-tab>
         <!--<b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Familiar ' + i">

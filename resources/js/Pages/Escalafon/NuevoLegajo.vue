@@ -182,10 +182,15 @@
                     </b-row>
                     <b-row>
                       <b-col>
-                        <b-form-group id="input-group-19" label="Fecha Nacimiento:" label-for="input-19">
-                            
-                            <!-- EL PIKER -->
+                        <!-- EL PIKER -->
+                        <b-form-group label-size="sm" id="input-group-14" label="Fecha nacimiento:" label-for="input-2">
+                          <b-form-datepicker
+                            id="example-datepicker"
+                            v-model="legajoForm.fecha_nacimiento"
+                            locale="es"
+                          ></b-form-datepicker> 
                         </b-form-group>
+                        
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19">
@@ -489,7 +494,7 @@
                         </b-form-group>
                       </b-col>
                     </b-row>
-                    <b-row>
+                    <!-- <b-row>
                       <b-col cols="4">
                       </b-col>
                       <b-col>
@@ -509,7 +514,7 @@
                       </b-col>
                       <b-col>
                       </b-col>
-                    </b-row>
+                    </b-row> -->
                   </b-container>
                 </b-card-text>
               </b-tab>
@@ -659,8 +664,8 @@ export default {
           { value: null, text: 'Seleccione una opcion' }
       ],
       optionsSexo: [
-          { value: 'MASCULINO', text: 'MASCULINO' },
-          { value: 'FEMENINO', text: 'FEMENINO' }
+          { value: 'M', text: 'MASCULINO' },
+          { value: 'F', text: 'FEMENINO' }
       ],
       optionEstadoCivil: [
           { value: 'S', text: 'SOLTERO' },
@@ -749,16 +754,16 @@ export default {
       this.accion = "Crear";
     } else {
       this.legajoForm = {
-        id: 1,
-        codigo: this.legajo.codigo,
-        estado: this.legajo.estado,
-        vinculo_laboral: this.legajo.vinculo_laboral,
-        duracion_semanal_actividades: this.legajo.duracion_semanal_actividades,
-        categoria: this.legajo.categoria,
-        observacion: this.legajo.observacion,
-        cargo_laboral_id: 1,
-        estudio_id: 1,
-        historial_id: 1,
+        // id: 1,
+        // codigo: this.legajo.codigo,
+        // estado: this.legajo.estado,
+        // vinculo_laboral: this.legajo.vinculo_laboral,
+        // duracion_semanal_actividades: this.legajo.duracion_semanal_actividades,
+        // categoria: this.legajo.categoria,
+        // observacion: this.legajo.observacion,
+        // cargo_laboral_id: 1,
+        // estudio_id: 1,
+        // historial_id: 1,
         nombres: this.legajo.nombres,
         apellido_paterno: this.legajo.apellido_paterno,
         apellido_materno: this.legajo.apellido_materno,
@@ -771,16 +776,19 @@ export default {
         celular: this.legajo.celular,
         estado_civil: this.legajo.estado_civil,
         grupo_sanguineo: this.legajo.grupo_sanguineo,
+        tipo_documento: this.legajo.tipo_documento,
+        numero_documento: this.legajo.numero_documento,
+        fecha_nacimiento: this.legajo.fecha_nacimiento,
 //      CONYUGUE
-        nombresC: this.legajo.nombresC,
-        apellido_paternoC: this.legajo.apellido_paternoC,
-        apellido_maternoC: this.legajo.apellido_maternoC,
-        nacionalidadC: this.legajo.nacionalidadC,
-        sexoC: this.legajo.sexoC,
-        edadC: this.legajo.edadC,
-        correo_principalC: this.legajo.correo_principalC,
-        telefonoC: this.legajo.telefonoC,
-        celularC: this.legajo.celularC,
+        // nombresC: this.legajo.nombresC,
+        // apellido_paternoC: this.legajo.apellido_paternoC,
+        // apellido_maternoC: this.legajo.apellido_maternoC,
+        // nacionalidadC: this.legajo.nacionalidadC,
+        // sexoC: this.legajo.sexoC,
+        // edadC: this.legajo.edadC,
+        // correo_principalC: this.legajo.correo_principalC,
+        // telefonoC: this.legajo.telefonoC,
+        // celularC: this.legajo.celularC,
         // codigo: this.legajo.codigo,
         // primer_nombre: this.legajo.primer_nombre,
         // segundo_nombre: this.legajo.segundo_nombre,
