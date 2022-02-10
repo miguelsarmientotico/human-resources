@@ -656,7 +656,7 @@
                         <b-form-group label-size="sm" id="input-group-19" label="Seleccione Grado:" label-for="input-2">
                           <b-form-select
                             size="sm"
-                            :options="optionsGrado">
+                            :options="grados">
                           </b-form-select>
                         </b-form-group>
                       </b-col>
@@ -882,7 +882,7 @@ import TabsFamilia from "@/Layouts/TabsFamilia";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["legajo"],
+  props: ["legajo", "tipo_documentos", "idiomas","tipo_discapacidades","grados"],
   components: {
     AdminLayout,
     TabsFamilia,

@@ -7,6 +7,10 @@ use App\Models\Familia;
 use App\Models\Archivo;
 use App\Models\DocumentoLegajo;
 use App\Models\DocumentoIdentidad;
+use App\Models\TipoDocumento;
+use App\Models\Idioma;
+use App\Models\TipoDiscapacidad;
+use App\Models\Grado;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -33,7 +37,11 @@ class PersonalController extends Controller
         return $query->paginate($request->size);
     }
     public function show(Persona $legajo){
-        return Inertia::render('Escalafon/NuevoLegajo', compact('legajo'));
+        $tipo_documentos = TipoDocumento::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
+        $idiomas = Idioma::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
+        $tipo_discapacidades = TipoDiscapacidad::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
+        $grados = Grado::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
+        return Inertia::render('Escalafon/NuevoLegajo', compact('legajo', 'tipo_documentos', 'idiomas','tipo_discapacidades','grados'));
     }
 
     public function update(Request $request, Persona $legajo)
@@ -70,8 +78,12 @@ class PersonalController extends Controller
 
     public function create()
     {
-        //$legajo = null;
-        return Inertia::render('Escalafon/NuevoLegajo');
+        $legajo = null;
+        $tipo_documentos = TipoDocumento::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
+        $idiomas = Idioma::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
+        $tipo_discapacidades = TipoDiscapacidad::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
+        $grados = Grado::select('id as value', 'descripcion as text')->orderBy('id', 'ASC')->get();
+        return Inertia::render('Escalafon/NuevoLegajo', compact('legajo', 'tipo_documentos', 'idiomas','tipo_discapacidades','grados'));
     }
     public function store(Request $request)
     {
