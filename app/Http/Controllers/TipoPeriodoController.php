@@ -13,7 +13,7 @@ class TipoPeriodoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/TipoPeriodo/Listar');
+      return Inertia::render('Escalafon/TipoPeriodos/Listar');
     }
 
     $query = TipoPeriodo::where('descripcion', 'like', '%' . $request->filter . '%')
@@ -34,13 +34,13 @@ class TipoPeriodoController extends Controller
   }  
 
   public function show(TipoPeriodo $tipo_periodo){
-    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipo_periodo'));
+    return Inertia::render('Escalafon/TipoPeriodos/NuevoMostrar', compact('tipo_periodo'));
   }
 
   public function create()
   {
     $tipo_periodo = null;
-    return Inertia::render('Admin/General/TipoPeriodo/Nuevo', compact('tipo_periodo'));
+    return Inertia::render('Escalafon/TipoPeriodos/NuevoMostrar', compact('tipo_periodo'));
   }
 
   public function store(Request $request)
@@ -58,7 +58,7 @@ class TipoPeriodoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipo_periodos.index')->with($result);
+    return redirect()->route('escalafon.tipo_periodos.index')->with($result);
   }
 
   public function update(Request $request, TipoPeriodo $tipo_periodo)
@@ -75,7 +75,7 @@ class TipoPeriodoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipo_periodos.index')->with($result);
+    return redirect()->route('escalafon.tipo_periodos.index')->with($result);
   }
 
   public function destroy(TipoPeriodo $tipo_periodo){

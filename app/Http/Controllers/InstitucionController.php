@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Institucion;
+use App\Models\TipoInstitucion;
+use App\Models\Ubigeo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -12,7 +14,7 @@ class InstitucionController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/Instituciones/Listar');
     }
 
     $query = Institucion::where('tipo_institucion_id', 'like', '%' . $request->filter . '%')
@@ -31,14 +33,26 @@ class InstitucionController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Institucion $institucion){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('institucion'));
+  public function show(Institucion $institucione){
+    $tipo_instituciones = TipoInstitucion::select('id', 'descripcion')->get();
+    $ubigeos = Ubigeo::select('id', 'codigo')->get();
+    return Inertia::render('Escalafon/Instituciones/NuevoMostrar', compact(
+      'institucione',
+      'tipo_instituciones',
+      'ubigeos',
+    ));
   }
 
   public function create()
   {
-    $institucion = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('institucion'));
+    $institucione = null;
+    $tipo_instituciones = TipoInstitucion::select('id', 'descripcion')->get();
+    $ubigeos = Ubigeo::select('id', 'codigo')->get();
+    return Inertia::render('Escalafon/Instituciones/NuevoMostrar', compact(
+      'institucione',
+      'tipo_instituciones',
+      'ubigeos',
+    ));
   }
 
   public function store(Request $request)
@@ -49,21 +63,21 @@ class InstitucionController extends Controller
       'ubigeo_id' => 'required',
     ]);
 
-    $institucion = new Institucion;
-    $institucion->descripcion = $request->descripcion;
-    $institucion->tipo_institucion_id = $request->tipo_institucion_id;
-    $institucion->ubigeo_id = $request->ubigeo_id;
+    $institucione = new Institucion;
+    $institucione->descripcion = $request->descripcion;
+    $institucione->tipo_institucion_id = $request->tipo_institucion_id;
+    $institucione->ubigeo_id = $request->ubigeo_id;
 
-    if ($institucion->save()) {
+    if ($institucione->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.instituciones.index')->with($result);
+    return redirect()->route('escalafon.instituciones.index')->with($result);
   }
 
-  public function update(Request $request, Institucion $institucion)
+  public function update(Request $request, Institucion $institucione)
   {
     $input = $request->validate([
       'descripcion' => 'required',
@@ -71,21 +85,21 @@ class InstitucionController extends Controller
       'ubigeo_id' => 'required',
     ]);
 
-    $institucion->descripcion = $request->descripcion;
-    $institucion->tipo_institucion_id = $request->tipo_institucion_id;
-    $institucion->ubigeo_id = $request->ubigeo_id;
+    $institucione->descripcion = $request->descripcion;
+    $institucione->tipo_institucion_id = $request->tipo_institucion_id;
+    $institucione->ubigeo_id = $request->ubigeo_id;
 
-    if ($institucion->update()) {
+    if ($institucione->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.instituciones.index')->with($result);
+    return redirect()->route('escalafon.instituciones.index')->with($result);
   }
 
-  public function destroy(Institucion $institucion){
-    if ($institucion->delete()) {
+  public function destroy(Institucion $institucione){
+    if ($institucione->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -97,8 +111,8 @@ class InstitucionController extends Controller
   public function restore($id) 
   {                   
     try {
-      $institucion = Institucion::withTrashed()->findOrFail($id);
-      $institucion->restore();
+      $institucione = Institucion::withTrashed()->findOrFail($id);
+      $institucione->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {

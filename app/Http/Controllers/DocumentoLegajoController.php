@@ -13,7 +13,7 @@ class DocumentoLegajoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/DocumentoLegajos/Listar');
     }
 
     $query = DocumentoLegajo::where('email', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class DocumentoLegajoController extends Controller
   }  
 
   public function show(DocumentoLegajo $documento_legajo){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('documento_legajo'));
+    return Inertia::render('Escalafon/DocumentoLegajos/NuevoMostrar', compact('documento_legajo'));
   }
 
   public function create()
   {
     $documento_legajo = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('documento_legajo'));
+    return Inertia::render('Escalafon/DocumentoLegajos/NuevoMostrar', compact('documento_legajo'));
   }
 
   public function store(Request $request)

@@ -32,13 +32,13 @@ class HistorialController extends Controller
   }  
 
   public function show(Historial $historial){
-    return Inertia::render('Escalafon/TiempoServicio/Nuevo', compact('historial'));
+    return Inertia::render('Escalafon/Historiales/NuevoMostrar', compact('historial'));
   }
 
   public function create()
   {
     $historial = null;
-    return Inertia::render('Escalafon/TiempoServicio/Nuevo', compact('historial'));
+    return Inertia::render('Escalafon/Historiales/NuevoMostrar', compact('historial'));
   }
 
   public function store(Request $request)
@@ -60,7 +60,7 @@ class HistorialController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.historiales.index')->with($result);
+    return redirect()->route('escalafon.historiales.index')->with($result);
   }
 
   public function update(Request $request, Historial $historial)
@@ -81,7 +81,7 @@ class HistorialController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.historiales.index')->with($result);
+    return redirect()->route('escalafon.historiales.index')->with($result);
   }
 
   public function destroy(Historial $historial){

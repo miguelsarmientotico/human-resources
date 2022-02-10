@@ -12,7 +12,7 @@ class InfoLicenciaController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/InfoLicencias/Listar');
     }
 
     $query = InfoLicencia::where('tipo_licencia_id', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class InfoLicenciaController extends Controller
   }  
 
   public function show(InfoLicencia $info_licencia){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('info_licencia'));
+    return Inertia::render('Escalafon/InfoLicencias/NuevoMostrar', compact('info_licencia'));
   }
 
   public function create()
   {
     $info_licencia = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('info_licencia'));
+    return Inertia::render('Escalafon/InfoLicencias/NuevoMostrar', compact('info_licencia'));
   }
 
   public function store(Request $request)
@@ -56,7 +56,7 @@ class InfoLicenciaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.info_licencias.index')->with($result);
+    return redirect()->route('escalafon.info_licencias.index')->with($result);
   }
 
   public function update(Request $request, InfoLicencia $info_licencia)
@@ -73,7 +73,7 @@ class InfoLicenciaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.info_licencias.index')->with($result);
+    return redirect()->route('escalafon.info_licencias.index')->with($result);
   }
 
   public function destroy(InfoLicencia $info_licencia){

@@ -20,7 +20,7 @@ use App\Http\Controllers\FamiliaController;
 use App\Http\Controllers\GradoController;
 use App\Http\Controllers\HistorialController;
 use App\Http\Controllers\IdiomaController;
-use App\Http\Controllers\InfoAdicionalController;
+use App\Http\Controllers\InfoDireccionController;
 use App\Http\Controllers\InfoDiscapacidadController;
 use App\Http\Controllers\InfoFamiliaController;
 use App\Http\Controllers\InfoIdiomaController;
@@ -45,6 +45,8 @@ use App\Http\Controllers\TipoReconocimientoController;
 use App\Http\Controllers\UbigeoController;
 use App\Http\Controllers\DependenciaController;
 use App\Http\Controllers\PersonalController;
+use App\Http\Controllers\DocumentoLegajoController;
+use App\Http\Controllers\TipoCategoriaController;
 
 
 /*
@@ -109,10 +111,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/archivos/{archivo}/restaurar', [ArchivosController::class, 'restore'])->name('archivos.restore');
   Route::resource('archivos', ArchivosController::class);
 
-});
 
 
-Route::name('general.')->prefix('general')->group(function () {
 
   Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
   Route::resource('ubigeos', UbigeoController::class);
@@ -126,11 +126,20 @@ Route::name('general.')->prefix('general')->group(function () {
   Route::post('/tipo_licencias/{tipo_licencia}/restaurar', [TipoLicenciaController::class, 'restore'])->name('tipo_licencias.restore');
   Route::resource('tipo_licencias', TipoLicenciaController::class);
 
-  Route::post('/tipo_instituciones/{tipo_institucion}/restaurar', [TipoInstitucionController::class, 'restore'])->name('tipo_instituciones.restore');
+  Route::post('/tipo_instituciones/{tipo_institucione}/restaurar', [TipoInstitucionController::class, 'restore'])->name('tipo_instituciones.restore');
   Route::resource('tipo_instituciones', TipoInstitucionController::class);
+
+  Route::post('/tipo_categorias/{tipo_categoria}/restaurar', [TipoCategoriaController::class, 'restore'])->name('tipo_categorias.restore');
+  Route::resource('tipo_categorias', TipoCategoriaController::class);
 
   Route::post('/tipo_familias/{tipo_familia}/restaurar', [TipoFamiliaController::class, 'restore'])->name('tipo_familias.restore');
   Route::resource('tipo_familias', TipoFamiliaController::class);
+
+  Route::post('/documento_legajos/{documento_legajo}/restaurar', [DocumentoLegajoController::class, 'restore'])->name('documento_legajos.restore');
+  Route::resource('documento_legajos', DocumentoLegajoController::class);
+
+  Route::post('/tipo_documentos/{tipo_documento}/restaurar', [TipoDocumentoController::class, 'restore'])->name('tipo_documentos.restore');
+  Route::resource('tipo_documentos', TipoDocumentoController::class);
 
   Route::post('/tipo_documento_legajos/{tipo_documento_legajo}/restaurar', [TipoDocumentoLegajoController::class, 'restore'])->name('tipo_documento_legajos.restore');
   Route::resource('tipo_documento_legajos', TipoDocumentoLegajoController::class);
@@ -138,14 +147,17 @@ Route::name('general.')->prefix('general')->group(function () {
   Route::post('/tipo_documento_archivos/{tipo_documento_archivo}/restaurar', [TipoDocumentoArchivoController::class, 'restore'])->name('tipo_documento_archivos.restore');
   Route::resource('tipo_documento_archivos', TipoDocumentoArchivoController::class);
 
-  Route::post('/tipo_discapacidades/{tipo_discapacidad}/restaurar', [TipoDiscapacidadController::class, 'restore'])->name('tipo_discapacidades.restore');
+  Route::post('/tipo_discapacidades/{tipo_discapacidade}/restaurar', [TipoDiscapacidadController::class, 'restore'])->name('tipo_discapacidades.restore');
   Route::resource('tipo_discapacidades', TipoDiscapacidadController::class);
 
-  Route::post('/roles/{rol}/restaurar', [RolController::class, 'restore'])->name('roles.restore');
+  Route::post('/roles/{role}/restaurar', [RolController::class, 'restore'])->name('roles.restore');
   Route::resource('roles', RolController::class);
 
   Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
   Route::resource('reconocimientos', ReconocimientoController::class);
+
+  Route::post('/personas/{persona}/restaurar', [PersonaController::class, 'restore'])->name('personas.restore');
+  Route::resource('personas', PersonaController::class);
 
   Route::post('/personal_registros/{personal_registro}/restaurar', [PersonalRegistroController::class, 'restore'])->name('personal_registros.restore');
   Route::resource('personal_registros', PersonalRegistroController::class);
@@ -165,8 +177,8 @@ Route::name('general.')->prefix('general')->group(function () {
   Route::post('/info_discapacidades/{info_discapacidad}/restaurar', [InfoDiscapacidadController::class, 'restore'])->name('info_discapacidades.restore');
   Route::resource('info_discapacidades', InfoDiscapacidadController::class);
 
-  Route::post('/info_adicionales/{info_adicional}/restaurar', [InfoAdicionalController::class, 'restore'])->name('info_adicionales.restore');
-  Route::resource('info_adicionales', InfoAdicionalController::class);
+  Route::post('/info_direcciones/{info_direccion}/restaurar', [InfoDireccionController::class, 'restore'])->name('info_direcciones.restore');
+  Route::resource('info_direcciones', InfoDireccionController::class);
 
   Route::post('/idiomas/{idioma}/restaurar', [IdiomaController::class, 'restore'])->name('idiomas.restore');
   Route::resource('idiomas', IdiomaController::class);
@@ -201,6 +213,8 @@ Route::name('general.')->prefix('general')->group(function () {
   Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [InformacionRolController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
   Route::resource('rol_informacion_documento_legajos', InformacionRolController::class);
 });
+
+
 
 
 

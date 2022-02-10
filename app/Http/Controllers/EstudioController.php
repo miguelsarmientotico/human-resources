@@ -12,7 +12,7 @@ class EstudioController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/EstudioRealizado/Listar');
+      return Inertia::render('Escalafon/Estudios/Listar');
     }
 
     $query = Estudio::where('fecha_obtencion', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class EstudioController extends Controller
   }  
 
   public function show(Estudio $estudio){
-    return Inertia::render('Escalafon/EstudioRealizado/Nuevo', compact('estudio'));
+    return Inertia::render('Escalafon/Estudios/NuevoMostrar', compact('estudio'));
   }
 
   public function create()
   {
     $estudio = null;
-    return Inertia::render('Escalafon/EstudioRealizado/Nuevo', compact('estudio'));
+    return Inertia::render('Escalafon/Estudios/NuevoMostrar', compact('estudio'));
   }
 
   public function store(Request $request)

@@ -12,7 +12,7 @@ class DependenciaController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/Dependencia/Listar');
+      return Inertia::render('Escalafon/Dependencias/Listar');
     }
 
     $query = Dependencia::where('nombre', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class DependenciaController extends Controller
 
   public function show(Dependencia $dependencia){
     //dd($dependencia);
-    return Inertia::render('Admin/General/Dependencia/Nuevo', compact('dependencia'));
+    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia'));
   }
 
   public function create()
   {
     $dependencias = null;
-    return Inertia::render('Admin/General/Dependencia/Nuevo', compact('dependencias'));
+    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencias'));
   }
 
   public function store(Request $request)
@@ -47,7 +47,6 @@ class DependenciaController extends Controller
 
     $input = $request->validate([
       'nombre' => 'required',
-      'parent_id' => 'required',
     ]);
 
     $dependencias = new Dependencia;
@@ -60,7 +59,7 @@ class DependenciaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.dependencias.index')->with($result);
+    return redirect()->route('escalafon.dependencias.index')->with($result);
   }
 
   public function update(Request $request, Dependencia $dependencias)
@@ -79,7 +78,7 @@ class DependenciaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.dependencias.index')->with($result);
+    return redirect()->route('escalafon.dependencias.index')->with($result);
   }
 
   public function destroy(Dependencia $dependencias){

@@ -162,6 +162,137 @@ export default {
           ],
           icon: "uil-home-alt",
         },
+        {
+                    name: "escalafon datos",
+          children: [
+            {
+              name: "Archivos",
+              path: route("escalafon.archivos.index"),
+            },
+            {
+              name: "Cargo Laborales",
+              path: route("escalafon.cargo_laborales.index"),
+            },
+            {
+              name: "Dependencias",
+              path: route("escalafon.dependencias.index"),
+            },
+            {
+              name: "Documentos de Identidad",
+              path: route("escalafon.documento_identidades.index"),
+            },
+            {
+              name: "Documentos de Legajo",
+              path: route("escalafon.documento_legajos.index"),
+            },
+            {
+              name: "Estudios",
+              path: route("escalafon.estudios.index"),
+            },
+            {
+              name: "Familias",
+              path: route("escalafon.familias.index"),
+            },
+            {
+              name: "Grados",
+              path: route("escalafon.grados.index"),
+            },
+            {
+              name: "Historiales",
+              path: route("escalafon.historiales.index"),
+            },
+            {
+              name: "Idiomas",
+              path: route("escalafon.idiomas.index"),
+            },
+            {
+              name: "Informacion de Direcciones",
+              path: route("escalafon.info_direcciones.index"),
+            },
+            {
+              name: "Informacion de Discapacidades",
+              path: route("escalafon.info_discapacidades.index"),
+            },
+            {
+              name: "Informacion de Idiomas",
+              path: route("escalafon.info_idiomas.index"),
+            },
+            {
+              name: "Informacion de Licencias",
+              path: route("escalafon.info_licencias.index"),
+            },
+            {
+              name: "Informacion de Roles",
+              path: route("escalafon.informacion_roles.index"),
+            },
+            {
+              name: "Instituciones",
+              path: route("escalafon.instituciones.index"),
+            },
+            {
+              name: "Personal Registros",
+              path: route("escalafon.personal_registros.index"),
+            },
+            {
+              name: "Personas",
+              path: route("escalafon.personas.index"),
+            },
+            {
+              name: "Reconocimientos",
+              path: route("escalafon.reconocimientos.index"),
+            },
+            {
+              name: "Roles",
+              path: route("escalafon.roles.index"),
+            },
+            {
+              name: "RolInformacionDocumentoLegajos",
+              path: route("escalafon.rol_informacion_documento_legajos.index"),
+            },
+            {
+              name: "Tipo de Categorias",
+              path: route("escalafon.tipo_categorias.index"),
+            },
+            {
+              name: "Tipo de Discapacidades",
+              path: route("escalafon.tipo_discapacidades.index"),
+            },
+            {
+              name: "Tipo Documento Legajos",
+              path: route("escalafon.tipo_documento_legajos.index"),
+            },
+            {
+              name: "Tipo de Documentos",
+              path: route("escalafon.tipo_documentos.index"),
+            },
+            {
+              name: "Tipo de Familias",
+              path: route("escalafon.tipo_familias.index"),
+            },
+            {
+              name: "Tipo de Instituciones",
+              path: route("escalafon.tipo_instituciones.index"),
+            },
+            {
+              name: "Tipo de Licencias",
+              path: route("escalafon.tipo_licencias.index"),
+            },
+            {
+              name: "Tipo de Periodos",
+              path: route("escalafon.tipo_periodos.index"),
+            },
+            {
+              name: "Tipo de Reconocimientos",
+              path: route("escalafon.tipo_reconocimientos.index"),
+            },
+            {
+              name: "Ubigeos",
+              path: route("escalafon.ubigeos.index"),
+            },
+          ],
+          icon: "uil-home-alt",
+
+        },
         // {
         //   name: "Pensiones",
         //   icon: "uil-home-alt",

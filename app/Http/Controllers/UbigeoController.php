@@ -12,7 +12,7 @@ class UbigeoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/Ubigeo/Listar');
+      return Inertia::render('Escalafon/Ubigeos/Listar');
     }
 
     $query = Ubigeo::where('departamento', 'like', '%' . $request->filter . '%')
@@ -32,56 +32,60 @@ class UbigeoController extends Controller
   }  
 
   public function show(Ubigeo $ubigeo){
-    return Inertia::render('Admin/General/Ubigeo/Listar', compact('ubigeo'));
+    return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo'));
   }
 
   public function create()
   {
     $ubigeo = null;
-    return Inertia::render('Admin/General/Ubigeo/Nuevo', compact('ubigeo'));
+    return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
       'codigo' => 'required',
+      'pais' => 'required',
       'departamento' => 'required',
       'provincia' => 'required',
       'distrito' => 'required',
-      'parent_id' => 'required',
+      'descripcion' => 'required',
     ]);
 
     $ubigeo = new Ubigeo;
     $ubigeo->codigo = $request->codigo;
+    $ubigeo->pais = $request->pais;
     $ubigeo->departamento = $request->departamento;
     $ubigeo->provincia = $request->provincia;
     $ubigeo->distrito = $request->distrito;
-    $ubigeo->parent_id = $request->parent_id;
+    $ubigeo->descripcion = $request->descripcion;
 
     if ($ubigeo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
-
-    return redirect()->route('general.ubigeos.index')->with($result);
+    dd($result);
+    return redirect()->route('escalafon.ubigeos.index')->with($result);
   }
 
   public function update(Request $request, Ubigeo $ubigeo)
   {
     $input = $request->validate([
       'codigo' => 'required',
+      'pais' => 'required',
       'departamento' => 'required',
       'provincia' => 'required',
       'distrito' => 'required',
-      'parent_id' => 'required',
+      'descripcion' => 'descripcion',
     ]);
 
     $ubigeo->codigo = $request->codigo;
+    $ubigeo->pais = $request->pais;
     $ubigeo->departamento = $request->departamento;
     $ubigeo->provincia = $request->provincia;
     $ubigeo->distrito = $request->distrito;
-    $ubigeo->parent_id = $request->parent_id;
+    $ubigeo->descripcion = $request->descripcion;
 
     if ($ubigeo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
@@ -89,7 +93,7 @@ class UbigeoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.ubigeos.index')->with($result);
+    return redirect()->route('escalafon.ubigeos.index')->with($result);
   }
 
   public function destroy(Ubigeo $ubigeo){

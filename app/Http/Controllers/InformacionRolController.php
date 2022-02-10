@@ -12,7 +12,7 @@ class InformacionRolController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/InformacionRoles/Listar');
     }
 
     $query = InformacionRol::where('codigo', 'like', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class InformacionRolController extends Controller
   }  
 
   public function show(InformacionRol $informacion_rol){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('informacion_rol'));
+    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrar', compact('informacion_rol'));
   }
 
   public function create()
   {
     $informacion_rol = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('informacion_rol'));
+    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrar', compact('informacion_rol'));
   }
 
   public function store(Request $request)
@@ -76,7 +76,7 @@ class InformacionRolController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.informacion_roles.index')->with($result);
+    return redirect()->route('escalafon.informacion_roles.index')->with($result);
   }
 
   public function update(Request $request, InformacionRol $informacion_rol)
@@ -113,7 +113,7 @@ class InformacionRolController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.informacion_roles.index')->with($result);
+    return redirect()->route('escalafon.informacion_roles.index')->with($result);
   }
 
   public function destroy(InformacionRol $informacion_rol){

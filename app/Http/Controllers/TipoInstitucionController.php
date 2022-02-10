@@ -13,7 +13,7 @@ class TipoInstitucionController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/TipoInstitucion/Listar');
+      return Inertia::render('Escalafon/TipoInstituciones/Listar');
     }
 
     $query = TipoInstitucion::where('descripcion', 'like', '%' . $request->filter . '%')
@@ -32,14 +32,14 @@ class TipoInstitucionController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TipoInstitucion $tipo_institucion){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_institucion'));
+  public function show(TipoInstitucion $tipo_institucione){
+    return Inertia::render('Escalafon/TipoInstituciones/NuevoMostrar', compact('tipo_institucione'));
   }
 
   public function create()
   {
-    $tipo_institucion = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_institucion'));
+    $tipo_institucione = null;
+    return Inertia::render('Escalafon/TipoInstituciones/NuevoMostrar', compact('tipo_institucione'));
   }
 
   public function store(Request $request)
@@ -48,37 +48,37 @@ class TipoInstitucionController extends Controller
       'descripcion' => 'required',
     ]);
 
-    $tipo_institucion = new TipoInstitucion;
-    $tipo_institucion->descripcion = $request->descripcion;
+    $tipo_institucione = new TipoInstitucion;
+    $tipo_institucione->descripcion = $request->descripcion;
 
-    if ($tipo_institucion->save()) {
+    if ($tipo_institucione->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipo_instituciones.index')->with($result);
+    return redirect()->route('escalafon.tipo_instituciones.index')->with($result);
   }
 
-  public function update(Request $request, TipoInstitucion $tipo_institucion)
+  public function update(Request $request, TipoInstitucion $tipo_institucione)
   {
     $input = $request->validate([
       'descripcion' => 'required',
     ]);
 
-    $tipo_institucion->descripcion = $request->descripcion;
+    $tipo_institucione->descripcion = $request->descripcion;
 
-    if ($tipo_institucion->update()) {
+    if ($tipo_institucione->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipo_instituciones.index')->with($result);
+    return redirect()->route('escalafon.tipo_instituciones.index')->with($result);
   }
 
-  public function destroy(TipoInstitucion $tipo_institucion){
-    if ($tipo_institucion->delete()) {
+  public function destroy(TipoInstitucion $tipo_institucione){
+    if ($tipo_institucione->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -90,8 +90,8 @@ class TipoInstitucionController extends Controller
   public function restore($id) 
   {                   
     try {
-      $tipo_institucion = TipoInstitucion::withTrashed()->findOrFail($id);
-      $tipo_institucion->restore();
+      $tipo_institucione = TipoInstitucion::withTrashed()->findOrFail($id);
+      $tipo_institucione->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {

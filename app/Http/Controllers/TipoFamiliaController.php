@@ -13,7 +13,7 @@ class TipoFamiliaController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/UsuariosSistema/Listar');
+      return Inertia::render('Escalafon/TipoFamilias/Listar');
     }
 
     $query = TipoFamilia::where('descripcion', 'like', '%' . $request->filter . '%')
@@ -33,13 +33,13 @@ class TipoFamiliaController extends Controller
   }  
 
   public function show(TipoFamilia $tipo_familia){
-    return Inertia::render('Admin/UsuariosSistema/Listar', compact('tipo_familia'));
+    return Inertia::render('Escalafon/TipoFamilias/Listar', compact('tipo_familia'));
   }
 
   public function create()
   {
     $tipo_familia = null;
-    return Inertia::render('Admin/UsuariosSistema/NuevoMostrar', compact('tipo_familia'));
+    return Inertia::render('Escalafon/TipoFamilias/NuevoMostrar', compact('tipo_familia'));
   }
 
   public function store(Request $request)
@@ -57,7 +57,7 @@ class TipoFamiliaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.tipo_familias.index')->with($result);
+    return redirect()->route('escalafon.tipo_familias.index')->with($result);
   }
 
   public function update(Request $request, TipoFamilia $tipo_familia)
@@ -74,7 +74,7 @@ class TipoFamiliaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.tipo_familias.index')->with($result);
+    return redirect()->route('escalafon.tipo_familias.index')->with($result);
   }
 
   public function destroy(TipoFamilia $tipo_familia){

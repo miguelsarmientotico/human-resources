@@ -13,10 +13,10 @@ class GradoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Admin/General/Grados/Listar');
+      return Inertia::render('Escalafon/Grados/Listar');
     }
 
-    $query = Grados::where('descripcion', 'like', '%' . $request->filter . '%')
+    $query = Grado::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,14 +32,14 @@ class GradoController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Grado $grados){
-    return Inertia::render('Admin/General/Grado/Listar', compact('grados'));
+  public function show(Grado $grado){
+    return Inertia::render('Escalafon/Grados/NuevoMostrar', compact('grado'));
   }
 
   public function create()
   {
-    $grados = null;
-    return Inertia::render('Admin/General/Grado/NuevoMostrar', compact('grados'));
+    $grado = null;
+    return Inertia::render('Escalafon/Grados/NuevoMostrar', compact('grado'));
   }
 
   public function store(Request $request)
@@ -48,37 +48,37 @@ class GradoController extends Controller
       'descripcion' => 'required',
     ]);
 
-    $grados = new Grado;
-    $grados->descripcion = $request->descripcion;
+    $grado = new Grado;
+    $grado->descripcion = $request->descripcion;
 
-    if ($grados->save()) {
+    if ($grado->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('general.grados.index')->with($result);
+    return redirect()->route('escalafon.grados.index')->with($result);
   }
 
-  public function update(Request $request, Grado $grados)
+  public function update(Request $request, Grado $grado)
   {
     $input = $request->validate([
       'descripcion' => 'required',
     ]);
 
-    $grados->descripcion = $request->descripcion;
+    $grado->descripcion = $request->descripcion;
 
-    if ($grados->update()) {
+    if ($grado->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('general.grados.index')->with($result);
+    return redirect()->route('escalafon.grados.index')->with($result);
   }
 
-  public function destroy(Grado $grados){
-    if ($grados->delete()) {
+  public function destroy(Grado $grado){
+    if ($grado->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -90,8 +90,8 @@ class GradoController extends Controller
   public function restore($id) 
   {                   
     try {
-      $grados = Grado::withTrashed()->findOrFail($id);
-      $grados->restore();
+      $grado = Grado::withTrashed()->findOrFail($id);
+      $grado->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {
