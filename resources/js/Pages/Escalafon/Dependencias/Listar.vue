@@ -1,10 +1,10 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
-          :href="route('escalafon.legajos.create')"
+          class="float-right btn btn-success"
+          :href="route('escalafon.dependencias.create')"
         >
           Nuevo
         </inertia-link>
@@ -58,7 +58,7 @@
           </b-col>
         </b-row>
         <b-table
-          ref="tbl_personas"
+          ref="tbl_dependencias"
           show-empty
           striped
           hover
@@ -86,7 +86,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.legajos.show', row.item.id)"
+              :href="route('escalafon.dependencias.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
@@ -130,7 +130,7 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
-  name: "escalafon.legajo.index",
+  name: "escalafon.dependencias.index",
   components: {
     AdminLayout,
   },
@@ -144,80 +144,14 @@ export default {
           class: "text-center",
         },
         {
-          key: "codigo",
-          label: "CODIGO",
+          key: "nombre",
+          label: "NOMBRE",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "sexo",
-          label: "SEXO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_personal",
-          label: "CORREO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
+          key: "parent_id",
+          label: "PARENT ID",
           class: "text-center",
           sortable: true,
         },
@@ -237,7 +171,7 @@ export default {
   },
   methods: {
     refreshTable() {
-      this.$refs.tbl_personas.refresh();
+      this.$refs.tbl_dependencias.refresh();
     },
     myProvider(ctx) {
 
@@ -251,7 +185,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/legajos${params}`);
+      const promise = axios.get(`escalafon/dependencias${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;
@@ -270,7 +204,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.dependencias.destroy", [item.id]));
             this.refreshTable();
           }
         });
@@ -286,7 +220,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.dependencias.restore", [item.id]));
             this.refreshTable();
           }
         });

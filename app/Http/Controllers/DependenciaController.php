@@ -47,7 +47,6 @@ class DependenciaController extends Controller
 
     $input = $request->validate([
       'nombre' => 'required',
-      'parent_id' => 'required',
     ]);
 
     $dependencias = new Dependencia;
