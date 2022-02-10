@@ -19,6 +19,7 @@ class DocumentoIdentidad extends Model
         'arma_militar',
         'clase_militar',
         'grado_militar',
+        'persona_id',
     ];
 
     public function tipo_documento(){

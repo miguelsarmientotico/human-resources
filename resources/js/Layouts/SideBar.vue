@@ -159,6 +159,26 @@ export default {
               name: "Legajos",
               path: route("escalafon.legajos.index"),
             },
+            {
+              name: "Informes",
+              path: "#",
+            },
+            {
+              name: "Constancias",
+              path: "#",
+            },
+            {
+              name: "Oficios",
+              path: "#",
+            },
+            {
+              name: "Reportes",
+              path: "#",
+            },
+            {
+              name: "Personal",
+              path: "#",
+            },
           ],
           icon: "uil-home-alt",
         },

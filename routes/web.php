@@ -99,6 +99,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/legajos/{legajo}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
   Route::resource('legajos', PersonalController::class);
 
+  /** MANEJO DE ARCHIVOS */
+  Route::post('subir-archivo', [PersonalController::class, 'subirArchivo'])->name('subir_archivo');
+
   Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
   Route::resource('cargolaborales', CargoLaboralesController::class);
 

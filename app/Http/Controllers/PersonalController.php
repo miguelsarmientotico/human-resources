@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 use App\Models\InformacionRol;
 use App\Models\Persona;
 use App\Models\Familia;
+use App\Models\Archivo;
+use App\Models\DocumentoLegajo;
+use App\Models\DocumentoIdentidad;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -15,7 +18,7 @@ class PersonalController extends Controller
             return Inertia::render('Escalafon/ListarLegajo');
         }
         // busca por codigo de trabajador
-        $query = InformacionRol::where('codigo', 'ilike', '%' . $request->filter . '%');
+        $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%');
         
         $sortby = $request->sortby;
 
@@ -29,25 +32,32 @@ class PersonalController extends Controller
 
         return $query->paginate($request->size);
     }
-    public function show(InformacionRol $legajo){
+    public function show(Persona $legajo){
         return Inertia::render('Escalafon/NuevoLegajo', compact('legajo'));
     }
-    public function update(Request $request, InformacionRol $legajo)
+
+    public function update(Request $request, Persona $legajo)
     {
-        // dd($request);
+        \Log::info($request);
+        dd($request);
         $input = $request->validate([
             'id' => 'required',
         ]);
-        $legajo->id = $request->id;
-        $legajo->codigo = $request->codigo;
-        $legajo->estado = $request->estado;
-        $legajo->vinculo_laboral = $request->vinculo_laboral;
-        $legajo->duracion_semanal_actividades = $request->duracion_semanal_actividades;
-        $legajo->categoria = $request->categoria;
-        $legajo->observacion = $request->observacion;
-        $legajo->cargo_laboral_id = $request->cargo_laboral_id;
-        $legajo->estudio_id = $request->estudio_id;
-        $legajo->historial_id = $request->historial_id;
+        dd($legajo);
+
+        $legajo->nombres = $request->nombres;
+        $legajo->apellido_paterno = $request->apellido_paterno;
+        $legajo->apellido_materno = $request->apellido_materno;
+        $legajo->nacionalidad = $request->nacionalidad;
+        $legajo->sexo = $request->sexo;
+        $legajo->edad = $request->edad;
+        $legajo->correo_institucional = $request->correo_institucional;
+        $legajo->correo_principal = $request->correo_principal;
+        $legajo->telefono = $request->telefono;
+        $legajo->celular = $request->celular;
+        $legajo->estado_civil = $request->estado_civil;
+        $legajo->grupo_sanguineo = $request->grupo_sanguineo;
+        $legajo->fecha_nacimiento = $request->fecha_nacimiento;
 
         if ($legajo->update()) {
             $result = ['successMessage' => 'Actualizado con éxito'];
@@ -57,6 +67,7 @@ class PersonalController extends Controller
 
         return redirect()->route('escalafon.legajos.index')->with($result);
     }
+
     public function create()
     {
         //$legajo = null;
@@ -64,74 +75,38 @@ class PersonalController extends Controller
     }
     public function store(Request $request)
     {
-        // $input = $request->validate([
-        //     'id' => 'required',
-        // ]);
-        $legajo = new InformacionRol;
-        // $legajo->id = 3;
-        $legajo->codigo = $request->codigo;
-        $legajo->estado = $request->estado;
-        $legajo->vinculo_laboral = $request->vinculo_laboral;
-        $legajo->duracion_semanal_actividades = $request->duracion_semanal_actividades;
-        $legajo->categoria = $request->categoria;
-        $legajo->observacion = $request->observacion;
-        $legajo->cargo_laboral_id = 1;
-        $legajo->estudio_id = 1;
-        $legajo->historial_id = 1;
-        if ($legajo->save()) {
-            $persona = new Persona;
-            $persona->nombres = $request->nombres;
-            $persona->documento_identidad_id = 1;
-            $persona->apellido_paterno = $request->apellido_paterno;
-            $persona->apellido_materno = $request->apellido_materno;
-            $persona->info_direccion_id = 1;
-            $persona->nacionalidad = $request->nacionalidad;
-            $persona->sexo = $request->sexo;
-            $persona->edad = $request->edad;
-            $persona->correo_institucional = $request->correo_institucional;
-            $persona->correo_principal = $request->correo_principal;
-            $persona->telefono = $request->telefono;
-            $persona->celular = $request->celular;
-            $persona->estado_civil = $request->estado_civil;
-            $persona->grupo_sanguineo = $request->grupo_sanguineo;
-            if($persona->save()){
-                $familiar = new Familia;
-                // TITULAR TRABAJADOR UNSA
-                $familiar->persona_id=1;
-                // FAMILIAR CONYUGUE 
-                $familiar->familiar_id=1;
-                $familiar->tipo_familiar_id=1;
-                $conyuge = new Persona;
-                $conyuge->nombres = $request->nombresC;
-                $conyuge->documento_identidad_id = 1;
-                $conyuge->apellido_paterno = $request->apellido_paternoC;
-                $conyuge->apellido_materno = $request->apellido_maternoC;
-                $conyuge->info_direccion_id = 1;
-                $conyuge->nacionalidad = $request->nacionalidadC;
-                $conyuge->sexo = $request->sexoC;
-                $conyuge->edad = $request->edadC;
-                $conyuge->correo_institucional = "N/D";
-                $conyuge->correo_principal = $request->correo_principalC;
-                $conyuge->telefono = $request->telefonoC;
-                $conyuge->celular = $request->celularC;
-                $conyuge->estado_civil = "N/D";
-                $conyuge->grupo_sanguineo = "N/D";
-                $familiar->save();
-                $conyuge->save();
-                $result = ['successMessage' => 'Familiar creado con éxito'];
-            }
-            else{
+        $legajo = new Persona;
+        $legajo->nombres = $request->nombres;
+        $legajo->apellido_paterno = $request->apellido_paterno;
+        $legajo->apellido_materno = $request->apellido_materno;
+        $legajo->nacionalidad = $request->nacionalidad;
+        $legajo->sexo = $request->sexo;
+        $legajo->edad = $request->edad;
+        $legajo->correo_institucional = $request->correo_institucional;
+        $legajo->correo_principal = $request->correo_principal;
+        $legajo->telefono = $request->telefono;
+        $legajo->celular = $request->celular;
+        $legajo->estado_civil = $request->estado_civil;
+        $legajo->grupo_sanguineo = $request->grupo_sanguineo;
+        $legajo->fecha_nacimiento = $request->fecha_nacimiento;
 
-                $result = ['errorMessage' => 'No se pudo crear el Familiar'];
-            }
-            
-            $result = ['successMessage' => 'Legajo creado con éxito'];
-        } else {
-            $result = ['errorMessage' => 'No se pudo crear el legajo'];
+        $legajo->save();
+
+        $dni = new DocumentoIdentidad;
+        $dni->tipo_documento_id = $request->tipo_documento;
+        $dni->numero_documento = $request->numero_documento;
+        $dni->persona_id = $legajo->id;
+        $dni->save();
+
+        if($legajo->save()){
+            $result = ['successMessage' => 'Personal creado con éxito'];
+        }
+        else{
+            $result = ['errorMessage' => 'No se pudo crear el Personal'];
         }
         return redirect()->route('escalafon.legajos.index')->with($result);
     }
-    public function destroy(InformacionRol $legajo){
+    public function destroy(Persona $legajo){
         if ($legajo->delete()) {
             $result = ['successMessage' => 'Legajo eliminado con éxito'];
         } else {
@@ -140,10 +115,11 @@ class PersonalController extends Controller
 
         return redirect()->back()->with($result);
     }
+
     public function restore($id)
     {
         try {
-            $legajo = InformacionRol::withTrashed()->findOrFail($id);
+            $legajo = Persona::withTrashed()->findOrFail($id);
             $legajo->restore();
             $result = ['successMessage' => 'Legajo restaurado con éxito'];
         }
@@ -152,5 +128,43 @@ class PersonalController extends Controller
             \Log::warning('LegajoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
         }        
         return redirect()->back()->with($result);
+    }
+
+    public function subirArchivo(Request $request)
+    {
+        $this->validate($request, [
+            'documento' => 'required|file|mimes:pdf|max:2048',
+            'tipo_documento_legajo_id' => 'required|int'
+        ]);
+
+        if($request->hasfile('documento')){
+            $file = $request->file('documento');
+            $name = time().'.pdf';
+            $year = now()->year;
+            $path = $year.'/'.$request->tipo_documento_legajo_id.'/'.auth()->user()->id.'/files'; // ver la estructura de archivos
+            $file->move(\Storage::path($path), $name);
+
+            $archivo= new Archivo();
+            $archivo->path = $path.'/'.$name;
+            $archivo->nombre = "Resolución";
+            $archivo->ext = 'pdf';
+            $archivo->mime = 'application/pdf';
+            $archivo->estado = true;
+            $archivo->uploaded_at = now();
+            $archivo->user_id = auth()->user()->id;
+
+            if ($archivo->save()) {
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $request->tipo_documento_legajo_id;
+                $documento_legajo->save();
+            } else {
+                return response()->json(['errors' => 'No se subió el archivo correctamente'], 500);
+            }
+        } else {
+            return response()->json(['errors' => 'Ocurrió un error a subir el archivo'], 500);
+        }
+
+        return response()->json(['errors' => null, 'file_id' => $archivo->id]);
     }
 }
