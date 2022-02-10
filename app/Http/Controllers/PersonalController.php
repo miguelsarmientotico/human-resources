@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 use App\Models\InformacionRol;
 use App\Models\Persona;
 use App\Models\Familia;
+use App\Models\Archivo;
+use App\Models\DocumentoLegajo;
 use App\Models\DocumentoIdentidad;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -113,6 +115,7 @@ class PersonalController extends Controller
 
         return redirect()->back()->with($result);
     }
+
     public function restore($id)
     {
         try {
@@ -125,5 +128,43 @@ class PersonalController extends Controller
             \Log::warning('LegajoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
         }        
         return redirect()->back()->with($result);
+    }
+
+    public function subirArchivo(Request $request)
+    {
+        $this->validate($request, [
+            'documento' => 'required|file|mimes:pdf|max:2048',
+            'tipo_documento_legajo_id' => 'required|int'
+        ]);
+
+        if($request->hasfile('documento')){
+            $file = $request->file('documento');
+            $name = time().'.pdf';
+            $year = now()->year;
+            $path = $year.'/'.$request->tipo_documento_legajo_id.'/'.auth()->user()->id.'/files'; // ver la estructura de archivos
+            $file->move(\Storage::path($path), $name);
+
+            $archivo= new Archivo();
+            $archivo->path = $path.'/'.$name;
+            $archivo->nombre = "Resolución";
+            $archivo->ext = 'pdf';
+            $archivo->mime = 'application/pdf';
+            $archivo->estado = true;
+            $archivo->uploaded_at = now();
+            $archivo->user_id = auth()->user()->id;
+
+            if ($archivo->save()) {
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $request->tipo_documento_legajo_id;
+                $documento_legajo->save();
+            } else {
+                return response()->json(['errors' => 'No se subió el archivo correctamente'], 500);
+            }
+        } else {
+            return response()->json(['errors' => 'Ocurrió un error a subir el archivo'], 500);
+        }
+
+        return response()->json(['errors' => null, 'file_id' => $archivo->id]);
     }
 }

@@ -20,9 +20,13 @@ class CreateArchivosTable extends Migration
             $table->char('ext', 4)->comment('Extensión del archivo');
             $table->string('mime', 255)->comment('tipo de archivo');
             $table->boolean('estado')->comment("Si el archivo esta activo, o si no es utilizado");
+            $table->timestamp('uploaded_at')->comment('Fecha de actualización');
+            $table->unsignedTinyInteger('user_id')->comment('Identificador del usuario');
                        
             $table->timestamps();
             $table->softDeletes();
+
+            $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade');
         });
     }
 

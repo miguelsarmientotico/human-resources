@@ -83,13 +83,13 @@
               <b-badge v-else variant="secondary">Inactivo</b-badge>
           </template> -->
           <template v-slot:cell(acciones)="row">
-            <!-- <inertia-link
+             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
               :href="route('escalafon.legajos.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
-            </inertia-link> -->
+            </inertia-link> 
             <!-- <b-button
               v-if="!row.item.deleted_at"
               variant="danger"
@@ -111,7 +111,7 @@
             <b-button
                 size="sm"
                 @click="row.toggleDetails"
-                class="mr-2 mt-1"
+                class="mr-2 mt-0"
             >
                 {{ row.detailsShowing ? "Ocultar" : "Mostrar" }} Detalles
             </b-button>

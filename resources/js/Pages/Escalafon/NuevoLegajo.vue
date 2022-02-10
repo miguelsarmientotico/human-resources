@@ -643,15 +643,6 @@
                           </b-form-group>
                         </b-col>
                       </b-row>
-                      <b-row>
-                        <b-col>
-                          
-                        </b-col>
-                        <b-col>
-                        </b-col>
-                        <b-col>
-                        </b-col>
-                      </b-row>
                     </b-container>
                 </b-card-text>  
               </b-tab>
@@ -803,14 +794,43 @@
                           </b-form-select>
                         </b-form-group>
                       </b-col>
-                      <b-col>
-                      <b-form-group
-                          id="input-group-4"
-                          label="Adjuntar:"
-                          label-for="input-4">
-                          <input type="file" />
-                      </b-form-group>
-                      </b-col>
+                    </b-row>
+
+                    <b-row>
+                      <b-card-body class="text-center tw-justify-items-center">
+                        <div
+                            class="border border-secondary rounded text-secondary m-3 p-3"
+                            style="border-width: 3px !important"
+                          >
+                            <div class="w-8 border-r px-1">
+                              <div class="container">
+                                <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
+                                  Ningún archivo seleccionado
+                                </div>
+                                <div v-else class="m-2">
+                                  <b>Archivo cargado:</b> {{ files.file_doc.name }}
+                                </div>
+                                <div
+                                    style="background-color: #113b66; width: 300px"
+                                    class="text-center text-light rounded container"
+                                  >
+                                    <label>
+                                      <span
+                                        v-if="files.status_doc == null || files.status_doc == false"
+                                        >Click para subir archivo
+                                      </span>
+                                      <span v-else>Click para cambiar archivo</span>
+                                      <input
+                                        @change="verNombreArchivo($event)"
+                                        type="file"
+                                        class="sr-only"
+                                      />
+                                    </label>
+                                  </div>
+                              </div>
+                            </div>
+                          </div>
+                      </b-card-body>
                     </b-row>
                     <b-row>
                       <b-col>
@@ -822,6 +842,13 @@
                             autocomplete="off"
                           ></b-form-input>
                         </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col>
+                        <b-button @click="addArchivo" variant="success">
+                          Añadir archivo
+                        </b-button>
                       </b-col>
                     </b-row>
                   </b-container>
@@ -867,6 +894,10 @@ export default {
       accion: "",
       legajoForm: {},
       cargoLaboralForm: {},
+      files: {
+        status_doc: null,
+        file_doc: null,
+      },
 
       // ejemplo para los selects
       selected: null,
@@ -982,12 +1013,12 @@ export default {
         { value: 'NO', text: 'NO' },
       ],
       optionsTipoDocumentoAnexo:[
-        { value: 'CURRICULUM VITAE', text: 'CURRICULUM VITAE' },
-        { value: 'GRADO', text: 'GRADO' },
-        { value: 'RESOLUCION', text: 'RESOLUCION' },
-        { value: 'INFORME', text: 'INFORME' },
-        { value: 'MEMORANDUM', text: 'MEMORANDUM' },
-        { value: 'OFICIO', text: 'OFICIO' },
+        { value: '1', text: 'CURRICULUM VITAE' },
+        { value: '2', text: 'GRADO' },
+        { value: '3', text: 'RESOLUCION' },
+        { value: '4', text: 'INFORME' },
+        { value: '5', text: 'MEMORANDUM' },
+        { value: '6', text: 'OFICIO' },
       ],
       optionsCargo:[
         { value: 'RECTOR', text: 'RECTOR' },
@@ -1037,7 +1068,49 @@ export default {
     },
     limpiar() {
       // this.$inertia.get(route("escalafon.legajos.index"));
-    }
+    },
+    verNombreArchivo(event) {
+      this.$forceUpdate();
+      //this.files.status_loader = false;
+      this.files.file_doc = event.target.files[0];
+      //this.files.status_loader = true;
+      this.files.status_doc =  true;
+    },
+    addArchivo(){
+       var self = this;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("tipo_documento_legajo_id", '1');
+      formData.append("documento", this.files.file_doc);
+
+      axios
+        .post("escalafon/subir-archivo", formData, config)
+        .then(function (response) {
+          //let file_id = response.data.file_id;
+          //self.ids_files[i] = file_id;
+          //self.archivo_ids[i] = response.data.file_id;
+          //self.$forceUpdate();
+          console.log(response.data);
+        })
+        .catch((error) => {
+          /*if (error.response.status != 419) {
+            if (error.response) {
+              this.errorDoc = true;
+              this.errorsDoc = error.response.data.errors.documento;
+            }
+          } else {
+            this.errorDoc = true;
+            this.error_csrf_d = true;
+          }*/
+          self.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
   },
 };
 </script>
