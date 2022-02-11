@@ -72,11 +72,11 @@ export default {
   },
   created() {
     
-    if (!this.tipo_institucione || !this.tipo_institucione.id) {
+    if (!this.tipo_familia || !this.tipo_familia.id) {
       this.accion = "Crear";
     } else {
       this.tInstForm = {
-        descripcion: this.tipo_institucione.descripcion,
+        descripcion: this.tipo_familia.descripcion,
       };
 
       this.accion = "Mostrar";
@@ -84,12 +84,13 @@ export default {
   },
   methods: {
     registrar() {
+      console.log(this.tInstForm);
       this.$inertia.post(route("escalafon.tipo_familias.store"), this.tInstForm);
     },
     actualizar() {
       // debugger;
       // console.log("this.legajoForm:", this.legajoForm);
-      this.$inertia.put(route("escalafon.tipo_familias.update", [this.tipo_institucione.id]), this.tInstForm);
+      this.$inertia.put(route("escalafon.tipo_familias.update", [this.tipo_familia.id]), this.tInstForm);
     },
     cancelar() {
       this.$inertia.get(route("escalafon.tipo_familias.index"));
