@@ -100,6 +100,8 @@ export default {
     };
   },
   created() {
+    console.log(this.dependencia);
+    console.log(this.dependencias);
     
     if (!this.dependencia || !this.dependencia.id) {
       this.accion = "Crear";
