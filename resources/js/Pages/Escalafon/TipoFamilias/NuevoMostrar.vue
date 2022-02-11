@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_instituciones.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_familias.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_instituciones.index')">Lista de Tipo de Famliares</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_familias.index')">Lista de Tipo de Famliares</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Tipo de Familiar</li>
         </ol>
@@ -51,7 +51,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.tipo_instituciones.show",
-  props: ["tipo_institucione"],
+  props: ["tipo_familia"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -84,15 +84,15 @@ export default {
   },
   methods: {
     registrar() {
-      this.$inertia.post(route("escalafon.tipo_instituciones.store"), this.tInstForm);
+      this.$inertia.post(route("escalafon.tipo_familias.store"), this.tInstForm);
     },
     actualizar() {
       // debugger;
       // console.log("this.legajoForm:", this.legajoForm);
-      this.$inertia.put(route("escalafon.tipo_instituciones.update", [this.tipo_institucione.id]), this.tInstForm);
+      this.$inertia.put(route("escalafon.tipo_familias.update", [this.tipo_institucione.id]), this.tInstForm);
     },
     cancelar() {
-      this.$inertia.get(route("escalafon.tipo_instituciones.index"));
+      this.$inertia.get(route("escalafon.tipo_familias.index"));
     }
   },
 };

@@ -218,7 +218,7 @@ export default {
               path: route("escalafon.tipo_documentos.index"),
             },
             {
-              name: "Tipo de Familias",
+              name: "Tipo de Familiares",
               path: route("escalafon.tipo_familias.index"),
             },
             {
