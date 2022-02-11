@@ -7,18 +7,18 @@
             <inertia-link :href="route('escalafon.tipo_reconocimientos.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_reconocimientos.index')">Lista de Tipo de Reconocimientos</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_reconocimientos.index')">Lista de Tipos de Reconocimiento</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} tipo reconocimiento</li>
+          <li class="breadcrumb-item active">{{ accion }} Tipo de Reconocimiento</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="institucionForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
@@ -26,14 +26,14 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="fecha:" label-for="input-2">
+          <b-form-group id="input-group-3" label="Fecha:" label-for="input-3">
             <b-form-datepicker 
               id="example-datepicker" 
               v-model="institucionForm.fecha" 
               class="mb-2"
             >
             </b-form-datepicker>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
+            <div v-if="$page.props.errors.fecha" class="text-danger">
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
@@ -87,8 +87,6 @@ export default {
     };
   },
   created() {
-    console.log(this.tipo_reconocimiento);
-    
     if (!this.tipo_reconocimiento || !this.tipo_reconocimiento.id) {
       this.accion = "Crear";
     } else {
@@ -102,6 +100,7 @@ export default {
   },
   methods: {
     registrar() {
+      console.log("page",this.$page.props.errors);
       this.$inertia.post(route("escalafon.tipo_reconocimientos.store"), this.institucionForm);
     },
     actualizar() {

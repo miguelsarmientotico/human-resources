@@ -1,5 +1,5 @@
-              <!-- :href="route('admin.dashboard')" -->
-              <!-- v-if="$permissions.can([{ name: 'Listar Dashboard' }])"-->
+<!-- :href="route('admin.dashboard')" -->
+<!-- v-if="$permissions.can([{ name: 'Listar Dashboard' }])"-->
 <template>
   <div class="vertical-menu">
     <!-- LOGO -->
@@ -78,7 +78,7 @@
               @click="mostrarMenu(0)"
               :class="{
                 'mm-active':
-                  path == 'usuarios' 
+                path == 'usuarios' 
               }"
             >
               <i class="uil-window-section"></i>
@@ -183,91 +183,23 @@ export default {
           icon: "uil-home-alt",
         },
         {
-                    name: "escalafon datos",
+          name: "configuración",
           children: [
-            {
-              name: "Archivos",
-              path: route("escalafon.archivos.index"),
-            },
-            {
-              name: "Cargo Laborales",
-              path: route("escalafon.cargo_laborales.index"),
-            },
             {
               name: "Dependencias",
               path: route("escalafon.dependencias.index"),
-            },
-            {
-              name: "Documentos de Identidad",
-              path: route("escalafon.documento_identidades.index"),
-            },
-            {
-              name: "Documentos de Legajo",
-              path: route("escalafon.documento_legajos.index"),
-            },
-            {
-              name: "Estudios",
-              path: route("escalafon.estudios.index"),
-            },
-            {
-              name: "Familias",
-              path: route("escalafon.familias.index"),
             },
             {
               name: "Grados",
               path: route("escalafon.grados.index"),
             },
             {
-              name: "Historiales",
-              path: route("escalafon.historiales.index"),
-            },
-            {
               name: "Idiomas",
               path: route("escalafon.idiomas.index"),
             },
             {
-              name: "Informacion de Direcciones",
-              path: route("escalafon.info_direcciones.index"),
-            },
-            {
-              name: "Informacion de Discapacidades",
-              path: route("escalafon.info_discapacidades.index"),
-            },
-            {
-              name: "Informacion de Idiomas",
-              path: route("escalafon.info_idiomas.index"),
-            },
-            {
-              name: "Informacion de Licencias",
-              path: route("escalafon.info_licencias.index"),
-            },
-            {
-              name: "Informacion de Roles",
-              path: route("escalafon.informacion_roles.index"),
-            },
-            {
-              name: "Instituciones",
-              path: route("escalafon.instituciones.index"),
-            },
-            {
-              name: "Personal Registros",
-              path: route("escalafon.personal_registros.index"),
-            },
-            {
-              name: "Personas",
-              path: route("escalafon.personas.index"),
-            },
-            {
-              name: "Reconocimientos",
-              path: route("escalafon.reconocimientos.index"),
-            },
-            {
               name: "Roles",
               path: route("escalafon.roles.index"),
-            },
-            {
-              name: "RolInformacionDocumentoLegajos",
-              path: route("escalafon.rol_informacion_documento_legajos.index"),
             },
             {
               name: "Tipo de Categorias",
@@ -304,10 +236,6 @@ export default {
             {
               name: "Tipo de Reconocimientos",
               path: route("escalafon.tipo_reconocimientos.index"),
-            },
-            {
-              name: "Ubigeos",
-              path: route("escalafon.ubigeos.index"),
             },
           ],
           icon: "uil-home-alt",
@@ -374,18 +302,18 @@ export default {
     this.show_menus[2] = mantenimiento_tabs.includes(this.path);
   },
   methods: {
-   /*showMenuEspecific(elements){
+    /*showMenuEspecific(elements){
       elements.map((valor)=>{
-        if(valor===elements[elements.length-1]){
-          this.$set(this.show_menus, valor, !this.show_menus[valor]);
-        }
-        //this.show_menus[valor]=true;
-        //this.$set(this.show_menus, valor, !this.show_menus[valor]);
-        //this.$set(this.show_menus, valor, true);
-        //this.$set(this.show_menus, valor, true);
-      });
-      //this.sh
-    },*/
+      if(valor===elements[elements.length-1]){
+      this.$set(this.show_menus, valor, !this.show_menus[valor]);
+      }
+             //this.show_menus[valor]=true;
+             //this.$set(this.show_menus, valor, !this.show_menus[valor]);
+             //this.$set(this.show_menus, valor, true);
+             //this.$set(this.show_menus, valor, true);
+             });
+             //this.sh
+             },*/
     mostrarMenu(orden) {
       this.$set(this.show_menus, orden, !this.show_menus[orden]);
 

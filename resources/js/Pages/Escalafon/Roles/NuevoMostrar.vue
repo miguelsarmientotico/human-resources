@@ -9,12 +9,12 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.roles.index')">Lista de Roles</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} rol</li>
+          <li class="breadcrumb-item active">{{ accion }} Rol</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="nombre:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Nombre:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="rolForm.nombre"
@@ -26,11 +26,11 @@
               {{ $page.props.errors.nombre }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="rolForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>

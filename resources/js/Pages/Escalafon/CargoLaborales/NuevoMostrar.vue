@@ -7,18 +7,18 @@
             <inertia-link :href="route('escalafon.cargo_laborales.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.cargo_laborales.index')">Lista de Cargo Laborales</inertia-link>
+            <inertia-link :href="route('escalafon.cargo_laborales.index')">Lista de Cargos Laborales</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} cargo laboral</li>
+          <li class="breadcrumb-item active">{{ accion }} Cargo Laboral</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Nombre:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="institucionForm.nombre"
-              placeholder="Descripcion"
+              placeholder="Nombre"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
@@ -26,7 +26,7 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="parent_id:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Dependencia:" label-for="input-2">
             <b-form-select 
               id="input-9" 
               v-model="institucionForm.parent_id"
@@ -34,7 +34,7 @@
             >
               <template v-slot:first>
                 <option :value="null" selected disabled>
-                  Ninguno
+                  Seleccione una opción
                 </option>
               </template>
               <option
@@ -114,7 +114,6 @@ export default {
   },
   methods: {
     registrar() {
-      console.log("dependencias", this.institucionForm);
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
     },
     actualizar() {
