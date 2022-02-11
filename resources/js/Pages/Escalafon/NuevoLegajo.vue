@@ -5,6 +5,22 @@
         <div>
           <b-card no-body>
             <b-tabs pills card vertical>
+              <b-tab title="PRUEBA (NO TOCAR)" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <tabs-prueba>
+                    </tabs-prueba>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+              <b-tab title="Documentos de Identidad" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <tabs-documentos>
+                    </tabs-documentos>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
               <b-tab title="Datos Personales" title-item-class="mytab">
                 <!-- ASOCIANDOLO CON LA TABLA INFORMACION_ROL -->
                 <b-card-text>
@@ -264,7 +280,7 @@
                 <b-card-text>
                   <!-- Tab Datos Personales -->
                   <b-container fluid>
-                    <h5 style="color: #64001D;">Dirección Nacionamiento</h5>
+                    <h5 style="color: #64001D;">Dirección Nacimiento</h5>
                     <b-row>
                       <b-col>
                         <b-form-group id="input-group-21" label="Seleccione País:" label-for="input-21">
@@ -538,112 +554,93 @@
 
               <b-tab title="Datos Principales" title-item-class="mytab">
                 <b-card-text>
-                  <h5 style="color: #64001D;">Datos Principales del Personal</h5>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                    <tabs-datos-principales-idioma :idiomas="idiomas">
+                    </tabs-datos-principales-idioma>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                    <tabs-datos-principales-discapacidad :tipo_discapacidades="tipo_discapacidades">
+                    </tabs-datos-principales-discapacidad>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+
+                <b-card-text>
+                  <!-- <h5 style="color: #64001D;">Idioma/Lengua del Personal</h5> -->
+                    <!-- <h6>Idioma/Lengua</h6> -->
+                    <!-- <b-alert variant="secondary" show>
                     <b-container fluid>
                       <b-row>
                         <b-col>
-                          <b-form-group id="input-group-1" label="Codigo:" label-for="input-1">
-                            <b-form-input
-                                id="input-1"
-                                placeholder="Ingrese código"
-                                autocomplete="off"
-                                :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
-                              <div v-if="$page.props.errors.codigo" class="text-danger">
-                              {{ $page.props.errors.codigo }}
-                              </div>
-                          </b-form-group> 
-                        </b-col>
-                        <b-col>       
-                          <b-form-group label-size="sm" id="input-group-14" label="Tipo:" label-for="input-2">
-                            <b-form-select
-                              size="sm"
-                              :options="optionsTipo">
-                            </b-form-select>
-                          </b-form-group>                    
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-3" label="Régimen:" label-for="input-3">
+                          <b-form-group id="input-group-23" label="Seleccione Idioma:" label-for="input-23">
                             <b-form-select 
-                              :options="optionsVinculoLaboral" 
+                              :options="idiomas" 
                               class="mt-0">
                             </b-form-select>
-                            <div v-if="$page.props.errors.codigo" class="text-danger">
-                            {{ $page.props.errors.codigo }}
-                            </div>
-                          </b-form-group> 
-                        </b-col>
-                      </b-row>
-                      <b-row>
-                        <b-col>
-                          <b-form-group id="input-group-4" label="Horas Semanales:" label-for="input-4">
-                            <b-form-input
-                              id="input-4"
-                              placeholder="Ingrese horas semanales"
-                              autocomplete="off"
-                              :readonly="accion == 'Mostrar'"
-                              type="number"
-                            ></b-form-input>
-                            <div v-if="$page.props.errors.codigo" class="text-danger">
-                            {{ $page.props.errors.codigo }}
-                            </div>
-                        </b-form-group> 
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-5" label="Categoría:" label-for="input-5">
-                            <b-form-select 
-                              :options="optionsCategoria" 
-                              class="mt-0">
-                            </b-form-select>
-                            <div v-if="$page.props.errors.codigo" class="text-danger">
-                            {{ $page.props.errors.codigo }}
-                            </div>
-                        </b-form-group>  
-                        </b-col>
-                        <b-col>
-                          <b-form-group label-size="sm" id="input-group-14" label="Cargo:" label-for="input-2">
-                            <b-form-select
-                              size="sm"
-                              :options="optionsCargo">
-                            </b-form-select>
-                          </b-form-group> 
-                        </b-col>
-                      </b-row>
-                      <b-row>
-                        <b-col>
-                          <b-form-group label-size="sm" id="input-group-14" label="Funcionario:" label-for="input-2">
-                            <b-form-select
-                              size="sm"
-                              :options="optionsSINO">
-                            </b-form-select>
-                          </b-form-group> 
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-                              <b-form-select 
-                              :options="optionsEstado" 
-                              class="mt-0">
-                              </b-form-select>
-                              <div v-if="$page.props.errors.codigo" class="text-danger">
-                              {{ $page.props.errors.codigo }}
-                              </div>
                           </b-form-group>
                         </b-col>
                         <b-col>
-                          <b-form-group id="input-group-6" label="Observación:" label-for="input-6">
-                            <b-form-input
-                            id="input-6"
-                            placeholder="Ingrese observación"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
-                              <div v-if="$page.props.errors.codigo" class="text-danger">
-                              {{ $page.props.errors.codigo }}
-                              </div>
+                          <b-form-group id="input-group-23" label="Es Principal/Nativo:" label-for="input-23">
+                            <b-form-select 
+                              :options="optionsSINO" 
+                              class="mt-0">
+                            </b-form-select>
+                          </b-form-group>
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-23" label="Nivel Conversación:" label-for="input-23">
+                            <b-form-select 
+                              :options="optionsNivelIdioma" 
+                              class="mt-0">
+                            </b-form-select>
+                          </b-form-group>
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-23" label="Nivel Escritura:" label-for="input-23">
+                            <b-form-select 
+                              :options="optionsNivelIdioma" 
+                              class="mt-0">
+                            </b-form-select>
                           </b-form-group>
                         </b-col>
                       </b-row>
+
                     </b-container>
+                    </b-alert> -->
+                    <!-- <h6>Discapacidad</h6> -->
+                    <!-- <h5 style="color: #64001D;">Discapacidades del Personal</h5>
+                    <b-alert variant="secondary" show>
+                      <container fluid>
+                        <b-row>
+                          <b-col>
+                          <b-form-group id="input-group-23" label="Es discapacitado/a?" label-for="input-23">
+                            <b-form-select 
+                              v-model="legajoForm.esDiscapacitado" 
+                              :options="optionsSINO" 
+                              class="mt-0">
+                            </b-form-select>
+                          </b-form-group>
+                          </b-col>
+                          <b-col>
+                          <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23" v-if="legajoForm.esDiscapacitado == true">
+                            <b-form-select 
+                              :options="tipo_discapacidades" 
+                              class="mt-0">
+                            </b-form-select>
+                          </b-form-group>
+                          </b-col>
+                          <b-col>
+                          </b-col>
+                          <b-col>
+                          </b-col>
+                        </b-row>
+                      </container>
+                    </b-alert> -->
                 </b-card-text>  
               </b-tab>
               <b-tab title="Estudios Realizados" title-item-class="mytab">
@@ -715,66 +712,6 @@
                             autocomplete="off"
                           ></b-form-input>
                         </b-form-group>
-                      </b-col>
-                    </b-row>
-                  </b-container>
-                </b-card-text>
-              </b-tab>
-              <b-tab title="Tiempo de Servicios" title-item-class="mytab">
-                <b-card-text>
-                  <!-- Tab Tiempo de Servicios -->
-                  <h5 style="color: #64001D;">Tiempo de Servicios del Personal</h5>
-                  <b-container fluid>
-                    <b-row>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Ingreso:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                          </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio Contrato:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                        </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin Contrato:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                        </b-form-group> 
-                      </b-col>
-                    </b-row>
-                    <b-row>
-                       <b-col>
-                          <b-form-group label-size="sm" id="input-group-14" label="Fecha Nombramiento:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                          </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio Cargo:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                          </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin Cargo:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                          </b-form-group> 
                       </b-col>
                     </b-row>
                   </b-container>
@@ -879,6 +816,11 @@ import AdminLayout from "@/Layouts/AdminLayout";
 // import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 // import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 import TabsFamilia from "@/Layouts/TabsFamilia";
+import TabsDocumentos from "@/Layouts/TabsDocumentos";
+import TabsPrueba from "@/Layouts/TabsPrueba";
+import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
+import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
+
 
 export default {
   name: "escalafon.legajos.show",
@@ -886,8 +828,10 @@ export default {
   components: {
     AdminLayout,
     TabsFamilia,
-    // TableCargoLaboral,
-    // FormCargoLaboral
+    TabsDocumentos,
+    TabsDatosPrincipalesIdioma,
+    TabsPrueba,
+    TabsDatosPrincipalesDiscapacidad,
   },
   data() {
     return {
@@ -1009,8 +953,13 @@ export default {
         { value: 'ADMINISTRATIVO', text: 'ADMINISTRATIVO' },        
       ],
       optionsSINO:[
-        { value: 'SI', text: 'SI' },
-        { value: 'NO', text: 'NO' },
+        { value: true, text: 'SI' },
+        { value: false, text: 'NO' },
+      ],
+      optionsNivelIdioma:[
+        { value: '1', text: 'BÁSICO' },
+        { value: '2', text: 'INTERMEDIO' },
+        { value: '3', text: 'AVANZADO' },
       ],
       optionsTipoDocumentoAnexo:[
         { value: '1', text: 'CURRICULUM VITAE' },
@@ -1087,6 +1036,7 @@ export default {
       let formData = new FormData();
       formData.append("tipo_documento_legajo_id", '1');
       formData.append("documento", this.files.file_doc);
+      console.log(formData);
 
       axios
         .post("escalafon/subir-archivo", formData, config)

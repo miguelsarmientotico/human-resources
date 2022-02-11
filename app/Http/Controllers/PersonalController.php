@@ -10,6 +10,7 @@ use App\Models\DocumentoIdentidad;
 use App\Models\TipoDocumento;
 use App\Models\Idioma;
 use App\Models\TipoDiscapacidad;
+use App\Models\TipoDocumentoLegajo;
 use App\Models\Grado;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -146,37 +147,61 @@ class PersonalController extends Controller
     {
         $this->validate($request, [
             'documento' => 'required|file|mimes:pdf|max:2048',
-            'tipo_documento_legajo_id' => 'required|int'
+            'documentoForm' => 'required',
         ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['documentoForm']);
 
-        if($request->hasfile('documento')){
-            $file = $request->file('documento');
-            $name = time().'.pdf';
-            $year = now()->year;
-            $path = $year.'/'.$request->tipo_documento_legajo_id.'/'.auth()->user()->id.'/files'; // ver la estructura de archivos
-            $file->move(\Storage::path($path), $name);
+        try {
+            \DB::beginTransaction();
 
-            $archivo= new Archivo();
-            $archivo->path = $path.'/'.$name;
-            $archivo->nombre = "Resolución";
-            $archivo->ext = 'pdf';
-            $archivo->mime = 'application/pdf';
-            $archivo->estado = true;
-            $archivo->uploaded_at = now();
-            $archivo->user_id = auth()->user()->id;
+            if($request->hasfile('documento')){
+                $file = $request->file('documento');
+                $name = time().'.pdf';
+                $year = now()->year;
+                $path = $year.'/'.$form->tipo_documento_legajo_id.'/'.auth()->user()->id.'/files';
+                $file->move(\Storage::path($path), $name);
 
-            if ($archivo->save()) {
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+
+                $archivo= new Archivo();
+                $archivo->path = $path.'/'.$name;
+                $archivo->nombre = "Resolución";
+                $archivo->ext = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
                 $documento_legajo = new DocumentoLegajo();
                 $documento_legajo->archivo_id = $archivo->id;
-                $documento_legajo->tipo_documento_legajo_id = $request->tipo_documento_legajo_id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
                 $documento_legajo->save();
-            } else {
-                return response()->json(['errors' => 'No se subió el archivo correctamente'], 500);
-            }
-        } else {
-            return response()->json(['errors' => 'Ocurrió un error a subir el archivo'], 500);
-        }
 
-        return response()->json(['errors' => null, 'file_id' => $archivo->id]);
+                $documento_identidad = new DocumentoIdentidad;
+                $documento_identidad->tipo_documento_id = $form->tipo_documento_id;
+                $documento_identidad->documento_legajo_id = $documento_legajo->id;
+                $documento_identidad->numero_documento = $form->numero_documento;
+                $documento_identidad->persona_id = $form->persona_id;
+                $documento_identidad->fecha_vencimiento = $form->fecha_vencimiento;
+                $documento_identidad->es_principal = $form->es_principal;
+                $documento_identidad->save();
+            } else {
+                return response()->json(['errors' => 'Ocurrió un error a subir el archivo'], 500);
+            }
+
+            \DB::commit();
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('subirArchivo, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            throw new \Exception("No se pudo crear el documento de identidad");
+        }
+    }
+
+    public function crearDocumento(Request $request)
+    {
+       
     }
 }

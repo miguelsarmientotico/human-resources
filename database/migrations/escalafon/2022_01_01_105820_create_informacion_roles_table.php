@@ -21,16 +21,22 @@ class CreateInformacionRolesTable extends Migration
             $table->unsignedTinyInteger('tipo_categoria_id')->comment('Identificador de categoría');
             $table->string('observacion', 250)->comment("Observacion realizada");
             $table->unsignedTinyInteger('cargo_laboral_id')->comment('Identificador de carga laboral');
-            $table->unsignedTinyInteger('estudio_id')->comment('Identificador de estudios');
+            // $table->unsignedTinyInteger('estudio_id')->comment('Identificador de estudios');
             $table->unsignedTinyInteger('historial_id')->comment('Identificador de historial');
+            $table->unsignedTinyInteger('info_licencia_id')->comment('Identificador de información de licencia');
+            $table->unsignedTinyInteger('info_reconocimiento_id')->comment('Identificador de tipo de reconocimiento');
 
             $table->timestamps();
             $table->softDeletes();
             
             $table->foreign('tipo_categoria_id')->references('id')->on('tipo_categorias')->onUpdate('cascade');
             $table->foreign('cargo_laboral_id')->references('id')->on('cargo_laborales')->onUpdate('cascade');
-            $table->foreign('estudio_id')->references('id')->on('estudios')->onUpdate('cascade');
+            // $table->foreign('estudio_id')->references('id')->on('estudios')->onUpdate('cascade');
             $table->foreign('historial_id')->references('id')->on('historiales')->onUpdate('cascade');
+
+            $table->foreign('info_licencia_id')->references('id')->on('info_licencias')->onUpdate('cascade');
+            $table->foreign('info_reconocimiento_id')->references('id')->on('reconocimientos')->onUpdate('cascade');
+
         });
     }
 

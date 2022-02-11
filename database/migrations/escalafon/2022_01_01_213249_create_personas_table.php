@@ -21,7 +21,7 @@ class CreatePersonasTable extends Migration
             $table->string('nacionalidad', 50)->comment("Nacionalidad de la persona");
             $table->enum('sexo', ['M', 'F'])->comment('Sexo de la persona');
             $table->date('fecha_nacimiento')->comment("Fecha de nacimiento");
-            $table->string('edad', 50)->comment("Edad de la persona");
+            // $table->string('edad', 50)->comment("Edad de la persona");
             $table->string('correo_institucional', 50)->nullable()->comment("Correo institucional de la persona");
             $table->string('correo_principal', 50)->comment("Correo principal de la persona");
             $table->string('telefono', 50)->comment("Telefono de la persona");

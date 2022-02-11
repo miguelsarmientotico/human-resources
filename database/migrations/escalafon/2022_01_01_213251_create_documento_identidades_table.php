@@ -16,18 +16,23 @@ class CreateDocumentoIdentidadesTable extends Migration
         Schema::create('documento_identidades', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de registro de documento');
             $table->unsignedTinyInteger('tipo_documento_id')->comment("Identificador de tipo de documento");
+            $table->unsignedTinyInteger('documento_legajo_id')->comment("Identificador de documento legajo");
+
             $table->string('numero_documento', 15)->comment("Numero del documento");
             $table->boolean('servicio_militar')->default(false)->comment("Si realizo servicio militar");
             $table->string('arma_militar')->nullable()->comment("Arma militar que maneja");
             $table->string('clase_militar')->nullable()->comment("Clase militar a la que pertenece");
             $table->string('grado_militar')->nullable()->comment("Grado militar obtenido");
             $table->unsignedTinyInteger('persona_id')->comment('Identificador del persona');
-
+            $table->date('fecha_vencimiento')->nullable()->comment("Fecha de vencimiento del documento");
+            $table->boolean('es_principal')->comment("Es el documento principal");
+            
             $table->timestamps();
             $table->softDeletes();            
 
             $table->foreign('tipo_documento_id')->references('id')->on('tipo_documentos')->onUpdate('cascade');
             $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
+            $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->onUpdate('cascade');
         });
     }
 
