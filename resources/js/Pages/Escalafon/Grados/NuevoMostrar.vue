@@ -9,12 +9,12 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.grados.index')">Lista de Grados</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} grado</li>
+          <li class="breadcrumb-item active">{{ accion }} Grado</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="gradoForm.descripcion"

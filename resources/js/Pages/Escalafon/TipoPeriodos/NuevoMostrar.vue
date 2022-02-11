@@ -7,18 +7,18 @@
             <inertia-link :href="route('escalafon.tipo_periodos.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_periodos.index')">Lista de Tipos de Periodos</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_periodos.index')">Lista de Tipos de Periodo</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Tipo de Periodo</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="tipoPeriodoForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>

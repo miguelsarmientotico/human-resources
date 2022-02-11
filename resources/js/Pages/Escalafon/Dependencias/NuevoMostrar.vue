@@ -9,12 +9,12 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} dependencia</li>
+          <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Nombre:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="institucionForm.nombre"
@@ -26,7 +26,7 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="parent_id:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Dependencia:" label-for="input-2">
             <b-form-select 
               id="input-9" 
               v-model="institucionForm.parent_id"
@@ -100,6 +100,8 @@ export default {
     };
   },
   created() {
+    console.log(this.dependencia);
+    console.log(this.dependencias);
     
     if (!this.dependencia || !this.dependencia.id) {
       this.accion = "Crear";
@@ -114,7 +116,6 @@ export default {
   },
   methods: {
     registrar() {
-      console.log("dependencias", this.institucionForm);
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
     },
     actualizar() {

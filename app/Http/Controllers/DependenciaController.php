@@ -33,13 +33,15 @@ class DependenciaController extends Controller
 
   public function show(Dependencia $dependencia){
     //dd($dependencia);
-    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia'));
+    $dependencias = Dependencia::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia','dependencias'));
   }
 
   public function create()
   {
-    $dependencias = null;
-    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencias'));
+    $dependencia = null;
+    $dependencias = Dependencia::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia', 'dependencias'));
   }
 
   public function store(Request $request)

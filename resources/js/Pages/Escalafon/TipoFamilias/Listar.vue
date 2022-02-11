@@ -86,7 +86,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.legajos.show', row.item.id)"
+              :href="route('escalafon.tipo_familias.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
@@ -139,17 +139,17 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
         },
         {
           key: "descripcion",
-          label: "DESCRIPCION",
+          label: "Descripción",
           class: "text-center",
           sortable: true,
         },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
@@ -189,8 +189,8 @@ export default {
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
-          title: "Desactivar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Tipo de Familiar?", {
+          title: "Desactivar Tipo de Familiar",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -205,8 +205,8 @@ export default {
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
-          title: "Restaurar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Tipo de Familiar?", {
+          title: "Restaurar Tipo de Familiar",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",

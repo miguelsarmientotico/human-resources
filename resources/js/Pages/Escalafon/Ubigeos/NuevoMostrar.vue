@@ -14,19 +14,7 @@
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="codigo_ubigeo:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="ubigeoForm.codigo"
-              placeholder="Descripcion"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-            ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="pais:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="ubigeoForm.pais"
@@ -38,7 +26,7 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="departamento:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="ubigeoForm.departamento"
@@ -50,7 +38,7 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="provincia:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="ubigeoForm.provincia"
@@ -62,7 +50,7 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="distrito:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="ubigeoForm.distrito"
@@ -74,7 +62,7 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="distrito:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripcion:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="ubigeoForm.descripcion"

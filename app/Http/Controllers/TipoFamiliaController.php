@@ -33,7 +33,7 @@ class TipoFamiliaController extends Controller
   }  
 
   public function show(TipoFamilia $tipo_familia){
-    return Inertia::render('Escalafon/TipoFamilias/Listar', compact('tipo_familia'));
+    return Inertia::render('Escalafon/TipoFamilias/NuevoMostrar', compact('tipo_familia'));
   }
 
   public function create()

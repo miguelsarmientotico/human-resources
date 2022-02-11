@@ -7,18 +7,18 @@
             <inertia-link :href="route('escalafon.tipo_documentos.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_documentos.index')">Lista de Tipo de Documentos</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_documentos.index')">Lista de Tipos de Documento</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Tipo Documentos</li>
+          <li class="breadcrumb-item active">{{ accion }} Tipo de Documento</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="tInstForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>

@@ -7,14 +7,14 @@
             <inertia-link :href="route('escalafon.tipo_documento_legajos.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_documento_legajos.index')">Lista de Tipo Documento Legajos</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_documento_legajos.index')">Lista de Tipos  Documento Legajo</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} tipo documento legajo</li>
+          <li class="breadcrumb-item active">{{ accion }} Tipo Documento Legajo</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="nombre:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Nombre:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="tipodlForm.nombre"
@@ -26,11 +26,11 @@
               {{ $page.props.errors.nombre }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="tipodlForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
@@ -100,8 +100,6 @@ export default {
       this.$inertia.post(route("escalafon.tipo_documento_legajos.store"), this.tipodlForm);
     },
     actualizar() {
-      // debugger;
-      // console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.put(route("escalafon.tipo_documento_legajos.update", [this.tipo_documento_legajo.id]), this.tipodlForm);
     },
     cancelar() {
@@ -113,8 +111,7 @@ export default {
 <style scoped>
 
   ::v-deep .nav-pills .mytab .nav-link:not(.active) {
-    background-color: #F6F6F6 !important;
-  }
+    background-color: #F6F6F6 !important; }
 
   ::v-deep .nav-pills .mytab .nav-link {
     background-color: #64001D !important;

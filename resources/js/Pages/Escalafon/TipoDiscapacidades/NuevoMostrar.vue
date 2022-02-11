@@ -7,18 +7,18 @@
             <inertia-link :href="route('escalafon.tipo_discapacidades.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_discapacidades.index')">Lista de Tipo de Discapacidad</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_discapacidades.index')">Lista de Tipo de Discapacidades</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} tipo de discapacidad</li>
+          <li class="breadcrumb-item active">{{ accion }} Tipo de Discapacidad</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="gradoForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
