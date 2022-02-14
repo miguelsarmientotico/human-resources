@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('dashboard')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('admin.permissions.index')">Lista de Permisos</inertia-link>
+            <inertia-link :href="route('escalafon.permissions.index')">Lista de Permisos</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Permisos</li>
         </ol>
@@ -48,7 +48,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 
 export default {
-  name: "admin.permissions.show",
+  name: "escalafon.permissions.show",
   props: ["permission"],
   components: {
     AdminLayout,
@@ -76,10 +76,10 @@ export default {
   },
   methods: {
     registrar() {
-      this.$inertia.post(route("admin.permissions.store"), this.permissionForm);
+      this.$inertia.post(route("escalafon.permissions.store"), this.permissionForm);
     },
     actualizar() {
-      this.$inertia.put(route("admin.permissions.update", [this.permission.id]), this.permissionForm);
+      this.$inertia.put(route("escalafon.permissions.update", [this.permission.id]), this.permissionForm);
     },
   },
 };

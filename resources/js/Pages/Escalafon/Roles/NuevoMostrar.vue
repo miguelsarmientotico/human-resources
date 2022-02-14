@@ -8,7 +8,7 @@
                     >
                 </li>
                 <li class="breadcrumb-item">
-                    <inertia-link :href="route('admin.roles.index')" v-if="$permissions.can([{ name: 'Listar Roles' }])">
+                    <inertia-link :href="route('escalafon.roles.index')" v-if="$permissions.can([{ name: 'Listar Roles' }])">
                         Lista de roles
                     </inertia-link>
                 </li>
@@ -130,7 +130,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 
 export default {
-    name: "admin.roles.show",
+    name: "escalafon.roles.show",
     props: ["role", "permissions"],
     components: {
         AdminLayout
@@ -222,11 +222,11 @@ export default {
             }
         },
         registrar() {
-            this.$inertia.post(route("admin.roles.store"), this.formData);
+            this.$inertia.post(route("escalafon.roles.store"), this.formData);
         },
         actualizar() {
             this.$inertia.put(
-                route("admin.roles.update", [this.formData.id]),
+                route("escalafon.roles.update", [this.formData.id]),
                 this.formData
             );
         },

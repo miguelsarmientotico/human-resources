@@ -21,7 +21,7 @@ class RolController extends Controller
     public function index(Request $request)
     {
         if (!$request->has('page')) {
-            return Inertia::render('Admin/Roles/Listar');
+            return Inertia::render('Escalafon/Roles/Listar');
         }
 
         $query = Rol::where('name', 'ilike', '%' . $request->filter . '%')->orderBy('id','ASC');
@@ -48,7 +48,7 @@ class RolController extends Controller
         $role->permisos_seleccionados = array();
         $permissions = Permission::all();
 
-        return Inertia::render('Admin/Roles/NuevoMostrar', compact('role', 'permissions'));
+        return Inertia::render('Escalafon/Roles/NuevoMostrar', compact('role', 'permissions'));
     }
 
     /**
@@ -70,7 +70,7 @@ class RolController extends Controller
             Log::error('RolController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
         }
 
-        return redirect()->route('admin.roles.index')->with($result);
+        return redirect()->route('escalafon.roles.index')->with($result);
     }
 
     /**
@@ -91,7 +91,7 @@ class RolController extends Controller
         $role->permisos_seleccionados = $permisos_seleccionados;
         $permissions = Permission::all();
 
-        return Inertia::render('Admin/Roles/NuevoMostrar', compact('role', 'permissions'));
+        return Inertia::render('Escalafon/Roles/NuevoMostrar', compact('role', 'permissions'));
     }
 
     /**
@@ -123,7 +123,7 @@ class RolController extends Controller
             $result = ['errorMessage' => 'No se pudo actualizar el rol'];
             Log::error('RolController@update, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
         }
-        return Inertia::render('Admin/Roles/Listar')->with($result);
+        return Inertia::render('Escalafon/Roles/Listar')->with($result);
         //return redirect()->route('admin.roles.index')
     }
 
@@ -142,7 +142,7 @@ class RolController extends Controller
             $result = ['errorMessage' => 'No se pudo eliminar el rol'];
             Log::error('RolController@destroy, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
         }
-        return redirect()->route('admin.roles.index')->with($result);
+        return redirect()->route('escalafon.roles.index')->with($result);
     }
 
     /**

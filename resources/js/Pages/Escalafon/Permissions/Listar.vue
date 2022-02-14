@@ -10,7 +10,7 @@
         </ol>
         <inertia-link
           class="btn btn-success float-right"
-          :href="route('admin.permissions.create')"
+          :href="route('escalafon.permissions.create')"
         >
           Nuevo
         </inertia-link>
@@ -96,7 +96,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('admin.permissions.show', row.item.id)"
+              :href="route('escalafon.permissions.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
@@ -139,7 +139,7 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
-  name: "admin.permissions.index",
+  name: "escalafon.permissions.index",
   components: {
     AdminLayout,
   },
@@ -187,7 +187,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`admin/permissions${params}`);
+      const promise = axios.get(`escalafon/permissions${params}`);
 
       return promise.then((response) => {
         const permissions = response.data.data;
@@ -207,7 +207,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("admin.permissions.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.permissions.destroy", [item.id]));
             this.refreshTable();
           }
         });
@@ -223,7 +223,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("admin.permissions.restore", [item.id]));
+            this.$inertia.post(route("escalafon.permissions.restore", [item.id]));
             this.refreshTable();
           }
         });

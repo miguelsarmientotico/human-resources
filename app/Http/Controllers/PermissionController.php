@@ -12,7 +12,7 @@ class PermissionController extends Controller
     public function index(Request $request)
     {
         if(!$request->has('page')){
-            return Inertia::render('Admin/Permissions/Listar');
+            return Inertia::render('Escalafon/Permissions/Listar');
         }
 
         $query = Permission::where('name', 'ilike', '%' . $request->filter . '%')
@@ -32,13 +32,13 @@ class PermissionController extends Controller
     }  
 
     public function show(Permission $permission){
-        return Inertia::render('Admin/Permissions/NuevoMostrar', compact('permission'));
+        return Inertia::render('Escalafon/Permissions/NuevoMostrar', compact('permission'));
     }
     
     public function create()
     {
         $permission = null;
-        return Inertia::render('Admin/Permissions/NuevoMostrar', compact('permission'));
+        return Inertia::render('Escalafon/Permissions/NuevoMostrar', compact('permission'));
     }
 
     public function store(Request $request)
@@ -57,7 +57,7 @@ class PermissionController extends Controller
             $result = ['errorMessage' => 'No se pudo crear el Permiso'];
         }
 
-        return redirect()->route('admin.permissions.index')->with($result);
+        return redirect()->route('escalafon.permissions.index')->with($result);
     }
 
     public function update(Request $request, Permission $permission)
@@ -75,7 +75,7 @@ class PermissionController extends Controller
             $result = ['errorMessage' => 'No se pudo actualizar'];
         }
 
-        return redirect()->route('admin.permissions.index')->with($result);
+        return redirect()->route('escalafon.permissions.index')->with($result);
     }
 
     public function destroy(Permission $permission){

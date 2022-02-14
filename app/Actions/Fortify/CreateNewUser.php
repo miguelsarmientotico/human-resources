@@ -26,9 +26,7 @@ class CreateNewUser implements CreatesNewUsers
     {
         $messages = [];
         Validator::make($input, [
-            'firstname' => ['required', 'string', 'max:255'],
-            'fathername' => ['required', 'string', 'max:255'],
-            'mothername' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
             //'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'email' => ['required', 'string', 'email', 'max:255', new FindEmailVerified, new EmailNotInDomains],
             'password' => $this->passwordRules(),
@@ -39,28 +37,10 @@ class CreateNewUser implements CreatesNewUsers
             //'email_verified_at' => ['required', 'string', 'min:8', 'max:15', 'unique:users']
         ], $messages, ['ndoc' => 'documento de identidad'])->validate();
 
-        // Validar que no tenga ya dos carreras
-        /* $escuelas = \DB::table('acdidal as a')
-            ->join('acdiden as b', 'b.cui', '=', 'a.cui')
-            ->leftJoin('actescu as c', 'c.nues', '=', 'a.nues')
-            ->select('a.nues', 'cond')
-            ->where('b.dic', 'D'.$input['ndoc'])
-            ->where('c.nive', 'Z')
-            ->whereIn('cond', ['A', 'N', 'I', 'E'])
-            ->get(); 
-
-        if(count($escuelas) >= 2){
-            throw ValidationException::withMessages(['cannot_register' => 'Lo sentimos, no puede registrarse porque ya ha ingresado en dos procesos anteriores.']);
-        } */
-
         return User::create([
-            'firstname' => $input['firstname'],
-            'fathername' => $input['fathername'],
-            'mothername' => $input['mothername'],
+            'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'docu_tipo_id' => $input['docu_tipo_id'],
-            'ndoc' => $input['ndoc']
         ]);
     }
 }
