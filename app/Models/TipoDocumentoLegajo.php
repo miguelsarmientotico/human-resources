@@ -14,6 +14,8 @@ class TipoDocumentoLegajo extends Model
 
     protected $fillable = [
         'nombre',
-        'descripcion'
+        'descripcion',
+        'extension',
+        'mime',
     ];
 }

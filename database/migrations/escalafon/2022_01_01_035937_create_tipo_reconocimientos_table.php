@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateTipoLicenciasTable extends Migration
+class CreateTipoReconocimientosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,10 @@ class CreateTipoLicenciasTable extends Migration
      */
     public function up()
     {
-        Schema::create('tipo_licencias', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de registro de tipo de licencia del personal');
-            $table->string('descripcion', 50)->comment("Descripción del tipo de licencia");
-            
+        Schema::create('tipo_reconocimientos', function (Blueprint $table) {
+            $table->tinyIncrements('id')->comment('Identificador de registro de informacion de tipos de reconocimiento del personal');
+            $table->string('descripcion', 50)->comment("Descripción del tipo Reconocimiento");
+
             $table->timestamps();
             $table->softDeletes();            
         });
@@ -29,6 +29,6 @@ class CreateTipoLicenciasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('tipo_licencias');
+        Schema::dropIfExists('tipo_reconocimientos');
     }
 }

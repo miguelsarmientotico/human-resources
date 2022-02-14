@@ -85,7 +85,7 @@ export default {
   },
   methods: {
     formatter (value) {
-      return value.toUpperCase()
+      return value.toUpperCase();
     },
     registrar() {
       this.$inertia.post(route("escalafon.grados.store"), this.gradoForm);

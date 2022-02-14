@@ -19,12 +19,15 @@ class CreateEstudiosTable extends Migration
             $table->string('escuela_grado', 100)->comment("Descripcion de la escuela del grado obtenido");
             $table->unsignedTinyInteger('institucion_id')->comment('Identificador de id de institución');
             $table->date('fecha_obtencion')->comment("Fecha de la Obtención del Grado de Estudios");
-            
+            $table->boolean('validado_sunedu')->comment("Grado de Estudios validado por SUNEDU");
+            $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Identificador de estudios');
+
             $table->timestamps();
             $table->softDeletes();
             
             $table->foreign('grado_id')->references('id')->on('grados')->onUpdate('cascade');
             $table->foreign('institucion_id')->references('id')->on('instituciones')->onUpdate('cascade');
+            $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->onUpdate('cascade');
         });
     }
 

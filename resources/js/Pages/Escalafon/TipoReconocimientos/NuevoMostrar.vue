@@ -21,19 +21,9 @@
               placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-3" label="Fecha:" label-for="input-3">
-            <b-form-datepicker 
-              id="example-datepicker" 
-              v-model="institucionForm.fecha" 
-              class="mb-2"
-            >
-            </b-form-datepicker>
-            <div v-if="$page.props.errors.fecha" class="text-danger">
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
@@ -92,13 +82,15 @@ export default {
     } else {
       this.institucionForm = {
         descripcion: this.tipo_reconocimiento.descripcion,
-        fecha: this.tipo_reconocimiento.fecha,
       };
 
       this.accion = "Mostrar";
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
     registrar() {
       console.log("page",this.$page.props.errors);
       this.$inertia.post(route("escalafon.tipo_reconocimientos.store"), this.institucionForm);

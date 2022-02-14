@@ -17,6 +17,7 @@ class CreateReconocimientosTable extends Migration
             $table->tinyIncrements('id')->comment('Identificador de registro de los reconocimientos del personal');            
             $table->unsignedTinyInteger('tipo_reconocimiento_id')->comment('Identificador de tipos de reconocimiento del personal');
             $table->integer('tiempo_efectivo')->comment('tiempo efectivo laboral');
+            $table->date('fecha')->comment('Fecha de obtención del reconocimiento');
 
             $table->timestamps();
             $table->softDeletes();            
