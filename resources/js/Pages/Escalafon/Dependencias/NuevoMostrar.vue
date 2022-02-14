@@ -34,7 +34,11 @@
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
-                <option :value="null" selected >
+                <option 
+                  :value="null" 
+                  :key="null" 
+                  selected 
+                >
                   NINGUNO
                 </option>
               </template>
@@ -121,7 +125,7 @@ export default {
     },
     actualizar() {
       // debugger;
-      // console.log("this.legajoForm:", this.legajoForm);
+      console.log("this.legajoForm:", this.institucionForm);
       this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
     },
     cancelar() {
