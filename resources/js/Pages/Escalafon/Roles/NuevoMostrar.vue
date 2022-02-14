@@ -21,6 +21,7 @@
               placeholder="Nombre"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.nombre" class="text-danger">
               {{ $page.props.errors.nombre }}
@@ -96,6 +97,9 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
     registrar() {
       this.$inertia.post(route("escalafon.roles.store"), this.rolForm);
     },

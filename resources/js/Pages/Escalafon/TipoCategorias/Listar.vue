@@ -190,7 +190,7 @@ export default {
     eliminar(item) {
       this.$bvModal
         .msgBoxConfirm("¿Esta seguro de querer desactivar este Tipo de Categoría?", {
-          title: "Desactivar Legajo",
+          title: "Desactivar Tipo de Catagoria",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -198,15 +198,16 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.tipo_categorias.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.tipo_categorias.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
         .msgBoxConfirm("¿Esta seguro de querer restaurar este Tipo de Categoría?", {
-          title: "Restaurar Legajo",
+          title: "Restaurar Tipo de Categoría",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -214,8 +215,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.tipo_categorias.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.tipo_categorias.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },

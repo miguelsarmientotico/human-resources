@@ -165,7 +165,7 @@ export default {
   },
   methods: {
     refreshTable() {
-      this.$refs.tbl_personas.refresh();
+      this.$refs.tbl_tipo_discapacidades.refresh();
     },
     myProvider(ctx) {
 
@@ -198,8 +198,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.tipo_discapacidades.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.tipo_discapacidades.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
@@ -214,8 +215,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.tipo_discapacidades.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.tipo_discapacidades.restore", [item.id])).then(() => {
+              this.refreshTable();
+            });
           }
         });
     },

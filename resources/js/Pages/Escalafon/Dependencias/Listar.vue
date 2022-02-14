@@ -79,8 +79,7 @@
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
           <template v-slot:cell(parent_id)="data">
-            {{dependencias.find(element => element.parent_id == data)}}
-
+              {{getElementTable(data.item.parent_id)}}
           </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
@@ -175,6 +174,11 @@ export default {
     };
   },
   methods: {
+
+    getElementTable(parent_id) {
+      const item = this.dependencias.find(element => element.id === parent_id);
+      return typeof(item) === 'undefined' ? "": item.nombre;
+    },
     refreshTable() {
       this.$refs.tbl_dependencias.refresh();
     },
@@ -209,8 +213,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.dependencias.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.dependencias.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
@@ -225,8 +230,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.dependencias.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.dependencias.restore", [item.id])).then(()=> {
+              this.refreshTable();
+            });
           }
         });
     },

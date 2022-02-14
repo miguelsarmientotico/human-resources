@@ -204,8 +204,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.roles.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.roles.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
@@ -220,8 +221,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.roles.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.roles.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
