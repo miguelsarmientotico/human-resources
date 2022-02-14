@@ -11,8 +11,9 @@ class DependenciaController extends Controller
 {
   public function index(Request $request)
   {
+    $dependencias = Dependencia::select('id', 'nombre')->get();
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/Dependencias/Listar');
+      return Inertia::render('Escalafon/Dependencias/Listar', compact('dependencias'));
     }
 
     $query = Dependencia::where('nombre', 'like', '%' . $request->filter . '%')
