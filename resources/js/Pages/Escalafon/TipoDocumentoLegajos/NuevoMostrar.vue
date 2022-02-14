@@ -34,7 +34,6 @@
               placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -47,7 +46,7 @@
               placeholder="Extensión"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
-              :formatter="formatter3"
+              :formatter="formatterLimit"
             ></b-form-input>
             <div v-if="$page.props.errors.extension" class="text-danger">
               {{ $page.props.errors.extension }}
@@ -60,7 +59,7 @@
               placeholder="Mime"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
+              :formatter="formatterLowerCase"
             ></b-form-input>
             <div v-if="$page.props.errors.mime" class="text-danger">
               {{ $page.props.errors.mime }}
@@ -131,6 +130,12 @@ export default {
     },
     formatter3 (value) {
       return this.formatter(value).substring(0,4);
+    },
+    formatterLimit (value) {
+      return this.formatterLowerCase(value).substring(0,4);
+    },
+    formatterLowerCase (value) {
+      return value.toLowerCase();
     },
     registrar() {
       this.$inertia.post(route("escalafon.tipo_documento_legajos.store"), this.tipodlForm);

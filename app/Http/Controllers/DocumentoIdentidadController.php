@@ -51,6 +51,10 @@ class DocumentoIdentidadController extends Controller
       'arma_militar' => 'required',
       'clase_militar' => 'required',
       'grado_militar' => 'required',
+      'persona_id' => 'required',
+      'fecha_vencimiento' => 'required',
+      'es_principal' => 'required',
+      'categoria_licencia' => 'required',
     ]);
 
     $documento_identidad = new DocumentoIdentidad;
@@ -60,6 +64,10 @@ class DocumentoIdentidadController extends Controller
     $documento_identidad->arma_militar = $request->arma_militar;
     $documento_identidad->clase_militar = $request->clase_militar;
     $documento_identidad->grado_militar = $request->grado_militar;
+    $documento_identidad->persona_id = $request->persona_id;
+    $documento_identidad->fecha_vencimiento = $request->fecha_vencimiento;
+    $documento_identidad->es_principal = $request->es_principal;
+    $documento_identidad->categoria_licencia = $request->categoria_licencia;
 
     if ($documento_identidad->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -79,6 +87,10 @@ class DocumentoIdentidadController extends Controller
       'arma_militar' => 'required',
       'clase_militar' => 'required',
       'grado_militar' => 'required',
+      'persona_id' => 'required',
+      'fecha_vencimiento' => 'required',
+      'es_principal' => 'required',
+      'categoria_licencia' => 'required',
     ]);
 
     $documento_identidad->tipo_documento_id = $request->tipo_documento_id;
@@ -87,6 +99,10 @@ class DocumentoIdentidadController extends Controller
     $documento_identidad->arma_militar = $request->arma_militar;
     $documento_identidad->clase_militar = $request->clase_militar;
     $documento_identidad->grado_militar = $request->grado_militar;
+    $documento_identidad->persona_id = $request->persona_id;
+    $documento_identidad->fecha_vencimiento = $request->fecha_vencimiento;
+    $documento_identidad->es_principal = $request->es_principal;
+    $documento_identidad->categoria_licencia = $request->categoria_licencia;
 
     if ($documento_identidad->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
