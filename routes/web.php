@@ -101,7 +101,10 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::resource('legajos', PersonalController::class);
 
   /** MANEJO DE ARCHIVOS */
-  Route::post('subir-archivo', [PersonalController::class, 'subirArchivo'])->name('subir_archivo');
+  Route::post('/registrar-documento', [PersonalController::class, 'registrarDocumento'])->name('registrar_documento');
+
+  /** Crear documento identidades */
+  Route::post('documento_identidadess', [PersonalController::class, 'crearDocumento'])->name('documento_identidadess');
 
   Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
   Route::resource('cargolaborales', CargoLaboralesController::class);

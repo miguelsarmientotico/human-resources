@@ -5,6 +5,7 @@
         <div>
           <b-card no-body>
             <b-tabs pills card vertical>
+              
               <b-tab title="Datos Personales" title-item-class="mytab">
                 <!-- ASOCIANDOLO CON LA TABLA INFORMACION_ROL -->
                 <b-card-text>
@@ -16,9 +17,10 @@
                             <b-form-input
                             id="input-7"
                             v-model="legajoForm.nombres"
+                            :disabled="status_encontrado"
                             placeholder="Ingrese nombre"
                             autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             ></b-form-input>
                             <div v-if="$page.props.errors.nombres" class="text-danger">
                             {{ $page.props.errors.nombres }}
@@ -30,9 +32,10 @@
                             <b-form-input
                             id="input-8"
                             v-model="legajoForm.apellido_paterno"
+                            :disabled="status_encontrado"
                             placeholder="Ingrese apellido paterno"
                             autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             ></b-form-input>
                             <div v-if="$page.props.errors.apellido_paterno" class="text-danger">
                             {{ $page.props.errors.apellido_paterno }}
@@ -44,9 +47,10 @@
                             <b-form-input
                             id="input-9"
                             v-model="legajoForm.apellido_materno"
+                            :disabled="status_encontrado"
                             placeholder="Ingrese apellido materno"
                             autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             ></b-form-input>
                             <div v-if="$page.props.errors.apellido_materno" class="text-danger">
                             {{ $page.props.errors.apellido_materno }}
@@ -57,18 +61,11 @@
                     <b-row>
                       <b-col>
                         <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10">
-                            <!-- <b-form-input
-                            id="input-10"
-                            v-model="legajoForm.nacionalidad"
-                            placeholder="Ingrese nacionalidad"
-                            autocomplete="off"
-                            ></b-form-input> -->
-                            
                             <b-form-select 
                               v-model="legajoForm.nacionalidad" 
                               placeholder="Ingrese nacionalidad"
                               :options="optionPais" 
-                              :readonly="accion == 'Mostrar'"
+                              :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                               class="mt-0">
                             </b-form-select>
 
@@ -82,7 +79,7 @@
                             <b-form-select 
                               v-model="legajoForm.sexo" 
                               :options="optionsSexo" 
-                              :readonly="accion == 'Mostrar'"
+                              :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                               class="mt-0">
                             </b-form-select>
                             <div v-if="$page.props.errors.sexo" class="text-danger">
@@ -97,7 +94,7 @@
                             v-model="legajoForm.edad"
                             placeholder="Ingrese edad"
                             autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             type="number"
                             ></b-form-input>
                             <div v-if="$page.props.errors.edad" class="text-danger">
@@ -114,7 +111,7 @@
                             v-model="legajoForm.correo_institucional"
                             placeholder="Ingrese correo insitucional"
                             autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             ></b-form-input>
                             <div v-if="$page.props.errors.correo_institucional" class="text-danger">
                             {{ $page.props.errors.correo_institucional }}
@@ -128,7 +125,7 @@
                             v-model="legajoForm.correo_principal"
                             placeholder="Ingrese correo personal"
                             autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             ></b-form-input>
                             <div v-if="$page.props.errors.correo_principal" class="text-danger">
                             {{ $page.props.errors.correo_principal }}
@@ -142,7 +139,7 @@
                             v-model="legajoForm.telefono"
                             placeholder="Ingrese numero de telefóno"
                             autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             type="number"
                             ></b-form-input>
                             <div v-if="$page.props.errors.telefono" class="text-danger">
@@ -159,7 +156,7 @@
                             v-model="legajoForm.celular"
                             placeholder="Ingrese numero celular"
                             autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             type="number"
                             ></b-form-input>
                             <div v-if="$page.props.errors.celular" class="text-danger">
@@ -172,7 +169,7 @@
                             <b-form-select 
                               v-model="legajoForm.estado_civil" 
                               :options="optionEstadoCivil" 
-                              :readonly="accion == 'Mostrar'"
+                              :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                               class="mt-0">
                             </b-form-select>
                             <div v-if="$page.props.errors.estado_civil" class="text-danger">
@@ -185,7 +182,7 @@
                             <b-form-select 
                               v-model="legajoForm.grupo_sanguineo" 
                               :options="optionGrupoSanguineo" 
-                              :readonly="accion == 'Mostrar'"
+                              :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                               class="mt-0">
                             </b-form-select>
                             <div v-if="$page.props.errors.grupo_sanguineo" class="text-danger">
@@ -201,39 +198,11 @@
                           <b-form-datepicker
                             id="example-datepicker"
                             v-model="legajoForm.fecha_nacimiento"
-                            :readonly="accion == 'Mostrar'"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             locale="es-ES"
                           ></b-form-datepicker> 
                         </b-form-group>
                         
-                      </b-col>
-                      <b-col>
-                        <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19">
-                            <b-form-select 
-                              v-model="legajoForm.tipo_documento" 
-                              :options="optionsDocumentoI" 
-                              :readonly="accion == 'Mostrar'"
-                              class="mt-0">
-                            </b-form-select>
-                            <div v-if="$page.props.errors.tipo_documento" class="text-danger">
-                            {{ $page.props.errors.tipo_documento }}
-                            </div>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group id="input-group-20" label="Numero Documento:" label-for="input-20">
-                            <b-form-input
-                              id="input-20"
-                              v-model="legajoForm.numero_documento"
-                              placeholder="Ingrese numero documento"
-                              autocomplete="off"
-                              :readonly="accion == 'Mostrar'"
-                              type="number"
-                            ></b-form-input>
-                            <div v-if="$page.props.errors.numero_documento" class="text-danger">
-                            {{ $page.props.errors.numero_documento }}
-                            </div>
-                        </b-form-group>
                       </b-col>
                     </b-row>
                     <b-row>
@@ -245,7 +214,7 @@
                           Registrar
                         </b-button>
                         <b-button
-                          v-else-if="accion == 'Mostrar'"
+                          v-else-if="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                           @click="accion = 'Editar'"
                           variant="warning"
                           >Editar</b-button
@@ -260,11 +229,21 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
+              <b-tab title="Documentos de Identidad" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-doc-identidades>
+                      </tabs-doc-identidades>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
               <b-tab title="Datos Ubicaciones" title-item-class="mytab">
                 <b-card-text>
                   <!-- Tab Datos Personales -->
                   <b-container fluid>
-                    <h5 style="color: #64001D;">Dirección Nacionamiento</h5>
+                    <h5 style="color: #64001D;">Dirección Nacimiento</h5>
                     <b-row>
                       <b-col>
                         <b-form-group id="input-group-21" label="Seleccione País:" label-for="input-21">
@@ -511,144 +490,111 @@
                         </b-form-group>
                       </b-col>
                     </b-row>
-                    <!-- <b-row>
-                      <b-col cols="4">
-                      </b-col>
-                      <b-col>
-                        <b-button variant="danger"  @click="limpiar">Limpiar</b-button>
-                        <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
-                          Registrar
-                        </b-button>
-                        <b-button
-                          v-else-if="accion == 'Mostrar'"
-                          @click="accion = 'Editar'"
-                          variant="warning"
-                          >Editar</b-button
-                        >
-                        <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
-                          Actualizar
-                        </b-button>
-                      </b-col>
-                      <b-col>
-                      </b-col>
-                    </b-row> -->
                   </b-container>
                 </b-card-text>
               </b-tab>
 
               <b-tab title="Datos Principales" title-item-class="mytab">
                 <b-card-text>
-                  <h5 style="color: #64001D;">Datos Principales del Personal</h5>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                    <tabs-datos-principales-idioma :idiomas="idiomas">
+                    </tabs-datos-principales-idioma>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                    <tabs-datos-principales-discapacidad :tipo_discapacidades="tipo_discapacidades">
+                    </tabs-datos-principales-discapacidad>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+
+                <b-card-text>
+                  <!-- <h5 style="color: #64001D;">Idioma/Lengua del Personal</h5> -->
+                    <!-- <h6>Idioma/Lengua</h6> -->
+                    <!-- <b-alert variant="secondary" show>
                     <b-container fluid>
                       <b-row>
                         <b-col>
-                          <b-form-group id="input-group-1" label="Codigo:" label-for="input-1">
-                            <b-form-input
-                                id="input-1"
-                                placeholder="Ingrese código"
-                                autocomplete="off"
-                                :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
-                              <div v-if="$page.props.errors.codigo" class="text-danger">
-                              {{ $page.props.errors.codigo }}
-                              </div>
-                          </b-form-group> 
-                        </b-col>
-                        <b-col>       
-                          <b-form-group label-size="sm" id="input-group-14" label="Tipo:" label-for="input-2">
-                            <b-form-select
-                              size="sm"
-                              :options="optionsTipo">
-                            </b-form-select>
-                          </b-form-group>                    
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-3" label="Régimen:" label-for="input-3">
+                          <b-form-group id="input-group-23" label="Seleccione Idioma:" label-for="input-23">
                             <b-form-select 
-                              :options="optionsVinculoLaboral" 
+                              :options="idiomas" 
                               class="mt-0">
                             </b-form-select>
-                            <div v-if="$page.props.errors.codigo" class="text-danger">
-                            {{ $page.props.errors.codigo }}
-                            </div>
-                          </b-form-group> 
-                        </b-col>
-                      </b-row>
-                      <b-row>
-                        <b-col>
-                          <b-form-group id="input-group-4" label="Horas Semanales:" label-for="input-4">
-                            <b-form-input
-                              id="input-4"
-                              placeholder="Ingrese horas semanales"
-                              autocomplete="off"
-                              :readonly="accion == 'Mostrar'"
-                              type="number"
-                            ></b-form-input>
-                            <div v-if="$page.props.errors.codigo" class="text-danger">
-                            {{ $page.props.errors.codigo }}
-                            </div>
-                        </b-form-group> 
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-5" label="Categoría:" label-for="input-5">
-                            <b-form-select 
-                              :options="optionsCategoria" 
-                              class="mt-0">
-                            </b-form-select>
-                            <div v-if="$page.props.errors.codigo" class="text-danger">
-                            {{ $page.props.errors.codigo }}
-                            </div>
-                        </b-form-group>  
-                        </b-col>
-                        <b-col>
-                          <b-form-group label-size="sm" id="input-group-14" label="Cargo:" label-for="input-2">
-                            <b-form-select
-                              size="sm"
-                              :options="optionsCargo">
-                            </b-form-select>
-                          </b-form-group> 
-                        </b-col>
-                      </b-row>
-                      <b-row>
-                        <b-col>
-                          <b-form-group label-size="sm" id="input-group-14" label="Funcionario:" label-for="input-2">
-                            <b-form-select
-                              size="sm"
-                              :options="optionsSINO">
-                            </b-form-select>
-                          </b-form-group> 
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-                              <b-form-select 
-                              :options="optionsEstado" 
-                              class="mt-0">
-                              </b-form-select>
-                              <div v-if="$page.props.errors.codigo" class="text-danger">
-                              {{ $page.props.errors.codigo }}
-                              </div>
                           </b-form-group>
                         </b-col>
                         <b-col>
-                          <b-form-group id="input-group-6" label="Observación:" label-for="input-6">
-                            <b-form-input
-                            id="input-6"
-                            placeholder="Ingrese observación"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar'"
-                            ></b-form-input>
-                              <div v-if="$page.props.errors.codigo" class="text-danger">
-                              {{ $page.props.errors.codigo }}
-                              </div>
+                          <b-form-group id="input-group-23" label="Es Principal/Nativo:" label-for="input-23">
+                            <b-form-select 
+                              :options="optionsSINO" 
+                              class="mt-0">
+                            </b-form-select>
+                          </b-form-group>
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-23" label="Nivel Conversación:" label-for="input-23">
+                            <b-form-select 
+                              :options="optionsNivelIdioma" 
+                              class="mt-0">
+                            </b-form-select>
+                          </b-form-group>
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-23" label="Nivel Escritura:" label-for="input-23">
+                            <b-form-select 
+                              :options="optionsNivelIdioma" 
+                              class="mt-0">
+                            </b-form-select>
                           </b-form-group>
                         </b-col>
                       </b-row>
+
                     </b-container>
+                    </b-alert> -->
+                    <!-- <h6>Discapacidad</h6> -->
+                    <!-- <h5 style="color: #64001D;">Discapacidades del Personal</h5>
+                    <b-alert variant="secondary" show>
+                      <container fluid>
+                        <b-row>
+                          <b-col>
+                          <b-form-group id="input-group-23" label="Es discapacitado/a?" label-for="input-23">
+                            <b-form-select 
+                              v-model="legajoForm.esDiscapacitado" 
+                              :options="optionsSINO" 
+                              class="mt-0">
+                            </b-form-select>
+                          </b-form-group>
+                          </b-col>
+                          <b-col>
+                          <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23" v-if="legajoForm.esDiscapacitado == true">
+                            <b-form-select 
+                              :options="tipo_discapacidades" 
+                              class="mt-0">
+                            </b-form-select>
+                          </b-form-group>
+                          </b-col>
+                          <b-col>
+                          </b-col>
+                          <b-col>
+                          </b-col>
+                        </b-row>
+                      </container>
+                    </b-alert> -->
                 </b-card-text>  
               </b-tab>
               <b-tab title="Estudios Realizados" title-item-class="mytab">
                 <b-card-text>
-                  <!-- Tab Estudios Realizados -->
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-estudios-realizado :grados="grados">
+                      </tabs-estudios-realizado>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+                <!-- <b-card-text>
                   <h5 style="color: #64001D;">Estudios Realizados del Personal</h5>
                   <b-container fluid>
                     <b-row>
@@ -705,84 +651,11 @@
                         </b-form-group>
                       </b-col>
                     </b-row>
-                    <b-row>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-20" label="Observación:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese observación"
-                            autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group>
-                      </b-col>
-                    </b-row>
                   </b-container>
-                </b-card-text>
+                </b-card-text> -->
               </b-tab>
-              <b-tab title="Tiempo de Servicios" title-item-class="mytab">
+              <!-- <b-tab title="Subir Archivos" title-item-class="mytab">
                 <b-card-text>
-                  <!-- Tab Tiempo de Servicios -->
-                  <h5 style="color: #64001D;">Tiempo de Servicios del Personal</h5>
-                  <b-container fluid>
-                    <b-row>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Ingreso:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                          </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio Contrato:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                        </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin Contrato:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                        </b-form-group> 
-                      </b-col>
-                    </b-row>
-                    <b-row>
-                       <b-col>
-                          <b-form-group label-size="sm" id="input-group-14" label="Fecha Nombramiento:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                          </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Inicio Cargo:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                          </b-form-group> 
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-14" label="Fecha Fin Cargo:" label-for="input-2">
-                            <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                          </b-form-group> 
-                      </b-col>
-                    </b-row>
-                  </b-container>
-                </b-card-text>
-              </b-tab>
-              <b-tab title="Subir Archivos" title-item-class="mytab">
-                <b-card-text>
-                  <!-- Tab Tiempo de Servicios -->
                   <h5 style="color: #64001D;">Subir Documentos del Personal</h5>
                   <b-container fluid>
                     <b-row>
@@ -853,20 +726,47 @@
                     </b-row>
                   </b-container>
                 </b-card-text>
-              </b-tab>
+              </b-tab> -->
               <b-tab title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
-                  <!-- Tab Datos Familiares -->
-                  <!-- <h5 style="color: #64001D;">Datos Familiares del Cónyuge</h5> -->
-                  
-                  <!-- <h5 style="color: #64001D;">Datos Familiares de los hijos</h5> -->
-                  <b-container fluid>
-                    <tabs-familia>
-                    </tabs-familia>
-                  </b-container>
                 </b-card-text>
               </b-tab>
             </b-tabs>
+          </b-card>
+          <b-card no-body>
+            <b-alert show variant="dark">
+            <b-container fluid>
+              <b-row>
+                <b-col class="text-center">
+                  <h3 class="text-center" style="color: #64001D">Búsqueda de Personal UNSA</h3>
+                </b-col>
+              </b-row>
+              <b-row>
+                <b-col>
+                </b-col>
+                <b-col>
+                  <b-form-group
+                    id="input-group-search"
+                    label="Documento Nacional de Identidad:"
+                    label-for="input-search"
+                  >
+                    <b-form-input
+                      id="input-search"
+                      required
+                      v-model="num_dni"
+                      placeholder="Ingrese D.N.I."
+                      @keypress="onlyNumber"
+                      maxlength="8"
+                    ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col>
+                    <b-button @click="buscarDNI" class="btn-secondary"><b-icon icon="search"></b-icon>&nbsp;&nbsp;<b>BUSCAR</b>
+                    </b-button>
+                </b-col>
+              </b-row>
+            </b-container>
+            </b-alert>
           </b-card>
         </div>
       </div>
@@ -879,6 +779,11 @@ import AdminLayout from "@/Layouts/AdminLayout";
 // import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 // import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 import TabsFamilia from "@/Layouts/TabsFamilia";
+import TabsDocIdentidades from "@/Layouts/TabsDocIdentidades";
+import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
+import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
+import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
+
 
 export default {
   name: "escalafon.legajos.show",
@@ -886,18 +791,23 @@ export default {
   components: {
     AdminLayout,
     TabsFamilia,
-    // TableCargoLaboral,
-    // FormCargoLaboral
+    TabsDatosPrincipalesIdioma,
+    TabsDocIdentidades,
+    TabsDatosPrincipalesDiscapacidad,
+    TabsEstudiosRealizado,
   },
   data() {
     return {
       accion: "",
+      num_dni: null,
+      status_encontrado: null,
       legajoForm: {},
       cargoLaboralForm: {},
       files: {
         status_doc: null,
         file_doc: null,
       },
+      persona_id: null,
 
       // ejemplo para los selects
       selected: null,
@@ -1009,8 +919,13 @@ export default {
         { value: 'ADMINISTRATIVO', text: 'ADMINISTRATIVO' },        
       ],
       optionsSINO:[
-        { value: 'SI', text: 'SI' },
-        { value: 'NO', text: 'NO' },
+        { value: true, text: 'SI' },
+        { value: false, text: 'NO' },
+      ],
+      optionsNivelIdioma:[
+        { value: '1', text: 'BÁSICO' },
+        { value: '2', text: 'INTERMEDIO' },
+        { value: '3', text: 'AVANZADO' },
       ],
       optionsTipoDocumentoAnexo:[
         { value: '1', text: 'CURRICULUM VITAE' },
@@ -1044,24 +959,61 @@ export default {
         apellido_materno: this.legajo.apellido_materno,
         nacionalidad: this.legajo.nacionalidad,
         sexo: this.legajo.sexo,
-        edad: this.legajo.edad,
+        fecha_nacimiento: this.legajo.fecha_nacimiento,
         correo_institucional: this.legajo.correo_institucional,
         correo_principal: this.legajo.correo_principal,
         telefono: this.legajo.telefono,
         celular: this.legajo.celular,
         estado_civil: this.legajo.estado_civil,
         grupo_sanguineo: this.legajo.grupo_sanguineo,
-        tipo_documento: this.legajo.tipo_documento,
-        numero_documento: this.legajo.numero_documento,
-        fecha_nacimiento: this.legajo.fecha_nacimiento,
       };
 
       this.accion = "Mostrar";
     }
   },
   methods: {
+    onlyNumber($event) {
+      let keyCode = $event.keyCode ? $event.keyCode : $event.which;
+      if (keyCode < 48 || keyCode > 57) {
+        $event.preventDefault();
+      }
+    },
+    buscarDNI(){
+      axios
+        .get(
+          `https://dniruc.apisperu.com/api/v1/dni/${this.num_dni}?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6Im91aXNkZXNhcnJvbGxvQHVuc2EuZWR1LnBlIn0.Xv8voZ5qveUxuJNC35Nbg3OkixdzrIWgqL6dkyZaslE`
+        )
+        .then((response) => {
+          if (response.data) {
+            if (
+              response.data.nombres === "" ||
+              response.data.nombres === null
+            ) {
+              this.status_encontrado = false;
+            } else {
+              this.status_encontrado = true;
+            }
+            this.$nextTick(() => {
+              this.legajoForm.nombres = response.data.nombres;
+              this.legajoForm.apellido_paterno = response.data.apellidoPaterno;
+              this.legajoForm.apellido_materno = response.data.apellidoMaterno;
+            });
+          }
+        })
+        .catch((error) => {
+          this.status_encontrado = false;
+        });
+    },
     registrar() {
-      this.$inertia.post(route("escalafon.legajos.store"), this.legajoForm);
+      axios
+        .post(route("escalafon.legajos.store"), this.legajoForm)
+        .then(function (response) {
+          this.persona_id = response.data.persona_id;
+          this.accion = "Mostrar_persona";
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
     },
     actualizar() {
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
@@ -1087,6 +1039,7 @@ export default {
       let formData = new FormData();
       formData.append("tipo_documento_legajo_id", '1');
       formData.append("documento", this.files.file_doc);
+      console.log(formData);
 
       axios
         .post("escalafon/subir-archivo", formData, config)
@@ -1128,5 +1081,11 @@ export default {
     border: 1px solid;
     border-left: 0px none;
     border-color: #F6F6F6;
+  }
+  .btn-secondary {
+    color: white !important;
+    background-color: #64001D !important;
+    border-color: #380000 !important;
+    margin-top: 1.75rem !important;
   }
 </style>
