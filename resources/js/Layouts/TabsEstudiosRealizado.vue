@@ -2,27 +2,28 @@
   <div>
     <b-card no-body>
       <b-tabs card lazy>
-        
-
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="i">
+        <b-tab title="Estudio Principal">
+          <tabs-estudios :grados="grados" @child-tabIndex="changeTabIndex"></tabs-estudios>
+        </b-tab>
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Estudio ' + i">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="i == (tabs.length + familiares.length)"
+                v-if="i == (tabs.length + estudio.length)"
                 size="sm"
                 variant="danger"
-                @click="closeTab(i - familiares.length)"
+                @click="closeTab(i - estudio.length)"
               >Cerrar pestaña</b-button>
             </div>
           </div>
-          <tabs-documentos
+          <tabs-estudios :grados="grados"
             @child-tabIndex="changeTabIndex"
-          ></tabs-documentos>
+          ></tabs-estudios>
         </b-tab>
 
         <template v-slot:tabs-end>
           <b-nav-item role="presentation" @click.prevent="newTab" href="#">
-            <b>add+</b>
+            Nuevo estudio <b-icon icon="plus-square"></b-icon>
           </b-nav-item>
         </template>
 
@@ -32,18 +33,19 @@
 </template>
 
 <script>
-import TabsDocumentos from "./TabsDocumentos";
+import TabsEstudios from "./TabsEstudios";
 
 export default {
-  name: "tabs-prueba",
+  name: "tabs-estudios-realizado",
+  props: ["grados"],
   components: {
-    TabsDocumentos,
+    TabsEstudios,
   },
   data() {
     return {
       tabs: [],
-      familiares: new Array(3),
       tabCounter: 1,
+      estudio: [],
     };
   },
   created() {
@@ -53,7 +55,7 @@ export default {
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
-      this.documentoForm.status_doc =  true;
+      this.estudioForm.status_doc =  true;
     },
     registrar(){
        var self = this;
@@ -64,9 +66,9 @@ export default {
       };
 
       let formData = new FormData();
-      formData.append("documento", this.files.file_doc);
-      const json = JSON.stringify(this.documentoForm);
-      formData.append("documentoForm", json);
+      formData.append("estudio", this.files.file_doc);
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
 
       axios
         .post("escalafon/subir-archivo", formData, config)
@@ -79,12 +81,8 @@ export default {
         });
     },
     actualizar() {
-      // debugger;
-      // console.log("this.legajoForm:", this.legajoForm);
-      // this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     },
     limpiar() {
-      // this.$inertia.get(route("escalafon.legajos.index"));
     },
     closeTab(x) {
       this.tabs.splice(x - 1, 1);
@@ -93,22 +91,14 @@ export default {
     newTab() {
       this.tabs.push(this.tabCounter++);
     },
-    /*getFamiliares() {
-      let me = this;
-
-      axios
-        .get(`parientes/${this.miembro.id}`)
-        .then((response) => {
-          me.familiares = response.data;
-          me.tabCounter = me.familiares.length + 1;
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    },*/
     changeTabIndex: function (value) {
       this.$emit("child-tabIndex", value);
     },
   },
 };
 </script>
+<style scoped>
+  ::v-deep nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+    font-weight: 1000 !important;
+  }
+</style>

@@ -16,7 +16,7 @@ class CreateDocumentoIdentidadesTable extends Migration
         Schema::create('documento_identidades', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de registro de documento');
             $table->unsignedTinyInteger('tipo_documento_id')->comment("Identificador de tipo de documento");
-            $table->unsignedTinyInteger('documento_legajo_id')->comment("Identificador de documento legajo");
+            $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment("Identificador de documento legajo");
 
             $table->string('numero_documento', 15)->comment("Numero del documento");
             $table->boolean('servicio_militar')->default(false)->comment("Si realizo servicio militar");
@@ -26,6 +26,7 @@ class CreateDocumentoIdentidadesTable extends Migration
             $table->unsignedTinyInteger('persona_id')->comment('Identificador del persona');
             $table->date('fecha_vencimiento')->nullable()->comment("Fecha de vencimiento del documento");
             $table->boolean('es_principal')->comment("Es el documento principal");
+            $table->char('categoria_licencia',15)->nullable()->comment("categoria de la licencia de conducir");
             
             $table->timestamps();
             $table->softDeletes();            

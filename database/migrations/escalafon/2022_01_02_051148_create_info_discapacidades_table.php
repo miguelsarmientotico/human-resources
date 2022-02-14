@@ -16,11 +16,13 @@ class CreateInfoDiscapacidadesTable extends Migration
         Schema::create('info_discapacidades', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de registro de discapacidades del personal');
             $table->unsignedTinyInteger('tipo_discapacidad_id')->comment('Identificador de tipo de discapacidad del personal');
+            $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Identificador de discapacidades');
 
             $table->timestamps();
             $table->softDeletes();     
             
             $table->foreign('tipo_discapacidad_id')->references('id')->on('tipo_discapacidades')->onUpdate('cascade');
+            $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->onUpdate('cascade');
         });
     }
 

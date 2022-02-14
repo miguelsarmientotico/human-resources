@@ -1,0 +1,140 @@
+<template>
+  <div>
+  <b-container >
+    <b-card>
+        <h5 style="color: #64001D;">Datos para crear una discapacidad.</h5>
+            <b-row>
+                <b-col>
+                <b-form-group id="input-group-23" label="Seleccione Discapacidad:" label-for="input-23">
+                <b-form-select 
+                    :options="tipo_discapacidades" 
+                    class="mt-0">
+                </b-form-select>
+                </b-form-group>
+                </b-col>
+                <b-col>
+                </b-col>
+                <b-col>
+                </b-col>
+            </b-row>
+          <b-row>
+            <b-card-body class="text-center tw-justify-items-center">
+              <div
+                  class="border border-secondary rounded text-secondary m-3 p-3"
+                  style="border-width: 3px !important"
+                >
+                  <div class="w-8 border-r px-1">
+                    <div class="container">
+                      <div class="m-2" v-if="discapacidadForm.status_doc == null || discapacidadForm.status_doc == false">
+                        Ningún archivo seleccionado
+                      </div>
+                      <div v-else class="m-2">
+                        <b>Archivo cargado:</b> {{ files.file_doc.name }}
+                      </div>
+                      <div
+                          style="background-color: #113b66; width: 300px"
+                          class="text-center text-light rounded container"
+                        >
+                          <label>
+                            <span
+                              v-if="discapacidadForm.status_doc == null || discapacidadForm.status_doc == false"
+                              >Click para subir archivo
+                            </span>
+                            <span v-else>Click para cambiar archivo</span>
+                            <input
+                              @change="verNombreArchivo($event)"
+                              type="file"
+                              class="sr-only"
+                            />
+                          </label>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+            </b-card-body>
+          </b-row>
+          <b-row>
+            <b-col class="text-center">
+              <b-button variant="danger">Limpiar</b-button>
+              <b-button @click="registrar" variant="success">
+                Registrar
+              </b-button>
+            </b-col>
+          </b-row>
+    </b-card>
+    </b-container>
+  </div>
+</template>
+
+<script>
+
+export default {
+  name: "tabs-discapacidades",
+  props: ["tipo_discapacidades"],
+  data() {
+    return {
+
+      //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
+      discapacidadForm:{
+          // info_idioma_id: 1,
+          // es_principal: null,
+          // nivel_conversacion: null,
+          // nivel_escritura: null,
+      },
+      files: {
+        status_doc: null,
+        file_doc: null,
+      },
+      tabs: [],
+      tabCounter: 1,
+    };
+  },
+  created() {
+    
+  },
+  methods: {
+    verNombreArchivo(event) {
+      this.$forceUpdate();
+      this.files.file_doc = event.target.files[0];
+      this.discapacidadForm.status_doc =  true;
+    },
+    registrar(){
+       var self = this;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.discapacidadForm);
+      formData.append("discapacidadForm", json);
+
+      axios
+        .post("escalafon/subir-archivo", formData, config)
+        .then(function (response) {
+          console.log(response.data);
+        })
+        .catch((error) => {
+          self.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
+    actualizar() {
+    },
+    limpiar() {
+    },
+    closeTab(x) {
+      this.tabs.splice(x - 1, 1);
+      this.tabCounter--;
+    },
+    newTab() {
+      this.tabs.push(this.tabCounter++);
+    },
+    changeTabIndex: function (value) {
+      this.$emit("child-tabIndex", value);
+    },
+  },
+};
+</script>
