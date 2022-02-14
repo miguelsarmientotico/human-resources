@@ -49,6 +49,7 @@ class InfoIdiomaController extends Controller
       'es_principal' => 'required',
       'nivel_conversacion' => 'required',
       'nivel_escritura' => 'required',
+      'documento_legajo_id' => 'required',
     ]);
 
     $info_idioma = new InfoIdioma;
@@ -56,6 +57,7 @@ class InfoIdiomaController extends Controller
     $info_idioma->es_principal = $request->es_principal;
     $info_idioma->nivel_conversacion = $request->nivel_conversacion;
     $info_idioma->nivel_escritura = $request->nivel_escritura;
+    $info_idioma->documento_legajo_id = $request->documento_legajo_id;
 
     if ($info_idioma->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];

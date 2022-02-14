@@ -155,6 +155,18 @@ export default {
           class: "text-center",
           sortable: true,
         },
+        {
+          key: "extension",
+          label: "Extensión",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "mime",
+          label: "MIME",
+          class: "text-center",
+          sortable: true,
+        },
         { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
@@ -204,8 +216,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.tipo_documento_legajos.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.tipo_documento_legajos.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
@@ -220,8 +233,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.tipo_documento_legajos.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.tipo_documento_legajos.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },

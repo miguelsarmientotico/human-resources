@@ -21,6 +21,7 @@
               placeholder="Descripcion"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -33,8 +34,12 @@
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
-                <option :value="null" selected disabled>
-                  Ninguno
+                <option 
+                  :value="null" 
+                  :key="null" 
+                  selected 
+                >
+                  NINGUNO
                 </option>
               </template>
               <option
@@ -100,9 +105,6 @@ export default {
     };
   },
   created() {
-    console.log(this.dependencia);
-    console.log(this.dependencias);
-    
     if (!this.dependencia || !this.dependencia.id) {
       this.accion = "Crear";
     } else {
@@ -115,12 +117,15 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase()
+    },
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
     },
     actualizar() {
       // debugger;
-      // console.log("this.legajoForm:", this.legajoForm);
+      console.log("this.legajoForm:", this.institucionForm);
       this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
     },
     cancelar() {

@@ -165,7 +165,7 @@ export default {
   },
   methods: {
     refreshTable() {
-      this.$refs.tbl_personas.refresh();
+      this.$refs.tbl_idiomas.refresh();
     },
     myProvider(ctx) {
 
@@ -190,7 +190,7 @@ export default {
     eliminar(item) {
       this.$bvModal
         .msgBoxConfirm("¿Esta seguro de querer desactivar este Idioma?", {
-          title: "Desactivar Legajo",
+          title: "Desactivar Idioma",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -198,15 +198,16 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.idiomas.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.idiomas.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
         .msgBoxConfirm("¿Esta seguro de querer restaurar este Idioma?", {
-          title: "Restaurar Legajo",
+          title: "Restaurar Idioma",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -214,8 +215,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.idiomas.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.idiomas.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });;
           }
         });
     },

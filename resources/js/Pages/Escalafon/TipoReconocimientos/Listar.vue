@@ -149,12 +149,6 @@ export default {
           class: "text-center",
           sortable: true,
         },
-        {
-          key: "fecha",
-          label: "Fecha",
-          class: "text-center",
-          sortable: true,
-        },
         { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
@@ -204,8 +198,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.tipo_reconocimientos.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.tipo_reconocimientos.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
@@ -220,8 +215,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.tipo_reconocimientos.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.tipo_reconocimientos.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },

@@ -226,10 +226,6 @@ export default {
               path: route("escalafon.tipo_instituciones.index"),
             },
             {
-              name: "Tipo de Licencias",
-              path: route("escalafon.tipo_licencias.index"),
-            },
-            {
               name: "Tipo de Periodos",
               path: route("escalafon.tipo_periodos.index"),
             },

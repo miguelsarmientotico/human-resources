@@ -48,6 +48,8 @@ class EstudioController extends Controller
       'descripcion_grado' => 'required',
       'institucion_id' => 'required',
       'fecha_obtencion' => 'required',
+      'validado_sunedu' => 'required',
+      'documento_legajo_id' => 'required',
     ]);
 
     $estudio = new Estudio;
@@ -55,6 +57,8 @@ class EstudioController extends Controller
     $estudio->descripcion_grado = $request->descripcion_grado;
     $estudio->institucion_id = $request->institucion_id;
     $estudio->fecha_obtencion = $request->fecha_obtencion;
+    $estudio->validado_sunedu = $request->validado_sunedu;
+    $estudio->documento_legajo_id = $request->documento_legajo_id;
 
     if ($estudio->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -72,12 +76,16 @@ class EstudioController extends Controller
       'descripcion_grado' => 'required',
       'institucion_id' => 'required',
       'fecha_obtencion' => 'required',
+      'validado_sunedu' => 'required',
+      'documento_legajo_id' => 'required',
     ]);
 
     $estudio->grado_id = $request->grado_id;
     $estudio->descripcion_grado = $request->descripcion_grado;
     $estudio->institucion_id = $request->institucion_id;
     $estudio->fecha_obtencion = $request->fecha_obtencion;
+    $estudio->validado_sunedu = $request->validado_sunedu;
+    $estudio->documento_legajo_id = $request->documento_legajo_id;
 
     if ($estudio->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

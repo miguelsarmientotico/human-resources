@@ -21,6 +21,7 @@
               placeholder="Descripcion"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -83,6 +84,9 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
     registrar() {
       this.$inertia.post(route("escalafon.grados.store"), this.gradoForm);
     },

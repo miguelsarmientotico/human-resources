@@ -198,8 +198,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.tipo_familias.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.tipo_familias.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
@@ -214,8 +215,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.tipo_familias.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.tipo_familias.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },

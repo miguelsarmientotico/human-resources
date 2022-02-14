@@ -14,13 +14,14 @@
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="Nombre:" label-for="input-2">
+          <b-form-group id="input-group-1" label="Nombre:" label-for="input-2">
             <b-form-input
-              id="input-2"
+              id="input-1"
               v-model="tipodlForm.nombre"
               placeholder="Nombre"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.nombre" class="text-danger">
               {{ $page.props.errors.nombre }}
@@ -36,6 +37,32 @@
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
+            </div>
+          </b-form-group>
+          <b-form-group id="input-group-3" label="Extensión:" label-for="input-2">
+            <b-form-input
+              id="input-3"
+              v-model="tipodlForm.extension"
+              placeholder="Extensión"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+              :formatter="formatterLimit"
+            ></b-form-input>
+            <div v-if="$page.props.errors.extension" class="text-danger">
+              {{ $page.props.errors.extension }}
+            </div>
+          </b-form-group>
+          <b-form-group id="input-group-4" label="MIME:" label-for="input-2">
+            <b-form-input
+              id="input-4"
+              v-model="tipodlForm.mime"
+              placeholder="Mime"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+              :formatter="formatterLowerCase"
+            ></b-form-input>
+            <div v-if="$page.props.errors.mime" class="text-danger">
+              {{ $page.props.errors.mime }}
             </div>
           </b-form-group>
           <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
@@ -90,16 +117,31 @@ export default {
       this.tipodlForm = {
         nombre: this.tipo_documento_legajo.nombre,
         descripcion: this.tipo_documento_legajo.descripcion,
+        extension: this.tipo_documento_legajo.extension,
+        mime: this.tipo_documento_legajo.mime,
       };
 
       this.accion = "Mostrar";
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
+    formatter3 (value) {
+      return this.formatter(value).substring(0,4);
+    },
+    formatterLimit (value) {
+      return this.formatterLowerCase(value).substring(0,4);
+    },
+    formatterLowerCase (value) {
+      return value.toLowerCase();
+    },
     registrar() {
       this.$inertia.post(route("escalafon.tipo_documento_legajos.store"), this.tipodlForm);
     },
     actualizar() {
+      console.log(this.tipodlForm);
       this.$inertia.put(route("escalafon.tipo_documento_legajos.update", [this.tipo_documento_legajo.id]), this.tipodlForm);
     },
     cancelar() {

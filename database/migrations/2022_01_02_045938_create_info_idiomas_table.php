@@ -16,6 +16,8 @@ class CreateInfoIdiomasTable extends Migration
         Schema::create('info_idiomas', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de registro de idiomas del personal');
             $table->unsignedTinyInteger('idioma_id')->comment('Identificador de idioma');
+            $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Identificador de información de idioma');
+
             $table->boolean('es_principal')->comment("Si el idioma es principal");
             $table->char('nivel_conversacion', 1)->comment("Nivel de conversacion: 1: Básico, 2: Intermedio, 3:Avanzado");
             $table->char('nivel_escritura', 1)->comment("Nivel de escritura: 1: Básico, 2: Intermedio, 3:Avanzado");
@@ -24,6 +26,7 @@ class CreateInfoIdiomasTable extends Migration
             $table->softDeletes();
 
             $table->foreign('idioma_id')->references('id')->on('idiomas')->onUpdate('cascade');   
+            $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->onUpdate('cascade');     
         });
     }
 

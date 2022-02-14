@@ -13,10 +13,12 @@ class Estudio extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'grado_id',
-        'descripcion_grado',
-        'institucion_id',
-        'fecha_obtencion',
+      'grado_id',
+      'descripcion_grado',
+      'institucion_id',
+      'fecha_obtencion',
+      'validado_sunedu' ,
+      'documento_legajo_id',
     ];
 
     public function grado(){

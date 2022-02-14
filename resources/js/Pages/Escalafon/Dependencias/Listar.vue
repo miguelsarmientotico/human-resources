@@ -78,6 +78,9 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
+          <template v-slot:cell(parent_id)="data">
+              {{getElementTable(data.item.parent_id)}}
+          </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
@@ -131,6 +134,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.dependencias.index",
+  props:['dependencias'],
   components: {
     AdminLayout,
   },
@@ -170,6 +174,11 @@ export default {
     };
   },
   methods: {
+
+    getElementTable(parent_id) {
+      const item = this.dependencias.find(element => element.id === parent_id);
+      return typeof(item) === 'undefined' ? "": item.nombre;
+    },
     refreshTable() {
       this.$refs.tbl_dependencias.refresh();
     },
@@ -204,8 +213,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.dependencias.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.dependencias.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
@@ -220,8 +230,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.dependencias.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.dependencias.restore", [item.id])).then(()=> {
+              this.refreshTable();
+            });
           }
         });
     },
