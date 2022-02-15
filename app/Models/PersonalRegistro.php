@@ -14,10 +14,10 @@ class PersonalRegistro extends Model
 
     protected $fillable = [
         'persona_id',
-        'info_idioma_id',
+        'estudio_id',
         'info_discapacidad_id',
-        'info_licencia_id',
-        'info_reconocimiento_id',
+        'info_idioma_id',
+        'path',
     ];
 
     public function persona(){

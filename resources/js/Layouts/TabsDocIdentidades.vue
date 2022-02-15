@@ -4,7 +4,11 @@
       <b-tabs card lazy>
 
         <b-tab title="Documento Principal">
-          <tabs-documentos @child-tabIndex="changeTabIndex"></tabs-documentos>
+          <tabs-documentos
+            :persona_id="persona_id"
+            :principal="true"
+            @child-tabIndex="changeTabIndex"
+          ></tabs-documentos>
         </b-tab>
 
         <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Documento ' + i">
@@ -19,6 +23,8 @@
             </div>
           </div>
           <tabs-documentos
+            :persona_id="persona_id"
+            :principal="false"
             @child-tabIndex="changeTabIndex"
           ></tabs-documentos>
         </b-tab>
@@ -42,6 +48,9 @@ export default {
   components: {
     TabsDocumentos,
   },
+  props: {
+    persona_id: Number,
+  },
   data() {
     return {
       tabs: [],
@@ -49,46 +58,7 @@ export default {
       documentos: [],
     };
   },
-  created() {
-    
-  },
   methods: {
-    verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.documentoForm.status_doc =  true;
-    },
-    registrar(){
-       var self = this;
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-
-      let formData = new FormData();
-      formData.append("documento", this.files.file_doc);
-      const json = JSON.stringify(this.documentoForm);
-      formData.append("documentoForm", json);
-
-      axios
-        .post("escalafon/subir-archivo", formData, config)
-        .then(function (response) {
-          console.log(response.data);
-        })
-        .catch((error) => {
-          self.$forceUpdate();
-          console.log("Error: " + error);
-        });
-    },
-    actualizar() {
-      // debugger;
-      // console.log("this.legajoForm:", this.legajoForm);
-      // this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
-    },
-    limpiar() {
-      // this.$inertia.get(route("escalafon.legajos.index"));
-    },
     closeTab(x) {
       this.tabs.splice(x - 1, 1);
       this.tabCounter--;

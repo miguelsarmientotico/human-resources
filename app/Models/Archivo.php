@@ -16,6 +16,8 @@ class Archivo extends Model
         'nombre',
         'mime',
         'path',
-        'ext'
+        'extension',
+        'uploaded_at',
+        'user_id',
     ];
 }

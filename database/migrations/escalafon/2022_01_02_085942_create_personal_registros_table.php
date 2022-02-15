@@ -16,9 +16,9 @@ class CreatePersonalRegistrosTable extends Migration
         Schema::create('personal_registros', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de registro de personal');
             $table->unsignedTinyInteger('persona_id')->comment('Identificador de persona');
-            $table->unsignedTinyInteger('estudio_id')->comment('Identificador de estudios');
-            $table->unsignedTinyInteger('info_discapacidad_id')->comment('Identificador de discapacidades');
-            $table->unsignedTinyInteger('info_idioma_id')->comment('Identificador de idiomas');
+            $table->unsignedTinyInteger('estudio_id')->nullable()->comment('Identificador de estudios');
+            $table->unsignedTinyInteger('info_discapacidad_id')->nullable()->comment('Identificador de discapacidades');
+            $table->unsignedTinyInteger('info_idioma_id')->nullable()->comment('Identificador de idiomas');
             $table->string('path', 255)->comment('ruta de almacenamiento de archivos');
 
             $table->timestamps();

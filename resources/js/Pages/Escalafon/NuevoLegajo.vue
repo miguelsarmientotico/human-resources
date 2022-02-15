@@ -233,7 +233,8 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                      <tabs-doc-identidades>
+                      <tabs-doc-identidades
+                       :persona_id="persona_id">
                       </tabs-doc-identidades>
                     </b-alert>
                   </b-container>
@@ -807,7 +808,7 @@ export default {
         status_doc: null,
         file_doc: null,
       },
-      persona_id: null,
+      persona_id: 1,
 
       // ejemplo para los selects
       selected: null,
@@ -819,12 +820,7 @@ export default {
           { value: 'MAESTRIA', text: 'MAESTRIA' },
           { value: 'DOCTOR', text: 'DOCTOR' },
       ],
-      optionsInstitucion:[
-          { value: 'UNIVERSIDAD NACIONAL SAN AGUSTIN', text: 'UNIVERSIDAD NACIONAL SAN AGUSTIN' },
-          { value: 'UNIVERSISDAD NACIONAL DE INGENIERIAS', text: 'UNIVERSISDAD NACIONAL DE INGENIERIAS' },
-          { value: 'UNIVERSIDAD TECNOLOGICA DEL PERU', text: 'UNIVERSIDAD TECNOLOGICA DEL PERU' },
-          { value: 'UNIVERSODAD CATOLICA SANTA MARIA', text: 'UNIVERSODAD CATOLICA SANTA MARIA' },
-      ],
+      
       options: [
           { value: null, text: 'Seleccione una opcion' }
       ],
@@ -918,10 +914,6 @@ export default {
         { value: 'DOCENTE', text: 'DOCENTE' },
         { value: 'ADMINISTRATIVO', text: 'ADMINISTRATIVO' },        
       ],
-      optionsSINO:[
-        { value: true, text: 'SI' },
-        { value: false, text: 'NO' },
-      ],
       optionsNivelIdioma:[
         { value: '1', text: 'BÁSICO' },
         { value: '2', text: 'INTERMEDIO' },
@@ -1007,7 +999,7 @@ export default {
     registrar() {
       axios
         .post(route("escalafon.legajos.store"), this.legajoForm)
-        .then(function (response) {
+        .then(response => {
           this.persona_id = response.data.persona_id;
           this.accion = "Mostrar_persona";
         })
