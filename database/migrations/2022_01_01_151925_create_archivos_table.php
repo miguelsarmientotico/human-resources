@@ -16,12 +16,12 @@ class CreateArchivosTable extends Migration
         Schema::create('archivos', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador del registro de archivo');
             $table->unsignedTinyInteger('user_id')->comment('Identificador del usuario');
-
             $table->string('nombre', 255)->comment("Nombre del archivo");
             $table->char('extension', 4)->comment('Extensión del archivo');
             $table->string('mime', 255)->comment('tipo de archivo');
             $table->boolean('estado')->comment("Si el archivo esta activo, o si no es utilizado");
             $table->string('path', 255)->comment('ruta de almacenamiento de archivos');
+            $table->timestamp('uploaded_at')->comment('Fecha de actualización de archivo');
 
             $table->timestamps();
             $table->softDeletes();

@@ -148,6 +148,25 @@ export default {
         { value: '2', text: 'INTERMEDIO' },
         { value: '3', text: 'AVANZADO' },
       ],
+      optionsInstitucion:[
+          { value: 'UNIVERSIDAD NACIONAL SAN AGUSTIN', text: 'UNIVERSIDAD NACIONAL SAN AGUSTIN' },
+          { value: 'UNIVERSISDAD NACIONAL DE INGENIERIAS', text: 'UNIVERSISDAD NACIONAL DE INGENIERIAS' },
+          { value: 'UNIVERSIDAD TECNOLOGICA DEL PERU', text: 'UNIVERSIDAD TECNOLOGICA DEL PERU' },
+          { value: 'UNIVERSODAD CATOLICA SANTA MARIA', text: 'UNIVERSODAD CATOLICA SANTA MARIA' },
+      ],
+      optionPais:[
+        { value: 'PERÚ', text: 'PERÚ' },
+        { value: 'CHILE', text: 'CHILE' },
+        { value: 'COLOMBIA', text: 'COLOMBIA' },
+        { value: 'BRASIL', text: 'BRASIL' },
+        { value: 'PARAGUAY', text: 'PARAGUAY' },
+        { value: 'VENEZUELA', text: 'VENEZUELA' },
+        { value: 'BOLIVIA', text: 'BOLIVIA' },
+      ],
+      optionsSINO:[
+        { value: true, text: 'SI' },
+        { value: false, text: 'NO' },
+      ],
     };
   },
   created() {

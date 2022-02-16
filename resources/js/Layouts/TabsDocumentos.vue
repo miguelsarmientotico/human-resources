@@ -32,7 +32,7 @@
             </b-form-group>
           </b-col>
           <b-col>
-            <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtencion:" label-for="input-2">
+            <b-form-group label-size="sm" id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2">
               <b-form-datepicker
                 v-model="documentoForm.fecha_vencimiento"
                 size="sm"
@@ -94,6 +94,10 @@
 
 export default {
   name: "tabs-documentos",
+  props: {
+    persona_id: Number,
+    principal: Boolean,
+  },
   data() {
     return {
       documentoForm: {
@@ -103,9 +107,9 @@ export default {
         arma_militar: null,
         clase_militar: null,
         grado_militar: null,
-        persona_id: 1,
+        persona_id: this.persona_id,
         fecha_vencimiento: null,
-        es_principal: true,
+        es_principal: this.principal,
         status_doc: null,
         tipo_documento_legajo_id: 1,
       },
@@ -113,66 +117,16 @@ export default {
         status_doc: null,
         file_doc: null,
       },
-
-      familiares: [],
-      form_familiar: {
-        id: null,
-        parentesco: null,
-        nombres: "",
-        apellidos: "",
-        dni: "",
-        fec_nac: "",
-        edad: "",
-        sexo: "",
-        seguro: null,
-        telefono: "",
-        telefono_alternativo: "",
-        ocupacion: "",
-        correo: "",
-        domicilio: "",
-        departamento_id: null,
-        provincia_id: null,
-        distrito_id: null,
-      },
       optionsDocumentoI: [        
         { value: 'D.N.I.', text: 'D.N.I.' },
         { value: 'L.M.', text: 'L.M.' },
         { value: 'C.E.', text: 'C.E.' },
         { value: 'PASAPORTE', text: 'PASAPORTE' },
       ],
-      optionPais:[
-        { value: 'PERÚ', text: 'PERÚ' },
-        { value: 'CHILE', text: 'CHILE' },
-        { value: 'COLOMBIA', text: 'COLOMBIA' },
-      ],
-      optionDepartamento:[
-        { value: 'AREQUIPA', text: 'AREQUIPA' },
-        { value: 'LIMA', text: 'LIMA' },
-        { value: 'AMAZONAS', text: 'AMAZONAS' },
-        { value: 'ICA', text: 'ICA' },
-        { value: 'LAMBAYEQUE', text: 'LAMBAYEQUE' },
-      ],
-      optionProvincia:[
-        { value: 'AREQUIPA', text: 'AREQUIPA' },
-        { value: 'LA UNIÓN', text: 'LA UNIÓN' },
-        { value: 'CASTILLA', text: 'CASTILLA' },
-        { value: 'APLAO', text: 'APLAO' },
-        { value: 'CAYLLONA', text: 'CAYLLONA' },
-        { value: 'CAMANA', text: 'CAMANA' },
-        { value: 'ISLAY', text: 'ISLAY' },
-      ],
-      optionDistrito: [
-        { value: 'MARIANO MELGAR', text: 'MARIANO MELGAR' },
-        { value: 'ALTO SELVA ALEGRE', text: 'ALTO SELVA ALEGRE' },
-        { value: 'HUNTER', text: 'HUNTER' },
-        { value: 'CONO NORTE', text: 'CONO NORTE' },
-        { value: 'PAUCARPATA', text: 'MARIANO MELGAR' },
-        { value: 'MARIANO MELGAR', text: 'MARIANO MELGAR' },
-      ],
     };
   },
   created() {
-    
+
   },
   methods: {
     verNombreArchivo(event) {
