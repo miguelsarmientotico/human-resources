@@ -17,7 +17,7 @@
           <b-form-group id="input-group-2" label="Titular:" label-for="input-2">
             <b-form-select 
               id="input-9" 
-              v-model="institucionForm.dependencia_id"
+              v-model="institucionForm.titular_persona_id"
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
@@ -26,11 +26,11 @@
                 </option>
               </template>
               <option
-                v-for="dependencia in dependencias"
-                :key="dependencia.id"
-                :value="dependencia.id"
+                v-for="persona in personas"
+                :key="persona.id"
+                :value="persona.id"
               >
-                {{ dependencia.nombre }}
+                {{ persona.nombres }}
               </option>
             </b-form-select>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
@@ -40,7 +40,7 @@
           <b-form-group id="input-group-2" label="Familiar:" label-for="input-2">
             <b-form-select 
               id="input-9" 
-              v-model="institucionForm.dependencia_id"
+              v-model="institucionForm.familiar_persona_id"
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
@@ -49,11 +49,11 @@
                 </option>
               </template>
               <option
-                v-for="dependencia in dependencias"
-                :key="dependencia.id"
-                :value="dependencia.id"
+                v-for="persona in personas"
+                :key="persona.id"
+                :value="persona.id"
               >
-                {{ dependencia.nombre }}
+                {{ persona.nombres }}
               </option>
             </b-form-select>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
@@ -63,7 +63,7 @@
           <b-form-group id="input-group-2" label="Tipo de Familiar:" label-for="input-2">
             <b-form-select 
               id="input-9" 
-              v-model="institucionForm.dependencia_id"
+              v-model="institucionForm.tipo_familia_id"
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
@@ -72,11 +72,11 @@
                 </option>
               </template>
               <option
-                v-for="dependencia in dependencias"
-                :key="dependencia.id"
-                :value="dependencia.id"
+                v-for="tipo_familia in tipo_familias"
+                :key="tipo_familia.id"
+                :value="tipo_familia.id"
               >
-                {{ dependencia.nombre }}
+                {{ tipo_familia.descripcion }}
               </option>
             </b-form-select>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
@@ -108,7 +108,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.familias.show",
-  props: ["familia","personas"],
+  props: ["familia","personas",'tipo_familias'],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -123,6 +123,8 @@ export default {
       accion: "",
       institucionForm: {
         titular_persona_id: null,
+        familiar_persona_id: null,
+        tipo_familia_id: null,
       },
 
       // ejemplo para los selects
