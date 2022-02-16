@@ -164,7 +164,7 @@ class PersonalController extends Controller
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
 
                 $file = $request->file('documento');
-                $name = 'doc_identidad_'.$tipo_documento_legajo->nombre.'_'.$form->numero_documento.'_'.now().'.pdf';
+                $name = 'doc_identidad_'.$tipo_documento_legajo->nombre.'_'.$form->numero_documento.'_'.now()->format('Y-M-D_H:m:s').'.pdf';
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
