@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Historial;
+use App\Models\TipoPeriodo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -32,13 +33,15 @@ class HistorialController extends Controller
   }  
 
   public function show(Historial $historial){
-    return Inertia::render('Escalafon/Historiales/NuevoMostrar', compact('historial'));
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrar', compact('historial','tipo_periodos'));
   }
 
   public function create()
   {
     $historial = null;
-    return Inertia::render('Escalafon/Historiales/NuevoMostrar', compact('historial'));
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrar', compact('historial', 'tipo_periodos'));
   }
 
   public function store(Request $request)

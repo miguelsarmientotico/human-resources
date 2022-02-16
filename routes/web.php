@@ -204,7 +204,7 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/dependencias/{dependencia}/restaurar', [DependenciaController::class, 'restore'])->name('dependencias.restore');
   Route::resource('dependencias', DependenciaController::class);
 
-  Route::post('/cargo_laborales/{cargo_laboral}/restaurar', [CargoLaboralController::class, 'restore'])->name('cargo_laborales.restore');
+  Route::post('/cargo_laborales/{cargo_laborale}/restaurar', [CargoLaboralController::class, 'restore'])->name('cargo_laborales.restore');
   Route::resource('cargo_laborales', CargoLaboralController::class);
 
   Route::post('/archivos/{archivo}/restaurar', [ArchivoController::class, 'restore'])->name('archivos.restore');

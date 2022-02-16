@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\CargoLaboral;
+use App\Models\Dependencia;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -31,14 +32,16 @@ class CargoLaboralController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(CargoLaboral $cargolaboral){
-    return Inertia::render('Escalafon/CargoLaborales/NuevoMostrar', compact('cargolaboral'));
+  public function show(CargoLaboral $cargo_laborale){
+    $dependencias = Dependencia::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/CargoLaborales/NuevoMostrar', compact('cargo_laborale','dependencias'));
   }
 
   public function create()
   {
-    $cargolaboral = null;
-    return Inertia::render('Escalafon/CargoLaborales/NuevoMostrar', compact('cargolaboral'));
+    $cargo_laborale = null;
+    $dependencias = Dependencia::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/CargoLaborales/NuevoMostrar', compact('cargo_laborale','dependencias'));
   }
 
   public function store(Request $request)
@@ -48,11 +51,11 @@ class CargoLaboralController extends Controller
       'dependencia_id' => 'required',
     ]);
 
-    $cargolaboral = new CargoLaboral;
-    $cargolaboral->nombre = $request->nombre;
-    $cargolaboral->dependencia_id = $request->dependencia_id;
+    $cargo_laborale = new CargoLaboral;
+    $cargo_laborale->nombre = $request->nombre;
+    $cargo_laborale->dependencia_id = $request->dependencia_id;
 
-    if ($cargolaboral->save()) {
+    if ($cargo_laborale->save()) {
       $result = ['successMessage' => 'cargo laboral creado exitosamente'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el cargo laboral'];
@@ -61,17 +64,17 @@ class CargoLaboralController extends Controller
     return redirect()->route('escalafon.cargo_laborales.index')->with($result);
   }
 
-  public function update(Request $request, CargoLaboral $cargolaboral)
+  public function update(Request $request, CargoLaboral $cargo_laborale)
   {
     $input = $request->validate([
       'nombre' => 'required',
       'dependencia_id' => 'required',
     ]);
 
-    $cargolaboral->nombre = $request->nombre;
-    $cargolaboral->dependencia_id = $request->dependencia_id;
+    $cargo_laborale->nombre = $request->nombre;
+    $cargo_laborale->dependencia_id = $request->dependencia_id;
 
-    if ($cargolaboral->update()) {
+    if ($cargo_laborale->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
@@ -80,8 +83,8 @@ class CargoLaboralController extends Controller
     return redirect()->route('escalafon.cargo_laborales.index')->with($result);
   }
 
-  public function destroy(CargoLaboral $cargolaboral){
-    if ($cargolaboral->delete()) {
+  public function destroy(CargoLaboral $cargo_laborale){
+    if ($cargo_laborale->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -93,8 +96,8 @@ class CargoLaboralController extends Controller
   public function restore($id) 
   {                   
     try {
-      $cargolaboral = CargoLaboral::withTrashed()->findOrFail($id);
-      $cargolaboral->restore();
+      $cargo_laborale = CargoLaboral::withTrashed()->findOrFail($id);
+      $cargo_laborale->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {

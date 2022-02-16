@@ -1,10 +1,10 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
-          :href="route('escalafon.legajos.create')"
+          class="float-right btn btn-success"
+          :href="route('escalafon.reconocimientos.create')"
         >
           Nuevo
         </inertia-link>
@@ -86,7 +86,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.legajos.show', row.item.id)"
+              :href="route('escalafon.reconocimientos.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
@@ -144,80 +144,20 @@ export default {
           class: "text-center",
         },
         {
-          key: "codigo",
-          label: "CODIGO",
+          key: "tipo_reconocimiento_id",
+          label: "Tipo de Reconocimiento",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
+          key: "tiempo_efectivo_unsa",
+          label: "Tiempo Efectivo",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "sexo",
-          label: "SEXO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_personal",
-          label: "CORREO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
+          key: "fecha",
+          label: "Fecha",
           class: "text-center",
           sortable: true,
         },
@@ -251,7 +191,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/legajos${params}`);
+      const promise = axios.get(`escalafon/reconocimientos${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;
@@ -261,8 +201,8 @@ export default {
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
-          title: "Desactivar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Reconocimiento?", {
+          title: "Desactivar Reconocimiento",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -270,15 +210,15 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.reconocimientos.destroy", [item.id]));
             this.refreshTable();
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
-          title: "Restaurar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Reconocimiento?", {
+          title: "Restaurar Reconocimiento",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -286,7 +226,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.reconocimientos.restore", [item.id]));
             this.refreshTable();
           }
         });

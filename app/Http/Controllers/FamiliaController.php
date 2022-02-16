@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Familia;
+use App\Models\Persona;
+use App\Models\TipoFamilia;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -32,13 +34,17 @@ class FamiliaController extends Controller
   }  
 
   public function show(Familia $familia){
-    return Inertia::render('Escalafon/Familias/NuevoMostrar', compact('familia'));
+    $personas = Persona::select('id', 'nombres')->get();
+    $tipo_familias = TipoFamilia::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Familias/NuevoMostrar', compact('familia', 'personas', 'tipo_familias'));
   }
 
   public function create()
   {
     $familia = null;
-    return Inertia::render('Escalafon/Familias/NuevoMostrar', compact('familia'));
+    $personas = Persona::select('id', 'nombres')->get();
+    $tipo_familias = TipoFamilia::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Familias/NuevoMostrar', compact('familia', 'personas', 'tipo_familias'));
   }
 
   public function store(Request $request)
