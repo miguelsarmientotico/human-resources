@@ -7,6 +7,7 @@
             <b-col>
             <b-form-group id="input-group-23" label="Seleccione Idioma:" label-for="input-23">
                 <b-form-select 
+                    v-model="idiomaForm.idioma_id" 
                     :options="idiomas" 
                     class="mt-0">
                 </b-form-select>
@@ -15,6 +16,7 @@
             <b-col>
                 <b-form-group id="input-group-23" label="Nivel Conversación:" label-for="input-23">
                 <b-form-select 
+                    v-model="idiomaForm.nivel_conversacion" 
                     :options="optionsNivelIdioma" 
                     class="mt-0">
                 </b-form-select>
@@ -23,6 +25,7 @@
             <b-col>
                 <b-form-group id="input-group-23" label="Nivel Escritura:" label-for="input-23">
                 <b-form-select 
+                    v-model="idiomaForm.nivel_escritura" 
                     :options="optionsNivelIdioma" 
                     class="mt-0">
                 </b-form-select>
@@ -82,39 +85,43 @@
 
 export default {
   name: "tabs-idiomas",
-  props: ["idiomas"],
+  props: {
+     persona_id: Number,
+     idiomas: Array,
+     principal: Boolean,
+    //  idiomas: Array,
+  },
   data() {
     return {
-      tabs: [],
-      tabCounter: 1,
-
-      documentoForm: {
-        tipo_documento_id: 1,
-        numero_documento: null,
-        servicio_militar: null,
-        arma_militar: null,
-        clase_militar: null,
-        grado_militar: null,
-        persona_id: 1,
-        fecha_vencimiento: null,
-        es_principal: true,
-        status_doc: null,
-        tipo_documento_legajo_id: 1,
-      },
+      // tabs: [],
+      // tabCounter: 1,
+      // documentoForm: {
+      //   tipo_documento_id: 1,
+      //   numero_documento: null,
+      //   servicio_militar: null,
+      //   arma_militar: null,
+      //   clase_militar: null,
+      //   grado_militar: null,
+      //   persona_id: 1,
+      //   fecha_vencimiento: null,
+      //   es_principal: true,
+      //   status_doc: null,
+      //   tipo_documento_legajo_id: 1,
+      // },
       //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
       idiomaForm:{
-          idioma_id: 1,
-          documento_legajo_id: 1,
-          es_principal: null,
-          nivel_conversacion: null,
-          nivel_escritura: null,
+          idioma_id: this.idiomas,
+          tipo_documento_legajo_id: 1,
+          es_principal: this.principal,
+          nivel_conversacion: 1,
+          nivel_escritura: 2,
+          persona_id: this.persona_id,
       },
 
       files: {
         status_doc: null,
         file_doc: null,
       },
-
       optionsNivelIdioma:[
         { value: '1', text: 'BÁSICO' },
         { value: '2', text: 'INTERMEDIO' },
@@ -145,7 +152,7 @@ export default {
       formData.append("idiomaForm", json);
 
       axios
-        .post("escalafon/subir-archivo", formData, config)
+        .post("escalafon/registrar-idioma", formData, config)
         .then(function (response) {
           console.log(response.data);
         })
@@ -157,17 +164,6 @@ export default {
     actualizar() {
     },
     limpiar() {
-    },
-    closeTab(x) {
-      this.tabs.splice(x - 1, 1);
-      this.tabCounter--;
-    },
-    newTab() {
-      this.tabs.push(this.tabCounter++);
-    },
-
-    changeTabIndex: function (value) {
-      this.$emit("child-tabIndex", value);
     },
   },
 };

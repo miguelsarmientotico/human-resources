@@ -12,7 +12,7 @@ use App\Models\Idioma;
 use App\Models\TipoDiscapacidad;
 use App\Models\TipoDocumentoLegajo;
 use App\Models\Grado;
-use App\Models\PersonalRegistro;
+use App\Models\InfoIdioma;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -103,16 +103,11 @@ class PersonalController extends Controller
         $persona->celular = $request->celular;
         $persona->estado_civil = $request->estado_civil;
         $persona->grupo_sanguineo = $request->grupo_sanguineo;
+        $year = now()->year;
+        $persona->path = $year.'/';
         $persona->save();
 
         if($persona->save()){
-            $personal_registro = new PersonalRegistro;
-            $personal_registro->persona_id = $persona->id;
-            $year = now()->year;
-            $month = now()->month;
-            $personal_registro->path = $year.'/'.$month.'/'.$persona->id;
-            $personal_registro->save();
-
             return response()->json(['errors' => null, 'persona_id' => $persona->id]);
         }
         else{
@@ -148,7 +143,7 @@ class PersonalController extends Controller
     public function registrarDocumento(Request $request)
     {
         $this->validate($request, [
-            //'documento' => 'file|mimes:pdf|max:2048',
+            'documento' => 'nullable|file|mimes:pdf|max:2048',
             'documentoForm' => 'required',
         ]);
        
@@ -159,23 +154,23 @@ class PersonalController extends Controller
             \DB::beginTransaction();
 
             if($form->es_principal){ // Actualiza el path principal
-                $registro = PersonalRegistro::where('persona_id', $form->persona_id)->first();
-                $registro->path = substr($registro->path, 0, strrpos($registro->path, '/') + 1) . $form->numero_documento;
-                $registro->save();
+                $persona = Persona::find($form->persona_id);
+                $persona->path = substr($persona->path, 0, strrpos($persona->path, '/') + 1) . $form->numero_documento;
+                $persona->save();
             }
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
-                $file = $request->file('documento');
-                $name = 'Pruebapdf.pdf';
-                $registro = PersonalRegistro::where('persona_id', $form->persona_id)->first();
-                $file->move(\Storage::path($registro->path), $name);
-
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
 
+                $file = $request->file('documento');
+                $name = 'doc_identidad_'.$tipo_documento_legajo->nombre.'_'.$form->numero_documento.'_'.now().'.pdf';
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
                 $archivo= new Archivo();
-                $archivo->path = $registro->path . $name;
-                $archivo->nombre = "Resolución"; // Preguntar cual es el formato del nombre
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
                 $archivo->extension = $tipo_documento_legajo->extension;
                 $archivo->mime = $tipo_documento_legajo->mime;
                 $archivo->estado = true;
