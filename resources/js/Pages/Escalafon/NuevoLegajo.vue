@@ -495,11 +495,14 @@
                 </b-card-text>
               </b-tab>
 
-              <b-tab title="Datos Principales" title-item-class="mytab">
+              <b-tab title="Idiomas/Discapacidades" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                    <tabs-datos-principales-idioma :idiomas="idiomas">
+                    <tabs-datos-principales-idioma 
+                     :idiomas="idiomas"
+                     :persona_id="persona_id"
+                     >
                     </tabs-datos-principales-idioma>
                     </b-alert>
                   </b-container>

@@ -3,7 +3,12 @@
     <b-card no-body>
       <b-tabs card lazy>
         <b-tab title="Idioma Principal y/o Nativo">
-          <tabs-idiomas :idiomas="idiomas" @child-tabIndex="changeTabIndex"></tabs-idiomas>
+          <tabs-idiomas 
+            :idiomas="idiomas"
+            :principal="true" 
+            :persona_id="persona_id"
+            @child-tabIndex="changeTabIndex">
+          </tabs-idiomas>
         </b-tab>
         <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Idioma ' + i">
           <div class="row">
@@ -16,7 +21,10 @@
               >Cerrar pestaña</b-button>
             </div>
           </div>
-          <tabs-idiomas :idiomas="idiomas"
+          <tabs-idiomas 
+            :idiomas="idiomas"
+            :principal="false" 
+            :persona_id="persona_id"
             @child-tabIndex="changeTabIndex"
           ></tabs-idiomas>
         </b-tab>
@@ -37,7 +45,10 @@ import TabsIdiomas from "./TabsIdiomas";
 
 export default {
   name: "tabs-datos-principales-idioma",
-  props: ["idiomas"],
+  props: {
+     persona_id: Number,
+     idiomas: Array,
+  },
   components: {
     TabsIdiomas,
   },
@@ -52,38 +63,6 @@ export default {
     
   },
   methods: {
-    verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.idiomaForm.status_doc =  true;
-    },
-    registrar(){
-       var self = this;
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-
-      let formData = new FormData();
-      formData.append("idioma", this.files.file_doc);
-      const json = JSON.stringify(this.idiomaForm);
-      formData.append("idiomaForm", json);
-
-      axios
-        .post("escalafon/subir-archivo", formData, config)
-        .then(function (response) {
-          console.log(response.data);
-        })
-        .catch((error) => {
-          self.$forceUpdate();
-          console.log("Error: " + error);
-        });
-    },
-    actualizar() {
-    },
-    limpiar() {
-    },
     closeTab(x) {
       this.tabs.splice(x - 1, 1);
       this.tabCounter--;

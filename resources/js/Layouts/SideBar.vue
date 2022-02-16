@@ -250,10 +250,6 @@ export default {
               path: route("escalafon.instituciones.index"),
             },
             {
-              name: "Personal Registros",
-              path: route("escalafon.personal_registros.index"),
-            },
-            {
               name: "Personas",
               path: route("escalafon.personas.index"),
             },

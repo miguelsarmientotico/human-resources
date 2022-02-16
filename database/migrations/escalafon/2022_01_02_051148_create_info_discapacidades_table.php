@@ -17,10 +17,12 @@ class CreateInfoDiscapacidadesTable extends Migration
             $table->tinyIncrements('id')->comment('Identificador de registro de discapacidades del personal');
             $table->unsignedTinyInteger('tipo_discapacidad_id')->comment('Identificador de tipo de discapacidad del personal');
             $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Identificador de discapacidades');
+            $table->unsignedTinyInteger('persona_id')->comment('Identificador de persona');
 
             $table->timestamps();
             $table->softDeletes();     
-            
+
+            $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
             $table->foreign('tipo_discapacidad_id')->references('id')->on('tipo_discapacidades')->onUpdate('cascade');
             $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->onUpdate('cascade');
         });

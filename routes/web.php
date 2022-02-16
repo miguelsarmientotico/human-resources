@@ -11,7 +11,6 @@ use App\Http\Controllers\SupervisionController;
 use App\Http\Controllers\UsuariosController;
 use App\Http\Controllers\PermisosController;
 use App\Http\Controllers\UsuariosRolesController;
-
 use App\Http\Controllers\ArchivoController;
 use App\Http\Controllers\CargoLaboralController;
 use App\Http\Controllers\DocumentoIdentidadController;
@@ -29,7 +28,6 @@ use App\Http\Controllers\InfoLicenciaController;
 use App\Http\Controllers\InstitucionController;
 use App\Http\Controllers\MimeController;
 use App\Http\Controllers\PersonaController;
-use App\Http\Controllers\PersonalRegistroController;
 use App\Http\Controllers\ReconocimientoController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\RolInformacionDocumentoLegajoController;
@@ -101,6 +99,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   /** MANEJO DE ARCHIVOS */
   Route::post('/registrar-documento', [PersonalController::class, 'registrarDocumento'])->name('registrar_documento');
+  // AGREGANDO IDIOMAS CON ARCHIVOS
+  Route::post('/registrar-idioma', [PersonalController::class, 'registrarIdioma'])->name('registrar_idioma');
 
   /** Crear documento identidades */
   Route::post('documento_identidadess', [PersonalController::class, 'crearDocumento'])->name('documento_identidadess');
@@ -164,9 +164,6 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/personas/{persona}/restaurar', [PersonaController::class, 'restore'])->name('personas.restore');
   Route::resource('personas', PersonaController::class);
-
-  Route::post('/personal_registros/{personal_registro}/restaurar', [PersonalRegistroController::class, 'restore'])->name('personal_registros.restore');
-  Route::resource('personal_registros', PersonalRegistroController::class);
 
   Route::post('/mimes/{mime}/restaurar', [MimesController::class, 'restore'])->name('mimes.restore');
   Route::resource('mimes', MimeController::class);
