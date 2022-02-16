@@ -46,12 +46,10 @@ class TipoReconocimientoController extends Controller
   {
     $input = $request->validate([
       'descripcion' => 'required',
-      'fecha' => 'required',
     ]);
 
     $tipo_reconocimiento = new TipoReconocimiento;
     $tipo_reconocimiento->descripcion = $request->descripcion;
-    $tipo_reconocimiento->fecha = $request->fecha;
 
     if ($tipo_reconocimiento->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -66,11 +64,9 @@ class TipoReconocimientoController extends Controller
   {
     $input = $request->validate([
       'descripcion' => 'required',
-      'fecha' => 'required',
     ]);
 
     $tipo_reconocimiento->descripcion = $request->descripcion;
-    $tipo_reconocimiento->fecha = $request->fecha;
 
     if ($tipo_reconocimiento->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

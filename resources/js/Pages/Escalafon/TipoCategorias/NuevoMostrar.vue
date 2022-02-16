@@ -7,20 +7,21 @@
             <inertia-link :href="route('escalafon.tipo_categorias.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_categorias.index')">Lista de Tipo de Categorias</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_categorias.index')">Lista de Tipos de Categoría</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} tipo de categoria</li>
+          <li class="breadcrumb-item active">{{ accion }} Tipos de Categoría</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="gradoForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -83,6 +84,9 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
     registrar() {
       this.$inertia.post(route("escalafon.tipo_categorias.store"), this.gradoForm);
     },

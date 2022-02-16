@@ -17,6 +17,5 @@ class TipoDocumentoLegajo extends Model
         'descripcion',
         'extension',
         'mime',
-
     ];
 }

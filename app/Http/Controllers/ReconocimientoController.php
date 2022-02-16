@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Reconocimiento;
+use App\Models\TipoReconocimiento;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -32,13 +33,15 @@ class ReconocimientoController extends Controller
   }  
 
   public function show(Reconocimiento $reconocimiento){
-    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrar', compact('reconocimiento'));
+    $tipo_reconocimientos = TipoReconocimiento::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrar', compact('reconocimiento', 'tipo_reconocimientos'));
   }
 
   public function create()
   {
     $reconocimiento = null;
-    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrar', compact('reconocimiento'));
+    $tipo_reconocimientos = TipoReconocimiento::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrar', compact('reconocimiento', 'tipo_reconocimientos'));
   }
 
   public function store(Request $request)

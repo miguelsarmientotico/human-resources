@@ -9,12 +9,12 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.instituciones.index')">Lista de Instituciones</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} institucion</li>
+          <li class="breadcrumb-item active">{{ accion }} Institución</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="institucionForm.descripcion"
@@ -26,7 +26,7 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="tipo institucion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Tipo de Institución:" label-for="input-2">
             <b-form-select 
               id="input-9" 
               v-model="institucionForm.tipo_institucion_id"
@@ -49,7 +49,7 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="tipo institucion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Ubigeo:" label-for="input-2">
             <b-form-select 
               id="input-10" 
               v-model="institucionForm.ubigeo_id"
@@ -124,9 +124,6 @@ export default {
     };
   },
   created() {
-    console.log("tipoinstitucionea", this.tipo_instituciones)
-    console.log("ubigeos", this.ubigeos)
-    console.log("institucione", this.institucione)
     
     if (!this.institucione || !this.institucione.id) {
       this.accion = "Crear";

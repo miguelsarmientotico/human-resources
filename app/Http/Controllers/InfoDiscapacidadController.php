@@ -46,10 +46,12 @@ class InfoDiscapacidadController extends Controller
   {
     $input = $request->validate([
       'tipo_discapacidad_id' => 'required',
+      'documento_legajo_id' => 'required',
     ]);
 
     $info_discapacidad = new InfoDiscapacidad;
     $info_discapacidad->tipo_discapacidad_id = $request->tipo_discapacidad_id;
+    $info_discapacidad->documento_legajo_id = $request->documento_legajo_id;
 
     if ($info_discapacidad->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -64,9 +66,11 @@ class InfoDiscapacidadController extends Controller
   {
     $input = $request->validate([
       'tipo_discapacidad_id' => 'required',
+      'documento_legajo_id' => 'required',
     ]);
 
     $info_discapacidad->tipo_discapacidad_id = $request->tipo_discapacidad_id;
+    $info_discapacidad->documento_legajo_id = $request->documento_legajo_id;
 
     if ($info_discapacidad->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

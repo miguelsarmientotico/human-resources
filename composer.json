@@ -24,7 +24,7 @@
         "mauricesvay/php-facedetection": "^0.1.0",
         "predis/predis": "^1.1",
         "sentry/sentry-laravel": "^2.10",
-        "spatie/laravel-permission": "^5.1",
+        "spatie/laravel-permission": "^5.5",
         "tightenco/ziggy": "^1.0"
     },
     "require-dev": {

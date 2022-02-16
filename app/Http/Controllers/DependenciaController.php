@@ -11,8 +11,9 @@ class DependenciaController extends Controller
 {
   public function index(Request $request)
   {
+    $dependencias = Dependencia::select('id', 'nombre')->get();
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/Dependencias/Listar');
+      return Inertia::render('Escalafon/Dependencias/Listar', compact('dependencias'));
     }
 
     $query = Dependencia::where('nombre', 'like', '%' . $request->filter . '%')
@@ -33,13 +34,15 @@ class DependenciaController extends Controller
 
   public function show(Dependencia $dependencia){
     //dd($dependencia);
-    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia'));
+    $dependencias = Dependencia::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia','dependencias'));
   }
 
   public function create()
   {
-    $dependencias = null;
-    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencias'));
+    $dependencia = null;
+    $dependencias = Dependencia::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia', 'dependencias'));
   }
 
   public function store(Request $request)
@@ -49,11 +52,11 @@ class DependenciaController extends Controller
       'nombre' => 'required',
     ]);
 
-    $dependencias = new Dependencia;
-    $dependencias->nombre = $request->nombre;
-    $dependencias->parent_id = $request->parent_id;
+    $dependencia = new Dependencia;
+    $dependencia->nombre = $request->nombre;
+    $dependencia->parent_id = $request->parent_id;
 
-    if ($dependencias->save()) {
+    if ($dependencia->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
@@ -62,17 +65,16 @@ class DependenciaController extends Controller
     return redirect()->route('escalafon.dependencias.index')->with($result);
   }
 
-  public function update(Request $request, Dependencia $dependencias)
+  public function update(Request $request, Dependencia $dependencia)
   {
     $input = $request->validate([
       'nombre' => 'required',
-      'parent_id' => 'required',
     ]);
 
-    $dependencias->nombre = $request->nombre;
-    $dependencias->parent_id = $request->parent_id;
+    $dependencia->nombre = $request->nombre;
+    $dependencia->parent_id = $request->parent_id;
 
-    if ($dependencias->update()) {
+    if ($dependencia->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
@@ -81,8 +83,8 @@ class DependenciaController extends Controller
     return redirect()->route('escalafon.dependencias.index')->with($result);
   }
 
-  public function destroy(Dependencia $dependencias){
-    if ($dependencias->delete()) {
+  public function destroy(Dependencia $dependencia){
+    if ($dependencia->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
@@ -94,8 +96,8 @@ class DependenciaController extends Controller
   public function restore($id) 
   {                   
     try {
-      $dependencias = Dependencia::withTrashed()->findOrFail($id);
-      $dependencias->restore();
+      $dependencia = Dependencia::withTrashed()->findOrFail($id);
+      $dependencia->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
     }
     catch(\Exception $e) {

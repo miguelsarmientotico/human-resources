@@ -49,6 +49,7 @@ class InfoDireccionController extends Controller
       'direccion' => 'required',
       'referencia' => 'required',
       'tipo' => 'required',
+      'persona_id' => 'required',
     ]);
 
     $info_direccion = new InfoDireccion;
@@ -56,6 +57,7 @@ class InfoDireccionController extends Controller
     $info_direccion->direccion = $request->direccion;
     $info_direccion->referencia = $request->referencia;
     $info_direccion->tipo = $request->tipo;
+    $info_direccion->persona_id = $request->persona_id;
 
     if ($info_direccion->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -73,12 +75,14 @@ class InfoDireccionController extends Controller
       'direccion' => 'required',
       'referencia' => 'required',
       'tipo' => 'required',
+      'persona_id' => 'required',
     ]);
 
     $info_direccion->ubigeo_id = $request->ubigeo_id;
     $info_direccion->direccion = $request->direccion;
     $info_direccion->referencia = $request->referencia;
     $info_direccion->tipo = $request->tipo;
+    $info_direccion->persona_id = $request->persona_id;
 
     if ($info_direccion->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

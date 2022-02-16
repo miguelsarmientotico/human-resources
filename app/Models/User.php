@@ -25,6 +25,10 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasRoles;
     use SoftDeletes;
 
+    protected $guard_name = 'sanctum';
+
+    protected $with = ["roles", "permissions"];
+
 
     /**
      * The attributes that are mass assignable.
@@ -61,11 +65,6 @@ class User extends Authenticatable implements MustVerifyEmail
      *
      * @var array
      */
-    protected $appends = [
-
-        'full_name',
-
-    ];
 
 
 
@@ -89,8 +88,5 @@ class User extends Authenticatable implements MustVerifyEmail
      *
      * @return string
      */
-    public function getFullNameAttribute()
-    {
-        return "{$this->firstname} {$this->fathername} {$this->mothername}";
-    }
+
 }

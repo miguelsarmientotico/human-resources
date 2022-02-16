@@ -139,23 +139,23 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
         },
         {
           key: "nombre",
-          label: "NOMBRE",
+          label: "Nombre",
           class: "text-center",
           sortable: true,
         },
         {
           key: "dependencia_id",
-          label: "DEPENDENCIA ID",
+          label: "Dependencia",
           class: "text-center",
           sortable: true,
         },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
@@ -196,7 +196,7 @@ export default {
     eliminar(item) {
       this.$bvModal
         .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
-          title: "Desactivar Legajo",
+          title: "Desactivar Cargo Laboral",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -211,7 +211,7 @@ export default {
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Cargo Laboral?", {
           title: "Restaurar Legajo",
           okVariant: "primary",
           okTitle: "SI",

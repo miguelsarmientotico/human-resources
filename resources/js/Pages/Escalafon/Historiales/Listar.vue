@@ -1,10 +1,10 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
-          :href="route('escalafon.legajos.create')"
+          class="float-right btn btn-success"
+          :href="route('escalafon.historiales.create')"
         >
           Nuevo
         </inertia-link>
@@ -86,7 +86,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.legajos.show', row.item.id)"
+              :href="route('escalafon.historiales.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
@@ -144,80 +144,20 @@ export default {
           class: "text-center",
         },
         {
-          key: "codigo",
-          label: "CODIGO",
+          key: "tipo_periodo_id",
+          label: "Tipo Periodo",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
+          key: "fecha_inicio",
+          label: "Fecha de Inicio",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "sexo",
-          label: "SEXO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_personal",
-          label: "CORREO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
+          key: "fecha_fin",
+          label: "Fecha de Finalizacion",
           class: "text-center",
           sortable: true,
         },
@@ -251,7 +191,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/legajos${params}`);
+      const promise = axios.get(`escalafon/historiales${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;
@@ -270,7 +210,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.historiales.destroy", [item.id]));
             this.refreshTable();
           }
         });
@@ -286,7 +226,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.historiales.restore", [item.id]));
             this.refreshTable();
           }
         });

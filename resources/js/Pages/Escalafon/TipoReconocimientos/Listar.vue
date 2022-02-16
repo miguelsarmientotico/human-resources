@@ -139,19 +139,13 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
         },
         {
           key: "descripcion",
-          label: "DESCRIPCION",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "fecha",
-          label: "FECHA",
+          label: "Descripción",
           class: "text-center",
           sortable: true,
         },
@@ -195,8 +189,8 @@ export default {
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
-          title: "Desactivar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Tipo de Reconocimiento?", {
+          title: "Desactivar Tipo de Reconocimiento",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -204,15 +198,16 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.tipo_reconocimientos.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.tipo_reconocimientos.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
-          title: "Restaurar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Tipo de Reconocimiento?", {
+          title: "Restaurar Tipo de Reconocimiento",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -220,8 +215,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.tipo_reconocimientos.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.tipo_reconocimientos.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },

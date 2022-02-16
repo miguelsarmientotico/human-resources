@@ -1,9 +1,9 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
+          class="float-right btn btn-success"
           :href="route('escalafon.legajos.create')"
         >
           Nuevo
@@ -139,85 +139,25 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
+        },
+        {
+          key: "tipo_discapacidad_id",
+          label: "Tipo de Discapacidad",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "documento_legajo_id",
+          label: "Documento Legajo",
+          class: "text-center",
+          sortable: true,
         },
         {
           key: "codigo",
           label: "CODIGO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "sexo",
-          label: "SEXO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_personal",
-          label: "CORREO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
           class: "text-center",
           sortable: true,
         },

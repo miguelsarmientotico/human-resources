@@ -139,29 +139,29 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
         },
         {
           key: "descripcion",
-          label: "DESCRIPCION",
+          label: "Descripción",
           class: "text-center",
           sortable: true,
         },
         {
           key: "tipo_institucion_id",
-          label: "Tipo INSTITUCION",
+          label: "Tipo de Institución",
           class: "text-center",
           sortable: true,
         },
         {
           key: "ubigeo_id",
-          label: "UBIGEO",
+          label: "Ubigeo",
           class: "text-center",
           sortable: true,
         },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
@@ -201,7 +201,7 @@ export default {
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Ubigeo?", {
           title: "Desactivar Legajo",
           okVariant: "danger",
           okTitle: "SI",
@@ -217,7 +217,7 @@ export default {
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Ubigeo?", {
           title: "Restaurar Legajo",
           okVariant: "primary",
           okTitle: "SI",

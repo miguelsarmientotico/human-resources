@@ -9,32 +9,37 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} dependencia</li>
+          <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Nombre:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="institucionForm.nombre"
               placeholder="Descripcion"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="parent_id:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Dependencia:" label-for="input-2">
             <b-form-select 
               id="input-9" 
               v-model="institucionForm.parent_id"
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
-                <option :value="null" selected disabled>
-                  Ninguno
+                <option 
+                  :value="null" 
+                  :key="null" 
+                  selected 
+                >
+                  NINGUNO
                 </option>
               </template>
               <option
@@ -100,7 +105,6 @@ export default {
     };
   },
   created() {
-    
     if (!this.dependencia || !this.dependencia.id) {
       this.accion = "Crear";
     } else {
@@ -113,13 +117,15 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase()
+    },
     registrar() {
-      console.log("dependencias", this.institucionForm);
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
     },
     actualizar() {
       // debugger;
-      // console.log("this.legajoForm:", this.legajoForm);
+      console.log("this.legajoForm:", this.institucionForm);
       this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
     },
     cancelar() {

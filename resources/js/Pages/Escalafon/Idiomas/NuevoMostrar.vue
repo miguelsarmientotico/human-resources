@@ -9,18 +9,19 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.idiomas.index')">Lista de Idiomas</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} idioma</li>
+          <li class="breadcrumb-item active">{{ accion }} Idioma</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="gradoForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -83,6 +84,9 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase()
+    },
     registrar() {
       this.$inertia.post(route("escalafon.idiomas.store"), this.gradoForm);
     },

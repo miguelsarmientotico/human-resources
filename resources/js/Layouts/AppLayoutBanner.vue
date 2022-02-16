@@ -28,7 +28,7 @@
                       <img
                         class="tw-h-8 tw-w-8 tw-rounded-full tw-object-cover"
                         :src="$page.props.user.profile_photo_url"
-                        :alt="$page.props.user.firstname"
+                        :alt="$page.props.user.name"
                       />
                     </button>
 
@@ -37,8 +37,7 @@
                         type="button"
                         class="tw-inline-flex tw-items-center tw-px-3 tw-py-2 tw-border tw-border-transparent tw-text-sm tw-leading-4 tw-font-medium tw-rounded-md tw-text-gray-500 tw-bg-white hover:tw-text-gray-700 focus:tw-outline-none tw-transition"
                       >
-                        {{ $page.props.user.firstname }}
-                        {{ $page.props.user.fathername }}
+                        {{ $page.props.user.name }}
 
                         <svg
                           class="tw-ml-2 tw--mr-0.5 tw-h-4 tw-w-4"
