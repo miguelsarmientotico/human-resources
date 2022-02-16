@@ -62,6 +62,7 @@ class RolController extends Controller
         try {
             $rol = new Rol();
             $rol->name = $request->name;
+            $rol->guard_name = 'sanctum';
             $rol->syncPermissions($request->permisos_seleccionados);
             $rol->save();
             $result = ['successMessage' => 'Rol registrado con éxito'];

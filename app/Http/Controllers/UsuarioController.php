@@ -93,7 +93,7 @@ class UsuarioController extends Controller
      * @param  \App\Models\Usuario  $usuario
      * @return \Illuminate\Http\Response
      */
-    public function show(Usuario $usuario)
+    public function show(User $usuario)
     {
         $roles = Rol::select('name as value', 'name as text')->orderBy('name', 'asc')->get();
         $usuario->roles_seleccionados = $usuario->getRoleNames();
@@ -118,7 +118,7 @@ class UsuarioController extends Controller
      * @param  \App\Models\Usuario  $usuario
      * @return \Illuminate\Http\Response
      */
-    public function edit(Usuario $usuario)
+    public function edit(User $usuario)
     {
         //
     }
@@ -130,7 +130,7 @@ class UsuarioController extends Controller
      * @param  \App\Models\Usuario  $usuario
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Usuario $usuario)
+    public function update(Request $request, User $usuario)
     {
         try {
             $usuario->name = $request->name;
@@ -147,7 +147,7 @@ class UsuarioController extends Controller
             Log::error('UsuarioController@update, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
         }
 
-        return redirect()->route('admin.usuarios.index')->with($result);
+        return redirect()->route('escalafon.usuarios.index')->with($result);
     }
 
     /**
@@ -156,7 +156,7 @@ class UsuarioController extends Controller
      * @param  \App\Models\Usuario  $usuario
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Usuario $usuario)
+    public function destroy(User $usuario)
     {
         //
     }
