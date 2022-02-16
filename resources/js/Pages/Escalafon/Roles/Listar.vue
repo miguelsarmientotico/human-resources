@@ -4,7 +4,7 @@
             <inertia-link
                 class="btn btn-success ml-auto"
                 :href="route('escalafon.roles.create')"
-                v-if="$permissions.can([{ name: 'Crear Roles' }])"
+
             >
                 Nuevo
             </inertia-link>
@@ -15,13 +15,12 @@
             :provider_url="'escalafon/roles'"
             :sortBy="'name'"
             :breadcum_tabs="tabs"
-            :action_buttons="action_buttons"
         >
             <template v-slot:cell(acciones)="row">
                 <inertia-link
                     class="btn btn-primary btn-sm"
                     :href="route('escalafon.roles.show', row.item.id)"
-                    v-if="$permissions.can([{ name: 'Mostrar Roles' }])"
+
                 >
                     <b-icon icon="eye"></b-icon>
                 </inertia-link>
@@ -30,7 +29,7 @@
                     size="sm"
                     title="Eliminar"
                     @click="eliminar(row.item)"
-                    v-if="$permissions.can([{ name: 'Eliminar Roles' }])"
+
                 >
                     <b-icon icon="trash"></b-icon>
                 </b-button>
@@ -71,14 +70,7 @@ export default {
                     path: "#",
                     active: true
                 }
-            ]
-            /*action_buttons: [
-                {
-                    name: "Nuevo",
-                    path: route("admin.roles.create"),
-                    classes: "btn btn-success float-right"
-                }
-            ]*/
+            ],
         };
     },
     methods: {

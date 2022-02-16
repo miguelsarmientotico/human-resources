@@ -3,12 +3,12 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item ml-auto">
-                    <inertia-link v-if="$permissions.can([{ name: 'Listar Dashboard' }])" :href="route('admin.dashboard')"
+                    <inertia-link :href="route('admin.dashboard')"
                         >Inicio</inertia-link
                     >
                 </li>
                 <li class="breadcrumb-item">
-                    <inertia-link :href="route('escalafon.roles.index')" v-if="$permissions.can([{ name: 'Listar Roles' }])">
+                    <inertia-link :href="route('escalafon.roles.index')" >
                         Lista de roles
                     </inertia-link>
                 </li>
@@ -102,20 +102,20 @@
                     </div>
                     <hr />
                     <b-button
-                        v-if="accion == 'Crear' && $permissions.can([{ name: 'Crear Roles' }])"
+                        v-if="accion == 'Crear'"
                         @click="registrar"
                         variant="success"
                         
                         >Registrar</b-button
                     >
                     <b-button
-                        v-else-if="accion == 'Mostrar' && $permissions.can([{ name: 'Editar Roles' }])"
+                        v-else-if="accion == 'Mostrar'"
                         @click="accion = 'Editar'"
                         variant="warning"
                         >Editar</b-button
                     >
                     <b-button
-                        v-else-if="accion == 'Editar' && $permissions.can([{ name: 'Editar Roles' }])"
+                        v-else-if="accion == 'Editar'"
                         @click="actualizar"
                         variant="success"
                         >Actualizar</b-button
