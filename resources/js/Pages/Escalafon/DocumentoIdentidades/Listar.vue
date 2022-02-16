@@ -1,9 +1,9 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
+          class="float-right btn btn-success"
           :href="route('escalafon.legajos.create')"
         >
           Nuevo
@@ -139,85 +139,73 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
         },
         {
-          key: "codigo",
-          label: "CODIGO",
+          key: "tipo_documento_id",
+          label: "Tipo de Documento",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
+          key: "documento_legajo_id",
+          label: "Documento Legajo",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
+          key: "numero_documento",
+          label: "Numero de Documento",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
+          key: "servicio_militar",
+          label: "Servicio Militar",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
+          key: "arma_militar",
+          label: "Arma Militar",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
+          key: "clase_militar",
+          label: "Clase Militar",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "sexo",
-          label: "SEXO",
+          key: "grado_militar",
+          label: "Grado Militar",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
+          key: "persona_id",
+          label: "Persona Id",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "correo_personal",
-          label: "CORREO",
+          key: "fecha_vencimiento",
+          label: "Fecha de Vencimiento",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "telefono",
-          label: "TELEFONO",
+          key: "es_principal",
+          label: "Es Principal",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
+          key: "categoria_licencia",
+          label: "Categoria Licencia",
           class: "text-center",
           sortable: true,
         },
@@ -251,7 +239,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/legajos${params}`);
+      const promise = axios.get(`escalafon/documento_identidades${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;
