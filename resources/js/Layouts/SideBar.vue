@@ -296,6 +296,17 @@ export default {
           icon: "uil-home-alt",
 
         },
+        {
+          name: "operador",
+          children: [
+            {
+              name: "Reporte",
+              path: route("reportes.viewgenerales"),
+            },
+          ],
+          icon: "uil-home-alt",
+
+        },
         // {
         //   name: "Pensiones",
         //   icon: "uil-home-alt",

@@ -3,43 +3,15 @@
     Reportes generales
     <div class="card">
       <b-form-select
-        v-model="modalidad.year"
-        :options="years"
-        @change="modalidad.proceso_id = null"
+        v-model="modalidad.sexo"
+        :options="sexos"
       >
         <!-- This slot appears above the options from 'options' prop -->
         <template #first>
           <b-form-select-option :value="null" disabled
-            >-- Selecciona un año --</b-form-select-option
+            >-- Selecciona un sexo --</b-form-select-option
           >
         </template>
-      </b-form-select>
-      <b-form-select
-        v-model="modalidad.proceso_id"
-        :options="procesos"
-        :disabled="!modalidad.year"
-        @change="buscarModalidades"
-      >
-        <!-- This slot appears above the options from 'options' prop -->
-        <template #first>
-          <b-form-select-option :value="null" disabled
-            >-- Selecciona un proceso --</b-form-select-option
-          >
-        </template>
-      </b-form-select>
-      <b-form-select v-model="modalidad" :disabled="!modalidad.proceso_id">
-        <!-- This slot appears above the options from 'options' prop -->
-        <template #first>
-          <b-form-select-option :value="null" disabled selected
-            >-- Selecciona una modalidad --</b-form-select-option
-          >
-        </template>
-        <b-form-select-option
-          v-for="modalidad in modalidades"
-          :value="modalidad"
-          :key="modalidad.id"
-          >{{ modalidad.text }}</b-form-select-option
-        >
       </b-form-select>
 
       <b-table-simple
@@ -48,7 +20,7 @@
         caption-top
         responsive
         bordered
-        v-if="modalidad.id"
+        v-if="modalidad.sexo"
         class="p-4 w-50"
       >
         <caption>
@@ -67,112 +39,13 @@
         </b-thead>
         <b-tbody style="border: 2px solid #555555">
           <b-tr>
-            <b-td class="text-left">Reporte de Inscritos</b-td>
+            <b-td class="text-left">Reporte de Personas</b-td>
             <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteInscritos"
+              ><b-button variant="outline-success" @click="getReportePersonas"
                 ><i class="fas fa-file-excel fa-2x" variant="success"></i></b-button
             ></b-td>
-          </b-tr>
-          <b-tr>
-            <b-td class="text-left">Reporte de Preinscritos</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReportePreinscritos"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-          <b-tr>
-            <b-td class="text-left">Reporte de Inscritos Suficiencia</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteInscritosSuficiencia"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i></b-button
-            ></b-td>
-          </b-tr>
-          <b-tr>
-            <b-td class="text-left">Reporte de Preinscritos Suficiencia</b-td>
-            <b-td class="text-center"
-              ><b-button
-                variant="outline-success"
-                @click="getReportePreinscritosSuficiencia"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-          <b-tr>
-            <b-td class="text-left">Reporte de Aceptados No Pagados Suficiencia</b-td>
-            <b-td class="text-center"
-              ><b-button
-                variant="outline-success"
-                @click="getReporteAceptadoNoPagadoficiencia"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-          <b-tr v-if="modalidad.activo == false">
-            <b-td class="text-left"
-              >Reporte de Ingresantes (Regularizacion de Expedientes)</b-td
-            >
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteIngresantes"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-          <b-tr v-if="modalidad.proceso_id == 2">
-            <b-td class="text-left">Reporte de asignación de correos</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteAsignacionCorreos"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
           </b-tr>
 
-          <b-tr v-if="modalidad.proceso_id == 2">
-            <b-td class="text-left">Reporte Ceprunsa por aulas</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReportePorAulas"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-
-          <b-tr v-if="modalidad.proceso_id == 2">
-            <b-td class="text-left">Reporte Ceprunsa general</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteCeprunsaGeneral"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-
-          <!-- <b-tr>
-            <b-td class="text-left">Reporte de ingresantes</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i></b-button
-            ></b-td>
-          </b-tr>
-          <b-tr>
-            <b-td class="text-left">Reporte por colegios</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i></b-button
-            ></b-td>
-          </b-tr>
-          <b-tr>
-            <b-td class="text-left">Reporte por ubigeo</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i></b-button
-            ></b-td>
-          </b-tr>
-          <b-tr>
-            <b-td class="text-left">Reporte por carreras</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i></b-button
-            ></b-td>
-          </b-tr> -->
         </b-tbody>
         <b-tfoot>
           <download-excel
@@ -201,26 +74,12 @@ export default {
   },
   data() {
     return {
-      years: [
-        2024,
-        2023,
-        2022,
-        /*2021,
-        2020,
-        2019,
-        2018,
-        2017,
-        2016,
-        2015,
-        2014,
-        2013,
-        2012,
-        2011,
-        2010,*/
+      sexos: [
+        'Masculino',
+        'Femenino',
       ],
       modalidad: {
-        year: null,
-        proceso_id: null,
+        sexo: null,
         id: null,
       },
       modalidades: [],
@@ -234,7 +93,7 @@ export default {
         { key: "instrumento.nombre", header: "Instrumento" },
         { key: "codigo_web", header: "Codigo web" },
         { key: "nro_expediente", header: "Nro. de expediente" },
-        { key: "postulante.user.firstname", header: "Nombres" },
+        { key: "nombre", header: "Nombres" },
         { key: "postulante.user.fathername", header: "Apellido Paterno" },
         { key: "postulante.user.mothername", header: "Apellido Materno" },
         { key: "postulante.user.docuTipo.desc", header: "Tipo de documento" }, // 0
@@ -335,10 +194,10 @@ export default {
         this.reportDocname /*+ "_" + format(new Date(), "yyyy/mm/dd_HH:mm")*/ + ".xls"
       );
     },
-    getReporteInscritos() {
-      if (!this.modalidad.id) return;
+    getReportePersonas() {
+      if (!this.modalidad.sexo) return;
       axios
-        .post("operador/reportes/inscritos", { proceso_fase_id: this.modalidad.id })
+        .post("reportes/inscritos", { sexo: this.modalidad.sexo })
         .then((response) => {
           this.reportDocname = "reporte_inscritos_" + this.nombre_modalidad;
           this.columnasSeleccionadas = this.columnKeys.preinscritos;
@@ -350,105 +209,6 @@ export default {
         .catch((error) => {
           console.log(error);
         });
-    },
-    getReportePreinscritos() {
-      if (!this.modalidad.id) return;
-      axios
-        .post("operador/reportes/preinscritos", { proceso_fase_id: this.modalidad.id })
-        .then((response) => {
-          this.reportDocname = "reporte_preinscritos_" + this.nombre_modalidad;
-          this.columnasSeleccionadas = this.columnKeys.preinscritos;
-          this.reportData = response.data;
-          this.$nextTick(function () {
-            this.exportExcel();
-          });
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    },
-    getReporteInscritosSuficiencia() {
-      if (!this.modalidad.id) return;
-      axios
-        .post("operador/reportes/inscritos-suficiencia", {
-          proceso_fase_id: this.modalidad.id,
-        })
-        .then((response) => {
-          //console.log(response.data);
-
-          this.reportDocname = "reporte_inscritos-suficiencia_" + this.nombre_modalidad;
-          this.columnasSeleccionadas = this.columnKeys.preinscritos;
-          this.reportData = response.data;
-          this.$nextTick(function () {
-            this.exportExcel();
-          });
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    },
-    getReportePreinscritosSuficiencia() {
-      if (!this.modalidad.id) return;
-      axios
-        .post("operador/reportes/preinscritos-suficiencia", {
-          proceso_fase_id: this.modalidad.id,
-        })
-        .then((response) => {
-          //console.log(response.data);
-          this.reportDocname =
-            "reporte_preinscritos-suficiencia_" + this.nombre_modalidad;
-          this.columnasSeleccionadas = this.columnKeys.preinscritos;
-          this.reportData = response.data;
-          this.$nextTick(function () {
-            this.exportExcel();
-          });
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    },
-    getReporteAceptadoNoPagadoficiencia() {
-      if (!this.modalidad.id) return;
-      axios
-        .post("operador/reportes/aceptado-no-pagado-suficiencia", {
-          proceso_fase_id: this.modalidad.id,
-        })
-        .then((response) => {
-          //console.log(response.data);
-          this.reportDocname =
-            "reporte_aceptados-no-pagados-suficiencia_" + this.nombre_modalidad;
-          this.columnasSeleccionadas = this.columnKeys.preinscritos;
-          this.reportData = response.data;
-          this.$nextTick(function () {
-            this.exportExcel();
-          });
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    },
-    getReporteAsignacionCorreos() {
-      if (!this.modalidad.id) return;
-      let URL =
-        process.env.MIX_APP_URL +
-        `/operador/reportes/correos-ceprunsa/${this.modalidad.id}`;
-      window.open(URL, "_blank");
-    },
-    getReportePorAulas() {
-      if (!this.modalidad.id) return;
-      let URL =
-        process.env.MIX_APP_URL +
-        `/operador/reportes/inscritos-ceprunsa/${this.modalidad.id}`;
-      window.open(URL, "_blank");
-    },
-    getReporteCeprunsaGeneral() {
-      let URL =
-        process.env.MIX_APP_URL +
-        `/operador/reportes/inscritos-ceprunsa-general/${this.modalidad.id}`;
-      window.open(URL, "_blank");
-    },
-    getReporteIngresantes() {
-      window.open(route("operador.reportes.ingresantes", this.modalidad.id), "_blank");
     },
     exportExcel() {
       if (this.reportData.length > 0) {

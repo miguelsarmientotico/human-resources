@@ -49,6 +49,7 @@ use App\Http\Controllers\DocumentoLegajoController;
 use App\Http\Controllers\TipoCategoriaController;
 
 
+use App\Http\Controllers\ReporteController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -218,6 +219,7 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 });
 
 
-
-
-
+Route::name('reportes.')->prefix('reportes')->group(function () {
+  Route::post('inscritos', [ReporteController::class, 'getReporteInscritos'])->name('inscritos');
+  Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
+});
