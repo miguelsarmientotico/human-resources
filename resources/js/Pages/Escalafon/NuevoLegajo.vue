@@ -510,7 +510,10 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                    <tabs-datos-principales-discapacidad :tipo_discapacidades="tipo_discapacidades">
+                    <tabs-datos-principales-discapacidad 
+                      :tipo_discapacidades="tipo_discapacidades"
+                      :persona_id="persona_id"
+                      >
                     </tabs-datos-principales-discapacidad>
                     </b-alert>
                   </b-container>
@@ -593,7 +596,11 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                      <tabs-estudios-realizado :grados="grados">
+                      <tabs-estudios-realizado 
+                        :grados="grados"
+                        :persona_id="persona_id"
+                        :institucion_id="institucion_id"
+                        >
                       </tabs-estudios-realizado>
                     </b-alert>
                   </b-container>

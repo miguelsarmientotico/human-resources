@@ -17,6 +17,8 @@ class InfoIdioma extends Model
         'es_principal',
         'nivel_conversacion',
         'nivel_escritura',
+        'persona_id',
+        'documento_legajo_id'
     ];
 
     public function idioma(){

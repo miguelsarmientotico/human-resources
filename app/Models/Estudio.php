@@ -19,6 +19,7 @@ class Estudio extends Model
       'fecha_obtencion',
       'validado_sunedu' ,
       'documento_legajo_id',
+      'persona_id',
     ];
 
     public function grado(){
