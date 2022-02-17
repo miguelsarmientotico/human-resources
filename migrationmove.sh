@@ -40,8 +40,6 @@ orden=(\
   create_info_discapacidades \
   create_info_licencias \
   create_reconocimientos \
-  create_personal_registros \
-  #####
 )
 mkdir $1\/$2\/
 for element in "${orden[@]}"

@@ -2,18 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Spatie\Permission\Models\Role;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Rol extends Model
+class Rol extends Role
 {
-    use HasFactory,SoftDeletes;
-    protected $table = 'roles';
-    public $timestamps = true;
-
-    protected $fillable = [
-        'nombre',
-        'descripcion',
-    ];
+    use HasFactory, SoftDeletes;
 }

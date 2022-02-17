@@ -8,10 +8,9 @@ use App\Http\Controllers\LegajoController;
 use App\Http\Controllers\UnavaibleController;
 use App\Http\Controllers\LinkController;
 use App\Http\Controllers\SupervisionController;
-use App\Http\Controllers\UsuariosController;
-use App\Http\Controllers\PermisosController;
+use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\UsuariosRolesController;
-
 use App\Http\Controllers\ArchivoController;
 use App\Http\Controllers\CargoLaboralController;
 use App\Http\Controllers\DocumentoIdentidadController;
@@ -29,7 +28,6 @@ use App\Http\Controllers\InfoLicenciaController;
 use App\Http\Controllers\InstitucionController;
 use App\Http\Controllers\MimeController;
 use App\Http\Controllers\PersonaController;
-use App\Http\Controllers\PersonalRegistroController;
 use App\Http\Controllers\ReconocimientoController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\RolInformacionDocumentoLegajoController;
@@ -71,16 +69,17 @@ Route::get('/acceso-admin', function () {
 
 Route::name('admin.')->prefix('admin')->group(function () {
   Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
-  Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios');
+  /*Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios');
   Route::get('/usuarios/nuevo', [UsuariosController::class, 'create'])->name('udmionsuarios.nuevo');
   Route::get('/usuarios/modificar', [UsuariosController::class, 'create'])->name('usuarios.show');
 
-  Route::post('/roles/{rol}/restaurar', [RolesController::class, 'restore'])->name('roles.restore');
-  Route::resource('roles', RolesController::class);
+
   Route::post('/permisos/{permiso}/restaurar', [PermisosController::class, 'restore'])->name('permisos.restore');
   Route::resource('permisos', PermisosController::class);
   Route::post('/usuariosroles/{usuariosroles}/restaurar', [UsuariosRolesController::class, 'restore'])->name('usuariosroles.restore');
-  Route::resource('usuariosroles', UsuariosRolesController::class);
+  Route::resource('usuariosroles', UsuariosRolesController::class);*/
+
+ 
 });
 
 
@@ -101,7 +100,12 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::resource('legajos', PersonalController::class);
 
   /** MANEJO DE ARCHIVOS */
-  Route::post('subir-archivo', [PersonalController::class, 'subirArchivo'])->name('subir_archivo');
+  Route::post('/registrar-documento', [PersonalController::class, 'registrarDocumento'])->name('registrar_documento');
+  // AGREGANDO IDIOMAS CON ARCHIVOS
+  Route::post('/registrar-idioma', [PersonalController::class, 'registrarIdioma'])->name('registrar_idioma');
+
+  /** Crear documento identidades */
+  Route::post('documento_identidadess', [PersonalController::class, 'crearDocumento'])->name('documento_identidadess');
 
   Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
   Route::resource('cargolaborales', CargoLaboralesController::class);
@@ -114,9 +118,6 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/archivos/{archivo}/restaurar', [ArchivosController::class, 'restore'])->name('archivos.restore');
   Route::resource('archivos', ArchivosController::class);
-
-
-
 
   Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
   Route::resource('ubigeos', UbigeoController::class);
@@ -154,17 +155,11 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/tipo_discapacidades/{tipo_discapacidade}/restaurar', [TipoDiscapacidadController::class, 'restore'])->name('tipo_discapacidades.restore');
   Route::resource('tipo_discapacidades', TipoDiscapacidadController::class);
 
-  Route::post('/roles/{role}/restaurar', [RolController::class, 'restore'])->name('roles.restore');
-  Route::resource('roles', RolController::class);
-
   Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
   Route::resource('reconocimientos', ReconocimientoController::class);
 
   Route::post('/personas/{persona}/restaurar', [PersonaController::class, 'restore'])->name('personas.restore');
   Route::resource('personas', PersonaController::class);
-
-  Route::post('/personal_registros/{personal_registro}/restaurar', [PersonalRegistroController::class, 'restore'])->name('personal_registros.restore');
-  Route::resource('personal_registros', PersonalRegistroController::class);
 
   Route::post('/mimes/{mime}/restaurar', [MimesController::class, 'restore'])->name('mimes.restore');
   Route::resource('mimes', MimeController::class);
@@ -216,6 +211,15 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [InformacionRolController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
   Route::resource('rol_informacion_documento_legajos', InformacionRolController::class);
+
+  Route::post('/permissions/{permission}/restaurar', [PermissionController::class, 'restore'])->name('permissions.restore');
+  Route::resource('permissions', PermissionController::class);
+
+  Route::post('/usuarios/{usuario}/restaurar', [UsuarioController::class, 'restore'])->name('usuarios.restore');
+  Route::resource('usuarios', UsuarioController::class);
+
+  Route::post('/roles/{rol}/restaurar', [RolController::class, 'restore'])->name('roles.restore');
+  Route::resource('roles', RolController::class);
 });
 
 
