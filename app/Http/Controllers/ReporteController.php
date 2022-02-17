@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Persona;
+use App\Models\CargoLaboral;
 use App\Models\Inscripcion;
 use App\Models\Atencion;
 use App\Models\Escuela;
@@ -20,6 +22,7 @@ use App\Models\RegistroInscripcion;
 use App\Models\Document;
 use App\Models\ConceptoMonto;
 use App\Models\ReciboConcepto;
+use App\Models\Idioma;
 use App\Models\Archivo;
 use App\Models\BancoBcp;
 use App\Models\AlumnoEscuela;
@@ -537,12 +540,10 @@ class ReporteController extends Controller
 
     public function getReporteViewGenerales(Request $request)
     {
-        $procesos = Proceso::select('id as value', 'descripcion as text')->get();
-        $fases = Fase::select('id as value', 'descripcion as text')->get();
+        $personas = Persona::select('id as value', 'nombres as text')->get();
 
         return Inertia::render('Operador/Reportes/Index', [
-            'procesos' => $procesos,
-            'fases' => $fases,
+            'personas' => $personas,
         ]);
         // if(!$request->has('page')){
             
@@ -579,25 +580,14 @@ class ReporteController extends Controller
 //////////////////////////////////////// Reportes Exel /////////////////////////////////////////////////
     public function getReporteInscritos(Request $request)
     {
-        $request->validate(['proceso_fase_id' => 'required|integer']);
+        $request->validate(['sexo' => 'required']);
     
 
-        $resultados=Inscripcion::with('escuela','instrumento','postulante.user','aula_asignada.aula','aula_asignada.turno',
-        'postulante.colegio.ubigeo.ubigeo_parent.ubigeo_parent','postulante.ubigeo_direccion','atenciones','escuela.facultad')
-                    ->with(['atenciones'=>function ($query){
-                        $query->where('condicion', true);
-                    }])                  
-                    ->where('proceso_fase_id', $request->proceso_fase_id)
-                    ->whereIn('estado', ['3','6','7'])
-                    ->orderBy('nues')
+        //$resultados=Persona::with('id','nombres','apellido_paternidad','apellido_maternidad', 'sexo') ->where('sexo', $request->sexo)
+        $resultados=CargoLaboral::select('nombre','dependencia_id')
+                    ->orderBy('id')
                     ->get(); //3=> inscrito
 
-        foreach($resultados as $resultado){
-            $resultado->especialidad;
-            $resultado->ubicacion_colegio=$resultado->postulante->colegio->ubigeo->description.', '.
-            $resultado->postulante->colegio->ubigeo->ubigeo_parent->description.', '.
-            $resultado->postulante->colegio->ubigeo->ubigeo_parent->ubigeo_parent->description;
-        }
 
         return $resultados;
     }
