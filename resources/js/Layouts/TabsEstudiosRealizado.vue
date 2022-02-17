@@ -3,7 +3,12 @@
     <b-card no-body>
       <b-tabs card lazy>
         <b-tab title="Estudio Principal">
-          <tabs-estudios :grados="grados" @child-tabIndex="changeTabIndex"></tabs-estudios>
+          <tabs-estudios 
+            :grados="grados"
+            :persona_id="persona_id"
+            :institucion_id="institucion_id"
+            @child-tabIndex="changeTabIndex">
+          </tabs-estudios>
         </b-tab>
         <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Estudio ' + i">
           <div class="row">
@@ -16,7 +21,10 @@
               >Cerrar pestaña</b-button>
             </div>
           </div>
-          <tabs-estudios :grados="grados"
+          <tabs-estudios 
+            :grados="grados"
+            :persona_id="persona_id"
+            :institucion_id="institucion_id"
             @child-tabIndex="changeTabIndex"
           ></tabs-estudios>
         </b-tab>
@@ -37,9 +45,13 @@ import TabsEstudios from "./TabsEstudios";
 
 export default {
   name: "tabs-estudios-realizado",
-  props: ["grados"],
+  props: {
+    persona_id: Number,
+    grados: Array,
+    institucion_id: Array,
+  },
   components: {
-    TabsEstudios,
+  TabsEstudios,
   },
   data() {
     return {

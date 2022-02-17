@@ -14,6 +14,8 @@ class InfoDiscapacidad extends Model
 
     protected $fillable = [
         'tipo_discapacidad_id',
+        'documento_legajo_id',
+        'persona_id',
     ];
 
     public function tipo_discapacidad(){

@@ -7,6 +7,7 @@
               <b-col>
                 <b-form-group label-size="sm" id="input-group-19" label="Seleccione Grado:" label-for="input-2">
                   <b-form-select
+                    v-model="estudioForm.grado_id"
                     size="sm"
                     :options="grados">
                   </b-form-select>
@@ -16,6 +17,7 @@
                 <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2">
                   <b-form-input
                     id="input-2"
+                    v-model="estudioForm.descripcion_grado"
                     size="sm"
                     placeholder="Ingrese descripcion del grado"
                     autocomplete="off"
@@ -25,6 +27,7 @@
               <b-col>
                 <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2">
                   <b-form-select
+                    v-model="estudioForm.institucion_id"
                     size="sm"
                     :options="optionsInstitucion">
                   </b-form-select>
@@ -35,26 +38,28 @@
               <b-col>
                 <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtencion:" label-for="input-2">
                   <b-form-datepicker
+                    v-model="estudioForm.fecha_obtencion"
                     size="sm"
                     class="mb-2">
                     </b-form-datepicker>
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-19" label="País:" label-for="input-2">
+                <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2">
                   <b-form-select
-                    size="sm"
-                    :options="optionPais">
-                  </b-form-select>
-                </b-form-group>
-              </b-col>
-              <b-col>
-                <b-form-group label-size="sm" id="input-group-19" label="Realiza Investigación:" label-for="input-2">
-                  <b-form-select
+                    v-model="estudioForm.fecha_obtencion"
                     size="sm"
                     :options="optionsSINO">
                   </b-form-select>
                 </b-form-group>
+              </b-col>
+              <b-col>
+                <!-- <b-form-group label-size="sm" id="input-group-19" label="Realiza Investigación:" label-for="input-2">
+                  <b-form-select
+                    size="sm"
+                    :options="optionsSINO">
+                  </b-form-select>
+                </b-form-group> -->
               </b-col>
             </b-row>
           <b-row>
@@ -110,32 +115,24 @@
 
 export default {
   name: "tabs-estudios",
-  props: ["grados"],
+  props: {
+    persona_id: Number,
+    grados: Array,
+  },
   data() {
     return {
       tabs: [],
       tabCounter: 1,
 
-      documentoForm: {
-        tipo_documento_id: 1,
-        numero_documento: null,
-        servicio_militar: null,
-        arma_militar: null,
-        clase_militar: null,
-        grado_militar: null,
-        persona_id: 1,
-        fecha_vencimiento: null,
-        es_principal: true,
-        status_doc: null,
-        tipo_documento_legajo_id: 1,
-      },
-      //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
-      idiomaForm:{
-          idioma_id: 1,
-          documento_legajo_id: 1,
-          es_principal: null,
-          nivel_conversacion: null,
-          nivel_escritura: null,
+      estudioForm:{
+          grado_id: this.grado_id,
+          tipo_documento_legajo_id: 1,
+          descripcion_grado: this.descripcion_grado,
+          institucion_id: 1,
+          fecha_obtencion: this.fecha_obtencion,
+          validado_sunedu: this.validado_sunedu,
+          persona_id: this.persona_id,
+
       },
 
       files: {

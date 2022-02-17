@@ -110,7 +110,7 @@ export default {
       // },
       //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
       idiomaForm:{
-          idioma_id: this.idiomas,
+          idioma_id: this.idioma_id,
           tipo_documento_legajo_id: 1,
           es_principal: this.principal,
           nivel_conversacion: 1,
