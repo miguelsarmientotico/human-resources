@@ -1,9 +1,9 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
+          class="float-right btn btn-success"
           :href="route('escalafon.legajos.create')"
         >
           Nuevo
@@ -145,79 +145,61 @@ export default {
         },
         {
           key: "codigo",
-          label: "CODIGO",
+          label: "Codigo",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
+          key: "estado",
+          label: "Estado",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
+          key: "cargo",
+          label: "Cargo",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
+          key: "duracion_semanal_actividades",
+          label: "Duracion Semanal Actividades",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
+          key: "cargo_laboral_id",
+          label: "Cargo Laboral",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
+          key: "tipo_categoria_id",
+          label: "Tipo de Categoria",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "sexo",
-          label: "SEXO",
+          key: "estudio_id",
+          label: "Estudio",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
+          key: "observacion",
+          label: "Observacion",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "correo_personal",
-          label: "CORREO",
+          key: "historial_id",
+          label: "Historial",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
+          key: "info_reconocimiento_id",
+          label: "Reconocimiento",
           class: "text-center",
           sortable: true,
         },
@@ -251,7 +233,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/legajos${params}`);
+      const promise = axios.get(`escalafon/informacion_roles${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;

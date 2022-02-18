@@ -1,10 +1,10 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
-          :href="route('escalafon.legajos.create')"
+          class="float-right btn btn-success"
+          :href="route('escalafon.info_idiomas.create')"
         >
           Nuevo
         </inertia-link>
@@ -139,85 +139,37 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
         },
         {
-          key: "codigo",
-          label: "CODIGO",
+          key: "idioma_id",
+          label: "idioma",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
+          key: "es_principal",
+          label: "Es Principal",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
+          key: "nivel_conversacion",
+          label: "Nivel de Conversacion",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
+          key: "nivel_escritura",
+          label: "Nivel de Escritura",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "sexo",
-          label: "SEXO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_personal",
-          label: "CORREO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
+          key: "documento_legajo_id",
+          label: "Documento Legajo",
           class: "text-center",
           sortable: true,
         },
@@ -251,7 +203,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/legajos${params}`);
+      const promise = axios.get(`escalafon/info_idiomas${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;
@@ -261,8 +213,8 @@ export default {
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
-          title: "Desactivar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer desactivar esta Informacion de Idiomas?", {
+          title: "Desactivar Informacion de Idiomas",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -270,15 +222,15 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.info_idiomas.destroy", [item.id]));
             this.refreshTable();
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
-          title: "Restaurar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer restaurar esta Informacionde Idiomas?", {
+          title: "Restaurar Informacion de Idiomas",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -286,7 +238,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.info_idiomas.restore", [item.id]));
             this.refreshTable();
           }
         });

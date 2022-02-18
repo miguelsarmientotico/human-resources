@@ -7,6 +7,7 @@
                 <b-col>
                 <b-form-group id="input-group-23" label="Seleccione Discapacidad:" label-for="input-23">
                 <b-form-select 
+                    v-model="discapacidadForm.tipo_discapacidad_id" 
                     :options="tipo_discapacidades" 
                     class="mt-0">
                 </b-form-select>
@@ -70,12 +71,18 @@
 
 export default {
   name: "tabs-discapacidades",
-  props: ["tipo_discapacidades"],
+  props: {
+     persona_id: Number,
+     tipo_discapacidades: Array,
+  },
   data() {
     return {
 
       //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
       discapacidadForm:{
+        tipo_discapacidad_id: this.tipo_discapacidad_id,
+        tipo_documento_legajo_id: 1,
+        persona_id: this.persona_id,
           // info_idioma_id: 1,
           // es_principal: null,
           // nivel_conversacion: null,

@@ -14,6 +14,5 @@ class TipoReconocimiento extends Model
 
     protected $fillable = [
         'descripcion',
-        'fecha'
     ];
 }

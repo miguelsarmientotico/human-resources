@@ -139,17 +139,17 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
         },
         {
           key: "descripcion",
-          label: "DESCRIPCION",
+          label: "Descripción",
           class: "text-center",
           sortable: true,
         },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
@@ -189,8 +189,8 @@ export default {
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
-          title: "Desactivar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Tipo de Institución?", {
+          title: "Desactivar Tipo de Institución",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -198,15 +198,16 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.tipo_instituciones.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.tipo_instituciones.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
-          title: "Restaurar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Tipo de Institución?", {
+          title: "Restaurar Tipo de Institución",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -214,8 +215,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.tipo_instituciones.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.tipo_instituciones.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },

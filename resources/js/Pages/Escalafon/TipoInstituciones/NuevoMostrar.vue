@@ -9,18 +9,19 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.tipo_instituciones.index')">Lista de Tipo de Instituciones</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Tipo Institucion</li>
+          <li class="breadcrumb-item active">{{ accion }} Tipo de Institución</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="tInstForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -83,6 +84,9 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
     registrar() {
       this.$inertia.post(route("escalafon.tipo_instituciones.store"), this.tInstForm);
     },

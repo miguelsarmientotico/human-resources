@@ -4,23 +4,24 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_instituciones.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_familias.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_instituciones.index')">Lista de Tipo de Instituciones</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_familias.index')">Lista de Tipo de Famliares</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Tipo Institucion</li>
+          <li class="breadcrumb-item active">{{ accion }} Tipo de Familiar</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripción:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="tInstForm.descripcion"
-              placeholder="Descripcion"
+              placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -51,7 +52,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.tipo_instituciones.show",
-  props: ["tipo_institucione"],
+  props: ["tipo_familia"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -72,27 +73,31 @@ export default {
   },
   created() {
     
-    if (!this.tipo_institucione || !this.tipo_institucione.id) {
+    if (!this.tipo_familia || !this.tipo_familia.id) {
       this.accion = "Crear";
     } else {
       this.tInstForm = {
-        descripcion: this.tipo_institucione.descripcion,
+        descripcion: this.tipo_familia.descripcion,
       };
 
       this.accion = "Mostrar";
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
     registrar() {
-      this.$inertia.post(route("escalafon.tipo_instituciones.store"), this.tInstForm);
+      console.log(this.tInstForm);
+      this.$inertia.post(route("escalafon.tipo_familias.store"), this.tInstForm);
     },
     actualizar() {
       // debugger;
       // console.log("this.legajoForm:", this.legajoForm);
-      this.$inertia.put(route("escalafon.tipo_instituciones.update", [this.tipo_institucione.id]), this.tInstForm);
+      this.$inertia.put(route("escalafon.tipo_familias.update", [this.tipo_familia.id]), this.tInstForm);
     },
     cancelar() {
-      this.$inertia.get(route("escalafon.tipo_instituciones.index"));
+      this.$inertia.get(route("escalafon.tipo_familias.index"));
     }
   },
 };

@@ -20,6 +20,9 @@ class DocumentoIdentidad extends Model
         'clase_militar',
         'grado_militar',
         'persona_id',
+        'fecha_vencimiento' ,
+        'es_principal',
+        'categoria_licencia',
     ];
 
     public function tipo_documento(){

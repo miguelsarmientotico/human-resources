@@ -60,7 +60,7 @@
 
 <script>
 export default {
-  name: "admin.usuarios.index",
+  name: "escalafon.usuarios.index",
   data() {
     console.log(this.$root);
     console.log(this.$root.app_url);

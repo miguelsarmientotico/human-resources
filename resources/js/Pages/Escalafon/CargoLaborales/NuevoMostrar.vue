@@ -7,18 +7,18 @@
             <inertia-link :href="route('escalafon.cargo_laborales.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.cargo_laborales.index')">Lista de Cargo Laborales</inertia-link>
+            <inertia-link :href="route('escalafon.cargo_laborales.index')">Lista de Cargos Laborales</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} cargo laboral</li>
+          <li class="breadcrumb-item active">{{ accion }} Cargo Laboral</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="descripcion:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Nombre:" label-for="input-2">
             <b-form-input
               id="input-2"
               v-model="institucionForm.nombre"
-              placeholder="Descripcion"
+              placeholder="Nombre"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
@@ -26,15 +26,15 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="parent_id:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Dependencia:" label-for="input-2">
             <b-form-select 
               id="input-9" 
-              v-model="institucionForm.parent_id"
+              v-model="institucionForm.dependencia_id"
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
                 <option :value="null" selected disabled>
-                  Ninguno
+                  Seleccione una opción
                 </option>
               </template>
               <option
@@ -73,8 +73,8 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
-  name: "escalafon.dependencias.show",
-  props: ["dependencia","dependencias"],
+  name: "escalafon.cargo_laborales.show",
+  props: ["cargo_laborale","dependencias"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -101,12 +101,12 @@ export default {
   },
   created() {
     
-    if (!this.dependencia || !this.dependencia.id) {
+    if (!this.cargo_laborale || !this.cargo_laborale.id) {
       this.accion = "Crear";
     } else {
       this.institucionForm = {
-        nombre: this.dependencia.nombre,
-        parent_id: this.dependencia.parent_id,
+        nombre: this.cargo_laborale.nombre,
+        dependencia_id: this.cargo_laborale.dependencia_id,
       };
 
       this.accion = "Mostrar";
@@ -114,16 +114,15 @@ export default {
   },
   methods: {
     registrar() {
-      console.log("dependencias", this.institucionForm);
-      this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
+      this.$inertia.post(route("escalafon.cargo_laborales.store"), this.institucionForm);
     },
     actualizar() {
       // debugger;
       // console.log("this.legajoForm:", this.legajoForm);
-      this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.cargo_laborales.update", [this.cargo_laborale.id]), this.institucionForm);
     },
     cancelar() {
-      this.$inertia.get(route("escalafon.dependencias.index"));
+      this.$inertia.get(route("escalafon.cargo_laborales.index"));
     }
   },
 };

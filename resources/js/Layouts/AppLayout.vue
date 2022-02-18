@@ -68,7 +68,7 @@
                       <img
                         class="tw-h-8 tw-w-8 tw-rounded-full tw-object-cover"
                         :src="$page.props.user.profile_photo_url"
-                        :alt="$page.props.user.firstname"
+                        :alt="$page.props.user.name"
                       />
                     </button>
 

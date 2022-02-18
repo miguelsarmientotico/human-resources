@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class TipoFamilia extends Model
 {
     use HasFactory,SoftDeletes;
-    protected $table = 'tipo_familias';
+    protected $table = 'tipo_familiares';
     public $timestamps = true;
 
     protected $fillable = [

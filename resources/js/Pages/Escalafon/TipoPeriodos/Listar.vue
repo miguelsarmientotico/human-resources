@@ -139,17 +139,17 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
         },
         {
           key: "descripcion",
-          label: "DESCRIPCION",
+          label: "Descripción",
           class: "text-center",
           sortable: true,
         },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
@@ -189,7 +189,7 @@ export default {
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Tipo de Periodo?", {
           title: "Desactivar Legajo",
           okVariant: "danger",
           okTitle: "SI",
@@ -198,14 +198,15 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.tipo_periodos.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.tipo_periodos.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Tipo de Periodo?", {
           title: "Restaurar Legajo",
           okVariant: "primary",
           okTitle: "SI",
@@ -214,8 +215,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.tipo_periodos.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.tipo_periodos.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },

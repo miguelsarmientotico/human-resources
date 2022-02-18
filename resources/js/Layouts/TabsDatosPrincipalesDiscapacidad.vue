@@ -3,7 +3,11 @@
     <b-card no-body>
       <b-tabs card lazy>
         <b-tab title="Discapacidad Principal">
-          <tabs-discapacidades :tipo_discapacidades="tipo_discapacidades" @child-tabIndex="changeTabIndex"></tabs-discapacidades>
+          <tabs-discapacidades 
+            :persona_id="persona_id"
+            :tipo_discapacidades="tipo_discapacidades" 
+          @child-tabIndex="changeTabIndex">
+          </tabs-discapacidades>
         </b-tab>
         <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Discapacidad ' + i">
           <div class="row">
@@ -16,7 +20,9 @@
               >Cerrar pestaña</b-button>
             </div>
           </div>
-          <tabs-discapacidades :tipo_discapacidades="tipo_discapacidades"
+          <tabs-discapacidades 
+            :tipo_discapacidades="tipo_discapacidades"
+            :persona_id="persona_id"
             @child-tabIndex="changeTabIndex"
           ></tabs-discapacidades>
         </b-tab>
@@ -39,7 +45,8 @@ export default {
   name: "tabs-datos-principales-discapacidad",
   props: ["tipo_discapacidades"],
   components: {
-    TabsDiscapacidades,
+     persona_id: Number,
+     tipo_discapacidades: Array,
   },
   data() {
     return {

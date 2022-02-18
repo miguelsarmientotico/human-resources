@@ -46,11 +46,15 @@ class TipoDocumentoLegajoController extends Controller
     $input = $request->validate([
       'nombre' => 'required',
       'descripcion' => 'required',
+      'extension' => 'required',
+      'mime' => 'required',
     ]);
 
     $tipo_documento_legajo = new TipoDocumentoLegajo;
     $tipo_documento_legajo->nombre = $request->nombre;
     $tipo_documento_legajo->descripcion = $request->descripcion;
+    $tipo_documento_legajo->extension = $request->extension;
+    $tipo_documento_legajo->mime = $request->mime;
 
     if ($tipo_documento_legajo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -66,10 +70,13 @@ class TipoDocumentoLegajoController extends Controller
     $input = $request->validate([
       'nombre' => 'required',
       'descripcion' => 'required',
+      'extension' => 'required',
+      'mime' => 'required',
     ]);
-
     $tipo_documento_legajo->nombre = $request->nombre;
     $tipo_documento_legajo->descripcion = $request->descripcion;
+    $tipo_documento_legajo->extension = $request->extension;
+    $tipo_documento_legajo->mime = $request->mime;
 
     if ($tipo_documento_legajo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
