@@ -20,6 +20,7 @@ class Persona extends Model
         'info_direccion_id',
         'nacionalidad',
         'sexo',
+        'edad',
         'correo_institucional',
         'correo_principal',
         'telefono',    

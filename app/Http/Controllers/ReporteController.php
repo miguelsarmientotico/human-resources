@@ -590,6 +590,7 @@ class ReporteController extends Controller
           'apellido_materno',
           'nacionalidad',
           'sexo',
+          'edad',
           'fecha_nacimiento',
           'correo_institucional',
           'correo_principal',
