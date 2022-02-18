@@ -61,15 +61,17 @@
             </template>
           </li>
 
-          <!--<li :class="{ 'mm-active': path == 'dashboard' }">
+          <li :class="{ 'mm-active': path == 'dashboard' }">
             <inertia-link
               :class="{ active: path == 'dashboard' }"
               :href="route('admin.dashboard')"
+              v-if="$permissions.can([{ name: 'Listar Dashboard' }])"
             >
               <i class="uil-home-alt" style="color:white;"></i>
               <span style="color:white;">Dashboard</span>
             </inertia-link>
           </li>
+          <!--
           <li
           >
             <a
@@ -135,7 +137,8 @@ export default {
           children: [
             {
               name: "Usuarios ",
-              path: route("escalafon.usuarios.index"),
+              path: route("escalafon.usuarios.index"), 
+              
             },
             {
               name: "Roles",
@@ -145,10 +148,6 @@ export default {
               name: "Permisos",
               path: route("escalafon.permissions.index"),
             },
-            /*{
-              name: "UsuariosRoles",
-              path: route("escalafon.usuariosroles.index"),
-            },*/
           ],
           icon: "uil-home-alt",
         },

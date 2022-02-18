@@ -11,8 +11,11 @@ use App\Models\TipoDocumento;
 use App\Models\Idioma;
 use App\Models\TipoDiscapacidad;
 use App\Models\TipoDocumentoLegajo;
+use App\Models\InfoDiscapacidad;
 use App\Models\Grado;
+use App\Models\Institucion;
 use App\Models\InfoIdioma;
+use App\Models\Estudio;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -162,9 +165,10 @@ class PersonalController extends Controller
 
             if($request->hasfile('documento')){
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $tipo_documento = TipoDocumento::find($form->tipo_documento_id);
 
                 $file = $request->file('documento');
-                $name = 'doc_identidad_'.$tipo_documento_legajo->nombre.'_'.$form->numero_documento.'_'.now().'.pdf';
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->numero_documento);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -196,8 +200,221 @@ class PersonalController extends Controller
             \DB::commit();
         } catch (\Exception $e) {
             \DB::rollBack();
-            \Log::warning('subirArchivo, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            \Log::warning('registrarDocumento, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             throw new \Exception("No se pudo crear el documento de identidad");
         }
+    }
+
+    public function registrarIdioma(Request $request)
+    {
+        $this->validate($request, [
+            'documento' => 'nullable|file|mimes:pdf|max:2048',
+            'idiomaForm' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['idiomaForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $idioma = Idioma::find($form->idioma_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->numero_documento);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $registro_idioma = new InfoIdioma;
+            $registro_idioma->idioma_id = $form->idioma_id;
+            $registro_idioma->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_idioma->es_principal = $form->es_principal;
+            $registro_idioma->nivel_conversacion = $form->nivel_conversacion;
+            $registro_idioma->nivel_escritura = $form->nivel_escritura;
+            $registro_idioma->persona_id = $form->persona_id;
+            $registro_idioma->save();
+
+            \DB::commit();
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarIdioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            throw new \Exception("No se pudo registrar el idioma");
+        }
+    }
+
+    public function registrarDiscapacidad(Request $request)
+    {
+        $this->validate($request, [
+            'documento' => 'nullable|file|mimes:pdf|max:2048',
+            'discapacidadForm' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['discapacidadForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $discapacidad = TipoDiscapacidad::find($form->discapacidad_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->numero_documento);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $registro_discapacidad = new InfoDiscapacidad;
+            $registro_discapacidad->tipo_discapacidad_id = $form->tipo_discapacidad_id;
+            $registro_discapacidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_discapacidad->persona_id = $form->persona_id;
+            $registro_discapacidad->save();
+
+            \DB::commit();
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarDiscapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            throw new \Exception("No se pudo registrar la discapacidad");
+        }
+    }
+
+    public function registrarEstudio(Request $request)
+    {
+        $this->validate($request, [
+            'documento' => 'nullable|file|mimes:pdf|max:2048',
+            'estudioForm' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['estudioForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $grado = Grado::find($form->grado_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->numero_documento);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $registro_estudio = new Estudio;
+            $registro_estudio->grado_id = $form->grado_id;
+            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->descripcion_grado = $form->descripcion_grado;
+            $registro_estudio->institucion_id = $form->institucion_id;
+            $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
+            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->persona_id = $form->persona_id;
+            $registro_estudio->save();
+
+            \DB::commit();
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            throw new \Exception("No se pudo registrar el estudio");
+        }
+    }
+    
+    public function getNombreArchivo($documento_legajo, $descripcion, $num_doc)
+    {
+        return strtolower($this->eliminar_acentos($documento_legajo.'_'.$descripcion.'_'.$num_doc.'_'.now()->format('Y-M-D_H:m:s').'.pdf'));
+    }
+
+    function eliminar_acentos($cadena){
+        //Reemplazamos la A y a
+		$cadena = str_replace(
+            array('Á', 'À', 'Â', 'Ä', 'á', 'à', 'ä', 'â', 'ª'),
+            array('A', 'A', 'A', 'A', 'a', 'a', 'a', 'a', 'a'),
+            $cadena
+            );
+     
+            //Reemplazamos la E y e
+            $cadena = str_replace(
+            array('É', 'È', 'Ê', 'Ë', 'é', 'è', 'ë', 'ê'),
+            array('E', 'E', 'E', 'E', 'e', 'e', 'e', 'e'),
+            $cadena );
+     
+            //Reemplazamos la I y i
+            $cadena = str_replace(
+            array('Í', 'Ì', 'Ï', 'Î', 'í', 'ì', 'ï', 'î'),
+            array('I', 'I', 'I', 'I', 'i', 'i', 'i', 'i'),
+            $cadena );
+     
+            //Reemplazamos la O y o
+            $cadena = str_replace(
+            array('Ó', 'Ò', 'Ö', 'Ô', 'ó', 'ò', 'ö', 'ô'),
+            array('O', 'O', 'O', 'O', 'o', 'o', 'o', 'o'),
+            $cadena );
+     
+            //Reemplazamos la U y u
+            $cadena = str_replace(
+            array('Ú', 'Ù', 'Û', 'Ü', 'ú', 'ù', 'ü', 'û'),
+            array('U', 'U', 'U', 'U', 'u', 'u', 'u', 'u'),
+            $cadena );
+     
+            //Reemplazamos la N, n, C y c
+            $cadena = str_replace(
+            array('Ñ', 'ñ', 'Ç', 'ç'),
+            array('N', 'n', 'C', 'c'),
+            $cadena
+            );
+            
+            return $cadena;
     }
 }

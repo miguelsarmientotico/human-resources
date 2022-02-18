@@ -14,6 +14,7 @@
                     
                     class="btn btn-primary btn-sm"
                     :href="route('escalafon.usuarios.show', row.item.id)"
+                    
                 >
                     <b-icon icon="eye"></b-icon>
                 </inertia-link>

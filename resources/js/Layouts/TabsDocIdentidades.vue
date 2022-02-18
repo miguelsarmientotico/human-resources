@@ -50,6 +50,7 @@ export default {
   },
   props: {
     persona_id: Number,
+    tipo_documentos: Array,
   },
   data() {
     return {

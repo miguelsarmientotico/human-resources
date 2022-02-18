@@ -86,7 +86,7 @@
               :alt="$page.props.user.name"
             />
             <span class="d-none d-xl-inline-block ml-1 font-weight-medium font-size-15">{{
-              $page.props.user.email
+              $page.props.user.name
             }}</span>
             <i class="uil-angle-down d-none d-xl-inline-block font-size-15"></i>
           </button>
@@ -133,6 +133,7 @@ export default {
   methods: {
     mostrarMenuUsuario() {
       this.menuUsuario = !this.menuUsuario;
+      console.log(this.$page.props.user);
     },
     logout() {
       //console.log("click");
