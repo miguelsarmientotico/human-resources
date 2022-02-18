@@ -66,7 +66,14 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array
      */
 
+    protected $appends = [
+        'allPermissions'
+    ];
 
+    public function getAllPermissionsAttribute()
+    {
+        return $this->getAllPermissions();
+    }
 
     /** .......
      * Send the email verification notification.

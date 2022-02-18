@@ -4,6 +4,7 @@
             <inertia-link
                 class="btn btn-success ml-auto"
                 :href="route('escalafon.roles.create')"
+                
 
             >
                 Nuevo
