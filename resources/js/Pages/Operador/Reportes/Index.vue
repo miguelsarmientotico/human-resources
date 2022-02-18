@@ -5,6 +5,7 @@
       <b-form-select
         v-model="modalidad.sexo"
         :options="sexos"
+        hidden
       >
         <!-- This slot appears above the options from 'options' prop -->
         <template #first>
@@ -132,18 +133,17 @@ export default {
         { key: "nombre", header: "Nombre" },
         { key: "dependencia_id", header: "Dependencia" },
         { key: "nombres", header: "Nombres" },
-        { key: "apellido_paterno", header: "Dependencia" },
-        { key: "apellido_materno", header: "Nombre" },
-        { key: "nacionalidad", header: "Dependencia" },
-        { key: "sexo", header: "Nombre" },
-        { key: "fecha_nacimiento", header: "Dependencia" },
-        { key: "edad", header: "Nombre" },
-        { key: "correo_institucional", header: "Dependencia" },
-        { key: "correo_principal", header: "Nombre" },
-        { key: "telefono", header: "Dependencia" },
-        { key: "celular", header: "Nombre" },
-        { key: "estado_civil", header: "Dependencia" },
-        { key: "grupo_sanguineo", header: "Nombre" },
+        { key: "apellido_paterno", header: "Apellido Paterno" },
+        { key: "apellido_materno", header: "Apellido Materno" },
+        { key: "nacionalidad", header: "Nacionalidad" },
+        { key: "sexo", header: "Sexo" },
+        { key: "fecha_nacimiento", header: "Fecha Nacimiento" },
+        { key: "correo_institucional", header: "Correo Institucional" },
+        { key: "correo_principal", header: "Correo Pricncipal" },
+        { key: "telefono", header: "Telefono" },
+        { key: "celular", header: "Celular" },
+        { key: "estado_civil", header: "Estodo Civil" },
+        { key: "grupo_sanguineo", header: "Grupo Sanguineo" },
       ],
       columnKeys: {
         personas: [
@@ -158,14 +158,12 @@ export default {
           10,
           11,
           12,
-          13,
-          14,
+          13
         ],
         test: [
           0,
           1,
         ],
-        inscritos: [1, 2, 3, 4],
       },
       reportData: [],
     };
@@ -229,6 +227,7 @@ export default {
         .then((response) => {
           this.reportDocname = "reporte_personas_";
           this.columnasSeleccionadas = this.columnKeys.personas;
+          console.log(this.columnasSeleccionadas);
           this.reportData = response.data;
           console.log(this.reportData);
           this.$nextTick(function () {

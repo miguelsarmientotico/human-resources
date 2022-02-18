@@ -591,7 +591,6 @@ class ReporteController extends Controller
           'nacionalidad',
           'sexo',
           'fecha_nacimiento',
-          'edad',
           'correo_institucional',
           'correo_principal',
           'telefono',    
