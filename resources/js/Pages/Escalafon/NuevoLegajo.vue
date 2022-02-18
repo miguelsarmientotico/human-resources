@@ -133,17 +133,15 @@
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group id="input-group-15" label="Telefóno:" label-for="input-15">
-                            <b-form-input
-                            id="input-15"
-                            v-model="legajoForm.telefono"
-                            placeholder="Ingrese numero de telefóno"
-                            autocomplete="off"
-                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
-                            type="number"
-                            ></b-form-input>
-                            <div v-if="$page.props.errors.telefono" class="text-danger">
-                            {{ $page.props.errors.telefono }}
+                        <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17">
+                            <b-form-select 
+                              v-model="legajoForm.estado_civil" 
+                              :options="optionEstadoCivil" 
+                              :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                              class="mt-0">
+                            </b-form-select>
+                            <div v-if="$page.props.errors.estado_civil" class="text-danger">
+                            {{ $page.props.errors.estado_civil }}
                             </div>
                         </b-form-group>
                       </b-col>
@@ -165,15 +163,17 @@
                         </b-form-group>
                       </b-col>
                       <b-col>
-                        <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17">
-                            <b-form-select 
-                              v-model="legajoForm.estado_civil" 
-                              :options="optionEstadoCivil" 
-                              :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
-                              class="mt-0">
-                            </b-form-select>
-                            <div v-if="$page.props.errors.estado_civil" class="text-danger">
-                            {{ $page.props.errors.estado_civil }}
+                        <b-form-group id="input-group-15" label="Telefóno:" label-for="input-15">
+                            <b-form-input
+                            id="input-15"
+                            v-model="legajoForm.telefono"
+                            placeholder="Ingrese numero de telefóno"
+                            autocomplete="off"
+                            :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                            type="number"
+                            ></b-form-input>
+                            <div v-if="$page.props.errors.telefono" class="text-danger">
+                            {{ $page.props.errors.telefono }}
                             </div>
                         </b-form-group>
                       </b-col>
@@ -201,8 +201,11 @@
                             :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                             locale="es-ES"
                           ></b-form-datepicker> 
-                        </b-form-group>
-                        
+                        </b-form-group>  
+                      </b-col>
+                      <b-col>
+                      </b-col>
+                      <b-col>
                       </b-col>
                     </b-row>
                     <b-row>

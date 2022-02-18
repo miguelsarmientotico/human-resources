@@ -8,8 +8,7 @@
             <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19">
                 <b-form-select 
                   v-model="documentoForm.tipo_documento_id" 
-                  :options="optionsDocumentoI" 
-                  
+                  :options="tipo_documentos" 
                   class="mt-0">
                 </b-form-select>
                 <div v-if="$page.props.errors.tipo_documento_id" class="text-danger">
