@@ -226,4 +226,6 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 Route::name('reportes.')->prefix('reportes')->group(function () {
   Route::post('inscritos', [ReporteController::class, 'getReporteInscritos'])->name('inscritos');
   Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
+  Route::post('personas', [ReporteController::class, 'getReportePersonas'])->name('personas');
+  Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
 });

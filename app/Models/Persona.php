@@ -13,7 +13,7 @@ class Persona extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'documento_identidad_id',
+        //'documento_identidad_id',
         'nombres',
         'apellido_paterno',
         'apellido_materno',
@@ -30,9 +30,9 @@ class Persona extends Model
         'fecha_nacimiento',
     ];
 
-    public function documento_identidad(){
-        return $this->belongsTo(DocumentoIdentidad::class, 'documento_identidad_id', 'id');
-    }
+    //public function documento_identidad(){
+        //return $this->belongsTo(DocumentoIdentidad::class, 'documento_identidad_id', 'id');
+    //}
 
 
 }

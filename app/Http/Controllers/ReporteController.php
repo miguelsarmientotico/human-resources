@@ -578,6 +578,33 @@ class ReporteController extends Controller
     }
     
 //////////////////////////////////////// Reportes Exel /////////////////////////////////////////////////
+    public function getReportePersonas(Request $request)
+    {
+        //$request->validate(['sexo' => 'required']);
+    
+
+        //$resultados=Persona::with('id','nombres','apellido_paternidad','apellido_maternidad', 'sexo') ->where('sexo', $request->sexo)
+        $resultados=Persona::select(
+          'nombres',
+          'apellido_paterno',
+          'apellido_materno',
+          'nacionalidad',
+          'sexo',
+          'fecha_nacimiento',
+          'edad',
+          'correo_institucional',
+          'correo_principal',
+          'telefono',    
+          'celular',
+          'estado_civil',    
+          'grupo_sanguineo',
+        )
+          ->orderBy('id')
+          ->get(); //3=> inscrito
+
+
+        return $resultados;
+    }
     public function getReporteInscritos(Request $request)
     {
         $request->validate(['sexo' => 'required']);

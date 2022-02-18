@@ -39,6 +39,48 @@
         </b-thead>
         <b-tbody style="border: 2px solid #555555">
           <b-tr>
+            <b-td class="text-left">Reporte de Prueba</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteTest"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i></b-button
+            ></b-td>
+          </b-tr>
+
+        </b-tbody>
+        <b-tfoot>
+          <download-excel
+            :data="reportData"
+            :fields="(fields = getFields())"
+            ref="generator"
+            :name="(name = getName())"
+            style="display: none"
+          ></download-excel>
+        </b-tfoot>
+      </b-table-simple>
+      <b-table-simple
+        hover
+        small
+        caption-top
+        responsive
+        bordered
+        class="p-4 w-50"
+      >
+        <caption>
+          Universidad Nacional de San Agustin
+        </caption>
+        <b-thead head-variant="dark">
+          <b-tr>
+            <b-th colspan="2" class="text-center"
+              >Reportes generales de este proceso</b-th
+            >
+          </b-tr>
+          <b-tr>
+            <b-th class="text-left">Reporte</b-th>
+            <b-th class="text-center">Descarga</b-th>
+          </b-tr>
+        </b-thead>
+        <b-tbody style="border: 2px solid #555555">
+          <b-tr>
             <b-td class="text-left">Reporte de Personas</b-td>
             <b-td class="text-center"
               ><b-button variant="outline-success" @click="getReportePersonas"
@@ -87,44 +129,24 @@ export default {
       columnasSeleccionadas: null,
 
       columns: [
-        { key: "escuela.facultad.nfac", header: "Facultad" }, // 0
-        { key: "escuela.nesc", header: "Programa" }, // 1
-        { key: "especialidad.nomesp", header: "Especialidad" },
-        { key: "instrumento.nombre", header: "Instrumento" },
-        { key: "codigo_web", header: "Codigo web" },
-        { key: "nro_expediente", header: "Nro. de expediente" },
-        { key: "nombre", header: "Nombres" },
-        { key: "postulante.user.fathername", header: "Apellido Paterno" },
-        { key: "postulante.user.mothername", header: "Apellido Materno" },
-        { key: "postulante.user.docuTipo.desc", header: "Tipo de documento" }, // 0
-        { key: "postulante.user.ndoc", header: "Nro. de documento" }, // 1
-        { key: "postulante.telefono", header: "Telefono" },
-        { key: "postulante.user.email", header: "Email" },
-        { key: "postulante.fnac", header: "Fecha De Nacimiento" },
-        { key: "postulante.ubigeo_direccion.description", header: "Lugar de Residencia" },
-        { key: "postulante.sexo", header: "Sexo" },
-        { key: "postulante.colegio.nombre", header: "Colegio" },
-        { key: "postulante.colegio.ubig_dire_id", header: "Ubigeo del colegio" },
-        { key: "ubicacion_colegio", header: "Ubicacion del colegio" }, // 0
-        { key: "postulante.colegio.tipo", header: "Tipo de colegio" }, // 1
-        { key: "postulante.ano_egre", header: "Anho de egreso" },
-        { key: "postulante.universidad_id", header: "Universidad procedencia" },
-        { key: "modalidad_postulacion", header: "Modalidad de postulacion" },
-        { key: "sede", header: "Sede" },
-        { key: "created_at", header: "Fecha de preinscripcion" },
-        { key: "estado", header: "Estado de inscripcion" },
-        { key: "situacion", header: "Situacion" },
-        { key: "atenciones.0.razon", header: "Observacion" },
-        { key: "user.postulante.id", header: "Id de postulante" },
-        { key: "id", header: "Id de inscripcion" },
-        { key: "aula_asignada.aula.nombre", header: "Aula" }, //28
-        { key: "aula_asignada.turno.hora_inicio", header: "Turno" },
-        { key: "correo_ceprunsa", header: "Correo Institucional" },
+        { key: "nombre", header: "Nombre" },
+        { key: "dependencia_id", header: "Dependencia" },
+        { key: "nombres", header: "Nombres" },
+        { key: "apellido_paterno", header: "Dependencia" },
+        { key: "apellido_materno", header: "Nombre" },
+        { key: "nacionalidad", header: "Dependencia" },
+        { key: "sexo", header: "Nombre" },
+        { key: "fecha_nacimiento", header: "Dependencia" },
+        { key: "edad", header: "Nombre" },
+        { key: "correo_institucional", header: "Dependencia" },
+        { key: "correo_principal", header: "Nombre" },
+        { key: "telefono", header: "Dependencia" },
+        { key: "celular", header: "Nombre" },
+        { key: "estado_civil", header: "Dependencia" },
+        { key: "grupo_sanguineo", header: "Nombre" },
       ],
       columnKeys: {
-        preinscritos: [
-          0,
-          1,
+        personas: [
           2,
           3,
           4,
@@ -138,20 +160,10 @@ export default {
           12,
           13,
           14,
-          15,
-          16,
-          17,
-          18,
-          19,
-          20,
-          21,
-          22,
-          23,
-          24,
-          25,
-          28,
-          29,
-          30,
+        ],
+        test: [
+          0,
+          1,
         ],
         inscritos: [1, 2, 3, 4],
       },
@@ -194,14 +206,31 @@ export default {
         this.reportDocname /*+ "_" + format(new Date(), "yyyy/mm/dd_HH:mm")*/ + ".xls"
       );
     },
-    getReportePersonas() {
+    getReporteTest() {
       if (!this.modalidad.sexo) return;
       axios
         .post("reportes/inscritos", { sexo: this.modalidad.sexo })
         .then((response) => {
           this.reportDocname = "reporte_inscritos_" + this.nombre_modalidad;
-          this.columnasSeleccionadas = this.columnKeys.preinscritos;
+          this.columnasSeleccionadas = this.columnKeys.test;
           this.reportData = response.data;
+          console.log(this.reportData);
+          this.$nextTick(function () {
+            this.exportExcel();
+          });
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    },
+    getReportePersonas() {
+      axios
+        .post("reportes/personas")
+        .then((response) => {
+          this.reportDocname = "reporte_personas_";
+          this.columnasSeleccionadas = this.columnKeys.personas;
+          this.reportData = response.data;
+          console.log(this.reportData);
           this.$nextTick(function () {
             this.exportExcel();
           });
