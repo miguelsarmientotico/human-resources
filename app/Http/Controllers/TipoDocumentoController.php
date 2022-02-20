@@ -9,6 +9,12 @@ use Illuminate\Support\Facades\Hash;
 
 class TipoDocumentoController extends Controller
 {
+  public function buscarDocuTipo()
+  {
+      $tipo_docs = TipoDocumento::select('id as value', 'descripcion as text')->get(); 
+      return $tipo_docs;
+  }
+  
   public function index(Request $request)
   {
     if(!$request->has('page')){

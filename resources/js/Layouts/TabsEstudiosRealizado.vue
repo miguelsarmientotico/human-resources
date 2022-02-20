@@ -4,9 +4,7 @@
       <b-tabs card lazy>
         <b-tab title="Estudio Principal">
           <tabs-estudios 
-            :grados="grados"
             :persona_id="persona_id"
-            :institucion_id="institucion_id"
             @child-tabIndex="changeTabIndex">
           </tabs-estudios>
         </b-tab>
@@ -22,9 +20,7 @@
             </div>
           </div>
           <tabs-estudios 
-            :grados="grados"
             :persona_id="persona_id"
-            :institucion_id="institucion_id"
             @child-tabIndex="changeTabIndex"
           ></tabs-estudios>
         </b-tab>
@@ -47,11 +43,9 @@ export default {
   name: "tabs-estudios-realizado",
   props: {
     persona_id: Number,
-    grados: Array,
-    institucion_id: Array,
   },
   components: {
-  TabsEstudios,
+    TabsEstudios,
   },
   data() {
     return {

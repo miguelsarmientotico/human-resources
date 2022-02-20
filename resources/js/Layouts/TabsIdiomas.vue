@@ -8,7 +8,8 @@
             <b-form-group id="input-group-23" label="Seleccione Idioma:" label-for="input-23">
                 <b-form-select 
                     v-model="idiomaForm.idioma_id" 
-                    :options="idiomas" 
+                    :options="tipo_idiomas" 
+                    :disabled="accion == 'Desactivar'"
                     class="mt-0">
                 </b-form-select>
                 </b-form-group>
@@ -18,6 +19,7 @@
                 <b-form-select 
                     v-model="idiomaForm.nivel_conversacion" 
                     :options="optionsNivelIdioma" 
+                    :disabled="accion == 'Desactivar'"
                     class="mt-0">
                 </b-form-select>
                 </b-form-group>
@@ -27,6 +29,7 @@
                 <b-form-select 
                     v-model="idiomaForm.nivel_escritura" 
                     :options="optionsNivelIdioma" 
+                    :disabled="accion == 'Desactivar'"
                     class="mt-0">
                 </b-form-select>
                 </b-form-group>
@@ -60,6 +63,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
+                              :disabled="accion == 'Desactivar'"
                             />
                           </label>
                         </div>
@@ -70,7 +74,7 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button variant="danger">Limpiar</b-button>
+              <b-button variant="danger" @click="limpiar">Limpiar</b-button>
               <b-button @click="registrar" variant="success">
                 Registrar
               </b-button>
@@ -87,7 +91,6 @@ export default {
   name: "tabs-idiomas",
   props: {
      persona_id: Number,
-     idiomas: Array,
      principal: Boolean,
     //  idiomas: Array,
   },
@@ -109,6 +112,7 @@ export default {
       //   tipo_documento_legajo_id: 1,
       // },
       //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
+      tipo_idiomas: [],
       idiomaForm:{
           idioma_id: this.idioma_id,
           tipo_documento_legajo_id: 1,
@@ -130,7 +134,7 @@ export default {
     };
   },
   created() {
-    
+    this.buscarIdioTipo();
   },
   methods: {
     verNombreArchivo(event) {
@@ -160,10 +164,28 @@ export default {
           self.$forceUpdate();
           console.log("Error: " + error);
         });
+      this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
     },
     actualizar() {
     },
     limpiar() {
+      this.idiomaForm.idioma_id = null;
+      this.idiomaForm.nivel_conversacion = null;
+      this.idiomaForm.nivel_escritura = null;
+      this.idiomaForm.status_doc = null;
+
+    },
+    async buscarIdioTipo() {
+      let me = this;
+      await axios
+        .get(`api/idio_tipos/tipo-idiomas`)
+        .then(function (response) {
+          me.tipo_idiomas = response.data;
+          console.log("me.tipo_idiomas:", me.tipo_idiomas)
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
     },
   },
 };

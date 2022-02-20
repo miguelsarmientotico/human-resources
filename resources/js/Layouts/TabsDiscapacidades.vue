@@ -73,11 +73,10 @@ export default {
   name: "tabs-discapacidades",
   props: {
      persona_id: Number,
-     tipo_discapacidades: Array,
   },
   data() {
     return {
-
+      tipo_discapacidades: [],
       //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
       discapacidadForm:{
         tipo_discapacidad_id: this.tipo_discapacidad_id,
@@ -97,7 +96,7 @@ export default {
     };
   },
   created() {
-    
+    this.buscarIdioTipo();
   },
   methods: {
     verNombreArchivo(event) {
@@ -132,15 +131,17 @@ export default {
     },
     limpiar() {
     },
-    closeTab(x) {
-      this.tabs.splice(x - 1, 1);
-      this.tabCounter--;
-    },
-    newTab() {
-      this.tabs.push(this.tabCounter++);
-    },
-    changeTabIndex: function (value) {
-      this.$emit("child-tabIndex", value);
+    async buscarIdioTipo() {
+      let me = this;
+      await axios
+        .get(`api/disc_tipos/tipo-discapacidades`)
+        .then(function (response) {
+          me.tipo_discapacidades = response.data;
+          console.log("me.tipo_discapacidades:", me.tipo_discapacidades)
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
     },
   },
 };

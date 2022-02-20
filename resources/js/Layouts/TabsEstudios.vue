@@ -9,6 +9,7 @@
                   <b-form-select
                     v-model="estudioForm.grado_id"
                     size="sm"
+                    :disabled="accion == 'Desactivar'"
                     :options="grados">
                   </b-form-select>
                 </b-form-group>
@@ -21,6 +22,7 @@
                     size="sm"
                     placeholder="Ingrese descripcion del grado"
                     autocomplete="off"
+                    :disabled="accion == 'Desactivar'"
                   ></b-form-input>
                 </b-form-group>
               </b-col>
@@ -29,6 +31,7 @@
                   <b-form-select
                     v-model="estudioForm.institucion_id"
                     size="sm"
+                    :disabled="accion == 'Desactivar'"
                     :options="optionsInstitucion">
                   </b-form-select>
                 </b-form-group>
@@ -40,6 +43,7 @@
                   <b-form-datepicker
                     v-model="estudioForm.fecha_obtencion"
                     size="sm"
+                    :disabled="accion == 'Desactivar'"
                     class="mb-2">
                     </b-form-datepicker>
                 </b-form-group>
@@ -47,19 +51,14 @@
               <b-col>
                 <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2">
                   <b-form-select
-                    v-model="estudioForm.fecha_obtencion"
+                    v-model="estudioForm.validado_sunedu"
                     size="sm"
+                    :disabled="accion == 'Desactivar'"
                     :options="optionsSINO">
                   </b-form-select>
                 </b-form-group>
               </b-col>
               <b-col>
-                <!-- <b-form-group label-size="sm" id="input-group-19" label="Realiza Investigación:" label-for="input-2">
-                  <b-form-select
-                    size="sm"
-                    :options="optionsSINO">
-                  </b-form-select>
-                </b-form-group> -->
               </b-col>
             </b-row>
           <b-row>
@@ -70,7 +69,7 @@
                 >
                   <div class="w-8 border-r px-1">
                     <div class="container">
-                      <div class="m-2" v-if="idiomaForm.status_doc == null || idiomaForm.status_doc == false">
+                      <div class="m-2" v-if="estudioForm.status_doc == null || estudioForm.status_doc == false">
                         Ningún archivo seleccionado
                       </div>
                       <div v-else class="m-2">
@@ -82,7 +81,7 @@
                         >
                           <label>
                             <span
-                              v-if="idiomaForm.status_doc == null || idiomaForm.status_doc == false"
+                              v-if="estudioForm.status_doc == null || estudioForm.status_doc == false"
                               >Click para subir archivo
                             </span>
                             <span v-else>Click para cambiar archivo</span>
@@ -90,6 +89,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
+                              :disabled="accion == 'Desactivar'"
                             />
                           </label>
                         </div>
@@ -100,7 +100,7 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button variant="danger">Limpiar</b-button>
+              <b-button variant="danger" @click="limpiar">Limpiar</b-button>
               <b-button @click="registrar" variant="success">
                 Registrar
               </b-button>
@@ -117,13 +117,13 @@ export default {
   name: "tabs-estudios",
   props: {
     persona_id: Number,
-    grados: Array,
   },
   data() {
     return {
       tabs: [],
       tabCounter: 1,
-
+      grados: [],
+      optionsInstitucion: [],
       estudioForm:{
           grado_id: this.grado_id,
           tipo_documento_legajo_id: 1,
@@ -132,25 +132,22 @@ export default {
           fecha_obtencion: this.fecha_obtencion,
           validado_sunedu: this.validado_sunedu,
           persona_id: this.persona_id,
-
       },
-
       files: {
         status_doc: null,
         file_doc: null,
       },
-
       optionsNivelIdioma:[
         { value: '1', text: 'BÁSICO' },
         { value: '2', text: 'INTERMEDIO' },
         { value: '3', text: 'AVANZADO' },
       ],
-      optionsInstitucion:[
-          { value: 'UNIVERSIDAD NACIONAL SAN AGUSTIN', text: 'UNIVERSIDAD NACIONAL SAN AGUSTIN' },
-          { value: 'UNIVERSISDAD NACIONAL DE INGENIERIAS', text: 'UNIVERSISDAD NACIONAL DE INGENIERIAS' },
-          { value: 'UNIVERSIDAD TECNOLOGICA DEL PERU', text: 'UNIVERSIDAD TECNOLOGICA DEL PERU' },
-          { value: 'UNIVERSODAD CATOLICA SANTA MARIA', text: 'UNIVERSODAD CATOLICA SANTA MARIA' },
-      ],
+      // optionsInstitucion:[
+      //     { value: 'UNIVERSIDAD NACIONAL SAN AGUSTIN', text: 'UNIVERSIDAD NACIONAL SAN AGUSTIN' },
+      //     { value: 'UNIVERSISDAD NACIONAL DE INGENIERIAS', text: 'UNIVERSISDAD NACIONAL DE INGENIERIAS' },
+      //     { value: 'UNIVERSIDAD TECNOLOGICA DEL PERU', text: 'UNIVERSIDAD TECNOLOGICA DEL PERU' },
+      //     { value: 'UNIVERSODAD CATOLICA SANTA MARIA', text: 'UNIVERSODAD CATOLICA SANTA MARIA' },
+      // ],
       optionPais:[
         { value: 'PERÚ', text: 'PERÚ' },
         { value: 'CHILE', text: 'CHILE' },
@@ -167,7 +164,8 @@ export default {
     };
   },
   created() {
-    
+    this.buscarIdioTipo();
+    this.buscarInstTipo();
   },
   methods: {
     verNombreArchivo(event) {
@@ -197,21 +195,41 @@ export default {
           self.$forceUpdate();
           console.log("Error: " + error);
         });
+      this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
     },
     actualizar() {
     },
     limpiar() {
+        this.estudioForm.grado_id = null;
+        this.estudioForm.descripcion_grado = '';
+        this.estudioForm.institucion_id = null;
+        this.estudioForm.fecha_obtencion = null;
+        this.estudioForm.validado_sunedu = null;
+        this.estudioForm.status_doc = null;
     },
-    closeTab(x) {
-      this.tabs.splice(x - 1, 1);
-      this.tabCounter--;
+    async buscarIdioTipo() {
+      let me = this;
+      await axios
+        .get(`api/grad_tipos/tipo-grados`)
+        .then(function (response) {
+          me.grados = response.data;
+          console.log("me.grados:", me.grados)
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
     },
-    newTab() {
-      this.tabs.push(this.tabCounter++);
-    },
-
-    changeTabIndex: function (value) {
-      this.$emit("child-tabIndex", value);
+    async buscarInstTipo() {
+      let me = this;
+      await axios
+        .get(`api/inst_tipos/tipo-instituciones`)
+        .then(function (response) {
+          me.optionsInstitucion = response.data;
+          console.log("me.optionsInstitucion:", me.optionsInstitucion)
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
     },
   },
 };

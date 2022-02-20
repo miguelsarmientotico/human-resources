@@ -9,7 +9,9 @@
                 <b-form-select 
                   v-model="documentoForm.tipo_documento_id" 
                   :options="tipo_documentos" 
-                  class="mt-0">
+                  class="mt-0"
+                  :disabled="accion == 'Desactivar'"
+                  >
                 </b-form-select>
                 <div v-if="$page.props.errors.tipo_documento_id" class="text-danger">
                 {{ $page.props.errors.tipo_documento_id }}
@@ -23,7 +25,7 @@
                 v-model="documentoForm.numero_documento"
                 placeholder="Ingrese número de documento"
                 autocomplete="off"
-                
+                :disabled="accion == 'Desactivar'"
                 ></b-form-input>
                 <div v-if="$page.props.errors.numero_documento" class="text-danger">
                 {{ $page.props.errors.numero_documento }}
@@ -35,6 +37,7 @@
               <b-form-datepicker
                 v-model="documentoForm.fecha_vencimiento"
                 size="sm"
+                :disabled="accion == 'Desactivar'"
                 class="mb-2">
                 </b-form-datepicker>
             </b-form-group>
@@ -68,6 +71,7 @@
                             @change="verNombreArchivo($event)"
                             type="file"
                             class="sr-only"
+                            :disabled="accion == 'Desactivar'"
                           />
                         </label>
                       </div>
@@ -78,7 +82,7 @@
         </b-row>
         <b-row>
           <b-col class="text-center">
-            <b-button variant="danger">Limpiar</b-button>
+            <b-button variant="danger" @click="limpiar">Limpiar</b-button>
             <b-button @click="registrar" variant="success">
               Registrar
             </b-button>
@@ -96,11 +100,15 @@ export default {
   props: {
     persona_id: Number,
     principal: Boolean,
+    // tipo_documentos: Array,
   },
   data() {
     return {
+      accion: "",
+      tipo_documentos: [],
       documentoForm: {
-        tipo_documento_id: 1,
+        // tipo_documento_id: 1,
+        // tipo_documento_id: this.tipo_documentos,
         numero_documento: null,
         servicio_militar: null,
         arma_militar: null,
@@ -125,7 +133,7 @@ export default {
     };
   },
   created() {
-
+    this.buscarDocuTipo();
   },
   methods: {
     verNombreArchivo(event) {
@@ -155,6 +163,7 @@ export default {
           self.$forceUpdate();
           console.log("Error: " + error);
         });
+      this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
     },
     actualizar() {
       // debugger;
@@ -163,6 +172,22 @@ export default {
     },
     limpiar() {
       // this.$inertia.get(route("escalafon.legajos.index"));
+        this.documentoForm.tipo_documento_id = null;
+        this.documentoForm.numero_documento = '';
+        this.documentoForm.fecha_vencimiento = null;
+        this.documentoForm.status_doc = null;
+    },
+    async buscarDocuTipo() {
+      let me = this;
+      await axios
+        .get(`api/docu_tipos/tipo-documentos`)
+        .then(function (response) {
+          me.tipo_documentos = response.data;
+          console.log("me.tipo_documentos:", me.tipo_documentos)
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
     },
   },
 };

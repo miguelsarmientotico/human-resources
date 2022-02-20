@@ -5,8 +5,7 @@
         <b-tab title="Discapacidad Principal">
           <tabs-discapacidades 
             :persona_id="persona_id"
-            :tipo_discapacidades="tipo_discapacidades" 
-          @child-tabIndex="changeTabIndex">
+            @child-tabIndex="changeTabIndex">
           </tabs-discapacidades>
         </b-tab>
         <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Discapacidad ' + i">
@@ -21,7 +20,6 @@
             </div>
           </div>
           <tabs-discapacidades 
-            :tipo_discapacidades="tipo_discapacidades"
             :persona_id="persona_id"
             @child-tabIndex="changeTabIndex"
           ></tabs-discapacidades>
@@ -43,10 +41,11 @@ import TabsDiscapacidades from "./TabsDiscapacidades";
 
 export default {
   name: "tabs-datos-principales-discapacidad",
-  props: ["tipo_discapacidades"],
-  components: {
+  props: {
      persona_id: Number,
-     tipo_discapacidades: Array,
+  },
+  components: {
+    TabsDiscapacidades,
   },
   data() {
     return {

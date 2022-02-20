@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Hash;
 
 class IdiomaController extends Controller
 {
+  public function buscarIdioTipo()
+  {
+      $tipo_idio = Idioma::select('id as value', 'descripcion as text')->get(); 
+      return $tipo_idio;
+  }
     //
   public function index(Request $request)
   {

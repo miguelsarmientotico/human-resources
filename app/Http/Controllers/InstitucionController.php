@@ -11,6 +11,12 @@ use Illuminate\Support\Facades\Hash;
 
 class InstitucionController extends Controller
 {
+  public function buscarInstTipo()
+  {
+      $tipo_inst = Institucion::select('id as value', 'descripcion as text')->get(); 
+      return $tipo_inst;
+  }
+
   public function index(Request $request)
   {
     if(!$request->has('page')){

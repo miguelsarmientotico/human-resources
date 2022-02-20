@@ -4,7 +4,6 @@
       <b-tabs card lazy>
         <b-tab title="Idioma Principal y/o Nativo">
           <tabs-idiomas 
-            :idiomas="idiomas"
             :principal="true" 
             :persona_id="persona_id"
             @child-tabIndex="changeTabIndex">
@@ -22,7 +21,6 @@
             </div>
           </div>
           <tabs-idiomas 
-            :idiomas="idiomas"
             :principal="false" 
             :persona_id="persona_id"
             @child-tabIndex="changeTabIndex"
@@ -47,7 +45,6 @@ export default {
   name: "tabs-datos-principales-idioma",
   props: {
      persona_id: Number,
-     idiomas: Array,
   },
   components: {
     TabsIdiomas,
