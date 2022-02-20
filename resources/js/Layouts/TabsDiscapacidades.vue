@@ -80,12 +80,8 @@ export default {
       //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
       discapacidadForm:{
         tipo_discapacidad_id: this.tipo_discapacidad_id,
-        tipo_documento_legajo_id: 1,
+        tipo_documento_legajo_id: 3,
         persona_id: this.persona_id,
-          // info_idioma_id: 1,
-          // es_principal: null,
-          // nivel_conversacion: null,
-          // nivel_escritura: null,
       },
       files: {
         status_doc: null,
@@ -118,14 +114,29 @@ export default {
       formData.append("discapacidadForm", json);
 
       axios
-        .post("escalafon/subir-archivo", formData, config)
+        .post("escalafon/registrar-discapacidad", formData, config)
         .then(function (response) {
-          console.log(response.data);
+          // console.log(response.data);
+          self.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
           self.$forceUpdate();
           console.log("Error: " + error);
         });
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
     },
     actualizar() {
     },

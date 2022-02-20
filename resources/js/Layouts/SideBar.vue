@@ -136,6 +136,10 @@ export default {
           name: "administracion",
           children: [
             {
+              name: "Permisos",
+              path: route("escalafon.permissions.index"),
+            },
+            {
               name: "Usuarios ",
               path: route("escalafon.usuarios.index"), 
               
@@ -143,10 +147,6 @@ export default {
             {
               name: "Roles",
               path: route("escalafon.roles.index"),
-            },
-            {
-              name: "Permisos",
-              path: route("escalafon.permissions.index"),
             },
           ],
           icon: "uil-home-alt",

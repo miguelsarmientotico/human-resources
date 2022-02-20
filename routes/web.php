@@ -103,6 +103,10 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/registrar-documento', [PersonalController::class, 'registrarDocumento'])->name('registrar_documento');
   // AGREGANDO IDIOMAS CON ARCHIVOS
   Route::post('/registrar-idioma', [PersonalController::class, 'registrarIdioma'])->name('registrar_idioma');
+  // AGREGANDO DISCAPACIDADES CON ARCHIVOS
+  Route::post('/registrar-discapacidad', [PersonalController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
+  // AGREGANDO ESTUDIO CON ARCHIVOS
+  Route::post('/registrar-estudio', [PersonalController::class, 'registrarEstudio'])->name('registrar_estudio');
 
   /** Crear documento identidades */
   Route::post('documento_identidadess', [PersonalController::class, 'crearDocumento'])->name('documento_identidadess');

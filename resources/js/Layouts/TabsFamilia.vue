@@ -1,8 +1,6 @@
 <template>
   <div>
     <b-card no-body>
-      <b-tabs card lazy>
-        <b-tab title="Datos Conyúge">
         <b-container fluid>
           <h5 style="color: #64001D;">Datos Personales</h5>
                     <b-row>
@@ -13,7 +11,6 @@
                     v-model="legajoForm.nombres"
                     placeholder="Ingrese nombre"
                     autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.nombres" class="text-danger">
                   {{ $page.props.errors.nombres }}
@@ -27,7 +24,6 @@
                   v-model="legajoForm.apellido_paterno"
                   placeholder="Ingrese apellido paterno"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.apellido_paterno" class="text-danger">
                   {{ $page.props.errors.apellido_paterno }}
@@ -41,7 +37,6 @@
                   v-model="legajoForm.apellido_materno"
                   placeholder="Ingrese apellido materno"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.apellido_materno" class="text-danger">
                   {{ $page.props.errors.apellido_materno }}
@@ -57,7 +52,6 @@
                   v-model="legajoForm.nacionalidad"
                   placeholder="Ingrese nacionalidad"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.nacionalidad" class="text-danger">
                   {{ $page.props.errors.nacionalidad }}
@@ -83,7 +77,6 @@
                   v-model="legajoForm.edad"
                   placeholder="Ingrese edad"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.edad" class="text-danger">
                   {{ $page.props.errors.edad }}
@@ -99,7 +92,6 @@
                   v-model="legajoForm.correo_institucional"
                   placeholder="Ingrese correo insitucional"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.correo_institucional" class="text-danger">
                   {{ $page.props.errors.correo_institucional }}
@@ -113,7 +105,6 @@
                   v-model="legajoForm.correo_principal"
                   placeholder="Ingrese correo personal"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.correo_principal" class="text-danger">
                   {{ $page.props.errors.correo_principal }}
@@ -127,7 +118,6 @@
                   v-model="legajoForm.telefono"
                   placeholder="Ingrese numero de telefóno"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.telefono" class="text-danger">
                   {{ $page.props.errors.telefono }}
@@ -143,7 +133,6 @@
                   v-model="legajoForm.celular"
                   placeholder="Ingrese numero celular"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.celular" class="text-danger">
                   {{ $page.props.errors.celular }}
@@ -204,7 +193,6 @@
                     v-model="legajoForm.numero_documento"
                     placeholder="Ingrese numero documento"
                     autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.numero_documento" class="text-danger">
                   {{ $page.props.errors.numero_documento }}
@@ -287,7 +275,6 @@
                   v-model="legajoForm.referenciaN"
                   placeholder="Ingrese referencia"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.referenciaN" class="text-danger">
                   {{ $page.props.errors.referenciaN }}
@@ -356,7 +343,6 @@
                   v-model="legajoForm.direccionDA"
                   placeholder="Ingrese dirección"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.direccionDA" class="text-danger">
                   {{ $page.props.errors.direccionDA }}
@@ -370,7 +356,6 @@
                   v-model="legajoForm.referenciaDA"
                   placeholder="Ingrese referencia"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.referenciaDA" class="text-danger">
                   {{ $page.props.errors.referenciaDA }}
@@ -439,7 +424,6 @@
                   v-model="legajoForm.direccionDNI"
                   placeholder="Ingrese dirección"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.direccionDNI" class="text-danger">
                   {{ $page.props.errors.direccionDNI }}
@@ -453,7 +437,6 @@
                   v-model="legajoForm.referenciaDNI"
                   placeholder="Ingrese referencia"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
                   ></b-form-input>
                   <div v-if="$page.props.errors.referenciaDNI" class="text-danger">
                   {{ $page.props.errors.referenciaDNI }}
@@ -461,54 +444,12 @@
               </b-form-group>
             </b-col>
           </b-row>
-          <!-- <b-row>
-            <b-col cols="4">
-            </b-col>
-            <b-col>
-              <b-button variant="danger"  @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
-                Registrar
-              </b-button>
-              <b-button
-                v-else-if="accion == 'Mostrar'"
-                @click="accion = 'Editar'"
-                variant="warning"
-                >Editar</b-button
-              >
-              <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
-                Actualizar
-              </b-button>
-            </b-col>
-            <b-col>
-            </b-col>
-          </b-row> -->
         </b-container>
-        </b-tab>
-        <!--<b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Familiar ' + i">
-          <div class="row">
-            <div class="col text-right mb-3">
-              <b-button
-                v-if="i == (tabs.length + familiares.length)"
-                size="sm"
-                variant="danger"
-                @click="closeTab(i - familiares.length)"
-              >Cerrar pestaña</b-button>
-            </div>
-          </div>
-          <form_familiar
-            :miembro="miembro"
-            :form_familiar="form_familiar"
-            @child-tabIndex="changeTabIndex"
-          ></form_familiar>
-        </b-tab>-->
-
-        <!-- New Tab Button (Using tabs-end slot) -->
         <template v-slot:tabs-end>
           <b-nav-item role="presentation" @click.prevent="newTab" href="#">
             <b>Añadir hijo(a) +</b>
           </b-nav-item>
         </template>
-      </b-tabs>
     </b-card>
   </div>
 </template>
@@ -519,7 +460,7 @@ export default {
   name: "tabs-familia",
   data() {
     return {
-      legajoForm: {},
+      legajoForm: [],
       tabs: [],
       familiares: [],
       tabCounter: 1,

@@ -146,10 +146,8 @@ class PersonalController extends Controller
     public function registrarDocumento(Request $request)
     {
         $this->validate($request, [
-            'documento' => 'nullable|file|mimes:pdf|max:2048',
             'documentoForm' => 'required',
         ]);
-       
         $newData = $request->all();
         $form = json_decode($newData['documentoForm']);
 
@@ -164,6 +162,10 @@ class PersonalController extends Controller
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $tipo_documento = TipoDocumento::find($form->tipo_documento_id);
 
@@ -198,20 +200,21 @@ class PersonalController extends Controller
             $documento_identidad->save();
 
             \DB::commit();
+            $msg = "Documento de identidad registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarDocumento, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            throw new \Exception("No se pudo crear el documento de identidad");
+            $msg = "No se pudo registrar el Documento de identidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
 
     public function registrarIdioma(Request $request)
     {
         $this->validate($request, [
-            'documento' => 'nullable|file|mimes:pdf|max:2048',
             'idiomaForm' => 'required',
         ]);
-       
         $newData = $request->all();
         $form = json_decode($newData['idiomaForm']);
 
@@ -220,11 +223,17 @@ class PersonalController extends Controller
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                $doc_identidad = DocumentoIdentidad::where('persona_id', $form->persona_id)->where('es_principal', true)->first();
+                $numero_documento = $doc_identidad->numero_documento;
+
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $idioma = Idioma::find($form->idioma_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $numero_documento);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -254,33 +263,40 @@ class PersonalController extends Controller
             $registro_idioma->save();
 
             \DB::commit();
+            $msg = "Idioma registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarIdioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            throw new \Exception("No se pudo registrar el idioma");
+            $msg = "No se pudo registrar el Idioma.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
 
     public function registrarDiscapacidad(Request $request)
     {
         $this->validate($request, [
-            'documento' => 'nullable|file|mimes:pdf|max:2048',
             'discapacidadForm' => 'required',
         ]);
-       
         $newData = $request->all();
         $form = json_decode($newData['discapacidadForm']);
 
         try {
             \DB::beginTransaction();
             $documento_legajo = null;
-
+            
             if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                $doc_identidad = DocumentoIdentidad::where('persona_id', $form->persona_id)->where('es_principal', true)->first();
+                $numero_documento = $doc_identidad->numero_documento;    
+
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
-                $discapacidad = TipoDiscapacidad::find($form->discapacidad_id);
+                $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $numero_documento);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -307,17 +323,20 @@ class PersonalController extends Controller
             $registro_discapacidad->save();
 
             \DB::commit();
+            $msg = "Discapacidad registrada exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarDiscapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            throw new \Exception("No se pudo registrar la discapacidad");
+            // throw new \Exception("No se pudo registrar la discapacidad");
+            $msg = "No se pudo registrar la discapacidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
 
     public function registrarEstudio(Request $request)
     {
         $this->validate($request, [
-            'documento' => 'nullable|file|mimes:pdf|max:2048',
             'estudioForm' => 'required',
         ]);
        
@@ -329,11 +348,18 @@ class PersonalController extends Controller
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $doc_identidad = DocumentoIdentidad::where('persona_id', $form->persona_id)->where('es_principal', true)->first();
+                $numero_documento = $doc_identidad->numero_documento;   
+
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $grado = Grado::find($form->grado_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $numero_documento);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -356,7 +382,7 @@ class PersonalController extends Controller
             $registro_estudio = new Estudio;
             $registro_estudio->grado_id = $form->grado_id;
             $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
-            $registro_estudio->descripcion_grado = $form->descripcion_grado;
+            $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
             $registro_estudio->validado_sunedu = $form->validado_sunedu;
@@ -364,10 +390,14 @@ class PersonalController extends Controller
             $registro_estudio->save();
 
             \DB::commit();
+            $msg = "Estudio registrada exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            throw new \Exception("No se pudo registrar el estudio");
+            // throw new \Exception("No se pudo registrar el estudio");
+            $msg = "No se pudo registrar el Estudio.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
     

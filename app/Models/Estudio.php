@@ -14,7 +14,7 @@ class Estudio extends Model
 
     protected $fillable = [
       'grado_id',
-      'descripcion_grado',
+      'escuela_grado',
       'institucion_id',
       'fecha_obtencion',
       'validado_sunedu' ,

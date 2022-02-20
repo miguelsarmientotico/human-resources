@@ -209,7 +209,7 @@
                       </b-col>
                     </b-row>
                     <b-row>
-                      <b-col cols="4">
+                      <b-col>
                       </b-col>
                       <b-col>
                         <b-button variant="danger"  @click="limpiar">Limpiar</b-button>
@@ -739,6 +739,14 @@
               </b-tab> -->
               <b-tab title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-familiares 
+                        :persona_id="persona_id"
+                        >
+                      </tabs-familiares>
+                    </b-alert>
+                  </b-container>
                 </b-card-text>
               </b-tab>
             </b-tabs>
@@ -793,6 +801,7 @@ import TabsDocIdentidades from "@/Layouts/TabsDocIdentidades";
 import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
 import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
 import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
+import TabsFamiliares from "@/Layouts/TabsFamiliares";
 
 
 export default {
@@ -805,6 +814,7 @@ export default {
     TabsDocIdentidades,
     TabsDatosPrincipalesDiscapacidad,
     TabsEstudiosRealizado,
+    TabsFamiliares,
   },
   data() {
     return {

@@ -104,7 +104,7 @@ export default {
   },
   data() {
     return {
-      accion: "",
+      accion: "Habilitar",
       tipo_documentos: [],
       documentoForm: {
         // tipo_documento_id: 1,
@@ -157,13 +157,27 @@ export default {
       axios
         .post("escalafon/registrar-documento", formData, config)
         .then(function (response) {
-          console.log(response.data);
+          self.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
           self.$forceUpdate();
           console.log("Error: " + error);
         });
-      this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
+      // this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
     },
     actualizar() {
       // debugger;

@@ -92,33 +92,18 @@ export default {
   props: {
      persona_id: Number,
      principal: Boolean,
-    //  idiomas: Array,
   },
   data() {
     return {
-      // tabs: [],
-      // tabCounter: 1,
-      // documentoForm: {
-      //   tipo_documento_id: 1,
-      //   numero_documento: null,
-      //   servicio_militar: null,
-      //   arma_militar: null,
-      //   clase_militar: null,
-      //   grado_militar: null,
-      //   persona_id: 1,
-      //   fecha_vencimiento: null,
-      //   es_principal: true,
-      //   status_doc: null,
-      //   tipo_documento_legajo_id: 1,
-      // },
+      accion: "Habilitar",
       //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
       tipo_idiomas: [],
       idiomaForm:{
           idioma_id: this.idioma_id,
-          tipo_documento_legajo_id: 1,
+          tipo_documento_legajo_id: 2,
           es_principal: this.principal,
-          nivel_conversacion: 1,
-          nivel_escritura: 2,
+          nivel_conversacion: this.nivel_conversacion,
+          nivel_escritura: this.nivel_escritura,
           persona_id: this.persona_id,
       },
 
@@ -158,13 +143,27 @@ export default {
       axios
         .post("escalafon/registrar-idioma", formData, config)
         .then(function (response) {
-          console.log(response.data);
+          self.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
           self.$forceUpdate();
           console.log("Error: " + error);
         });
-      this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
+      // this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
     },
     actualizar() {
     },
@@ -173,7 +172,6 @@ export default {
       this.idiomaForm.nivel_conversacion = null;
       this.idiomaForm.nivel_escritura = null;
       this.idiomaForm.status_doc = null;
-
     },
     async buscarIdioTipo() {
       let me = this;

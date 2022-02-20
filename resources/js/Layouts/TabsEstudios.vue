@@ -120,15 +120,16 @@ export default {
   },
   data() {
     return {
+      accion: "Habilitar",
       tabs: [],
       tabCounter: 1,
       grados: [],
       optionsInstitucion: [],
       estudioForm:{
           grado_id: this.grado_id,
-          tipo_documento_legajo_id: 1,
+          tipo_documento_legajo_id: 4,
           descripcion_grado: this.descripcion_grado,
-          institucion_id: 1,
+          institucion_id: this.institucion_id,
           fecha_obtencion: this.fecha_obtencion,
           validado_sunedu: this.validado_sunedu,
           persona_id: this.persona_id,
@@ -171,7 +172,7 @@ export default {
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
-      this.idiomaForm.status_doc =  true;
+      this.estudioForm.status_doc =  true;
     },
     registrar(){
        var self = this;
@@ -183,19 +184,34 @@ export default {
 
       let formData = new FormData();
       formData.append("documento", this.files.file_doc);
-      const json = JSON.stringify(this.idiomaForm);
-      formData.append("idiomaForm", json);
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
 
       axios
-        .post("escalafon/subir-archivo", formData, config)
+        .post("escalafon/registrar-estudio", formData, config)
         .then(function (response) {
-          console.log(response.data);
+          // console.log(response.data);
+          self.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
           self.$forceUpdate();
           console.log("Error: " + error);
         });
-      this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
+      // this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
     },
     actualizar() {
     },

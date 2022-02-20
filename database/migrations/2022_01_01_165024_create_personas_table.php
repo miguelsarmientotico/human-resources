@@ -30,7 +30,7 @@ class CreatePersonasTable extends Migration
             $table->string('path', 255)->nullable()->comment('ruta de almacenamiento de archivos');
             
             $table->timestamps();
-            $table->softDeletes()->comment('Fecha de eliminación del legajo');
+            $table->softDeletes()->comment('Fecha de eliminación de la persona');
         });
     }
 
