@@ -35,7 +35,7 @@ class InstitucionController extends Controller
 
   public function show(Institucion $institucione){
     $tipo_instituciones = TipoInstitucion::select('id', 'descripcion')->get();
-    $ubigeos = Ubigeo::select('id', 'codigo')->get();
+    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
     return Inertia::render('Escalafon/Instituciones/NuevoMostrar', compact(
       'institucione',
       'tipo_instituciones',
@@ -47,7 +47,7 @@ class InstitucionController extends Controller
   {
     $institucione = null;
     $tipo_instituciones = TipoInstitucion::select('id', 'descripcion')->get();
-    $ubigeos = Ubigeo::select('id', 'codigo')->get();
+    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
     return Inertia::render('Escalafon/Instituciones/NuevoMostrar', compact(
       'institucione',
       'tipo_instituciones',
@@ -69,9 +69,9 @@ class InstitucionController extends Controller
     $institucione->ubigeo_id = $request->ubigeo_id;
 
     if ($institucione->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Institución creada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear la Institución'];
     }
 
     return redirect()->route('escalafon.instituciones.index')->with($result);
@@ -100,9 +100,9 @@ class InstitucionController extends Controller
 
   public function destroy(Institucion $institucione){
     if ($institucione->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Institución eliminada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Institución'];
     }
 
     return redirect()->back()->with($result);
@@ -113,10 +113,10 @@ class InstitucionController extends Controller
     try {
       $institucione = Institucion::withTrashed()->findOrFail($id);
       $institucione->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Institución restaurada con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Institución'];
       \Log::warning('InstitucionController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

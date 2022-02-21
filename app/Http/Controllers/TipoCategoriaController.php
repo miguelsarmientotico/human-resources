@@ -51,9 +51,9 @@ class TipoCategoriaController extends Controller
     $tipo_categoria->descripcion = $request->descripcion;
 
     if ($tipo_categoria->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Tipo de Categoria creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Tipo de Categoria'];
     }
 
     return redirect()->route('escalafon.tipo_categorias.index')->with($result);
@@ -78,9 +78,9 @@ class TipoCategoriaController extends Controller
 
   public function destroy(TipoCategoria $tipo_categoria){
     if ($tipo_categoria->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Tipo de Categoria eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Categoria'];
     }
 
     return redirect()->back()->with($result);
@@ -91,10 +91,10 @@ class TipoCategoriaController extends Controller
     try {
       $tipo_categoria = TipoCategoria::withTrashed()->findOrFail($id);
       $tipo_categoria->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Tipo de Categoria restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Categoria'];
       \Log::warning('TipoCategoriaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

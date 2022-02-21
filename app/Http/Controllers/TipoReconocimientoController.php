@@ -52,9 +52,9 @@ class TipoReconocimientoController extends Controller
     $tipo_reconocimiento->descripcion = $request->descripcion;
 
     if ($tipo_reconocimiento->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Tipo de Reconocimiento creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Tipo de Reconocimiento'];
     }
 
     return redirect()->route('escalafon.tipo_reconocimientos.index')->with($result);
@@ -79,9 +79,9 @@ class TipoReconocimientoController extends Controller
 
   public function destroy(TipoReconocimiento $tipo_reconocimiento){
     if ($tipo_reconocimiento->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Tipo de Reconocimiento eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Reconocimiento'];
     }
 
     return redirect()->back()->with($result);
@@ -92,10 +92,10 @@ class TipoReconocimientoController extends Controller
     try {
       $tipo_reconocimiento = TipoReconocimiento::withTrashed()->findOrFail($id);
       $tipo_reconocimiento->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Tipo de Reconocimiento restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Reconocimiento'];
       \Log::warning('TipoReconocimientoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
