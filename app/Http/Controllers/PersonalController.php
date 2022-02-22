@@ -111,10 +111,14 @@ class PersonalController extends Controller
         $persona->save();
 
         if($persona->save()){
-            return response()->json(['errors' => null, 'persona_id' => $persona->id]);
+            // return response()->json(['errors' => null, 'persona_id' => $persona->id]);
+            $msg = "Personal registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
         }
         else{
-            return response()->json(['errors' => 'No se pudo crear el Personal', 'persona_id' => null]);
+            // return response()->json(['errors' => 'No se pudo crear el Personal', 'persona_id' => null]);
+            $msg = "No se pudo registrar el Personal.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
         //return redirect()->route('escalafon.legajos.index')->with($result);
         

@@ -21,7 +21,7 @@ use App\Http\Controllers\IdiomaController;
 use App\Http\Controllers\TipoDiscapacidadController;
 use App\Http\Controllers\GradoController;
 use App\Http\Controllers\InstitucionController;
-
+use App\Http\Controllers\UbigeoController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -37,24 +37,32 @@ use App\Http\Controllers\InstitucionController;
 //     return $request->user();
 // });
 
-/*Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
+Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
     Route::get('/paises', [UbigeoController::class, 'getPaises'])->name('paises');
     Route::get('/departamentos', [UbigeoController::class, 'getDepartamentos'])->name('departamentos');
     Route::get('/{dpto}/provincias', [UbigeoController::class, 'getProvincias'])->name('provincias');
     Route::get('/{prov}/distritos', [UbigeoController::class, 'getDistritos'])->name('distritos');
-});*/
+});
+
 Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
     Route::get('/tipo-documentos', [TipoDocumentoController::class, 'buscarDocuTipo']);
 });
+
 Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
     Route::get('/tipo-idiomas', [IdiomaController::class, 'buscarIdioTipo']);
 });
+
 Route::name('disc_tipos.')->prefix('disc_tipos')->group(function () {
     Route::get('/tipo-discapacidades', [TipoDiscapacidadController::class, 'buscarDiscTipo']);
 });
+
 Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {
     Route::get('/tipo-grados', [GradoController::class, 'buscarGradTipo']);
 });
 Route::name('inst_tipos.')->prefix('inst_tipos')->group(function () {
     Route::get('/tipo-instituciones', [InstitucionController::class, 'buscarInstTipo']);
+});
+
+Route::name('ubig_tipos.')->prefix('ubig_tipos')->group(function () {
+    Route::get('/tipo-ubigeos', [UbigeoController::class, 'buscarUbigTipo']);
 });

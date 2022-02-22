@@ -1,6 +1,6 @@
 <template>
-  <admin-layout style="background-color:white">
-    <h1> dashboard</h1>
+  <admin-layout>
+    <h1 style="text-align: center; margin-top: 2.5rem; color:#64001D;"> Bienvenido! </h1>
     <!--Charts-->
   </admin-layout>
 </template>

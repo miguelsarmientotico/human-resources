@@ -12,6 +12,9 @@
                   class="mt-0"
                   :disabled="accion == 'Desactivar'"
                   >
+                  <template v-slot:first>
+                    <option :value="null" disabled>Seleccione tipo documento</option>
+                  </template>
                 </b-form-select>
                 <div v-if="$page.props.errors.tipo_documento_id" class="text-danger">
                 {{ $page.props.errors.tipo_documento_id }}
@@ -25,6 +28,7 @@
                 v-model="documentoForm.numero_documento"
                 placeholder="Ingrese número de documento"
                 autocomplete="off"
+                :formatter="formatter"
                 :disabled="accion == 'Desactivar'"
                 ></b-form-input>
                 <div v-if="$page.props.errors.numero_documento" class="text-danger">
@@ -38,6 +42,8 @@
                 v-model="documentoForm.fecha_vencimiento"
                 size="sm"
                 :disabled="accion == 'Desactivar'"
+                placeholder="Fijar fecha expiración"
+                :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                 class="mb-2">
                 </b-form-datepicker>
             </b-form-group>
@@ -100,13 +106,13 @@ export default {
   props: {
     persona_id: Number,
     principal: Boolean,
-    // tipo_documentos: Array,
   },
   data() {
     return {
       accion: "Habilitar",
       tipo_documentos: [],
       documentoForm: {
+        tipo_documento_id: null,
         // tipo_documento_id: 1,
         // tipo_documento_id: this.tipo_documentos,
         numero_documento: null,
@@ -124,18 +130,18 @@ export default {
         status_doc: null,
         file_doc: null,
       },
-      optionsDocumentoI: [        
-        { value: 'D.N.I.', text: 'D.N.I.' },
-        { value: 'L.M.', text: 'L.M.' },
-        { value: 'C.E.', text: 'C.E.' },
-        { value: 'PASAPORTE', text: 'PASAPORTE' },
-      ],
     };
   },
   created() {
     this.buscarDocuTipo();
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
+    isNumber (event) {
+      if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
+    },
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
@@ -192,14 +198,12 @@ export default {
         this.documentoForm.status_doc = null;
     },
     async buscarDocuTipo() {
-      let me = this;
       await axios
         .get(`api/docu_tipos/tipo-documentos`)
-        .then(function (response) {
-          me.tipo_documentos = response.data;
-          console.log("me.tipo_documentos:", me.tipo_documentos)
+        .then(response => {
+          this.tipo_documentos = response.data;
         })
-        .catch(function (error) {
+        .catch(error => {
           console.log(error);
         });
     },

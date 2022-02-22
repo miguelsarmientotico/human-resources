@@ -21,6 +21,7 @@
                     v-model="estudioForm.descripcion_grado"
                     size="sm"
                     placeholder="Ingrese descripcion del grado"
+                    :formatter="formatter"
                     autocomplete="off"
                     :disabled="accion == 'Desactivar'"
                   ></b-form-input>
@@ -169,6 +170,12 @@ export default {
     this.buscarInstTipo();
   },
   methods: {
+    isNumber (event) {
+      if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
+    },
+    formatter (value) {
+      return value.toUpperCase();
+    },
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];

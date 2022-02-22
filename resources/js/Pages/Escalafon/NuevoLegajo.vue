@@ -8,8 +8,8 @@
               
               <b-tab title="Datos Personales" title-item-class="mytab">
                 <!-- ASOCIANDOLO CON LA TABLA INFORMACION_ROL -->
-                <b-card-text>
-                  <b-container fluid>
+                <!-- <b-container>
+                <b-card>
                     <h5 style="color: #64001D;">Datos Personales del Trabajador</h5>
                     <b-row>
                       <b-col>
@@ -193,7 +193,6 @@
                     </b-row>
                     <b-row>
                       <b-col>
-                        <!-- EL PIKER -->
                         <b-form-group id="input-group-14" label="Fecha nacimiento:" label-for="input-2">
                           <b-form-datepicker
                             id="example-datepicker"
@@ -208,9 +207,7 @@
                       <b-col>
                       </b-col>
                     </b-row>
-                    <b-row>
-                      <b-col>
-                      </b-col>
+                    <b-row class="text-center">
                       <b-col>
                         <b-button variant="danger"  @click="limpiar">Limpiar</b-button>
                         <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
@@ -226,12 +223,23 @@
                           Actualizar
                         </b-button>
                       </b-col>
-                      <b-col>
-                      </b-col>
                     </b-row>
+                </b-card>
+              </b-container> -->
+              <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                    <tabs-datos-personales 
+                      @persona_id="persona_id=$event"
+                     >
+                    </tabs-datos-personales>
+                    <!-- {{persona_id}} -->
+                    </b-alert>
                   </b-container>
+
                 </b-card-text>
               </b-tab>
+
               <b-tab title="Documentos de Identidad" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
@@ -245,8 +253,17 @@
               </b-tab>
               <b-tab title="Datos Ubicaciones" title-item-class="mytab">
                 <b-card-text>
-                  <!-- Tab Datos Personales -->
                   <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-ubicaciones
+                       >
+                      </tabs-ubicaciones>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+                <!-- <b-card-text> -->
+                  <!-- Tab Datos Personales -->
+                  <!-- <b-container fluid>
                     <h5 style="color: #64001D;">Dirección Nacimiento</h5>
                     <b-row>
                       <b-col>
@@ -495,7 +512,7 @@
                       </b-col>
                     </b-row>
                   </b-container>
-                </b-card-text>
+                </b-card-text> -->
               </b-tab>
 
               <b-tab title="Idiomas/Discapacidades" title-item-class="mytab">
@@ -521,76 +538,6 @@
                 </b-card-text>
 
                 <b-card-text>
-                  <!-- <h5 style="color: #64001D;">Idioma/Lengua del Personal</h5> -->
-                    <!-- <h6>Idioma/Lengua</h6> -->
-                    <!-- <b-alert variant="secondary" show>
-                    <b-container fluid>
-                      <b-row>
-                        <b-col>
-                          <b-form-group id="input-group-23" label="Seleccione Idioma:" label-for="input-23">
-                            <b-form-select 
-                              :options="idiomas" 
-                              class="mt-0">
-                            </b-form-select>
-                          </b-form-group>
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-23" label="Es Principal/Nativo:" label-for="input-23">
-                            <b-form-select 
-                              :options="optionsSINO" 
-                              class="mt-0">
-                            </b-form-select>
-                          </b-form-group>
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-23" label="Nivel Conversación:" label-for="input-23">
-                            <b-form-select 
-                              :options="optionsNivelIdioma" 
-                              class="mt-0">
-                            </b-form-select>
-                          </b-form-group>
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-23" label="Nivel Escritura:" label-for="input-23">
-                            <b-form-select 
-                              :options="optionsNivelIdioma" 
-                              class="mt-0">
-                            </b-form-select>
-                          </b-form-group>
-                        </b-col>
-                      </b-row>
-
-                    </b-container>
-                    </b-alert> -->
-                    <!-- <h6>Discapacidad</h6> -->
-                    <!-- <h5 style="color: #64001D;">Discapacidades del Personal</h5>
-                    <b-alert variant="secondary" show>
-                      <container fluid>
-                        <b-row>
-                          <b-col>
-                          <b-form-group id="input-group-23" label="Es discapacitado/a?" label-for="input-23">
-                            <b-form-select 
-                              v-model="legajoForm.esDiscapacitado" 
-                              :options="optionsSINO" 
-                              class="mt-0">
-                            </b-form-select>
-                          </b-form-group>
-                          </b-col>
-                          <b-col>
-                          <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23" v-if="legajoForm.esDiscapacitado == true">
-                            <b-form-select 
-                              :options="tipo_discapacidades" 
-                              class="mt-0">
-                            </b-form-select>
-                          </b-form-group>
-                          </b-col>
-                          <b-col>
-                          </b-col>
-                          <b-col>
-                          </b-col>
-                        </b-row>
-                      </container>
-                    </b-alert> -->
                 </b-card-text>  
               </b-tab>
               <b-tab title="Estudios Realizados" title-item-class="mytab">
@@ -604,139 +551,7 @@
                     </b-alert>
                   </b-container>
                 </b-card-text>
-                <!-- <b-card-text>
-                  <h5 style="color: #64001D;">Estudios Realizados del Personal</h5>
-                  <b-container fluid>
-                    <b-row>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-19" label="Seleccione Grado:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            :options="grados">
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese descripcion del grado"
-                            autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            :options="optionsInstitucion">
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                    </b-row>
-                    <b-row>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtencion:" label-for="input-2">
-                          <b-form-datepicker
-                            size="sm"
-                            class="mb-2">
-                            </b-form-datepicker>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-19" label="País:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            :options="optionPais">
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-19" label="Realiza Investigación:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            :options="optionsSINO">
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                    </b-row>
-                  </b-container>
-                </b-card-text> -->
               </b-tab>
-              <!-- <b-tab title="Subir Archivos" title-item-class="mytab">
-                <b-card-text>
-                  <h5 style="color: #64001D;">Subir Documentos del Personal</h5>
-                  <b-container fluid>
-                    <b-row>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-19" label="Tipo Documento Anexo:" label-for="input-2">
-                          <b-form-select
-                            size="sm"
-                            :options="optionsTipoDocumentoAnexo">
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                    </b-row>
-
-                    <b-row>
-                      <b-card-body class="text-center tw-justify-items-center">
-                        <div
-                            class="border border-secondary rounded text-secondary m-3 p-3"
-                            style="border-width: 3px !important"
-                          >
-                            <div class="w-8 border-r px-1">
-                              <div class="container">
-                                <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
-                                  Ningún archivo seleccionado
-                                </div>
-                                <div v-else class="m-2">
-                                  <b>Archivo cargado:</b> {{ files.file_doc.name }}
-                                </div>
-                                <div
-                                    style="background-color: #113b66; width: 300px"
-                                    class="text-center text-light rounded container"
-                                  >
-                                    <label>
-                                      <span
-                                        v-if="files.status_doc == null || files.status_doc == false"
-                                        >Click para subir archivo
-                                      </span>
-                                      <span v-else>Click para cambiar archivo</span>
-                                      <input
-                                        @change="verNombreArchivo($event)"
-                                        type="file"
-                                        class="sr-only"
-                                      />
-                                    </label>
-                                  </div>
-                              </div>
-                            </div>
-                          </div>
-                      </b-card-body>
-                    </b-row>
-                    <b-row>
-                      <b-col>
-                        <b-form-group label-size="sm" id="input-group-20" label="Observación:" label-for="input-2">
-                          <b-form-input
-                            id="input-2"
-                            size="sm"
-                            placeholder="Ingrese observación"
-                            autocomplete="off"
-                          ></b-form-input>
-                        </b-form-group>
-                      </b-col>
-                    </b-row>
-                    <b-row>
-                      <b-col>
-                        <b-button @click="addArchivo" variant="success">
-                          Añadir archivo
-                        </b-button>
-                      </b-col>
-                    </b-row>
-                  </b-container>
-                </b-card-text>
-              </b-tab> -->
               <b-tab title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
@@ -751,7 +566,8 @@
               </b-tab>
             </b-tabs>
           </b-card>
-          <b-card no-body>
+          <!-- NO BORRAR DATOS DE BUSQUEDA POR DOCUMENTO DNI -->
+          <!-- <b-card no-body>
             <b-alert show variant="dark">
             <b-container fluid>
               <b-row>
@@ -785,7 +601,7 @@
               </b-row>
             </b-container>
             </b-alert>
-          </b-card>
+          </b-card> -->
         </div>
       </div>
     </div>
@@ -794,14 +610,14 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
-// import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
-// import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 import TabsFamilia from "@/Layouts/TabsFamilia";
 import TabsDocIdentidades from "@/Layouts/TabsDocIdentidades";
 import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
 import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
 import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
 import TabsFamiliares from "@/Layouts/TabsFamiliares";
+import TabsDatosPersonales from "@/Layouts/TabsDatosPersonales";
+import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 
 
 export default {
@@ -815,9 +631,12 @@ export default {
     TabsDatosPrincipalesDiscapacidad,
     TabsEstudiosRealizado,
     TabsFamiliares,
+    TabsDatosPersonales,
+    TabsUbicaciones,
   },
   data() {
     return {
+      persona_id: 0,
       accion: "",
       num_dni: null,
       status_encontrado: null,
@@ -827,22 +646,8 @@ export default {
         status_doc: null,
         file_doc: null,
       },
-      persona_id: 1,
+      // persona_id: 1,
 
-      // ejemplo para los selects
-      selected: null,
-      optionsGrado:[
-          { value: 'SECUNDARIO', text: 'SECUNDARIO' },
-          { value: 'TECNICO', text: 'TECNICO' },
-          { value: 'BACHILLER', text: 'BACHILLER' },
-          { value: 'TITULO', text: 'TITULO' },
-          { value: 'MAESTRIA', text: 'MAESTRIA' },
-          { value: 'DOCTOR', text: 'DOCTOR' },
-      ],
-      
-      options: [
-          { value: null, text: 'Seleccione una opcion' }
-      ],
       optionsSexo: [
           { value: 'M', text: 'MASCULINO' },
           { value: 'F', text: 'FEMENINO' }
@@ -866,12 +671,6 @@ export default {
           { value: 'B+', text: 'B+' },
           { value: 'AB-', text: 'AB-' },
           { value: 'AB+', text: 'AB+' },
-      ],
-      optionsDocumentoI: [        
-        { value: '1', text: 'D.N.I.' },
-        { value: '2', text: 'L.M.' },
-        { value: '3', text: 'C.E.' },
-        { value: '4', text: 'PASAPORTE' },
       ],
       optionPais:[
         { value: 'PERÚ', text: 'PERÚ' },
@@ -912,52 +711,6 @@ export default {
         { value: 'RETIRADO', text: 'RETIRADO' },
         { value: 'CESE', text: 'CESE' },
       ],
-      optionsVinculoLaboral: [        
-        { value: 'ORDINARIO AUXILIAR', text: 'ORDINARIO AUXILIAR' },
-        { value: 'ORDINARIO ASOCIADO', text: 'ORDINARIO ASOCIADO' },
-        { value: 'ORDINARIO PRINCIPAL', text: 'ORDINARIO PRINCIPAL' },
-        { value: 'EXTRAORDINARIO', text: 'EXTRAORDINARIO' },
-        { value: 'CONTRATADO TIPO A-1', text: 'CONTRATADO TIPO A-1' },
-        { value: 'CONTRATADO TIPO A-2', text: 'CONTRATADO TIPO A-2' },
-        { value: 'CONTRATADO TIPO A-3', text: 'CONTRATADO TIPO A-3' },
-        { value: 'CONTRATADO TIPO B-1', text: 'CONTRATADO TIPO B-1' },
-        { value: 'CONTRATADO TIPO B-2', text: 'CONTRATADO TIPO B-2' },
-        { value: 'CONTRATADO TIPO B-3', text: 'CONTRATADO TIPO B-3' },
-      ],
-      optionsCategoria: [
-        { value: 'TIEMPO PARCIAL', text: 'TIEMPO PARCIAL' },
-        { value: 'TIEMPO COMPLETO', text: 'TIEMPO COMPLETO' },
-        { value: 'DEDICACION EXCLUSIVA', text: 'DEDICACION EXCLUSIVA' },
-      ],
-      optionsTipo:[
-        { value: 'DOCENTE', text: 'DOCENTE' },
-        { value: 'ADMINISTRATIVO', text: 'ADMINISTRATIVO' },        
-      ],
-      optionsNivelIdioma:[
-        { value: '1', text: 'BÁSICO' },
-        { value: '2', text: 'INTERMEDIO' },
-        { value: '3', text: 'AVANZADO' },
-      ],
-      optionsTipoDocumentoAnexo:[
-        { value: '1', text: 'CURRICULUM VITAE' },
-        { value: '2', text: 'GRADO' },
-        { value: '3', text: 'RESOLUCION' },
-        { value: '4', text: 'INFORME' },
-        { value: '5', text: 'MEMORANDUM' },
-        { value: '6', text: 'OFICIO' },
-      ],
-      optionsCargo:[
-        { value: 'RECTOR', text: 'RECTOR' },
-        { value: 'VICERRECTOR', text: 'VICERRECTOR' },
-        { value: 'DECANO', text: 'DECANO' },
-        { value: 'DIRECTOR', text: 'DIRECTOR' },
-        { value: 'JEFE', text: 'JEFE' },
-        { value: 'ADMINISTRADOR', text: 'ADMINISTRADOR' },
-        { value: 'SECRETARIO', text: 'SECRETARIO' },
-        { value: 'NINGUNO', text: 'NINGUNO' },
-      ]
-      
-      // datapicker'
     };
   },
   created() {
@@ -978,7 +731,6 @@ export default {
         estado_civil: this.legajo.estado_civil,
         grupo_sanguineo: this.legajo.grupo_sanguineo,
       };
-
       this.accion = "Mostrar";
     }
   },
@@ -1030,13 +782,10 @@ export default {
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     },
     limpiar() {
-      // this.$inertia.get(route("escalafon.legajos.index"));
     },
     verNombreArchivo(event) {
       this.$forceUpdate();
-      //this.files.status_loader = false;
       this.files.file_doc = event.target.files[0];
-      //this.files.status_loader = true;
       this.files.status_doc =  true;
     },
     addArchivo(){
@@ -1055,22 +804,9 @@ export default {
       axios
         .post("escalafon/subir-archivo", formData, config)
         .then(function (response) {
-          //let file_id = response.data.file_id;
-          //self.ids_files[i] = file_id;
-          //self.archivo_ids[i] = response.data.file_id;
-          //self.$forceUpdate();
           console.log(response.data);
         })
         .catch((error) => {
-          /*if (error.response.status != 419) {
-            if (error.response) {
-              this.errorDoc = true;
-              this.errorsDoc = error.response.data.errors.documento;
-            }
-          } else {
-            this.errorDoc = true;
-            this.error_csrf_d = true;
-          }*/
           self.$forceUpdate();
           console.log("Error: " + error);
         });

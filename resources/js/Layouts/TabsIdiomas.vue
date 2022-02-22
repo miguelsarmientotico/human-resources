@@ -99,11 +99,11 @@ export default {
       //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
       tipo_idiomas: [],
       idiomaForm:{
-          idioma_id: this.idioma_id,
+          idioma_id: null,
           tipo_documento_legajo_id: 2,
           es_principal: this.principal,
-          nivel_conversacion: this.nivel_conversacion,
-          nivel_escritura: this.nivel_escritura,
+          nivel_conversacion: null,
+          nivel_escritura: null,
           persona_id: this.persona_id,
       },
 
