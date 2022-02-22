@@ -57,9 +57,9 @@ class TipoDocumentoController extends Controller
     $tipo_documento->descripcion = $request->descripcion;
 
     if ($tipo_documento->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Tipo de Documento creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Tipo de Documento'];
     }
 
     return redirect()->route('escalafon.tipo_documentos.index')->with($result);
@@ -84,9 +84,9 @@ class TipoDocumentoController extends Controller
 
   public function destroy(TipoDocumento $tipo_documento){
     if ($tipo_documento->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Tipo de Documento eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Documento'];
     }
 
     return redirect()->back()->with($result);
@@ -97,10 +97,10 @@ class TipoDocumentoController extends Controller
     try {
       $tipo_documento = TipoDocumento::withTrashed()->findOrFail($id);
       $tipo_documento->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Tipo de Documento restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Documento'];
       \Log::warning('TipoDocumentoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

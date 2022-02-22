@@ -57,9 +57,9 @@ class TipoDiscapacidadController extends Controller
     $tipo_discapacidade->descripcion = $request->descripcion;
 
     if ($tipo_discapacidade->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Tipo de Discapacidad creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Tipo de Discapacidad'];
     }
 
     return redirect()->route('escalafon.tipo_discapacidades.index')->with($result);
@@ -84,9 +84,9 @@ class TipoDiscapacidadController extends Controller
 
   public function destroy(TipoDiscapacidad $tipo_discapacidade){
     if ($tipo_discapacidade->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Tipo de Discapacidad eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Discapacidad'];
     }
 
     return redirect()->back()->with($result);
@@ -97,7 +97,7 @@ class TipoDiscapacidadController extends Controller
     try {
       $tipo_discapacidade = TipoDiscapacidad::withTrashed()->findOrFail($id);
       $tipo_discapacidade->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Tipo de Discapacidad restaurado con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];

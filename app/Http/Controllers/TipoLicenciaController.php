@@ -52,9 +52,9 @@ class TipoLicenciaController extends Controller
     $tipo_licencia->descripcion = $request->descripcion;
 
     if ($tipo_licencia->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Tipo de Licencia creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Tipo de Licencia'];
     }
 
     return redirect()->route('escalafon.tipo_licencias.index')->with($result);
@@ -79,9 +79,9 @@ class TipoLicenciaController extends Controller
 
   public function destroy(TipoLicencia $tipo_licencia){
     if ($tipo_licencia->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Tipo de Licencia eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Licencia'];
     }
 
     return redirect()->back()->with($result);
@@ -92,10 +92,10 @@ class TipoLicenciaController extends Controller
     try {
       $tipo_licencia = TipoLicencia::withTrashed()->findOrFail($id);
       $tipo_licencia->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Tipo de Licencia restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Licencia'];
       \Log::warning('TipoLicenciaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

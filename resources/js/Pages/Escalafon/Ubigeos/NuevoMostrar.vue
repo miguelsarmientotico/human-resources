@@ -7,74 +7,116 @@
             <inertia-link :href="route('escalafon.ubigeos.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.ubigeos.index')">Lista de Ubigeos</inertia-link>
+            <inertia-link :href="route('escalafon.ubigeos.index')">Lista de ubigeos</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} ubigeo</li>
+          <li class="breadcrumb-item active">
+            {{ accion }} ubigeo
+          </li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="ubigeoForm.pais"
-              placeholder="Pais"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-            ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="ubigeoForm.departamento"
-              placeholder="Departamento"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-            ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="ubigeoForm.provincia"
-              placeholder="Provincia"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-            ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="ubigeoForm.distrito"
-              placeholder="Distrito"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-            ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
           <b-form-group id="input-group-2" label="Descripcion:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="ubigeoForm.descripcion"
-              placeholder="Descripcion"
+              v-model="form.description"
+              placeholder="descripcion del ubigeo"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
+            <div v-if="$page.props.errors.description" class="text-danger">
+              {{ $page.props.errors.description }}
+            </div>                               
           </b-form-group>
-          <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+          <b-form-group id="input-group-3" label="Pais:" label-for="input-3">
+            <b-form-input
+              id="input-3"
+              v-model="form.pais"
+              placeholder="pais"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+            ></b-form-input>
+            <div v-if="$page.props.errors.pais" class="text-danger">
+              {{ $page.props.errors.pais }}
+            </div>                               
+          </b-form-group>
+          <b-form-group id="input-group-4" label="Departamento:" label-for="input-4">
+            <b-form-input
+              id="input-4"
+              v-model="form.dpto"
+              placeholder="departamento"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+            ></b-form-input>
+            <div v-if="$page.props.errors.dpto" class="text-danger">
+              {{ $page.props.errors.dpto }}
+            </div>                               
+          </b-form-group>
+          <b-form-group id="input-group-5" label="Provincia:" label-for="input-5">
+            <b-form-input
+              id="input-5"
+              v-model="form.prov"
+              placeholder="provincia"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+            ></b-form-input>
+            <div v-if="$page.props.errors.prov" class="text-danger">
+              {{ $page.props.errors.prov }}
+            </div>                               
+          </b-form-group>
+          <b-form-group id="input-group-5" label="Distrito:" label-for="input-5">
+            <b-form-input
+              id="input-5"
+              v-model="form.dist"
+              placeholder="distrito"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+            ></b-form-input>
+            <div v-if="$page.props.errors.dist" class="text-danger">
+              {{ $page.props.errors.dist }}
+            </div>                               
+          </b-form-group>
+
+          <b-form-group id="input-group-5" label="Ubigeo:" label-for="input-5">
+            <b-form-input
+              id="input-5"
+              v-model="form.ubi"
+              placeholder="ubigeo"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+            ></b-form-input>
+            <div v-if="$page.props.errors.ubi" class="text-danger">
+              {{ $page.props.errors.ubi }}
+            </div>                               
+          </b-form-group>
+
+          <b-form-group
+            id="input-group-3"
+            label="Flag upda:"
+            label-for="checkboxes"
+          >
+            <b-form-checkbox
+              id="input-40"
+              v-model="form.flag_upda"
+              name="check-button"
+              :disabled="accion == 'Mostrar'"
+              switch
+            >
+              Activo
+            </b-form-checkbox>
+            <div
+              v-if="$page.props.errors.flag_upda"
+              class="text-danger"
+            >
+              {{ $page.props.errors.flag_upda }}
+            </div>
+            {{ form.flag_upda }}
+          </b-form-group>
+          <b-button
+            v-if="accion == 'Crear'"
+            @click="registrar"
+            variant="success"
+          >
             Registrar
           </b-button>
           <b-button
@@ -83,7 +125,11 @@
             variant="warning"
           >Editar</b-button
         >
-          <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+          <b-button
+            v-else-if="accion == 'Editar'"
+            @click="actualizar"
+            variant="success"
+          >
             Actualizar
           </b-button>
         </b-form>
@@ -94,39 +140,32 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
-import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
-import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
-  name: "escalafon.ubigeos.show",
+  name: "ubigeos.mostrar",
   props: ["ubigeo"],
   components: {
-    AdminLayout,
-    TableCargoLaboral,
-    FormCargoLaboral
+    AdminLayout
   },
   data() {
     return {
       accion: "",
-      ubigeoForm: {
-      },
-
-      // ejemplo para los selects
-      // datapicker'
+      form: {}
     };
   },
   created() {
-    
     if (!this.ubigeo || !this.ubigeo.id) {
       this.accion = "Crear";
     } else {
-      this.ubigeoForm = {
-        codigo: this.ubigeo.codigo,
+      this.form = {
+        id: this.ubigeo.id,
         pais: this.ubigeo.pais,
-        departamento: this.ubigeo.departamento,
-        provincia: this.ubigeo.provincia,
-        distrito: this.ubigeo.distrito,
-        descripcion: this.ubigeo.descripcion,
+        dpto: this.ubigeo.dpto,
+        prov: this.ubigeo.prov,
+        dist: this.ubigeo.dist,
+        description: this.ubigeo.description,
+        flag_upda: this.ubigeo.flag_upda? true: false,
+        ubi: this.ubigeo.ubigeo,
       };
 
       this.accion = "Mostrar";
@@ -134,33 +173,11 @@ export default {
   },
   methods: {
     registrar() {
-      console.log("se inicio el registro")
-      this.$inertia.post(route("escalafon.ubigeos.store"), this.ubigeoForm);
+      this.$inertia.post(route("escalafon.ubigeos.store"), this.form);
     },
     actualizar() {
-      // debugger;
-      // console.log("this.legajoForm:", this.legajoForm);
-      this.$inertia.put(route("escalafon.ubigeos.update", [this.ubigeo.id]), this.ubigeoForm);
-    },
-    cancelar() {
-      this.$inertia.get(route("escalafon.ubigeos.index"));
+      this.$inertia.put(route("escalafon.ubigeos.update", [this.ubigeo.id]), this.form);
     }
-  },
+  }
 };
 </script>
-<style scoped>
-
-  ::v-deep .nav-pills .mytab .nav-link:not(.active) {
-    background-color: #F6F6F6 !important;
-  }
-
-  ::v-deep .nav-pills .mytab .nav-link {
-    background-color: #64001D !important;
-  }
-
-  .tab-content > .tab-pane {
-    border: 1px solid;
-    border-left: 0px none;
-    border-color: #F6F6F6;
-  }
-</style>

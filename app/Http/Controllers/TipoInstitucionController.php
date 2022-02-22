@@ -52,9 +52,9 @@ class TipoInstitucionController extends Controller
     $tipo_institucione->descripcion = $request->descripcion;
 
     if ($tipo_institucione->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Tipo de Institución creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Tipo de Institución'];
     }
 
     return redirect()->route('escalafon.tipo_instituciones.index')->with($result);
@@ -79,9 +79,9 @@ class TipoInstitucionController extends Controller
 
   public function destroy(TipoInstitucion $tipo_institucione){
     if ($tipo_institucione->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Tipo de Institución eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Institución'];
     }
 
     return redirect()->back()->with($result);
@@ -92,10 +92,10 @@ class TipoInstitucionController extends Controller
     try {
       $tipo_institucione = TipoInstitucion::withTrashed()->findOrFail($id);
       $tipo_institucione->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Tipo de Institución restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Institución'];
       \Log::warning('TipoInstitucionController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

@@ -56,9 +56,9 @@ class CargoLaboralController extends Controller
     $cargo_laborale->dependencia_id = $request->dependencia_id;
 
     if ($cargo_laborale->save()) {
-      $result = ['successMessage' => 'cargo laboral creado exitosamente'];
+      $result = ['successMessage' => 'Cargo Laboral creado exitosamente'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el cargo laboral'];
+      $result = ['errorMessage' => 'No se pudo crear el Cargo Laboral'];
     }
 
     return redirect()->route('escalafon.cargo_laborales.index')->with($result);
@@ -85,9 +85,9 @@ class CargoLaboralController extends Controller
 
   public function destroy(CargoLaboral $cargo_laborale){
     if ($cargo_laborale->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Cargo Laboral eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Cargo Laboral'];
     }
 
     return redirect()->back()->with($result);
@@ -98,10 +98,10 @@ class CargoLaboralController extends Controller
     try {
       $cargo_laborale = CargoLaboral::withTrashed()->findOrFail($id);
       $cargo_laborale->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Cargo Laboral restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Cargo Laboral'];
       \Log::warning('CargoLaboral@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

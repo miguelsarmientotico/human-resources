@@ -57,9 +57,9 @@ class IdiomaController extends Controller
     $idioma->descripcion = $request->descripcion;
 
     if ($idioma->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Idioma creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Idioma'];
     }
 
     return redirect()->route('escalafon.idiomas.index')->with($result);
@@ -84,9 +84,9 @@ class IdiomaController extends Controller
 
   public function destroy(Idioma $idioma){
     if ($idioma->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Idioma eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Idioma'];
     }
 
     return redirect()->back()->with($result);
@@ -97,10 +97,10 @@ class IdiomaController extends Controller
     try {
       $idioma = Idioma::withTrashed()->findOrFail($id);
       $idioma->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Idioma restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Idioma'];
       \Log::warning('IdiomaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

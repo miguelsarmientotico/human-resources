@@ -57,9 +57,9 @@ class DependenciaController extends Controller
     $dependencia->parent_id = $request->parent_id;
 
     if ($dependencia->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Dependencia creada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Dependencia'];
     }
 
     return redirect()->route('escalafon.dependencias.index')->with($result);
@@ -85,9 +85,9 @@ class DependenciaController extends Controller
 
   public function destroy(Dependencia $dependencia){
     if ($dependencia->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Dependencia eliminada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
     }
 
     return redirect()->back()->with($result);
@@ -98,10 +98,10 @@ class DependenciaController extends Controller
     try {
       $dependencia = Dependencia::withTrashed()->findOrFail($id);
       $dependencia->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Dependencia restaurada con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];
       \Log::warning('DependenciaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

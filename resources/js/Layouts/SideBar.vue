@@ -232,6 +232,10 @@ export default {
               name: "Tipo de Reconocimientos",
               path: route("escalafon.tipo_reconocimientos.index"),
             },
+            {
+              name: "Ubigeos",
+              path: route("escalafon.ubigeos.index"),
+            },
           ],
           icon: "uil-home-alt",
 

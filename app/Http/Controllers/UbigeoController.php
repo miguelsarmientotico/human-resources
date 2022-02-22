@@ -15,7 +15,7 @@ class UbigeoController extends Controller
       return Inertia::render('Escalafon/Ubigeos/Listar');
     }
 
-    $query = Ubigeo::where('departamento', 'like', '%' . $request->filter . '%')
+    $query = Ubigeo::where('id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,38 +32,44 @@ class UbigeoController extends Controller
   }  
 
   public function show(Ubigeo $ubigeo){
-    return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo'));
+    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
+    return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo', 'ubigeos'));
   }
 
   public function create()
   {
     $ubigeo = null;
-    return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo'));
+    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
+    return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo', 'ubigeos'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'codigo' => 'required',
       'pais' => 'required',
-      'departamento' => 'required',
-      'provincia' => 'required',
-      'distrito' => 'required',
-      'descripcion' => 'required',
+      'dpto' => 'required',
+      'prov' => 'required',
+      'dist' => 'required',
+      'description' => 'required',
+      'flag_upda' => 'required',
+      'ubigeo' => 'required',
+      'parent_id' => 'required',
     ]);
 
     $ubigeo = new Ubigeo;
-    $ubigeo->codigo = $request->codigo;
     $ubigeo->pais = $request->pais;
-    $ubigeo->departamento = $request->departamento;
-    $ubigeo->provincia = $request->provincia;
-    $ubigeo->distrito = $request->distrito;
-    $ubigeo->descripcion = $request->descripcion;
+    $ubigeo->dpto = $request->dpto;
+    $ubigeo->prov = $request->prov;
+    $ubigeo->dist = $request->dist;
+    $ubigeo->description = $request->description;
+    $ubigeo->flag_upda = $request->flag_upda;
+    $ubigeo->ubigeo = $request->ubigeo;
+    $ubigeo->parent_id = $request->parent_id;
 
     if ($ubigeo->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Ubigeo creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Ubigeo'];
     }
     dd($result);
     return redirect()->route('escalafon.ubigeos.index')->with($result);
@@ -72,20 +78,24 @@ class UbigeoController extends Controller
   public function update(Request $request, Ubigeo $ubigeo)
   {
     $input = $request->validate([
-      'codigo' => 'required',
       'pais' => 'required',
-      'departamento' => 'required',
-      'provincia' => 'required',
-      'distrito' => 'required',
-      'descripcion' => 'descripcion',
+      'dpto' => 'required',
+      'prov' => 'required',
+      'dist' => 'required',
+      'description' => 'required',
+      'flag_upda' => 'required',
+      'ubigeo' => 'required',
+      'parent_id' => 'required',
     ]);
 
-    $ubigeo->codigo = $request->codigo;
     $ubigeo->pais = $request->pais;
-    $ubigeo->departamento = $request->departamento;
-    $ubigeo->provincia = $request->provincia;
-    $ubigeo->distrito = $request->distrito;
-    $ubigeo->descripcion = $request->descripcion;
+    $ubigeo->dpto = $request->dpto;
+    $ubigeo->prov = $request->prov;
+    $ubigeo->dist = $request->dist;
+    $ubigeo->description = $request->description;
+    $ubigeo->flag_upda = $request->flag_upda;
+    $ubigeo->ubigeo = $request->ubigeo;
+    $ubigeo->parent_id = $request->parent_id;
 
     if ($ubigeo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
@@ -111,10 +121,10 @@ class UbigeoController extends Controller
     try {
       $ubigeo = Ubigeo::withTrashed()->findOrFail($id);
       $ubigeo->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Ubigeo restaurada con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Ubigeo'];
       \Log::warning('UbigeoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

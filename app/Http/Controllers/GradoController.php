@@ -57,9 +57,9 @@ class GradoController extends Controller
     $grado->descripcion = $request->descripcion;
 
     if ($grado->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Grado creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Grado'];
     }
 
     return redirect()->route('escalafon.grados.index')->with($result);
@@ -84,9 +84,9 @@ class GradoController extends Controller
 
   public function destroy(Grado $grado){
     if ($grado->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Grado eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Grado'];
     }
 
     return redirect()->back()->with($result);
@@ -97,10 +97,10 @@ class GradoController extends Controller
     try {
       $grado = Grado::withTrashed()->findOrFail($id);
       $grado->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Grado restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Grado'];
       \Log::warning('GradoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

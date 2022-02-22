@@ -52,9 +52,9 @@ class TipoFamiliaController extends Controller
     $tipo_familia->descripcion = $request->descripcion;
 
     if ($tipo_familia->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Tipo de Familiar creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Tipo de Familiar'];
     }
 
     return redirect()->route('escalafon.tipo_familias.index')->with($result);
@@ -79,9 +79,9 @@ class TipoFamiliaController extends Controller
 
   public function destroy(TipoFamilia $tipo_familia){
     if ($tipo_familia->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Tipo de Familiar eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Familiar'];
     }
 
     return redirect()->back()->with($result);
@@ -92,10 +92,10 @@ class TipoFamiliaController extends Controller
     try {
       $tipo_familia = TipoFamilia::withTrashed()->findOrFail($id);
       $tipo_familia->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Tipo de Familiar restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Familiar'];
       \Log::warning('TipoFamiliaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

@@ -53,9 +53,9 @@ class TipoPeriodoController extends Controller
     $tipo_periodo->descripcion = $request->descripcion;
 
     if ($tipo_periodo->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Tipo de Periodo creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Tipo de Periodo'];
     }
 
     return redirect()->route('escalafon.tipo_periodos.index')->with($result);
@@ -80,9 +80,9 @@ class TipoPeriodoController extends Controller
 
   public function destroy(TipoPeriodo $tipo_periodo){
     if ($tipo_periodo->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Tipo de Periodo eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Periodo'];
     }
 
     return redirect()->back()->with($result);
@@ -93,10 +93,10 @@ class TipoPeriodoController extends Controller
     try {
       $tipo_periodo = TipoPeriodo::withTrashed()->findOrFail($id);
       $tipo_periodo->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Tipo de Periodo restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Periodo'];
       \Log::warning('TipoPeriodoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 

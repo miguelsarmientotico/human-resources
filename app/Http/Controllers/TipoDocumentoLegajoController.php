@@ -57,9 +57,9 @@ class TipoDocumentoLegajoController extends Controller
     $tipo_documento_legajo->mime = $request->mime;
 
     if ($tipo_documento_legajo->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
+      $result = ['successMessage' => 'Tipo de Documento Legajo creado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $result = ['errorMessage' => 'No se pudo crear el Tipo de Documento Legajo'];
     }
 
     return redirect()->route('escalafon.tipo_documento_legajos.index')->with($result);
@@ -89,9 +89,9 @@ class TipoDocumentoLegajoController extends Controller
 
   public function destroy(TipoDocumentoLegajo $tipo_documento_legajo){
     if ($tipo_documento_legajo->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Tipo de Documento Legajo eliminado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Documento Legajo'];
     }
 
     return redirect()->back()->with($result);
@@ -102,10 +102,10 @@ class TipoDocumentoLegajoController extends Controller
     try {
       $tipo_documento_legajo = TipoDocumentoLegajo::withTrashed()->findOrFail($id);
       $tipo_documento_legajo->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Tipo de Documento Legajo restaurado con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el area'];
+      $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Documento Legajo'];
       \Log::warning('TipoDocumentoLegajoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
