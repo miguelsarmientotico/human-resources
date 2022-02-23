@@ -32,14 +32,18 @@ class UbigeoController extends Controller
   }  
 
   public function show(Ubigeo $ubigeo){
-    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
+    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )
+      ->orderBy('description', 'ASC')
+      ->get();
     return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo', 'ubigeos'));
   }
 
   public function create()
   {
     $ubigeo = null;
-    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
+    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )
+      ->orderBy('description', 'ASC')
+      ->get();
     return Inertia::render('Escalafon/Ubigeos/NuevoMostrar', compact('ubigeo', 'ubigeos'));
   }
 
@@ -53,10 +57,10 @@ class UbigeoController extends Controller
       'description' => 'required',
       'flag_upda' => 'required',
       'ubigeo' => 'required',
-      'parent_id' => 'required',
     ]);
-
+    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
     $ubigeo = new Ubigeo;
+    $ubigeo->id = (count($ubigeos)+2);
     $ubigeo->pais = $request->pais;
     $ubigeo->dpto = $request->dpto;
     $ubigeo->prov = $request->prov;
@@ -71,7 +75,6 @@ class UbigeoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el Ubigeo'];
     }
-    dd($result);
     return redirect()->route('escalafon.ubigeos.index')->with($result);
   }
 

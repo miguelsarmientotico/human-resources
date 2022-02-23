@@ -80,19 +80,19 @@
           <b-form-group id="input-group-5" label="Ubigeo:" label-for="input-5">
             <b-form-input
               id="input-5"
-              v-model="form.ubi"
+              v-model="form.ubigeo"
               placeholder="ubigeo"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
-            <div v-if="$page.props.errors.ubi" class="text-danger">
-              {{ $page.props.errors.ubi }}
+            <div v-if="$page.props.errors.ubigeo" class="text-danger">
+              {{ $page.props.errors.ubigeo }}
             </div>                               
           </b-form-group>
 
           <b-form-group
             id="input-group-3"
-            label="Flag upda:"
+            label="A Nivel Nacional:"
             label-for="checkboxes"
           >
             <b-form-checkbox
@@ -110,8 +110,32 @@
             >
               {{ $page.props.errors.flag_upda }}
             </div>
-            {{ form.flag_upda }}
           </b-form-group>
+          <div v-if="form.flag_upda">
+            <b-form-group id="input-group-2" label="Parent Location:" label-for="input-2">
+              <b-form-select 
+                id="input-9" 
+                v-model="form.parent_id"
+                :disabled="accion == 'Mostrar'"
+              >
+                <template v-slot:first>
+                  <option :value="null" selected >
+                    Seleccione...
+                  </option>
+                </template>
+                <option
+                  v-for="ubig in ubigeost"
+                  :key="ubig.id"
+                  :value="ubig.id"
+                >
+                  {{ ubig.description }}
+                </option>
+              </b-form-select>
+              <div v-if="$page.props.errors.institucion" class="text-danger">
+                {{ $page.props.errors.institucion }}
+              </div>
+            </b-form-group>
+          </div>
           <b-button
             v-if="accion == 'Crear'"
             @click="registrar"
@@ -143,17 +167,23 @@ import AdminLayout from "@/Layouts/AdminLayout";
 
 export default {
   name: "ubigeos.mostrar",
-  props: ["ubigeo"],
+  props: ["ubigeo", "ubigeos"],
   components: {
     AdminLayout
   },
   data() {
     return {
       accion: "",
-      form: {}
+      form: {
+        flag_upda: false,
+        parent_id: null,
+      },
+      ubigeost: []
     };
   },
   created() {
+    this.ubigeost= this.ordenarUbigeos()
+    console.log(this.ubigeost);
     if (!this.ubigeo || !this.ubigeo.id) {
       this.accion = "Crear";
     } else {
@@ -165,14 +195,31 @@ export default {
         dist: this.ubigeo.dist,
         description: this.ubigeo.description,
         flag_upda: this.ubigeo.flag_upda? true: false,
-        ubi: this.ubigeo.ubigeo,
+        ubigeo: this.ubigeo.ubigeo,
+        parent_id: this.ubigeo.parent_id,
       };
 
       this.accion = "Mostrar";
     }
   },
   methods: {
+    ordenarUbigeos() {
+      let ubigeosRes = [];
+      const ubigeosTemp = this.ubigeos.filter(element => element.parent_id===1);
+      for(let i = 0;i<ubigeosTemp.length; i++){
+        ubigeosRes.push(ubigeosTemp[i]);
+        let ubigeost = this.ubigeos.filter(element => element.parent_id===ubigeosTemp[i].id);
+        for(let j = 0;j<ubigeost.length; j++){
+          ubigeost[j].description = `--${ubigeost[j].description}`;
+          ubigeosRes.push(ubigeost[j]);
+        }
+      }
+      return ubigeosRes;
+    },
     registrar() {
+      if(this.form.flag_upda === false){
+        this.form.parent_id =null;
+      }
       this.$inertia.post(route("escalafon.ubigeos.store"), this.form);
     },
     actualizar() {
