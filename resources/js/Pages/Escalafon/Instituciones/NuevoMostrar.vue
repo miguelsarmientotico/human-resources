@@ -21,6 +21,7 @@
               placeholder="Descripcion"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -245,6 +246,9 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
     getUbigeosPaises(){
       return this.ubigeos.filter(ubigeo => ubigeo.id!==1 && ubigeo.parent_id===null && ubigeo.flag_upda!==true );
     },

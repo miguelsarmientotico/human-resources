@@ -23,6 +23,7 @@
               placeholder="descripcion del ubigeo"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.description" class="text-danger">
               {{ $page.props.errors.description }}
@@ -35,6 +36,7 @@
               placeholder="pais"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter3"
             ></b-form-input>
             <div v-if="$page.props.errors.pais" class="text-danger">
               {{ $page.props.errors.pais }}
@@ -47,6 +49,7 @@
               placeholder="departamento"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter2"
             ></b-form-input>
             <div v-if="$page.props.errors.dpto" class="text-danger">
               {{ $page.props.errors.dpto }}
@@ -59,6 +62,7 @@
               placeholder="provincia"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter2"
             ></b-form-input>
             <div v-if="$page.props.errors.prov" class="text-danger">
               {{ $page.props.errors.prov }}
@@ -71,6 +75,7 @@
               placeholder="distrito"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter2"
             ></b-form-input>
             <div v-if="$page.props.errors.dist" class="text-danger">
               {{ $page.props.errors.dist }}
@@ -84,6 +89,7 @@
               placeholder="ubigeo"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter6"
             ></b-form-input>
             <div v-if="$page.props.errors.ubigeo" class="text-danger">
               {{ $page.props.errors.ubigeo }}
@@ -203,6 +209,19 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase();
+    },
+    formatter3 (value) {
+      return this.formatter(value).substring(0,3);
+    },
+    formatter2 (value) {
+      return this.formatter(value).substring(0,2);
+    },
+    formatter6 (value) {
+      return this.formatter(value).substring(0,6);
+    },
+
     ordenarUbigeos() {
       let ubigeosRes = [];
       const ubigeosTemp = this.ubigeos.filter(element => element.parent_id===1);
