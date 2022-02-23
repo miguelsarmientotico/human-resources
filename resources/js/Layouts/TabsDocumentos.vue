@@ -42,7 +42,7 @@
                 v-model="documentoForm.fecha_vencimiento"
                 size="sm"
                 :disabled="accion == 'Desactivar'"
-                placeholder="Fijar fecha expiración"
+                placeholder="Seleccione fecha"
                 :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                 class="mb-2">
                 </b-form-datepicker>

@@ -27,12 +27,12 @@
         </button>
 
         <!-- App Search-->
-        <form class="app-search d-none d-lg-block">
+        <!-- <form class="app-search d-none d-lg-block">
           <div class="position-relative">
             <input type="text" class="form-control" placeholder="Buscar..." />
             <span class="uil-search"></span>
           </div>
-        </form>
+        </form> -->
       </div>
       <div class="d-flex">
         <div class="dropdown d-inline-block d-lg-none ml-2">
@@ -92,12 +92,12 @@
           </button>
           <div class="dropdown-menu dropdown-menu-right show" v-if="menuUsuario">
             <!-- item-->
-            <a class="dropdown-item" href="#"
+            <!-- <a class="dropdown-item" href="#"
               ><i
                 class="uil uil-user-circle font-size-18 align-middle text-muted mr-1"
               ></i>
               <span class="align-middle">Ver perfil</span></a
-            >
+            > -->
             <form method="POST" @submit.prevent="logout">
               <button type="submit" class="dropdown-item">
                 <i
@@ -109,14 +109,14 @@
           </div>
         </div>
 
-        <div class="dropdown d-inline-block">
+        <!-- <div class="dropdown d-inline-block">
           <button
             type="button"
             class="btn header-item noti-icon right-bar-toggle waves-effect"
           >
             <i class="uil-cog"></i>
           </button>
-        </div>
+        </div> -->
       </div>
     </div>
   </header>

@@ -7,23 +7,20 @@
               <b-col>
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
                     <b-form-select 
-                      v-model="legajoForm.paisN" 
+                      v-model="form.paisN" 
                       :options="optionPais" 
                       class="mt-0">
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione país</option>
-                      </template>
                     </b-form-select>
                     <div v-if="$page.props.errors.paisN" class="text-danger">
                     {{ $page.props.errors.paisN }}
                     </div>
                 </b-form-group>
               </b-col>
-              <b-col>
+              <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-22" label="Departamento:" label-for="input-22">
                     <b-form-select 
-                      v-model="legajoForm.departamentoN" 
-                      :options="optionDepartamento" 
+                      v-model="form.departamentoN" 
+                      :options="optionDepartamentoN" 
                       class="mt-0">
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione departamento</option>
@@ -34,11 +31,11 @@
                     </div>
                 </b-form-group>
               </b-col>
-              <b-col>
+              <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-23" label="Provincia:" label-for="input-23">
                     <b-form-select 
-                      v-model="legajoForm.provinciaN" 
-                      :options="optionProvincia" 
+                      v-model="form.provinciaN" 
+                      :options="optionProvinciaN"
                       class="mt-0">
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione provincia</option>
@@ -51,11 +48,11 @@
               </b-col>
             </b-row>
             <b-row>
-              <b-col>
+              <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-24" label="Distrito:" label-for="input-24">
                     <b-form-select 
-                      v-model="legajoForm.distritoN" 
-                      :options="optionDistrito" 
+                      v-model="form_nacimiento.ubigeo_id" 
+                      :options="optionDistritoN" 
                       class="mt-0">
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione distrito</option>
@@ -70,30 +67,28 @@
                 <b-form-group id="input-group-25" label="Dirección:" label-for="input-25">
                     <b-form-input
                     id="input-25"
-                    v-model="legajoForm.direccionN"
+                    v-model="form_nacimiento.direccion"
                     placeholder="Ingrese dirección"
                     autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
                     :formatter="formatter"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.direccionN" class="text-danger">
-                    {{ $page.props.errors.direccionN }}
-                    </div>
+                    <!--<div v-if="$page.props.errors.form_nacimiento.direccion" class="text-danger">
+                    {{ $page.props.errors.form_nacimiento.direccion }}
+                    </div>-->
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group id="input-group-26" label="Referencia:" label-for="input-26">
                     <b-form-input
                     id="input-26"
-                    v-model="legajoForm.referenciaN"
+                    v-model="form_nacimiento.referencia"
                     placeholder="Ingrese referencia"
                     autocomplete="off"
                     :formatter="formatter"
-                    :readonly="accion == 'Mostrar'"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.referenciaN" class="text-danger">
-                    {{ $page.props.errors.referenciaN }}
-                    </div>
+                    <!--<div v-if="$page.props.errors.form_nacimiento.referencia" class="text-danger">
+                    {{ $page.props.errors.form_nacimiento.referencia }}
+                    </div>-->
                 </b-form-group>
               </b-col>
             </b-row>
@@ -106,23 +101,20 @@
         <b-col>
           <b-form-group id="input-group-21" label="País:" label-for="input-21">
               <b-form-select 
-                v-model="legajoForm.paisDA" 
+                v-model="form.paisDA" 
                 :options="optionPais" 
                 class="mt-0">
-                <template v-slot:first>
-                  <option :value="null" disabled>Seleccione pais</option>
-                </template>
               </b-form-select>
               <div v-if="$page.props.errors.paisDA" class="text-danger">
               {{ $page.props.errors.paisDA }}
               </div>
           </b-form-group>
         </b-col>
-        <b-col>
+        <b-col v-if="form.paisDA == 'PERU'">
           <b-form-group id="input-group-22" label="Departamento:" label-for="input-22">
               <b-form-select 
-                v-model="legajoForm.departamentoDA" 
-                :options="optionDepartamento" 
+                v-model="form.departamentoDA" 
+                :options="optionDepartamentoDA" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione departamento</option>
@@ -133,11 +125,11 @@
               </div>
           </b-form-group>
         </b-col>
-        <b-col>
+        <b-col v-if="form.paisDA == 'PERU'">
           <b-form-group id="input-group-23" label="Provincia:" label-for="input-23">
               <b-form-select 
-                v-model="legajoForm.provinciaDA" 
-                :options="optionProvincia" 
+                v-model="form.provinciaDA" 
+                :options="optionProvinciaDA" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione provincia</option>
@@ -150,11 +142,11 @@
         </b-col>
       </b-row>
       <b-row>
-        <b-col>
+        <b-col v-if="form.paisDA == 'PERU'">
           <b-form-group id="input-group-24" label="Distrito:" label-for="input-24">
               <b-form-select 
-                v-model="legajoForm.distritoDA" 
-                :options="optionDistrito" 
+                v-model="form_direccion.ubigeo_id" 
+                :options="optionDistritoDA" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione distrito</option>
@@ -169,30 +161,28 @@
           <b-form-group id="input-group-25" label="Dirección:" label-for="input-25">
               <b-form-input
               id="input-25"
-              v-model="legajoForm.direccionDA"
+              v-model="form_direccion.direccion"
               placeholder="Ingrese dirección"
               :formatter="formatter"
               autocomplete="off"
-              :readonly="accion == 'Mostrar'"
               ></b-form-input>
-              <div v-if="$page.props.errors.direccionDA" class="text-danger">
-              {{ $page.props.errors.direccionDA }}
-              </div>
+              <!--<div v-if="$page.props.errors.form_direccion.direccion" class="text-danger">
+              {{ $page.props.errors.form_direccion.direccion }}
+              </div>-->
           </b-form-group>
         </b-col>
         <b-col>
           <b-form-group id="input-group-26" label="Referencia:" label-for="input-26">
               <b-form-input
               id="input-26"
-              v-model="legajoForm.referenciaDA"
+              v-model="form_direccion.referencia"
               placeholder="Ingrese referencia"
               autocomplete="off"
               :formatter="formatter"
-              :readonly="accion == 'Mostrar'"
               ></b-form-input>
-              <div v-if="$page.props.errors.referenciaDA" class="text-danger">
-              {{ $page.props.errors.referenciaDA }}
-              </div>
+              <!--<div v-if="$page.props.errors.form_direccion.referencia" class="text-danger">
+              {{ $page.props.errors.form_direccion.referencia }}
+              </div>-->
           </b-form-group>
         </b-col>
       </b-row>
@@ -205,23 +195,20 @@
         <b-col>
           <b-form-group id="input-group-21" label="País:" label-for="input-21">
               <b-form-select 
-                v-model="legajoForm.paisDNI" 
+                v-model="form.paisDNI" 
                 :options="optionPais" 
                 class="mt-0">
-                <template v-slot:first>
-                  <option :value="null" disabled>Seleccione pais</option>
-                </template>
               </b-form-select>
               <div v-if="$page.props.errors.paisDNI" class="text-danger">
               {{ $page.props.errors.paisDNI }}
               </div>
           </b-form-group>
         </b-col>
-        <b-col>
+        <b-col v-if="form.paisDNI == 'PERU'">
           <b-form-group id="input-group-22" label="Departamento:" label-for="input-22">
               <b-form-select 
-                v-model="legajoForm.departamentoDNI" 
-                :options="optionDepartamento" 
+                v-model="form.departamentoDNI" 
+                :options="optionDepartamentoDNI" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione departamento</option>
@@ -232,11 +219,11 @@
               </div>
           </b-form-group>
         </b-col>
-        <b-col>
+        <b-col v-if="form.paisDNI == 'PERU'">
           <b-form-group id="input-group-23" label="Provincia:" label-for="input-23">
               <b-form-select 
-                v-model="legajoForm.provinciaDNI" 
-                :options="optionProvincia" 
+                v-model="form.provinciaDNI" 
+                :options="optionProvinciaDNI" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione provincia</option>
@@ -249,11 +236,11 @@
         </b-col>
       </b-row>
       <b-row>
-        <b-col>
+        <b-col v-if="form.paisDNI == 'PERU'">
           <b-form-group id="input-group-24" label="Distrito:" label-for="input-24">
               <b-form-select 
-                v-model="legajoForm.distritoDNI" 
-                :options="optionDistrito" 
+                v-model="form_dni.ubigeo_id" 
+                :options="optionDistritoDNI" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione distrito</option>
@@ -268,30 +255,28 @@
           <b-form-group id="input-group-25" label="Dirección:" label-for="input-25">
               <b-form-input
               id="input-25"
-              v-model="legajoForm.direccionDNI"
+              v-model="form_dni.direccion"
               placeholder="Ingrese dirección"
               :formatter="formatter"
               autocomplete="off"
-              :readonly="accion == 'Mostrar'"
               ></b-form-input>
-              <div v-if="$page.props.errors.direccionDNI" class="text-danger">
-              {{ $page.props.errors.direccionDNI }}
-              </div>
+              <!--<div v-if="$page.props.errors.form_dni.direccion" class="text-danger">
+              {{ $page.props.errors.form_dni.direccion }}
+              </div>-->
           </b-form-group>
         </b-col>
         <b-col>
           <b-form-group id="input-group-26" label="Referencia:" label-for="input-26">
               <b-form-input
               id="input-26"
-              v-model="legajoForm.referenciaDNI"
+              v-model="form_dni.referencia"
               placeholder="Ingrese referencia"
               autocomplete="off"
-              :readonly="accion == 'Mostrar'"
               :formatter="formatter"
               ></b-form-input>
-              <div v-if="$page.props.errors.referenciaDNI" class="text-danger">
-              {{ $page.props.errors.referenciaDNI }}
-              </div>
+              <!--<div v-if="$page.props.errors.form_dni.referencia" class="text-danger">
+              {{ $page.props.errors.form_dni.referencia }}
+              </div>-->
           </b-form-group>
         </b-col>
       </b-row>
@@ -317,109 +302,243 @@
 
 export default {
   name: "tabs-ubicaciones",
-
+  props: {
+     persona_id: Number,
+  },
   data() {
     return {
-      legajoForm: {
-        paisN:null,
-        provinciaN:null,
-        departamentoN:null,
-        distritoN:null,
-
-        paisDA:null,
-        provinciaDA:null,
-        departamentoDA:null,
-        distritoDA:null,
-
-        paisDNI:null, 
-        provinciaDNI:null,
-        departamentoDNI:null,
-        distritoDNI:null,
-      },
-      optionPais:[
-        // { value: 'PERÚ', text: 'PERÚ' },
-        // { value: 'CHILE', text: 'CHILE' },
-        // { value: 'COLOMBIA', text: 'COLOMBIA' },
-        // { value: 'BRASIL', text: 'BRASIL' },
-        // { value: 'PARAGUAY', text: 'PARAGUAY' },
-        // { value: 'VENEZUELA', text: 'VENEZUELA' },
-        // { value: 'BOLIVIA', text: 'BOLIVIA' },
-      ],
-      optionDepartamento:[
-        { value: 'AREQUIPA', text: 'AREQUIPA' },
-        { value: 'LIMA', text: 'LIMA' },
-        { value: 'AMAZONAS', text: 'AMAZONAS' },
-        { value: 'ICA', text: 'ICA' },
-        { value: 'LAMBAYEQUE', text: 'LAMBAYEQUE' },
-      ],
-      optionProvincia:[
-        { value: 'AREQUIPA', text: 'AREQUIPA' },
-        { value: 'LA UNIÓN', text: 'LA UNIÓN' },
-        { value: 'CASTILLA', text: 'CASTILLA' },
-        { value: 'APLAO', text: 'APLAO' },
-        { value: 'CAYLLONA', text: 'CAYLLONA' },
-        { value: 'CAMANA', text: 'CAMANA' },
-        { value: 'ISLAY', text: 'ISLAY' },
-      ],
-      optionDistrito: [
-        { value: 'MARIANO MELGAR', text: 'MARIANO MELGAR' },
-        { value: 'ALTO SELVA ALEGRE', text: 'ALTO SELVA ALEGRE' },
-        { value: 'HUNTER', text: 'HUNTER' },
-        { value: 'CONO NORTE', text: 'CONO NORTE' },
-        { value: 'PAUCARPATA', text: 'MARIANO MELGAR' },
-        { value: 'MARIANO MELGAR', text: 'MARIANO MELGAR' },
-      ],
-      tipo_discapacidades: [],
-      //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
-      discapacidadForm:{
-        tipo_discapacidad_id: this.tipo_discapacidad_id,
-        tipo_documento_legajo_id: 3,
+      form_nacimiento: {
+        ubigeo_id: null,
+        direccion: null,
+        referencia: null,
+        tipo: 'N',
         persona_id: this.persona_id,
       },
-      files: {
-        status_doc: null,
-        file_doc: null,
+
+      form_direccion: {
+        ubigeo_id: null,
+        direccion: null,
+        referencia: null,
+        tipo: 'U',
+        persona_id: this.persona_id,
       },
-      tabs: [],
-      tabCounter: 1,
+
+      form_dni: {
+        ubigeo_id: null,
+        direccion: null,
+        referencia: null,
+        tipo: 'D',
+        persona_id: this.persona_id,
+      },
+
+      form: {
+        paisN: "PERU",
+        departamentoN: null,
+        provinciaN: null,
+        distritoN: null,
+
+        paisDA: "PERU",
+        departamentoDA: null,
+        provinciaDA: null,
+        distritoDA: null,
+
+        paisDNI: "PERU",
+        departamentoDNI: null,
+        provinciaDNI: null,
+        distritoDNI: null,
+      },
+
+      optionPais:[],
+
+      optionDepartamentoN:[],
+      optionDepartamentoDA:[],
+      optionDepartamentoDNI:[],
+
+      optionProvinciaN:[],
+      optionProvinciaDA:[],
+      optionProvinciaDNI:[],
+
+      optionDistritoN: [],
+      optionDistritoDA: [],
+      optionDistritoDNI: [],
     };
   },
   created() {
-    // this.buscarUbigTipo();
+    this.loadPaises();
+    this.loadDepartamentos();
+  },
+  watch: {
+    "form.departamentoN" (val) {
+      if (val != null) {
+        this.loadProvinciasN(val);
+        this.form.provinciaN = null;
+        this.form_nacimiento.ubigeo_id = null;
+      }
+    },
+    "form.departamentoDA" (val) {
+      if (val != null) {
+        this.loadProvinciasDA(val);
+        this.form.provinciaDA = null;
+        this.form_direccion.ubigeo_id = null;
+      }
+    },
+    "form.departamentoDNI" (val) {
+      if (val != null) {
+        this.loadProvinciasDNI(val);
+        this.form.provinciaDNI = null;
+        this.form_dni.ubigeo_id = null;
+      }
+    },
+    "form.provinciaN" (val) {
+      if (val != null) {
+        this.loadDistritosN(val);
+        this.form.distritoN = null;
+        this.form_nacimiento.ubigeo_id = null;
+      }
+    },
+    "form.provinciaDA" (val) {
+      if (val != null) {
+        this.loadDistritosDA(val);
+        this.form.distritoDA = null;
+        this.form_direccion.ubigeo_id = null;
+      }
+    },
+    "form.provinciaDNI" (val) {
+      if (val != null) {
+        this.loadDistritosDNI(val);
+        this.form.distritoDNI = null;
+        this.form_dni.ubigeo_id = null;
+      }
+    },
+    "form.paisN" (val) {
+      if (this.form.paisN != "PERU") {
+        var found = this.optionPais.find((element) => element.value == this.form.paisN);
+        this.form_nacimiento.ubigeo_id = found.id;
+      } else {
+        this.form.departamentoN = null;
+        this.form.provinciaN = null;
+        this.form_nacimiento.ubigeo_id = null;
+      }
+    },
+    "form.paisDA" (val) {
+      if (this.form.paisDA != "PERU") {
+        var found = this.optionPais.find((element) => element.value == this.form.paisDA);
+        this.form_direccion.ubigeo_id = found.id;
+      } else {
+        this.form.departamentoDA = null;
+        this.form.provinciaDA = null;
+        this.form_direccion.ubigeo_id = null;
+      }
+    },
+    "form.paisDNI" (val) {
+      if (this.form.paisDNI != "PERU") {
+        var found = this.optionPais.find((element) => element.value == this.form.paisDNI);
+        this.form_dni.ubigeo_id = found.id;
+      } else {
+        this.form.departamentoDNI = null;
+        this.form.provinciaDNI = null;
+        this.form_dni.ubigeo_id = null;
+      }
+    },
   },
   methods: {
-    isNumber (event) {
-      if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
-    },
     formatter (value) {
       return value.toUpperCase();
     },
-    verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.discapacidadForm.status_doc =  true;
+    async loadPaises() {
+      await axios
+        .get(`api/ubigeos/paises`)
+        .then(response => {
+          this.optionPais = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadDepartamentos() {
+      await axios
+        .get(`api/ubigeos/departamentos`)
+        .then(response => {
+          this.optionDepartamentoN = response.data;
+          this.optionDepartamentoDA = response.data;
+          this.optionDepartamentoDNI = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadProvinciasN(departamento_id) {
+      await axios
+        .get(`api/ubigeos/${departamento_id}/provincias`)
+        .then(response => {
+          this.optionProvinciaN = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadProvinciasDA(departamento_id) {
+      await axios
+        .get(`api/ubigeos/${departamento_id}/provincias`)
+        .then(response => {
+          this.optionProvinciaDA = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadProvinciasDNI(departamento_id) {
+      await axios
+        .get(`api/ubigeos/${departamento_id}/provincias`)
+        .then(response => {
+          this.optionProvinciaDNI = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadDistritosN(provincia_id) {
+      await axios
+        .get(`api/ubigeos/${provincia_id}/distritos`)
+        .then(response => {
+          this.optionDistritoN = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadDistritosDA(provincia_id) {
+      await axios
+        .get(`api/ubigeos/${provincia_id}/distritos`)
+        .then(response => {
+          this.optionDistritoDA = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadDistritosDNI(provincia_id) {
+      await axios
+        .get(`api/ubigeos/${provincia_id}/distritos`)
+        .then(response => {
+          this.optionDistritoDNI = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
     },
     registrar(){
-       var self = this;
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
+      let formulario = {
+        form_nacimiento: this.form_nacimiento,
+        form_direccion: this.form_direccion,
+        form_dni: this.form_dni,
       };
-
-      let formData = new FormData();
-      formData.append("documento", this.files.file_doc);
-      const json = JSON.stringify(this.discapacidadForm);
-      formData.append("discapacidadForm", json);
-
       axios
-        .post("escalafon/registrar-discapacidad", formData, config)
-        .then(function (response) {
-          // console.log(response.data);
-          self.show_mensaje(response.data.mensaje, response.data.status);
+        .post("escalafon/registrar-direcciones", formulario)
+        .then(response => {
+          this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
-          self.$forceUpdate();
           console.log("Error: " + error);
         });
     },
@@ -441,18 +560,6 @@ export default {
     },
     limpiar() {
     },
-    // async buscarUbigTipo() {
-    //   let me = this;
-    //   await axios
-    //     .get(`api/ubig_tipos/tipo-ubigeos`)
-    //     .then(function (response) {
-    //       me.optionPais = response.data;
-    //       console.log("me.optionPais:", me.optionPais)
-    //     })
-    //     .catch(function (error) {
-    //       console.log(error);
-    //     });
-    // },
   },
 };
 </script>

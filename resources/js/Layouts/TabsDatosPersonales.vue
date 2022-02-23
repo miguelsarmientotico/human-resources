@@ -88,7 +88,7 @@
                     id="example-datepicker"
                     v-model="legajoForm.fecha_nacimiento"
                     locale="es-ES"
-                    placeholder="Seleccione fecha nacimiento"
+                    placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                   >
                   <template v-slot:first>
@@ -223,6 +223,7 @@ export default {
   data() {
     return {
       persona_id: 1,
+      sgte: false,
       legajoForm: {
         nacionalidad: null,
         estado_civil: null,
@@ -277,6 +278,7 @@ export default {
   },
   mounted(){
     this.$emit('persona_id', this.persona_id);
+    this.$emit('sgte', this.sgte);
   },
   methods: {
     isNumber (event) {
@@ -301,16 +303,16 @@ export default {
       this.discapacidadForm.status_doc =  true;
     },
     registrar() {
-      var self = this;
       axios
         .post(route("escalafon.legajos.store"), this.legajoForm)
         .then(response => {
           this.persona_id = response.data.persona_id;
-          // this.accion = "Mostrar_persona";
-          self.show_mensaje(response.data.mensaje, response.data.status);
+          this.sgte = true;
+          this.accion = "Mostrar_persona";
+          this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
-          self.$forceUpdate();
+          this.$forceUpdate();
           console.log("Error: " + error);
         });
     },

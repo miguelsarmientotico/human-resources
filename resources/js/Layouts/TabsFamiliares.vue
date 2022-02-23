@@ -3,7 +3,9 @@
     <b-card no-body>
       <b-tabs card lazy>
         <b-tab title="Cónyuge">
-          <tabs-familia 
+          <tabs-familia
+            :familia="familiaPareja"
+            :persona_id="persona_id"
             @child-tabIndex="changeTabIndex">
           </tabs-familia>
         </b-tab>
@@ -19,6 +21,8 @@
             </div>
           </div>
           <tabs-familia 
+            :persona_id="persona_id"
+            :familia="familiaHijo"
             @child-tabIndex="changeTabIndex"
           ></tabs-familia>
         </b-tab>
@@ -40,12 +44,21 @@ import TabsFamilia from "./TabsFamilia";
 export default {
   name: "tabs-familiares",
   props: {
+    persona_id: Number,
   },
   components: {
     TabsFamilia,
   },
   data() {
     return {
+      familiaPareja: {
+        name: "cónyuge",
+        id: 1,
+      },
+      familiaHijo: {
+        name: "hijo/a",
+        id: 2,
+      },
       tabs: [],
       tabCounter: 1,
       familia: [],

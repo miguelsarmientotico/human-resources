@@ -15,6 +15,7 @@ use App\Models\InfoDiscapacidad;
 use App\Models\Grado;
 use App\Models\Institucion;
 use App\Models\InfoIdioma;
+use App\Models\InfoDireccion;
 use App\Models\Estudio;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -450,5 +451,57 @@ class PersonalController extends Controller
             );
             
             return $cadena;
+    }
+
+    public function registrarDirecciones(Request $request)
+    {
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'required|max:250',
+            "form_direccion.ubigeo_id" => 'required',
+            "form_direccion.direccion" => 'required|max:250',
+            "form_direccion.referencia" => 'required|max:250',
+            "form_dni.ubigeo_id" => 'required',
+            "form_dni.direccion" => 'required|max:250',
+            "form_dni.referencia" => 'required|max:250',
+        ]);
+
+        try {
+            \DB::beginTransaction();
+
+            $info_direccion_nacimiento = new InfoDireccion;
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
+            $info_direccion_nacimiento->save();
+
+            $info_direccion_actual = new InfoDireccion;
+            $info_direccion_actual->ubigeo_id = $request->form_direccion["ubigeo_id"];
+            $info_direccion_actual->direccion = $request->form_direccion["direccion"];
+            $info_direccion_actual->referencia = $request->form_direccion["referencia"];
+            $info_direccion_actual->tipo = $request->form_direccion["tipo"];
+            $info_direccion_actual->persona_id = $request->form_direccion["persona_id"];
+            $info_direccion_actual->save();
+
+            $info_direccion_dni = new InfoDireccion;
+            $info_direccion_dni->ubigeo_id = $request->form_dni["ubigeo_id"];
+            $info_direccion_dni->direccion = $request->form_dni["direccion"];
+            $info_direccion_dni->referencia = $request->form_dni["referencia"];
+            $info_direccion_dni->tipo = $request->form_dni["tipo"];
+            $info_direccion_dni->persona_id = $request->form_dni["persona_id"];
+            $info_direccion_dni->save();
+
+            \DB::commit();
+            $msg = "Direcciones registradas exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarDirecciones, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar las direcciones.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
     }
 }

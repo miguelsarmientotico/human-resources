@@ -28,7 +28,8 @@
               <i :class="tab.icon" style="color:white;"></i>
               <span style="color:white;">{{ tab.name | capitalize }}</span>
             </inertia-link>
-            <template v-else>
+            <!-- <template v-else> -->
+            <template v-else-if="tab.show">
               <a
                 href="javascript: void(0);"
                 class="has-arrow waves-effect"
@@ -61,7 +62,7 @@
             </template>
           </li>
 
-          <li :class="{ 'mm-active': path == 'dashboard' }">
+          <!-- <li :class="{ 'mm-active': path == 'dashboard' }">
             <inertia-link
               :class="{ active: path == 'dashboard' }"
               :href="route('admin.dashboard')"
@@ -70,7 +71,7 @@
               <i class="uil-home-alt" style="color:white;"></i>
               <span style="color:white;">Dashboard</span>
             </inertia-link>
-          </li>
+          </li> -->
           <!--
           <li
           >
@@ -131,9 +132,11 @@ export default {
           icon: "uil-home-alt",
           children: null,
           path: route("admin.dashboard"), // Si no tiene children debe tener rutas
+          show: this.$permissions.can([{ name: 'Listar Inicio' }]),
         },
         {
           name: "administracion",
+          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
           children: [
             {
               name: "Permisos",
@@ -153,6 +156,7 @@ export default {
         },
         {
           name: "escalafon",
+          show: this.$permissions.can([{ name: 'Listar Escalafon' }]),
           children: [
             {
               name: "Legajos",
@@ -183,6 +187,7 @@ export default {
         },
         {
           name: "configuración",
+          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
           children: [
             {
               name: "Dependencias",
@@ -242,6 +247,7 @@ export default {
         },
         {
           name: "infomacion complementaria",
+          show: this.$permissions.can([{ name: 'Listar InfomacionComplementaria' }]),
           children: [
             {
               name: "Documentos Legajos",
@@ -305,6 +311,7 @@ export default {
         },
         {
           name: "operador",
+          show: this.$permissions.can([{ name: 'Listar Reportes' }]),
           children: [
             {
               name: "Reporte",

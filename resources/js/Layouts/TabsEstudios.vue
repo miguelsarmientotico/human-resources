@@ -4,17 +4,20 @@
     <b-card>
         <h5 style="color: #64001D;">Datos para crear un nuevo estudio.</h5>
             <b-row>
-              <b-col>
-                <b-form-group label-size="sm" id="input-group-19" label="Seleccione Grado:" label-for="input-2">
+              <b-col cols="4">
+                <b-form-group label-size="sm" id="input-group-19" label="Grado Académico:" label-for="input-2">
                   <b-form-select
                     v-model="estudioForm.grado_id"
                     size="sm"
                     :disabled="accion == 'Desactivar'"
                     :options="grados">
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione grado</option>
+                    </template>
                   </b-form-select>
                 </b-form-group>
               </b-col>
-              <b-col>
+              <b-col >
                 <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2">
                   <b-form-input
                     id="input-2"
@@ -27,6 +30,9 @@
                   ></b-form-input>
                 </b-form-group>
               </b-col>
+              
+            </b-row>
+            <b-row>
               <b-col>
                 <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2">
                   <b-form-select
@@ -34,32 +40,43 @@
                     size="sm"
                     :disabled="accion == 'Desactivar'"
                     :options="optionsInstitucion">
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione institución</option>
+                    </template>
                   </b-form-select>
                 </b-form-group>
               </b-col>
-            </b-row>
-            <b-row>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtencion:" label-for="input-2">
+                <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtención:" label-for="input-2">
                   <b-form-datepicker
                     v-model="estudioForm.fecha_obtencion"
                     size="sm"
                     :disabled="accion == 'Desactivar'"
+                    placeholder="Seleccione fecha"
+                    :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     class="mb-2">
                     </b-form-datepicker>
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2">
-                  <b-form-select
+                  <!-- <b-form-select
                     v-model="estudioForm.validado_sunedu"
                     size="sm"
                     :disabled="accion == 'Desactivar'"
                     :options="optionsSINO">
-                  </b-form-select>
+                  </b-form-select> -->
+                  <b-form-radio
+                    v-model="estudioForm.validado_sunedu"
+                    value= true
+                    >Si
+                  </b-form-radio>
+                  <b-form-radio
+                    v-model="estudioForm.validado_sunedu"
+                    value= false
+                    >No
+                  </b-form-radio>
                 </b-form-group>
-              </b-col>
-              <b-col>
               </b-col>
             </b-row>
           <b-row>
@@ -127,12 +144,12 @@ export default {
       grados: [],
       optionsInstitucion: [],
       estudioForm:{
-          grado_id: this.grado_id,
+          grado_id: null,
           tipo_documento_legajo_id: 4,
           descripcion_grado: this.descripcion_grado,
-          institucion_id: this.institucion_id,
+          institucion_id: null,
           fecha_obtencion: this.fecha_obtencion,
-          validado_sunedu: this.validado_sunedu,
+          validado_sunedu: null,
           persona_id: this.persona_id,
       },
       files: {

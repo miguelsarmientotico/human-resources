@@ -99,7 +99,7 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/legajos/{legajo}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
   Route::resource('legajos', PersonalController::class);
 
-  /** MANEJO DE ARCHIVOS */
+  // AGREGANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
   Route::post('/registrar-documento', [PersonalController::class, 'registrarDocumento'])->name('registrar_documento');
   // AGREGANDO IDIOMAS CON ARCHIVOS
   Route::post('/registrar-idioma', [PersonalController::class, 'registrarIdioma'])->name('registrar_idioma');
@@ -107,9 +107,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/registrar-discapacidad', [PersonalController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
   // AGREGANDO ESTUDIO CON ARCHIVOS
   Route::post('/registrar-estudio', [PersonalController::class, 'registrarEstudio'])->name('registrar_estudio');
-
-  /** Crear documento identidades */
-  Route::post('documento_identidadess', [PersonalController::class, 'crearDocumento'])->name('documento_identidadess');
+  // AGREGANDO DIRECCIONES
+  Route::post('/registrar-direcciones', [PersonalController::class, 'registrarDirecciones'])->name('registrar_direcciones');
 
   Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
   Route::resource('cargolaborales', CargoLaboralesController::class);

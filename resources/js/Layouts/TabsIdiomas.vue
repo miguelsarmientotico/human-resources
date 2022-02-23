@@ -5,12 +5,15 @@
         <h5 style="color: #64001D;">Datos para crear un nuevo idioma.</h5>
             <b-row>
             <b-col>
-            <b-form-group id="input-group-23" label="Seleccione Idioma:" label-for="input-23">
+            <b-form-group id="input-group-23" label="Idioma:" label-for="input-23">
                 <b-form-select 
                     v-model="idiomaForm.idioma_id" 
                     :options="tipo_idiomas" 
                     :disabled="accion == 'Desactivar'"
                     class="mt-0">
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione idioma</option>
+                    </template>
                 </b-form-select>
                 </b-form-group>
             </b-col>
@@ -21,6 +24,9 @@
                     :options="optionsNivelIdioma" 
                     :disabled="accion == 'Desactivar'"
                     class="mt-0">
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione</option>
+                    </template>
                 </b-form-select>
                 </b-form-group>
             </b-col>
@@ -31,6 +37,9 @@
                     :options="optionsNivelIdioma" 
                     :disabled="accion == 'Desactivar'"
                     class="mt-0">
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione</option>
+                    </template>
                 </b-form-select>
                 </b-form-group>
             </b-col>

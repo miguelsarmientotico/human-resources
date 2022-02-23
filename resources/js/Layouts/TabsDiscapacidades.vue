@@ -5,11 +5,14 @@
         <h5 style="color: #64001D;">Datos para crear una discapacidad.</h5>
             <b-row>
                 <b-col>
-                <b-form-group id="input-group-23" label="Seleccione Discapacidad:" label-for="input-23">
+                <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23">
                 <b-form-select 
                     v-model="discapacidadForm.tipo_discapacidad_id" 
                     :options="tipo_discapacidades" 
                     class="mt-0">
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione discapacidad</option>
+                    </template>
                 </b-form-select>
                 </b-form-group>
                 </b-col>
@@ -79,7 +82,7 @@ export default {
       tipo_discapacidades: [],
       //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
       discapacidadForm:{
-        tipo_discapacidad_id: this.tipo_discapacidad_id,
+        tipo_discapacidad_id: null,
         tipo_documento_legajo_id: 3,
         persona_id: this.persona_id,
       },
