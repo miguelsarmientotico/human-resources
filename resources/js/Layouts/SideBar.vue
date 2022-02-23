@@ -243,69 +243,62 @@ export default {
         {
           name: "infomacion complementaria",
           children: [
-            {
-              name: "Documentos Legajos",
-              path: route("escalafon.documento_legajos.index"),
-            },
+            //{
+            //name: "Documentos Legajos",
+            //path: route("escalafon.documento_legajos.index"),
+            //},
             {
               name: "Cargos Laborales",
               path: route("escalafon.cargo_laborales.index"),
               },
-            {
-              name: "Personas",
-              path: route("escalafon.personas.index"),
-            },
-            {
-              name: "Reconocimientos",
-              path: route("escalafon.reconocimientos.index"),
-            },
-            {
-              name: "Historiales",
-              path: route("escalafon.historiales.index"),
-            },
-            {
-              name: "Rol Informacion Documento Legajos",
-              path: route("escalafon.rol_informacion_documento_legajos.index"),
-            },
-            {
-              name: "Informacion Rol",
-              path: route("escalafon.informacion_roles.index"),
-            },
-            {
-              name: "Documentos de Identidad",
-              path: route("escalafon.documento_identidades.index"),
-            },
-            {
-              name: "Info de Idiomas",
-              path: route("escalafon.info_idiomas.index"),
-            },
-            {
-              name: "Estudios",
-              path: route("escalafon.estudios.index"),
-            },
+              //{
+              //name: "Personas",
+              //path: route("escalafon.personas.index"),
+              //},
+              //{
+              //name: "Reconocimientos",
+              //path: route("escalafon.reconocimientos.index"),
+              //},
+              //{
+              //name: "Historiales",
+              //path: route("escalafon.historiales.index"),
+              //},
+              //{
+              //name: "Rol Informacion Documento Legajos",
+              //path: route("escalafon.rol_informacion_documento_legajos.index"),
+              //},
+              //{
+              //name: "Informacion Rol",
+              //path: route("escalafon.informacion_roles.index"),
+              //},
+              //{
+              //name: "Documentos de Identidad",
+              //path: route("escalafon.documento_identidades.index"),
+              //},
+              //{
+              //name: "Info de Idiomas",
+              //path: route("escalafon.info_idiomas.index"),
+              //},
+              //{
+              //name: "Estudios",
+              //path: route("escalafon.estudios.index"),
+              //},
             {
               name: "Instituciones",
               path: route("escalafon.instituciones.index"),
             },
-            {
-              name: "Info Discapacidades",
-              path: route("escalafon.info_discapacidades.index"),
-            },
-            {
-              name: "Info Direcciones",
-              path: route("escalafon.info_direcciones.index"),
-            },
-            {
-              name: "Familias",
-              path: route("escalafon.familias.index"),
-            },
-          ],
-          icon: "uil-home-alt",
-
-        },
-        {
-          name: "operador",
-          children: [
+            //{
+            //name: "Info Discapacidades",
+            //path: route("escalafon.info_discapacidades.index"),
+            //},
+            //{
+            //name: "Info Direcciones",
+            //path: route("escalafon.info_direcciones.index"),
+            //},
+            //{
+            //name: "Familias",
+            //path: route("escalafon.familias.index"),
+            //},
             {
               name: "Reporte",
               path: route("reportes.viewgenerales"),
