@@ -159,6 +159,10 @@ export default {
               path: route("escalafon.legajos.index"),
             },
             {
+              name: "Rol del Personal",
+              path: route("escalafon.rol_informacion_documento_legajo.rol_informacion_documento_legajos.index"),
+            },
+            {
               name: "Informes",
               path: "#",
             },
@@ -195,10 +199,6 @@ export default {
             {
               name: "Idiomas",
               path: route("escalafon.idiomas.index"),
-            },
-            {
-              name: "Roles",
-              path: route("escalafon.roles.index"),
             },
             {
               name: "Tipo de Categorias",

@@ -31,6 +31,7 @@ use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\ReconocimientoController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\RolInformacionDocumentoLegajoController;
+use App\Http\Controllers\RolInformacionDocumentoLegajoPersonaController;
 use App\Http\Controllers\TipoDiscapacidadController;
 use App\Http\Controllers\TipoDocumentoArchivoController;
 use App\Http\Controllers\TipoDocumentoController;
@@ -57,7 +58,7 @@ use App\Http\Controllers\ReporteController;
 | routes are loaded by the RouteServiceProvider within a group which
 | contains the "web" middleware group. Now create something great!
 |
-*/
+ */
 
 Route::get('/', function () {
   return redirect('/acceso-admin');
@@ -79,7 +80,7 @@ Route::name('admin.')->prefix('admin')->group(function () {
   Route::post('/usuariosroles/{usuariosroles}/restaurar', [UsuariosRolesController::class, 'restore'])->name('usuariosroles.restore');
   Route::resource('usuariosroles', UsuariosRolesController::class);*/
 
- 
+
 });
 
 
@@ -115,6 +116,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/historiales/{historial}/restaurar', [HistorialesController::class, 'restore'])->name('historiales.restore');
   Route::resource('historiales', HistorialesController::class);
+
+  Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
+  Route::resource('reconocimientos', ReconocimientoController::class);
 
   Route::post('/archivos/{archivo}/restaurar', [ArchivosController::class, 'restore'])->name('archivos.restore');
   Route::resource('archivos', ArchivosController::class);
@@ -155,8 +159,6 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/tipo_discapacidades/{tipo_discapacidade}/restaurar', [TipoDiscapacidadController::class, 'restore'])->name('tipo_discapacidades.restore');
   Route::resource('tipo_discapacidades', TipoDiscapacidadController::class);
 
-  Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
-  Route::resource('reconocimientos', ReconocimientoController::class);
 
   Route::post('/personas/{persona}/restaurar', [PersonaController::class, 'restore'])->name('personas.restore');
   Route::resource('personas', PersonaController::class);
@@ -206,11 +208,21 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/archivos/{archivo}/restaurar', [ArchivoController::class, 'restore'])->name('archivos.restore');
   Route::resource('archivos', ArchivoController::class);
 
-  Route::post('/informacion_roles/{informacion_rol}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
-  Route::resource('informacion_roles', InformacionRolController::class);
 
-  Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [InformacionRolController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
-  Route::resource('rol_informacion_documento_legajos', InformacionRolController::class);
+
+  Route::name('rol_informacion_documento_legajo.')->prefix('rol_informacion_documento_legajo')->group(function () {
+    Route::post('/ridl_personas/{ridl_persona}/restaurar', [RolInformacionDocumentoLegajoPersonaController::class, 'restore'])->name('ridl_personas.restore');
+    Route::resource('ridl_personas', RolInformacionDocumentoLegajoPersonaController::class);
+
+    Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
+    Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
+
+    Route::post('/informacion_roles/{informacion_rol}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
+    Route::resource('informacion_roles', InformacionRolController::class);
+
+    Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
+    Route::resource('reconocimientos', ReconocimientoController::class);
+  });
 
   Route::post('/permissions/{permission}/restaurar', [PermissionController::class, 'restore'])->name('permissions.restore');
   Route::resource('permissions', PermissionController::class);

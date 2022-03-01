@@ -1,18 +1,10 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
-        <inertia-link
-          class="btn btn-success float-right"
-          :href="route('escalafon.legajos.create')"
-        >
-          Nuevo
-        </inertia-link>
-      </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
           {{ $page.props.successMessage }}</b-alert
-        >
+      >
         <b-alert show variant="danger" v-if="$page.props.errorMessage">
           {{ $page.props.errorMessage }}
         </b-alert>
@@ -79,10 +71,17 @@
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
           <template v-slot:cell(condicion)="row">
-              <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
-              <b-badge v-else variant="secondary">Inactivo</b-badge>
+            <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+            <b-badge v-else variant="secondary">Inactivo</b-badge>
           </template>
           <template v-slot:cell(acciones)="row">
+            <inertia-link
+              v-if="!row.item.deleted_at"
+              class="btn btn-primary btn-sm"
+              :href="route('escalafon.rol_informacion_documento_legajo.ridl_personas.show', row.item.id)"
+            >
+              Asignar Rol
+            </inertia-link>
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
@@ -109,7 +108,7 @@
               <b-icon icon="check"></b-icon>
             </b-button>
           </template>
-         </b-table>
+        </b-table>
         <b-row>
           <b-col offset-md="8" md="4" class="my-1">
             <b-pagination
@@ -144,80 +143,20 @@ export default {
           class: "text-center",
         },
         {
-          key: "codigo",
-          label: "CODIGO",
+          key: "apellido_paterno",
+          label: "APELLIDO PATERNO",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
+          key: "apellido_materno",
+          label: "APELLIDO MATERNO",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "sexo",
-          label: "SEXO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_personal",
-          label: "CORREO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
+          key: "nombres",
+          label: "NOMBRES",
           class: "text-center",
           sortable: true,
         },

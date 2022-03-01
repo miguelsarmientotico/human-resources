@@ -4,6 +4,12 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\RolInformacionDocumentoLegajo;
+use App\Models\Persona;
+use App\Models\CargoLaboral;
+use App\Models\TipoCategoria;
+use App\Models\TipoReconocimiento;
+use App\Models\Historial;
+use App\Models\Reconocimiento;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,11 +19,13 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Listar');
+      return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Personas/Listar');
     }
 
-    $query = RolInformacionDocumentoLegajo::where('rol_id', 'like', '%' . $request->filter . '%')
+    $query = Persona::where('apellido_paterno', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
+    //$query = RolInformacionDocumentoLegajo::where('rol_id', 'like', '%' . $request->filter . '%')
+      //->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
 
@@ -33,13 +41,25 @@ class RolInformacionDocumentoLegajoController extends Controller
   }  
 
   public function show(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrar', compact('rol_informacion_documento_legajo'));
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Personas/NuevoMostrar', compact('rol_informacion_documento_legajo'));
   }
 
   public function create()
   {
+
+    $cargo_laborales = CargoLaboral::select('id', 'nombre')->get();
+    $tipo_categorias = TipoCategoria::select('id', 'descripcion')->get();
+    $reconocimientos = Reconocimiento::select('id', 'tipo_reconocimiento_id', 'tiempo_efectivo')->get();
+    $historiales = Historial::select('id', 'tipo_periodo_id')->get();
     $rol_informacion_documento_legajo = null;
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrar', compact('rol_informacion_documento_legajo'));
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Personas/NuevoMostrar', 
+      compact(
+        'rol_informacion_documento_legajo',
+        'cargo_laborales',
+        'tipo_categorias',
+        'historiales',
+        'reconocimientos',
+      ));
   }
 
   public function store(Request $request)
