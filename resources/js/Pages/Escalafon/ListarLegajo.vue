@@ -117,7 +117,7 @@
             </b-button>
           </template>
           <template v-slot:row-details="row">
-              <data_form_legajo :consulta="row.item"></data_form_legajo>
+              <data_form_legajo :persona_id="row.item.id"></data_form_legajo>
           </template>
          </b-table>
         <b-row>

@@ -8,9 +8,9 @@
             <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19">
                 <b-form-select 
                   v-model="documentoForm.tipo_documento_id" 
-                  :options="tipo_documentos" 
+                  :options="tipo_documentos"
+                  :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
                   class="mt-0"
-                  :disabled="accion == 'Desactivar'"
                   >
                   <template v-slot:first>
                     <option :value="null" disabled>Seleccione tipo documento</option>
@@ -22,14 +22,14 @@
             </b-form-group>
           </b-col>
           <b-col>
-            <b-form-group id="input-group-8" label="Número documento:" label-for="input-8">
+            <b-form-group   id="input-group-8" label="Número Documento:" label-for="input-8">
                 <b-form-input
                 id="input-8"
                 v-model="documentoForm.numero_documento"
                 placeholder="Ingrese número de documento"
                 autocomplete="off"
                 :formatter="formatter"
-                :disabled="accion == 'Desactivar'"
+                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
                 ></b-form-input>
                 <div v-if="$page.props.errors.numero_documento" class="text-danger">
                 {{ $page.props.errors.numero_documento }}
@@ -41,7 +41,7 @@
               <b-form-datepicker
                 v-model="documentoForm.fecha_vencimiento"
                 size="sm"
-                :disabled="accion == 'Desactivar'"
+                :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
                 placeholder="Seleccione fecha"
                 :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                 class="mb-2">
@@ -50,6 +50,98 @@
           </b-col>
         </b-row>
         <b-row>
+          <b-col v-if="documentoForm.tipo_documento_id == '5'">
+            <b-form-group id="input-group-8" label="Categoría Licencia:" label-for="input-8">
+                <b-form-input
+                id="input-8"
+                v-model="documentoForm.categoria_licencia"
+                placeholder="Ingrese categoría de licencia"
+                autocomplete="off"
+                :formatter="formatter"
+                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.categoria_licencia" class="text-danger">
+                {{ $page.props.errors.categoria_licencia }}
+                </div>
+            </b-form-group>
+          </b-col>
+          <b-col>
+          </b-col>
+          <b-col>
+          </b-col>
+        </b-row>
+  <!-- SI ES MILITAR -->
+        <b-row>
+          <b-col v-if="documentoForm.tipo_documento_id == '4'">
+            <b-form-group id="input-group-11" label="Realizó Servicio Militar:" label-for="input-11">
+                    <b-form-radio
+                      v-model="documentoForm.servicio_militar"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                      value=true
+                      >Si
+                    </b-form-radio>
+                    <b-form-radio
+                      v-model="documentoForm.servicio_militar"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                      value=false
+                      >No
+                    </b-form-radio>
+                    <div v-if="$page.props.errors.servicio_militar" class="text-danger">
+                    {{ $page.props.errors.servicio_militar }}
+                    </div>
+                </b-form-group>
+          </b-col>
+          <b-col v-if="documentoForm.servicio_militar == 'true' && documentoForm.tipo_documento_id == '4'">
+            <b-form-group id="input-group-8" label="Arma Militar:" label-for="input-8">
+                <b-form-input
+                id="input-8"
+                v-model="documentoForm.arma_militar"
+                placeholder="Ingrese arma a la que pertenece."
+                autocomplete="off"
+                :formatter="formatter"
+                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.arma_militar" class="text-danger">
+                {{ $page.props.errors.arma_militar }}
+                </div>
+            </b-form-group>
+          </b-col>
+          
+        </b-row>
+        <b-row>
+          <b-col v-if="documentoForm.servicio_militar == 'true' && documentoForm.tipo_documento_id == '4'">
+            <b-form-group id="input-group-8" label="Clase Militar:" label-for="input-8">
+                <b-form-input
+                id="input-8"
+                v-model="documentoForm.clase_militar"
+                placeholder="Ingrese clase a la que pertenece."
+                autocomplete="off"
+                :formatter="formatter"
+                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.clase_militar" class="text-danger">
+                {{ $page.props.errors.clase_militar }}
+                </div>
+            </b-form-group>
+          </b-col>
+          <b-col v-if="documentoForm.servicio_militar == 'true' && documentoForm.tipo_documento_id == '4'">
+            <b-form-group id="input-group-8" label="Grado Militar:" label-for="input-8">
+                <b-form-input
+                id="input-8"
+                v-model="documentoForm.grado_militar"
+                placeholder="Ingrese Grado militar a la que pertenece"
+                autocomplete="off"
+                :formatter="formatter"
+                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.grado_militar" class="text-danger">
+                {{ $page.props.errors.grado_militar }}
+                </div>
+            </b-form-group>
+          </b-col>
+        </b-row>
+
+        <b-row>
           <b-card-body class="text-center tw-justify-items-center">
             <div
                 class="border border-secondary rounded text-secondary p-3"
@@ -57,19 +149,20 @@
               >
                 <div class="w-8 border-r px-1">
                   <div class="container">
-                    <div class="m-2" v-if="documentoForm.status_doc == null || documentoForm.status_doc == false">
+                    <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
                       Ningún archivo seleccionado
                     </div>
                     <div v-else class="m-2">
                       <b>Archivo cargado:</b> {{ files.file_doc.name }}
                     </div>
                     <div
-                        style="background-color: #113b66; width: 300px"
                         class="text-center text-light rounded container"
+                        :style="accion == 'Crear' || accion == 'Editar' ? 
+                        'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
                       >
                         <label>
                           <span
-                            v-if="documentoForm.status_doc == null || documentoForm.status_doc == false"
+                            v-if="files.status_doc == null || files.status_doc == false"
                             >Click para subir archivo
                           </span>
                           <span v-else>Click para cambiar archivo</span>
@@ -77,7 +170,7 @@
                             @change="verNombreArchivo($event)"
                             type="file"
                             class="sr-only"
-                            :disabled="accion == 'Desactivar'"
+                            :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
                           />
                         </label>
                       </div>
@@ -88,9 +181,18 @@
         </b-row>
         <b-row>
           <b-col class="text-center">
-            <b-button variant="danger" @click="limpiar">Limpiar</b-button>
-            <b-button @click="registrar" variant="success">
+            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+            <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
               Registrar
+            </b-button>
+            <b-button
+              v-if="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+              @click="accion = 'Editar'"
+              variant="warning"
+              >Editar</b-button
+            >
+            <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+              Actualizar
             </b-button>
           </b-col>
         </b-row>
@@ -109,21 +211,19 @@ export default {
   },
   data() {
     return {
-      accion: "Habilitar",
+      accion: "",
       tipo_documentos: [],
       documentoForm: {
         tipo_documento_id: null,
-        // tipo_documento_id: 1,
-        // tipo_documento_id: this.tipo_documentos,
         numero_documento: null,
-        servicio_militar: null,
+        fecha_vencimiento: null,
+        servicio_militar: false,
         arma_militar: null,
         clase_militar: null,
         grado_militar: null,
+        categoria_licencia: null,
         persona_id: this.persona_id,
-        fecha_vencimiento: null,
         es_principal: this.principal,
-        status_doc: null,
         tipo_documento_legajo_id: 1,
       },
       files: {
@@ -134,6 +234,7 @@ export default {
   },
   created() {
     this.buscarDocuTipo();
+    this.accion = "Crear";
   },
   methods: {
     formatter (value) {
@@ -145,7 +246,7 @@ export default {
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
-      this.documentoForm.status_doc =  true;
+      this.files.status_doc =  true;
     },
     registrar(){
        var self = this;
@@ -163,13 +264,13 @@ export default {
       axios
         .post("escalafon/registrar-documento", formData, config)
         .then(function (response) {
+          self.accion = "Mostrar_documento";
           self.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
           self.$forceUpdate();
           console.log("Error: " + error);
         });
-      // this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
@@ -191,11 +292,16 @@ export default {
       // this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     },
     limpiar() {
-      // this.$inertia.get(route("escalafon.legajos.index"));
         this.documentoForm.tipo_documento_id = null;
-        this.documentoForm.numero_documento = '';
+        this.documentoForm.numero_documento = null;
         this.documentoForm.fecha_vencimiento = null;
-        this.documentoForm.status_doc = null;
+        this.documentoForm.servicio_militar = false;
+        this.documentoForm.arma_militar = null;
+        this.documentoForm.clase_militar = null;
+        this.documentoForm.grado_militar = null;
+        this.documentoForm.categoria_licencia = null;
+        this.files.status_doc = null;
+        this.files.file_doc = null;
     },
     async buscarDocuTipo() {
       await axios

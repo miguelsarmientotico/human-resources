@@ -16,7 +16,8 @@ class InfoDireccion extends Model
         'ubigeo_id',
         'direccion',
         'referencia',
-        'tipo'
+        'tipo',
+        'persona_id'
     ];
 
     public function ubigeo(){

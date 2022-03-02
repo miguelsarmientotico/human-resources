@@ -8,8 +8,8 @@
             <b-form-group id="input-group-23" label="Idioma:" label-for="input-23">
                 <b-form-select 
                     v-model="idiomaForm.idioma_id" 
-                    :options="tipo_idiomas" 
-                    :disabled="accion == 'Desactivar'"
+                    :options="tipo_idiomas"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
                     class="mt-0">
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione idioma</option>
@@ -22,7 +22,7 @@
                 <b-form-select 
                     v-model="idiomaForm.nivel_conversacion" 
                     :options="optionsNivelIdioma" 
-                    :disabled="accion == 'Desactivar'"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
                     class="mt-0">
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione</option>
@@ -35,7 +35,7 @@
                 <b-form-select 
                     v-model="idiomaForm.nivel_escritura" 
                     :options="optionsNivelIdioma" 
-                    :disabled="accion == 'Desactivar'"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
                     class="mt-0">
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione</option>
@@ -52,19 +52,20 @@
                 >
                   <div class="w-8 border-r px-1">
                     <div class="container">
-                      <div class="m-2" v-if="idiomaForm.status_doc == null || idiomaForm.status_doc == false">
+                      <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
                         Ningún archivo seleccionado
                       </div>
                       <div v-else class="m-2">
                         <b>Archivo cargado:</b> {{ files.file_doc.name }}
                       </div>
                       <div
-                          style="background-color: #113b66; width: 300px"
                           class="text-center text-light rounded container"
+                          :style="accion == 'Crear' || accion == 'Editar' ? 
+                          'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
                         >
                           <label>
                             <span
-                              v-if="idiomaForm.status_doc == null || idiomaForm.status_doc == false"
+                              v-if="files.status_doc == null || files.status_doc == false"
                               >Click para subir archivo
                             </span>
                             <span v-else>Click para cambiar archivo</span>
@@ -72,7 +73,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
-                              :disabled="accion == 'Desactivar'"
+                              :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
                             />
                           </label>
                         </div>
@@ -83,9 +84,18 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button @click="registrar" variant="success">
+              <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
                 Registrar
+              </b-button>
+              <b-button
+                v-if="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
+                @click="accion = 'Editar'"
+                variant="warning"
+                >Editar</b-button
+              >
+              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                Actualizar
               </b-button>
             </b-col>
           </b-row>
@@ -104,16 +114,16 @@ export default {
   },
   data() {
     return {
-      accion: "Habilitar",
-      //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
+      accion: "",
       tipo_idiomas: [],
       idiomaForm:{
           idioma_id: null,
-          tipo_documento_legajo_id: 2,
-          es_principal: this.principal,
           nivel_conversacion: null,
           nivel_escritura: null,
+
+          tipo_documento_legajo_id: 2,
           persona_id: this.persona_id,
+          es_principal: this.principal,
       },
 
       files: {
@@ -129,12 +139,13 @@ export default {
   },
   created() {
     this.buscarIdioTipo();
+    this.accion = "Crear";
   },
   methods: {
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
-      this.idiomaForm.status_doc =  true;
+      this.files.status_doc =  true;
     },
     registrar(){
        var self = this;
@@ -152,13 +163,13 @@ export default {
       axios
         .post("escalafon/registrar-idioma", formData, config)
         .then(function (response) {
+          self.accion = "Mostrar_idioma";
           self.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
           self.$forceUpdate();
           console.log("Error: " + error);
         });
-      // this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
@@ -180,7 +191,8 @@ export default {
       this.idiomaForm.idioma_id = null;
       this.idiomaForm.nivel_conversacion = null;
       this.idiomaForm.nivel_escritura = null;
-      this.idiomaForm.status_doc = null;
+      this.files.status_doc = null;
+      this.files.file_doc = null;
     },
     async buscarIdioTipo() {
       let me = this;
@@ -188,7 +200,6 @@ export default {
         .get(`api/idio_tipos/tipo-idiomas`)
         .then(function (response) {
           me.tipo_idiomas = response.data;
-          console.log("me.tipo_idiomas:", me.tipo_idiomas)
         })
         .catch(function (error) {
           console.log(error);

@@ -11,6 +11,7 @@
                     v-model="legajoForm.nombres"
                     placeholder="Ingrese nombre"
                     autocomplete="off"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     :formatter="formatter"
                     ></b-form-input>
                     <div v-if="$page.props.errors.nombres" class="text-danger">
@@ -24,6 +25,7 @@
                     id="input-8"
                     v-model="legajoForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     :formatter="formatter"
                     autocomplete="off"
                     ></b-form-input>
@@ -41,6 +43,7 @@
                     v-model="legajoForm.apellido_materno"
                     :formatter="formatter"
                     placeholder="Ingrese apellido materno"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     autocomplete="off"
                     ></b-form-input>
                     <div v-if="$page.props.errors.apellido_materno" class="text-danger">
@@ -52,7 +55,8 @@
                 <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10">
                     <b-form-select 
                       v-model="legajoForm.nacionalidad" 
-                      :options="optionPais" 
+                      :options="optionPais"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       class="mt-0">
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione país</option>
@@ -69,11 +73,13 @@
                 <b-form-group id="input-group-11" label="Sexo:" label-for="input-11">
                     <b-form-radio
                       v-model="legajoForm.sexo"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       value="M"
                       >Masculino
                     </b-form-radio>
                     <b-form-radio
                       v-model="legajoForm.sexo"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       value="F"
                       >Femenino
                     </b-form-radio>
@@ -87,6 +93,7 @@
                   <b-form-datepicker
                     id="example-datepicker"
                     v-model="legajoForm.fecha_nacimiento"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     locale="es-ES"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
@@ -104,7 +111,8 @@
               <b-col>
                 <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17">
                     <b-form-select 
-                      v-model="legajoForm.estado_civil" 
+                      v-model="legajoForm.estado_civil"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       :options="optionEstadoCivil" 
                       class="mt-0">
                       <template v-slot:first>
@@ -120,7 +128,8 @@
               <b-col>
                 <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18">
                     <b-form-select 
-                      v-model="legajoForm.grupo_sanguineo" 
+                      v-model="legajoForm.grupo_sanguineo"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       :options="optionGrupoSanguineo" 
                       class="mt-0">
                       <template v-slot:first>
@@ -140,6 +149,7 @@
                     <b-form-input
                     id="input-13"
                     v-model="legajoForm.correo_institucional"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     placeholder="Ingrese correo insitucional"
                     autocomplete="off"
                     ></b-form-input>
@@ -153,6 +163,7 @@
                     <b-form-input
                     id="input-14"
                     v-model="legajoForm.correo_principal"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     placeholder="Ingrese correo personal"
                     autocomplete="off"
                     ></b-form-input>
@@ -169,6 +180,7 @@
                     id="input-16"
                     v-model="legajoForm.celular"
                     placeholder="Ingrese numero celular"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
@@ -184,6 +196,7 @@
                     id="input-15"
                     v-model="legajoForm.telefono"
                     placeholder="Ingrese numero de telefóno"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
@@ -196,17 +209,17 @@
             </b-row>
             <b-row class="text-center">
               <b-col>
-                <b-button variant="danger"  @click="limpiar">Limpiar</b-button>
+                <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
                 <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
                   Registrar
                 </b-button>
                 <b-button
-                  v-else-if="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                  v-if="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                   @click="accion = 'Editar'"
                   variant="warning"
                   >Editar</b-button
                 >
-                <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
                   Actualizar
                 </b-button>
               </b-col>
@@ -223,13 +236,21 @@ export default {
   data() {
     return {
       persona_id: 1,
+      accion: "",
       sgte: false,
       legajoForm: {
+        nombres: null,
+        apellido_paterno: null,
+        apellido_materno: null,
         nacionalidad: null,
-        estado_civil: null,
-        grupo_sanguineo: null,
         sexo: null,
         fecha_nacimiento: null,
+        correo_institucional: null,
+        correo_principal: null,
+        telefono: null,
+        celular: null,
+        estado_civil: null,
+        grupo_sanguineo: null,
       },
       optionPais: [],
       optionEstadoCivil: [
@@ -334,6 +355,18 @@ export default {
       this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
     },
     limpiar() {
+      this.legajoForm.nombres = null;
+      this.legajoForm.apellido_paterno = null;
+      this.legajoForm.apellido_materno = null;
+      this.legajoForm.nacionalidad = null;
+      this.legajoForm.sexo = null;
+      this.legajoForm.fecha_nacimiento = null;
+      this.legajoForm.correo_institucional = null;
+      this.legajoForm.correo_principal = null;
+      this.legajoForm.telefono = null;
+      this.legajoForm.celular = null;
+      this.legajoForm.estado_civil = null;
+      this.legajoForm.grupo_sanguineo = null;
     },
   },
 };

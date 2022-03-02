@@ -9,7 +9,7 @@
                   <b-form-select
                     v-model="estudioForm.grado_id"
                     size="sm"
-                    :disabled="accion == 'Desactivar'"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     :options="grados">
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione grado</option>
@@ -26,7 +26,7 @@
                     placeholder="Ingrese descripcion del grado"
                     :formatter="formatter"
                     autocomplete="off"
-                    :disabled="accion == 'Desactivar'"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                   ></b-form-input>
                 </b-form-group>
               </b-col>
@@ -34,11 +34,27 @@
             </b-row>
             <b-row>
               <b-col>
+                <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2">
+                  <b-form-radio
+                    v-model="estudioForm.validado_sunedu"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                    value= true
+                    >Si
+                  </b-form-radio>
+                  <b-form-radio
+                    v-model="estudioForm.validado_sunedu"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                    value= false
+                    >No
+                  </b-form-radio>
+                </b-form-group>
+              </b-col>
+              <b-col>
                 <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2">
                   <b-form-select
                     v-model="estudioForm.institucion_id"
                     size="sm"
-                    :disabled="accion == 'Desactivar'"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     :options="optionsInstitucion">
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione institución</option>
@@ -51,31 +67,11 @@
                   <b-form-datepicker
                     v-model="estudioForm.fecha_obtencion"
                     size="sm"
-                    :disabled="accion == 'Desactivar'"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     class="mb-2">
                     </b-form-datepicker>
-                </b-form-group>
-              </b-col>
-              <b-col>
-                <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2">
-                  <!-- <b-form-select
-                    v-model="estudioForm.validado_sunedu"
-                    size="sm"
-                    :disabled="accion == 'Desactivar'"
-                    :options="optionsSINO">
-                  </b-form-select> -->
-                  <b-form-radio
-                    v-model="estudioForm.validado_sunedu"
-                    value= true
-                    >Si
-                  </b-form-radio>
-                  <b-form-radio
-                    v-model="estudioForm.validado_sunedu"
-                    value= false
-                    >No
-                  </b-form-radio>
                 </b-form-group>
               </b-col>
             </b-row>
@@ -87,19 +83,20 @@
                 >
                   <div class="w-8 border-r px-1">
                     <div class="container">
-                      <div class="m-2" v-if="estudioForm.status_doc == null || estudioForm.status_doc == false">
+                      <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
                         Ningún archivo seleccionado
                       </div>
                       <div v-else class="m-2">
                         <b>Archivo cargado:</b> {{ files.file_doc.name }}
                       </div>
                       <div
-                          style="background-color: #113b66; width: 300px"
                           class="text-center text-light rounded container"
+                          :style="accion == 'Crear' || accion == 'Editar' ? 
+                          'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
                         >
                           <label>
                             <span
-                              v-if="estudioForm.status_doc == null || estudioForm.status_doc == false"
+                              v-if="files.status_doc == null || files.status_doc == false"
                               >Click para subir archivo
                             </span>
                             <span v-else>Click para cambiar archivo</span>
@@ -107,7 +104,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
-                              :disabled="accion == 'Desactivar'"
+                              :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                             />
                           </label>
                         </div>
@@ -118,9 +115,18 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button @click="registrar" variant="success">
+              <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
                 Registrar
+              </b-button>
+              <b-button
+                v-if="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                @click="accion = 'Editar'"
+                variant="warning"
+                >Editar</b-button
+              >
+              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                Actualizar
               </b-button>
             </b-col>
           </b-row>
@@ -138,18 +144,18 @@ export default {
   },
   data() {
     return {
-      accion: "Habilitar",
+      accion: "",
       tabs: [],
       tabCounter: 1,
       grados: [],
       optionsInstitucion: [],
       estudioForm:{
           grado_id: null,
-          tipo_documento_legajo_id: 4,
-          descripcion_grado: this.descripcion_grado,
+          descripcion_grado: null,
           institucion_id: null,
           fecha_obtencion: this.fecha_obtencion,
           validado_sunedu: null,
+          tipo_documento_legajo_id: 4,
           persona_id: this.persona_id,
       },
       files: {
@@ -185,6 +191,7 @@ export default {
   created() {
     this.buscarIdioTipo();
     this.buscarInstTipo();
+    this.accion = "Crear";
   },
   methods: {
     isNumber (event) {
@@ -196,7 +203,7 @@ export default {
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
-      this.estudioForm.status_doc =  true;
+      this.files.status_doc =  true;
     },
     registrar(){
        var self = this;
@@ -214,7 +221,7 @@ export default {
       axios
         .post("escalafon/registrar-estudio", formData, config)
         .then(function (response) {
-          // console.log(response.data);
+          self.accion = "Mostrar_estudio";
           self.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
@@ -241,11 +248,12 @@ export default {
     },
     limpiar() {
         this.estudioForm.grado_id = null;
-        this.estudioForm.descripcion_grado = '';
+        this.estudioForm.descripcion_grado = null;
         this.estudioForm.institucion_id = null;
         this.estudioForm.fecha_obtencion = null;
         this.estudioForm.validado_sunedu = null;
-        this.estudioForm.status_doc = null;
+        this.files.status_doc = null;
+        this.files.file_doc = null;
     },
     async buscarIdioTipo() {
       let me = this;
@@ -253,7 +261,6 @@ export default {
         .get(`api/grad_tipos/tipo-grados`)
         .then(function (response) {
           me.grados = response.data;
-          console.log("me.grados:", me.grados)
         })
         .catch(function (error) {
           console.log(error);
@@ -265,7 +272,6 @@ export default {
         .get(`api/inst_tipos/tipo-instituciones`)
         .then(function (response) {
           me.optionsInstitucion = response.data;
-          console.log("me.optionsInstitucion:", me.optionsInstitucion)
         })
         .catch(function (error) {
           console.log(error);

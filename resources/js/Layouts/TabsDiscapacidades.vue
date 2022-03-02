@@ -8,7 +8,8 @@
                 <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23">
                 <b-form-select 
                     v-model="discapacidadForm.tipo_discapacidad_id" 
-                    :options="tipo_discapacidades" 
+                    :options="tipo_discapacidades"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
                     class="mt-0">
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione discapacidad</option>
@@ -29,19 +30,20 @@
                 >
                   <div class="w-8 border-r px-1">
                     <div class="container">
-                      <div class="m-2" v-if="discapacidadForm.status_doc == null || discapacidadForm.status_doc == false">
+                      <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
                         Ningún archivo seleccionado
                       </div>
                       <div v-else class="m-2">
                         <b>Archivo cargado:</b> {{ files.file_doc.name }}
                       </div>
                       <div
-                          style="background-color: #113b66; width: 300px"
                           class="text-center text-light rounded container"
+                          :style="accion == 'Crear' || accion == 'Editar' ? 
+                          'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
                         >
                           <label>
                             <span
-                              v-if="discapacidadForm.status_doc == null || discapacidadForm.status_doc == false"
+                              v-if="files.status_doc == null || files.status_doc == false"
                               >Click para subir archivo
                             </span>
                             <span v-else>Click para cambiar archivo</span>
@@ -49,6 +51,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
+                              :disabled="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
                             />
                           </label>
                         </div>
@@ -59,7 +62,7 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button variant="danger">Limpiar</b-button>
+              <b-button variant="danger" @click="limpiar">Limpiar</b-button>
               <b-button @click="registrar" variant="success">
                 Registrar
               </b-button>
@@ -79,8 +82,8 @@ export default {
   },
   data() {
     return {
+      accion: "",
       tipo_discapacidades: [],
-      //PARA ENVIAR A LOS DATOS DE LA TABLA INFO_IDIOMAS
       discapacidadForm:{
         tipo_discapacidad_id: null,
         tipo_documento_legajo_id: 3,
@@ -96,12 +99,13 @@ export default {
   },
   created() {
     this.buscarIdioTipo();
+    this.accion = "Crear";
   },
   methods: {
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
-      this.discapacidadForm.status_doc =  true;
+      this.files.status_doc =  true;
     },
     registrar(){
        var self = this;
@@ -119,7 +123,7 @@ export default {
       axios
         .post("escalafon/registrar-discapacidad", formData, config)
         .then(function (response) {
-          // console.log(response.data);
+          self.accion = "Mostrar_discapacidad";
           self.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
@@ -144,6 +148,9 @@ export default {
     actualizar() {
     },
     limpiar() {
+      this.discapacidadForm.tipo_discapacidad_id = null;
+      this.files.status_doc = null;
+      this.files.file_doc = null;
     },
     async buscarIdioTipo() {
       let me = this;
@@ -151,7 +158,6 @@ export default {
         .get(`api/disc_tipos/tipo-discapacidades`)
         .then(function (response) {
           me.tipo_discapacidades = response.data;
-          console.log("me.tipo_discapacidades:", me.tipo_discapacidades)
         })
         .catch(function (error) {
           console.log(error);

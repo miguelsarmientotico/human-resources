@@ -10,7 +10,7 @@
                 <b-form-group id="input-group-7" label="Nombres:" label-for="input-7">
                     <b-form-input
                     id="input-7"
-                    v-model="legajoForm.nombres"
+                    v-model="familiarForm.nombres"
                     placeholder="Ingrese nombre"
                     autocomplete="off"
                     :formatter="formatter"
@@ -24,7 +24,7 @@
                 <b-form-group id="input-group-8" label="Apellido Paterno:" label-for="input-8">
                     <b-form-input
                     id="input-8"
-                    v-model="legajoForm.apellido_paterno"
+                    v-model="familiarForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
                     :formatter="formatter"
                     autocomplete="off"
@@ -40,7 +40,7 @@
                 <b-form-group id="input-group-9" label="Apellido Materno:" label-for="input-9">
                     <b-form-input
                     id="input-9"
-                    v-model="legajoForm.apellido_materno"
+                    v-model="familiarForm.apellido_materno"
                     :formatter="formatter"
                     placeholder="Ingrese apellido materno"
                     autocomplete="off"
@@ -53,7 +53,7 @@
               <b-col>
                 <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10">
                     <b-form-select 
-                      v-model="legajoForm.nacionalidad" 
+                      v-model="familiarForm.nacionalidad" 
                       :options="optionPais" 
                       class="mt-0">
                       <template v-slot:first>
@@ -70,12 +70,12 @@
               <b-col>
                 <b-form-group id="input-group-11" label="Sexo:" label-for="input-11">
                     <b-form-radio
-                      v-model="legajoForm.sexo"
+                      v-model="familiarForm.sexo"
                       value="M"
                       >Masculino
                     </b-form-radio>
                     <b-form-radio
-                      v-model="legajoForm.sexo"
+                      v-model="familiarForm.sexo"
                       value="F"
                       >Femenino
                     </b-form-radio>
@@ -88,7 +88,7 @@
                 <b-form-group id="input-group-14" label="Fecha nacimiento:" label-for="input-2">
                   <b-form-datepicker
                     id="example-datepicker"
-                    v-model="legajoForm.fecha_nacimiento"
+                    v-model="familiarForm.fecha_nacimiento"
                     locale="es-ES"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
@@ -106,7 +106,7 @@
               <b-col>
                 <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17">
                     <b-form-select 
-                      v-model="legajoForm.estado_civil" 
+                      v-model="familiarForm.estado_civil" 
                       :options="optionEstadoCivil" 
                       class="mt-0">
                       <template v-slot:first>
@@ -120,41 +120,10 @@
                 
               </b-col>
               <b-col>
-                <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18">
-                    <b-form-select 
-                      v-model="legajoForm.grupo_sanguineo" 
-                      :options="optionGrupoSanguineo" 
-                      class="mt-0">
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione grupo sanguineo</option>
-                      </template>
-                    </b-form-select>
-                    <div v-if="$page.props.errors.grupo_sanguineo" class="text-danger">
-                    {{ $page.props.errors.grupo_sanguineo }}
-                    </div>
-                </b-form-group>
-              </b-col>
-              
-            </b-row>
-            <b-row>
-              <b-col>
-                <b-form-group id="input-group-13" label="Correo Institucional:" label-for="input-13">
-                    <b-form-input
-                    id="input-13"
-                    v-model="legajoForm.correo_institucional"
-                    placeholder="Ingrese correo insitucional"
-                    autocomplete="off"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.correo_institucional" class="text-danger">
-                    {{ $page.props.errors.correo_institucional }}
-                    </div>
-                </b-form-group>
-              </b-col>
-              <b-col>
                 <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14">
                     <b-form-input
                     id="input-14"
-                    v-model="legajoForm.correo_principal"
+                    v-model="familiarForm.correo_principal"
                     placeholder="Ingrese correo personal"
                     autocomplete="off"
                     ></b-form-input>
@@ -164,12 +133,13 @@
                 </b-form-group>
               </b-col>
             </b-row>
+           
             <b-row>
               <b-col>
                 <b-form-group id="input-group-16" label="Celular:" label-for="input-16">
                     <b-form-input
                     id="input-16"
-                    v-model="legajoForm.celular"
+                    v-model="familiarForm.celular"
                     placeholder="Ingrese numero celular"
                     autocomplete="off"
                     type="text"
@@ -184,7 +154,7 @@
                 <b-form-group id="input-group-15" label="Teléfono:" label-for="input-15">
                     <b-form-input
                     id="input-15"
-                    v-model="legajoForm.telefono"
+                    v-model="familiarForm.telefono"
                     placeholder="Ingrese numero de telefóno"
                     autocomplete="off"
                     type="text"
@@ -204,7 +174,7 @@
               <b-col>
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
                     <b-form-select 
-                      v-model="legajoForm.paisN" 
+                      v-model="form.paisN" 
                       :options="optionPais" 
                       class="mt-0">
                     </b-form-select>
@@ -213,10 +183,10 @@
                     </div>
                 </b-form-group>
               </b-col>
-              <b-col v-if="legajoForm.paisN == 'PERU'">
+              <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-22" label="Departamento:" label-for="input-22">
                     <b-form-select 
-                      v-model="legajoForm.departamentoN" 
+                      v-model="form.departamentoN" 
                       :options="optionDepartamentoN" 
                       class="mt-0">
                       <template v-slot:first>
@@ -228,11 +198,11 @@
                     </div>
                 </b-form-group>
               </b-col>
-              <b-col v-if="legajoForm.paisN == 'PERU'">
+              <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-23" label="Provincia:" label-for="input-23">
                     <b-form-select 
-                      v-model="legajoForm.provinciaN" 
-                      :options="optionProvincia" 
+                      v-model="form.provinciaN" 
+                      :options="optionProvinciaN"
                       class="mt-0">
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione provincia</option>
@@ -245,11 +215,11 @@
               </b-col>
             </b-row>
             <b-row>
-              <b-col v-if="legajoForm.paisN == 'PERU'">
+              <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-24" label="Distrito:" label-for="input-24">
                     <b-form-select 
-                      v-model="legajoForm.distritoN" 
-                      :options="optionDistrito" 
+                      v-model="form_nacimiento.ubigeo_id" 
+                      :options="optionDistritoN" 
                       class="mt-0">
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione distrito</option>
@@ -264,35 +234,29 @@
                 <b-form-group id="input-group-25" label="Dirección:" label-for="input-25">
                     <b-form-input
                     id="input-25"
-                    v-model="legajoForm.direccionN"
+                    v-model="form_nacimiento.direccion"
                     placeholder="Ingrese dirección"
                     autocomplete="off"
                     :formatter="formatter"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.direccionN" class="text-danger">
-                    {{ $page.props.errors.direccionN }}
-                    </div>
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group id="input-group-26" label="Referencia:" label-for="input-26">
                     <b-form-input
                     id="input-26"
-                    v-model="legajoForm.referenciaN"
+                    v-model="form_nacimiento.referencia"
                     placeholder="Ingrese referencia"
                     autocomplete="off"
                     :formatter="formatter"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.referenciaN" class="text-danger">
-                    {{ $page.props.errors.referenciaN }}
-                    </div>
                 </b-form-group>
               </b-col>
             </b-row>
             </b-alert>
             <b-row>
               <b-col class="text-center">
-                <b-button variant="danger">Limpiar</b-button>
+                <b-button variant="danger" @click="limpiar">Limpiar</b-button>
                 <b-button @click="registrar" variant="success">
                   Registrar
                 </b-button>
@@ -317,30 +281,40 @@ export default {
   },
   data() {
     return {
-      legajoForm: {
-        nacionalidad: null,
-        estado_civil: null,
-        grupo_sanguineo: null,
-        sexo: null,
-        fecha_nacimiento: null,
+      form_nacimiento: {
+        ubigeo_id: null,
+        direccion: null,
+        referencia: null,
+        tipo: 'N',
+        persona_id: this.persona_id,
+        familia_id: this.familia.id,
+      },
+      form: {
         paisN: "PERU",
         departamentoN: null,
         provinciaN: null,
         distritoN: null,
-        direccionN: null,
-        referenciaN: null,
+      },
+      familiarForm: {
+        nombres: null,
+        apellido_paterno: null,
+        apellido_materno: null,
+        nacionalidad: null,
+        sexo: null,
+        fecha_nacimiento: null,
+        correo_principal: null,
+        telefono: null,
+        celular: null,
+        estado_civil: null,
+        grupo_sanguineo: null,
       },
       tabs: [],
       familiares: [],
       tabCounter: 1,
-      optionPais:[
-      ],
-      optionDepartamento:[
-      ],
-      optionProvincia:[
-      ],
-      optionDistrito: [
-      ],
+      optionPais:[],
+      optionDepartamentoN:[],
+      optionProvinciaN:[],
+      optionDistritoN: [],
       optionEstadoCivil: [
           { value: 'S', text: 'SOLTERO' },
           { value: 'C', text: 'CASADO' },
@@ -368,28 +342,29 @@ export default {
     this.loadDepartamentos();
   },
   watch: {
-    "legajoForm.departamentoN" (val) {
+    "form.departamentoN" (val) {
       if (val != null) {
         this.loadProvinciasN(val);
         this.form.provinciaN = null;
-        this.form_nacimiento.ubigeo = null;
+        this.form_nacimiento.ubigeo_id = null;
       }
     },
-    "legajoForm.provinciaN" (val) {
+    "form.provinciaN" (val) {
       if (val != null) {
         this.loadDistritosN(val);
         this.form.distritoN = null;
-        this.form_nacimiento.ubigeo = null;
+        this.form_nacimiento.ubigeo_id = null;
       }
     },
-    "legajoForm.paisN" (val) {
+    "form.paisN" (val) {
       if (this.form.paisN != "PERU") {
         var found = this.optionPais.find((element) => element.value == this.form.paisN);
-        this.form_nacimiento.ubigeo = found.ubigeo;
-      } 
+        this.form_nacimiento.ubigeo_id = found.id;
+      } else {
         this.form.departamentoN = null;
         this.form.provinciaN = null;
-        this.form_nacimiento.ubigeo = null;
+        this.form_nacimiento.ubigeo_id = null;
+      }
     },
   },
   methods: {
@@ -414,8 +389,8 @@ export default {
         .get(`api/ubigeos/departamentos`)
         .then(response => {
           this.optionDepartamentoN = response.data;
-          // this.optionDepartamentoDA = response.data;
-          // this.optionDepartamentoDNI = response.data;
+          this.optionDepartamentoDA = response.data;
+          this.optionDepartamentoDNI = response.data;
         })
         .catch(error => {
           console.log(error);
@@ -442,16 +417,18 @@ export default {
         });
     },
     registrar() {
-      var self = this;
+      let formulario = {
+        form_nacimiento: this.form_nacimiento,
+        form_familiar: this.familiarForm,
+        persona_id: this.persona_id,
+        familia_id: this.familia.id,
+      };
       axios
-        .post(route("escalafon.legajos.store"), this.legajoForm)
+        .post("escalafon/registrar-familiares", formulario)
         .then(response => {
-          this.persona_id = response.data.persona_id;
-          // this.accion = "Mostrar_persona";
-          self.show_mensaje(response.data.mensaje, response.data.status);
+          this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
-          self.$forceUpdate();
           console.log("Error: " + error);
         });
     },
@@ -472,6 +449,26 @@ export default {
     actualizar() {
     },
     limpiar() {
+      this.familiarForm.nombres = null;
+      this.familiarForm.apellido_paterno = null;
+      this.familiarForm.apellido_materno = null;
+      this.familiarForm.nacionalidad = null;
+      this.familiarForm.sexo = null;
+      this.familiarForm.fecha_nacimiento = null;
+      this.familiarForm.correo_principal = null;
+      this.familiarForm.telefono = null;
+      this.familiarForm.celular = null;
+      this.familiarForm.estado_civil = null;
+      this.familiarForm.grupo_sanguineo = null;
+
+      this.form_nacimiento.ubigeo_id = null;
+      this.form_nacimiento.direccion = null;
+      this.form_nacimiento.referencia = null;
+
+      this.form.paisN = "PERU";
+      this.form.departamentoN = null;
+      this.form.provinciaN = null;
+      this.form.distritoN = null;
     },
     closeTab(x) {
       this.tabs.splice(x - 1, 1);

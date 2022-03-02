@@ -8,7 +8,8 @@
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
                     <b-form-select 
                       v-model="form.paisN" 
-                      :options="optionPais" 
+                      :options="optionPais"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                       class="mt-0">
                     </b-form-select>
                     <div v-if="$page.props.errors.paisN" class="text-danger">
@@ -20,7 +21,8 @@
                 <b-form-group id="input-group-22" label="Departamento:" label-for="input-22">
                     <b-form-select 
                       v-model="form.departamentoN" 
-                      :options="optionDepartamentoN" 
+                      :options="optionDepartamentoN"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                       class="mt-0">
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione departamento</option>
@@ -36,6 +38,7 @@
                     <b-form-select 
                       v-model="form.provinciaN" 
                       :options="optionProvinciaN"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                       class="mt-0">
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione provincia</option>
@@ -52,7 +55,8 @@
                 <b-form-group id="input-group-24" label="Distrito:" label-for="input-24">
                     <b-form-select 
                       v-model="form_nacimiento.ubigeo_id" 
-                      :options="optionDistritoN" 
+                      :options="optionDistritoN"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                       class="mt-0">
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione distrito</option>
@@ -71,6 +75,7 @@
                     placeholder="Ingrese dirección"
                     autocomplete="off"
                     :formatter="formatter"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                     ></b-form-input>
                     <!--<div v-if="$page.props.errors.form_nacimiento.direccion" class="text-danger">
                     {{ $page.props.errors.form_nacimiento.direccion }}
@@ -85,6 +90,7 @@
                     placeholder="Ingrese referencia"
                     autocomplete="off"
                     :formatter="formatter"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                     ></b-form-input>
                     <!--<div v-if="$page.props.errors.form_nacimiento.referencia" class="text-danger">
                     {{ $page.props.errors.form_nacimiento.referencia }}
@@ -102,7 +108,8 @@
           <b-form-group id="input-group-21" label="País:" label-for="input-21">
               <b-form-select 
                 v-model="form.paisDA" 
-                :options="optionPais" 
+                :options="optionPais"
+                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                 class="mt-0">
               </b-form-select>
               <div v-if="$page.props.errors.paisDA" class="text-danger">
@@ -114,7 +121,8 @@
           <b-form-group id="input-group-22" label="Departamento:" label-for="input-22">
               <b-form-select 
                 v-model="form.departamentoDA" 
-                :options="optionDepartamentoDA" 
+                :options="optionDepartamentoDA"
+                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione departamento</option>
@@ -129,7 +137,8 @@
           <b-form-group id="input-group-23" label="Provincia:" label-for="input-23">
               <b-form-select 
                 v-model="form.provinciaDA" 
-                :options="optionProvinciaDA" 
+                :options="optionProvinciaDA"
+                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione provincia</option>
@@ -146,7 +155,8 @@
           <b-form-group id="input-group-24" label="Distrito:" label-for="input-24">
               <b-form-select 
                 v-model="form_direccion.ubigeo_id" 
-                :options="optionDistritoDA" 
+                :options="optionDistritoDA"
+                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione distrito</option>
@@ -164,6 +174,7 @@
               v-model="form_direccion.direccion"
               placeholder="Ingrese dirección"
               :formatter="formatter"
+              :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
               autocomplete="off"
               ></b-form-input>
               <!--<div v-if="$page.props.errors.form_direccion.direccion" class="text-danger">
@@ -179,6 +190,7 @@
               placeholder="Ingrese referencia"
               autocomplete="off"
               :formatter="formatter"
+              :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
               ></b-form-input>
               <!--<div v-if="$page.props.errors.form_direccion.referencia" class="text-danger">
               {{ $page.props.errors.form_direccion.referencia }}
@@ -196,7 +208,8 @@
           <b-form-group id="input-group-21" label="País:" label-for="input-21">
               <b-form-select 
                 v-model="form.paisDNI" 
-                :options="optionPais" 
+                :options="optionPais"
+                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                 class="mt-0">
               </b-form-select>
               <div v-if="$page.props.errors.paisDNI" class="text-danger">
@@ -208,7 +221,8 @@
           <b-form-group id="input-group-22" label="Departamento:" label-for="input-22">
               <b-form-select 
                 v-model="form.departamentoDNI" 
-                :options="optionDepartamentoDNI" 
+                :options="optionDepartamentoDNI"
+                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione departamento</option>
@@ -223,7 +237,8 @@
           <b-form-group id="input-group-23" label="Provincia:" label-for="input-23">
               <b-form-select 
                 v-model="form.provinciaDNI" 
-                :options="optionProvinciaDNI" 
+                :options="optionProvinciaDNI"
+                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione provincia</option>
@@ -240,7 +255,8 @@
           <b-form-group id="input-group-24" label="Distrito:" label-for="input-24">
               <b-form-select 
                 v-model="form_dni.ubigeo_id" 
-                :options="optionDistritoDNI" 
+                :options="optionDistritoDNI"
+                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
                 class="mt-0">
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione distrito</option>
@@ -257,6 +273,7 @@
               id="input-25"
               v-model="form_dni.direccion"
               placeholder="Ingrese dirección"
+              :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
               :formatter="formatter"
               autocomplete="off"
               ></b-form-input>
@@ -271,6 +288,7 @@
               id="input-26"
               v-model="form_dni.referencia"
               placeholder="Ingrese referencia"
+              :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
               autocomplete="off"
               :formatter="formatter"
               ></b-form-input>
@@ -286,9 +304,18 @@
       <!-- <b-card> -->
         <b-row>
           <b-col class="text-center">
-            <b-button variant="danger">Limpiar</b-button>
-            <b-button @click="registrar" variant="success">
+            <b-button variant="danger" @click="limpiar">Limpiar</b-button>
+            <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
               Registrar
+            </b-button>
+            <b-button
+              v-else-if="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'"
+              @click="accion = 'Editar'"
+              variant="warning"
+              >Editar</b-button
+            >
+            <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+              Actualizar
             </b-button>
           </b-col>
         </b-row>
@@ -307,6 +334,7 @@ export default {
   },
   data() {
     return {
+      accion: "",
       form_nacimiento: {
         ubigeo_id: null,
         direccion: null,
@@ -366,6 +394,7 @@ export default {
   created() {
     this.loadPaises();
     this.loadDepartamentos();
+    this.accion = "Crear";
   },
   watch: {
     "form.departamentoN" (val) {
@@ -532,10 +561,13 @@ export default {
         form_nacimiento: this.form_nacimiento,
         form_direccion: this.form_direccion,
         form_dni: this.form_dni,
+        //persona_id: this.persona_id,
       };
+      console.log("formulario:", formulario);
       axios
         .post("escalafon/registrar-direcciones", formulario)
         .then(response => {
+          this.accion = "Mostrar_ubicacion";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
@@ -559,6 +591,28 @@ export default {
     actualizar() {
     },
     limpiar() {
+      this.form_nacimiento.ubigeo_id = null;
+      this.form_nacimiento.direccion = null;
+      this.form_nacimiento.referencia = null;
+      this.form_direccion.ubigeo_id = null;
+      this.form_direccion.direccion = null;
+      this.form_direccion.referencia = null;
+      this.form_dni.ubigeo_id = null;
+      this.form_dni.direccion = null;
+      this.form_dni.referencia = null;
+
+      this.form.paisN = "PERU";
+      this.form.paisDA = "PERU";
+      this.form.paisDNI = "PERU";
+      this.form.departamentoN = null;
+      this.form.provinciaN = null;
+      this.form.distritoN = null;
+      this.form.departamentoDA = null;
+      this.form.provinciaDA = null;
+      this.form.distritoDA = null;
+      this.form.departamentoDNI = null;
+      this.form.provinciaDNI = null;
+      this.form.distritoDNI = null;
     },
   },
 };

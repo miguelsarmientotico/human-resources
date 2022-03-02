@@ -27,8 +27,9 @@ class PersonalController extends Controller
         if(!$request->has('page')){
             return Inertia::render('Escalafon/ListarLegajo');
         }
-        // busca por codigo de trabajador
-        $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%');
+        $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%')
+            ->whereNotNull('path')
+            ->orderBy('id', 'ASC');
         
         $sortby = $request->sortby;
 
@@ -124,6 +125,66 @@ class PersonalController extends Controller
         //return redirect()->route('escalafon.legajos.index')->with($result);
         
     }
+    public function registrarFamiliares(Request $request){
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'required|max:250',
+        ]);
+        try {
+            \DB::beginTransaction();
+
+            $info_direccion_nacimiento = new InfoDireccion;
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $request->persona_id;;
+            $info_direccion_nacimiento->save();
+
+            $familia = new Persona;
+            $familia->nombres = $request->form_familiar["nombres"];
+            $familia->apellido_paterno = $request->form_familiar["apellido_paterno"];
+            $familia->apellido_materno = $request->form_familiar["apellido_materno"];
+            $familia->nacionalidad = $request->form_familiar["nacionalidad"];
+            $familia->sexo = $request->form_familiar["sexo"];
+            $familia->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
+            // $familia->correo_institucional = $request->form_familiar["correo_institucional"];
+            $familia->correo_principal = $request->form_familiar["correo_principal"];
+            $familia->telefono = $request->form_familiar["telefono"];
+            $familia->celular = $request->form_familiar["celular"];
+            $familia->estado_civil = $request->form_familiar["estado_civil"];
+            // $familia->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familia->save();
+
+            $tipo_familiar = new Familia;
+            $tipo_familiar->titular_persona_id = $request->persona_id;
+            $tipo_familiar->familiar_persona_id = $familia->id;
+            $tipo_familiar->tipo_familiar_id = $request->familia_id;
+            $tipo_familiar->save();
+
+            \DB::commit();
+            $msg = "Familiar registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarDirecciones, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar las familiar.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+        if($persona->save()){
+            // return response()->json(['errors' => null, 'persona_id' => $persona->id]);
+            $msg = "Personal registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        }
+        else{
+            // return response()->json(['errors' => 'No se pudo crear el Personal', 'persona_id' => null]);
+            $msg = "No se pudo registrar el Personal.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+        //return redirect()->route('escalafon.legajos.index')->with($result);
+    }
     public function destroy(Persona $legajo){
         if ($legajo->delete()) {
             $result = ['successMessage' => 'Legajo eliminado con éxito'];
@@ -202,6 +263,11 @@ class PersonalController extends Controller
             $documento_identidad->persona_id = $form->persona_id;
             $documento_identidad->fecha_vencimiento = $form->fecha_vencimiento;
             $documento_identidad->es_principal = $form->es_principal;
+            $documento_identidad->servicio_militar = $form ? $form->servicio_militar : null;
+            $documento_identidad->arma_militar = $form ? $form->arma_militar : null;
+            $documento_identidad->clase_militar = $form ? $form->clase_militar : null;
+            $documento_identidad->grado_militar = $form ? $form->grado_militar : null;
+            $documento_identidad->categoria_licencia = $form ? $form->categoria_licencia : null;
             $documento_identidad->save();
 
             \DB::commit();
@@ -483,7 +549,7 @@ class PersonalController extends Controller
             $info_direccion_actual->direccion = $request->form_direccion["direccion"];
             $info_direccion_actual->referencia = $request->form_direccion["referencia"];
             $info_direccion_actual->tipo = $request->form_direccion["tipo"];
-            $info_direccion_actual->persona_id = $request->form_direccion["persona_id"];
+            $info_direccion_actual->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_actual->save();
 
             $info_direccion_dni = new InfoDireccion;
@@ -491,7 +557,7 @@ class PersonalController extends Controller
             $info_direccion_dni->direccion = $request->form_dni["direccion"];
             $info_direccion_dni->referencia = $request->form_dni["referencia"];
             $info_direccion_dni->tipo = $request->form_dni["tipo"];
-            $info_direccion_dni->persona_id = $request->form_dni["persona_id"];
+            $info_direccion_dni->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_dni->save();
 
             \DB::commit();
@@ -504,4 +570,57 @@ class PersonalController extends Controller
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
+
+    public function getPersonaDetalle(Persona $persona)
+    {
+        $query = Persona::where('personas.id', $persona->id)->first();
+        return $query;
+    }
+
+    public function getDocumentosDetalle(Persona $persona)
+    {
+        $query = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
+            ->select('documento_identidades.*', 'td.descripcion')
+            ->where('documento_identidades.persona_id', $persona->id)
+            ->get();
+        return $query;
+    }
+    public function getUbicacionesDetalle(Persona $persona)
+    {
+        $query = InfoDireccion::join('ubigeos as u', 'u.id', 'info_direcciones.ubigeo_id')
+            ->select('info_direcciones.*', 'u.ubigeo')
+            ->where('info_direcciones.persona_id', $persona->id)
+            ->get();
+        return $query;
+    }
+    public function getIdiomas(Persona $persona)
+    {
+        $query = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
+            ->select('info_idiomas.*', 'i.descripcion')
+            ->where('info_idiomas.persona_id', $persona->id)
+            ->get();
+        return $query;
+    }
+    public function getEstudios(Persona $persona)
+    {   
+        $query = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')->join('instituciones as i', 'i.id', 'estudios.institucion_id')
+            ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+            ->where('estudios.persona_id', $persona->id)
+            ->get();
+        return $query;
+    }
+    public function getFamiliar(Persona $persona)
+    {
+        // $query = Familia::join('tipo_familiares as f', 'f.id', 'familiares.tipo_familiar_id')
+        //     ->select('familiares.*', 'f.descripcion')
+        //     ->where('familiares.titular_persona_id', $persona->id)
+        //     ->get();
+        // return $query;
+        $query = Familia::join('tipo_familiares as f', 'f.id', 'familiares.tipo_familiar_id')->join('personas as p', 'p.id', 'familiares.familiar_persona_id')
+            ->select('familiares.*', 'f.descripcion', 'p.*')
+            ->where('familiares.titular_persona_id', $persona->id)
+            ->get();
+        return $query;
+    }
 }
+

@@ -199,6 +199,7 @@ export default {
       // STEPPER
       //current_step: 2,
       //max_step: 6,
+      persona_id: 1,
       sgte: "",
       step: 1,
       accion: "",

@@ -99,6 +99,19 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/legajos/{legajo}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
   Route::resource('legajos', PersonalController::class);
 
+  //CONSULTA PERSONA DETALLE
+  Route::get('consulta-persona/{persona}', [PersonalController::class, 'getPersonaDetalle'])->name('consulta-persona');
+  Route::get('consulta-documentos/{persona}', [PersonalController::class, 'getDocumentosDetalle'])->name('consulta-documentos');
+  // CONSULTA UBICACIONES PERSONA
+  Route::get('consulta-ubicaciones/{persona}', [PersonalController::class, 'getUbicacionesDetalle'])->name('consulta-ubicaciones');
+  // CONSULTA IDIOMAS PERSONA
+  Route::get('consulta-idiomas/{persona}', [PersonalController::class, 'getIdiomas'])->name('consulta-idiomas');
+  // CONSULTA ESTUDIOS PERSONA
+  Route::get('consulta-estudios/{persona}', [PersonalController::class, 'getEstudios'])->name('consulta-estudios');
+  // CONSULTA FAMILIARES PERSONA
+  Route::get('consulta-familiar/{persona}', [PersonalController::class, 'getFamiliar'])->name('consulta-familiar');
+      
+
   // AGREGANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
   Route::post('/registrar-documento', [PersonalController::class, 'registrarDocumento'])->name('registrar_documento');
   // AGREGANDO IDIOMAS CON ARCHIVOS
@@ -109,6 +122,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/registrar-estudio', [PersonalController::class, 'registrarEstudio'])->name('registrar_estudio');
   // AGREGANDO DIRECCIONES
   Route::post('/registrar-direcciones', [PersonalController::class, 'registrarDirecciones'])->name('registrar_direcciones');
+  // AGREGANDO FAMILIARES
+  Route::post('/registrar-familiares', [PersonalController::class, 'registrarFamiliares'])->name('registrar_familiares');
+  
 
   Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
   Route::resource('cargolaborales', CargoLaboralesController::class);
