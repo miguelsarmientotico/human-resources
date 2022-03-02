@@ -30,6 +30,7 @@ use App\Http\Controllers\MimeController;
 use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\ReconocimientoController;
 use App\Http\Controllers\RolController;
+use App\Http\Controllers\RolUsuarioController;
 use App\Http\Controllers\RolInformacionDocumentoLegajoController;
 use App\Http\Controllers\RolInformacionDocumentoLegajoPersonaController;
 use App\Http\Controllers\TipoDiscapacidadController;
@@ -229,6 +230,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/usuarios/{usuario}/restaurar', [UsuarioController::class, 'restore'])->name('usuarios.restore');
   Route::resource('usuarios', UsuarioController::class);
+
+  Route::post('/rol_usuarios/{rol_usuario}/restaurar', [RolUsuarioController::class, 'restore'])->name('rol_usuarios.restore');
+  Route::resource('rol_usuarios', RolUsuarioController::class);
 
   Route::post('/roles/{rol}/restaurar', [RolController::class, 'restore'])->name('roles.restore');
   Route::resource('roles', RolController::class);

@@ -6,7 +6,7 @@
           <b-form-group id="input-group-2" label="Seleccionar Rol:" label-for="input-2">
             <b-form-select 
               id="input-9" 
-              v-model="form.parent_id"
+              v-model="formRolInformacion.rol_usuario_id"
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
@@ -15,11 +15,11 @@
                 </option>
               </template>
               <option
-                v-for="ubig in ubigeost"
-                :key="ubig.id"
-                :value="ubig.id"
+                v-for="rol_usuario in rol_usuarios"
+                :key="rol_usuario.id"
+                :value="rol_usuario.id"
               >
-                {{ ubig.description }}
+                {{ rol_usuario.nombre }}
               </option>
             </b-form-select>
             <div v-if="$page.props.errors.institucion" class="text-danger">
@@ -30,7 +30,7 @@
           <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="form.description"
+              v-model="formRolInformacion.codigo"
               placeholder="Codigo del Trabajador"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
@@ -44,7 +44,7 @@
           <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="form.description"
+              v-model="formRolInformacion.estado"
               placeholder="Estado del Trabajador"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
@@ -54,23 +54,10 @@
               {{ $page.props.errors.description }}
             </div>                               
           </b-form-group>
-          <b-form-group id="input-group-2" label="Cargo:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="form.description"
-              placeholder="Cargo del Trabajador"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.description" class="text-danger">
-              {{ $page.props.errors.description }}
-            </div>                               
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Duracion Semanal de Actividades:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="form.description"
+              v-model="formRolInformacion.horas_semanales"
               placeholder="Duracion Semanal de Actividades"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
@@ -84,7 +71,7 @@
           <b-form-group id="input-group-2" label="Seleccionar Cargo:" label-for="input-2">
             <b-form-select 
               id="input-9" 
-              v-model="form.parent_id"
+              v-model="formRolInformacion.cargo_laboral_id"
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
@@ -108,7 +95,7 @@
           <b-form-group id="input-group-2" label="Seleccionar Tipo de Categoria:" label-for="input-2">
             <b-form-select 
               id="input-9" 
-              v-model="form.parent_id"
+              v-model="formRolInformacion.tipo_categoria_id"
               :disabled="accion == 'Mostrar'"
             >
               <template v-slot:first>
@@ -128,19 +115,6 @@
               {{ $page.props.errors.institucion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="Estudio:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="form.description"
-              placeholder="Estudio"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.description" class="text-danger">
-              {{ $page.props.errors.description }}
-            </div>                               
-          </b-form-group>
           <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
             <b-form-input
               id="input-2"
@@ -154,15 +128,20 @@
               {{ $page.props.errors.description }}
             </div>                               
           </b-form-group>
-          <b-form-group id="input-group-2" label=" Historial:" label-for="input-2">
-          <div class="py-3 pr-1 mt-3 mb-3 mr-3">
-            <inertia-link
-              class="float-right btn btn-success"
-              :href="route('escalafon.historiales.create')"
-            >
-              Agregar Historico
-            </inertia-link>
-          </div>
+          <b-form-group 
+            v-if="false"
+            id="input-group-2" 
+            label=" Historial:" 
+            label-for="input-2"
+          >
+            <div class="py-3 pr-1 mt-3 mb-3 mr-3">
+              <inertia-link
+                class="float-right btn btn-success"
+                :href="route('escalafon.historiales.create')"
+              >
+                Agregar Historico
+              </inertia-link>
+            </div>
             <b-table
               ref="tbl_personas"
               show-empty
@@ -225,15 +204,20 @@
             </b-table>
           </b-form-group>
 
-          <b-form-group id="input-group-2" label="Reconocimientos:" label-for="input-2">
-          <div class="py-3 pr-1 mt-3 mb-3 mr-3">
-            <inertia-link
-              class="float-right btn btn-success"
-              :href="route('escalafon.reconocimientos.create')"
-            >
-              Agregar Reconocimiento
-            </inertia-link>
-          </div>
+          <b-form-group 
+            v-if="false"
+            id="input-group-2" 
+            label="Reconocimientos:" 
+            label-for="input-2"
+          >
+            <div class="py-3 pr-1 mt-3 mb-3 mr-3">
+              <inertia-link
+                class="float-right btn btn-success"
+                :href="route('escalafon.reconocimientos.create')"
+              >
+                Agregar Reconocimiento
+              </inertia-link>
+            </div>
             <b-table
               ref="tbl_personas"
               show-empty
@@ -295,33 +279,21 @@
               </template>
             </b-table>
           </b-form-group>
-
-          <b-form-group id="input-group-2" label="Info licencia:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="form.description"
-              placeholder="descripcion del ubigeo"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.description" class="text-danger">
-              {{ $page.props.errors.description }}
-            </div>                               
-          </b-form-group>
-
           <b-button
+            v-if="accion == 'Crear'"
             @click="registrar"
             variant="success"
           >
             Registrar
           </b-button>
           <b-button
+            v-else-if="accion == 'Mostrar'"
             @click="accion = 'Editar'"
             variant="warning"
           >Editar</b-button
         >
           <b-button
+            v-else-if="accion == 'Editar'"
             @click="actualizar"
             variant="success"
           >
@@ -338,7 +310,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 
 export default {
   name: "ubigeos.mostrar",
-  props: ["rol_informacion_documento_legajo","cargo_laborales", "tipo_categorias"],
+  props: ["rol_informacion_documento_legajo","cargo_laborales", "tipo_categorias", "historiales", "reconocimientos", "rol_usuarios"],
   components: {
     AdminLayout
   },
@@ -386,25 +358,31 @@ export default {
         flag_upda: false,
         parent_id: null,
       },
+      formRolInformacion:{
+        rol_usuario_id: null,
+        cargo_laboral_id: null,
+        tipo_categoria_id: null,
+        historial_id: null,
+        reconocimiento_id: null,
+
+      },
       ubigeost: []
     };
   },
   created() {
-    this.ubigeost= this.ordenarUbigeos()
-    console.log(this.ubigeost);
-    if (!this.ubigeo || !this.ubigeo.id) {
+    //this.rol_informacion_documento_legajo = this.ordenarUbigeos()
+    if (!this.rol_informacion_documento_legajo || !this.rol_informacion_documento_legajo.id) {
       this.accion = "Crear";
     } else {
-      this.form = {
-        id: this.ubigeo.id,
-        pais: this.ubigeo.pais,
-        dpto: this.ubigeo.dpto,
-        prov: this.ubigeo.prov,
-        dist: this.ubigeo.dist,
-        description: this.ubigeo.description,
-        flag_upda: this.ubigeo.flag_upda? true: false,
-        ubigeo: this.ubigeo.ubigeo,
-        parent_id: this.ubigeo.parent_id,
+      this.formRolInformacion = {
+        rol_usuario_id: this.rol_informacion_documento_legajo.rol_usuario_id,
+        codigo: this.rol_informacion_documento_legajo.codigo,
+        estado: this.rol_informacion_documento_legajo.estado,
+        horas_semanales: this.rol_informacion_documento_legajo.horas_semanales,
+        cargo_laboral_id: this.rol_informacion_documento_legajo.cargo_laboral_id,
+        tipo_categoria_id: this.rol_informacion_documento_legajo.tipo_categoria_id,
+        historial_id: this.rol_informacion_documento_legajo.historial_id,
+        reconocimiento_id: this.rol_informacion_documento_legajo.roconocimiento_id,
       };
 
       this.accion = "Mostrar";
@@ -438,9 +416,6 @@ export default {
       return ubigeosRes;
     },
     registrar() {
-      if(this.form.flag_upda === false){
-        this.form.parent_id =null;
-      }
       this.$inertia.post(route("escalafon.ubigeos.store"), this.form);
     },
     actualizar() {

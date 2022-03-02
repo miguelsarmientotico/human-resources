@@ -189,6 +189,10 @@ export default {
           name: "configuración",
           children: [
             {
+              name: "Roles de Usuario",
+              path: route("escalafon.rol_usuarios.index"),
+            },
+            {
               name: "Dependencias",
               path: route("escalafon.dependencias.index"),
             },

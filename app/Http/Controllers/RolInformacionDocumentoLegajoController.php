@@ -10,6 +10,7 @@ use App\Models\TipoCategoria;
 use App\Models\TipoReconocimiento;
 use App\Models\Historial;
 use App\Models\Reconocimiento;
+use App\Models\RolUsuario;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -47,6 +48,7 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function create()
   {
 
+    $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
     $cargo_laborales = CargoLaboral::select('id', 'nombre')->get();
     $tipo_categorias = TipoCategoria::select('id', 'descripcion')->get();
     $reconocimientos = Reconocimiento::select('id', 'tipo_reconocimiento_id', 'tiempo_efectivo')->get();
@@ -59,6 +61,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         'tipo_categorias',
         'historiales',
         'reconocimientos',
+        'rol_usuarios'
       ));
   }
 
