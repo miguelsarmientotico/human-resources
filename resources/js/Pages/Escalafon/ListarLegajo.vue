@@ -115,20 +115,15 @@
             >
                 {{ row.detailsShowing ? "Ocultar" : "Mostrar" }} Detalles
             </b-button>
-             <inertia-link
-              v-if="!row.item.deleted_at"
-              class="btn btn-primary btn-sm"
-              :href="route('export-pdf', row.item)"
-            >
               <b-button
                 size="sm"
+                @click="loadDocument(row.item)"
                 class="mt-0 mr-2"
               >
                 Descarga Pdf
               </b-button>
-            </inertia-link> 
           </template>
-          <template v-slot:row-details="row" id="pdf-viewer" >
+          <template v-slot:row-details="row" >
               <data_form_legajo :consulta="row.item"></data_form_legajo>
           </template>
          </b-table>
@@ -143,7 +138,8 @@
               class="my-0"
             ></b-pagination>
           </b-col>
-        </b-row>
+        </b-row>          
+        <b-col id="pdf-viewer"> hols</b-col>
       </div>
     </div>
   </admin-layout>
@@ -152,6 +148,7 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 import data_form_legajo from "@/Components/data-legajo.vue";
+import PDFObject from "pdfobject";
 
 export default {
   name: "escalafon.legajo.index",
@@ -234,6 +231,12 @@ export default {
     console.log(data_form_legajo);
   },
   methods: {
+    loadDocument(persona) {
+      window.open(
+        route("export-pdf", persona),
+        "_blank"
+      );
+    },
     refreshTable() {
       this.$refs.tbl_personas.refresh();
     },

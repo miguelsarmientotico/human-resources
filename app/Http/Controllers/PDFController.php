@@ -134,9 +134,8 @@ class PDFController extends Controller
   }
   public function downloadpdf(Persona $persona)
   {
-    view()->share('pdf.persona',$persona);
-    $pdf = PDF::loadView('persona', ['persona' => $persona]);
-    return $pdf->stream();
+    $pdf = PDF::loadView('ficha_persona', ['persona'=>$persona]);
+    return $pdf->download('test.pdf');
   }
 
 }
