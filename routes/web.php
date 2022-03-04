@@ -47,6 +47,8 @@ use App\Http\Controllers\DependenciaController;
 use App\Http\Controllers\PersonalController;
 use App\Http\Controllers\DocumentoLegajoController;
 use App\Http\Controllers\TipoCategoriaController;
+use App\Http\Controllers\FileController;
+use App\Http\Controllers\PDFController;
 
 
 use App\Http\Controllers\ReporteController;
@@ -209,7 +211,20 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/archivos/{archivo}/restaurar', [ArchivoController::class, 'restore'])->name('archivos.restore');
   Route::resource('archivos', ArchivoController::class);
 
+  Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
+  Route::resource('ubigeos', UbigeoController::class);
 
+  Route::post('/informacion_roles/{informacion_role}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
+  Route::resource('informacion_roles', InformacionRolController::class);
+
+
+  Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
+    Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
+    Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
+  });
+
+  Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
+  Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
 
   Route::name('rol_informacion_documento_legajo.')->prefix('rol_informacion_documento_legajo')->group(function () {
     Route::post('/ridl_personas/{ridl_persona}/restaurar', [RolInformacionDocumentoLegajoPersonaController::class, 'restore'])->name('ridl_personas.restore');
@@ -218,7 +233,7 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
     Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
     Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
 
-    Route::post('/informacion_roles/{informacion_rol}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
+    Route::post('/informacion_roles/{informacion_role}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
     Route::resource('informacion_roles', InformacionRolController::class);
 
     Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
@@ -245,3 +260,5 @@ Route::name('reportes.')->prefix('reportes')->group(function () {
   Route::post('personas', [ReporteController::class, 'getReportePersonas'])->name('personas');
   Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
 });
+
+Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
