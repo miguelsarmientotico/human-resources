@@ -13,8 +13,9 @@ class InstitucionController extends Controller
 {
   public function index(Request $request)
   {
+    $tipo_instituciones = TipoInstitucion::select('id', 'descripcion')->get();
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/Instituciones/Listar');
+      return Inertia::render('Escalafon/Instituciones/Listar',  compact('tipo_instituciones'));
     }
 
     $query = Institucion::where('tipo_institucion_id', 'like', '%' . $request->filter . '%')

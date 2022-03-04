@@ -78,6 +78,9 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
+          <template v-slot:cell(dependencia_id)="data">
+              {{getElementTable(data.item.dependencia_id)}}
+          </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
@@ -131,6 +134,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.cargo_laborales.index",
+  props:['dependencias'],
   components: {
     AdminLayout,
   },
@@ -170,6 +174,11 @@ export default {
     };
   },
   methods: {
+    getElementTable(dependencia_id) {
+      const item = this.dependencias.find(element => element.id === dependencia_id);
+      return item.nombre;
+    },
+
     refreshTable() {
       this.$refs.tbl_cargo_laborales.refresh();
     },

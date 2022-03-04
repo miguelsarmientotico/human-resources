@@ -78,6 +78,9 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
+          <template v-slot:cell(tipo_institucion_id)="data">
+              {{getElementTable(data.item.tipo_institucion_id)}}
+          </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
@@ -131,6 +134,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.instituciones.index",
+  props:['tipo_instituciones'],
   components: {
     AdminLayout,
   },
@@ -176,6 +180,10 @@ export default {
     };
   },
   methods: {
+    getElementTable(tipo_institucion_id) {
+      const item = this.tipo_instituciones.find(element => element.id === tipo_institucion_id);
+      return item.nombre;
+    },
     refreshTable() {
       this.$refs.tbl_instituciones.refresh();
     },
