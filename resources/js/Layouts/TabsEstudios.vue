@@ -10,7 +10,11 @@
                     v-model="estudioForm.grado_id"
                     size="sm"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
-                    :options="grados">
+                    :options="grados"
+                    :state="validar_grado"
+                    aria-describedby="input-live-feedback"
+                    trim
+                    >
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione grado</option>
                     </template>
@@ -27,6 +31,9 @@
                     :formatter="formatter"
                     autocomplete="off"
                     :readonly="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                    :state="validar_descripcionG"
+                    aria-describedby="input-live-feedback"
+                    trim
                   ></b-form-input>
                 </b-form-group>
               </b-col>
@@ -39,12 +46,18 @@
                     v-model="estudioForm.validado_sunedu"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     value= true
+                    :state="validar_sunedu"
+                    aria-describedby="input-live-feedback"
+                    trim
                     >Si
                   </b-form-radio>
                   <b-form-radio
                     v-model="estudioForm.validado_sunedu"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     value= false
+                    :state="validar_sunedu"
+                    aria-describedby="input-live-feedback"
+                    trim
                     >No
                   </b-form-radio>
                 </b-form-group>
@@ -55,7 +68,11 @@
                     v-model="estudioForm.institucion_id"
                     size="sm"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
-                    :options="optionsInstitucion">
+                    :options="optionsInstitucion"
+                    :state="validar_institucion"
+                    aria-describedby="input-live-feedback"
+                    trim
+                    >
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione institución</option>
                     </template>
@@ -70,7 +87,11 @@
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                    class="mb-2">
+                    class="mb-2"
+                    :state="validar_fechaO"
+                    aria-describedby="input-live-feedback"
+                    trim
+                    >
                     </b-form-datepicker>
                 </b-form-group>
               </b-col>
@@ -116,7 +137,9 @@
           <b-row>
             <b-col class="text-center">
               <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
+                :disabled="validar_state"
+              >
                 Registrar
               </b-button>
               <b-button
@@ -192,6 +215,42 @@ export default {
     this.buscarIdioTipo();
     this.buscarInstTipo();
     this.accion = "Crear";
+  },
+  computed: {
+    validar_state(){
+      if(
+        this.validar_grado == null || this.validar_grado == false ||
+        this.validar_descripcionG == null || this.validar_descripcionG == false ||
+        this.validar_sunedu == null || this.validar_sunedu == false ||
+        this.validar_institucion == null || this.validar_institucion == false ||
+        this.validar_fechaO == null || this.validar_fechaO == false
+        ){
+        return true;
+      }
+      else{
+        return false;
+      }
+    },
+    validar_grado() {
+      if(this.estudioForm.grado_id == null) return null;
+      if(this.estudioForm.grado_id != null) return this.estudioForm.grado_id > 0 ? true : false;
+    },
+    validar_descripcionG() {
+      if(this.estudioForm.descripcion_grado == null) return null;
+      if(this.estudioForm.descripcion_grado != null) return this.estudioForm.descripcion_grado.length > 0 ? true : false;
+    },
+    validar_sunedu() {
+      if(this.estudioForm.validado_sunedu == null) return null;
+      if(this.estudioForm.validado_sunedu != null) return this.estudioForm.validado_sunedu.length > 0 ? true : false;
+    },
+    validar_institucion() {
+      if(this.estudioForm.institucion_id == null) return null;
+      if(this.estudioForm.institucion_id != null) return this.estudioForm.institucion_id > 0 ? true : false;
+    },
+    validar_fechaO() {
+      if(this.estudioForm.fecha_obtencion == null) return null;
+      if(this.estudioForm.fecha_obtencion != null) return this.estudioForm.fecha_obtencion.length > 0 ? true : false;
+    },
   },
   methods: {
     isNumber (event) {

@@ -10,11 +10,15 @@
                       v-model="form.paisN" 
                       :options="optionPais"
                       :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                      class="mt-0">
+                      class="mt-0"
+                      :state="validar_paisN"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                     </b-form-select>
-                    <div v-if="$page.props.errors.paisN" class="text-danger">
+                    <!-- <div v-if="$page.props.errors.paisN" class="text-danger">
                     {{ $page.props.errors.paisN }}
-                    </div>
+                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col v-if="form.paisN == 'PERU'">
@@ -23,14 +27,18 @@
                       v-model="form.departamentoN" 
                       :options="optionDepartamentoN"
                       :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                      class="mt-0">
+                      class="mt-0"
+                      :state="validar_departamentoN"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione departamento</option>
                       </template>
                     </b-form-select>
-                    <div v-if="$page.props.errors.departamentoN" class="text-danger">
+                    <!-- <div v-if="$page.props.errors.departamentoN" class="text-danger">
                     {{ $page.props.errors.departamentoN }}
-                    </div>
+                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col v-if="form.paisN == 'PERU'">
@@ -39,7 +47,11 @@
                       v-model="form.provinciaN" 
                       :options="optionProvinciaN"
                       :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                      class="mt-0">
+                      class="mt-0"                      
+                      :state="validar_provinciaN"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione provincia</option>
                       </template>
@@ -57,14 +69,18 @@
                       v-model="form_nacimiento.ubigeo_id" 
                       :options="optionDistritoN"
                       :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                      class="mt-0">
+                      class="mt-0"
+                      :state="validar_distritoN"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione distrito</option>
                       </template>
                     </b-form-select>
-                    <div v-if="$page.props.errors.distritoN" class="text-danger">
+                    <!-- <div v-if="$page.props.errors.distritoN" class="text-danger">
                     {{ $page.props.errors.distritoN }}
-                    </div>
+                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col>
@@ -76,6 +92,9 @@
                     autocomplete="off"
                     :formatter="formatter"
                     :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                    :state="validar_direccionN"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                     <!--<div v-if="$page.props.errors.form_nacimiento.direccion" class="text-danger">
                     {{ $page.props.errors.form_nacimiento.direccion }}
@@ -91,6 +110,9 @@
                     autocomplete="off"
                     :formatter="formatter"
                     :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                    :state="validar_referenciaN"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                     <!--<div v-if="$page.props.errors.form_nacimiento.referencia" class="text-danger">
                     {{ $page.props.errors.form_nacimiento.referencia }}
@@ -110,11 +132,15 @@
                 v-model="form.paisDA" 
                 :options="optionPais"
                 :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                class="mt-0">
+                class="mt-0"
+                :state="validar_paisDA"
+                aria-describedby="input-live-feedback"
+                trim
+                >
               </b-form-select>
-              <div v-if="$page.props.errors.paisDA" class="text-danger">
+              <!-- <div v-if="$page.props.errors.paisDA" class="text-danger">
               {{ $page.props.errors.paisDA }}
-              </div>
+              </div> -->
           </b-form-group>
         </b-col>
         <b-col v-if="form.paisDA == 'PERU'">
@@ -123,14 +149,18 @@
                 v-model="form.departamentoDA" 
                 :options="optionDepartamentoDA"
                 :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                class="mt-0">
+                class="mt-0"
+                :state="validar_departamentoDA"
+                aria-describedby="input-live-feedback"
+                trim
+                >
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione departamento</option>
                 </template>
               </b-form-select>
-              <div v-if="$page.props.errors.departamentoDA" class="text-danger">
+              <!-- <div v-if="$page.props.errors.departamentoDA" class="text-danger">
               {{ $page.props.errors.departamentoDA }}
-              </div>
+              </div> -->
           </b-form-group>
         </b-col>
         <b-col v-if="form.paisDA == 'PERU'">
@@ -139,7 +169,11 @@
                 v-model="form.provinciaDA" 
                 :options="optionProvinciaDA"
                 :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                class="mt-0">
+                class="mt-0"
+                :state="validar_provinciaDA"
+                aria-describedby="input-live-feedback"
+                trim
+                >
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione provincia</option>
                 </template>
@@ -157,7 +191,11 @@
                 v-model="form_direccion.ubigeo_id" 
                 :options="optionDistritoDA"
                 :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                class="mt-0">
+                class="mt-0"
+                :state="validar_distritoDA"
+                aria-describedby="input-live-feedback"
+                trim
+                >
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione distrito</option>
                 </template>
@@ -176,6 +214,9 @@
               :formatter="formatter"
               :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
               autocomplete="off"
+              :state="validar_direccionDA"
+              aria-describedby="input-live-feedback"
+              trim
               ></b-form-input>
               <!--<div v-if="$page.props.errors.form_direccion.direccion" class="text-danger">
               {{ $page.props.errors.form_direccion.direccion }}
@@ -191,6 +232,9 @@
               autocomplete="off"
               :formatter="formatter"
               :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+              :state="validar_referenciaDA"
+              aria-describedby="input-live-feedback"
+              trim
               ></b-form-input>
               <!--<div v-if="$page.props.errors.form_direccion.referencia" class="text-danger">
               {{ $page.props.errors.form_direccion.referencia }}
@@ -210,11 +254,15 @@
                 v-model="form.paisDNI" 
                 :options="optionPais"
                 :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                class="mt-0">
+                class="mt-0"
+                :state="validar_paisDNI"
+                aria-describedby="input-live-feedback"
+                trim
+                >
               </b-form-select>
-              <div v-if="$page.props.errors.paisDNI" class="text-danger">
+              <!-- <div v-if="$page.props.errors.paisDNI" class="text-danger">
               {{ $page.props.errors.paisDNI }}
-              </div>
+              </div> -->
           </b-form-group>
         </b-col>
         <b-col v-if="form.paisDNI == 'PERU'">
@@ -223,14 +271,18 @@
                 v-model="form.departamentoDNI" 
                 :options="optionDepartamentoDNI"
                 :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                class="mt-0">
+                class="mt-0"
+                :state="validar_departamentoDNI"
+                aria-describedby="input-live-feedback"
+                trim
+                >
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione departamento</option>
                 </template>
               </b-form-select>
-              <div v-if="$page.props.errors.departamentoDNI" class="text-danger">
+              <!-- <div v-if="$page.props.errors.departamentoDNI" class="text-danger">
               {{ $page.props.errors.departamentoDNI }}
-              </div>
+              </div> -->
           </b-form-group>
         </b-col>
         <b-col v-if="form.paisDNI == 'PERU'">
@@ -239,14 +291,18 @@
                 v-model="form.provinciaDNI" 
                 :options="optionProvinciaDNI"
                 :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                class="mt-0">
+                class="mt-0"
+                :state="validar_provinciaDNI"
+                aria-describedby="input-live-feedback"
+                trim
+                >
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione provincia</option>
                 </template>
               </b-form-select>
-              <div v-if="$page.props.errors.provinciaDNI" class="text-danger">
+              <!-- <div v-if="$page.props.errors.provinciaDNI" class="text-danger">
               {{ $page.props.errors.provinciaDNI }}
-              </div>
+              </div> -->
           </b-form-group>
         </b-col>
       </b-row>
@@ -257,14 +313,18 @@
                 v-model="form_dni.ubigeo_id" 
                 :options="optionDistritoDNI"
                 :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
-                class="mt-0">
+                class="mt-0"
+                :state="validar_distritoDNI"
+                aria-describedby="input-live-feedback"
+                trim
+                >
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione distrito</option>
                 </template>
               </b-form-select>
-              <div v-if="$page.props.errors.distritoDNI" class="text-danger">
+              <!-- <div v-if="$page.props.errors.distritoDNI" class="text-danger">
               {{ $page.props.errors.distritoDNI }}
-              </div>
+              </div> -->
           </b-form-group>
         </b-col>
         <b-col>
@@ -276,6 +336,9 @@
               :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
               :formatter="formatter"
               autocomplete="off"
+              :state="validar_direccionDNI"
+              aria-describedby="input-live-feedback"
+              trim
               ></b-form-input>
               <!--<div v-if="$page.props.errors.form_dni.direccion" class="text-danger">
               {{ $page.props.errors.form_dni.direccion }}
@@ -290,6 +353,9 @@
               placeholder="Ingrese referencia"
               :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
               autocomplete="off"
+              :state="validar_referenciaDNI"
+              aria-describedby="input-live-feedback"
+              trim
               :formatter="formatter"
               ></b-form-input>
               <!--<div v-if="$page.props.errors.form_dni.referencia" class="text-danger">
@@ -304,17 +370,19 @@
       <!-- <b-card> -->
         <b-row>
           <b-col class="text-center">
-            <b-button variant="danger" @click="limpiar">Limpiar</b-button>
-            <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+            <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
+            :disabled="validar_state"
+            >
               Registrar
             </b-button>
             <b-button
-              v-else-if="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'"
+              v-if="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'"
               @click="accion = 'Editar'"
               variant="warning"
               >Editar</b-button
             >
-            <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+            <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
               Actualizar
             </b-button>
           </b-col>
@@ -468,6 +536,116 @@ export default {
         this.form.provinciaDNI = null;
         this.form_dni.ubigeo_id = null;
       }
+    },
+  },
+  computed: {
+    validar_state(){
+      // DNI
+      if(this.form.paisDNI == 'PERU'){
+        if(
+          this.validar_paisDNI == null || this.validar_paisDNI == false ||
+
+          this.validar_departamentoDNI == null || this.validar_departamentoDNI == false ||
+          this.validar_provinciaDNI == null || this.validar_provinciaDNI == false ||
+          this.validar_distritoDNI == null || this.validar_distritoDNI == false ||
+
+          this.validar_direccionDNI == null || this.validar_direccionDNI == false ||
+          this.validar_referenciaDNI == null || this.validar_referenciaDNI == false
+          ){
+          return true;
+          }
+          else{
+            return false;
+          }
+      }
+      if(this.form.paisDNI != 'PERU'){
+        if(
+          this.validar_paisDNI == null || this.validar_paisDNI == false ||
+          this.validar_direccionDNI == null || this.validar_direccionDNI == false ||
+          this.validar_referenciaDNI == null || this.validar_referenciaDNI == false
+          ){
+          return true;
+          }
+          else{
+            return false;
+          }
+      }
+    },
+
+    // NACIMIENTOS
+    validar_paisN(){
+      if(this.form.paisN == null) return null;
+      if(this.form.paisN != null) return this.form.paisN > 0 ? false : true;
+    },
+    validar_departamentoN(){
+      if(this.form.departamentoN == null) return null;
+      if(this.form.departamentoN != null) return this.form.departamentoN > 0 ? true : false;
+    },
+    validar_provinciaN(){
+      if(this.form.provinciaN == null) return null;
+      if(this.form.provinciaN != null) return this.form.provinciaN > 0 ? true : false;
+    },
+    validar_distritoN(){
+      if(this.form_nacimiento.ubigeo_id == null) return null;
+      if(this.form_nacimiento.ubigeo_id != null) return this.form_nacimiento.ubigeo_id > 0 ? true : false;
+    },
+    validar_direccionN(){
+      if(this.form_nacimiento.direccion == null) return null;
+      if(this.form_nacimiento.direccion != null) return this.form_nacimiento.direccion.length > 0 ? true : false;
+    },
+    validar_referenciaN(){
+      if(this.form_nacimiento.referencia == null) return null;
+      if(this.form_nacimiento.referencia != null) return this.form_nacimiento.referencia.length > 0 ? true : false;
+    },
+    // DIRECCION ACTUAL
+    validar_paisDA(){
+      if(this.form.paisDA == null) return null;
+      if(this.form.paisDA != null) return this.form.paisDA > 0 ? false : true;
+    },
+    validar_departamentoDA(){
+      if(this.form.departamentoDA == null) return null;
+      if(this.form.departamentoDA != null) return this.form.departamentoDA > 0 ? true : false;
+    },
+    validar_provinciaDA(){
+      if(this.form.provinciaDA == null) return null;
+      if(this.form.provinciaDA != null) return this.form.provinciaDA > 0 ? true : false;
+    },
+    validar_distritoDA(){
+      if(this.form_direccion.ubigeo_id == null) return null;
+      if(this.form_direccion.ubigeo_id != null) return this.form_direccion.ubigeo_id > 0 ? true : false;
+    },
+    validar_direccionDA(){
+      if(this.form_direccion.direccion == null) return null;
+      if(this.form_direccion.direccion != null) return this.form_direccion.direccion.length > 0 ? true : false;
+    },
+    validar_referenciaDA(){
+      if(this.form_direccion.referencia == null) return null;
+      if(this.form_direccion.referencia != null) return this.form_direccion.referencia.length > 0 ? true : false;
+    },
+    // DNI
+    validar_paisDNI(){
+      if(this.form.paisDNI == null) return null;
+      if(this.form.paisDNI != null) return this.form.paisDNI > 0 ? false : true;
+    },
+    validar_departamentoDNI(){
+      if(this.form.departamentoDNI == null) return null;
+      if(this.form.departamentoDNI != null) return this.form.departamentoDNI > 0 ? true : false;
+    },
+    validar_provinciaDNI(){
+      if(this.form.provinciaDNI == null) return null;
+      if(this.form.provinciaDNI != null) return this.form.provinciaDNI > 0 ? true : false;
+    },
+    validar_distritoDNI(){
+      if(this.form_dni.ubigeo_id == null) return null;
+      if(this.form_dni.ubigeo_id != null) return this.form_dni.ubigeo_id > 0 ? true : false;
+    },
+    validar_direccionDNI(){
+      if(this.form_dni.direccion == null) return null;
+      if(this.form_dni.direccion != null) return this.form_dni.direccion.length > 0 ? true : false;
+    },
+    validar_referenciaDNI(){
+      if(this.form_dni.referencia == null) return null;
+      if(this.form_dni.referencia != null) return this.form_dni.referencia.length > 0 ? true : false;
     },
   },
   methods: {

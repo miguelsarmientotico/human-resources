@@ -1,9 +1,9 @@
 <template>
   <div>
+    <b-alert show variant="secondary">
     <b-card>
-      <b-alert show variant="secondary">
-        id del personal principal: {{persona_id}}<br>
-        id del tipo de familiar: {{familia.id}}
+        <!-- id del personal principal: {{persona_id}}<br>
+        id del tipo de familiar: {{familia.id}} -->
         <h5 style="color: #64001D;">Datos personales del {{familia.name}}</h5>
             <b-row>
               <b-col>
@@ -14,6 +14,10 @@
                     placeholder="Ingrese nombre"
                     autocomplete="off"
                     :formatter="formatter"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :state="validar_nombre"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                     <div v-if="$page.props.errors.nombres" class="text-danger">
                     {{ $page.props.errors.nombres }}
@@ -27,7 +31,11 @@
                     v-model="familiarForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
                     :formatter="formatter"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                     autocomplete="off"
+                    :state="validar_apellidoP"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                     <div v-if="$page.props.errors.apellido_paterno" class="text-danger">
                     {{ $page.props.errors.apellido_paterno }}
@@ -42,8 +50,12 @@
                     id="input-9"
                     v-model="familiarForm.apellido_materno"
                     :formatter="formatter"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                     placeholder="Ingrese apellido materno"
                     autocomplete="off"
+                    :state="validar_apellidoM"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                     <div v-if="$page.props.errors.apellido_materno" class="text-danger">
                     {{ $page.props.errors.apellido_materno }}
@@ -54,8 +66,13 @@
                 <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10">
                     <b-form-select 
                       v-model="familiarForm.nacionalidad" 
-                      :options="optionPais" 
-                      class="mt-0">
+                      :options="optionPais"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      class="mt-0"
+                      :state="validar_nacionalidad"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione país</option>
                       </template>
@@ -71,12 +88,20 @@
                 <b-form-group id="input-group-11" label="Sexo:" label-for="input-11">
                     <b-form-radio
                       v-model="familiarForm.sexo"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                       value="M"
+                      :state="validar_sexo"
+                      aria-describedby="input-live-feedback"
+                      trim
                       >Masculino
                     </b-form-radio>
                     <b-form-radio
                       v-model="familiarForm.sexo"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                       value="F"
+                      :state="validar_sexo"
+                      aria-describedby="input-live-feedback"
+                      trim
                       >Femenino
                     </b-form-radio>
                     <div v-if="$page.props.errors.sexo" class="text-danger">
@@ -89,9 +114,13 @@
                   <b-form-datepicker
                     id="example-datepicker"
                     v-model="familiarForm.fecha_nacimiento"
+                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                     locale="es-ES"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
+                    :state="validar_fechaN"
+                    aria-describedby="input-live-feedback"
+                    trim
                   >
                   <template v-slot:first>
                         <option :value="null" disabled>Fije fecha de nacimiento</option>
@@ -107,8 +136,13 @@
                 <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17">
                     <b-form-select 
                       v-model="familiarForm.estado_civil" 
-                      :options="optionEstadoCivil" 
-                      class="mt-0">
+                      :options="optionEstadoCivil"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      class="mt-0"
+                      :state="validar_EstadoC"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione estado civil</option>
                       </template>
@@ -125,7 +159,11 @@
                     id="input-14"
                     v-model="familiarForm.correo_principal"
                     placeholder="Ingrese correo personal"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                     autocomplete="off"
+                    :state="validar_correoP"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                     <div v-if="$page.props.errors.correo_principal" class="text-danger">
                     {{ $page.props.errors.correo_principal }}
@@ -142,8 +180,12 @@
                     v-model="familiarForm.celular"
                     placeholder="Ingrese numero celular"
                     autocomplete="off"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                     type="text"
                     @keypress="isNumber($event)"
+                    :state="validar_celular"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                     <div v-if="$page.props.errors.celular" class="text-danger">
                     {{ $page.props.errors.celular }}
@@ -157,8 +199,12 @@
                     v-model="familiarForm.telefono"
                     placeholder="Ingrese numero de telefóno"
                     autocomplete="off"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                     type="text"
                     @keypress="isNumber($event)"
+                    :state="validar_telefono"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                     <div v-if="$page.props.errors.telefono" class="text-danger">
                     {{ $page.props.errors.telefono }}
@@ -166,17 +212,22 @@
                 </b-form-group>                
               </b-col>
             </b-row>
-            </b-alert>
+            <!-- </b-alert> -->
             <br>
-            <b-alert show variant="secondary">
+            <!-- <b-alert show variant="secondary"> -->
             <h5 style="color: #64001D;">Dirección de nacimiento del {{familia.name}}:</h5>
             <b-row>
               <b-col>
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
                     <b-form-select 
                       v-model="form.paisN" 
-                      :options="optionPais" 
-                      class="mt-0">
+                      :options="optionPais"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      class="mt-0"
+                      :state="validar_paisN"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                     </b-form-select>
                     <div v-if="$page.props.errors.paisN" class="text-danger">
                     {{ $page.props.errors.paisN }}
@@ -187,8 +238,13 @@
                 <b-form-group id="input-group-22" label="Departamento:" label-for="input-22">
                     <b-form-select 
                       v-model="form.departamentoN" 
-                      :options="optionDepartamentoN" 
-                      class="mt-0">
+                      :options="optionDepartamentoN"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      class="mt-0"
+                      :state="validar_departamentoN"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione departamento</option>
                       </template>
@@ -203,7 +259,12 @@
                     <b-form-select 
                       v-model="form.provinciaN" 
                       :options="optionProvinciaN"
-                      class="mt-0">
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      class="mt-0"
+                      :state="validar_provinciaN"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione provincia</option>
                       </template>
@@ -219,8 +280,13 @@
                 <b-form-group id="input-group-24" label="Distrito:" label-for="input-24">
                     <b-form-select 
                       v-model="form_nacimiento.ubigeo_id" 
-                      :options="optionDistritoN" 
-                      class="mt-0">
+                      :options="optionDistritoN"
+                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      class="mt-0"
+                      :state="validar_distritoN"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione distrito</option>
                       </template>
@@ -235,9 +301,13 @@
                     <b-form-input
                     id="input-25"
                     v-model="form_nacimiento.direccion"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                     placeholder="Ingrese dirección"
                     autocomplete="off"
                     :formatter="formatter"
+                    :state="validar_direccionN"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                 </b-form-group>
               </b-col>
@@ -246,19 +316,34 @@
                     <b-form-input
                     id="input-26"
                     v-model="form_nacimiento.referencia"
+                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
                     placeholder="Ingrese referencia"
                     autocomplete="off"
                     :formatter="formatter"
+                    :state="validar_referenciaN"
+                    aria-describedby="input-live-feedback"
+                    trim
                     ></b-form-input>
                 </b-form-group>
               </b-col>
             </b-row>
-            </b-alert>
+            <!-- </b-alert> -->
             <b-row>
               <b-col class="text-center">
-                <b-button variant="danger" @click="limpiar">Limpiar</b-button>
-                <b-button @click="registrar" variant="success">
+                <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+                <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
+                :disabled="validar_state"
+                >
                   Registrar
+                </b-button>
+                <b-button
+                  v-if="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                  @click="accion = 'Editar'"
+                  variant="warning"
+                  >Editar</b-button
+                >
+                <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                  Actualizar
                 </b-button>
               </b-col>
             </b-row>
@@ -268,6 +353,7 @@
           </b-nav-item>
         </template>
     </b-card>
+    </b-alert>
   </div>
 </template>
 
@@ -281,6 +367,7 @@ export default {
   },
   data() {
     return {
+      accion: "",
       form_nacimiento: {
         ubigeo_id: null,
         direccion: null,
@@ -340,6 +427,108 @@ export default {
   created() {
     this.loadPaises();
     this.loadDepartamentos();
+    this.accion = "Crear";
+  },
+    computed: {
+    validar_state(){
+
+      if(this.form.paisN == 'PERU'){
+        if(
+          this.validar_paisN == null || this.validar_paisN == false ||
+
+          this.validar_departamentoN == null || this.validar_departamentoN == false ||
+          this.validar_provinciaN == null || this.validar_provinciaN == false ||
+          this.validar_distritoN == null || this.validar_distritoN == false ||
+
+          this.validar_direccionN == null || this.validar_direccionN == false ||
+          this.validar_referenciaN == null || this.validar_referenciaN == false
+          ){
+          return true;
+          }
+          else{
+            return false;
+          }
+      }
+      if(this.form.paisN != 'PERU'){
+        if(
+          this.validar_paisN == null || this.validar_paisN == false ||
+          this.validar_direccionN == null || this.validar_direccionN == false ||
+          this.validar_referenciaN == null || this.validar_referenciaN == false
+          ){
+          return true;
+          }
+          else{
+            return false;
+          }
+      }
+
+
+    },
+    validar_nombre() {
+      if(this.familiarForm.nombres == null) return null;
+      if(this.familiarForm.nombres != null) return this.familiarForm.nombres.length > 0 ? true : false;
+    },
+    validar_apellidoP() {
+      if(this.familiarForm.apellido_paterno == null) return null;
+      if(this.familiarForm.apellido_paterno != null) return this.familiarForm.apellido_paterno.length > 0 ? true : false;
+    },
+    validar_apellidoM() {
+      if(this.familiarForm.apellido_materno == null) return null;
+      if(this.familiarForm.apellido_materno != null) return this.familiarForm.apellido_materno.length > 0 ? true : false;
+    },
+    validar_correoP() {
+      if(this.familiarForm.correo_principal == null) return null;
+      if(this.familiarForm.correo_principal != null) return this.familiarForm.correo_principal.length > 0 ? true : false;
+    },
+    validar_celular() {
+      if(this.familiarForm.celular == null) return null;
+      if(this.familiarForm.celular != null) return this.familiarForm.celular.length > 0 ? true : false;
+    },
+    validar_telefono() {
+      if(this.familiarForm.telefono == null) return null;
+      if(this.familiarForm.telefono != null) return this.familiarForm.telefono.length > 0 ? true : false;
+    },
+    validar_sexo() {
+      if(this.familiarForm.sexo == null) return null;
+      if(this.familiarForm.sexo != null) return this.familiarForm.sexo.length > 0 ? true : false;
+    },
+    validar_nacionalidad() {
+      if(this.familiarForm.nacionalidad == null) return null;
+      if(this.familiarForm.nacionalidad != null) return this.familiarForm.nacionalidad.length > 0 ? true : false;
+    },
+    validar_fechaN(){
+      if(this.familiarForm.fecha_nacimiento == null) return null;
+      if(this.familiarForm.fecha_nacimiento != null) return this.familiarForm.fecha_nacimiento.length > 0 ? true : false;
+    },
+    validar_EstadoC(){
+      if(this.familiarForm.estado_civil == null) return null;
+      if(this.familiarForm.estado_civil != null) return this.familiarForm.estado_civil.length > 0 ? true : false;
+    },
+
+    validar_paisN(){
+      if(this.form.paisN == null) return null;
+      if(this.form.paisN != null) return this.form.paisN > 0 ? false : true;
+    },
+    validar_departamentoN(){
+      if(this.form.departamentoN == null) return null;
+      if(this.form.departamentoN != null) return this.form.departamentoN > 0 ? true : false;
+    },
+    validar_provinciaN(){
+      if(this.form.provinciaN == null) return null;
+      if(this.form.provinciaN != null) return this.form.provinciaN > 0 ? true : false;
+    },
+    validar_distritoN(){
+      if(this.form_nacimiento.ubigeo_id == null) return null;
+      if(this.form_nacimiento.ubigeo_id != null) return this.form_nacimiento.ubigeo_id > 0 ? true : false;
+    },
+    validar_direccionN(){
+      if(this.form_nacimiento.direccion == null) return null;
+      if(this.form_nacimiento.direccion != null) return this.form_nacimiento.direccion.length > 0 ? true : false;
+    },
+    validar_referenciaN(){
+      if(this.form_nacimiento.referencia == null) return null;
+      if(this.form_nacimiento.referencia != null) return this.form_nacimiento.referencia.length > 0 ? true : false;
+    },
   },
   watch: {
     "form.departamentoN" (val) {
@@ -426,6 +615,7 @@ export default {
       axios
         .post("escalafon/registrar-familiares", formulario)
         .then(response => {
+          this.accion = "Mostrar_familiar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {

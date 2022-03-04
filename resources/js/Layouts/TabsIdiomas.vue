@@ -10,7 +10,11 @@
                     v-model="idiomaForm.idioma_id" 
                     :options="tipo_idiomas"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
-                    class="mt-0">
+                    class="mt-0"
+                    :state="validar_idiomaT"
+                    aria-describedby="input-live-feedback"
+                    trim
+                    >
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione idioma</option>
                     </template>
@@ -23,7 +27,11 @@
                     v-model="idiomaForm.nivel_conversacion" 
                     :options="optionsNivelIdioma" 
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
-                    class="mt-0">
+                    class="mt-0"
+                    :state="validar_idiomaNC"
+                    aria-describedby="input-live-feedback"
+                    trim
+                    >
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione</option>
                     </template>
@@ -36,7 +44,11 @@
                     v-model="idiomaForm.nivel_escritura" 
                     :options="optionsNivelIdioma" 
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
-                    class="mt-0">
+                    class="mt-0"
+                    :state="validar_idiomaNE"
+                    aria-describedby="input-live-feedback"
+                    trim
+                    >
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione</option>
                     </template>
@@ -85,7 +97,9 @@
           <b-row>
             <b-col class="text-center">
               <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
+              :disabled="validar_state"
+              >
                 Registrar
               </b-button>
               <b-button
@@ -140,6 +154,32 @@ export default {
   created() {
     this.buscarIdioTipo();
     this.accion = "Crear";
+  },
+  computed: {
+    validar_state(){
+      if(
+        this.validar_idiomaT == null || this.validar_idiomaT == false ||
+        this.validar_idiomaNC == null || this.validar_idiomaNC == false ||
+        this.validar_idiomaNE == null || this.validar_idiomaNE == false 
+        ){
+        return true;
+      }
+      else{
+        return false;
+      }
+    },
+    validar_idiomaT() {
+      if(this.idiomaForm.idioma_id == null) return null;
+      if(this.idiomaForm.idioma_id != null) return this.idiomaForm.idioma_id > 0 ? true : false;
+    },
+    validar_idiomaNC() {
+      if(this.idiomaForm.nivel_conversacion == null) return null;
+      if(this.idiomaForm.nivel_conversacion != null) return this.idiomaForm.nivel_conversacion > 0 ? true : false;
+    },
+    validar_idiomaNE() {
+      if(this.idiomaForm.nivel_escritura == null) return null;
+      if(this.idiomaForm.nivel_escritura != null) return this.idiomaForm.nivel_escritura > 0 ? true : false;
+    },
   },
   methods: {
     verNombreArchivo(event) {

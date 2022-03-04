@@ -11,14 +11,17 @@
                   :options="tipo_documentos"
                   :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
                   class="mt-0"
+                  :state="validar_tipoD"
+                  aria-describedby="input-live-feedback"
+                  trim
                   >
                   <template v-slot:first>
                     <option :value="null" disabled>Seleccione tipo documento</option>
                   </template>
                 </b-form-select>
-                <div v-if="$page.props.errors.tipo_documento_id" class="text-danger">
+                <!-- <div v-if="$page.props.errors.tipo_documento_id" class="text-danger">
                 {{ $page.props.errors.tipo_documento_id }}
-                </div>
+                </div> -->
             </b-form-group>
           </b-col>
           <b-col>
@@ -30,10 +33,16 @@
                 autocomplete="off"
                 :formatter="formatter"
                 :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                :state="validar_numD"
+                aria-describedby="input-live-feedback"
+                trim
                 ></b-form-input>
-                <div v-if="$page.props.errors.numero_documento" class="text-danger">
+                <!-- <div v-if="$page.props.errors.numero_documento" class="text-danger">
                 {{ $page.props.errors.numero_documento }}
-                </div>
+                </div> -->
+                <b-form-invalid-feedback id="input-live-feedback">
+                  Debe ingresar el número de documento del trabajador
+                </b-form-invalid-feedback>
             </b-form-group>
           </b-col>
           <b-col>
@@ -44,7 +53,11 @@
                 :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
                 placeholder="Seleccione fecha"
                 :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                class="mb-2">
+                class="mb-2"
+                :state="validar_fechaV"
+                aria-describedby="input-live-feedback"
+                trim
+                >
                 </b-form-datepicker>
             </b-form-group>
           </b-col>
@@ -182,7 +195,9 @@
         <b-row>
           <b-col class="text-center">
             <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-            <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+            <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
+             :disabled="validar_state"
+            >
               Registrar
             </b-button>
             <b-button
@@ -232,9 +247,36 @@ export default {
       },
     };
   },
+
   created() {
     this.buscarDocuTipo();
     this.accion = "Crear";
+  },
+  computed: {
+    validar_state(){
+      if(
+        this.validar_tipoD == null || this.validar_tipoD == false ||
+        this.validar_numD == null || this.validar_numD == false ||
+        this.validar_fechaV == null || this.validar_fechaV == false 
+        ){
+        return true;
+      }
+      else{
+        return false;
+      }
+    },
+    validar_tipoD() {
+      if(this.documentoForm.tipo_documento_id == null) return null;
+      if(this.documentoForm.tipo_documento_id != null) return this.documentoForm.tipo_documento_id > 0 ? true : false;
+    },
+    validar_numD() {
+      if(this.documentoForm.numero_documento == null) return null;
+      if(this.documentoForm.numero_documento != null) return this.documentoForm.numero_documento.length > 0 ? true : false;
+    },
+    validar_fechaV() {
+      if(this.documentoForm.fecha_vencimiento == null) return null;
+      if(this.documentoForm.fecha_vencimiento != null) return this.documentoForm.fecha_vencimiento.length > 0 ? true : false;
+    },
   },
   methods: {
     formatter (value) {

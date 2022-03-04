@@ -85,10 +85,11 @@
           <template v-slot:cell(acciones)="row">
              <inertia-link
               v-if="!row.item.deleted_at"
-              class="btn btn-primary btn-sm"
+              class="btn btn-warning btn-sm"
               :href="route('escalafon.legajos.show', row.item.id)"
             >
-              <b-icon icon="eye"></b-icon>
+              <b-icon icon="pencil-square"
+               variant="light"></b-icon>
             </inertia-link> 
             <!-- <b-button
               v-if="!row.item.deleted_at"
@@ -112,8 +113,17 @@
                 size="sm"
                 @click="row.toggleDetails"
                 class="mr-2 mt-0"
+                variant="primary"
             >
-                {{ row.detailsShowing ? "Ocultar" : "Mostrar" }} Detalles
+                {{row.detailsShowing ? "Ocultar" : "Mostrar"}}
+                <b-icon v-if="row.detailsShowing == true "
+                  icon="chevron-up"
+                  variant="light">
+                </b-icon>
+                <b-icon v-if="row.detailsShowing == false "
+                  icon="chevron-down"
+                  variant="light">
+                </b-icon>
             </b-button>
           </template>
           <template v-slot:row-details="row">

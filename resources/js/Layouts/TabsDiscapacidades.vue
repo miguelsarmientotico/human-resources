@@ -10,7 +10,11 @@
                     v-model="discapacidadForm.tipo_discapacidad_id" 
                     :options="tipo_discapacidades"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
-                    class="mt-0">
+                    class="mt-0"
+                    :state="validar_discapacidadT"
+                    aria-describedby="input-live-feedback"
+                    trim
+                    >
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione discapacidad</option>
                     </template>
@@ -62,9 +66,20 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button @click="registrar" variant="success">
+              <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
+                :disabled="validar_state"
+              >
                 Registrar
+              </b-button>
+              <b-button
+                v-if="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
+                @click="accion = 'Editar'"
+                variant="warning"
+                >Editar</b-button
+              >
+              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                Actualizar
               </b-button>
             </b-col>
           </b-row>
@@ -100,6 +115,22 @@ export default {
   created() {
     this.buscarIdioTipo();
     this.accion = "Crear";
+  },
+  computed: {
+    validar_state(){
+      if(
+        this.validar_discapacidadT == null || this.validar_discapacidadT == false 
+        ){
+        return true;
+      }
+      else{
+        return false;
+      }
+    },
+    validar_discapacidadT() {
+      if(this.discapacidadForm.tipo_discapacidad_id == null) return null;
+      if(this.discapacidadForm.tipo_discapacidad_id != null) return this.discapacidadForm.tipo_discapacidad_id > 0 ? true : false;
+    },
   },
   methods: {
     verNombreArchivo(event) {

@@ -182,7 +182,7 @@ import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["legajo", "tipo_documentos", "idiomas","tipo_discapacidades","grados"],
+  props: ["persona", "tipo_documentos", "idiomas", "tipo_discapacidades", "grados"],
   components: {
     AdminLayout,
     TabsFamilia,

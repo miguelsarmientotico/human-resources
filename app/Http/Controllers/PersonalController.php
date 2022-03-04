@@ -55,9 +55,6 @@ class PersonalController extends Controller
     {
         \Log::info($request);
         dd($request);
-        $input = $request->validate([
-            'id' => 'required',
-        ]);
         dd($legajo);
 
         $legajo->nombres = $request->nombres;
@@ -585,14 +582,28 @@ class PersonalController extends Controller
             ->get();
         return $query;
     }
+
     public function getUbicacionesDetalle(Persona $persona)
     {
         $query = InfoDireccion::join('ubigeos as u', 'u.id', 'info_direcciones.ubigeo_id')
-            ->select('info_direcciones.*', 'u.ubigeo')
+            ->select('info_direcciones.*', 'u.*')
             ->where('info_direcciones.persona_id', $persona->id)
             ->get();
+        
+        foreach($query as $q)
+        {
+            if($q->ubigeo_info->parent_id != null){
+                $q->distrito = $q->ubigeo_info->description;
+                $q->provincia = $q->ubigeo_info->ubigeo_parent->description;
+                $q->departamento = $q->ubigeo_info->ubigeo_parent->ubigeo_parent->description;
+                $q->pais = $q->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+            } else {
+                $q->pais = $q->ubigeo_info->description;
+            }
+        }
         return $query;
     }
+
     public function getIdiomas(Persona $persona)
     {
         $query = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
@@ -601,6 +612,7 @@ class PersonalController extends Controller
             ->get();
         return $query;
     }
+
     public function getEstudios(Persona $persona)
     {   
         $query = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')->join('instituciones as i', 'i.id', 'estudios.institucion_id')
@@ -609,13 +621,9 @@ class PersonalController extends Controller
             ->get();
         return $query;
     }
+
     public function getFamiliar(Persona $persona)
     {
-        // $query = Familia::join('tipo_familiares as f', 'f.id', 'familiares.tipo_familiar_id')
-        //     ->select('familiares.*', 'f.descripcion')
-        //     ->where('familiares.titular_persona_id', $persona->id)
-        //     ->get();
-        // return $query;
         $query = Familia::join('tipo_familiares as f', 'f.id', 'familiares.tipo_familiar_id')->join('personas as p', 'p.id', 'familiares.familiar_persona_id')
             ->select('familiares.*', 'f.descripcion', 'p.*')
             ->where('familiares.titular_persona_id', $persona->id)
