@@ -185,7 +185,7 @@ export default {
   methods: {
     getElementTable(tipo_institucion_id) {
       const item = this.tipo_instituciones.find(element => element.id === tipo_institucion_id);
-      return item.nombre;
+      return item.descripcion;
     },
     refreshTable() {
       this.$refs.tbl_instituciones.refresh();
