@@ -179,6 +179,9 @@ export default {
       filter: null,
     };
   },
+  created (){
+    console.log(this.tipo_instituciones);
+  },
   methods: {
     getElementTable(tipo_institucion_id) {
       const item = this.tipo_instituciones.find(element => element.id === tipo_institucion_id);
