@@ -5,7 +5,12 @@
         <h5 style="color: #64001D;">Datos Personales del Trabajador</h5>
             <b-row>
               <b-col>
-                <b-form-group id="input-group-7" label="Nombres:" label-for="input-7">
+                <b-form-group id="input-group-7" 
+                  label="Nombres:"
+                  label-for="input-7"
+                  :state="validar_nombre"
+                  invalid-feedback="Debe ingresar el nombre del trabajador"
+                  >
                     <b-form-input
                     id="input-7"
                     v-model="legajoForm.nombres"
@@ -14,40 +19,34 @@
                     :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     :formatter="formatter"
                     required
-                    :state="validar_nombre"
-                    aria-describedby="input-live-feedback"
                     trim
                     ></b-form-input>
-                    <b-form-invalid-feedback id="input-live-feedback">
-                      Debe ingresar el nombre del trabajador
-                    </b-form-invalid-feedback>
-                    <!-- <div v-if="$page.props.errors.nombres" class="text-danger">
-                    {{ $page.props.errors.nombres }}
-                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group id="input-group-8" label="Apellido Paterno:" label-for="input-8">
+                <b-form-group id="input-group-8" label="Apellido Paterno:" label-for="input-8"
+                  :state="validar_apellidoP"
+                  invalid-feedback="Debe ingresar el apellido paterno del trabajador"                
+                >
                     <b-form-input
                     id="input-8"
                     v-model="legajoForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
                     :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     :formatter="formatter"
+                    required
                     autocomplete="off"
-                    :state="validar_apellidoP"
-                    aria-describedby="input-live-feedback"
                     trim
                     ></b-form-input>
-                    <b-form-invalid-feedback id="input-live-feedback">
-                      Debe ingresar el apellido paterno del trabajador
-                    </b-form-invalid-feedback>
                 </b-form-group>
               </b-col>
             </b-row>
             <b-row>
               <b-col>
-                <b-form-group id="input-group-9" label="Apellido Materno:" label-for="input-9">
+                <b-form-group id="input-group-9" label="Apellido Materno:" label-for="input-9"
+                :state="validar_apellidoM"
+                invalid-feedback="Debe ingresar el apellido materno del trabajador"        
+                >
                     <b-form-input
                     id="input-9"
                     v-model="legajoForm.apellido_materno"
@@ -55,24 +54,20 @@
                     placeholder="Ingrese apellido materno"
                     :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                     autocomplete="off"
-                    :state="validar_apellidoM"
-                    aria-describedby="input-live-feedback"
                     trim
                     ></b-form-input>
-                    <b-form-invalid-feedback id="input-live-feedback">
-                      Debe ingresar el apellido materno del trabajador
-                    </b-form-invalid-feedback>
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10">
+                <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10"
+                :state="validar_nacionalidad"
+                invalid-feedback="Debe seleccionar el pais del trabajador"        
+                >
                     <b-form-select
                       v-model="legajoForm.nacionalidad"
                       :options="optionPais"
                       :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       class="mt-0"
-                      :state="validar_nacionalidad"
-                      aria-describedby="input-live-feedback"
                       trim
                       >
                       <template v-slot:first>
@@ -84,13 +79,14 @@
             </b-row>
             <b-row>
               <b-col>
-                <b-form-group id="input-group-11" label="Sexo:" label-for="input-11">
+                <b-form-group id="input-group-11" label="Sexo:" label-for="input-11"
+                :state="validar_sexo"
+                invalid-feedback="Debe seleccionar el sexo del trabajador"        
+                >
                     <b-form-radio
                       v-model="legajoForm.sexo"
                       :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       value="M"
-                      :state="validar_sexo"
-                      aria-describedby="input-live-feedback"
                       trim
                       >Masculino
                     </b-form-radio>
@@ -98,15 +94,16 @@
                       v-model="legajoForm.sexo"
                       :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       value="F"
-                      :state="validar_sexo"
-                      aria-describedby="input-live-feedback"
                       trim
                       >Femenino
                     </b-form-radio>
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group id="input-group-14" label="Fecha nacimiento:" label-for="input-2">
+                <b-form-group id="input-group-14" label="Fecha nacimiento:" label-for="input-2"
+                :state="validar_fechaN"
+                invalid-feedback="Debe seleccionar la fecha de nacimiento"  
+                >
                   <b-form-datepicker
                     id="example-datepicker"
                     v-model="legajoForm.fecha_nacimiento"
@@ -114,13 +111,8 @@
                     locale="es-ES"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                    :state="validar_fechaN"
-                    aria-describedby="input-live-feedback"
                     trim
                   >
-                  <!-- <div v-if="$page.props.errors.fecha_nacimiento" class="text-danger">
-                    {{ $page.props.errors.fecha_nacimiento }}
-                  </div> -->
                   <template v-slot:first>
                         <option :value="null" disabled>Fije fecha de nacimiento</option>
                   </template>
@@ -132,51 +124,50 @@
             </b-row>
             <b-row>
               <b-col>
-                <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17">
+                <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17"
+                  :state="validar_EstadoC"
+                  invalid-feedback="Debe seleccionar el estado civil del trabajador"  
+                >
                     <b-form-select
                       v-model="legajoForm.estado_civil"
                       :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       :options="optionEstadoCivil"
                       class="mt-0"
-                      :state="validar_EstadoC"
-                      aria-describedby="input-live-feedback"
                       trim
                       >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione estado civil</option>
                       </template>
                     </b-form-select>
-                    <!-- <div v-if="$page.props.errors.estado_civil" class="text-danger">
-                    {{ $page.props.errors.estado_civil }}
-                    </div> -->
                 </b-form-group>
 
               </b-col>
               <b-col>
-                <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18">
+                <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18"
+                :state="validar_grupoS"
+                invalid-feedback="Debe seleccionar el grupo sanguineo del trabajador"  
+                >
                     <b-form-select
                       v-model="legajoForm.grupo_sanguineo"
                       :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
                       :options="optionGrupoSanguineo"
                       class="mt-0"
-                      :state="validar_grupoS"
-                      aria-describedby="input-live-feedback"
                       trim
                       >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione grupo sanguineo</option>
                       </template>
                     </b-form-select>
-                    <!-- <div v-if="$page.props.errors.grupo_sanguineo" class="text-danger">
-                    {{ $page.props.errors.grupo_sanguineo }}
-                    </div> -->
                 </b-form-group>
               </b-col>
 
             </b-row>
             <b-row>
               <b-col>
-                <b-form-group id="input-group-13" label="Correo Institucional:" label-for="input-13">
+                <b-form-group id="input-group-13" label="Correo Institucional:" label-for="input-13"
+                :state="validar_correoI"
+                invalid-feedback="Debe ingresar el correo institucional del trabajador"  
+                >
                     <b-form-input
                     id="input-13"
                     v-model="legajoForm.correo_institucional"
@@ -184,20 +175,15 @@
                     placeholder="Ingrese correo insitucional"
                     autocomplete="off"
                     required
-                    :state="validar_correoI"
-                    aria-describedby="input-live-feedback"
                     trim
                     ></b-form-input>
-                    <!-- <div v-if="$page.props.errors.correo_institucional" class="text-danger">
-                    {{ $page.props.errors.correo_institucional }}
-                    </div> -->
-                    <b-form-invalid-feedback id="input-live-feedback">
-                      Debe ingresar el correo institucional del trabajador
-                    </b-form-invalid-feedback>
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14">
+                <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14"
+                :state="validar_correoP"
+                invalid-feedback="Debe ingresar el correo personal del trabajador"  
+                >
                     <b-form-input
                     id="input-14"
                     v-model="legajoForm.correo_principal"
@@ -205,22 +191,17 @@
                     placeholder="Ingrese correo personal"
                     autocomplete="off"
                     required
-                    :state="validar_correoP"
-                    aria-describedby="input-live-feedback"
                     trim
                     ></b-form-input>
-                    <!-- <div v-if="$page.props.errors.correo_principal" class="text-danger">
-                    {{ $page.props.errors.correo_principal }}
-                    </div> -->
-                    <b-form-invalid-feedback id="input-live-feedback">
-                      Debe ingresar el correo personal del trabajador
-                    </b-form-invalid-feedback>
                 </b-form-group>
               </b-col>
             </b-row>
             <b-row>
               <b-col>
-                <b-form-group id="input-group-16" label="Celular:" label-for="input-16">
+                <b-form-group id="input-group-16" label="Celular:" label-for="input-16"
+                :state="validar_celular"
+                invalid-feedback="Debe ingresar el número celular del trabajador"  
+                >
                     <b-form-input
                     id="input-16"
                     v-model="legajoForm.celular"
@@ -230,20 +211,16 @@
                     type="text"
                     @keypress="isNumber($event)"
                     required
-                    :state="validar_celular"
-                    aria-describedby="input-live-feedback"
                     trim
                     ></b-form-input>
-                    <!-- <div v-if="$page.props.errors.celular" class="text-danger">
-                    {{ $page.props.errors.celular }}
-                    </div> -->
-                    <b-form-invalid-feedback id="input-live-feedback">
-                      Debe ingresar el número celular del trabajador
-                    </b-form-invalid-feedback>
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group id="input-group-15" label="Teléfono:" label-for="input-15">
+                <b-form-group id="input-group-15" label="Teléfono:" label-for="input-15"
+                :state="validar_telefono"
+                invalid-feedback="Debe ingresar el número teléfono del trabajador"  
+
+                >
                     <b-form-input
                     id="input-15"
                     v-model="legajoForm.telefono"
@@ -253,16 +230,8 @@
                     type="text"
                     @keypress="isNumber($event)"
                     required
-                    :state="validar_telefono"
-                    aria-describedby="input-live-feedback"
                     trim
                     ></b-form-input>
-                    <!-- <div v-if="$page.props.errors.telefono" class="text-danger">
-                    {{ $page.props.errors.telefono }}
-                    </div> -->
-                    <b-form-invalid-feedback id="input-live-feedback">
-                      Debe ingresar el número teléfono del trabajador
-                    </b-form-invalid-feedback>
                 </b-form-group>
               </b-col>
             </b-row>
@@ -377,8 +346,7 @@ export default {
         this.validar_grupoS == null || this.validar_grupoS == false 
         ){
         return true;
-      }
-      else{
+      } else {
         return false;
       }
     },
@@ -411,23 +379,23 @@ export default {
       if(this.legajoForm.telefono != null) return this.legajoForm.telefono.length > 0 ? true : false;
     },
     validar_sexo() {
-      if(this.legajoForm.sexo == null) return null;
+      if(this.legajoForm.sexo == null) return false;
       if(this.legajoForm.sexo != null) return this.legajoForm.sexo.length > 0 ? true : false;
     },
     validar_nacionalidad() {
-      if(this.legajoForm.nacionalidad == null) return null;
+      if(this.legajoForm.nacionalidad == null) return false;
       if(this.legajoForm.nacionalidad != null) return this.legajoForm.nacionalidad.length > 0 ? true : false;
     },
     validar_fechaN(){
-      if(this.legajoForm.fecha_nacimiento == null) return null;
+      if(this.legajoForm.fecha_nacimiento == null) return false;
       if(this.legajoForm.fecha_nacimiento != null) return this.legajoForm.fecha_nacimiento.length > 0 ? true : false;
     },
     validar_EstadoC(){
-      if(this.legajoForm.estado_civil == null) return null;
+      if(this.legajoForm.estado_civil == null) return false;
       if(this.legajoForm.estado_civil != null) return this.legajoForm.estado_civil.length > 0 ? true : false;
     },
     validar_grupoS(){
-      if(this.legajoForm.grupo_sanguineo == null) return null;
+      if(this.legajoForm.grupo_sanguineo == null) return false;
       if(this.legajoForm.grupo_sanguineo != null) return this.legajoForm.grupo_sanguineo.length > 0 ? true : false;
     },
   },
