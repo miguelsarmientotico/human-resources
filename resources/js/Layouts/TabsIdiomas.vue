@@ -5,14 +5,15 @@
         <h5 style="color: #64001D;">Datos para crear un nuevo idioma.</h5>
             <b-row>
             <b-col>
-            <b-form-group id="input-group-23" label="Idioma:" label-for="input-23">
+            <b-form-group id="input-group-23" label="Idioma:" label-for="input-23"
+            :state="validar_idiomaT"
+            invalid-feedback="Debe seleccionar el idioma"
+            >
                 <b-form-select 
                     v-model="idiomaForm.idioma_id" 
                     :options="tipo_idiomas"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
                     class="mt-0"
-                    :state="validar_idiomaT"
-                    aria-describedby="input-live-feedback"
                     trim
                     >
                     <template v-slot:first>
@@ -22,14 +23,15 @@
                 </b-form-group>
             </b-col>
             <b-col>
-                <b-form-group id="input-group-23" label="Nivel Conversación:" label-for="input-23">
+                <b-form-group id="input-group-23" label="Nivel Conversación:" label-for="input-23"
+                  :state="validar_idiomaNC"
+                  invalid-feedback="Debe seleccionar el nivel de conversacion"
+                >
                 <b-form-select 
                     v-model="idiomaForm.nivel_conversacion" 
                     :options="optionsNivelIdioma" 
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
                     class="mt-0"
-                    :state="validar_idiomaNC"
-                    aria-describedby="input-live-feedback"
                     trim
                     >
                     <template v-slot:first>
@@ -39,14 +41,15 @@
                 </b-form-group>
             </b-col>
             <b-col>
-                <b-form-group id="input-group-23" label="Nivel Escritura:" label-for="input-23">
+                <b-form-group id="input-group-23" label="Nivel Escritura:" label-for="input-23"
+                  :state="validar_idiomaNE"
+                  invalid-feedback="Debe seleccionar el nivel de escritura"               
+                >
                 <b-form-select 
                     v-model="idiomaForm.nivel_escritura" 
                     :options="optionsNivelIdioma" 
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
                     class="mt-0"
-                    :state="validar_idiomaNE"
-                    aria-describedby="input-live-feedback"
                     trim
                     >
                     <template v-slot:first>
@@ -97,8 +100,7 @@
           <b-row>
             <b-col class="text-center">
               <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
-              :disabled="validar_state"
+              <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
               >
                 Registrar
               </b-button>
@@ -149,6 +151,7 @@ export default {
         { value: '2', text: 'INTERMEDIO' },
         { value: '3', text: 'AVANZADO' },
       ],
+      state_registro: false,
     };
   },
   created() {
@@ -156,32 +159,52 @@ export default {
     this.accion = "Crear";
   },
   computed: {
-    validar_state(){
-      if(
-        this.validar_idiomaT == null || this.validar_idiomaT == false ||
-        this.validar_idiomaNC == null || this.validar_idiomaNC == false ||
-        this.validar_idiomaNE == null || this.validar_idiomaNE == false 
-        ){
-        return true;
-      }
-      else{
-        return false;
-      }
-    },
+    // validar_state(){
+    //   if(
+    //     this.validar_idiomaT == null || this.validar_idiomaT == false ||
+    //     this.validar_idiomaNC == null || this.validar_idiomaNC == false ||
+    //     this.validar_idiomaNE == null || this.validar_idiomaNE == false 
+    //     ){
+    //     return true;
+    //   }
+    //   else{
+    //     return false;
+    //   }
+    // },
     validar_idiomaT() {
-      if(this.idiomaForm.idioma_id == null) return null;
-      if(this.idiomaForm.idioma_id != null) return this.idiomaForm.idioma_id > 0 ? true : false;
+      // if(this.idiomaForm.idioma_id == null) return null;
+      // if(this.idiomaForm.idioma_id != null) return this.idiomaForm.idioma_id > 0 ? true : false;
+      return (this.state_registro && this.idiomaForm.idioma_id == null) ?  false : true;
     },
     validar_idiomaNC() {
-      if(this.idiomaForm.nivel_conversacion == null) return null;
-      if(this.idiomaForm.nivel_conversacion != null) return this.idiomaForm.nivel_conversacion > 0 ? true : false;
+      // if(this.idiomaForm.nivel_conversacion == null) return null;
+      // if(this.idiomaForm.nivel_conversacion != null) return this.idiomaForm.nivel_conversacion > 0 ? true : false;
+      if(this.state_registro)
+        return (this.idiomaForm.nivel_conversacion == null) ? false : this.idiomaForm.nivel_conversacion.length > 0 && this.idiomaForm.nivel_conversacion.length < 251;
+      return (this.idiomaForm.nivel_conversacion == null) ? null : this.idiomaForm.nivel_conversacion.length > 0 && this.idiomaForm.nivel_conversacion.length < 251;
     },
     validar_idiomaNE() {
-      if(this.idiomaForm.nivel_escritura == null) return null;
-      if(this.idiomaForm.nivel_escritura != null) return this.idiomaForm.nivel_escritura > 0 ? true : false;
+      // if(this.idiomaForm.nivel_escritura == null) return null;
+      // if(this.idiomaForm.nivel_escritura != null) return this.idiomaForm.nivel_escritura > 0 ? true : false;
+      if(this.state_registro)
+        return (this.idiomaForm.nivel_escritura == null) ? false : this.idiomaForm.nivel_escritura.length > 0 && this.idiomaForm.nivel_escritura.length < 251;
+      return (this.idiomaForm.nivel_escritura == null) ? null : this.idiomaForm.nivel_escritura.length > 0 && this.idiomaForm.nivel_escritura.length < 251;
+
     },
   },
   methods: {
+    validar_state(){
+      this.state_registro = true;
+      if(this.validar_idiomaT == false)
+        return;
+      if(
+        // this.validar_idiomaT == null || this.validar_idiomaT == false ||
+        this.validar_idiomaNC == null || this.validar_idiomaNC == false ||
+        this.validar_idiomaNE == null || this.validar_idiomaNE == false 
+        )
+        return;
+      this.registrar();
+    },
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];

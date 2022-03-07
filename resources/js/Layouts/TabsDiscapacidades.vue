@@ -5,13 +5,15 @@
         <h5 style="color: #64001D;">Datos para crear una discapacidad.</h5>
             <b-row>
                 <b-col>
-                <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23">
+                <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23"
+                :state="validar_discapacidadT"
+                invalid-feedback="Debe seleccionar el tipo de discapacidad"
+                >
                 <b-form-select 
                     v-model="discapacidadForm.tipo_discapacidad_id" 
                     :options="tipo_discapacidades"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
                     class="mt-0"
-                    :state="validar_discapacidadT"
                     aria-describedby="input-live-feedback"
                     trim
                     >
@@ -67,8 +69,7 @@
           <b-row>
             <b-col class="text-center">
               <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
-                :disabled="validar_state"
+              <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
               >
                 Registrar
               </b-button>
@@ -110,6 +111,7 @@ export default {
       },
       tabs: [],
       tabCounter: 1,
+      state_registro:false,
     };
   },
   created() {
@@ -117,22 +119,29 @@ export default {
     this.accion = "Crear";
   },
   computed: {
-    validar_state(){
-      if(
-        this.validar_discapacidadT == null || this.validar_discapacidadT == false 
-        ){
-        return true;
-      }
-      else{
-        return false;
-      }
-    },
+    // validar_state(){
+    //   if(
+    //     this.validar_discapacidadT == null || this.validar_discapacidadT == false 
+    //     ){
+    //     return true;
+    //   }
+    //   else{
+    //     return false;
+    //   }
+    // },
     validar_discapacidadT() {
-      if(this.discapacidadForm.tipo_discapacidad_id == null) return null;
-      if(this.discapacidadForm.tipo_discapacidad_id != null) return this.discapacidadForm.tipo_discapacidad_id > 0 ? true : false;
+      // if(this.discapacidadForm.tipo_discapacidad_id == null) return null;
+      // if(this.discapacidadForm.tipo_discapacidad_id != null) return this.discapacidadForm.tipo_discapacidad_id > 0 ? true : false;
+      return (this.state_registro && this.discapacidadForm.tipo_discapacidad_id == null) ?  false : true;
     },
   },
   methods: {
+    validar_state(){
+      this.state_registro = true;   
+      if(this.validar_discapacidadT == false)
+        return;
+      this.registrar();       
+    },
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];

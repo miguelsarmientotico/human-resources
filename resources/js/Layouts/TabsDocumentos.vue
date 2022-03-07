@@ -5,27 +5,28 @@
         <h5 style="color: #64001D;">Datos para crear un nuevo Documento de Identidad</h5>
         <b-row>
           <b-col>
-            <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19">
+            <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19"
+            :state="validar_tipoD"
+            invalid-feedback="Debe seleccionar el tipo de documento"
+            >
                 <b-form-select 
                   v-model="documentoForm.tipo_documento_id" 
                   :options="tipo_documentos"
                   :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
                   class="mt-0"
-                  :state="validar_tipoD"
-                  aria-describedby="input-live-feedback"
                   trim
                   >
                   <template v-slot:first>
                     <option :value="null" disabled>Seleccione tipo documento</option>
                   </template>
                 </b-form-select>
-                <!-- <div v-if="$page.props.errors.tipo_documento_id" class="text-danger">
-                {{ $page.props.errors.tipo_documento_id }}
-                </div> -->
             </b-form-group>
           </b-col>
           <b-col>
-            <b-form-group   id="input-group-8" label="Número Documento:" label-for="input-8">
+            <b-form-group   id="input-group-8" label="Número Documento:" label-for="input-8"
+            :state="validar_numD"
+            invalid-feedback="Debe ingresar el numero de documento"
+            >
                 <b-form-input
                 id="input-8"
                 v-model="documentoForm.numero_documento"
@@ -33,20 +34,15 @@
                 autocomplete="off"
                 :formatter="formatter"
                 :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
-                :state="validar_numD"
-                aria-describedby="input-live-feedback"
                 trim
                 ></b-form-input>
-                <!-- <div v-if="$page.props.errors.numero_documento" class="text-danger">
-                {{ $page.props.errors.numero_documento }}
-                </div> -->
-                <b-form-invalid-feedback id="input-live-feedback">
-                  Debe ingresar el número de documento del trabajador
-                </b-form-invalid-feedback>
             </b-form-group>
           </b-col>
           <b-col>
-            <b-form-group label-size="sm" id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2">
+            <b-form-group label-size="sm" id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"
+            :state="validar_fechaV"
+            invalid-feedback="Indique la fecha de vencimiento"
+            >
               <b-form-datepicker
                 v-model="documentoForm.fecha_vencimiento"
                 size="sm"
@@ -54,8 +50,6 @@
                 placeholder="Seleccione fecha"
                 :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                 class="mb-2"
-                :state="validar_fechaV"
-                aria-describedby="input-live-feedback"
                 trim
                 >
                 </b-form-datepicker>
@@ -195,8 +189,7 @@
         <b-row>
           <b-col class="text-center">
             <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-            <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
-             :disabled="validar_state"
+            <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
             >
               Registrar
             </b-button>
@@ -245,6 +238,7 @@ export default {
         status_doc: null,
         file_doc: null,
       },
+      state_registro: false,
     };
   },
 
@@ -253,32 +247,51 @@ export default {
     this.accion = "Crear";
   },
   computed: {
-    validar_state(){
-      if(
-        this.validar_tipoD == null || this.validar_tipoD == false ||
-        this.validar_numD == null || this.validar_numD == false ||
-        this.validar_fechaV == null || this.validar_fechaV == false 
-        ){
-        return true;
-      }
-      else{
-        return false;
-      }
-    },
+    // validar_state(){
+    //   if(
+    //     this.validar_tipoD == null || this.validar_tipoD == false ||
+    //     this.validar_numD == null || this.validar_numD == false ||
+    //     this.validar_fechaV == null || this.validar_fechaV == false 
+    //     ){
+    //     return true;
+    //   }
+    //   else{
+    //     return false;
+    //   }
+    // },
     validar_tipoD() {
-      if(this.documentoForm.tipo_documento_id == null) return null;
-      if(this.documentoForm.tipo_documento_id != null) return this.documentoForm.tipo_documento_id > 0 ? true : false;
+      // if(this.documentoForm.tipo_documento_id == null) return null;
+      // if(this.documentoForm.tipo_documento_id != null) return this.documentoForm.tipo_documento_id > 0 ? true : false;
+      return (this.state_registro && this.documentoForm.tipo_documento_id == null) ?  false : true;
     },
     validar_numD() {
-      if(this.documentoForm.numero_documento == null) return null;
-      if(this.documentoForm.numero_documento != null) return this.documentoForm.numero_documento.length > 0 ? true : false;
+      // if(this.documentoForm.numero_documento == null) return null;
+      // if(this.documentoForm.numero_documento != null) return this.documentoForm.numero_documento.length > 0 ? true : false;
+      if(this.state_registro)
+        return (this.documentoForm.numero_documento == null) ? false : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 251;
+      return (this.documentoForm.numero_documento == null) ? null : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 251;
     },
     validar_fechaV() {
-      if(this.documentoForm.fecha_vencimiento == null) return null;
-      if(this.documentoForm.fecha_vencimiento != null) return this.documentoForm.fecha_vencimiento.length > 0 ? true : false;
+      // if(this.documentoForm.fecha_vencimiento == null) return null;
+      // if(this.documentoForm.fecha_vencimiento != null) return this.documentoForm.fecha_vencimiento.length > 0 ? true : false;
+      if(this.state_registro)
+        return (this.documentoForm.fecha_vencimiento == null) ? false : this.documentoForm.fecha_vencimiento.length > 0 && this.documentoForm.fecha_vencimiento.length < 251;
+      return (this.documentoForm.fecha_vencimiento == null) ? null : this.documentoForm.fecha_vencimiento.length > 0 && this.documentoForm.fecha_vencimiento.length < 251;
     },
   },
   methods: {
+    validar_state(){
+      this.state_registro = true;
+      if(this.validar_tipoD == false)
+        return;
+      if(
+        // this.validar_tipoD == null || this.validar_tipoD == false ||
+        this.validar_numD == null || this.validar_numD == false ||
+        this.validar_fechaV == null || this.validar_fechaV == false 
+        )
+        return;
+      this.registrar();
+    },
     formatter (value) {
       return value.toUpperCase();
     },

@@ -5,14 +5,15 @@
         <h5 style="color: #64001D;">Datos para crear un nuevo estudio.</h5>
             <b-row>
               <b-col cols="4">
-                <b-form-group label-size="sm" id="input-group-19" label="Grado Académico:" label-for="input-2">
+                <b-form-group label-size="sm" id="input-group-19" label="Grado Académico:" label-for="input-2"
+                :state="validar_grado"
+                invalid-feedback="Debe seleccionar el grado académico"
+                >
                   <b-form-select
                     v-model="estudioForm.grado_id"
                     size="sm"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     :options="grados"
-                    :state="validar_grado"
-                    aria-describedby="input-live-feedback"
                     trim
                     >
                     <template v-slot:first>
@@ -22,7 +23,10 @@
                 </b-form-group>
               </b-col>
               <b-col >
-                <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2">
+                <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2"
+                :state="validar_descripcionG"
+                invalid-feedback="Debe ingresar la descripción"
+                >
                   <b-form-input
                     id="input-2"
                     v-model="estudioForm.descripcion_grado"
@@ -31,8 +35,6 @@
                     :formatter="formatter"
                     autocomplete="off"
                     :readonly="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
-                    :state="validar_descripcionG"
-                    aria-describedby="input-live-feedback"
                     trim
                   ></b-form-input>
                 </b-form-group>
@@ -41,13 +43,14 @@
             </b-row>
             <b-row>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2">
+                <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2"
+                :state="validar_sunedu"
+                invalid-feedback="Debe seleccionar SI/NO"                
+                >
                   <b-form-radio
                     v-model="estudioForm.validado_sunedu"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     value= true
-                    :state="validar_sunedu"
-                    aria-describedby="input-live-feedback"
                     trim
                     >Si
                   </b-form-radio>
@@ -55,22 +58,21 @@
                     v-model="estudioForm.validado_sunedu"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     value= false
-                    :state="validar_sunedu"
-                    aria-describedby="input-live-feedback"
                     trim
                     >No
                   </b-form-radio>
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2">
+                <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2"
+                :state="validar_institucion"
+                invalid-feedback="Debe seleccionar la institucion"  
+                >
                   <b-form-select
                     v-model="estudioForm.institucion_id"
                     size="sm"
                     :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
                     :options="optionsInstitucion"
-                    :state="validar_institucion"
-                    aria-describedby="input-live-feedback"
                     trim
                     >
                     <template v-slot:first>
@@ -80,7 +82,10 @@
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtención:" label-for="input-2">
+                <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtención:" label-for="input-2"
+                :state="validar_fechaO"
+                invalid-feedback="Fije la fecha de obtencion"  
+                >
                   <b-form-datepicker
                     v-model="estudioForm.fecha_obtencion"
                     size="sm"
@@ -88,8 +93,6 @@
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     class="mb-2"
-                    :state="validar_fechaO"
-                    aria-describedby="input-live-feedback"
                     trim
                     >
                     </b-form-datepicker>
@@ -137,8 +140,7 @@
           <b-row>
             <b-col class="text-center">
               <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success"
-                :disabled="validar_state"
+              <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
               >
                 Registrar
               </b-button>
@@ -209,6 +211,7 @@ export default {
         { value: true, text: 'SI' },
         { value: false, text: 'NO' },
       ],
+      state_registro:false,
     };
   },
   created() {
@@ -217,42 +220,67 @@ export default {
     this.accion = "Crear";
   },
   computed: {
-    validar_state(){
-      if(
-        this.validar_grado == null || this.validar_grado == false ||
-        this.validar_descripcionG == null || this.validar_descripcionG == false ||
-        this.validar_sunedu == null || this.validar_sunedu == false ||
-        this.validar_institucion == null || this.validar_institucion == false ||
-        this.validar_fechaO == null || this.validar_fechaO == false
-        ){
-        return true;
-      }
-      else{
-        return false;
-      }
-    },
+    // validar_state(){
+    //   if(
+    //     this.validar_grado == null || this.validar_grado == false ||
+    //     this.validar_descripcionG == null || this.validar_descripcionG == false ||
+    //     this.validar_sunedu == null || this.validar_sunedu == false ||
+    //     this.validar_institucion == null || this.validar_institucion == false ||
+    //     this.validar_fechaO == null || this.validar_fechaO == false
+    //     ){
+    //     return true;
+    //   }
+    //   else{
+    //     return false;
+    //   }
+    // },
     validar_grado() {
-      if(this.estudioForm.grado_id == null) return null;
-      if(this.estudioForm.grado_id != null) return this.estudioForm.grado_id > 0 ? true : false;
+      // if(this.estudioForm.grado_id == null) return null;
+      // if(this.estudioForm.grado_id != null) return this.estudioForm.grado_id > 0 ? true : false;
+      return (this.state_registro && this.estudioForm.grado_id == null) ?  false : true;
     },
     validar_descripcionG() {
-      if(this.estudioForm.descripcion_grado == null) return null;
-      if(this.estudioForm.descripcion_grado != null) return this.estudioForm.descripcion_grado.length > 0 ? true : false;
+      // if(this.estudioForm.descripcion_grado == null) return null;
+      // if(this.estudioForm.descripcion_grado != null) return this.estudioForm.descripcion_grado.length > 0 ? true : false;
+      if(this.state_registro)
+        return (this.estudioForm.descripcion_grado == null) ? false : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length < 251;
+      return (this.estudioForm.descripcion_grado == null) ? null : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length < 251;
     },
     validar_sunedu() {
-      if(this.estudioForm.validado_sunedu == null) return null;
-      if(this.estudioForm.validado_sunedu != null) return this.estudioForm.validado_sunedu.length > 0 ? true : false;
+      // if(this.estudioForm.validado_sunedu == null) return null;
+      // if(this.estudioForm.validado_sunedu != null) return this.estudioForm.validado_sunedu.length > 0 ? true : false;
+      if(this.state_registro)
+        return (this.estudioForm.validado_sunedu == null) ? false : this.estudioForm.validado_sunedu.length > 0 && this.estudioForm.validado_sunedu.length < 251;
+      return (this.estudioForm.validado_sunedu == null) ? null : this.estudioForm.validado_sunedu.length > 0 && this.estudioForm.validado_sunedu.length < 251;
     },
     validar_institucion() {
-      if(this.estudioForm.institucion_id == null) return null;
-      if(this.estudioForm.institucion_id != null) return this.estudioForm.institucion_id > 0 ? true : false;
+      // if(this.estudioForm.institucion_id == null) return null;
+      // if(this.estudioForm.institucion_id != null) return this.estudioForm.institucion_id > 0 ? true : false;
+      return (this.state_registro && this.estudioForm.institucion_id == null) ?  false : true;
     },
     validar_fechaO() {
-      if(this.estudioForm.fecha_obtencion == null) return null;
-      if(this.estudioForm.fecha_obtencion != null) return this.estudioForm.fecha_obtencion.length > 0 ? true : false;
+      // if(this.estudioForm.fecha_obtencion == null) return null;
+      // if(this.estudioForm.fecha_obtencion != null) return this.estudioForm.fecha_obtencion.length > 0 ? true : false;
+      if(this.state_registro)
+        return (this.estudioForm.fecha_obtencion == null) ? false : this.estudioForm.fecha_obtencion.length > 0 && this.estudioForm.fecha_obtencion.length < 251;
+      return (this.estudioForm.fecha_obtencion == null) ? null : this.estudioForm.fecha_obtencion.length > 0 && this.estudioForm.fecha_obtencion.length < 251;
     },
   },
   methods: {
+    validar_state(){
+      this.state_registro = true;
+      if(this.validar_tipoD == false || this.validar_institucion == false)
+        return;
+      if(
+        // this.validar_grado == null || this.validar_grado == false ||
+        this.validar_descripcionG == null || this.validar_descripcionG == false ||
+        this.validar_sunedu == null || this.validar_sunedu == false ||
+        // this.validar_institucion == null || this.validar_institucion == false ||
+        this.validar_fechaO == null || this.validar_fechaO == false
+        )
+        return;
+      this.registrar();
+    },
     isNumber (event) {
       if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
     },
