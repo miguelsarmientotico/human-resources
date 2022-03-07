@@ -137,7 +137,6 @@ export default {
         { key: "apellido_materno", header: "Apellido Materno" },
         { key: "nacionalidad", header: "Nacionalidad" },
         { key: "sexo", header: "Sexo" },
-        { key: "edad", header: "Edad" },
         { key: "fecha_nacimiento", header: "Fecha Nacimiento" },
         { key: "correo_institucional", header: "Correo Institucional" },
         { key: "correo_principal", header: "Correo Pricncipal" },
@@ -160,7 +159,6 @@ export default {
           11,
           12,
           13,
-          14
         ],
         test: [
           0,

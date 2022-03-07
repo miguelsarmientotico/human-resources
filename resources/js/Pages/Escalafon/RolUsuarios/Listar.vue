@@ -1,10 +1,10 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
-          :href="route('escalafon.legajos.create')"
+          class="float-right btn btn-success"
+          :href="route('escalafon.rol_usuarios.create')"
         >
           Nuevo
         </inertia-link>
@@ -58,7 +58,7 @@
           </b-col>
         </b-row>
         <b-table
-          ref="tbl_personas"
+          ref="tbl_roles"
           show-empty
           striped
           hover
@@ -86,7 +86,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.legajos.show', row.item.id)"
+              :href="route('escalafon.rol_usuarios.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
@@ -130,7 +130,7 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
-  name: "escalafon.legajo.index",
+  name: "escalafon.rol_usuarios.index",
   components: {
     AdminLayout,
   },
@@ -139,89 +139,23 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "Id",
           sortable: true,
           class: "text-center",
         },
         {
-          key: "codigo",
-          label: "CODIGO",
+          key: "nombre",
+          label: "Nombre",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "primer_nombre",
-          label: "NOMBRE(1)",
+          key: "descripcion",
+          label: "Descripción",
           class: "text-center",
           sortable: true,
         },
-        {
-          key: "segundo_nombre",
-          label: "NOMBRE(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "primer_apellido",
-          label: "APELLIDO(1)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "segundo_apellido",
-          label: "APELLIDO(2)",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "nacionalidad",
-          label: "NACIONALIDAD",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "sexo",
-          label: "SEXO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_insitucional",
-          label: "CORREO-UNSA",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "correo_personal",
-          label: "CORREO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_civil",
-          label: "ESTADO CIVIL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "edad",
-          label: "EDAD",
-          class: "text-center",
-          sortable: true,
-        },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
@@ -237,32 +171,27 @@ export default {
   },
   methods: {
     refreshTable() {
-      this.$refs.tbl_personas.refresh();
+      this.$refs.tbl_roles.refresh();
     },
     myProvider(ctx) {
-
       let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage;
-
       if (ctx.filter !== "" && ctx.filter !== null) {
         params += "&filter=" + ctx.filter;
       }
-
       if (ctx.sortBy !== "" && ctx.sortBy !== null) {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
-
-      const promise = axios.get(`escalafon/legajos${params}`);
-
+      const promise = axios.get(`escalafon/rol_usuarios${params}`);
       return promise.then((response) => {
-        const legajos = response.data.data;
+        const roles = response.data.data;
         this.totalRows = response.data.total;
-        return legajos || [];
+        return roles || [];
       });
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
-          title: "Desactivar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Rol?", {
+          title: "Desactivar Rol",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -270,15 +199,16 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
-            this.refreshTable();
+            this.$inertia.delete(route("escalafon.rol_usuarios.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
-          title: "Restaurar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Rol?", {
+          title: "Restaurar Rol",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -286,8 +216,9 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
-            this.refreshTable();
+            this.$inertia.post(route("escalafon.rol_usuarios.restore", [item.id])).then(()=>{
+              this.refreshTable();
+            });
           }
         });
     },

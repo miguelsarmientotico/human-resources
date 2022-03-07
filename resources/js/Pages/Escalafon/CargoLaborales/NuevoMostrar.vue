@@ -7,7 +7,7 @@
             <inertia-link :href="route('escalafon.cargo_laborales.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.cargo_laborales.index')">Lista de Cargos Laborales</inertia-link>
+            <inertia-link :href="route('escalafon.cargo_laborales.index')">Lista de Cargo Laborales</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Cargo Laboral</li>
         </ol>
@@ -21,6 +21,7 @@
               placeholder="Nombre"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -113,6 +114,9 @@ export default {
     }
   },
   methods: {
+    formatter (value) {
+      return value.toUpperCase()
+    },
     registrar() {
       this.$inertia.post(route("escalafon.cargo_laborales.store"), this.institucionForm);
     },
