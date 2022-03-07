@@ -1,7 +1,7 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
           class="btn btn-success float-right"
           :href="route('escalafon.personales.create')"
@@ -125,6 +125,13 @@
                   variant="light">
                 </b-icon>
             </b-button>
+              <b-button
+                size="sm"
+                @click="loadDocument(row.item)"
+                class="mt-0 mr-2"
+              >
+                Descarga Pdf
+              </b-button>
           </template>
           <template v-slot:row-details="row">
               <data_form_legajo :persona_id="row.item.id"></data_form_legajo>
@@ -141,7 +148,8 @@
               class="my-0"
             ></b-pagination>
           </b-col>
-        </b-row>
+        </b-row>          
+        <b-col id="pdf-viewer"> hols</b-col>
       </div>
     </div>
   </admin-layout>
@@ -150,6 +158,7 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 import data_form_legajo from "@/Components/data-legajo.vue";
+import PDFObject from "pdfobject";
 
 export default {
   name: "escalafon.personales.index",
@@ -228,7 +237,16 @@ export default {
       filter: null,
     };
   },
+  created() {
+    console.log(data_form_legajo);
+  },
   methods: {
+    loadDocument(persona) {
+      window.open(
+        route("export-pdf", persona),
+        "_blank"
+      );
+    },
     refreshTable() {
       this.$refs.tbl_personas.refresh();
     },

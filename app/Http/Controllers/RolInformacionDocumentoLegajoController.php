@@ -4,6 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\RolInformacionDocumentoLegajo;
+use App\Models\Persona;
+use App\Models\CargoLaboral;
+use App\Models\TipoCategoria;
+use App\Models\TipoReconocimiento;
+use App\Models\Historial;
+use App\Models\Reconocimiento;
+use App\Models\RolUsuario;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,11 +20,13 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Listar');
+      return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Personas/Listar');
     }
 
-    $query = RolInformacionDocumentoLegajo::where('rol_id', 'like', '%' . $request->filter . '%')
+    $query = RolInformacionDocumentoLegajo::where('persona_id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
+    //$query = RolInformacionDocumentoLegajo::where('rol_id', 'like', '%' . $request->filter . '%')
+      //->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
 
@@ -33,52 +42,49 @@ class RolInformacionDocumentoLegajoController extends Controller
   }  
 
   public function show(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrar', compact('rol_informacion_documento_legajo'));
+    dd($rol_informacion_documento_legajo);
+    $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Personas/NuevoMostrar', compact('rol_informacion_documento_legajo', 'rol_usuarios'));
   }
 
-  public function create()
+  //public function create(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
+  public function create(Persona $persona)
   {
+    $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
     $rol_informacion_documento_legajo = null;
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrar', compact('rol_informacion_documento_legajo'));
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Personas/NuevoMostrar', 
+      compact(
+        'rol_informacion_documento_legajo',
+        'persona'
+      ));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
       'persona_id' => 'required',
-      'documento_legajo_id' => 'required',
-      'rol_id' => 'required',
-      'informacion_rol_id' => 'required',
+      'rol_usuario_id' => 'required',
     ]);
-
     $rol_informacion_documento_legajo = new RolInformacionDocumentoLegajo;
+    $rol_informacion_documento_legajo->rol_usuario_id = $request->rol_usuario_id;
     $rol_informacion_documento_legajo->persona_id = $request->persona_id;
-    $rol_informacion_documento_legajo->documento_legajo_id = $request->documento_legajo_id;
-    $rol_informacion_documento_legajo->rol_id = $request->rol_id;
-    $rol_informacion_documento_legajo->informacion_rol_id = $request->informacion_rol_id;
 
     if ($rol_informacion_documento_legajo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
-
+    dd($result);
     return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
   public function update(Request $request, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
   {
     $input = $request->validate([
-      'persona_id' => 'required',
-      'documento_legajo_id' => 'required',
-      'rol_id' => 'required',
-      'informacion_rol_id' => 'required',
+      'rol_usuario_id' => 'required',
     ]);
 
-    $rol_informacion_documento_legajo->persona_id = $request->persona_id;
-    $rol_informacion_documento_legajo->documento_legajo_id = $request->documento_legajo_id;
-    $rol_informacion_documento_legajo->rol_id = $request->rol_id;
-    $rol_informacion_documento_legajo->informacion_rol_id = $request->informacion_rol_id;
+    $rol_informacion_documento_legajo->rol_usuario_id = $request->rol_usuario_id;
 
     if ($rol_informacion_documento_legajo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
@@ -113,4 +119,17 @@ class RolInformacionDocumentoLegajoController extends Controller
 
     return redirect()->back()->with($result);
   }
+
+  public function personas(Persona $persona)
+  {
+    $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
+    $rol_informacion_documento_legajo = null;
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Personas/NuevoMostrar', 
+      compact(
+        'rol_informacion_documento_legajo',
+        'rol_usuarios',
+        'persona'
+      ));
+  }
+
 }

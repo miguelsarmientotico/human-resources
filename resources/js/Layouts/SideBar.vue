@@ -163,6 +163,10 @@ export default {
               path: route("escalafon.personales.index"),
             },
             {
+              name: "Rol del Personal",
+              path: route("escalafon.rol_informacion_documento_legajo.rol_informacion_documento_legajos.index"),
+            },
+            {
               name: "Informes",
               path: "#",
             },
@@ -190,6 +194,10 @@ export default {
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
           children: [
             {
+              name: "Roles de Usuario",
+              path: route("escalafon.rol_usuarios.index"),
+            },
+            {
               name: "Dependencias",
               path: route("escalafon.dependencias.index"),
             },
@@ -200,10 +208,6 @@ export default {
             {
               name: "Idiomas",
               path: route("escalafon.idiomas.index"),
-            },
-            {
-              name: "Roles",
-              path: route("escalafon.roles.index"),
             },
             {
               name: "Tipo de Categorias",
@@ -249,46 +253,46 @@ export default {
           name: "infomacion complementaria",
           show: this.$permissions.can([{ name: 'Listar InfomacionComplementaria' }]),
           children: [
-            {
-              name: "Documentos Legajos",
-              path: route("escalafon.documento_legajos.index"),
-            },
+            //{
+            //name: "Documentos Legajos",
+            //path: route("escalafon.documento_legajos.index"),
+            //},
             {
               name: "Cargos Laborales",
               path: route("escalafon.cargo_laborales.index"),
               },
-            {
-              name: "Personas",
-              path: route("escalafon.personas.index"),
-            },
-            {
-              name: "Reconocimientos",
-              path: route("escalafon.reconocimientos.index"),
-            },
-            {
-              name: "Historiales",
-              path: route("escalafon.historiales.index"),
-            },
-            {
-              name: "Rol Informacion Documento Legajos",
-              path: route("escalafon.rol_informacion_documento_legajos.index"),
-            },
-            {
-              name: "Informacion Rol",
-              path: route("escalafon.informacion_roles.index"),
-            },
-            {
-              name: "Documentos de Identidad",
-              path: route("escalafon.documento_identidades.index"),
-            },
-            {
-              name: "Info de Idiomas",
-              path: route("escalafon.info_idiomas.index"),
-            },
-            {
-              name: "Estudios",
-              path: route("escalafon.estudios.index"),
-            },
+              //{
+              //name: "Personas",
+              //path: route("escalafon.personas.index"),
+              //},
+              //{
+              //name: "Reconocimientos",
+              //path: route("escalafon.reconocimientos.index"),
+              //},
+              //{
+              //name: "Historiales",
+              //path: route("escalafon.historiales.index"),
+              //},
+              //{
+              //name: "Rol Informacion Documento Legajos",
+              //path: route("escalafon.rol_informacion_documento_legajos.index"),
+              //},
+              //{
+              //name: "Informacion Rol",
+              //path: route("escalafon.informacion_roles.index"),
+              //},
+              //{
+              //name: "Documentos de Identidad",
+              //path: route("escalafon.documento_identidades.index"),
+              //},
+              //{
+              //name: "Info de Idiomas",
+              //path: route("escalafon.info_idiomas.index"),
+              //},
+              //{
+              //name: "Estudios",
+              //path: route("escalafon.estudios.index"),
+              //},
             {
               name: "Instituciones",
               path: route("escalafon.instituciones.index"),

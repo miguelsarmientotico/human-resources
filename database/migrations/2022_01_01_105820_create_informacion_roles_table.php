@@ -29,9 +29,9 @@ class CreateInformacionRolesTable extends Migration
             
             $table->foreign('tipo_categoria_id')->references('id')->on('tipo_categorias')->onUpdate('cascade');
             $table->foreign('cargo_laboral_id')->references('id')->on('cargo_laborales')->onUpdate('cascade');
-            $table->foreign('historial_id')->references('id')->on('historiales')->onUpdate('cascade');
+            $table->foreign('historial_id')->nullable()->references('id')->on('historiales')->onUpdate('cascade');
 
-            $table->foreign('info_reconocimiento_id')->references('id')->on('reconocimientos')->onUpdate('cascade');
+            $table->foreign('info_reconocimiento_id')->nullable()->references('id')->on('reconocimientos')->onUpdate('cascade');
 
         });
     }

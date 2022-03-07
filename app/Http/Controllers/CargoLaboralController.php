@@ -12,8 +12,9 @@ class CargoLaboralController extends Controller
 {
   public function index(Request $request)
   {
+    $dependencias = Dependencia::select('id', 'nombre')->get();
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/CargoLaborales/Listar');
+      return Inertia::render('Escalafon/CargoLaborales/Listar', compact('dependencias'));
     }
 
     $query = CargoLaboral::where('nombre', 'like', '%' . $request->filter . '%')

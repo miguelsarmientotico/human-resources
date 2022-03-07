@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\InformacionRol;
+use App\Models\RolInformacionDocumentoLegajo;
+use App\Models\CargoLaboral;
+use App\Models\TipoCategoria;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -31,8 +34,19 @@ class InformacionRolController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(InformacionRol $informacion_rol){
-    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrar', compact('informacion_rol'));
+  public function show(RolInformacionDocumentoLegajo $informacion_role ){
+    $rol_informacion_documento_legajo = $informacion_role;
+    $cargo_laborales = CargoLaboral::select('id', 'nombre' )
+      ->orderBy('nombre', 'ASC')
+      ->get();
+    $tipo_categorias = TipoCategoria::select('id', 'descripcion')
+      ->orderBy('descripcion', 'ASC')
+      ->get();
+    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrar', compact(
+      'cargo_laborales',
+      'tipo_categorias',
+      'rol_informacion_documento_legajo',
+    ));
   }
 
   public function create()
