@@ -475,20 +475,9 @@ export default {
           console.log(error);
         });
     },
-    verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.discapacidadForm.status_doc =  true;
-    },
     registrar() {
-      // if(this.legajoForm.nombres != null && this.legajoForm.nombres.length > 0 ){
-      //   this.validacion = true;
-      // }
-      // else{
-      //   this.validacion = false;
-      // }
       axios
-        .post(route("escalafon.legajos.store"), this.legajoForm)
+        .post(route("escalafon.personales.store"), this.legajoForm)
         .then(response => {
           this.persona_id = response.data.persona_id;
           this.sgte = true;
@@ -496,7 +485,6 @@ export default {
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
-          this.$forceUpdate();
           console.log("Error: " + error);
         });
     },
@@ -515,7 +503,16 @@ export default {
       });
     },
     actualizar() {
-      this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
+      //this.$inertia.put(route("escalafon.legajos.update", [this.persona_id]), this.legajoForm);
+      axios
+        .put(route("escalafon.personales.update", [this.persona_id]), this.legajoForm)
+        .then(response => {
+          this.accion = "Mostrar_persona";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
     },
     limpiar() {
       this.legajoForm.nombres = null;

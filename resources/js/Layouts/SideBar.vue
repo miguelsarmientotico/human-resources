@@ -160,7 +160,7 @@ export default {
           children: [
             {
               name: "Legajos",
-              path: route("escalafon.legajos.index"),
+              path: route("escalafon.personales.index"),
             },
             {
               name: "Informes",
@@ -315,7 +315,8 @@ export default {
           children: [
             {
               name: "Reporte",
-              path: route("reportes.viewgenerales"),
+              //path: route("reportes.viewgenerales"),
+              path: "#",
             },
           ],
           icon: "uil-home-alt",

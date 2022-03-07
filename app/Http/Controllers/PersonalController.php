@@ -43,85 +43,81 @@ class PersonalController extends Controller
 
         return $query->paginate($request->size);
     }
-    public function show(Persona $legajo){
+    public function show(Persona $persona){
         $tipo_documentos = TipoDocumento::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
         $idiomas = Idioma::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
         $tipo_discapacidades = TipoDiscapacidad::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
         $grados = Grado::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        return Inertia::render('Escalafon/NuevoLegajo', compact('legajo', 'tipo_documentos', 'idiomas','tipo_discapacidades','grados'));
-    }
-
-    public function update(Request $request, Persona $legajo)
-    {
-        \Log::info($request);
-        dd($request);
-        dd($legajo);
-
-        $legajo->nombres = $request->nombres;
-        $legajo->apellido_paterno = $request->apellido_paterno;
-        $legajo->apellido_materno = $request->apellido_materno;
-        $legajo->nacionalidad = $request->nacionalidad;
-        $legajo->sexo = $request->sexo;
-        $legajo->edad = $request->edad;
-        $legajo->correo_institucional = $request->correo_institucional;
-        $legajo->correo_principal = $request->correo_principal;
-        $legajo->telefono = $request->telefono;
-        $legajo->celular = $request->celular;
-        $legajo->estado_civil = $request->estado_civil;
-        $legajo->grupo_sanguineo = $request->grupo_sanguineo;
-        $legajo->fecha_nacimiento = $request->fecha_nacimiento;
-
-        if ($legajo->update()) {
-            $result = ['successMessage' => 'Actualizado con éxito'];
-        } else {
-            $result = ['errorMessage' => 'No se pudo actualizar'];
-        }
-
-        return redirect()->route('escalafon.legajos.index')->with($result);
+        return Inertia::render('Escalafon/NuevoLegajo', compact('persona', 'tipo_documentos', 'idiomas','tipo_discapacidades','grados'));
     }
 
     public function create()
     {
-        $legajo = null;
+        $persona = null;
         $tipo_documentos = TipoDocumento::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
         $idiomas = Idioma::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
         $tipo_discapacidades = TipoDiscapacidad::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
         $grados = Grado::select('id as value', 'descripcion as text')->orderBy('id', 'ASC')->get();
-        return Inertia::render('Escalafon/NuevoLegajo', compact('legajo', 'tipo_documentos', 'idiomas','tipo_discapacidades','grados'));
+        return Inertia::render('Escalafon/NuevoLegajo', compact('persona', 'tipo_documentos', 'idiomas','tipo_discapacidades','grados'));
     }
 
     public function store(Request $request)
     {
-        $persona = new Persona;
-        $persona->nombres = $request->nombres;
-        $persona->apellido_paterno = $request->apellido_paterno;
-        $persona->apellido_materno = $request->apellido_materno;
-        $persona->nacionalidad = $request->nacionalidad;
-        $persona->sexo = $request->sexo;
-        $persona->fecha_nacimiento = $request->fecha_nacimiento;
-        $persona->correo_institucional = $request->correo_institucional;
-        $persona->correo_principal = $request->correo_principal;
-        $persona->telefono = $request->telefono;
-        $persona->celular = $request->celular;
-        $persona->estado_civil = $request->estado_civil;
-        $persona->grupo_sanguineo = $request->grupo_sanguineo;
-        $year = now()->year;
-        $persona->path = $year.'/';
-        $persona->save();
+        try {
+            $persona = new Persona;
+            $persona->nombres = $request->nombres;
+            $persona->apellido_paterno = $request->apellido_paterno;
+            $persona->apellido_materno = $request->apellido_materno;
+            $persona->nacionalidad = $request->nacionalidad;
+            $persona->sexo = $request->sexo;
+            $persona->fecha_nacimiento = $request->fecha_nacimiento;
+            $persona->correo_institucional = $request->correo_institucional;
+            $persona->correo_principal = $request->correo_principal;
+            $persona->telefono = $request->telefono;
+            $persona->celular = $request->celular;
+            $persona->estado_civil = $request->estado_civil;
+            $persona->grupo_sanguineo = $request->grupo_sanguineo;
+            $year = now()->year;
+            $persona->path = $year.'/';
+            $persona->save();
 
-        if($persona->save()){
-            // return response()->json(['errors' => null, 'persona_id' => $persona->id]);
             $msg = "Personal registrado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
-        }
-        else{
-            // return response()->json(['errors' => 'No se pudo crear el Personal', 'persona_id' => null]);
+
+        } catch (\Exception $e) {
+            \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
             $msg = "No se pudo registrar el Personal.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
-        //return redirect()->route('escalafon.legajos.index')->with($result);
-        
     }
+
+    public function update(Request $request, Persona $personal)
+    {
+        try {
+            $personal->nombres = $request->nombres;
+            $personal->apellido_paterno = $request->apellido_paterno;
+            $personal->apellido_materno = $request->apellido_materno;
+            $personal->nacionalidad = $request->nacionalidad;
+            $personal->sexo = $request->sexo;
+            $personal->fecha_nacimiento = $request->fecha_nacimiento;
+            $personal->correo_institucional = $request->correo_institucional;
+            $personal->correo_principal = $request->correo_principal;
+            $personal->telefono = $request->telefono;
+            $personal->celular = $request->celular;
+            $personal->estado_civil = $request->estado_civil;
+            $personal->grupo_sanguineo = $request->grupo_sanguineo;
+            $personal->update();
+
+            $msg = "Personal actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+
+        } catch (\Exception $e) {
+            \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $msg = "No se pudo actualizar el Personal.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
     public function registrarFamiliares(Request $request){
 
         $this->validate($request, [
@@ -171,22 +167,19 @@ class PersonalController extends Controller
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
         if($persona->save()){
-            // return response()->json(['errors' => null, 'persona_id' => $persona->id]);
             $msg = "Personal registrado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
         }
         else{
-            // return response()->json(['errors' => 'No se pudo crear el Personal', 'persona_id' => null]);
             $msg = "No se pudo registrar el Personal.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
-        //return redirect()->route('escalafon.legajos.index')->with($result);
     }
-    public function destroy(Persona $legajo){
-        if ($legajo->delete()) {
-            $result = ['successMessage' => 'Legajo eliminado con éxito'];
+    public function destroy(Persona $persona){
+        if ($persona->delete()) {
+            $result = ['successMessage' => 'Personal eliminado con éxito'];
         } else {
-            $result = ['errorMessage' => 'No se pudo eliminar el Legajo'];
+            $result = ['errorMessage' => 'No se pudo eliminar el Personal'];
         }
 
         return redirect()->back()->with($result);
@@ -195,13 +188,13 @@ class PersonalController extends Controller
     public function restore($id)
     {
         try {
-            $legajo = Persona::withTrashed()->findOrFail($id);
-            $legajo->restore();
-            $result = ['successMessage' => 'Legajo restaurado con éxito'];
+            $persona = Persona::withTrashed()->findOrFail($id);
+            $persona->restore();
+            $result = ['successMessage' => 'Personal restaurado con éxito'];
         }
         catch(\Exception $e) {
-            $result = ['errorMessage' => 'No se pudo restaurar el Legajo'];
-            \Log::warning('LegajoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+            $result = ['errorMessage' => 'No se pudo restaurar el Personal'];
+            \Log::warning('PersonaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
         }        
         return redirect()->back()->with($result);
     }

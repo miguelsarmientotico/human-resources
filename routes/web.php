@@ -86,18 +86,20 @@ Route::name('admin.')->prefix('admin')->group(function () {
 Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
 Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
 
-Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->name('SendTestEmail');
+//Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->name('SendTestEmail');
 Route::get('/usuarios/get_email',  [UsuarioController::class, 'get_user_email'])->name('usuarios.get_email');
 
 Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
 
-Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
+//Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
 
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
   /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
-  Route::post('/legajos/{legajo}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
-  Route::resource('legajos', PersonalController::class);
+  Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
+  Route::resource('personales', PersonalController::class)->parameters([
+    'personales' => 'personal'
+]);
 
   //CONSULTA PERSONA DETALLE
   Route::get('consulta-persona/{persona}', [PersonalController::class, 'getPersonaDetalle'])->name('consulta-persona');
@@ -126,8 +128,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/registrar-familiares', [PersonalController::class, 'registrarFamiliares'])->name('registrar_familiares');
   
 
-  Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
-  Route::resource('cargolaborales', CargoLaboralesController::class);
+  //Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
+  //Route::resource('cargolaborales', CargoLaboralesController::class);
 
   Route::post('/estudios/{estudio}/restaurar', [EstudiosController::class, 'restore'])->name('estudios.restore');
   Route::resource('estudios', EstudiosController::class);
@@ -168,8 +170,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/tipo_documento_legajos/{tipo_documento_legajo}/restaurar', [TipoDocumentoLegajoController::class, 'restore'])->name('tipo_documento_legajos.restore');
   Route::resource('tipo_documento_legajos', TipoDocumentoLegajoController::class);
 
-  Route::post('/tipo_documento_archivos/{tipo_documento_archivo}/restaurar', [TipoDocumentoArchivoController::class, 'restore'])->name('tipo_documento_archivos.restore');
-  Route::resource('tipo_documento_archivos', TipoDocumentoArchivoController::class);
+  //Route::post('/tipo_documento_archivos/{tipo_documento_archivo}/restaurar', [TipoDocumentoArchivoController::class, 'restore'])->name('tipo_documento_archivos.restore');
+  //Route::resource('tipo_documento_archivos', TipoDocumentoArchivoController::class);
 
   Route::post('/tipo_discapacidades/{tipo_discapacidade}/restaurar', [TipoDiscapacidadController::class, 'restore'])->name('tipo_discapacidades.restore');
   Route::resource('tipo_discapacidades', TipoDiscapacidadController::class);
@@ -180,8 +182,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/personas/{persona}/restaurar', [PersonaController::class, 'restore'])->name('personas.restore');
   Route::resource('personas', PersonaController::class);
 
-  Route::post('/mimes/{mime}/restaurar', [MimesController::class, 'restore'])->name('mimes.restore');
-  Route::resource('mimes', MimeController::class);
+  //Route::post('/mimes/{mime}/restaurar', [MimesController::class, 'restore'])->name('mimes.restore');
+  //Route::resource('mimes', MimeController::class);
 
   Route::post('/instituciones/{institucion}/restaurar', [InstitucionController::class, 'restore'])->name('instituciones.restore');
   Route::resource('instituciones', InstitucionController::class);
@@ -242,9 +244,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 });
 
 
-Route::name('reportes.')->prefix('reportes')->group(function () {
+/*Route::name('reportes.')->prefix('reportes')->group(function () {
   Route::post('inscritos', [ReporteController::class, 'getReporteInscritos'])->name('inscritos');
   Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
   Route::post('personas', [ReporteController::class, 'getReportePersonas'])->name('personas');
   Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
-});
+});*/

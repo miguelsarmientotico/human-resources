@@ -319,9 +319,6 @@ export default {
           this.status_encontrado = false;
         });
     },
-    actualizar() {
-      this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
-    },
     limpiar() {
     },
     verNombreArchivo(event) {

@@ -4,7 +4,7 @@
       <div class="mt-3 mr-3 pr-1">
         <inertia-link
           class="btn btn-success float-right"
-          :href="route('escalafon.legajos.create')"
+          :href="route('escalafon.personales.create')"
         >
           Nuevo
         </inertia-link>
@@ -86,7 +86,7 @@
              <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-warning btn-sm"
-              :href="route('escalafon.legajos.show', row.item.id)"
+              :href="route('escalafon.personales.show', row.item.id)"
             >
               <b-icon icon="pencil-square"
                variant="light"></b-icon>
@@ -152,7 +152,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 import data_form_legajo from "@/Components/data-legajo.vue";
 
 export default {
-  name: "escalafon.legajo.index",
+  name: "escalafon.personales.index",
   components: {
     AdminLayout,
     data_form_legajo,
@@ -263,7 +263,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.personales.destroy", [item.id]));
             this.refreshTable();
           }
         });
@@ -279,7 +279,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.personales.restore", [item.id]));
             this.refreshTable();
           }
         });
