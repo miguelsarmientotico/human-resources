@@ -43,12 +43,37 @@ class PersonalController extends Controller
 
         return $query->paginate($request->size);
     }
-    public function show(Persona $persona){
-        $tipo_documentos = TipoDocumento::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        $idiomas = Idioma::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        $tipo_discapacidades = TipoDiscapacidad::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        $grados = Grado::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        return Inertia::render('Escalafon/NuevoLegajo', compact('persona', 'tipo_documentos', 'idiomas','tipo_discapacidades','grados'));
+    public function show(Persona $personal){
+        $info_documentos = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
+            ->select('documento_identidades.*', 'td.descripcion')
+            ->where('documento_identidades.persona_id', $personal->id)
+            ->orderBy('id', 'ASC')
+            ->get();
+
+        $ubicaciones = InfoDireccion::join('ubigeos as u', 'u.id', 'info_direcciones.ubigeo_id')
+            ->select('info_direcciones.*', 'u.*')
+            ->where('info_direcciones.persona_id', $personal->id)
+            ->get();
+
+        $idiomas = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
+            ->select('info_idiomas.*', 'i.descripcion')
+            ->where('info_idiomas.persona_id', $personal->id)
+            ->orderBy('id', 'ASC')
+            ->get();
+
+        $estudios = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')->join('instituciones as i', 'i.id', 'estudios.institucion_id')
+            ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+            ->where('estudios.persona_id', $personal->id)
+            ->orderBy('id', 'ASC')
+            ->get();
+
+        $familiares = Familia::join('tipo_familiares as f', 'f.id', 'familiares.tipo_familiar_id')->join('personas as p', 'p.id', 'familiares.familiar_persona_id')
+            ->select('familiares.*', 'f.descripcion', 'p.*')
+            ->where('familiares.titular_persona_id', $personal->id)
+            ->orderBy('id', 'ASC')
+            ->get();
+
+        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'idiomas', 'estudios', 'familiares'));
     }
 
     public function create()
@@ -82,12 +107,12 @@ class PersonalController extends Controller
             $persona->save();
 
             $msg = "Personal registrado exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg]);
+            return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
 
         } catch (\Exception $e) {
             \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
             $msg = "No se pudo registrar el Personal.";
-            return response()->json(['status' => false, 'mensaje' => $msg]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'persona_id' => null]);
         }
     }
 

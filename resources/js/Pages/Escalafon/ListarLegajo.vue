@@ -149,7 +149,7 @@
             ></b-pagination>
           </b-col>
         </b-row>          
-        <b-col id="pdf-viewer"> hols</b-col>
+        <!--<b-col id="pdf-viewer"> hols</b-col>-->
       </div>
     </div>
   </admin-layout>
@@ -238,7 +238,7 @@ export default {
     };
   },
   created() {
-    console.log(data_form_legajo);
+    
   },
   methods: {
     loadDocument(persona) {
@@ -262,7 +262,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/legajos${params}`);
+      const promise = axios.get(`escalafon/personales${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;

@@ -17,7 +17,7 @@
                     placeholder="Ingrese nombre"
                     autocomplete="off"
                     :formatter="formatter"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :readonly="accion == 'Mostrar'"
                     trim
                     ></b-form-input>
                     <!-- <div v-if="$page.props.errors.nombres" class="text-danger">
@@ -35,7 +35,7 @@
                     v-model="familiarForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
                     :formatter="formatter"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :readonly="accion == 'Mostrar'"
                     autocomplete="off"
                     trim
                     ></b-form-input>
@@ -55,7 +55,7 @@
                     id="input-9"
                     v-model="familiarForm.apellido_materno"
                     :formatter="formatter"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese apellido materno"
                     autocomplete="off"
                     trim
@@ -73,7 +73,7 @@
                     <b-form-select 
                       v-model="familiarForm.nacionalidad" 
                       :options="optionPais"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      :disabled="accion == 'Mostrar'"
                       class="mt-0"
                       trim
                       >
@@ -95,14 +95,14 @@
                 >
                     <b-form-radio
                       v-model="familiarForm.sexo"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      :disabled="accion == 'Mostrar'"
                       value="M"
                       trim
                       >Masculino
                     </b-form-radio>
                     <b-form-radio
                       v-model="familiarForm.sexo"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      :disabled="accion == 'Mostrar'"
                       value="F"
                       trim
                       >Femenino
@@ -119,7 +119,7 @@
                   <b-form-datepicker
                     id="example-datepicker"
                     v-model="familiarForm.fecha_nacimiento"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :disabled="accion == 'Mostrar'"
                     locale="es-ES"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
@@ -143,7 +143,7 @@
                     <b-form-select 
                       v-model="familiarForm.estado_civil" 
                       :options="optionEstadoCivil"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      :disabled="accion == 'Mostrar'"
                       class="mt-0"
                       trim
                       >
@@ -166,7 +166,7 @@
                     id="input-14"
                     v-model="familiarForm.correo_principal"
                     placeholder="Ingrese correo personal"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :readonly="accion == 'Mostrar'"
                     autocomplete="off"
                     trim
                     ></b-form-input>
@@ -188,7 +188,7 @@
                     v-model="familiarForm.celular"
                     placeholder="Ingrese numero celular"
                     autocomplete="off"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :readonly="accion == 'Mostrar'"
                     type="text"
                     @keypress="isNumber($event)"
                     trim
@@ -208,7 +208,7 @@
                     v-model="familiarForm.telefono"
                     placeholder="Ingrese numero de telefóno"
                     autocomplete="off"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :readonly="accion == 'Mostrar'"
                     type="text"
                     @keypress="isNumber($event)"
                     trim
@@ -229,7 +229,7 @@
                     <b-form-select 
                       v-model="form.paisN" 
                       :options="optionPais"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      :disabled="accion == 'Mostrar'"
                       class="mt-0"
                       aria-describedby="input-live-feedback"
                       trim
@@ -247,7 +247,7 @@
                     <b-form-select 
                       v-model="form.departamentoN" 
                       :options="optionDepartamentoN"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      :disabled="accion == 'Mostrar'"
                       class="mt-0"
                       aria-describedby="input-live-feedback"
                       trim
@@ -268,7 +268,7 @@
                     <b-form-select 
                       v-model="form.provinciaN" 
                       :options="optionProvinciaN"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      :disabled="accion == 'Mostrar'"
                       class="mt-0"
                       trim
                       >
@@ -290,7 +290,7 @@
                     <b-form-select 
                       v-model="form_nacimiento.ubigeo_id" 
                       :options="optionDistritoN"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                      :disabled="accion == 'Mostrar'"
                       class="mt-0"
                       trim
                       >
@@ -310,7 +310,7 @@
                     <b-form-input
                     id="input-25"
                     v-model="form_nacimiento.direccion"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese dirección"
                     autocomplete="off"
                     :formatter="formatter"
@@ -326,7 +326,7 @@
                     <b-form-input
                     id="input-26"
                     v-model="form_nacimiento.referencia"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                    :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese referencia"
                     autocomplete="off"
                     :formatter="formatter"
@@ -344,7 +344,7 @@
                   Registrar
                 </b-button>
                 <b-button
-                  v-if="accion == 'Mostrar' || accion == 'Mostrar_familiar'"
+                  v-if="accion == 'Mostrar'"
                   @click="accion = 'Editar'"
                   variant="warning"
                   >Editar</b-button
@@ -433,9 +433,13 @@ export default {
     };
   },
   created() {
+    if(!this.persona_id){
+      this.accion = "Crear";
+    } else {
+      this.accion = "Mostrar";
+    }
     this.loadPaises();
     this.loadDepartamentos();
-    this.accion = "Crear";
   },
     computed: {
     // validar_state(){

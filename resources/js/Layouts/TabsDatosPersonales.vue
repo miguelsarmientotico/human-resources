@@ -16,7 +16,7 @@
                     v-model="legajoForm.nombres"
                     placeholder="Ingrese nombre"
                     autocomplete="off"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                    :readonly="accion == 'Mostrar'"
                     :formatter="formatter"
                     required
                     trim
@@ -32,7 +32,7 @@
                     id="input-8"
                     v-model="legajoForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                    :readonly="accion == 'Mostrar'"
                     :formatter="formatter"
                     required
                     autocomplete="off"
@@ -52,7 +52,7 @@
                     v-model="legajoForm.apellido_materno"
                     :formatter="formatter"
                     placeholder="Ingrese apellido materno"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                    :readonly="accion == 'Mostrar'"
                     autocomplete="off"
                     trim
                     ></b-form-input>
@@ -66,7 +66,7 @@
                     <b-form-select
                       v-model="legajoForm.nacionalidad"
                       :options="optionPais"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                      :disabled="accion == 'Mostrar'"
                       class="mt-0"
                       trim
                       >
@@ -85,14 +85,14 @@
                 >
                     <b-form-radio
                       v-model="legajoForm.sexo"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                      :disabled="accion == 'Mostrar'"
                       value="M"
                       trim
                       >Masculino
                     </b-form-radio>
                     <b-form-radio
                       v-model="legajoForm.sexo"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                      :disabled="accion == 'Mostrar'"
                       value="F"
                       trim
                       >Femenino
@@ -107,7 +107,7 @@
                   <b-form-datepicker
                     id="example-datepicker"
                     v-model="legajoForm.fecha_nacimiento"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                    :disabled="accion == 'Mostrar'"
                     locale="es-ES"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
@@ -130,7 +130,7 @@
                 >
                     <b-form-select
                       v-model="legajoForm.estado_civil"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                      :disabled="accion == 'Mostrar'"
                       :options="optionEstadoCivil"
                       class="mt-0"
                       trim
@@ -149,7 +149,7 @@
                 >
                     <b-form-select
                       v-model="legajoForm.grupo_sanguineo"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                      :disabled="accion == 'Mostrar'"
                       :options="optionGrupoSanguineo"
                       class="mt-0"
                       trim
@@ -171,7 +171,7 @@
                     <b-form-input
                     id="input-13"
                     v-model="legajoForm.correo_institucional"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                    :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese correo insitucional"
                     autocomplete="off"
                     required
@@ -187,7 +187,7 @@
                     <b-form-input
                     id="input-14"
                     v-model="legajoForm.correo_principal"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                    :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese correo personal"
                     autocomplete="off"
                     required
@@ -206,7 +206,7 @@
                     id="input-16"
                     v-model="legajoForm.celular"
                     placeholder="Ingrese numero celular"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                    :readonly="accion == 'Mostrar'"
                     autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
@@ -225,7 +225,7 @@
                     id="input-15"
                     v-model="legajoForm.telefono"
                     placeholder="Ingrese numero de telefóno"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                    :readonly="accion == 'Mostrar'"
                     autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
@@ -243,7 +243,7 @@
                   Registrar
                 </b-button>
                 <b-button
-                  v-if="accion == 'Mostrar' || accion == 'Mostrar_persona'"
+                  v-if="accion == 'Mostrar'"
                   @click="accion = 'Editar'"
                   variant="warning"
                   >Editar</b-button
@@ -263,10 +263,12 @@
 
 export default {
   name: "tabs-datos-personales",
+  props: {
+    personal: Object,
+  },
   data() {
     return {
-      // validacion:null,
-      persona_id: 1,
+      persona_id: null,
       accion: "",
       sgte: false,
       legajoForm: {
@@ -308,26 +310,26 @@ export default {
     };
   },
   created() {
-    if (!this.legajo || !this.legajo.id) {
+    if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
-      this.loadPaises();
     } else {
       this.legajoForm = {
-        nombres: this.legajo.nombres,
-        apellido_paterno: this.legajo.apellido_paterno,
-        apellido_materno: this.legajo.apellido_materno,
-        nacionalidad: this.legajo.nacionalidad,
-        sexo: this.legajo.sexo,
-        fecha_nacimiento: this.legajo.fecha_nacimiento,
-        correo_institucional: this.legajo.correo_institucional,
-        correo_principal: this.legajo.correo_principal,
-        telefono: this.legajo.telefono,
-        celular: this.legajo.celular,
-        estado_civil: this.legajo.estado_civil,
-        grupo_sanguineo: this.legajo.grupo_sanguineo,
+        nombres: this.personal.nombres,
+        apellido_paterno: this.personal.apellido_paterno,
+        apellido_materno: this.personal.apellido_materno,
+        nacionalidad: this.personal.nacionalidad,
+        sexo: this.personal.sexo,
+        fecha_nacimiento: this.personal.fecha_nacimiento,
+        correo_institucional: this.personal.correo_institucional,
+        correo_principal: this.personal.correo_principal,
+        telefono: this.personal.telefono,
+        celular: this.personal.celular,
+        estado_civil: this.personal.estado_civil,
+        grupo_sanguineo: this.personal.grupo_sanguineo,
       };
       this.accion = "Mostrar";
     }
+    this.loadPaises();
   },
   computed: {
     // validar_state(){
@@ -434,8 +436,7 @@ export default {
     },
   },
   mounted(){
-    this.$emit('persona_id', this.persona_id);
-    this.$emit('sgte', this.sgte);
+    //this.$emit('sgte', this.sgte);
   },
   methods: {
     validar_state(){
@@ -481,33 +482,20 @@ export default {
         .then(response => {
           this.persona_id = response.data.persona_id;
           this.sgte = true;
-          this.accion = "Mostrar_persona";
+          this.accion = "Mostrar";
+          this.$emit('persona_id', this.persona_id);
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
           console.log("Error: " + error);
         });
     },
-    show_mensaje(mensaje, status) {
-      const h = this.$createElement;
-      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
-      const vNodesTitle = h(
-        "div",
-        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
-        [h("strong", { class: "mr-2" }, "Mensaje:")]
-      );
-      this.$bvToast.toast([vNodesMsg], {
-        title: [vNodesTitle],
-        solid: true,
-        variant: status ? "success" : "danger",
-      });
-    },
     actualizar() {
-      //this.$inertia.put(route("escalafon.legajos.update", [this.persona_id]), this.legajoForm);
+      let id_persona =  this.persona_id == null ? this.personal.id : this.persona_id;
       axios
-        .put(route("escalafon.personales.update", [this.persona_id]), this.legajoForm)
+        .put(route("escalafon.personales.update", id_persona), this.legajoForm)
         .then(response => {
-          this.accion = "Mostrar_persona";
+          this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
@@ -527,6 +515,20 @@ export default {
       this.legajoForm.celular = null;
       this.legajoForm.estado_civil = null;
       this.legajoForm.grupo_sanguineo = null;
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
     },
   },
 };

@@ -20,6 +20,7 @@ class Persona extends Model
         'info_direccion_id',
         'nacionalidad',
         'sexo',
+        // 'edad',
         'correo_institucional',
         'correo_principal',
         'telefono',    
@@ -29,6 +30,9 @@ class Persona extends Model
         'fecha_nacimiento',
     ];
 
+    //public function documento_identidad(){
+        //return $this->belongsTo(DocumentoIdentidad::class, 'documento_identidad_id', 'id');
+    //}
 
 
 }

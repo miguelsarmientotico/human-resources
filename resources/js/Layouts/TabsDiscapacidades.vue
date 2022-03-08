@@ -12,7 +12,7 @@
                 <b-form-select 
                     v-model="discapacidadForm.tipo_discapacidad_id" 
                     :options="tipo_discapacidades"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
+                    :disabled="accion == 'Mostrar'"
                     class="mt-0"
                     aria-describedby="input-live-feedback"
                     trim
@@ -57,7 +57,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
-                              :disabled="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
+                              :disabled="accion == 'Mostrar'"
                             />
                           </label>
                         </div>
@@ -74,7 +74,7 @@
                 Registrar
               </b-button>
               <b-button
-                v-if="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
+                v-if="accion == 'Mostrar'"
                 @click="accion = 'Editar'"
                 variant="warning"
                 >Editar</b-button
@@ -115,8 +115,13 @@ export default {
     };
   },
   created() {
+    if(!this.persona_id){
+      this.accion = "Crear";
+    }
+    else{
+      this.accion = "Mostrar";
+    }
     this.buscarIdioTipo();
-    this.accion = "Crear";
   },
   computed: {
     // validar_state(){

@@ -9,7 +9,7 @@
                     <b-form-select 
                       v-model="form.paisN" 
                       :options="optionPais"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                      :disabled="accion == 'Mostrar'" 
                       class="mt-0"
                       aria-describedby="input-live-feedback"
                       trim
@@ -24,7 +24,7 @@
                     <b-form-select 
                       v-model="form.departamentoN" 
                       :options="optionDepartamentoN"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                      :disabled="accion == 'Mostrar'" 
                       class="mt-0"
                       trim
                       >
@@ -41,7 +41,7 @@
                     <b-form-select 
                       v-model="form.provinciaN" 
                       :options="optionProvinciaN"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                      :disabled="accion == 'Mostrar'" 
                       class="mt-0"
                       trim
                       >
@@ -60,7 +60,7 @@
                     <b-form-select 
                       v-model="form_nacimiento.ubigeo_id" 
                       :options="optionDistritoN"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                      :disabled="accion == 'Mostrar'" 
                       class="mt-0"
                       trim
                       >
@@ -80,7 +80,7 @@
                     placeholder="Ingrese dirección"
                     autocomplete="off"
                     :formatter="formatter"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'"
+                    :readonly="accion == 'Mostrar'"
                     trim
                     ></b-form-input>
                 </b-form-group>
@@ -95,7 +95,7 @@
                     placeholder="Ingrese referencia"
                     autocomplete="off"
                     :formatter="formatter"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                    :readonly="accion == 'Mostrar'" 
                     trim
                     ></b-form-input>
                 </b-form-group>
@@ -112,7 +112,7 @@
               <b-form-select 
                 v-model="form.paisDA" 
                 :options="optionPais"
-                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                :disabled="accion == 'Mostrar'" 
                 class="mt-0"
                 aria-describedby="input-live-feedback"
                 trim
@@ -127,7 +127,7 @@
               <b-form-select 
                 v-model="form.departamentoDA" 
                 :options="optionDepartamentoDA"
-                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                :disabled="accion == 'Mostrar'" 
                 class="mt-0"
                 trim
                 >
@@ -144,7 +144,7 @@
               <b-form-select 
                 v-model="form.provinciaDA" 
                 :options="optionProvinciaDA"
-                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                :disabled="accion == 'Mostrar'" 
                 class="mt-0"
                 trim
                 >
@@ -163,7 +163,7 @@
               <b-form-select 
                 v-model="form_direccion.ubigeo_id" 
                 :options="optionDistritoDA"
-                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                :disabled="accion == 'Mostrar'" 
                 class="mt-0"
                 trim
                 >
@@ -182,7 +182,7 @@
               v-model="form_direccion.direccion"
               placeholder="Ingrese dirección"
               :formatter="formatter"
-              :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+              :readonly="accion == 'Mostrar'" 
               autocomplete="off"
               trim
               ></b-form-input>
@@ -198,7 +198,7 @@
               placeholder="Ingrese referencia"
               autocomplete="off"
               :formatter="formatter"
-              :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'"
+              :readonly="accion == 'Mostrar'"
               trim
               ></b-form-input>
           </b-form-group>
@@ -215,7 +215,7 @@
               <b-form-select 
                 v-model="form.paisDNI" 
                 :options="optionPais"
-                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                :disabled="accion == 'Mostrar'" 
                 class="mt-0"
                 aria-describedby="input-live-feedback"
                 trim
@@ -230,7 +230,7 @@
               <b-form-select 
                 v-model="form.departamentoDNI" 
                 :options="optionDepartamentoDNI"
-                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                :disabled="accion == 'Mostrar'" 
                 class="mt-0"
                 trim
                 >
@@ -247,7 +247,7 @@
               <b-form-select 
                 v-model="form.provinciaDNI" 
                 :options="optionProvinciaDNI"
-                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                :disabled="accion == 'Mostrar'" 
                 class="mt-0"
                 trim
                 >
@@ -266,7 +266,7 @@
               <b-form-select 
                 v-model="form_dni.ubigeo_id" 
                 :options="optionDistritoDNI"
-                :disabled="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+                :disabled="accion == 'Mostrar'" 
                 class="mt-0"
                 trim
                 >
@@ -284,7 +284,7 @@
               id="input-25"
               v-model="form_dni.direccion"
               placeholder="Ingrese dirección"
-              :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+              :readonly="accion == 'Mostrar'" 
               :formatter="formatter"
               autocomplete="off"
               trim
@@ -299,7 +299,7 @@
               id="input-26"
               v-model="form_dni.referencia"
               placeholder="Ingrese referencia"
-              :readonly="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'" 
+              :readonly="accion == 'Mostrar'" 
               autocomplete="off"
               trim
               :formatter="formatter"
@@ -319,7 +319,7 @@
               Registrar
             </b-button>
             <b-button
-              v-if="accion == 'Mostrar' || accion == 'Mostrar_ubicacion'"
+              v-if="accion == 'Mostrar'"
               @click="accion = 'Editar'"
               variant="warning"
               >Editar</b-button
@@ -402,9 +402,14 @@ export default {
     };
   },
   created() {
+    if(!this.persona_id){
+      this.accion = "Crear";
+    }
+    else{
+      this.accion = "Mostrar";
+    }
     this.loadPaises();
     this.loadDepartamentos();
-    this.accion = "Crear";
   },
   watch: {
     "form.departamentoN" (val) {

@@ -241,7 +241,7 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
     Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
-    Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
+    //Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
   });
 
   Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');

@@ -10,14 +10,14 @@
               <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                    <tabs-datos-personales 
+                    <tabs-datos-personales
+                      :personal="personal"
                       @persona_id="persona_id=$event"
                       @sgte="sgte=$event"
                      >
                     </tabs-datos-personales>
                     </b-alert>
                   </b-container>
-
                 </b-card-text>
               </b-tab>
 
@@ -26,7 +26,10 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-doc-identidades
-                       :persona_id="persona_id">
+                       :info_documento_principal="info_documento_principal"
+                       :info_documento_secundarios="info_documento_secundarios"
+                       :persona_id="persona_id"
+                      >
                       </tabs-doc-identidades>
                     </b-alert>
                   </b-container>
@@ -182,7 +185,7 @@ import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["persona", "tipo_documentos", "idiomas", "tipo_discapacidades", "grados"],
+  props: ["personal", "info_documentos", "ubicaciones", "idiomas", "estudios", "familiares"],
   components: {
     AdminLayout,
     TabsFamilia,
@@ -202,62 +205,17 @@ export default {
       persona_id: 1,
       sgte: "",
       step: 1,
-      accion: "",
       num_dni: null,
       status_encontrado: null,
-      legajoForm: {},
-      cargoLaboralForm: {},
-      files: {
-        status_doc: null,
-        file_doc: null,
-      },
 
-      optionsSexo: [
-          { value: 'M', text: 'MASCULINO' },
-          { value: 'F', text: 'FEMENINO' }
-      ],
-      optionEstadoCivil: [
-          { value: 'S', text: 'SOLTERO' },
-          { value: 'C', text: 'CASADO' },
-          { value: 'V', text: 'VIUDO' },
-          { value: 'D', text: 'DIVORCIADO' },
-      ],
-      optionGrupoSanguineo: [
-          { value: 'A', text: 'A' },
-          { value: 'B', text: 'B' },
-          { value: 'AB', text: 'AB' },
-          { value: 'O', text: 'O' },
-          { value: 'O-', text: 'O-' },
-          { value: 'O+', text: 'O+' },
-          { value: 'A-', text: 'A-' },
-          { value: 'A+', text: 'A+' },
-          { value: 'B-', text: 'B-' },
-          { value: 'B+', text: 'B+' },
-          { value: 'AB-', text: 'AB-' },
-          { value: 'AB+', text: 'AB+' },
-      ],
+      legajoForm: {},
+      info_documento_principal: null,
+      info_documento_secundarios: [],
     };
   },
   created() {
-    if (!this.legajo || !this.legajo.id) {
-      this.accion = "Crear";
-    } else {
-      this.legajoForm = {
-        nombres: this.legajo.nombres,
-        apellido_paterno: this.legajo.apellido_paterno,
-        apellido_materno: this.legajo.apellido_materno,
-        nacionalidad: this.legajo.nacionalidad,
-        sexo: this.legajo.sexo,
-        fecha_nacimiento: this.legajo.fecha_nacimiento,
-        correo_institucional: this.legajo.correo_institucional,
-        correo_principal: this.legajo.correo_principal,
-        telefono: this.legajo.telefono,
-        celular: this.legajo.celular,
-        estado_civil: this.legajo.estado_civil,
-        grupo_sanguineo: this.legajo.grupo_sanguineo,
-      };
-      this.accion = "Mostrar";
-    }
+    this.info_documento_principal = this.info_documentos[0];
+    this.info_documento_secundarios = this.info_documentos.slice(0);
   },
   beforeUpdate() {
     if(this.sgte){
@@ -317,36 +275,6 @@ export default {
         })
         .catch((error) => {
           this.status_encontrado = false;
-        });
-    },
-    limpiar() {
-    },
-    verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.files.status_doc =  true;
-    },
-    addArchivo(){
-       var self = this;
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-
-      let formData = new FormData();
-      formData.append("tipo_documento_legajo_id", '1');
-      formData.append("documento", this.files.file_doc);
-      console.log(formData);
-
-      axios
-        .post("escalafon/subir-archivo", formData, config)
-        .then(function (response) {
-          console.log(response.data);
-        })
-        .catch((error) => {
-          self.$forceUpdate();
-          console.log("Error: " + error);
         });
     },
   },

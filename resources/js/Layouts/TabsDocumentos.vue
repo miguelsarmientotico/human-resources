@@ -12,7 +12,7 @@
                 <b-form-select 
                   v-model="documentoForm.tipo_documento_id" 
                   :options="tipo_documentos"
-                  :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                  :disabled="accion == 'Mostrar'"
                   class="mt-0"
                   trim
                   >
@@ -33,7 +33,7 @@
                 placeholder="Ingrese número de documento"
                 autocomplete="off"
                 :formatter="formatter"
-                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                :readonly="accion == 'Mostrar'"
                 trim
                 ></b-form-input>
             </b-form-group>
@@ -46,7 +46,7 @@
               <b-form-datepicker
                 v-model="documentoForm.fecha_vencimiento"
                 size="sm"
-                :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                :disabled="accion == 'Mostrar'"
                 placeholder="Seleccione fecha"
                 :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                 class="mb-2"
@@ -65,7 +65,7 @@
                 placeholder="Ingrese categoría de licencia"
                 autocomplete="off"
                 :formatter="formatter"
-                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                :readonly="accion == 'Mostrar'"
                 ></b-form-input>
                 <div v-if="$page.props.errors.categoria_licencia" class="text-danger">
                 {{ $page.props.errors.categoria_licencia }}
@@ -83,13 +83,13 @@
             <b-form-group id="input-group-11" label="Realizó Servicio Militar:" label-for="input-11">
                     <b-form-radio
                       v-model="documentoForm.servicio_militar"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                      :readonly="accion == 'Mostrar'"
                       value=true
                       >Si
                     </b-form-radio>
                     <b-form-radio
                       v-model="documentoForm.servicio_militar"
-                      :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                      :readonly="accion == 'Mostrar'"
                       value=false
                       >No
                     </b-form-radio>
@@ -106,7 +106,7 @@
                 placeholder="Ingrese arma a la que pertenece."
                 autocomplete="off"
                 :formatter="formatter"
-                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                :readonly="accion == 'Mostrar'"
                 ></b-form-input>
                 <div v-if="$page.props.errors.arma_militar" class="text-danger">
                 {{ $page.props.errors.arma_militar }}
@@ -124,11 +124,11 @@
                 placeholder="Ingrese clase a la que pertenece."
                 autocomplete="off"
                 :formatter="formatter"
-                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                :readonly="accion == 'Mostrar'"
                 ></b-form-input>
-                <div v-if="$page.props.errors.clase_militar" class="text-danger">
+                <!-- <div v-if="$page.props.errors.clase_militar" class="text-danger">
                 {{ $page.props.errors.clase_militar }}
-                </div>
+                </div> -->
             </b-form-group>
           </b-col>
           <b-col v-if="documentoForm.servicio_militar == 'true' && documentoForm.tipo_documento_id == '4'">
@@ -139,11 +139,11 @@
                 placeholder="Ingrese Grado militar a la que pertenece"
                 autocomplete="off"
                 :formatter="formatter"
-                :readonly="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                :readonly="accion == 'Mostrar'"
                 ></b-form-input>
-                <div v-if="$page.props.errors.grado_militar" class="text-danger">
+                <!-- <div v-if="$page.props.errors.grado_militar" class="text-danger">
                 {{ $page.props.errors.grado_militar }}
-                </div>
+                </div> -->
             </b-form-group>
           </b-col>
         </b-row>
@@ -177,7 +177,7 @@
                             @change="verNombreArchivo($event)"
                             type="file"
                             class="sr-only"
-                            :disabled="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+                            :readonly="accion == 'Mostrar'"
                           />
                         </label>
                       </div>
@@ -194,7 +194,7 @@
               Registrar
             </b-button>
             <b-button
-              v-if="accion == 'Mostrar' || accion == 'Mostrar_documento'"
+              v-if="accion == 'Mostrar'"
               @click="accion = 'Editar'"
               variant="warning"
               >Editar</b-button
@@ -216,6 +216,7 @@ export default {
   props: {
     persona_id: Number,
     principal: Boolean,
+    info_documento: Object,
   },
   data() {
     return {
@@ -243,8 +244,23 @@ export default {
   },
 
   created() {
+    if (!this.persona_id || !this.info_documento || !this.info_documento.id) {
+      this.accion = "Crear";
+    } else {
+      this.documentoForm = {
+        tipo_documento_id: this.info_documento.tipo_documento_id,
+        numero_documento: this.info_documento.numero_documento,
+        fecha_vencimiento: this.info_documento.fecha_vencimiento,
+        servicio_militar: this.info_documento.servicio_militar,
+        arma_militar: this.info_documento.arma_militar,
+        clase_militar: this.info_documento.clase_militar,
+        grado_militar: this.info_documento.grado_militar,
+        categoria_licencia: this.info_documento.categoria_licencia,
+      };
+      this.accion = "Mostrar";
+    }
+
     this.buscarDocuTipo();
-    this.accion = "Crear";
   },
   computed: {
     // validar_state(){
@@ -319,7 +335,7 @@ export default {
       axios
         .post("escalafon/registrar-documento", formData, config)
         .then(function (response) {
-          self.accion = "Mostrar_documento";
+          self.accion = "Mostrar";
           self.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {

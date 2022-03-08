@@ -5,6 +5,7 @@
 
         <b-tab title="Documento Principal">
           <tabs-documentos
+            :info_documento="info_documento_principal"
             :persona_id="persona_id"
             :principal="true"
             @child-tabIndex="changeTabIndex"
@@ -23,6 +24,7 @@
             </div>
           </div>
           <tabs-documentos
+            :info_documento="info_documento_secundarios[i]"
             :persona_id="persona_id"
             :principal="false"
             @child-tabIndex="changeTabIndex"
@@ -50,7 +52,8 @@ export default {
   },
   props: {
     persona_id: Number,
-    tipo_documentos: Array,
+    info_documento_principal: Object,
+    info_documento_secundarios: Array,
   },
   data() {
     return {
@@ -58,6 +61,9 @@ export default {
       tabCounter: 1,
       documentos: [],
     };
+  },
+  created() {
+    for (let i = 0; i < this.info_documento_secundarios.length - 1; i++) this.tabs.push(this.tabCounter++);
   },
   methods: {
     closeTab(x) {
@@ -67,19 +73,6 @@ export default {
     newTab() {
       this.tabs.push(this.tabCounter++);
     },
-    /*getDocumentoss() {
-      let me = this;
-
-      axios
-        .get(`parientes/${this.miembro.id}`)
-        .then((response) => {
-          me.documentos = response.data;
-          me.tabCounter = me.documentos.length + 1;
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    },*/
     changeTabIndex: function (value) {
       this.$emit("child-tabIndex", value);
     },

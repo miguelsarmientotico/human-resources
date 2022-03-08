@@ -12,7 +12,7 @@
                   <b-form-select
                     v-model="estudioForm.grado_id"
                     size="sm"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                    :disabled="accion == 'Mostrar'"
                     :options="grados"
                     trim
                     >
@@ -34,7 +34,7 @@
                     placeholder="Ingrese descripcion del grado"
                     :formatter="formatter"
                     autocomplete="off"
-                    :readonly="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                    :readonly="accion == 'Mostrar'"
                     trim
                   ></b-form-input>
                 </b-form-group>
@@ -49,14 +49,14 @@
                 >
                   <b-form-radio
                     v-model="estudioForm.validado_sunedu"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                    :disabled="accion == 'Mostrar'"
                     value= true
                     trim
                     >Si
                   </b-form-radio>
                   <b-form-radio
                     v-model="estudioForm.validado_sunedu"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                    :disabled="accion == 'Mostrar'"
                     value= false
                     trim
                     >No
@@ -71,7 +71,7 @@
                   <b-form-select
                     v-model="estudioForm.institucion_id"
                     size="sm"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                    :disabled="accion == 'Mostrar'"
                     :options="optionsInstitucion"
                     trim
                     >
@@ -89,7 +89,7 @@
                   <b-form-datepicker
                     v-model="estudioForm.fecha_obtencion"
                     size="sm"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                    :disabled="accion == 'Mostrar'"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     class="mb-2"
@@ -128,7 +128,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
-                              :disabled="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                              :disabled="accion == 'Mostrar'"
                             />
                           </label>
                         </div>
@@ -145,7 +145,7 @@
                 Registrar
               </b-button>
               <b-button
-                v-if="accion == 'Mostrar' || accion == 'Mostrar_estudio'"
+                v-if="accion == 'Mostrar'"
                 @click="accion = 'Editar'"
                 variant="warning"
                 >Editar</b-button
@@ -215,9 +215,13 @@ export default {
     };
   },
   created() {
+    if(!this.persona_id){
+      this.accion = "Crear";
+    } else {
+      this.accion = "Mostrar";
+    }
     this.buscarIdioTipo();
     this.buscarInstTipo();
-    this.accion = "Crear";
   },
   computed: {
     // validar_state(){
