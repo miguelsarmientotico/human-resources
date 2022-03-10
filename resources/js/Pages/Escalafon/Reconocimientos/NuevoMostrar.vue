@@ -86,7 +86,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.reconocimientos.show",
-  props: ["reconocimiento","tipo_reconocimientos"],
+  props: ["informacion_role", "reconocimiento","tipo_reconocimientos"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -101,6 +101,7 @@ export default {
       accion: "",
       institucionForm: {
         tipo_reconocimiento_id: null,
+        informacion_rol_id: this.informacion_role.id
       },
 
       // ejemplo para los selects
@@ -120,6 +121,7 @@ export default {
         tipo_reconocimiento_id: this.reconocimiento.tipo_reconocimiento_id,
         tiempo_efectivo_unsa: this.reconocimiento.tiempo_efectivo_unsa,
         fecha: this.reconocimiento.fecha,
+        informacion_rol_id: this.reconocimiento.informacion_rol_id,
       };
 
       this.accion = "Mostrar";

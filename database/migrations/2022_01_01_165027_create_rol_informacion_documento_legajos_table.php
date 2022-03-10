@@ -17,7 +17,6 @@ class CreateRolInformacionDocumentoLegajosTable extends Migration
             $table->tinyIncrements('id')->comment('Identificador de registro de rol de documentos legajos');
             $table->unsignedTinyInteger('persona_id')->comment('Identificador de persona');
             $table->unsignedTinyInteger('rol_usuario_id')->comment('Identificador del rol del usuario');
-            $table->unsignedTinyInteger('informacion_rol_id')->nullable()->comment('Identificador de información de rol');
 
             $table->string('path', 255)->nullable()->comment('Ruta de la ruta del archivo');
 
@@ -26,7 +25,6 @@ class CreateRolInformacionDocumentoLegajosTable extends Migration
             
             $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
             $table->foreign('rol_usuario_id')->references('id')->on('rol_usuarios')->onUpdate('cascade');
-            $table->foreign('informacion_rol_id')->nullable()->references('id')->on('informacion_roles')->onUpdate('cascade');
         });
     }
 

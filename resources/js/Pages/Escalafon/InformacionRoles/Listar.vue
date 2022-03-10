@@ -4,7 +4,7 @@
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
           class="float-right btn btn-success"
-          :href="route('escalafon.legajos.create')"
+          :href="route('escalafon.informacion_roles.create')"
         >
           Nuevo
         </inertia-link>
@@ -156,13 +156,7 @@ export default {
           sortable: true,
         },
         {
-          key: "cargo",
-          label: "Cargo",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "duracion_semanal_actividades",
+          key: "horas_semanales",
           label: "Duracion Semanal Actividades",
           class: "text-center",
           sortable: true,
@@ -180,26 +174,14 @@ export default {
           sortable: true,
         },
         {
-          key: "estudio_id",
-          label: "Estudio",
-          class: "text-center",
-          sortable: true,
-        },
-        {
           key: "observacion",
           label: "Observacion",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "historial_id",
-          label: "Historial",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "info_reconocimiento_id",
-          label: "Reconocimiento",
+          key: "rol_informacion_documento_legajo_id",
+          label: "Rol Informacion Documento Legajos",
           class: "text-center",
           sortable: true,
         },
