@@ -95,6 +95,7 @@ export default {
   name: "tabs-discapacidades",
   props: {
      persona_id: Number,
+     info_discapacidad: Object,
   },
   data() {
     return {
@@ -109,34 +110,26 @@ export default {
         status_doc: null,
         file_doc: null,
       },
-      tabs: [],
-      tabCounter: 1,
       state_registro:false,
     };
   },
   created() {
-    if(!this.persona_id){
+    console.log("this.info_discapacidad", this.info_discapacidad)
+    if(!this.persona_id || !this.info_discapacidad || !this.info_discapacidad.id){
       this.accion = "Crear";
     }
     else{
+      this.discapacidadForm = {
+        tipo_discapacidad_id: this.info_discapacidad.tipo_discapacidad_id,
+        tipo_documento_legajo_id: 3,
+        persona_id: this.persona_id,
+      };
       this.accion = "Mostrar";
     }
-    this.buscarIdioTipo();
+    this.buscarTipoDiscapacidad();
   },
   computed: {
-    // validar_state(){
-    //   if(
-    //     this.validar_discapacidadT == null || this.validar_discapacidadT == false 
-    //     ){
-    //     return true;
-    //   }
-    //   else{
-    //     return false;
-    //   }
-    // },
     validar_discapacidadT() {
-      // if(this.discapacidadForm.tipo_discapacidad_id == null) return null;
-      // if(this.discapacidadForm.tipo_discapacidad_id != null) return this.discapacidadForm.tipo_discapacidad_id > 0 ? true : false;
       return (this.state_registro && this.discapacidadForm.tipo_discapacidad_id == null) ?  false : true;
     },
   },
@@ -153,7 +146,6 @@ export default {
       this.files.status_doc =  true;
     },
     registrar(){
-       var self = this;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -167,12 +159,12 @@ export default {
 
       axios
         .post("escalafon/registrar-discapacidad", formData, config)
-        .then(function (response) {
-          self.accion = "Mostrar_discapacidad";
-          self.show_mensaje(response.data.mensaje, response.data.status);
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
-          self.$forceUpdate();
+          this.$forceUpdate();
           console.log("Error: " + error);
         });
     },
@@ -190,14 +182,35 @@ export default {
         variant: status ? "success" : "danger",
       });
     },
-    actualizar() {
+     actualizar() {
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.discapacidadForm);
+      formData.append("discapacidadForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_discapacidad", this.info_discapacidad.id), formData, config)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
     },
     limpiar() {
       this.discapacidadForm.tipo_discapacidad_id = null;
       this.files.status_doc = null;
       this.files.file_doc = null;
     },
-    async buscarIdioTipo() {
+    async buscarTipoDiscapacidad() {
       let me = this;
       await axios
         .get(`api/disc_tipos/tipo-discapacidades`)

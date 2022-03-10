@@ -2,7 +2,7 @@
   <div>
     <b-container>
     <b-card>
-        <h5 style="color: #64001D;">Datos para crear un nuevo idioma.</h5>
+        <h5 style="color: #64001D;">Datos del Idioma {{ tipo }}</h5>
             <b-row>
             <b-col>
             <b-form-group id="input-group-23" label="Idioma:" label-for="input-23"
@@ -127,6 +127,7 @@ export default {
   props: {
      persona_id: Number,
      principal: Boolean,
+     info_idioma: Object,
   },
   data() {
     return {
@@ -136,12 +137,10 @@ export default {
           idioma_id: null,
           nivel_conversacion: null,
           nivel_escritura: null,
-
           tipo_documento_legajo_id: 2,
           persona_id: this.persona_id,
           es_principal: this.principal,
       },
-
       files: {
         status_doc: null,
         file_doc: null,
@@ -151,30 +150,29 @@ export default {
         { value: '2', text: 'INTERMEDIO' },
         { value: '3', text: 'AVANZADO' },
       ],
+      tipo: null,
       state_registro: false,
     };
   },
   created() {
-    if(!this.persona_id){
+    if(!this.persona_id || !this.info_idioma || !this.info_idioma.id){
       this.accion = "Crear";
-    }else{
+    } else {
+      this.idiomaForm = {
+        idioma_id: this.info_idioma.idioma_id,
+        nivel_conversacion: this.info_idioma.nivel_conversacion,
+        nivel_escritura: this.info_idioma.nivel_escritura,
+        tipo_documento_legajo_id: 2,
+        persona_id: this.persona_id,
+        es_principal: this.principal,
+      }
+      console.log("el idioma:", this. idiomaForm);
       this.accion = "Mostrar";
     }
+    this.tipo = this.principal ? "Principal" : "Adicional";
     this.buscarIdioTipo();
   },
   computed: {
-    // validar_state(){
-    //   if(
-    //     this.validar_idiomaT == null || this.validar_idiomaT == false ||
-    //     this.validar_idiomaNC == null || this.validar_idiomaNC == false ||
-    //     this.validar_idiomaNE == null || this.validar_idiomaNE == false 
-    //     ){
-    //     return true;
-    //   }
-    //   else{
-    //     return false;
-    //   }
-    // },
     validar_idiomaT() {
       // if(this.idiomaForm.idioma_id == null) return null;
       // if(this.idiomaForm.idioma_id != null) return this.idiomaForm.idioma_id > 0 ? true : false;
@@ -215,7 +213,6 @@ export default {
       this.files.status_doc =  true;
     },
     registrar(){
-       var self = this;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -229,12 +226,12 @@ export default {
 
       axios
         .post("escalafon/registrar-idioma", formData, config)
-        .then(function (response) {
-          self.accion = "Mostrar_idioma";
-          self.show_mensaje(response.data.mensaje, response.data.status);
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
-          self.$forceUpdate();
+          this.$forceUpdate();
           console.log("Error: " + error);
         });
     },
@@ -253,6 +250,27 @@ export default {
       });
     },
     actualizar() {
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.idiomaForm);
+      formData.append("idiomaForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_idioma", this.info_idioma.id), formData, config)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
     },
     limpiar() {
       this.idiomaForm.idioma_id = null;

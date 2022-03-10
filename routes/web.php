@@ -116,6 +116,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::get('consulta-estudios/{persona}', [PersonalController::class, 'getEstudios'])->name('consulta-estudios');
   // CONSULTA FAMILIARES PERSONA
   Route::get('consulta-familiar/{persona}', [PersonalController::class, 'getFamiliar'])->name('consulta-familiar');
+  // CONSULTA DISCAPACIDADES
+  Route::get('consulta-discapacidad/{persona}', [PersonalController::class, 'getDiscapacidad'])->name('consulta-discapacidad');
       
 
   // AGREGANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
@@ -129,8 +131,20 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   // AGREGANDO DIRECCIONES
   Route::post('/registrar-direcciones', [PersonalController::class, 'registrarDirecciones'])->name('registrar_direcciones');
   // AGREGANDO FAMILIARES
-  Route::post('/registrar-familiares', [PersonalController::class, 'registrarFamiliares'])->name('registrar_familiares');
-  
+  Route::post('/registrar-familiar', [PersonalController::class, 'registrarFamiliar'])->name('registrar_familiar');
+
+  // ACTUALIZANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
+  Route::post('/actualizar-documento/{documento_identidad}', [PersonalController::class, 'actualizarDocumento'])->name('actualizar_documento');
+  // ACTUALIZANDO IDIOMAS CON ARCHIVOS
+  Route::post('/actualizar-idioma/{registro_idioma}', [PersonalController::class, 'actualizarIdioma'])->name('actualizar_idioma');
+  // ACTUALIZANDO DISCAPACIDADES CON ARCHIVOS
+  Route::post('/actualizar-discapacidad/{registro_discapacidad}', [PersonalController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
+  // ACTUALIZANDO ESTUDIO CON ARCHIVOS
+  Route::post('/actualizar-estudio/{registro_estudio}', [PersonalController::class, 'actualizarEstudio'])->name('actualizar_estudio');
+  // ACTUALIZANDO DIRECCIONES
+  Route::post('/actualizar-direccion/{persona}', [PersonalController::class, 'actualizarDireccion'])->name('actualizar_direccion');
+  // ACTUALIZANDO FAMILIAR
+  Route::post('/actualizar-familiar/{familiar}', [PersonalController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
 
   //Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
   //Route::resource('cargolaborales', CargoLaboralesController::class);

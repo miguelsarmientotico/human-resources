@@ -2,7 +2,7 @@
   <div>
     <b-container>
       <b-card>
-        <h5 style="color: #64001D;">Datos para crear un nuevo Documento de Identidad</h5>
+        <h5 style="color: #64001D;">Datos del Documento de Identidad {{ tipo }}</h5>
         <b-row>
           <b-col>
             <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19"
@@ -239,6 +239,7 @@ export default {
         status_doc: null,
         file_doc: null,
       },
+      tipo: null,
       state_registro: false,
     };
   },
@@ -256,40 +257,25 @@ export default {
         clase_militar: this.info_documento.clase_militar,
         grado_militar: this.info_documento.grado_militar,
         categoria_licencia: this.info_documento.categoria_licencia,
+        persona_id: this.persona_id,
+        es_principal: this.principal,
+        tipo_documento_legajo_id: 1,
       };
       this.accion = "Mostrar";
     }
-
+    this.tipo = this.principal ? "Principal" : "Adicional";
     this.buscarDocuTipo();
   },
   computed: {
-    // validar_state(){
-    //   if(
-    //     this.validar_tipoD == null || this.validar_tipoD == false ||
-    //     this.validar_numD == null || this.validar_numD == false ||
-    //     this.validar_fechaV == null || this.validar_fechaV == false 
-    //     ){
-    //     return true;
-    //   }
-    //   else{
-    //     return false;
-    //   }
-    // },
     validar_tipoD() {
-      // if(this.documentoForm.tipo_documento_id == null) return null;
-      // if(this.documentoForm.tipo_documento_id != null) return this.documentoForm.tipo_documento_id > 0 ? true : false;
       return (this.state_registro && this.documentoForm.tipo_documento_id == null) ?  false : true;
     },
     validar_numD() {
-      // if(this.documentoForm.numero_documento == null) return null;
-      // if(this.documentoForm.numero_documento != null) return this.documentoForm.numero_documento.length > 0 ? true : false;
       if(this.state_registro)
         return (this.documentoForm.numero_documento == null) ? false : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 251;
       return (this.documentoForm.numero_documento == null) ? null : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 251;
     },
     validar_fechaV() {
-      // if(this.documentoForm.fecha_vencimiento == null) return null;
-      // if(this.documentoForm.fecha_vencimiento != null) return this.documentoForm.fecha_vencimiento.length > 0 ? true : false;
       if(this.state_registro)
         return (this.documentoForm.fecha_vencimiento == null) ? false : this.documentoForm.fecha_vencimiento.length > 0 && this.documentoForm.fecha_vencimiento.length < 251;
       return (this.documentoForm.fecha_vencimiento == null) ? null : this.documentoForm.fecha_vencimiento.length > 0 && this.documentoForm.fecha_vencimiento.length < 251;
@@ -320,7 +306,6 @@ export default {
       this.files.status_doc =  true;
     },
     registrar(){
-       var self = this;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -334,12 +319,12 @@ export default {
 
       axios
         .post("escalafon/registrar-documento", formData, config)
-        .then(function (response) {
-          self.accion = "Mostrar";
-          self.show_mensaje(response.data.mensaje, response.data.status);
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
-          self.$forceUpdate();
+          this.$forceUpdate();
           console.log("Error: " + error);
         });
     },
@@ -358,9 +343,27 @@ export default {
       });
     },
     actualizar() {
-      // debugger;
-      // console.log("this.legajoForm:", this.legajoForm);
-      // this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.documentoForm);
+      formData.append("documentoForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_documento", this.info_documento.id), formData, config)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
     },
     limpiar() {
         this.documentoForm.tipo_documento_id = null;

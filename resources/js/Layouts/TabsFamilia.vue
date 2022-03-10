@@ -2,9 +2,7 @@
   <div>
     <b-alert show variant="secondary">
     <b-card>
-        <!-- id del personal principal: {{persona_id}}<br>
-        id del tipo de familiar: {{familia.id}} -->
-        <h5 style="color: #64001D;">Datos personales del {{familia.name}}</h5>
+        <h5 style="color: #64001D;">Datos personales del {{ tipo }}</h5>
             <b-row>
               <b-col>
                 <b-form-group id="input-group-7" label="Nombres:" label-for="input-7"
@@ -16,13 +14,10 @@
                     v-model="familiarForm.nombres"
                     placeholder="Ingrese nombre"
                     autocomplete="off"
-                    :formatter="formatter"
                     :readonly="accion == 'Mostrar'"
+                    :formatter="formatter"
                     trim
                     ></b-form-input>
-                    <!-- <div v-if="$page.props.errors.nombres" class="text-danger">
-                    {{ $page.props.errors.nombres }}
-                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col>
@@ -34,14 +29,11 @@
                     id="input-8"
                     v-model="familiarForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
-                    :formatter="formatter"
                     :readonly="accion == 'Mostrar'"
+                    :formatter="formatter"
                     autocomplete="off"
                     trim
                     ></b-form-input>
-                    <!-- <div v-if="$page.props.errors.apellido_paterno" class="text-danger">
-                    {{ $page.props.errors.apellido_paterno }}
-                    </div> -->
                 </b-form-group>
               </b-col>
             </b-row>
@@ -55,14 +47,11 @@
                     id="input-9"
                     v-model="familiarForm.apellido_materno"
                     :formatter="formatter"
-                    :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese apellido materno"
+                    :readonly="accion == 'Mostrar'"
                     autocomplete="off"
                     trim
                     ></b-form-input>
-                    <!-- <div v-if="$page.props.errors.apellido_materno" class="text-danger">
-                    {{ $page.props.errors.apellido_materno }}
-                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col>
@@ -81,9 +70,6 @@
                         <option :value="null" disabled>Seleccione país</option>
                       </template>
                     </b-form-select>
-                    <!-- <div v-if="$page.props.errors.nacionalidad" class="text-danger">
-                    {{ $page.props.errors.nacionalidad }}
-                    </div> -->
                 </b-form-group>
               </b-col>
             </b-row>
@@ -107,9 +93,6 @@
                       trim
                       >Femenino
                     </b-form-radio>
-                    <!-- <div v-if="$page.props.errors.sexo" class="text-danger">
-                    {{ $page.props.errors.sexo }}
-                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col>
@@ -130,9 +113,7 @@
                   </template>
                   </b-form-datepicker> 
                 </b-form-group>  
-
               </b-col>
-              
             </b-row>
             <b-row>
               <b-col>
@@ -142,8 +123,8 @@
                 >
                     <b-form-select 
                       v-model="familiarForm.estado_civil" 
-                      :options="optionEstadoCivil"
                       :disabled="accion == 'Mostrar'"
+                      :options="optionEstadoCivil"
                       class="mt-0"
                       trim
                       >
@@ -151,9 +132,6 @@
                         <option :value="null" disabled>Seleccione estado civil</option>
                       </template>
                     </b-form-select>
-                    <!-- <div v-if="$page.props.errors.estado_civil" class="text-danger">
-                    {{ $page.props.errors.estado_civil }}
-                    </div> -->
                 </b-form-group>
                 
               </b-col>
@@ -165,14 +143,11 @@
                     <b-form-input
                     id="input-14"
                     v-model="familiarForm.correo_principal"
-                    placeholder="Ingrese correo personal"
                     :readonly="accion == 'Mostrar'"
+                    placeholder="Ingrese correo personal"
                     autocomplete="off"
                     trim
                     ></b-form-input>
-                    <!-- <div v-if="$page.props.errors.correo_principal" class="text-danger">
-                    {{ $page.props.errors.correo_principal }}
-                    </div> -->
                 </b-form-group>
               </b-col>
             </b-row>
@@ -187,15 +162,12 @@
                     id="input-16"
                     v-model="familiarForm.celular"
                     placeholder="Ingrese numero celular"
-                    autocomplete="off"
                     :readonly="accion == 'Mostrar'"
+                    autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
                     trim
                     ></b-form-input>
-                    <div v-if="$page.props.errors.celular" class="text-danger">
-                    {{ $page.props.errors.celular }}
-                    </div>
                 </b-form-group>
               </b-col>
               <b-col>
@@ -207,8 +179,8 @@
                     id="input-15"
                     v-model="familiarForm.telefono"
                     placeholder="Ingrese numero de telefóno"
-                    autocomplete="off"
                     :readonly="accion == 'Mostrar'"
+                    autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
                     trim
@@ -219,10 +191,9 @@
                 </b-form-group>                
               </b-col>
             </b-row>
-            <!-- </b-alert> -->
             <br>
-            <!-- <b-alert show variant="secondary"> -->
-            <h5 style="color: #64001D;">Dirección de nacimiento del {{familia.name}}:</h5>
+
+            <h5 style="color: #64001D;">Dirección de nacimiento del familiar:</h5>
             <b-row>
               <b-col>
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
@@ -235,9 +206,6 @@
                       trim
                       >
                     </b-form-select>
-                    <!-- <div v-if="$page.props.errors.paisN" class="text-danger">
-                    {{ $page.props.errors.paisN }}
-                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col v-if="form.paisN == 'PERU'">
@@ -256,9 +224,6 @@
                         <option :value="null" disabled>Seleccione departamento</option>
                       </template>
                     </b-form-select>
-                    <!-- <div v-if="$page.props.errors.departamentoN" class="text-danger">
-                    {{ $page.props.errors.departamentoN }}
-                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col v-if="form.paisN == 'PERU'">
@@ -276,9 +241,6 @@
                         <option :value="null" disabled>Seleccione provincia</option>
                       </template>
                     </b-form-select>
-                    <!-- <div v-if="$page.props.errors.provinciaN" class="text-danger">
-                    {{ $page.props.errors.provinciaN }}
-                    </div> -->
                 </b-form-group>
               </b-col>
             </b-row>
@@ -298,9 +260,6 @@
                         <option :value="null" disabled>Seleccione distrito</option>
                       </template>
                     </b-form-select>
-                    <!-- <div v-if="$page.props.errors.distritoN" class="text-danger">
-                    {{ $page.props.errors.distritoN }}
-                    </div> -->
                 </b-form-group>
               </b-col>
               <b-col>
@@ -335,11 +294,11 @@
                 </b-form-group>
               </b-col>
             </b-row>
-            <!-- </b-alert> -->
+
             <b-row>
               <b-col class="text-center">
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-                <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
+                <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
                 >
                   Registrar
                 </b-button>
@@ -354,11 +313,6 @@
                 </b-button>
               </b-col>
             </b-row>
-        <template v-slot:tabs-end>
-          <b-nav-item role="presentation" @click.prevent="newTab" href="#">
-            <b>Añadir Hijo(a) +</b>
-          </b-nav-item>
-        </template>
     </b-card>
     </b-alert>
   </div>
@@ -370,25 +324,12 @@ export default {
   name: "tabs-familia",
   props: {
     persona_id: Number,
-    familia: Object,
+    tipo_familiar: Number,
+    info_familiar: Object,
   },
   data() {
     return {
       accion: "",
-      form_nacimiento: {
-        ubigeo_id: null,
-        direccion: null,
-        referencia: null,
-        tipo: 'N',
-        persona_id: this.persona_id,
-        familia_id: this.familia.id,
-      },
-      form: {
-        paisN: "PERU",
-        departamentoN: null,
-        provinciaN: null,
-        distritoN: null,
-      },
       familiarForm: {
         nombres: null,
         apellido_paterno: null,
@@ -400,11 +341,19 @@ export default {
         telefono: null,
         celular: null,
         estado_civil: null,
-        grupo_sanguineo: null,
       },
-      tabs: [],
-      familiares: [],
-      tabCounter: 1,
+      form_nacimiento: {
+        ubigeo_id: null,
+        direccion: null,
+        referencia: null,
+        tipo: 'N',
+        persona_id: this.persona_id,
+      },
+      form: {
+        paisN: "PERU",
+        departamentoN: null,
+        provinciaN: null,
+      },
       optionPais:[],
       optionDepartamentoN:[],
       optionProvinciaN:[],
@@ -415,184 +364,129 @@ export default {
           { value: 'V', text: 'VIUDO' },
           { value: 'D', text: 'DIVORCIADO' },
       ],
-      optionGrupoSanguineo: [
-          { value: 'A', text: 'A' },
-          { value: 'B', text: 'B' },
-          { value: 'AB', text: 'AB' },
-          { value: 'O', text: 'O' },
-          { value: 'O-', text: 'O-' },
-          { value: 'O+', text: 'O+' },
-          { value: 'A-', text: 'A-' },
-          { value: 'A+', text: 'A+' },
-          { value: 'B-', text: 'B-' },
-          { value: 'B+', text: 'B+' },  
-          { value: 'AB-', text: 'AB-' },
-          { value: 'AB+', text: 'AB+' },
-      ],
+      tipo: null,
       state_registro: false,
     };
   },
   created() {
-    if(!this.persona_id){
+    console.log(this.info_familiar)
+    if(!this.persona_id || !this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
     } else {
+      this.familiarForm = {
+        nombres: this.info_familiar.nombres,
+        apellido_paterno: this.info_familiar.apellido_paterno,
+        apellido_materno: this.info_familiar.apellido_materno,
+        nacionalidad: this.info_familiar.nacionalidad,
+        sexo: this.info_familiar.sexo,
+        fecha_nacimiento: this.info_familiar.fecha_nacimiento,
+        correo_principal: this.info_familiar.correo_principal,
+        telefono: this.info_familiar.telefono,
+        celular: this.info_familiar.celular,
+        estado_civil: this.info_familiar.estado_civil,
+      };
+      this.form_nacimiento = {
+        ubigeo_id: this.info_familiar.ubigeo_id,
+        direccion: this.info_familiar.direccion,
+        referencia: this.info_familiar.referencia,
+        tipo: 'N',
+        persona_id: this.persona_id,
+      }
+      this.form.paisN = this.info_familiar.pais;
+      this.form.departamentoN = this.info_familiar.departamento;
+      this.form.provinciaN = this.info_familiar.provincia;
+      
       this.accion = "Mostrar";
     }
+    this.tipo = this.tipo_familiar == 1 ? "Cónyugue" : "Hijo/hija";
     this.loadPaises();
     this.loadDepartamentos();
   },
-    computed: {
-    // validar_state(){
-
-    //   if(this.form.paisN == 'PERU'){
-    //     if(
-    //       this.validar_paisN == null || this.validar_paisN == false ||
-
-    //       this.validar_departamentoN == null || this.validar_departamentoN == false ||
-    //       this.validar_provinciaN == null || this.validar_provinciaN == false ||
-    //       this.validar_distritoN == null || this.validar_distritoN == false ||
-
-    //       this.validar_direccionN == null || this.validar_direccionN == false ||
-    //       this.validar_referenciaN == null || this.validar_referenciaN == false
-    //       ){
-    //       return true;
-    //       }
-    //       else{
-    //         return false;
-    //       }
-    //   }
-    //   if(this.form.paisN != 'PERU'){
-    //     if(
-    //       this.validar_paisN == null || this.validar_paisN == false ||
-    //       this.validar_direccionN == null || this.validar_direccionN == false ||
-    //       this.validar_referenciaN == null || this.validar_referenciaN == false
-    //       ){
-    //       return true;
-    //       }
-    //       else{
-    //         return false;
-    //       }
-    //   }
-
-
-    // },
+  computed: {
     validar_nombre() {
-      // if(this.familiarForm.nombres == null) return null;
-      // if(this.familiarForm.nombres != null) return this.familiarForm.nombres.length > 0 ? true : false;
       if(this.state_registro)
         return (this.familiarForm.nombres == null) ? false : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length < 251;
       return (this.familiarForm.nombres == null) ? null : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length < 251;
     },
     validar_apellidoP() {
-      // if(this.familiarForm.apellido_paterno == null) return null;
-      // if(this.familiarForm.apellido_paterno != null) return this.familiarForm.apellido_paterno.length > 0 ? true : false;
       if(this.state_registro)
         return (this.familiarForm.apellido_paterno == null) ? false : this.familiarForm.apellido_paterno.length > 0 && this.familiarForm.apellido_paterno.length < 251;
       return (this.familiarForm.apellido_paterno == null) ? null : this.familiarForm.apellido_paterno.length > 0 && this.familiarForm.apellido_paterno.length < 251;
     },
     validar_apellidoM() {
-      // if(this.familiarForm.apellido_materno == null) return null;
-      // if(this.familiarForm.apellido_materno != null) return this.familiarForm.apellido_materno.length > 0 ? true : false;
       if(this.state_registro)
         return (this.familiarForm.apellido_materno == null) ? false : this.familiarForm.apellido_materno.length > 0 && this.familiarForm.apellido_materno.length < 251;
       return (this.familiarForm.apellido_materno == null) ? null : this.familiarForm.apellido_materno.length > 0 && this.familiarForm.apellido_materno.length < 251;
     },
     validar_correoP() {
-      // if(this.familiarForm.correo_principal == null) return null;
-      // if(this.familiarForm.correo_principal != null) return this.familiarForm.correo_principal.length > 0 ? true : false;
       if(this.state_registro)
         return (this.familiarForm.correo_principal == null) ? false : this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
       return (this.familiarForm.correo_principal == null) ? null : this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
     },
     validar_celular() {
-      // if(this.familiarForm.celular == null) return null;
-      // if(this.familiarForm.celular != null) return this.familiarForm.celular.length > 0 ? true : false;
       if(this.state_registro)
         return (this.familiarForm.celular == null) ? false : this.familiarForm.celular.length > 0 && this.familiarForm.celular.length < 251;
       return (this.familiarForm.celular == null) ? null : this.familiarForm.celular.length > 0 && this.familiarForm.celular.length < 251;
     },
     validar_telefono() {
-      // if(this.familiarForm.telefono == null) return null;
-      // if(this.familiarForm.telefono != null) return this.familiarForm.telefono.length > 0 ? true : false;
       if(this.state_registro)
         return (this.familiarForm.telefono == null) ? false : this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length < 251;
       return (this.familiarForm.telefono == null) ? null : this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length < 251;
     },
     validar_sexo() {
-      // if(this.familiarForm.sexo == null) return null;
-      // if(this.familiarForm.sexo != null) return this.familiarForm.sexo.length > 0 ? true : false;
       if(this.state_registro)
         return (this.familiarForm.sexo == null) ? false : this.familiarForm.sexo.length > 0 && this.familiarForm.sexo.length < 251;
       return (this.familiarForm.sexo == null) ? null : this.familiarForm.sexo.length > 0 && this.familiarForm.sexo.length < 251;
     },
     validar_nacionalidad() {
-      // if(this.familiarForm.nacionalidad == null) return null;
-      // if(this.familiarForm.nacionalidad != null) return this.familiarForm.nacionalidad.length > 0 ? true : false;
       return (this.state_registro && this.familiarForm.nacionalidad == null) ?  false : true;
     },
     validar_fechaN(){
-      // if(this.familiarForm.fecha_nacimiento == null) return null;
-      // if(this.familiarForm.fecha_nacimiento != null) return this.familiarForm.fecha_nacimiento.length > 0 ? true : false;
       if(this.state_registro)
         return (this.familiarForm.fecha_nacimiento == null) ? false : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
       return (this.familiarForm.fecha_nacimiento == null) ? null : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
     },
     validar_EstadoC(){
-      // if(this.familiarForm.estado_civil == null) return null;
-      // if(this.familiarForm.estado_civil != null) return this.familiarForm.estado_civil.length > 0 ? true : false;
       if(this.state_registro)
         return (this.familiarForm.estado_civil == null) ? false : this.familiarForm.estado_civil.length > 0 && this.familiarForm.estado_civil.length < 251;
       return (this.familiarForm.estado_civil == null) ? null : this.familiarForm.estado_civil.length > 0 && this.familiarForm.estado_civil.length < 251;
     },
-
-    // validar_paisN(){
-    //   if(this.form.paisN == null) return null;
-    //   if(this.form.paisN != null) return this.form.paisN > 0 ? false : true;
-    // },
     validar_departamentoN(){
-      // if(this.form.departamentoN == null) return null;
-      // if(this.form.departamentoN != null) return this.form.departamentoN > 0 ? true : false;
       return (this.state_registro && this.form.departamentoN == null) ?  false : true;
     },
     validar_provinciaN(){
-      // if(this.form.provinciaN == null) return null;
-      // if(this.form.provinciaN != null) return this.form.provinciaN > 0 ? true : false;
       return (this.state_registro && this.form.provinciaN == null) ?  false : true;
     },
     validar_distritoN(){
-      // if(this.form_nacimiento.ubigeo_id == null) return null;
-      // if(this.form_nacimiento.ubigeo_id != null) return this.form_nacimiento.ubigeo_id > 0 ? true : false;
       return (this.state_registro && this.form_nacimiento.ubigeo_id == null) ?  false : true;
     },
     validar_direccionN(){
-      // if(this.form_nacimiento.direccion == null) return null;
-      // if(this.form_nacimiento.direccion != null) return this.form_nacimiento.direccion.length > 0 ? true : false;
       if(this.state_registro)
         return (this.form_nacimiento.direccion == null) ? false : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
       return (this.form_nacimiento.direccion == null) ? null : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
     },
     validar_referenciaN(){
-      // if(this.form_nacimiento.referencia == null) return null;
-      // if(this.form_nacimiento.referencia != null) return this.form_nacimiento.referencia.length > 0 ? true : false;
       if(this.state_registro)
         return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
       return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
-
     },
   },
   watch: {
     "form.departamentoN" (val) {
       if (val != null) {
         this.loadProvinciasN(val);
-        this.form.provinciaN = null;
-        this.form_nacimiento.ubigeo_id = null;
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form.provinciaN = null;
+          this.form_nacimiento.ubigeo_id = null;
+        }
       }
     },
     "form.provinciaN" (val) {
       if (val != null) {
         this.loadDistritosN(val);
-        this.form.distritoN = null;
-        this.form_nacimiento.ubigeo_id = null;
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form_nacimiento.ubigeo_id = null;
+        }
       }
     },
     "form.paisN" (val) {
@@ -607,31 +501,29 @@ export default {
     },
   },
   methods: {
-    validar_state(){
+    validar(){
        this.state_registro = true;
-       if(this.form.paisN == 'PERU'){
-        if(this.validar_departamentoN == false || this.validar_provinciaN == false || this.validar_distritoN == false)
-          return;
-       }
-       if( this.validar_direccionN == false || this.validar_referenciaN == false)
-          return;
-       if(this.validar_nacionalidad == false)
-          return;
-       if(
-        this.validar_nombre == null || this.validar_nombre == false ||
-        this.validar_apellidoP == null || this.validar_apellidoP == false ||
-        this.validar_apellidoM == null || this.validar_apellidoM == false ||
-        this.validar_correoI == null || this.validar_correoI == false ||
-        this.validar_correoP == null || this.validar_correoP == false ||
-        this.validar_celular == null || this.validar_celular == false ||
-        this.validar_telefono == null || this.validar_telefono == false ||
-        this.validar_sexo == null || this.validar_sexo == false ||
-        // this.validar_nacionalidad == null || this.validar_nacionalidad == false ||
-        this.validar_fechaN == null || this.validar_fechaN == false ||
-        this.validar_EstadoC == null || this.validar_EstadoC == false ||
-        this.validar_grupoS == null || this.validar_grupoS == false 
-        )
-        return;
+
+       if(this.validar_nombre == null || this.validar_nombre == false ||
+          this.validar_apellidoP == null || this.validar_apellidoP == false ||
+          this.validar_apellidoM == null || this.validar_apellidoM == false ||
+          this.validar_correoP == null || this.validar_correoP == false ||
+          this.validar_celular == null || this.validar_celular == false ||
+          this.validar_telefono == null || this.validar_telefono == false ||
+          this.validar_sexo == null || this.validar_sexo == false ||
+          this.validar_nacionalidad == false ||
+          this.validar_fechaN == null || this.validar_fechaN == false ||
+          this.validar_EstadoC == null || this.validar_EstadoC == false)
+            return;
+
+        if(this.form.paisN == 'PERU'){
+          if(this.validar_departamentoN == false || this.validar_provinciaN == false || this.validar_distritoN == false)
+            return;
+        }
+
+        if(this.validar_direccionN == false || this.validar_referenciaN == false)
+            return;
+
         this.registrar();
     },
     isNumber (event) {
@@ -686,13 +578,12 @@ export default {
       let formulario = {
         form_nacimiento: this.form_nacimiento,
         form_familiar: this.familiarForm,
-        persona_id: this.persona_id,
-        familia_id: this.familia.id,
+        tipo_familiar: this.tipo_familiar,
       };
       axios
-        .post("escalafon/registrar-familiares", formulario)
+        .post("escalafon/registrar-familiar", formulario)
         .then(response => {
-          this.accion = "Mostrar_familiar";
+          this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
@@ -714,6 +605,20 @@ export default {
       });
     },
     actualizar() {
+      let formulario = {
+        form_nacimiento: this.form_nacimiento,
+        form_familiar: this.familiarForm,
+        tipo_familiar: this.tipo_familiar,
+      };
+      axios
+        .post(route("escalafon.actualizar_familiar", this.info_familiar.id), formulario)
+        .then(response => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
     },
     limpiar() {
       this.familiarForm.nombres = null;
@@ -726,7 +631,6 @@ export default {
       this.familiarForm.telefono = null;
       this.familiarForm.celular = null;
       this.familiarForm.estado_civil = null;
-      this.familiarForm.grupo_sanguineo = null;
 
       this.form_nacimiento.ubigeo_id = null;
       this.form_nacimiento.direccion = null;
@@ -735,16 +639,7 @@ export default {
       this.form.paisN = "PERU";
       this.form.departamentoN = null;
       this.form.provinciaN = null;
-      this.form.distritoN = null;
     },
-    closeTab(x) {
-      this.tabs.splice(x - 1, 1);
-      this.tabCounter--;
-    },
-    newTab() {
-      this.tabs.push(this.tabCounter++);
-    },
-
   },
 };
 </script>

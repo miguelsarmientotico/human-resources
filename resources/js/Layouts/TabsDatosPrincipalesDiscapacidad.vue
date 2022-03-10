@@ -2,24 +2,28 @@
   <div>
     <b-card no-body>
       <b-tabs card lazy>
+
         <b-tab title="Discapacidad Principal">
           <tabs-discapacidades 
+            :info_discapacidad="info_discapacidad_1"
             :persona_id="persona_id"
             @child-tabIndex="changeTabIndex">
           </tabs-discapacidades>
         </b-tab>
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Discapacidad ' + i">
+
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Discapacidad ' + (i + 1)">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="i == (tabs.length + discapacidades.length)"
+                v-if="info_discapacidades.length <= 1"
                 size="sm"
                 variant="danger"
-                @click="closeTab(i - discapacidades.length)"
+                @click="closeTab(i)"
               >Cerrar pestaña</b-button>
             </div>
           </div>
           <tabs-discapacidades 
+            :info_discapacidad="info_discapacidad_data[i]"
             :persona_id="persona_id"
             @child-tabIndex="changeTabIndex"
           ></tabs-discapacidades>
@@ -43,6 +47,7 @@ export default {
   name: "tabs-datos-principales-discapacidad",
   props: {
      persona_id: Number,
+     info_discapacidades: Array,
   },
   components: {
     TabsDiscapacidades,
@@ -51,45 +56,19 @@ export default {
     return {
       tabs: [],
       tabCounter: 1,
-      discapacidades: [],
+      info_discapacidad_1: null,
+      info_discapacidad_data: [],
     };
   },
   created() {
-    
+    for (let i = 0; i < this.info_discapacidades.length - 1; i++) this.tabs.push(this.tabCounter++);
+
+    if(this.info_discapacidades.length){
+      this.info_discapacidad_1 = this.info_discapacidades[0];
+      this.info_discapacidad_data = this.info_discapacidades.slice(0);
+    }
   },
   methods: {
-    verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.discapacidadForm.status_doc =  true;
-    },
-    registrar(){
-       var self = this;
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-
-      let formData = new FormData();
-      formData.append("dicapacidad", this.files.file_doc);
-      const json = JSON.stringify(this.discapacidadForm);
-      formData.append("discapacidadForm", json);
-
-      axios
-        .post("escalafon/subir-archivo", formData, config)
-        .then(function (response) {
-          console.log(response.data);
-        })
-        .catch((error) => {
-          self.$forceUpdate();
-          console.log("Error: " + error);
-        });
-    },
-    actualizar() {
-    },
-    limpiar() {
-    },
     closeTab(x) {
       this.tabs.splice(x - 1, 1);
       this.tabCounter--;

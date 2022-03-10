@@ -16,10 +16,10 @@
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="i == (tabs.length + documentos.length)"
+                v-if="info_documento_secundarios.length <= i"
                 size="sm"
                 variant="danger"
-                @click="closeTab(i - documentos.length)"
+                @click="closeTab(i)"
               >Cerrar pestaña</b-button>
             </div>
           </div>
@@ -59,7 +59,6 @@ export default {
     return {
       tabs: [],
       tabCounter: 1,
-      documentos: [],
     };
   },
   created() {

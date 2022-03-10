@@ -2,7 +2,7 @@
   <div>
     <b-container>
     <b-card>
-        <h5 style="color: #64001D;">Datos para crear un nuevo estudio.</h5>
+        <h5 style="color: #64001D;">Datos del estudio</h5>
             <b-row>
               <b-col cols="4">
                 <b-form-group label-size="sm" id="input-group-19" label="Grado Académico:" label-for="input-2"
@@ -50,14 +50,14 @@
                   <b-form-radio
                     v-model="estudioForm.validado_sunedu"
                     :disabled="accion == 'Mostrar'"
-                    value= true
+                    :value="true"
                     trim
                     >Si
                   </b-form-radio>
                   <b-form-radio
                     v-model="estudioForm.validado_sunedu"
                     :disabled="accion == 'Mostrar'"
-                    value= false
+                    :value="false"
                     trim
                     >No
                   </b-form-radio>
@@ -166,19 +166,18 @@ export default {
   name: "tabs-estudios",
   props: {
     persona_id: Number,
+    info_estudio: Object,
   },
   data() {
     return {
       accion: "",
-      tabs: [],
-      tabCounter: 1,
       grados: [],
       optionsInstitucion: [],
       estudioForm:{
           grado_id: null,
           descripcion_grado: null,
           institucion_id: null,
-          fecha_obtencion: this.fecha_obtencion,
+          fecha_obtencion: null,
           validado_sunedu: null,
           tipo_documento_legajo_id: 4,
           persona_id: this.persona_id,
@@ -192,12 +191,6 @@ export default {
         { value: '2', text: 'INTERMEDIO' },
         { value: '3', text: 'AVANZADO' },
       ],
-      // optionsInstitucion:[
-      //     { value: 'UNIVERSIDAD NACIONAL SAN AGUSTIN', text: 'UNIVERSIDAD NACIONAL SAN AGUSTIN' },
-      //     { value: 'UNIVERSISDAD NACIONAL DE INGENIERIAS', text: 'UNIVERSISDAD NACIONAL DE INGENIERIAS' },
-      //     { value: 'UNIVERSIDAD TECNOLOGICA DEL PERU', text: 'UNIVERSIDAD TECNOLOGICA DEL PERU' },
-      //     { value: 'UNIVERSODAD CATOLICA SANTA MARIA', text: 'UNIVERSODAD CATOLICA SANTA MARIA' },
-      // ],
       optionPais:[
         { value: 'PERÚ', text: 'PERÚ' },
         { value: 'CHILE', text: 'CHILE' },
@@ -211,60 +204,44 @@ export default {
         { value: true, text: 'SI' },
         { value: false, text: 'NO' },
       ],
-      state_registro:false,
+      state_registro: false,
     };
   },
   created() {
-    if(!this.persona_id){
+    console.log("this.info_estudio", this.info_estudio)
+    if(!this.persona_id || !this.info_estudio || !this.info_estudio.id){
       this.accion = "Crear";
     } else {
+      this.estudioForm = {
+        grado_id: this.info_estudio.grado_id,
+        descripcion_grado: this.info_estudio.escuela_grado,
+        institucion_id: this.info_estudio.institucion_id,
+        fecha_obtencion: this.info_estudio.fecha_obtencion,
+        validado_sunedu: this.info_estudio.validado_sunedu,
+        tipo_documento_legajo_id: 4,
+        persona_id: this.persona_id,
+      },
       this.accion = "Mostrar";
     }
-    this.buscarIdioTipo();
+    this.buscarTipoGrados();
     this.buscarInstTipo();
   },
   computed: {
-    // validar_state(){
-    //   if(
-    //     this.validar_grado == null || this.validar_grado == false ||
-    //     this.validar_descripcionG == null || this.validar_descripcionG == false ||
-    //     this.validar_sunedu == null || this.validar_sunedu == false ||
-    //     this.validar_institucion == null || this.validar_institucion == false ||
-    //     this.validar_fechaO == null || this.validar_fechaO == false
-    //     ){
-    //     return true;
-    //   }
-    //   else{
-    //     return false;
-    //   }
-    // },
     validar_grado() {
-      // if(this.estudioForm.grado_id == null) return null;
-      // if(this.estudioForm.grado_id != null) return this.estudioForm.grado_id > 0 ? true : false;
       return (this.state_registro && this.estudioForm.grado_id == null) ?  false : true;
     },
     validar_descripcionG() {
-      // if(this.estudioForm.descripcion_grado == null) return null;
-      // if(this.estudioForm.descripcion_grado != null) return this.estudioForm.descripcion_grado.length > 0 ? true : false;
       if(this.state_registro)
         return (this.estudioForm.descripcion_grado == null) ? false : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length < 251;
       return (this.estudioForm.descripcion_grado == null) ? null : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length < 251;
     },
     validar_sunedu() {
-      // if(this.estudioForm.validado_sunedu == null) return null;
-      // if(this.estudioForm.validado_sunedu != null) return this.estudioForm.validado_sunedu.length > 0 ? true : false;
-      if(this.state_registro)
-        return (this.estudioForm.validado_sunedu == null) ? false : this.estudioForm.validado_sunedu.length > 0 && this.estudioForm.validado_sunedu.length < 251;
-      return (this.estudioForm.validado_sunedu == null) ? null : this.estudioForm.validado_sunedu.length > 0 && this.estudioForm.validado_sunedu.length < 251;
+      return (this.state_registro && this.estudioForm.validado_sunedu == null) ?  false : true;
     },
     validar_institucion() {
-      // if(this.estudioForm.institucion_id == null) return null;
-      // if(this.estudioForm.institucion_id != null) return this.estudioForm.institucion_id > 0 ? true : false;
       return (this.state_registro && this.estudioForm.institucion_id == null) ?  false : true;
     },
     validar_fechaO() {
-      // if(this.estudioForm.fecha_obtencion == null) return null;
-      // if(this.estudioForm.fecha_obtencion != null) return this.estudioForm.fecha_obtencion.length > 0 ? true : false;
       if(this.state_registro)
         return (this.estudioForm.fecha_obtencion == null) ? false : this.estudioForm.fecha_obtencion.length > 0 && this.estudioForm.fecha_obtencion.length < 251;
       return (this.estudioForm.fecha_obtencion == null) ? null : this.estudioForm.fecha_obtencion.length > 0 && this.estudioForm.fecha_obtencion.length < 251;
@@ -297,7 +274,6 @@ export default {
       this.files.status_doc =  true;
     },
     registrar(){
-       var self = this;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -311,12 +287,12 @@ export default {
 
       axios
         .post("escalafon/registrar-estudio", formData, config)
-        .then(function (response) {
-          self.accion = "Mostrar_estudio";
-          self.show_mensaje(response.data.mensaje, response.data.status);
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
-          self.$forceUpdate();
+          this.$forceUpdate();
           console.log("Error: " + error);
         });
       // this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
@@ -336,6 +312,27 @@ export default {
       });
     },
     actualizar() {
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_estudio", this.info_estudio.id), formData, config)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
     },
     limpiar() {
         this.estudioForm.grado_id = null;
@@ -346,7 +343,7 @@ export default {
         this.files.status_doc = null;
         this.files.file_doc = null;
     },
-    async buscarIdioTipo() {
+    async buscarTipoGrados() {
       let me = this;
       await axios
         .get(`api/grad_tipos/tipo-grados`)

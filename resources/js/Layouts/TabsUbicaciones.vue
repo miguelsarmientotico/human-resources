@@ -340,6 +340,7 @@ export default {
   name: "tabs-ubicaciones",
   props: {
      persona_id: Number,
+     ubicaciones: Array,
   },
   data() {
     return {
@@ -372,17 +373,14 @@ export default {
         paisN: "PERU",
         departamentoN: null,
         provinciaN: null,
-        distritoN: null,
 
         paisDA: "PERU",
         departamentoDA: null,
         provinciaDA: null,
-        distritoDA: null,
 
         paisDNI: "PERU",
         departamentoDNI: null,
         provinciaDNI: null,
-        distritoDNI: null,
       },
 
       optionPais:[],
@@ -402,10 +400,49 @@ export default {
     };
   },
   created() {
-    if(!this.persona_id){
+    if(!this.persona_id || !this.ubicaciones.length){
       this.accion = "Crear";
-    }
-    else{
+    } else {
+      for (let u of this.ubicaciones) {
+        switch (u.tipo) {
+          case "N":
+            this.form_nacimiento = {
+              ubigeo_id: u.ubigeo_id,
+              direccion: u.direccion,
+              referencia: u.referencia,
+              tipo: 'N',
+              persona_id: this.persona_id,
+            }
+            this.form.paisN = u.pais;
+            this.form.departamentoN = u.departamento;
+            this.form.provinciaN = u.provincia;
+            break;
+          case "U": 
+            this.form_direccion = {
+              ubigeo_id: u.ubigeo_id,
+              direccion: u.direccion,
+              referencia: u.referencia,
+              tipo: 'U',
+              persona_id: this.persona_id,
+            }
+            this.form.paisDA = u.pais;
+            this.form.departamentoDA = u.departamento;
+            this.form.provinciaDA = u.provincia;
+            break;
+          case "D":
+            this.form_dni = {
+              ubigeo_id: u.ubigeo_id,
+              direccion: u.direccion,
+              referencia: u.referencia,
+              tipo: 'D',
+              persona_id: this.persona_id,
+            }
+            this.form.paisDNI = u.pais;
+            this.form.departamentoDNI = u.departamento;
+            this.form.provinciaDNI = u.provincia;
+            break;
+        }
+      }
       this.accion = "Mostrar";
     }
     this.loadPaises();
@@ -415,43 +452,52 @@ export default {
     "form.departamentoN" (val) {
       if (val != null) {
         this.loadProvinciasN(val);
-        this.form.provinciaN = null;
-        this.form_nacimiento.ubigeo_id = null;
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form.provinciaN = null;
+          this.form_nacimiento.ubigeo_id = null;
+        }
       }
     },
     "form.departamentoDA" (val) {
       if (val != null) {
         this.loadProvinciasDA(val);
-        this.form.provinciaDA = null;
-        this.form_direccion.ubigeo_id = null;
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form.provinciaDA = null;
+          this.form_direccion.ubigeo_id = null;
+        }
       }
     },
     "form.departamentoDNI" (val) {
       if (val != null) {
         this.loadProvinciasDNI(val);
-        this.form.provinciaDNI = null;
-        this.form_dni.ubigeo_id = null;
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form.provinciaDNI = null;
+          this.form_dni.ubigeo_id = null;
+        }
       }
     },
     "form.provinciaN" (val) {
       if (val != null) {
         this.loadDistritosN(val);
-        this.form.distritoN = null;
-        this.form_nacimiento.ubigeo_id = null;
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form_nacimiento.ubigeo_id = null;
+        }
       }
     },
     "form.provinciaDA" (val) {
       if (val != null) {
         this.loadDistritosDA(val);
-        this.form.distritoDA = null;
-        this.form_direccion.ubigeo_id = null;
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form_direccion.ubigeo_id = null;
+        }
       }
     },
     "form.provinciaDNI" (val) {
       if (val != null) {
         this.loadDistritosDNI(val);
-        this.form.distritoDNI = null;
-        this.form_dni.ubigeo_id = null;
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form_dni.ubigeo_id = null;
+        }
       }
     },
     "form.paisN" (val) {
@@ -568,7 +614,7 @@ export default {
           return;
       }
 
-      if( this.validar_direccionN == false || this.validar_referenciaN == false ||
+      if(this.validar_direccionN == false || this.validar_referenciaN == false ||
         this.validar_direccionDA == false || this.validar_referenciaDA == false ||
         this.validar_direccionDNI == false || this.validar_referenciaDNI == false)
           return;
@@ -665,13 +711,11 @@ export default {
         form_nacimiento: this.form_nacimiento,
         form_direccion: this.form_direccion,
         form_dni: this.form_dni,
-        //persona_id: this.persona_id,
       };
-      console.log("formulario:", formulario);
       axios
         .post("escalafon/registrar-direcciones", formulario)
         .then(response => {
-          this.accion = "Mostrar_ubicacion";
+          this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
@@ -693,6 +737,28 @@ export default {
       });
     },
     actualizar() {
+      // console.log("ubicaciones", this.ubicaciones);
+      const formulario = {
+        form_nacimiento: this.form_nacimiento,
+        form_direccion: this.form_direccion,
+        form_dni: this.form_dni,
+      };
+      /*const values = {
+        info_direccion_nacimiento: this.ubicaciones[0].id,
+        info_direccion_actual: this.ubicaciones[1].id,
+        info_direccion_dni: this.ubicaciones[2].id,
+      }*/
+      axios
+        .post(route("escalafon.actualizar_direccion", this.persona_id), formulario)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+      });
+
     },
     limpiar() {
       this.form_nacimiento.ubigeo_id = null;
@@ -710,13 +776,10 @@ export default {
       this.form.paisDNI = "PERU";
       this.form.departamentoN = null;
       this.form.provinciaN = null;
-      this.form.distritoN = null;
       this.form.departamentoDA = null;
       this.form.provinciaDA = null;
-      this.form.distritoDA = null;
       this.form.departamentoDNI = null;
       this.form.provinciaDNI = null;
-      this.form.distritoDNI = null;
     },
   },
 };

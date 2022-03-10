@@ -1,6 +1,6 @@
 <template>
   <div>
-    <fieldset>
+    <fieldset v-if="consulta">
       <legend class="text-sm-center" style="background-color: #64001D; color: white">DATOS PERSONALES</legend>
         <b-alert show variant="light">
         <b-row class="mb-2">
@@ -464,6 +464,24 @@
             </template>
                   </b-alert>
         </fieldset>
+        <fieldset>
+          <legend style="background-color: #64001D; color: white">TIPO DISCAPACIDAD</legend>
+                  <b-alert show variant="secondary">
+            <template v-for="(disc) in discapacidad">
+              <b-container :key="disc.id"
+                style="background-color: #F8F9FA;"
+                fluid>
+                <b-row  
+                  class="mb-2">
+                  <b-col sm="3" class="text-sm-right" style="color: #64001D;">
+                    <b>Discapacidad:</b>
+                  </b-col>
+                  <b-col>{{disc.descripcion}}</b-col>
+                </b-row>
+              </b-container>
+            </template>
+          </b-alert>
+        </fieldset>
   </div>
 </template>
 <script>
@@ -480,6 +498,7 @@ export default {
       idiomas: [],
       estudios: [],
       familiar:[],
+      discapacidad:[],
     };
   },
   created() {
@@ -489,6 +508,7 @@ export default {
    this.getDataIdiomas();
    this.getDataEstudios();
    this.getDataFamilia();
+   this.getDiscapacidad();
   },
   methods: {
     async getDataPersona(){
@@ -516,7 +536,6 @@ export default {
         .get(`escalafon/consulta-ubicaciones/${this.persona_id}`)
         .then((response) => {
           this.ubicaciones = response.data;
-          // console.log("ubicaciones:", this.ubicaciones);
         })
         .catch((error) => {
           console.log(error);
@@ -527,7 +546,6 @@ export default {
         .get(`escalafon/consulta-idiomas/${this.persona_id}`)
         .then((response) => {
           this.idiomas = response.data;
-          // console.log("idiomas:", this.idiomas);
         })
         .catch((error) => {
           console.log(error);
@@ -538,7 +556,6 @@ export default {
         .get(`escalafon/consulta-estudios/${this.persona_id}`)
         .then((response) => {
           this.estudios = response.data;
-          // console.log("estudios:", this.estudios);
         })
         .catch((error) => {
           console.log(error);
@@ -549,12 +566,21 @@ export default {
         .get(`escalafon/consulta-familiar/${this.persona_id}`)
         .then((response) => {
           this.familiar = response.data;
-          console.log("familiar:", this.familiar);
         })
         .catch((error) => {
           console.log(error);
         })
     },
+    async getDiscapacidad(){
+       await axios
+        .get(`escalafon/consulta-discapacidad/${this.persona_id}`)
+        .then((response) => {
+          this.discapacidad = response.data;
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+    },    
   },
 };
 </script>

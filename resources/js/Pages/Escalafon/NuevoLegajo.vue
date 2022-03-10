@@ -41,6 +41,7 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-ubicaciones
+                       :ubicaciones="ubicaciones"
                        :persona_id="persona_id">
                       </tabs-ubicaciones>
                     </b-alert>
@@ -53,6 +54,8 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                     <tabs-datos-principales-idioma 
+                     :info_idioma_principal="info_idioma_principal"
+                     :info_idioma_secundarios="info_idioma_secundarios"
                      :persona_id="persona_id"
                      >
                     </tabs-datos-principales-idioma>
@@ -63,6 +66,7 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                     <tabs-datos-principales-discapacidad 
+                      :info_discapacidades="info_discapacidades"
                       :persona_id="persona_id"
                       >
                     </tabs-datos-principales-discapacidad>
@@ -76,12 +80,13 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-estudios-realizado 
+                        :info_estudios="info_estudios"
                         :persona_id="persona_id"
                         >
                       </tabs-estudios-realizado>
                     </b-alert>
                   </b-container>
-                </b-card-text>
+                </b-card-text>  
               </b-tab>
 
               <b-tab :active="step == 6" :disabled="false" title="Datos Familiares" title-item-class="mytab">
@@ -89,6 +94,8 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-familiares 
+                        :info_conyugue="info_conyugue"
+                        :info_hijos="info_hijos"
                         :persona_id="persona_id"
                         >
                       </tabs-familiares>
@@ -185,7 +192,7 @@ import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["personal", "info_documentos", "ubicaciones", "idiomas", "estudios", "familiares"],
+  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades"],
   components: {
     AdminLayout,
     TabsFamilia,
@@ -211,11 +218,27 @@ export default {
       legajoForm: {},
       info_documento_principal: null,
       info_documento_secundarios: [],
+      info_idioma_principal: null,
+      info_idioma_secundarios: [],
+      info_conyugue: null,
+      info_hijos: [],
     };
   },
   created() {
-    this.info_documento_principal = this.info_documentos[0];
-    this.info_documento_secundarios = this.info_documentos.slice(0);
+    if(this.info_documentos.length){
+      this.info_documento_principal = this.info_documentos[0];
+      this.info_documento_secundarios = this.info_documentos.slice(0);
+    }
+    
+    if(this.info_idiomas.length){
+      this.info_idioma_principal = this.info_idiomas[0];
+      this.info_idioma_secundarios = this.info_idiomas.slice(0);
+    }
+
+    if(this.info_familiares.length){
+      this.info_conyugue = this.info_familiares[0];
+      this.info_hijos = this.info_familiares.slice(0);
+    }
   },
   beforeUpdate() {
     if(this.sgte){
