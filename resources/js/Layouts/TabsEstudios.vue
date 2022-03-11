@@ -140,7 +140,7 @@
           <b-row>
             <b-col class="text-center">
               <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
+              <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
               </b-button>
@@ -150,7 +150,7 @@
                 variant="warning"
                 >Editar</b-button
               >
-              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+              <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
                 Actualizar
               </b-button>
             </b-col>
@@ -208,8 +208,7 @@ export default {
     };
   },
   created() {
-    console.log("this.info_estudio", this.info_estudio)
-    if(!this.persona_id || !this.info_estudio || !this.info_estudio.id){
+    if(!this.info_estudio || !this.info_estudio.id){
       this.accion = "Crear";
     } else {
       this.estudioForm = {
@@ -232,8 +231,8 @@ export default {
     },
     validar_descripcionG() {
       if(this.state_registro)
-        return (this.estudioForm.descripcion_grado == null) ? false : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length < 251;
-      return (this.estudioForm.descripcion_grado == null) ? null : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length < 251;
+        return (this.estudioForm.descripcion_grado == null) ? false : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length < 100;
+      return (this.estudioForm.descripcion_grado == null) ? null : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length < 100;
     },
     validar_sunedu() {
       return (this.state_registro && this.estudioForm.validado_sunedu == null) ?  false : true;
@@ -242,28 +241,21 @@ export default {
       return (this.state_registro && this.estudioForm.institucion_id == null) ?  false : true;
     },
     validar_fechaO() {
-      if(this.state_registro)
-        return (this.estudioForm.fecha_obtencion == null) ? false : this.estudioForm.fecha_obtencion.length > 0 && this.estudioForm.fecha_obtencion.length < 251;
-      return (this.estudioForm.fecha_obtencion == null) ? null : this.estudioForm.fecha_obtencion.length > 0 && this.estudioForm.fecha_obtencion.length < 251;
+      return (this.state_registro && this.estudioForm.fecha_obtencion == null) ?  false : true;
     },
   },
   methods: {
-    validar_state(){
+    validar(){
       this.state_registro = true;
-      if(this.validar_tipoD == false || this.validar_institucion == false)
+
+      if(this.validar_grado == false || this.validar_descripcionG == false || this.validar_sunedu == false ||
+         this.validar_institucion == false || this.validar_fechaO == false)
         return;
-      if(
-        // this.validar_grado == null || this.validar_grado == false ||
-        this.validar_descripcionG == null || this.validar_descripcionG == false ||
-        this.validar_sunedu == null || this.validar_sunedu == false ||
-        // this.validar_institucion == null || this.validar_institucion == false ||
-        this.validar_fechaO == null || this.validar_fechaO == false
-        )
-        return;
-      this.registrar();
-    },
-    isNumber (event) {
-      if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
+      
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
     },
     formatter (value) {
       return value.toUpperCase();
@@ -288,8 +280,10 @@ export default {
       axios
         .post("escalafon/registrar-estudio", formData, config)
         .then((response) => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
+          if(response.data.status){
+            this.accion = "Mostrar";  
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
           this.$forceUpdate();

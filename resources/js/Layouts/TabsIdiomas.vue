@@ -100,7 +100,7 @@
           <b-row>
             <b-col class="text-center">
               <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
+              <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
               </b-button>
@@ -110,7 +110,7 @@
                 variant="warning"
                 >Editar</b-button
               >
-              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+              <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
                 Actualizar
               </b-button>
             </b-col>
@@ -155,7 +155,7 @@ export default {
     };
   },
   created() {
-    if(!this.persona_id || !this.info_idioma || !this.info_idioma.id){
+    if(!this.info_idioma || !this.info_idioma.id){
       this.accion = "Crear";
     } else {
       this.idiomaForm = {
@@ -174,38 +174,26 @@ export default {
   },
   computed: {
     validar_idiomaT() {
-      // if(this.idiomaForm.idioma_id == null) return null;
-      // if(this.idiomaForm.idioma_id != null) return this.idiomaForm.idioma_id > 0 ? true : false;
       return (this.state_registro && this.idiomaForm.idioma_id == null) ?  false : true;
     },
     validar_idiomaNC() {
-      // if(this.idiomaForm.nivel_conversacion == null) return null;
-      // if(this.idiomaForm.nivel_conversacion != null) return this.idiomaForm.nivel_conversacion > 0 ? true : false;
-      if(this.state_registro)
-        return (this.idiomaForm.nivel_conversacion == null) ? false : this.idiomaForm.nivel_conversacion.length > 0 && this.idiomaForm.nivel_conversacion.length < 251;
-      return (this.idiomaForm.nivel_conversacion == null) ? null : this.idiomaForm.nivel_conversacion.length > 0 && this.idiomaForm.nivel_conversacion.length < 251;
+      return (this.state_registro && this.idiomaForm.nivel_conversacion == null) ?  false : true;
     },
     validar_idiomaNE() {
-      // if(this.idiomaForm.nivel_escritura == null) return null;
-      // if(this.idiomaForm.nivel_escritura != null) return this.idiomaForm.nivel_escritura > 0 ? true : false;
-      if(this.state_registro)
-        return (this.idiomaForm.nivel_escritura == null) ? false : this.idiomaForm.nivel_escritura.length > 0 && this.idiomaForm.nivel_escritura.length < 251;
-      return (this.idiomaForm.nivel_escritura == null) ? null : this.idiomaForm.nivel_escritura.length > 0 && this.idiomaForm.nivel_escritura.length < 251;
-
+      return (this.state_registro && this.idiomaForm.nivel_escritura == null) ?  false : true;
     },
   },
   methods: {
-    validar_state(){
+    validar(){
       this.state_registro = true;
-      if(this.validar_idiomaT == false)
+
+      if(this.validar_idiomaT == false || this.validar_idiomaNC == false || this.validar_idiomaNE == false)
         return;
-      if(
-        // this.validar_idiomaT == null || this.validar_idiomaT == false ||
-        this.validar_idiomaNC == null || this.validar_idiomaNC == false ||
-        this.validar_idiomaNE == null || this.validar_idiomaNE == false 
-        )
-        return;
-      this.registrar();
+      
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
     },
     verNombreArchivo(event) {
       this.$forceUpdate();
@@ -227,8 +215,10 @@ export default {
       axios
         .post("escalafon/registrar-idioma", formData, config)
         .then((response) => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
+          if(response.data.status){
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
           this.$forceUpdate();

@@ -58,7 +58,10 @@
         </b-row>
         <b-row>
           <b-col v-if="documentoForm.tipo_documento_id == '5'">
-            <b-form-group id="input-group-8" label="Categoría Licencia:" label-for="input-8">
+            <b-form-group id="input-group-8" label="Categoría Licencia:" label-for="input-8"
+              :state="validar_categoria"
+              invalid-feedback="Debe ingresar la categoría"
+            >
                 <b-form-input
                 id="input-8"
                 v-model="documentoForm.categoria_licencia"
@@ -80,17 +83,20 @@
   <!-- SI ES MILITAR -->
         <b-row>
           <b-col v-if="documentoForm.tipo_documento_id == '4'">
-            <b-form-group id="input-group-11" label="Realizó Servicio Militar:" label-for="input-11">
+            <b-form-group id="input-group-11" label="Realizó Servicio Militar:" label-for="input-11"
+              :state="validar_servicio"
+              invalid-feedback="Debe indicar si realizo servicio militar"
+              >
                     <b-form-radio
                       v-model="documentoForm.servicio_militar"
-                      :readonly="accion == 'Mostrar'"
-                      value=true
+                      :disabled="accion == 'Mostrar'"
+                      :value="true"
                       >Si
                     </b-form-radio>
                     <b-form-radio
                       v-model="documentoForm.servicio_militar"
-                      :readonly="accion == 'Mostrar'"
-                      value=false
+                      :disabled="accion == 'Mostrar'"
+                      :value="false"
                       >No
                     </b-form-radio>
                     <div v-if="$page.props.errors.servicio_militar" class="text-danger">
@@ -98,8 +104,11 @@
                     </div>
                 </b-form-group>
           </b-col>
-          <b-col v-if="documentoForm.servicio_militar == 'true' && documentoForm.tipo_documento_id == '4'">
-            <b-form-group id="input-group-8" label="Arma Militar:" label-for="input-8">
+          <b-col v-if="documentoForm.servicio_militar && documentoForm.tipo_documento_id == '4'">
+            <b-form-group id="input-group-8" label="Arma Militar:" label-for="input-8"
+              :state="validar_arma"
+              invalid-feedback="Debe ingresar el arma militar"
+              >
                 <b-form-input
                 id="input-8"
                 v-model="documentoForm.arma_militar"
@@ -116,8 +125,11 @@
           
         </b-row>
         <b-row>
-          <b-col v-if="documentoForm.servicio_militar == 'true' && documentoForm.tipo_documento_id == '4'">
-            <b-form-group id="input-group-8" label="Clase Militar:" label-for="input-8">
+          <b-col v-if="documentoForm.servicio_militar && documentoForm.tipo_documento_id == '4'">
+            <b-form-group id="input-group-8" label="Clase Militar:" label-for="input-8"
+              :state="validar_clase"
+              invalid-feedback="Debe ingresar la clase militar"
+            >
                 <b-form-input
                 id="input-8"
                 v-model="documentoForm.clase_militar"
@@ -126,13 +138,13 @@
                 :formatter="formatter"
                 :readonly="accion == 'Mostrar'"
                 ></b-form-input>
-                <!-- <div v-if="$page.props.errors.clase_militar" class="text-danger">
-                {{ $page.props.errors.clase_militar }}
-                </div> -->
             </b-form-group>
           </b-col>
-          <b-col v-if="documentoForm.servicio_militar == 'true' && documentoForm.tipo_documento_id == '4'">
-            <b-form-group id="input-group-8" label="Grado Militar:" label-for="input-8">
+          <b-col v-if="documentoForm.servicio_militar && documentoForm.tipo_documento_id == '4'">
+            <b-form-group id="input-group-8" label="Grado Militar:" label-for="input-8"
+              :state="validar_grado"
+              invalid-feedback="Debe ingresar el grado militar"
+            >
                 <b-form-input
                 id="input-8"
                 v-model="documentoForm.grado_militar"
@@ -141,9 +153,6 @@
                 :formatter="formatter"
                 :readonly="accion == 'Mostrar'"
                 ></b-form-input>
-                <!-- <div v-if="$page.props.errors.grado_militar" class="text-danger">
-                {{ $page.props.errors.grado_militar }}
-                </div> -->
             </b-form-group>
           </b-col>
         </b-row>
@@ -189,7 +198,7 @@
         <b-row>
           <b-col class="text-center">
             <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-            <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
+            <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
             >
               Registrar
             </b-button>
@@ -199,7 +208,7 @@
               variant="warning"
               >Editar</b-button
             >
-            <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+            <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
               Actualizar
             </b-button>
           </b-col>
@@ -245,7 +254,7 @@ export default {
   },
 
   created() {
-    if (!this.persona_id || !this.info_documento || !this.info_documento.id) {
+    if (!this.info_documento || !this.info_documento.id) {
       this.accion = "Crear";
     } else {
       this.documentoForm = {
@@ -272,27 +281,60 @@ export default {
     },
     validar_numD() {
       if(this.state_registro)
-        return (this.documentoForm.numero_documento == null) ? false : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 251;
-      return (this.documentoForm.numero_documento == null) ? null : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 251;
+        return (this.documentoForm.numero_documento == null) ? false : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 15;
+      return (this.documentoForm.numero_documento == null) ? null : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 15;
     },
     validar_fechaV() {
+      return (this.state_registro && this.documentoForm.fecha_vencimiento == null) ?  false : true;
+    },
+    validar_categoria() {
       if(this.state_registro)
-        return (this.documentoForm.fecha_vencimiento == null) ? false : this.documentoForm.fecha_vencimiento.length > 0 && this.documentoForm.fecha_vencimiento.length < 251;
-      return (this.documentoForm.fecha_vencimiento == null) ? null : this.documentoForm.fecha_vencimiento.length > 0 && this.documentoForm.fecha_vencimiento.length < 251;
+        return (this.documentoForm.categoria_licencia == null) ? false : this.documentoForm.categoria_licencia.length > 0 && this.documentoForm.categoria_licencia.length < 15;
+      return (this.documentoForm.categoria_licencia == null) ? null : this.documentoForm.categoria_licencia.length > 0 && this.documentoForm.categoria_licencia.length < 15;
+    },
+    validar_servicio() {
+      return (this.state_registro && this.documentoForm.servicio_militar == null) ?  false : true;
+    },
+    validar_arma() {
+      if(this.state_registro)
+        return (this.documentoForm.arma_militar == null) ? false : this.documentoForm.arma_militar.length > 0 && this.documentoForm.arma_militar.length < 50;
+      return (this.documentoForm.arma_militar == null) ? null : this.documentoForm.arma_militar.length > 0 && this.documentoForm.arma_militar.length < 50;
+    },
+    validar_clase() {
+      if(this.state_registro)
+        return (this.documentoForm.clase_militar == null) ? false : this.documentoForm.clase_militar.length > 0 && this.documentoForm.clase_militar.length < 50;
+      return (this.documentoForm.clase_militar == null) ? null : this.documentoForm.clase_militar.length > 0 && this.documentoForm.clase_militar.length < 50;
+    },
+    validar_grado() {
+      if(this.state_registro)
+        return (this.documentoForm.grado_militar == null) ? false : this.documentoForm.grado_militar.length > 0 && this.documentoForm.grado_militar.length < 50;
+      return (this.documentoForm.grado_militar == null) ? null : this.documentoForm.grado_militar.length > 0 && this.documentoForm.grado_militar.length < 50;
     },
   },
   methods: {
-    validar_state(){
+    validar(){
       this.state_registro = true;
-      if(this.validar_tipoD == false)
+
+      if(this.validar_tipoD == false || this.validar_numD == false || this.validar_fechaV == false)
         return;
-      if(
-        // this.validar_tipoD == null || this.validar_tipoD == false ||
-        this.validar_numD == null || this.validar_numD == false ||
-        this.validar_fechaV == null || this.validar_fechaV == false 
-        )
+
+      if(this.documentoForm.tipo_documento_id == '5' && this.validar_categoria == false)
         return;
-      this.registrar();
+
+      if(this.documentoForm.tipo_documento_id == '4'){
+        if(this.validar_servicio == false)
+          return;
+        
+        if(this.documentoForm.servicio_militar){
+          if(this.validar_arma == false || this.validar_clase == false || this.validar_grado == false)
+          return;
+        }
+      }
+      
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
     },
     formatter (value) {
       return value.toUpperCase();
@@ -320,8 +362,10 @@ export default {
       axios
         .post("escalafon/registrar-documento", formData, config)
         .then((response) => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
+          if(response.data.status){
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
           this.$forceUpdate();

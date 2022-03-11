@@ -20,13 +20,13 @@ class CreateDocumentoIdentidadesTable extends Migration
 
             $table->string('numero_documento', 15)->comment("Numero del documento");
             $table->boolean('servicio_militar')->default(false)->comment("Si realizo servicio militar");
-            $table->string('arma_militar')->nullable()->comment("Arma militar que maneja");
-            $table->string('clase_militar')->nullable()->comment("Clase militar a la que pertenece");
-            $table->string('grado_militar')->nullable()->comment("Grado militar obtenido");
+            $table->string('arma_militar', 50)->nullable()->comment("Arma militar que maneja");
+            $table->string('clase_militar', 50)->nullable()->comment("Clase militar a la que pertenece");
+            $table->string('grado_militar', 50)->nullable()->comment("Grado militar obtenido");
             $table->unsignedTinyInteger('persona_id')->comment('Identificador del persona');
             $table->date('fecha_vencimiento')->nullable()->comment("Fecha de vencimiento del documento");
             $table->boolean('es_principal')->comment("Es el documento principal");
-            $table->char('categoria_licencia',15)->nullable()->comment("categoria de la licencia de conducir");
+            $table->char('categoria_licencia', 15)->nullable()->comment("categoria de la licencia de conducir");
             
             $table->timestamps();
             $table->softDeletes();            

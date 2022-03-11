@@ -247,7 +247,7 @@
                   variant="warning"
                   >Editar</b-button
                 >
-                <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success"
+                <b-button v-if="accion == 'Editar'" @click="validar()" variant="success"
                 >
                   Actualizar
                 </b-button>
@@ -269,7 +269,6 @@ export default {
     return {
       persona_id: null,
       accion: "",
-      sgte: false,
       legajoForm: {
         nombres: null,
         apellido_paterno: null,
@@ -309,7 +308,6 @@ export default {
     };
   },
   created() {
-    console.log("this.personal", this.personal);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
     } else {
@@ -334,85 +332,71 @@ export default {
   computed: {
     validar_nombre() {
       if(this.state_registro)
-        return (this.legajoForm.nombres == null) ? false : this.legajoForm.nombres.length > 0 && this.legajoForm.nombres.length < 251;
-      return (this.legajoForm.nombres == null) ? null : this.legajoForm.nombres.length > 0 && this.legajoForm.nombres.length < 251;
+        return (this.legajoForm.nombres == null) ? false : this.legajoForm.nombres.length > 0 && this.legajoForm.nombres.length < 50;
+      return (this.legajoForm.nombres == null) ? null : this.legajoForm.nombres.length > 0 && this.legajoForm.nombres.length < 50;
     },
     validar_apellidoP() {
       if(this.state_registro)
-        return (this.legajoForm.apellido_paterno == null) ? false : this.legajoForm.apellido_paterno.length > 0 && this.legajoForm.apellido_paterno.length < 251;
-      return (this.legajoForm.apellido_paterno == null) ? null : this.legajoForm.apellido_paterno.length > 0 && this.legajoForm.apellido_paterno.length < 251;      
+        return (this.legajoForm.apellido_paterno == null) ? false : this.legajoForm.apellido_paterno.length > 0 && this.legajoForm.apellido_paterno.length < 50;
+      return (this.legajoForm.apellido_paterno == null) ? null : this.legajoForm.apellido_paterno.length > 0 && this.legajoForm.apellido_paterno.length < 50;      
     },
     validar_apellidoM() {
       if(this.state_registro)
-        return (this.legajoForm.apellido_materno == null) ? false : this.legajoForm.apellido_materno.length > 0 && this.legajoForm.apellido_materno.length < 251;
-      return (this.legajoForm.apellido_materno == null) ? null : this.legajoForm.apellido_materno.length > 0 && this.legajoForm.apellido_materno.length < 251;
+        return (this.legajoForm.apellido_materno == null) ? false : this.legajoForm.apellido_materno.length > 0 && this.legajoForm.apellido_materno.length < 50;
+      return (this.legajoForm.apellido_materno == null) ? null : this.legajoForm.apellido_materno.length > 0 && this.legajoForm.apellido_materno.length < 50;
     },
     validar_correoI() {
       if(this.state_registro)
-        return (this.legajoForm.correo_institucional == null) ? false : this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length < 251;
-      return (this.legajoForm.correo_institucional == null) ? null : this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length < 251;
+        return (this.legajoForm.correo_institucional == null) ? false : this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length < 50;
+      return (this.legajoForm.correo_institucional == null) ? null : this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length < 50;
     },
     validar_correoP() {
       if(this.state_registro)
-        return (this.legajoForm.correo_principal == null) ? false : this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length < 251;
-      return (this.legajoForm.correo_principal == null) ? null : this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length < 251;
+        return (this.legajoForm.correo_principal == null) ? false : this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length < 50;
+      return (this.legajoForm.correo_principal == null) ? null : this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length < 50;
     },
     validar_celular() {
       if(this.state_registro)
-        return (this.legajoForm.celular == null) ? false : this.legajoForm.celular.length > 0 && this.legajoForm.celular.length < 251;
-      return (this.legajoForm.celular == null) ? null : this.legajoForm.celular.length > 0 && this.legajoForm.celular.length < 251;
+        return (this.legajoForm.celular == null) ? false : this.legajoForm.celular.length > 0 && this.legajoForm.celular.length < 50;
+      return (this.legajoForm.celular == null) ? null : this.legajoForm.celular.length > 0 && this.legajoForm.celular.length < 50;
     },
     validar_telefono() {
       if(this.state_registro)
-        return (this.legajoForm.telefono == null) ? false : this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length < 251;
-      return (this.legajoForm.telefono == null) ? null : this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length < 251;
+        return (this.legajoForm.telefono == null) ? false : this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length < 50;
+      return (this.legajoForm.telefono == null) ? null : this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length < 50;
     },
     validar_sexo() {
-      if(this.state_registro)
-        return (this.legajoForm.sexo == null) ? false : this.legajoForm.sexo.length > 0 && this.legajoForm.sexo.length < 251;
-      return (this.legajoForm.sexo == null) ? null : this.legajoForm.sexo.length > 0 && this.legajoForm.sexo.length < 251;
+      return (this.state_registro && this.legajoForm.sexo == null) ?  false : true;
     },
     validar_nacionalidad() {
       return (this.state_registro && this.legajoForm.nacionalidad == null) ?  false : true;
     },
     validar_fechaN(){
-      if(this.state_registro)
-        return (this.legajoForm.fecha_nacimiento == null) ? false : this.legajoForm.fecha_nacimiento.length > 0 && this.legajoForm.fecha_nacimiento.length < 251;
-      return (this.legajoForm.fecha_nacimiento == null) ? null : this.legajoForm.fecha_nacimiento.length > 0 && this.legajoForm.fecha_nacimiento.length < 251;      
+      return (this.state_registro && this.legajoForm.fecha_nacimiento == null) ?  false : true;
     },
     validar_EstadoC(){
-      if(this.state_registro)
-        return (this.legajoForm.estado_civil == null) ? false : this.legajoForm.estado_civil.length > 0 && this.legajoForm.estado_civil.length < 251;
-      return (this.legajoForm.estado_civil == null) ? null : this.legajoForm.estado_civil.length > 0 && this.legajoForm.estado_civil.length < 251;      
+      return (this.state_registro && this.legajoForm.estado_civil == null) ?  false : true;
     },
     validar_grupoS(){
-      if(this.state_registro)
-        return (this.legajoForm.grupo_sanguineo == null) ? false : this.legajoForm.grupo_sanguineo.length > 0 && this.legajoForm.grupo_sanguineo.length < 251;
-      return (this.legajoForm.grupo_sanguineo == null) ? null : this.legajoForm.grupo_sanguineo.length > 0 && this.legajoForm.grupo_sanguineo.length < 251;
+      return (this.state_registro && this.legajoForm.grupo_sanguineo == null) ?  false : true;
     },
-  },
-  mounted(){
-    //this.$emit('sgte', this.sgte);
   },
   methods: {
     validar(){
       this.state_registro = true;
 
-      if(this.validar_nombre == null || this.validar_nombre == false ||
-        this.validar_apellidoP == null || this.validar_apellidoP == false ||
-        this.validar_apellidoM == null || this.validar_apellidoM == false ||
-        this.validar_correoI == null || this.validar_correoI == false ||
-        this.validar_correoP == null || this.validar_correoP == false ||
-        this.validar_celular == null || this.validar_celular == false ||
-        this.validar_telefono == null || this.validar_telefono == false ||
-        this.validar_sexo == null || this.validar_sexo == false ||
-        this.validar_nacionalidad == false ||
-        this.validar_fechaN == null || this.validar_fechaN == false ||
-        this.validar_EstadoC == null || this.validar_EstadoC == false ||
-        this.validar_grupoS == null || this.validar_grupoS == false)
+      if(this.validar_nombre == false || this.validar_apellidoP == false ||
+        this.validar_apellidoM == false || this.validar_correoI == false ||
+        this.validar_correoP == false || this.validar_celular == false ||
+        this.validar_telefono == false || this.validar_sexo == false ||
+        this.validar_nacionalidad == false || this.validar_fechaN == false ||
+        this.validar_EstadoC == false || this.validar_grupoS == false)
           return;
 
-      this.registrar();
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
     },
     isNumber (event) {
       if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();
@@ -434,11 +418,13 @@ export default {
       axios
         .post(route("escalafon.personales.store"), this.legajoForm)
         .then(response => {
-          this.persona_id = response.data.persona_id;
-          this.sgte = true;
-          this.accion = "Mostrar";
-          this.$emit('persona_id', this.persona_id);
-          this.show_mensaje(response.data.mensaje, response.data.status);
+          if(response.data.status){
+            this.persona_id = response.data.persona_id;
+            this.accion = "Mostrar";
+            this.$emit('persona_id', this.persona_id);
+            this.$emit('sgte', true);
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
           console.log("Error: " + error);

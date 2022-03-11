@@ -21,7 +21,7 @@
                 </b-card-text>
               </b-tab>
 
-              <b-tab :active="step == 2" :disabled="false" title="Documentos de Identidad" title-item-class="mytab">
+              <b-tab :active="step == 2" :disabled="persona_id == null" title="Documentos de Identidad" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
@@ -29,6 +29,7 @@
                        :info_documento_principal="info_documento_principal"
                        :info_documento_secundarios="info_documento_secundarios"
                        :persona_id="persona_id"
+                       :key="documento_key"
                       >
                       </tabs-doc-identidades>
                     </b-alert>
@@ -36,20 +37,21 @@
                 </b-card-text>
               </b-tab>
 
-              <b-tab :active="step == 3" :disabled="false" title="Datos Ubicaciones" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Datos Ubicaciones" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-ubicaciones
                        :ubicaciones="ubicaciones"
-                       :persona_id="persona_id">
+                       :persona_id="persona_id"
+                       :key="ubicacion_key">
                       </tabs-ubicaciones>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab :active="step == 4" :disabled="false" title="Idiomas/Discapacidades" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Idiomas/Discapacidades" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
@@ -57,6 +59,7 @@
                      :info_idioma_principal="info_idioma_principal"
                      :info_idioma_secundarios="info_idioma_secundarios"
                      :persona_id="persona_id"
+                     :key="idioma_key"
                      >
                     </tabs-datos-principales-idioma>
                     </b-alert>
@@ -68,6 +71,7 @@
                     <tabs-datos-principales-discapacidad 
                       :info_discapacidades="info_discapacidades"
                       :persona_id="persona_id"
+                      :key="discapacidad_key"
                       >
                     </tabs-datos-principales-discapacidad>
                     </b-alert>
@@ -75,13 +79,14 @@
                 </b-card-text>
               </b-tab>
 
-              <b-tab :active="step == 5" :disabled="false" title="Estudios Realizados" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Estudios Realizados" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-estudios-realizado 
                         :info_estudios="info_estudios"
                         :persona_id="persona_id"
+                        :key="estudio_key"
                         >
                       </tabs-estudios-realizado>
                     </b-alert>
@@ -89,7 +94,7 @@
                 </b-card-text>  
               </b-tab>
 
-              <b-tab :active="step == 6" :disabled="false" title="Datos Familiares" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
@@ -97,6 +102,7 @@
                         :info_conyugue="info_conyugue"
                         :info_hijos="info_hijos"
                         :persona_id="persona_id"
+                        :key="familia_key"
                         >
                       </tabs-familiares>
                     </b-alert>
@@ -209,8 +215,8 @@ export default {
       // STEPPER
       //current_step: 2,
       //max_step: 6,
-      persona_id: 1,
-      sgte: "",
+      persona_id: this.personal == null ? null : this.personal.id,
+      sgte: false,
       step: 1,
       num_dni: null,
       status_encontrado: null,
@@ -222,6 +228,14 @@ export default {
       info_idioma_secundarios: [],
       info_conyugue: null,
       info_hijos: [],
+
+      //KEYS DE RENDERIZADO
+      documento_key: 0,
+      ubicacion_key: 0,
+      idioma_key: 0,
+      discapacidad_key: 0,
+      estudio_key: 0,
+      familia_key: 0,
     };
   },
   created() {
@@ -241,8 +255,14 @@ export default {
     }
   },
   beforeUpdate() {
-    if(this.sgte){
+    if(this.sgte && this.persona_id != null){
       this.step++;
+      this.documento_key++;
+      this.ubicacion_key++;
+      this.idioma_key++;
+      this.discapacidad_key++;
+      this.estudio_key++;
+      this.familia_key++;
     }
   },
   /*updated() {

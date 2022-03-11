@@ -308,7 +308,7 @@
                   variant="warning"
                   >Editar</b-button
                 >
-                <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
                   Actualizar
                 </b-button>
               </b-col>
@@ -369,8 +369,7 @@ export default {
     };
   },
   created() {
-    console.log(this.info_familiar)
-    if(!this.persona_id || !this.info_familiar || !this.info_familiar.id){
+    if(!this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
     } else {
       this.familiarForm = {
@@ -502,29 +501,32 @@ export default {
   },
   methods: {
     validar(){
-       this.state_registro = true;
+      this.state_registro = true;
 
-       if(this.validar_nombre == null || this.validar_nombre == false ||
-          this.validar_apellidoP == null || this.validar_apellidoP == false ||
-          this.validar_apellidoM == null || this.validar_apellidoM == false ||
-          this.validar_correoP == null || this.validar_correoP == false ||
-          this.validar_celular == null || this.validar_celular == false ||
-          this.validar_telefono == null || this.validar_telefono == false ||
-          this.validar_sexo == null || this.validar_sexo == false ||
-          this.validar_nacionalidad == false ||
-          this.validar_fechaN == null || this.validar_fechaN == false ||
-          this.validar_EstadoC == null || this.validar_EstadoC == false)
-            return;
+      if(this.validar_nombre == null || this.validar_nombre == false ||
+        this.validar_apellidoP == null || this.validar_apellidoP == false ||
+        this.validar_apellidoM == null || this.validar_apellidoM == false ||
+        this.validar_correoP == null || this.validar_correoP == false ||
+        this.validar_celular == null || this.validar_celular == false ||
+        this.validar_telefono == null || this.validar_telefono == false ||
+        this.validar_sexo == null || this.validar_sexo == false ||
+        this.validar_nacionalidad == false ||
+        this.validar_fechaN == null || this.validar_fechaN == false ||
+        this.validar_EstadoC == null || this.validar_EstadoC == false)
+          return;
 
-        if(this.form.paisN == 'PERU'){
-          if(this.validar_departamentoN == false || this.validar_provinciaN == false || this.validar_distritoN == false)
-            return;
-        }
+      if(this.form.paisN == 'PERU'){
+        if(this.validar_departamentoN == false || this.validar_provinciaN == false || this.validar_distritoN == false)
+          return;
+      }
 
-        if(this.validar_direccionN == false || this.validar_referenciaN == false)
-            return;
+      if(this.validar_direccionN == false || this.validar_referenciaN == false)
+          return;
 
+      if(this.accion == "Crear")
         this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
     },
     isNumber (event) {
       if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
@@ -583,8 +585,10 @@ export default {
       axios
         .post("escalafon/registrar-familiar", formulario)
         .then(response => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
+          if(response.data.status){
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
           console.log("Error: " + error);

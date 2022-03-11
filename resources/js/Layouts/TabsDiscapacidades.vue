@@ -3,31 +3,27 @@
   <b-container >
     <b-card>
         <h5 style="color: #64001D;">Datos para crear una discapacidad.</h5>
-            <b-row>
-                <b-col>
-                <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23"
-                :state="validar_discapacidadT"
-                invalid-feedback="Debe seleccionar el tipo de discapacidad"
-                >
-                <b-form-select 
-                    v-model="discapacidadForm.tipo_discapacidad_id" 
-                    :options="tipo_discapacidades"
-                    :disabled="accion == 'Mostrar'"
-                    class="mt-0"
-                    aria-describedby="input-live-feedback"
-                    trim
-                    >
-                    <template v-slot:first>
-                      <option :value="null" disabled>Seleccione discapacidad</option>
-                    </template>
-                </b-form-select>
-                </b-form-group>
-                </b-col>
-                <b-col>
-                </b-col>
-                <b-col>
-                </b-col>
-            </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23"
+              :state="validar_discapacidadT"
+              invalid-feedback="Debe seleccionar el tipo de discapacidad"
+              >
+              <b-form-select 
+                  v-model="discapacidadForm.tipo_discapacidad_id" 
+                  :options="tipo_discapacidades"
+                  :disabled="accion == 'Mostrar'"
+                  class="mt-0"
+                  aria-describedby="input-live-feedback"
+                  trim
+                  >
+                  <template v-slot:first>
+                    <option :value="null" disabled>Seleccione discapacidad</option>
+                  </template>
+              </b-form-select>
+            </b-form-group>
+            </b-col>
+          </b-row>
           <b-row>
             <b-card-body class="text-center tw-justify-items-center">
               <div
@@ -69,7 +65,7 @@
           <b-row>
             <b-col class="text-center">
               <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
+              <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
               </b-button>
@@ -79,7 +75,7 @@
                 variant="warning"
                 >Editar</b-button
               >
-              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+              <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
                 Actualizar
               </b-button>
             </b-col>
@@ -114,8 +110,7 @@ export default {
     };
   },
   created() {
-    console.log("this.info_discapacidad", this.info_discapacidad)
-    if(!this.persona_id || !this.info_discapacidad || !this.info_discapacidad.id){
+    if(!this.info_discapacidad || !this.info_discapacidad.id){
       this.accion = "Crear";
     }
     else{
@@ -134,11 +129,15 @@ export default {
     },
   },
   methods: {
-    validar_state(){
+    validar(){
       this.state_registro = true;   
       if(this.validar_discapacidadT == false)
         return;
-      this.registrar();       
+      
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
     },
     verNombreArchivo(event) {
       this.$forceUpdate();
@@ -160,8 +159,10 @@ export default {
       axios
         .post("escalafon/registrar-discapacidad", formData, config)
         .then((response) => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
+          if(response.data.status){
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
           this.$forceUpdate();

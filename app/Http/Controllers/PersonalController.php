@@ -268,12 +268,12 @@ class PersonalController extends Controller
 
             \DB::commit();
             $msg = "Documento de identidad registrado exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg]);
+            return response()->json(['status' => true, 'mensaje' => $msg, 'documento_id' => $documento_identidad->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarDocumento, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo registrar el Documento de identidad.";
-            return response()->json(['status' => false, 'mensaje' => $msg]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'documento_id' => null]);
         }
     }
 
@@ -397,12 +397,12 @@ class PersonalController extends Controller
 
             \DB::commit();
             $msg = "Direcciones registradas exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg]);
+            return response()->json(['status' => true, 'mensaje' => $msg, 'direcciones_id' => [$info_direccion_nacimiento->id, $info_direccion_actual->id, $info_direccion_dni->id]]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarDirecciones, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo registrar las direcciones.";
-            return response()->json(['status' => false, 'mensaje' => $msg]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'direcciones_id' => [null, null, null]]);
         }
     }
 
@@ -512,12 +512,12 @@ class PersonalController extends Controller
 
             \DB::commit();
             $msg = "Idioma registrado exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg]);
+            return response()->json(['status' => true, 'mensaje' => $msg, 'idioma_id' => $registro_idioma->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarIdioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo registrar el Idioma.";
-            return response()->json(['status' => false, 'mensaje' => $msg]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'idioma_id' => null]);
         }
     }
 
@@ -637,12 +637,12 @@ class PersonalController extends Controller
 
             \DB::commit();
             $msg = "Discapacidad registrada exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg]);
+            return response()->json(['status' => true, 'mensaje' => $msg, 'discapacidad_id' => $registro_discapacidad->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarDiscapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo registrar la discapacidad.";
-            return response()->json(['status' => false, 'mensaje' => $msg]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'discapacidad_id' => null]);
         }
     }
 
@@ -765,12 +765,12 @@ class PersonalController extends Controller
 
             \DB::commit();
             $msg = "Estudio registrado exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg]);
+            return response()->json(['status' => true, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo registrar el Estudio.";
-            return response()->json(['status' => false, 'mensaje' => $msg]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_discapacidad->id]);
         }
     }
 
@@ -881,12 +881,12 @@ class PersonalController extends Controller
 
             \DB::commit();
             $msg = "Familiar registrado exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg]);
+            return response()->json(['status' => true, 'mensaje' => $msg, 'familia_id' => [$familiar->id, $info_direccion_nacimiento->id]]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo registrar el familiar.";
-            return response()->json(['status' => false, 'mensaje' => $msg]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'familia_id' => null]);
         }
     }
 

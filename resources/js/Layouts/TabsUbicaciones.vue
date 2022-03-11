@@ -324,7 +324,7 @@
               variant="warning"
               >Editar</b-button
             >
-            <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+            <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
               Actualizar
             </b-button>
           </b-col>
@@ -400,7 +400,7 @@ export default {
     };
   },
   created() {
-    if(!this.persona_id || !this.ubicaciones.length){
+    if(!this.ubicaciones.length){
       this.accion = "Crear";
     } else {
       for (let u of this.ubicaciones) {
@@ -416,6 +416,7 @@ export default {
             this.form.paisN = u.pais;
             this.form.departamentoN = u.departamento;
             this.form.provinciaN = u.provincia;
+            
             break;
           case "U": 
             this.form_direccion = {
@@ -502,8 +503,10 @@ export default {
     },
     "form.paisN" (val) {
       if (this.form.paisN != "PERU") {
-        var found = this.optionPais.find((element) => element.value == this.form.paisN);
-        this.form_nacimiento.ubigeo_id = found.id;
+        if(this.optionPais.length){
+          var found = this.optionPais.find((element) => element.value == this.form.paisN);
+          this.form_nacimiento.ubigeo_id = found.id;
+        }
       } else {
         this.form.departamentoN = null;
         this.form.provinciaN = null;
@@ -512,8 +515,10 @@ export default {
     },
     "form.paisDA" (val) {
       if (this.form.paisDA != "PERU") {
-        var found = this.optionPais.find((element) => element.value == this.form.paisDA);
-        this.form_direccion.ubigeo_id = found.id;
+        if(this.optionPais.length){
+          var found = this.optionPais.find((element) => element.value == this.form.paisDA);
+          this.form_direccion.ubigeo_id = found.id;
+        }
       } else {
         this.form.departamentoDA = null;
         this.form.provinciaDA = null;
@@ -522,8 +527,10 @@ export default {
     },
     "form.paisDNI" (val) {
       if (this.form.paisDNI != "PERU") {
-        var found = this.optionPais.find((element) => element.value == this.form.paisDNI);
-        this.form_dni.ubigeo_id = found.id;
+        if(this.optionPais.length){
+          var found = this.optionPais.find((element) => element.value == this.form.paisDNI);
+          this.form_dni.ubigeo_id = found.id;
+        }
       } else {
         this.form.departamentoDNI = null;
         this.form.provinciaDNI = null;
@@ -619,7 +626,10 @@ export default {
         this.validar_direccionDNI == false || this.validar_referenciaDNI == false)
           return;
 
-      this.registrar();
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
     },
     formatter (value) {
       return value.toUpperCase();
@@ -715,8 +725,10 @@ export default {
       axios
         .post("escalafon/registrar-direcciones", formulario)
         .then(response => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
+          if(response.data.status){
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
           console.log("Error: " + error);
@@ -737,17 +749,11 @@ export default {
       });
     },
     actualizar() {
-      // console.log("ubicaciones", this.ubicaciones);
       const formulario = {
         form_nacimiento: this.form_nacimiento,
         form_direccion: this.form_direccion,
         form_dni: this.form_dni,
       };
-      /*const values = {
-        info_direccion_nacimiento: this.ubicaciones[0].id,
-        info_direccion_actual: this.ubicaciones[1].id,
-        info_direccion_dni: this.ubicaciones[2].id,
-      }*/
       axios
         .post(route("escalafon.actualizar_direccion", this.persona_id), formulario)
         .then((response) => {
