@@ -170,6 +170,7 @@ export default {
   },
   data() {
     return {
+      estudio_id: null,
       accion: "",
       grados: [],
       optionsInstitucion: [],
@@ -281,6 +282,7 @@ export default {
         .post("escalafon/registrar-estudio", formData, config)
         .then((response) => {
           if(response.data.status){
+            this.estudio_id = response.data.estudio_id;
             this.accion = "Mostrar";  
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -290,6 +292,30 @@ export default {
           console.log("Error: " + error);
         });
       // this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
+    },
+    actualizar() {
+      let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_estudio", id_estudio), formData, config)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
@@ -304,29 +330,6 @@ export default {
         solid: true,
         variant: status ? "success" : "danger",
       });
-    },
-    actualizar() {
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-
-      let formData = new FormData();
-      formData.append("documento", this.files.file_doc);
-      const json = JSON.stringify(this.estudioForm);
-      formData.append("estudioForm", json);
-
-      axios
-        .post(route("escalafon.actualizar_estudio", this.info_estudio.id), formData, config)
-        .then((response) => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
-        })
-        .catch((error) => {
-          this.$forceUpdate();
-          console.log("Error: " + error);
-        });
     },
     limpiar() {
         this.estudioForm.grado_id = null;

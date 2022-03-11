@@ -63,17 +63,17 @@
                 :state="validar_nacionalidad"
                 invalid-feedback="Debe seleccionar el pais del trabajador"        
                 >
-                    <b-form-select
-                      v-model="legajoForm.nacionalidad"
-                      :options="optionPais"
-                      :disabled="accion == 'Mostrar'"
-                      class="mt-0"
-                      trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione país</option>
-                      </template>
-                    </b-form-select>
+                  <v-select
+                    v-model="legajoForm.nacionalidad"
+                    :options="optionPais"
+                    label="text"
+                    value="value"
+                    :reduce="(pais) => pais.value"
+                    placeholder="Búsqueda por nombre de país"
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0"
+                    trim
+                  />
                 </b-form-group>
               </b-col>
             </b-row>

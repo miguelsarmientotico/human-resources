@@ -6,15 +6,17 @@
             <b-row>
               <b-col>
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
-                    <b-form-select 
-                      v-model="form.paisN" 
-                      :options="optionPais"
-                      :disabled="accion == 'Mostrar'" 
-                      class="mt-0"
-                      aria-describedby="input-live-feedback"
-                      trim
-                      >
-                    </b-form-select>
+                  <v-select
+                    v-model="form.paisN"
+                    :options="optionPais"
+                    label="text"
+                    value="value"
+                    :reduce="(pais) => pais.value"
+                    placeholder="Búsqueda por nombre de país"
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0"
+                    trim
+                  />
                 </b-form-group>
               </b-col>
               <b-col v-if="form.paisN == 'PERU'">
@@ -109,15 +111,17 @@
       <b-row>
         <b-col>
           <b-form-group id="input-group-21" label="País:" label-for="input-21">
-              <b-form-select 
-                v-model="form.paisDA" 
-                :options="optionPais"
-                :disabled="accion == 'Mostrar'" 
-                class="mt-0"
-                aria-describedby="input-live-feedback"
-                trim
-                >
-              </b-form-select>
+            <v-select
+              v-model="form.paisDA"
+              :options="optionPais"
+              label="text"
+              value="value"
+              :reduce="(pais) => pais.value"
+              placeholder="Búsqueda por nombre de país"
+              :disabled="accion == 'Mostrar'"
+              class="mt-0"
+              trim
+            />
           </b-form-group>
         </b-col>
         <b-col v-if="form.paisDA == 'PERU'">
@@ -212,15 +216,17 @@
       <b-row>
         <b-col>
           <b-form-group id="input-group-21" label="País:" label-for="input-21">
-              <b-form-select 
-                v-model="form.paisDNI" 
-                :options="optionPais"
-                :disabled="accion == 'Mostrar'" 
-                class="mt-0"
-                aria-describedby="input-live-feedback"
-                trim
-                >
-              </b-form-select>
+            <v-select
+              v-model="form.paisDNI"
+              :options="optionPais"
+              label="text"
+              value="value"
+              :reduce="(pais) => pais.value"
+              placeholder="Búsqueda por nombre de país"
+              :disabled="accion == 'Mostrar'"
+              class="mt-0"
+              trim
+            />
           </b-form-group>
         </b-col>
         <b-col v-if="form.paisDNI == 'PERU'">
@@ -344,6 +350,7 @@ export default {
   },
   data() {
     return {
+      //direcciones_id: [],
       accion: "",
       form_nacimiento: {
         ubigeo_id: null,
@@ -726,6 +733,7 @@ export default {
         .post("escalafon/registrar-direcciones", formulario)
         .then(response => {
           if(response.data.status){
+            //this.direcciones_id = response.data.direcciones_id;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -733,6 +741,27 @@ export default {
         .catch((error) => {
           console.log("Error: " + error);
         });
+    },
+    actualizar() {
+      const formulario = {
+        form_nacimiento: this.form_nacimiento,
+        form_direccion: this.form_direccion,
+        form_dni: this.form_dni,
+        //id_nacimiento: this.direcciones_id[0],
+        //id_ubicacion: this.direcciones_id[1],
+        //id_dni: this.direcciones_id[2],
+      };
+      axios
+        .post(route("escalafon.actualizar_direccion", this.persona_id), formulario)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+      });
+
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
@@ -747,24 +776,6 @@ export default {
         solid: true,
         variant: status ? "success" : "danger",
       });
-    },
-    actualizar() {
-      const formulario = {
-        form_nacimiento: this.form_nacimiento,
-        form_direccion: this.form_direccion,
-        form_dni: this.form_dni,
-      };
-      axios
-        .post(route("escalafon.actualizar_direccion", this.persona_id), formulario)
-        .then((response) => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
-        })
-        .catch((error) => {
-          this.$forceUpdate();
-          console.log("Error: " + error);
-      });
-
     },
     limpiar() {
       this.form_nacimiento.ubigeo_id = null;

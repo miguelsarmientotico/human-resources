@@ -95,6 +95,7 @@ export default {
   },
   data() {
     return {
+      discapacidad_id: null,
       accion: "",
       tipo_discapacidades: [],
       discapacidadForm:{
@@ -160,9 +161,34 @@ export default {
         .post("escalafon/registrar-discapacidad", formData, config)
         .then((response) => {
           if(response.data.status){
+            this.discapacidad_id = response.data.discapacidad_id;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
+    actualizar() {
+      let id_discapacidad =  this.discapacidad_id == null ? this.info_discapacidad.id : this.discapacidad_id;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.discapacidadForm);
+      formData.append("discapacidadForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_discapacidad", id_discapacidad), formData, config)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
           this.$forceUpdate();
@@ -182,29 +208,6 @@ export default {
         solid: true,
         variant: status ? "success" : "danger",
       });
-    },
-     actualizar() {
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-
-      let formData = new FormData();
-      formData.append("documento", this.files.file_doc);
-      const json = JSON.stringify(this.discapacidadForm);
-      formData.append("discapacidadForm", json);
-
-      axios
-        .post(route("escalafon.actualizar_discapacidad", this.info_discapacidad.id), formData, config)
-        .then((response) => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
-        })
-        .catch((error) => {
-          this.$forceUpdate();
-          console.log("Error: " + error);
-        });
     },
     limpiar() {
       this.discapacidadForm.tipo_discapacidad_id = null;

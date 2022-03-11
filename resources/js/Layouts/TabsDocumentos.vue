@@ -229,6 +229,7 @@ export default {
   },
   data() {
     return {
+      documento_id: null,
       accion: "",
       tipo_documentos: [],
       documentoForm: {
@@ -363,6 +364,7 @@ export default {
         .post("escalafon/registrar-documento", formData, config)
         .then((response) => {
           if(response.data.status){
+            this.documento_id = response.data.documento_id;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -372,21 +374,8 @@ export default {
           console.log("Error: " + error);
         });
     },
-    show_mensaje(mensaje, status) {
-      const h = this.$createElement;
-      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
-      const vNodesTitle = h(
-        "div",
-        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
-        [h("strong", { class: "mr-2" }, "Mensaje:")]
-      );
-      this.$bvToast.toast([vNodesMsg], {
-        title: [vNodesTitle],
-        solid: true,
-        variant: status ? "success" : "danger",
-      });
-    },
     actualizar() {
+      let id_documento =  this.documento_id == null ? this.info_documento.id : this.documento_id;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -399,7 +388,7 @@ export default {
       formData.append("documentoForm", json);
 
       axios
-        .post(route("escalafon.actualizar_documento", this.info_documento.id), formData, config)
+        .post(route("escalafon.actualizar_documento", id_documento), formData, config)
         .then((response) => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
@@ -408,6 +397,20 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
+    },
+     show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
     },
     limpiar() {
         this.documentoForm.tipo_documento_id = null;

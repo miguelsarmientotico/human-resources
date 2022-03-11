@@ -131,6 +131,7 @@ export default {
   },
   data() {
     return {
+      idioma_id: null,
       accion: "",
       tipo_idiomas: [],
       idiomaForm:{
@@ -216,9 +217,34 @@ export default {
         .post("escalafon/registrar-idioma", formData, config)
         .then((response) => {
           if(response.data.status){
+            this.idioma_id = response.data.idioma_id;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
+    actualizar() {
+      let id_idioma =  this.idioma_id == null ? this.info_idioma.id : this.idioma_id;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.idiomaForm);
+      formData.append("idiomaForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_idioma", id_idioma), formData, config)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
           this.$forceUpdate();
@@ -238,29 +264,6 @@ export default {
         solid: true,
         variant: status ? "success" : "danger",
       });
-    },
-    actualizar() {
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-
-      let formData = new FormData();
-      formData.append("documento", this.files.file_doc);
-      const json = JSON.stringify(this.idiomaForm);
-      formData.append("idiomaForm", json);
-
-      axios
-        .post(route("escalafon.actualizar_idioma", this.info_idioma.id), formData, config)
-        .then((response) => {
-          this.accion = "Mostrar";
-          this.show_mensaje(response.data.mensaje, response.data.status);
-        })
-        .catch((error) => {
-          this.$forceUpdate();
-          console.log("Error: " + error);
-        });
     },
     limpiar() {
       this.idiomaForm.idioma_id = null;

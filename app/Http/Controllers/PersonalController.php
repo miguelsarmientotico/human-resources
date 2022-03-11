@@ -127,6 +127,8 @@ class PersonalController extends Controller
     public function store(Request $request)
     {
         try {
+            \DB::beginTransaction();
+
             $persona = new Persona;
             $persona->nombres = $request->nombres;
             $persona->apellido_paterno = $request->apellido_paterno;
@@ -144,10 +146,15 @@ class PersonalController extends Controller
             $persona->path = $year.'/';
             $persona->save();
 
+            $persona->path = $persona->path . $persona->id;
+            $persona->update();
+
+            \DB::commit();
             $msg = "Personal registrado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
 
         } catch (\Exception $e) {
+            \DB::rollBack();
             \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
             $msg = "No se pudo registrar el Personal.";
             return response()->json(['status' => false, 'mensaje' => $msg, 'persona_id' => null]);
@@ -157,6 +164,8 @@ class PersonalController extends Controller
     public function update(Request $request, Persona $personal)
     {
         try {
+            \DB::beginTransaction();
+
             $personal->nombres = $request->nombres;
             $personal->apellido_paterno = $request->apellido_paterno;
             $personal->apellido_materno = $request->apellido_materno;
@@ -171,10 +180,11 @@ class PersonalController extends Controller
             $personal->grupo_sanguineo = $request->grupo_sanguineo;
             $personal->update();
 
+            \DB::commit();
             $msg = "Personal actualizado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
-
         } catch (\Exception $e) {
+            \DB::rollBack();
             \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
             $msg = "No se pudo actualizar el Personal.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
@@ -215,12 +225,6 @@ class PersonalController extends Controller
 
         try {
             \DB::beginTransaction();
-
-            if($form->es_principal){ // Actualiza el path principal
-                $persona = Persona::find($form->persona_id);
-                $persona->path = substr($persona->path, 0, strrpos($persona->path, '/') + 1) . $form->numero_documento;
-                $persona->update();
-            }
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
@@ -232,7 +236,7 @@ class PersonalController extends Controller
                 $tipo_documento = TipoDocumento::find($form->tipo_documento_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -287,15 +291,6 @@ class PersonalController extends Controller
 
         try {
             \DB::beginTransaction();
-
-            if($form->es_principal){ // Actualiza el path principal
-                $persona = Persona::find($form->persona_id);
-                $path_anterior = $persona->path;
-                $persona->path = substr($persona->path, 0, strrpos($persona->path, '/') + 1) . $form->numero_documento;
-                $persona->update();
-
-                rename(\Storage::path($path_anterior), \Storage::path($persona->path)); // Actualiza el path del storage
-            }
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
@@ -307,7 +302,7 @@ class PersonalController extends Controller
                 $tipo_documento = TipoDocumento::find($form->tipo_documento_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -474,14 +469,12 @@ class PersonalController extends Controller
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
-                $doc_identidad = DocumentoIdentidad::where('persona_id', $form->persona_id)->where('es_principal', true)->first();
-                $numero_documento = $doc_identidad->numero_documento;
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $idioma = Idioma::find($form->idioma_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -537,14 +530,12 @@ class PersonalController extends Controller
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
-                $doc_identidad = DocumentoIdentidad::where('persona_id', $form->persona_id)->where('es_principal', true)->first();
-                $numero_documento = $doc_identidad->numero_documento;
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $idioma = Idioma::find($form->idioma_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -602,14 +593,12 @@ class PersonalController extends Controller
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
-                $doc_identidad = DocumentoIdentidad::where('persona_id', $form->persona_id)->where('es_principal', true)->first();
-                $numero_documento = $doc_identidad->numero_documento;    
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -661,15 +650,13 @@ class PersonalController extends Controller
             if($request->hasfile('documento')){
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
-                ]);
-                $doc_identidad = DocumentoIdentidad::where('persona_id', $form->persona_id)->where('es_principal', true)->first();
-                $numero_documento = $doc_identidad->numero_documento;    
+                ]);   
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -724,16 +711,13 @@ class PersonalController extends Controller
             if($request->hasfile('documento')){
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
-                ]);
-
-                $doc_identidad = DocumentoIdentidad::where('persona_id', $form->persona_id)->where('es_principal', true)->first();
-                $numero_documento = $doc_identidad->numero_documento;   
+                ]);  
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $grado = Grado::find($form->grado_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -790,16 +774,13 @@ class PersonalController extends Controller
             if($request->hasfile('documento')){
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
-                ]);
-
-                $doc_identidad = DocumentoIdentidad::where('persona_id', $form->persona_id)->where('es_principal', true)->first();
-                $numero_documento = $doc_identidad->numero_documento;   
+                ]); 
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $grado = Grado::find($form->grado_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -881,7 +862,7 @@ class PersonalController extends Controller
 
             \DB::commit();
             $msg = "Familiar registrado exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg, 'familia_id' => [$familiar->id, $info_direccion_nacimiento->id]]);
+            return response()->json(['status' => true, 'mensaje' => $msg, 'familia_id' => $familiar->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
