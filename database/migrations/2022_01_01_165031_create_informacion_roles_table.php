@@ -21,6 +21,7 @@ class CreateInformacionRolesTable extends Migration
             $table->unsignedTinyInteger('cargo_laboral_id')->comment('Identificador de carga laboral');
             $table->unsignedTinyInteger('tipo_categoria_id')->comment('Identificador de categoría');
             $table->string('observacion', 250)->comment("Observacion realizada");
+
             $table->unsignedTinyInteger('rol_informacion_documento_legajo_id')->nullable()->comment('Rol Informacion Documento Legajo Id');
 
             //$table->unsignedTinyInteger('historial_id')->comment('Identificador de historial');

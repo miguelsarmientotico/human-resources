@@ -19,6 +19,7 @@ class InformacionRol extends Model
         'cargo_laboral_id',
         'tipo_categoria_id',
         'observacion',
+        'rol_informacion_documento_legajo_id',
     ];
 
     public function cargo_laboral(){

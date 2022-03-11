@@ -5,8 +5,7 @@
         <b-form>
           <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
             <b-form-input
-              id="input-2"
-              v-model="formRolInformacion.codigo"
+              id="input-2" v-model="formRolInformacion.codigo"
               placeholder="Codigo del Trabajador"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"

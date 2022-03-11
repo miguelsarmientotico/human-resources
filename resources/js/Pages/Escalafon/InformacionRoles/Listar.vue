@@ -86,6 +86,20 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
+              :href="route('escalafon.historiales.index', row.item.id)"
+            >
+              Historial
+            </inertia-link>
+            <inertia-link
+              v-if="!row.item.deleted_at"
+              class="btn btn-primary btn-sm"
+              :href="route('escalafon.reconocimientos.index', row.item.id)"
+            >
+              Reconocimientos
+            </inertia-link>
+            <inertia-link
+              v-if="!row.item.deleted_at"
+              class="btn btn-primary btn-sm"
               :href="route('escalafon.legajos.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>

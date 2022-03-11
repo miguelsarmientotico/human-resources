@@ -18,7 +18,7 @@ class CreateHistorialesTable extends Migration
             $table->unsignedTinyInteger('tipo_periodo_id')->comment('Identificador de tipo periodo id');
             $table->date('fecha_inicio')->comment('Fecha inicio del historial');
             $table->date('fecha_fin')->comment('Fecha fin del historial');
-            $table->unsignedTinyInteger('rol_informacion_id')->comment('Rol Informacion Id');
+            $table->unsignedTinyInteger('rol_informacion_id')->nullable()->comment('Rol Informacion Id');
 
             $table->timestamps();
             $table->softDeletes();

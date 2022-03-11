@@ -40,7 +40,7 @@
           <b-form-group id="input-group-2" label="Tiempo Efectivo Unsa:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="institucionForm.tiempo_efectivo_unsa"
+              v-model="institucionForm.tiempo_efectivo"
               placeholder="Tiempo Efectivo Unsa"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
@@ -101,7 +101,6 @@ export default {
       accion: "",
       institucionForm: {
         tipo_reconocimiento_id: null,
-        informacion_rol_id: this.informacion_role.id
       },
 
       // ejemplo para los selects
@@ -119,7 +118,7 @@ export default {
     } else {
       this.institucionForm = {
         tipo_reconocimiento_id: this.reconocimiento.tipo_reconocimiento_id,
-        tiempo_efectivo_unsa: this.reconocimiento.tiempo_efectivo_unsa,
+        tiempo_efectivo: this.reconocimiento.tiempo_efectivo,
         fecha: this.reconocimiento.fecha,
         informacion_rol_id: this.reconocimiento.informacion_rol_id,
       };

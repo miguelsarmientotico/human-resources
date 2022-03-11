@@ -63,7 +63,6 @@ class InformacionRolController extends Controller
 
   public function store(Request $request)
   {
-    dd($request);
     $input = $request->validate([
       'codigo' => 'required',
       'estado' => 'required',
@@ -71,10 +70,7 @@ class InformacionRolController extends Controller
       'cargo_laboral_id' => 'required',
       'tipo_categoria_id' => 'required',
       'observacion' => 'required',
-      'rol_informacion_documento_legajo_id' => 'required',
     ]);
-    dd($request);
-
     $informacion_rol = new InformacionRol;
     $informacion_rol->codigo = $request->codigo;
     $informacion_rol->estado = $request->estado;
