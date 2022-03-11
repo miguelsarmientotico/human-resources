@@ -154,6 +154,7 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/historiales/{historial}/restaurar', [HistorialesController::class, 'restore'])->name('historiales.restore');
   Route::resource('historiales', HistorialesController::class);
+  Route::get('/historiales/{informacion_role}', [HistorialesController::class, 'mostrar'])->name('historiales.mostrar');
 
   Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
   Route::resource('reconocimientos', ReconocimientoController::class);

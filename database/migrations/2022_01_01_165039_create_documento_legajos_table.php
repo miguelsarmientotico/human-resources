@@ -24,7 +24,7 @@ class CreateDocumentoLegajosTable extends Migration
             
             $table->foreign('archivo_id')->references('id')->on('archivos')->onUpdate('cascade');
             $table->foreign('tipo_documento_legajo_id')->references('id')->on('tipo_documento_legajos')->onUpdate('cascade');
-            $table->foreign('rol_informacion_documento_legajo')->references('id')->on('rol_informacion_documento_legajos')->onUpdate('cascade');
+            $table->foreign('rol_informacion_documento_legajo')->references('id')->on('rol_informacion_documento_legajos');
 
 
         });

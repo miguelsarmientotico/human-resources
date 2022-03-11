@@ -48,12 +48,14 @@ class ReconocimientoController extends Controller
   {
     $input = $request->validate([
       'tipo_reconocimiento_id' => 'required',
-      'tiempo_efectivo_unsa' => 'required',
+      'tiempo_efectivo' => 'required',
+      'fecha' => 'required',
     ]);
 
     $reconocimiento = new Reconocimiento;
     $reconocimiento->tipo_reconocimiento_id = $request->tipo_reconocimiento_id;
-    $reconocimiento->tiempo_efectivo_unsa = $request->tiempo_efectivo_unsa;
+    $reconocimiento->tiempo_efectivo = $request->tiempo_efectivo;
+    $reconocimiento->fecha = $request->fecha;
 
     if ($reconocimiento->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
