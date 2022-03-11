@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Historial;
 use App\Models\TipoPeriodo;
+use App\Models\RolInformacionDocumentoLegajo;
+use App\Models\InformacionRol;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -15,7 +17,6 @@ class HistorialController extends Controller
     if(!$request->has('page')){
       return Inertia::render('Escalafon/Historiales/Listar');
     }
-
     $query = Historial::where('fecha_inicio', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
@@ -110,5 +111,10 @@ class HistorialController extends Controller
     }        
 
     return redirect()->back()->with($result);
+  }
+
+  public function mostrar(InformacionRol $informacion_role){
+    dd($informacion_role);
+    return redirect()->route('escalafon.historiales.index')->with($informacion_role);
   }
 }

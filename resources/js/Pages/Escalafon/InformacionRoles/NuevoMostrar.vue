@@ -5,8 +5,7 @@
         <b-form>
           <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
             <b-form-input
-              id="input-2"
-              v-model="formRolInformacion.codigo"
+              id="input-2" v-model="formRolInformacion.codigo"
               placeholder="Codigo del Trabajador"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
@@ -94,7 +93,7 @@
           <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="form.description"
+              v-model="formRolInformacion.observacion"
               placeholder="Observacion"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
@@ -103,157 +102,6 @@
             <div v-if="$page.props.errors.description" class="text-danger">
               {{ $page.props.errors.description }}
             </div>                               
-          </b-form-group>
-          <b-form-group 
-            v-if="false"
-            id="input-group-2" 
-            label=" Historial:" 
-            label-for="input-2"
-          >
-            <div class="py-3 pr-1 mt-3 mb-3 mr-3">
-              <inertia-link
-                class="float-right btn btn-success"
-                :href="route('escalafon.historiales.create')"
-              >
-                Agregar Historico
-              </inertia-link>
-            </div>
-            <b-table
-              ref="tbl_personas"
-              show-empty
-              striped
-              hover
-              bordered
-              small
-              responsive
-              stacked="md"
-              :items="myProvider"
-              :fields="fields"
-              :current-page="currentPage"
-              :per-page="perPage"
-              :filter="filter"
-              :sort-by:sync="sortBy"
-              :sort-desc:sync="sortDesc"
-              :sort-direction="sortDirection"
-              @filtered="onFiltered"
-              empty-text="No hay legajos para mostrar"
-              empty-filtered-text="No hay legajos que coincidan con su búsqueda."
-            >
-              <template v-slot:cell(condicion)="row">
-                <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
-                <b-badge v-else variant="secondary">Inactivo</b-badge>
-              </template>
-              <template v-slot:cell(acciones)="row">
-                <inertia-link
-                  v-if="!row.item.deleted_at"
-                  class="btn btn-primary btn-sm"
-                  :href="route('escalafon.rol_informacion_documento_legajo.ridl_personas.create', row.item.id)"
-                >
-                  Asignar Rol
-                </inertia-link>
-                <inertia-link
-                  v-if="!row.item.deleted_at"
-                  class="btn btn-primary btn-sm"
-                  :href="route('escalafon.legajos.show', row.item.id)"
-                >
-                  <b-icon icon="eye"></b-icon>
-                </inertia-link>
-                <b-button
-                  v-if="!row.item.deleted_at"
-                  variant="danger"
-                  size="sm"
-                  title="Eliminar"
-                  @click="eliminar(row.item)"
-                >
-                  <b-icon icon="trash"></b-icon>
-                </b-button>
-                <b-button
-                  v-else
-                  variant="success"
-                  size="sm"
-                  title="Restaurar"
-                  @click="restaurar(row.item)"
-                >
-                  <b-icon icon="check"></b-icon>
-                </b-button>
-              </template>
-            </b-table>
-          </b-form-group>
-
-          <b-form-group 
-            v-if="false"
-            id="input-group-2" 
-            label="Reconocimientos:" 
-            label-for="input-2"
-          >
-            <div class="py-3 pr-1 mt-3 mb-3 mr-3">
-              <inertia-link
-                class="float-right btn btn-success"
-                :href="route('escalafon.reconocimientos.create')"
-              >
-                Agregar Reconocimiento
-              </inertia-link>
-            </div>
-            <b-table
-              ref="tbl_personas"
-              show-empty
-              striped
-              hover
-              bordered
-              small
-              responsive
-              stacked="md"
-              :items="myProvider"
-              :fields="fields"
-              :current-page="currentPage"
-              :per-page="perPage"
-              :filter="filter"
-              :sort-by:sync="sortBy"
-              :sort-desc:sync="sortDesc"
-              :sort-direction="sortDirection"
-              @filtered="onFiltered"
-              empty-text="No hay legajos para mostrar"
-              empty-filtered-text="No hay legajos que coincidan con su búsqueda."
-            >
-              <template v-slot:cell(condicion)="row">
-                <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
-                <b-badge v-else variant="secondary">Inactivo</b-badge>
-              </template>
-              <template v-slot:cell(acciones)="row">
-                <inertia-link
-                  v-if="!row.item.deleted_at"
-                  class="btn btn-primary btn-sm"
-                  :href="route('escalafon.rol_informacion_documento_legajo.ridl_personas.create', row.item.id)"
-                >
-                  Asignar Rol
-                </inertia-link>
-                <inertia-link
-                  v-if="!row.item.deleted_at"
-                  class="btn btn-primary btn-sm"
-                  :href="route('escalafon.legajos.show', row.item.id)"
-                >
-                  <b-icon icon="eye"></b-icon>
-                </inertia-link>
-                <b-button
-                  v-if="!row.item.deleted_at"
-                  variant="danger"
-                  size="sm"
-                  title="Eliminar"
-                  @click="eliminar(row.item)"
-                >
-                  <b-icon icon="trash"></b-icon>
-                </b-button>
-                <b-button
-                  v-else
-                  variant="success"
-                  size="sm"
-                  title="Restaurar"
-                  @click="restaurar(row.item)"
-                >
-                  <b-icon icon="check"></b-icon>
-                </b-button>
-              </template>
-            </b-table>
           </b-form-group>
           <b-button
             v-if="accion == 'Crear'"
@@ -285,7 +133,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 
 export default {
-  name: "ubigeos.mostrar",
+  name: "informacion_role.mostrar",
   props: ["rol_informacion_documento_legajo","cargo_laborales", "tipo_categorias", "historiales", "reconocimientos", "informacion_rol"],
   components: {
     AdminLayout
@@ -337,9 +185,7 @@ export default {
       formRolInformacion:{
         cargo_laboral_id: null,
         tipo_categoria_id: null,
-        historial_id: null,
-        reconocimiento_id: null,
-
+        rol_informacion_documento_legajo_id: null,
       },
       ubigeost: []
     };
@@ -358,8 +204,7 @@ export default {
       this.formRolInformacion = {
         cargo_laboral_id: null,
         tipo_categoria_id: null,
-        historial_id: null,
-        reconocimiento_id: null,
+        rol_informacion_documento_legajo_id: null,
       };
 
       this.accion = "Mostrar";
@@ -378,25 +223,12 @@ export default {
     formatter6 (value) {
       return this.formatter(value).substring(0,6);
     },
-
-    ordenarUbigeos() {
-      let ubigeosRes = [];
-      const ubigeosTemp = this.ubigeos.filter(element => element.parent_id===1);
-      for(let i = 0;i<ubigeosTemp.length; i++){
-        ubigeosRes.push(ubigeosTemp[i]);
-        let ubigeost = this.ubigeos.filter(element => element.parent_id===ubigeosTemp[i].id);
-        for(let j = 0;j<ubigeost.length; j++){
-          ubigeost[j].description = `--${ubigeost[j].description}`;
-          ubigeosRes.push(ubigeost[j]);
-        }
-      }
-      return ubigeosRes;
-    },
     registrar() {
-      this.$inertia.post(route("escalafon.ubigeos.store"), this.form);
+      console.log(this.formRolInformacion);
+      this.$inertia.post(route("escalafon.informacion_roles.store"), this.formRolInformacion);
     },
     actualizar() {
-      this.$inertia.put(route("escalafon.ubigeos.update", [this.ubigeo.id]), this.form);
+      this.$inertia.put(route("escalafon.informacion_roles.update", [this.informacion_role.id]), this.formRolInformacion);
     }
   }
 };

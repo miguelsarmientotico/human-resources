@@ -14,7 +14,7 @@ class Reconocimiento extends Model
 
     protected $fillable = [
         'tipo_reconocimiento_id',
-        'tiempo_efectivo_unsa'
+        'tiempo_efectivo'
     ];
 
     public function tipo_reconocimiento(){

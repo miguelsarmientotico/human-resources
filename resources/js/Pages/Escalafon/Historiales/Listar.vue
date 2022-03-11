@@ -12,7 +12,7 @@
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
           {{ $page.props.successMessage }}</b-alert
-        >
+      >
         <b-alert show variant="danger" v-if="$page.props.errorMessage">
           {{ $page.props.errorMessage }}
         </b-alert>
@@ -79,8 +79,8 @@
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
           <template v-slot:cell(condicion)="row">
-              <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
-              <b-badge v-else variant="secondary">Inactivo</b-badge>
+            <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+            <b-badge v-else variant="secondary">Inactivo</b-badge>
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
@@ -109,7 +109,7 @@
               <b-icon icon="check"></b-icon>
             </b-button>
           </template>
-         </b-table>
+        </b-table>
         <b-row>
           <b-col offset-md="8" md="4" class="my-1">
             <b-pagination
@@ -131,6 +131,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.legajo.index",
+  props: ['tipo_periodos'],
   components: {
     AdminLayout,
   },
@@ -158,6 +159,12 @@ export default {
         {
           key: "fecha_fin",
           label: "Fecha de Finalizacion",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "informacion_rol_id",
+          label: "Informacion Rol",
           class: "text-center",
           sortable: true,
         },

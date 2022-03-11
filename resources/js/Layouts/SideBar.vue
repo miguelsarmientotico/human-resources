@@ -265,22 +265,22 @@ export default {
               //name: "Personas",
               //path: route("escalafon.personas.index"),
               //},
-              //{
-              //name: "Reconocimientos",
-              //path: route("escalafon.reconocimientos.index"),
-              //},
-              //{
-              //name: "Historiales",
-              //path: route("escalafon.historiales.index"),
-              //},
+              {
+                name: "Reconocimientos",
+                path: route("escalafon.reconocimientos.index"),
+              },
+              {
+                name: "Historiales",
+                path: route("escalafon.historiales.index"),
+              },
               //{
               //name: "Rol Informacion Documento Legajos",
               //path: route("escalafon.rol_informacion_documento_legajos.index"),
               //},
-              //{
-              //name: "Informacion Rol",
-              //path: route("escalafon.informacion_roles.index"),
-              //},
+              {
+                name: "Informacion Rol",
+                path: route("escalafon.informacion_roles.index"),
+              },
               //{
               //name: "Documentos de Identidad",
               //path: route("escalafon.documento_identidades.index"),
