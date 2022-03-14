@@ -2,7 +2,7 @@
   <div>
     <b-card no-body>
       <b-tabs card lazy>
-        <b-tab title="Idioma Principal y/o Nativo">
+        <b-tab :title="info_idioma_principal ? info_idioma_principal.descripcion : 'Idioma Principal'">
           <tabs-idiomas 
             :info_idioma="info_idioma_principal"
             :persona_id="persona_id"
@@ -10,7 +10,7 @@
             @child-tabIndex="changeTabIndex">
           </tabs-idiomas>
         </b-tab>
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Idioma ' + i">
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length ? titles[i] : 'Idioma ' + i">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
@@ -56,11 +56,15 @@ export default {
   data() {
     return {
       tabs: [],
+      titles: new Array(this.info_idioma_secundarios.length),
       tabCounter: 1,
     };
   },
   created() {
-    for (let i = 0; i < this.info_idioma_secundarios.length - 1; i++) this.tabs.push(this.tabCounter++);
+    for (let i = 0; i < this.info_idioma_secundarios.length - 1; i++){
+      this.tabs.push(this.tabCounter++);
+      this.titles[i] = this.info_idioma_secundarios[i].descripcion;
+    }
   },
   methods: {
     closeTab(x) {

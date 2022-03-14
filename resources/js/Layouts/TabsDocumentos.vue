@@ -158,11 +158,23 @@
         </b-row>
 
         <b-row>
-          <b-card-body class="text-center tw-justify-items-center">
+          <b-card-body class="text-center tw-justify-items-center" v-if="info_documento.documento_legajo_id != null &&
+                        info_documento != null">
             <div
                 class="border border-secondary rounded text-secondary p-3"
                 style="border-width: 3px !important"
               >
+              <div 
+               class="m-0" style="text-align: right !important;">
+                <b-button
+                  style="background-color:#311b92;"
+                  size="sm"
+                  @click="showDocument()"
+                  title="Ver documento"
+                >
+                  <i class="fa fa-eye" style="color:white !important;"></i>
+                </b-button>
+              </div>
                 <div class="w-8 border-r px-1">
                   <div class="container">
                     <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
@@ -189,7 +201,7 @@
                             :readonly="accion == 'Mostrar'"
                           />
                         </label>
-                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -255,6 +267,7 @@ export default {
   },
 
   created() {
+    console.log("El archivo pdf:", this.info_documento.documento_legajo_id);
     if (!this.info_documento || !this.info_documento.id) {
       this.accion = "Crear";
     } else {
@@ -282,34 +295,34 @@ export default {
     },
     validar_numD() {
       if(this.state_registro)
-        return (this.documentoForm.numero_documento == null) ? false : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 15;
-      return (this.documentoForm.numero_documento == null) ? null : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length < 15;
+        return (this.documentoForm.numero_documento == null) ? false : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length <= 15;
+      return (this.documentoForm.numero_documento == null) ? null : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length <= 15;
     },
     validar_fechaV() {
       return (this.state_registro && this.documentoForm.fecha_vencimiento == null) ?  false : true;
     },
     validar_categoria() {
       if(this.state_registro)
-        return (this.documentoForm.categoria_licencia == null) ? false : this.documentoForm.categoria_licencia.length > 0 && this.documentoForm.categoria_licencia.length < 15;
-      return (this.documentoForm.categoria_licencia == null) ? null : this.documentoForm.categoria_licencia.length > 0 && this.documentoForm.categoria_licencia.length < 15;
+        return (this.documentoForm.categoria_licencia == null) ? false : this.documentoForm.categoria_licencia.length > 0 && this.documentoForm.categoria_licencia.length <= 15;
+      return (this.documentoForm.categoria_licencia == null) ? null : this.documentoForm.categoria_licencia.length > 0 && this.documentoForm.categoria_licencia.length <= 15;
     },
     validar_servicio() {
       return (this.state_registro && this.documentoForm.servicio_militar == null) ?  false : true;
     },
     validar_arma() {
       if(this.state_registro)
-        return (this.documentoForm.arma_militar == null) ? false : this.documentoForm.arma_militar.length > 0 && this.documentoForm.arma_militar.length < 50;
-      return (this.documentoForm.arma_militar == null) ? null : this.documentoForm.arma_militar.length > 0 && this.documentoForm.arma_militar.length < 50;
+        return (this.documentoForm.arma_militar == null) ? false : this.documentoForm.arma_militar.length > 0 && this.documentoForm.arma_militar.length <= 50;
+      return (this.documentoForm.arma_militar == null) ? null : this.documentoForm.arma_militar.length > 0 && this.documentoForm.arma_militar.length <= 50;
     },
     validar_clase() {
       if(this.state_registro)
-        return (this.documentoForm.clase_militar == null) ? false : this.documentoForm.clase_militar.length > 0 && this.documentoForm.clase_militar.length < 50;
-      return (this.documentoForm.clase_militar == null) ? null : this.documentoForm.clase_militar.length > 0 && this.documentoForm.clase_militar.length < 50;
+        return (this.documentoForm.clase_militar == null) ? false : this.documentoForm.clase_militar.length > 0 && this.documentoForm.clase_militar.length <= 50;
+      return (this.documentoForm.clase_militar == null) ? null : this.documentoForm.clase_militar.length > 0 && this.documentoForm.clase_militar.length <= 50;
     },
     validar_grado() {
       if(this.state_registro)
-        return (this.documentoForm.grado_militar == null) ? false : this.documentoForm.grado_militar.length > 0 && this.documentoForm.grado_militar.length < 50;
-      return (this.documentoForm.grado_militar == null) ? null : this.documentoForm.grado_militar.length > 0 && this.documentoForm.grado_militar.length < 50;
+        return (this.documentoForm.grado_militar == null) ? false : this.documentoForm.grado_militar.length > 0 && this.documentoForm.grado_militar.length <= 50;
+      return (this.documentoForm.grado_militar == null) ? null : this.documentoForm.grado_militar.length > 0 && this.documentoForm.grado_militar.length <= 50;
     },
   },
   methods: {
@@ -338,7 +351,7 @@ export default {
         this.actualizar();
     },
     formatter (value) {
-      return value.toUpperCase();
+      return String(value).substring(0,15).toUpperCase();
     },
     isNumber (event) {
       if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
@@ -433,6 +446,11 @@ export default {
         .catch(error => {
           console.log(error);
         });
+    },
+    showDocument() {
+      window.open(process.env.MIX_APP_URL + `api/documentos/show/${this.info_documento.id}`,
+          "_blanck"
+      );
     },
   },
 };

@@ -20,4 +20,9 @@ class DocumentoLegajo extends Model
     public function tipo_documento_legajo(){
         return $this->belongsTo(TipoDocumentoLegajo::class, 'tipo_documento_legajo_id', 'id');
     }
+
+    public function archivo()
+    {
+        return $this->belongsTo(Archivo::class);
+    }
 }

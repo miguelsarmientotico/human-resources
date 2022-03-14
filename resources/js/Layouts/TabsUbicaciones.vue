@@ -639,7 +639,7 @@ export default {
         this.actualizar();
     },
     formatter (value) {
-      return value.toUpperCase();
+      return String(value).substring(0,250).toUpperCase();
     },
     async loadPaises() {
       await axios

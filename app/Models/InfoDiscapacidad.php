@@ -21,4 +21,9 @@ class InfoDiscapacidad extends Model
     public function tipo_discapacidad(){
         return $this->belongsTo(TipoDiscapacidad::class, 'tipo_discapacidad_id', 'id');
     }
+
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
+    }
 }

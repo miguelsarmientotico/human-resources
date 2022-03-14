@@ -30,9 +30,7 @@ class PersonalController extends Controller
         $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%')
             ->whereNotNull('path')
             ->orderBy('id', 'ASC');
-        
         $sortby = $request->sortby;
-
         if ($sortby && !empty($sortby)) {                        
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
@@ -1029,6 +1027,78 @@ class PersonalController extends Controller
         ->orderBy('info_discapacidades.id', 'ASC')
         ->get();
         return $query;
+    }
+
+    public function verDocumento_DocumentoIdentidad($id)
+    {
+        try {
+            $documento_identidad = DocumentoIdentidad::find($id);
+            $archivo =  $documento_identidad->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verDocumento_DocumentoIdentidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Idioma($id)
+    {
+        try {
+            $info_idioma = InfoIdioma::find($id);
+            $archivo =  $info_idioma->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('ververInfo_Idioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Discapacidad($id)
+    {
+        try {
+            $info_discapacidad = InfoDiscapacidad::find($id);
+            $archivo =  $info_discapacidad->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Discapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Estudio($id)
+    {
+        try {
+            $estudio = Estudio::find($id);
+            $archivo =  $estudio->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
     }
 }
 

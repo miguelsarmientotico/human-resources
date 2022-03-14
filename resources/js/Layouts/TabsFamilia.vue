@@ -15,6 +15,7 @@
                     placeholder="Ingrese nombre"
                     autocomplete="off"
                     :readonly="accion == 'Mostrar'"
+                    @keypress="isText($event)"
                     :formatter="formatter"
                     trim
                     ></b-form-input>
@@ -30,6 +31,7 @@
                     v-model="familiarForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
                     :readonly="accion == 'Mostrar'"
+                    @keypress="isText($event)"
                     :formatter="formatter"
                     autocomplete="off"
                     trim
@@ -49,6 +51,7 @@
                     :formatter="formatter"
                     placeholder="Ingrese apellido materno"
                     :readonly="accion == 'Mostrar'"
+                    @keypress="isText($event)"
                     autocomplete="off"
                     trim
                     ></b-form-input>
@@ -138,7 +141,7 @@
               <b-col>
                 <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14"
                 :state="validar_correoP"
-                invalid-feedback="Debe ingresar el correo personal"  
+                invalid-feedback="Debe ingresar un correo personal válido"  
                 >
                     <b-form-input
                     id="input-14"
@@ -166,6 +169,7 @@
                     autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
+                    :formatter="formatCelular"
                     trim
                     ></b-form-input>
                 </b-form-group>
@@ -183,6 +187,7 @@
                     autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
+                    :formatter="formatTelefono"
                     trim
                     ></b-form-input>
                     <div v-if="$page.props.errors.telefono" class="text-danger">
@@ -407,33 +412,34 @@ export default {
   computed: {
     validar_nombre() {
       if(this.state_registro)
-        return (this.familiarForm.nombres == null) ? false : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length < 251;
-      return (this.familiarForm.nombres == null) ? null : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length < 251;
+        return (this.familiarForm.nombres == null) ? false : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length <= 50;
+      return (this.familiarForm.nombres == null) ? null : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length <= 50;
     },
     validar_apellidoP() {
       if(this.state_registro)
-        return (this.familiarForm.apellido_paterno == null) ? false : this.familiarForm.apellido_paterno.length > 0 && this.familiarForm.apellido_paterno.length < 251;
-      return (this.familiarForm.apellido_paterno == null) ? null : this.familiarForm.apellido_paterno.length > 0 && this.familiarForm.apellido_paterno.length < 251;
+        return (this.familiarForm.apellido_paterno == null) ? false : this.familiarForm.apellido_paterno.length > 0 && this.familiarForm.apellido_paterno.length <= 50;
+      return (this.familiarForm.apellido_paterno == null) ? null : this.familiarForm.apellido_paterno.length > 0 && this.familiarForm.apellido_paterno.length <= 50;
     },
     validar_apellidoM() {
       if(this.state_registro)
-        return (this.familiarForm.apellido_materno == null) ? false : this.familiarForm.apellido_materno.length > 0 && this.familiarForm.apellido_materno.length < 251;
-      return (this.familiarForm.apellido_materno == null) ? null : this.familiarForm.apellido_materno.length > 0 && this.familiarForm.apellido_materno.length < 251;
+        return (this.familiarForm.apellido_materno == null) ? false : this.familiarForm.apellido_materno.length > 0 && this.familiarForm.apellido_materno.length <= 50;
+      return (this.familiarForm.apellido_materno == null) ? null : this.familiarForm.apellido_materno.length > 0 && this.familiarForm.apellido_materno.length <= 50;
     },
     validar_correoP() {
+      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
       if(this.state_registro)
-        return (this.familiarForm.correo_principal == null) ? false : this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
-      return (this.familiarForm.correo_principal == null) ? null : this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
+        return (this.familiarForm.correo_principal == null) ? false : email_pattern.test(this.familiarForm.correo_principal) && this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
+      return (this.familiarForm.correo_principal == null) ? null : email_pattern.test(this.familiarForm.correo_principal) && this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
     },
     validar_celular() {
       if(this.state_registro)
-        return (this.familiarForm.celular == null) ? false : this.familiarForm.celular.length > 0 && this.familiarForm.celular.length < 251;
-      return (this.familiarForm.celular == null) ? null : this.familiarForm.celular.length > 0 && this.familiarForm.celular.length < 251;
+        return (this.familiarForm.celular == null) ? false : this.familiarForm.celular.length > 0 && this.familiarForm.celular.length <= 9;
+      return (this.familiarForm.celular == null) ? null : this.familiarForm.celular.length > 0 && this.familiarForm.celular.length <= 9;
     },
     validar_telefono() {
       if(this.state_registro)
-        return (this.familiarForm.telefono == null) ? false : this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length < 251;
-      return (this.familiarForm.telefono == null) ? null : this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length < 251;
+        return (this.familiarForm.telefono == null) ? false : this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 6;
+      return (this.familiarForm.telefono == null) ? null : this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 6;
     },
     validar_sexo() {
       if(this.state_registro)
@@ -536,8 +542,17 @@ export default {
     isNumber (event) {
       if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
     },
+    isText (event) {
+      if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
+    },
+    formatCelular(e){
+     return String(e).substring(0,9);
+    },    
+    formatTelefono(e){
+     return String(e).substring(0,6);
+    },
     formatter (value) {
-      return value.toUpperCase();
+      return String(value).substring(0,50).toUpperCase();
     },
     async loadPaises() {
       await axios

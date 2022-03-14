@@ -2,8 +2,7 @@
   <div>
     <b-card no-body>
       <b-tabs card lazy>
-
-        <b-tab title="Estudio 1">
+        <b-tab :title="info_estudio_1 ? info_estudio_1.descripcion : 'Estudio 1'">
           <tabs-estudios 
             :info_estudio="info_estudio_1"
             :persona_id="persona_id"
@@ -11,7 +10,7 @@
           </tabs-estudios>
         </b-tab>
 
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Estudio ' + (i + 1)">
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length ? titles[i] : 'Estudio ' + i">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
@@ -58,10 +57,14 @@ export default {
       tabCounter: 1,
       info_estudio_1: null,
       info_estudio_data: [],
+      titles: new Array(this.info_estudios.length),
     };
   },
   created() {
-    for (let i = 0; i < this.info_estudios.length - 1; i++) this.tabs.push(this.tabCounter++);
+    for (let i = 0; i < this.info_estudios.length - 1; i++) {
+      this.tabs.push(this.tabCounter++);
+      this.titles[i] = this.info_estudios[i].escuela_grado;
+    }
 
     if(this.info_estudios.length){
       this.info_estudio_1 = this.info_estudios[0];

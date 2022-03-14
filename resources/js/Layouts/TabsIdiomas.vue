@@ -65,6 +65,16 @@
                   class="border border-secondary rounded text-secondary m-3 p-3"
                   style="border-width: 3px !important"
                 >
+                <div class="m-0" style="text-align: right !important;">
+                  <b-button
+                    style="background-color:#311b92;"
+                    size="sm"
+                    @click="showDocument()"
+                    title="Ver documento"
+                  >
+                    <i class="fa fa-eye" style="color:white !important;"></i>
+                  </b-button>
+                </div>
                   <div class="w-8 border-r px-1">
                     <div class="container">
                       <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
@@ -282,6 +292,11 @@ export default {
         .catch(function (error) {
           console.log(error);
         });
+    },
+    showDocument() {
+      window.open(process.env.MIX_APP_URL + `api/idiomas/show/${this.info_idioma.id}`,
+          "_blanck"
+      );
     },
   },
 };

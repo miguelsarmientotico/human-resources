@@ -3,7 +3,7 @@
     <b-card no-body>
       <b-tabs card lazy>
 
-        <b-tab title="Documento Principal">
+        <b-tab :title="info_documento_principal ? info_documento_principal.descripcion : 'Documento Principal'">
           <tabs-documentos
             :info_documento="info_documento_principal"
             :persona_id="persona_id"
@@ -12,7 +12,7 @@
           ></tabs-documentos>
         </b-tab>
 
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Documento ' + i">
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Documento ' + (i + 1)">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
@@ -58,11 +58,16 @@ export default {
   data() {
     return {
       tabs: [],
+      titles: new Array(this.info_documento_secundarios.length),
       tabCounter: 1,
     };
   },
   created() {
-    for (let i = 0; i < this.info_documento_secundarios.length - 1; i++) this.tabs.push(this.tabCounter++);
+    console.log("this.info_documento_secundarios", this.info_documento_secundarios);
+    for (let i = 1; i < this.info_documento_secundarios.length; i++){
+      this.tabs.push(this.tabCounter++);
+      this.titles[i] = this.info_documento_secundarios[i].descripcion;
+    }
   },
   methods: {
     closeTab(x) {

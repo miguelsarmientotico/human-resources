@@ -16,6 +16,7 @@
                     v-model="legajoForm.nombres"
                     placeholder="Ingrese nombre"
                     autocomplete="off"
+                    @keypress="isText($event)"
                     :readonly="accion == 'Mostrar'"
                     :formatter="formatter"
                     required
@@ -33,6 +34,7 @@
                     v-model="legajoForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
                     :readonly="accion == 'Mostrar'"
+                    @keypress="isText($event)"
                     :formatter="formatter"
                     required
                     autocomplete="off"
@@ -53,6 +55,7 @@
                     :formatter="formatter"
                     placeholder="Ingrese apellido materno"
                     :readonly="accion == 'Mostrar'"
+                    @keypress="isText($event)"
                     autocomplete="off"
                     trim
                     ></b-form-input>
@@ -166,7 +169,7 @@
               <b-col>
                 <b-form-group id="input-group-13" label="Correo Institucional:" label-for="input-13"
                 :state="validar_correoI"
-                invalid-feedback="Debe ingresar el correo institucional del trabajador"  
+                invalid-feedback="Debe ingresar un correo institucional válido"  
                 >
                     <b-form-input
                     id="input-13"
@@ -182,7 +185,7 @@
               <b-col>
                 <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14"
                 :state="validar_correoP"
-                invalid-feedback="Debe ingresar el correo personal del trabajador"  
+                invalid-feedback="Debe ingresar un correo personal válido"  
                 >
                     <b-form-input
                     id="input-14"
@@ -210,6 +213,7 @@
                     autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
+                    :formatter="formatCelular"
                     required
                     trim
                     ></b-form-input>
@@ -228,6 +232,7 @@
                     autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
+                    :formatter="formatTelefono"
                     required
                     trim
                     ></b-form-input>
@@ -332,38 +337,40 @@ export default {
   computed: {
     validar_nombre() {
       if(this.state_registro)
-        return (this.legajoForm.nombres == null) ? false : this.legajoForm.nombres.length > 0 && this.legajoForm.nombres.length < 50;
-      return (this.legajoForm.nombres == null) ? null : this.legajoForm.nombres.length > 0 && this.legajoForm.nombres.length < 50;
+        return (this.legajoForm.nombres == null) ? false : this.legajoForm.nombres.length > 0 && this.legajoForm.nombres.length <= 50;
+      return (this.legajoForm.nombres == null) ? null : this.legajoForm.nombres.length > 0 && this.legajoForm.nombres.length <= 50;
     },
     validar_apellidoP() {
       if(this.state_registro)
-        return (this.legajoForm.apellido_paterno == null) ? false : this.legajoForm.apellido_paterno.length > 0 && this.legajoForm.apellido_paterno.length < 50;
-      return (this.legajoForm.apellido_paterno == null) ? null : this.legajoForm.apellido_paterno.length > 0 && this.legajoForm.apellido_paterno.length < 50;      
+        return (this.legajoForm.apellido_paterno == null) ? false : this.legajoForm.apellido_paterno.length > 0 && this.legajoForm.apellido_paterno.length <= 50;
+      return (this.legajoForm.apellido_paterno == null) ? null : this.legajoForm.apellido_paterno.length > 0 && this.legajoForm.apellido_paterno.length <= 50;      
     },
     validar_apellidoM() {
       if(this.state_registro)
-        return (this.legajoForm.apellido_materno == null) ? false : this.legajoForm.apellido_materno.length > 0 && this.legajoForm.apellido_materno.length < 50;
-      return (this.legajoForm.apellido_materno == null) ? null : this.legajoForm.apellido_materno.length > 0 && this.legajoForm.apellido_materno.length < 50;
+        return (this.legajoForm.apellido_materno == null) ? false : this.legajoForm.apellido_materno.length > 0 && this.legajoForm.apellido_materno.length <= 50;
+      return (this.legajoForm.apellido_materno == null) ? null : this.legajoForm.apellido_materno.length > 0 && this.legajoForm.apellido_materno.length <= 50;
     },
     validar_correoI() {
+      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(unsa.edu.pe)$/;
       if(this.state_registro)
-        return (this.legajoForm.correo_institucional == null) ? false : this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length < 50;
-      return (this.legajoForm.correo_institucional == null) ? null : this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length < 50;
+        return (this.legajoForm.correo_institucional == null) ? null : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
+      return (this.legajoForm.correo_institucional == null) ? null : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
     },
     validar_correoP() {
+      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
       if(this.state_registro)
-        return (this.legajoForm.correo_principal == null) ? false : this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length < 50;
-      return (this.legajoForm.correo_principal == null) ? null : this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length < 50;
+        return (this.legajoForm.correo_principal == null) ? null : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
+      return (this.legajoForm.correo_principal == null) ? null : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
     },
     validar_celular() {
       if(this.state_registro)
-        return (this.legajoForm.celular == null) ? false : this.legajoForm.celular.length > 0 && this.legajoForm.celular.length < 50;
-      return (this.legajoForm.celular == null) ? null : this.legajoForm.celular.length > 0 && this.legajoForm.celular.length < 50;
+        return (this.legajoForm.celular == null) ? false : this.legajoForm.celular.length > 0 && this.legajoForm.celular.length <= 9;
+      return (this.legajoForm.celular == null) ? null : this.legajoForm.celular.length > 0 && this.legajoForm.celular.length <= 9;
     },
     validar_telefono() {
       if(this.state_registro)
-        return (this.legajoForm.telefono == null) ? false : this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length < 50;
-      return (this.legajoForm.telefono == null) ? null : this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length < 50;
+        return (this.legajoForm.telefono == null) ? false : this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length <= 6;
+      return (this.legajoForm.telefono == null) ? null : this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length <= 6;
     },
     validar_sexo() {
       return (this.state_registro && this.legajoForm.sexo == null) ?  false : true;
@@ -401,9 +408,19 @@ export default {
     isNumber (event) {
       if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();
     },
-    formatter (value) {
-      return value.toUpperCase();
+    isText (event) {
+      if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
     },
+    formatCelular(e){
+     return String(e).substring(0,9);
+    },    
+    formatTelefono(e){
+     return String(e).substring(0,6);
+    },
+    formatter (value) {
+      return String(value).substring(0,50).toUpperCase();
+    },
+    
     async loadPaises() {
       await axios
         .get(`api/ubigeos/paises`)

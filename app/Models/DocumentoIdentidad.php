@@ -28,4 +28,9 @@ class DocumentoIdentidad extends Model
     public function tipo_documento(){
         return $this->belongsTo(TipoDocumento::class, 'tipo_documento_id', 'id');
     }
+
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
+    }
 }
