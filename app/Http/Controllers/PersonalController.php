@@ -27,9 +27,18 @@ class PersonalController extends Controller
         if(!$request->has('page')){
             return Inertia::render('Escalafon/ListarLegajo');
         }
+
         $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%')
+            ->leftJoin('documento_identidades', function ($join) {
+                $join->on('documento_identidades.persona_id', 'personas.id')
+                ->where('documento_identidades.es_principal', true);
+            })
+            ->select(\DB::raw("CONCAT(personas.apellido_paterno, ' ', personas.apellido_materno,'/ ',personas.nombres) as nombre"),
+             'documento_identidades.numero_documento as numero_documento',
+             'personas.correo_institucional', 'personas.id', \DB::raw("CONCAT(personas.celular,'/ ',personas.telefono) as telefonos"),)
             ->whereNotNull('path')
             ->orderBy('id', 'ASC');
+
         $sortby = $request->sortby;
         if ($sortby && !empty($sortby)) {                        
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';

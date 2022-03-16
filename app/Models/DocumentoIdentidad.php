@@ -33,4 +33,8 @@ class DocumentoIdentidad extends Model
     {
         return $this->belongsTo(DocumentoLegajo::class);
     }
+
+    public function persona(){
+        return $this->belongsTo(Persona::class, 'persona_id', 'id');
+    }
 }

@@ -157,14 +157,13 @@
           </b-col>
         </b-row>
 
-        <b-row>
-          <b-card-body class="text-center tw-justify-items-center" v-if="info_documento.documento_legajo_id != null &&
-                        info_documento != null">
+        <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
+          <b-card-body class="text-center tw-justify-items-center">
             <div
                 class="border border-secondary rounded text-secondary p-3"
                 style="border-width: 3px !important"
               >
-              <div 
+              <div v-if="has_file"
                class="m-0" style="text-align: right !important;">
                 <b-button
                   style="background-color:#311b92;"
@@ -262,12 +261,12 @@ export default {
         file_doc: null,
       },
       tipo: null,
+      has_file: false,
       state_registro: false,
     };
   },
 
   created() {
-    console.log("El archivo pdf:", this.info_documento.documento_legajo_id);
     if (!this.info_documento || !this.info_documento.id) {
       this.accion = "Crear";
     } else {
@@ -284,6 +283,7 @@ export default {
         es_principal: this.principal,
         tipo_documento_legajo_id: 1,
       };
+      this.has_file = this.info_documento.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
     }
     this.tipo = this.principal ? "Principal" : "Adicional";

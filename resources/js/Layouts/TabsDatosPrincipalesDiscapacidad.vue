@@ -10,11 +10,11 @@
           </tabs-discapacidades>
         </b-tab>
 
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length ? titles[i] : 'Discapacidad ' + i">
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Discapacidad ' + (i + 1)">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="info_discapacidades.length <= 1"
+                v-if="i >= info_discapacidades.length && tabs.length <= i"
                 size="sm"
                 variant="danger"
                 @click="closeTab(i)"
@@ -61,7 +61,7 @@ export default {
     };
   },
   created() {
-    for (let i = 0; i < this.info_discapacidades.length - 1; i++){
+    for (let i = 1; i < this.info_discapacidades.length; i++){
       this.tabs.push(this.tabCounter++);
       this.titles[i] = this.info_discapacidades[i].descripcion;
     }

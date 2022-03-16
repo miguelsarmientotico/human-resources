@@ -59,13 +59,14 @@
                 </b-form-group>
             </b-col>
           </b-row>
-          <b-row>
+          <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
             <b-card-body class="text-center tw-justify-items-center">
               <div
                   class="border border-secondary rounded text-secondary m-3 p-3"
                   style="border-width: 3px !important"
                 >
-                <div class="m-0" style="text-align: right !important;">
+                <div v-if="has_file"
+                  class="m-0" style="text-align: right !important;">
                   <b-button
                     style="background-color:#311b92;"
                     size="sm"
@@ -163,9 +164,11 @@ export default {
       ],
       tipo: null,
       state_registro: false,
+      has_file: false,
     };
   },
   created() {
+    console.log("this.info_idioma", this.info_idioma);
     if(!this.info_idioma || !this.info_idioma.id){
       this.accion = "Crear";
     } else {
@@ -177,7 +180,7 @@ export default {
         persona_id: this.persona_id,
         es_principal: this.principal,
       }
-      console.log("el idioma:", this. idiomaForm);
+      this.has_file = this.info_idioma.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
     }
     this.tipo = this.principal ? "Principal" : "Adicional";

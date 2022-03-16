@@ -24,13 +24,14 @@
             </b-form-group>
             </b-col>
           </b-row>
-          <b-row>
+          <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
             <b-card-body class="text-center tw-justify-items-center">
               <div
                   class="border border-secondary rounded text-secondary m-3 p-3"
                   style="border-width: 3px !important"
                 >
-                <div class="m-0" style="text-align: right !important;">
+                <div v-if="has_file" 
+                  class="m-0" style="text-align: right !important;">
                   <b-button
                     style="background-color:#311b92;"
                     size="sm"
@@ -118,6 +119,7 @@ export default {
         file_doc: null,
       },
       state_registro:false,
+      has_file: false,
     };
   },
   created() {
@@ -131,6 +133,7 @@ export default {
         persona_id: this.persona_id,
       };
       this.accion = "Mostrar";
+      this.has_file = this.info_discapacidad.documento_legajo_id ? true : false;
     }
     this.buscarTipoDiscapacidad();
   },

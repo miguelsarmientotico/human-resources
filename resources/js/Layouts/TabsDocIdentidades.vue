@@ -16,7 +16,7 @@
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="info_documento_secundarios.length <= i"
+                v-if="i >= info_documento_secundarios.length && tabs.length <= i"
                 size="sm"
                 variant="danger"
                 @click="closeTab(i)"
@@ -44,7 +44,6 @@
 
 <script>
 import TabsDocumentos from "./TabsDocumentos";
-
 export default {
   name: "tabs-doc-identidades",
   components: {
@@ -63,7 +62,6 @@ export default {
     };
   },
   created() {
-    console.log("this.info_documento_secundarios", this.info_documento_secundarios);
     for (let i = 1; i < this.info_documento_secundarios.length; i++){
       this.tabs.push(this.tabCounter++);
       this.titles[i] = this.info_documento_secundarios[i].descripcion;

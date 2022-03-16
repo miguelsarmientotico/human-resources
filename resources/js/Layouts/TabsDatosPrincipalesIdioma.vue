@@ -10,11 +10,11 @@
             @child-tabIndex="changeTabIndex">
           </tabs-idiomas>
         </b-tab>
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length ? titles[i] : 'Idioma ' + i">
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Idioma ' + (i + 1)">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="info_idioma_secundarios.length <= i"
+                v-if="i >= info_idioma_secundarios.length && tabs.length <= i"
                 size="sm"
                 variant="danger"
                 @click="closeTab(i)"
@@ -61,7 +61,7 @@ export default {
     };
   },
   created() {
-    for (let i = 0; i < this.info_idioma_secundarios.length - 1; i++){
+    for (let i = 1; i < this.info_idioma_secundarios.length; i++){
       this.tabs.push(this.tabCounter++);
       this.titles[i] = this.info_idioma_secundarios[i].descripcion;
     }
