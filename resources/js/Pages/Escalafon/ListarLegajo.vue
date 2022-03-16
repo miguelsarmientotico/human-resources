@@ -170,6 +170,12 @@ export default {
     return {
       fields: [
         {
+          key: "id",
+          label: "N°",
+          sortable: true,
+          class: "text-center",
+        },
+        {
           key: "nombre",
           label: "Apellidos y Nombres",
           sortable: true,
@@ -177,7 +183,7 @@ export default {
         },
          {
           key: "numero_documento",
-          label: "Documento Principal",
+          label: "# Documento Principal",
           sortable: true,
           class: "text-center",
         },

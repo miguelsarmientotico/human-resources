@@ -7,13 +7,14 @@
           <b-col>
             <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19"
             :state="validar_tipoD"
+            class="label"
             invalid-feedback="Debe seleccionar el tipo de documento"
             >
                 <b-form-select 
                   v-model="documentoForm.tipo_documento_id" 
                   :options="tipo_documentos"
                   :disabled="accion == 'Mostrar'"
-                  class="mt-0"
+                  class="mt-0 input"
                   trim
                   >
                   <template v-slot:first>
@@ -25,10 +26,12 @@
           <b-col>
             <b-form-group   id="input-group-8" label="Número Documento:" label-for="input-8"
             :state="validar_numD"
+            class="label"
             invalid-feedback="Debe ingresar el numero de documento"
             >
                 <b-form-input
                 id="input-8"
+                class="input"
                 v-model="documentoForm.numero_documento"
                 placeholder="Ingrese número de documento"
                 autocomplete="off"
@@ -41,6 +44,7 @@
           <b-col>
             <b-form-group label-size="sm" id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"
             :state="validar_fechaV"
+            class="label"
             invalid-feedback="Indique la fecha de vencimiento"
             >
               <b-form-datepicker
@@ -49,7 +53,7 @@
                 :disabled="accion == 'Mostrar'"
                 placeholder="Seleccione fecha"
                 :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                class="mb-2"
+                class="input"
                 trim
                 >
                 </b-form-datepicker>
@@ -60,10 +64,12 @@
           <b-col v-if="documentoForm.tipo_documento_id == '5'">
             <b-form-group id="input-group-8" label="Categoría Licencia:" label-for="input-8"
               :state="validar_categoria"
+              class="label"
               invalid-feedback="Debe ingresar la categoría"
             >
                 <b-form-input
                 id="input-8"
+                class="input"
                 v-model="documentoForm.categoria_licencia"
                 placeholder="Ingrese categoría de licencia"
                 autocomplete="off"
@@ -85,19 +91,22 @@
           <b-col v-if="documentoForm.tipo_documento_id == '4'">
             <b-form-group id="input-group-11" label="Realizó Servicio Militar:" label-for="input-11"
               :state="validar_servicio"
+              class="label"
               invalid-feedback="Debe indicar si realizo servicio militar"
               >
                     <b-form-radio
                       v-model="documentoForm.servicio_militar"
                       :disabled="accion == 'Mostrar'"
                       :value="true"
-                      >Si
+                      style="color: black;"
+                      ><span style="font-weight: 100 !important">Si</span>
                     </b-form-radio>
                     <b-form-radio
                       v-model="documentoForm.servicio_militar"
                       :disabled="accion == 'Mostrar'"
                       :value="false"
-                      >No
+                      style="color: black;"
+                      ><span style="font-weight: 100 !important">No</span>
                     </b-form-radio>
                     <div v-if="$page.props.errors.servicio_militar" class="text-danger">
                     {{ $page.props.errors.servicio_militar }}
@@ -107,12 +116,14 @@
           <b-col v-if="documentoForm.servicio_militar && documentoForm.tipo_documento_id == '4'">
             <b-form-group id="input-group-8" label="Arma Militar:" label-for="input-8"
               :state="validar_arma"
+              class="label"
               invalid-feedback="Debe ingresar el arma militar"
               >
                 <b-form-input
                 id="input-8"
                 v-model="documentoForm.arma_militar"
                 placeholder="Ingrese arma a la que pertenece."
+                class="input"
                 autocomplete="off"
                 :formatter="formatter"
                 :readonly="accion == 'Mostrar'"
@@ -128,11 +139,13 @@
           <b-col v-if="documentoForm.servicio_militar && documentoForm.tipo_documento_id == '4'">
             <b-form-group id="input-group-8" label="Clase Militar:" label-for="input-8"
               :state="validar_clase"
+              class="label"
               invalid-feedback="Debe ingresar la clase militar"
             >
                 <b-form-input
                 id="input-8"
                 v-model="documentoForm.clase_militar"
+                class="input"
                 placeholder="Ingrese clase a la que pertenece."
                 autocomplete="off"
                 :formatter="formatter"
@@ -143,6 +156,7 @@
           <b-col v-if="documentoForm.servicio_militar && documentoForm.tipo_documento_id == '4'">
             <b-form-group id="input-group-8" label="Grado Militar:" label-for="input-8"
               :state="validar_grado"
+              class="label"
               invalid-feedback="Debe ingresar el grado militar"
             >
                 <b-form-input
@@ -150,6 +164,7 @@
                 v-model="documentoForm.grado_militar"
                 placeholder="Ingrese Grado militar a la que pertenece"
                 autocomplete="off"
+                class="input mt-0"
                 :formatter="formatter"
                 :readonly="accion == 'Mostrar'"
                 ></b-form-input>
@@ -378,6 +393,7 @@ export default {
         .then((response) => {
           if(response.data.status){
             this.documento_id = response.data.documento_id;
+            if(this.files.file_doc != null) this.has_file = true;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -403,6 +419,7 @@ export default {
       axios
         .post(route("escalafon.actualizar_documento", id_documento), formData, config)
         .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
@@ -448,10 +465,20 @@ export default {
         });
     },
     showDocument() {
-      window.open(process.env.MIX_APP_URL + `api/documentos/show/${this.info_documento.id}`,
+      let id_documento =  this.documento_id == null ? this.info_documento.id : this.documento_id;
+      window.open(process.env.MIX_APP_URL + `api/documentos/show/${id_documento}`,
           "_blanck"
       );
     },
   },
 };
 </script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #64001D;
+  }
+  .input{
+    border: #AA9BB7 solid 1px;
+  }
+</style>

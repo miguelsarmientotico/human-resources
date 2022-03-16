@@ -300,6 +300,7 @@ export default {
         .then((response) => {
           if(response.data.status){
             this.estudio_id = response.data.estudio_id;
+            if(this.files.file_doc != null) this.has_file = true;
             this.accion = "Mostrar";  
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -308,7 +309,6 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
-      // this.accion = this.accion === "Desactivar" ? "Habilitar" : "Desactivar";
     },
     actualizar() {
       let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
@@ -326,6 +326,7 @@ export default {
       axios
         .post(route("escalafon.actualizar_estudio", id_estudio), formData, config)
         .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
@@ -380,7 +381,8 @@ export default {
         });
     },
     showDocument() {
-      window.open(process.env.MIX_APP_URL + `api/estudios/show/${this.info_estudio.id}`,
+      let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
+      window.open(process.env.MIX_APP_URL + `api/estudios/show/${id_estudio}`,
           "_blanck"
       );
     },

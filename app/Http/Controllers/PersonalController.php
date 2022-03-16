@@ -35,7 +35,7 @@ class PersonalController extends Controller
             })
             ->select(\DB::raw("CONCAT(personas.apellido_paterno, ' ', personas.apellido_materno,'/ ',personas.nombres) as nombre"),
              'documento_identidades.numero_documento as numero_documento',
-             'personas.correo_institucional', 'personas.id', \DB::raw("CONCAT(personas.celular,'/ ',personas.telefono) as telefonos"),)
+             'personas.correo_institucional', 'personas.id', \DB::raw("CONCAT(personas.celular,' / ',personas.telefono) as telefonos"),)
             ->whereNotNull('path')
             ->orderBy('id', 'ASC');
 
@@ -314,9 +314,6 @@ class PersonalController extends Controller
                 $file->move(\Storage::path($persona->path), $name);
 
                 $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
-                $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                $archivo_anterior->estado = false;
-                $archivo_anterior->update();
 
                 $archivo = new Archivo();
                 $archivo->path = $persona->path .'/'. $name;
@@ -328,8 +325,19 @@ class PersonalController extends Controller
                 $archivo->user_id = auth()->user()->id;
                 $archivo->save();
 
-                $documento_legajo->archivo_id = $archivo->id;
-                $documento_legajo->update();
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
             }
 
             $documento_identidad->tipo_documento_id = $form->tipo_documento_id;
@@ -547,10 +555,7 @@ class PersonalController extends Controller
                 $file->move(\Storage::path($persona->path), $name);
 
                 $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
-                $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                $archivo_anterior->estado = false;
-                $archivo_anterior->update();
-
+                
                 $archivo= new Archivo();
                 $archivo->path = $persona->path .'/'. $name;
                 $archivo->nombre = $name;
@@ -560,9 +565,20 @@ class PersonalController extends Controller
                 $archivo->uploaded_at = now();
                 $archivo->user_id = auth()->user()->id;
                 $archivo->save();
-    
-                $documento_legajo->archivo_id = $archivo->id;
-                $documento_legajo->update();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+        
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
             }
 
             $registro_idioma->idioma_id = $form->idioma_id;
@@ -668,10 +684,7 @@ class PersonalController extends Controller
                 $file->move(\Storage::path($persona->path), $name);
 
                 $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
-                $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                $archivo_anterior->estado = false;
-                $archivo_anterior->update();
-
+                
                 $archivo= new Archivo();
                 $archivo->path = $persona->path .'/'. $name;
                 $archivo->nombre = $name;
@@ -681,9 +694,20 @@ class PersonalController extends Controller
                 $archivo->uploaded_at = now();
                 $archivo->user_id = auth()->user()->id;
                 $archivo->save();
-    
-                $documento_legajo->archivo_id = $archivo->id;
-                $documento_legajo->update();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
             }
 
             $registro_discapacidad->tipo_discapacidad_id = $form->tipo_discapacidad_id;
@@ -792,10 +816,7 @@ class PersonalController extends Controller
                 $file->move(\Storage::path($persona->path), $name);
 
                 $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
-                $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                $archivo_anterior->estado = false;
-                $archivo_anterior->update();
-
+                
                 $archivo= new Archivo();
                 $archivo->path = $persona->path .'/'. $name;
                 $archivo->nombre = $name;
@@ -805,9 +826,20 @@ class PersonalController extends Controller
                 $archivo->uploaded_at = now();
                 $archivo->user_id = auth()->user()->id;
                 $archivo->save();
-    
-                $documento_legajo->archivo_id = $archivo->id;
-                $documento_legajo->update();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
             }
 
             $registro_estudio->grado_id = $form->grado_id;

@@ -152,7 +152,7 @@ export default {
               path: route("escalafon.roles.index"),
             },
           ],
-          icon: "uil-home-alt",
+          icon: "uil-user-square",
         },
         {
           name: "escalafon",
@@ -187,7 +187,7 @@ export default {
               path: "#",
             },
           ],
-          icon: "uil-home-alt",
+          icon: "uil-books",
         },
         {
           name: "configuración",
@@ -246,7 +246,7 @@ export default {
               path: route("escalafon.ubigeos.index"),
             },
           ],
-          icon: "uil-home-alt",
+          icon: "uil-cog",
 
         },
         {
@@ -323,7 +323,7 @@ export default {
               path: "#",
             },
           ],
-          icon: "uil-home-alt",
+          icon: "uil-phone-alt",
 
         },
         // {

@@ -175,6 +175,7 @@ export default {
         .then((response) => {
           if(response.data.status){
             this.discapacidad_id = response.data.discapacidad_id;
+            if(this.files.file_doc != null) this.has_file = true;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -200,6 +201,7 @@ export default {
       axios
         .post(route("escalafon.actualizar_discapacidad", id_discapacidad), formData, config)
         .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
@@ -239,7 +241,8 @@ export default {
         });
     },
     showDocument() {
-      window.open(process.env.MIX_APP_URL + `api/discapacidades/show/${this.info_discapacidad.id}`,
+      let id_discapacidad =  this.discapacidad_id == null ? this.info_discapacidad.id : this.discapacidad_id;
+      window.open(process.env.MIX_APP_URL + `api/discapacidades/show/${id_discapacidad}`,
           "_blanck"
       );
     },

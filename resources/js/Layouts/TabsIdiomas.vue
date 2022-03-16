@@ -231,6 +231,7 @@ export default {
         .then((response) => {
           if(response.data.status){
             this.idioma_id = response.data.idioma_id;
+            if(this.files.file_doc != null) this.has_file = true;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -256,6 +257,7 @@ export default {
       axios
         .post(route("escalafon.actualizar_idioma", id_idioma), formData, config)
         .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
@@ -297,7 +299,8 @@ export default {
         });
     },
     showDocument() {
-      window.open(process.env.MIX_APP_URL + `api/idiomas/show/${this.info_idioma.id}`,
+      let id_idioma =  this.idioma_id == null ? this.info_idioma.id : this.idioma_id;
+      window.open(process.env.MIX_APP_URL + `api/idiomas/show/${id_idioma}`,
           "_blanck"
       );
     },
