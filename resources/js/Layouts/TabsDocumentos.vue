@@ -1,8 +1,14 @@
 <template>
   <div>
     <b-container>
-      <b-card>
-        <h5 style="color: #64001D;">Datos del Documento de Identidad {{ tipo }}</h5>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        :header="`Datos del Documento de Identidad ${tipo}`"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+        <!-- <h5 style="color: #64001D;">Datos del Documento de Identidad {{ tipo }}</h5> -->
         <b-row>
           <b-col>
             <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19"
@@ -223,18 +229,18 @@
         </b-row>
         <b-row>
           <b-col class="text-center">
-            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-            <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
+            <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+            <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
             >
               Registrar
             </b-button>
-            <b-button
+            <b-button squared
               v-if="accion == 'Mostrar'"
               @click="accion = 'Editar'"
               variant="warning"
               >Editar</b-button
             >
-            <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
+            <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
               Actualizar
             </b-button>
           </b-col>
@@ -476,9 +482,11 @@ export default {
 <style scoped>
 /* estilo label */
   .label {
-    color: #64001D;
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
   }
   .input{
-    border: #AA9BB7 solid 1px;
+    border: #74788D solid 1px;
   }
 </style>

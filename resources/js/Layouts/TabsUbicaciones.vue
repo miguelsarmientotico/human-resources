@@ -1,11 +1,19 @@
 <template>
   <div>
     <b-container >
-      <b-card>
-        <h5 style="color: #64001D;">Dirección de nacimiento:</h5>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Dirección de nacimiento"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+        <!-- <h5 style="color: #64001D;">Dirección de nacimiento:</h5> -->
             <b-row>
               <b-col>
-                <b-form-group id="input-group-21" label="País:" label-for="input-21">
+                <b-form-group id="input-group-21" label="País:" label-for="input-21"
+                style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
+                >
                   <v-select
                     v-model="form.paisN"
                     :options="optionPais"
@@ -14,7 +22,9 @@
                     :reduce="(pais) => pais.value"
                     placeholder="Búsqueda por nombre de país"
                     :disabled="accion == 'Mostrar'"
-                    class="mt-0"
+                    class="mt-0 input"
+                    size="lg"
+                    style="border-radius:8px;"
                     trim
                   />
                 </b-form-group>
@@ -22,12 +32,13 @@
               <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
                 :state="validar_departamentoN"
+                class="label"
                 invalid-feedback="Indique departamento">
                     <b-form-select 
                       v-model="form.departamentoN" 
                       :options="optionDepartamentoN"
                       :disabled="accion == 'Mostrar'" 
-                      class="mt-0"
+                      class="input mt-0"
                       trim
                       >
                       <template v-slot:first>
@@ -39,12 +50,13 @@
               <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
                  :state="validar_provinciaN"
+                class="label"
                 invalid-feedback="Indique provincia">
                     <b-form-select 
                       v-model="form.provinciaN" 
                       :options="optionProvinciaN"
                       :disabled="accion == 'Mostrar'" 
-                      class="mt-0"
+                      class="input mt-0"
                       trim
                       >
                       <template v-slot:first>
@@ -58,12 +70,13 @@
               <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
                  :state="validar_distritoN"
-                invalid-feedback="Indique distrito">
+                 class="label"
+                 invalid-feedback="Indique distrito">
                     <b-form-select 
                       v-model="form_nacimiento.ubigeo_id" 
                       :options="optionDistritoN"
                       :disabled="accion == 'Mostrar'" 
-                      class="mt-0"
+                      class="input mt-0"
                       trim
                       >
                       <template v-slot:first>
@@ -75,6 +88,7 @@
               <b-col>
                 <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
                   :state="validar_direccionN"
+                  class="label"                                  
                   invalid-feedback="Indique dirección">
                     <b-form-input
                     id="input-25"
@@ -83,6 +97,7 @@
                     autocomplete="off"
                     :formatter="formatter"
                     :readonly="accion == 'Mostrar'"
+                    class="input"
                     trim
                     ></b-form-input>
                 </b-form-group>
@@ -90,6 +105,7 @@
               <b-col>
                 <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
                   :state="validar_referenciaN"
+                  class="label"                                  
                   invalid-feedback="Indique referencia">
                     <b-form-input
                     id="input-26"
@@ -98,6 +114,7 @@
                     autocomplete="off"
                     :formatter="formatter"
                     :readonly="accion == 'Mostrar'" 
+                    class="input"
                     trim
                     ></b-form-input>
                 </b-form-group>
@@ -106,11 +123,19 @@
     </b-card>
     </b-container>
     <b-container fluid>
-      <b-card>
-      <h5 style="color: #64001D;">Dirección del domicilio actual:</h5>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Dirección del domicilio actual"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+      <!-- <h5 style="color: #64001D;">Dirección del domicilio actual:</h5> -->
       <b-row>
         <b-col>
-          <b-form-group id="input-group-21" label="País:" label-for="input-21">
+          <b-form-group id="input-group-21" label="País:" label-for="input-21"
+          style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
+          >
             <v-select
               v-model="form.paisDA"
               :options="optionPais"
@@ -119,7 +144,8 @@
               :reduce="(pais) => pais.value"
               placeholder="Búsqueda por nombre de país"
               :disabled="accion == 'Mostrar'"
-              class="mt-0"
+              class="mt-0 input"
+              style="border-radius:8px;"
               trim
             />
           </b-form-group>
@@ -127,12 +153,13 @@
         <b-col v-if="form.paisDA == 'PERU'">
           <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
             :state="validar_departamentoDA"
+            class="label"
             invalid-feedback="Indique departamento">
               <b-form-select 
                 v-model="form.departamentoDA" 
                 :options="optionDepartamentoDA"
                 :disabled="accion == 'Mostrar'" 
-                class="mt-0"
+                class="input mt-0"
                 trim
                 >
                 <template v-slot:first>
@@ -144,12 +171,13 @@
         <b-col v-if="form.paisDA == 'PERU'">
           <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
             :state="validar_provinciaDA"
+            class="label"
             invalid-feedback="Indique provincia">
               <b-form-select 
                 v-model="form.provinciaDA" 
                 :options="optionProvinciaDA"
                 :disabled="accion == 'Mostrar'" 
-                class="mt-0"
+                class="input mt-0"
                 trim
                 >
                 <template v-slot:first>
@@ -163,12 +191,13 @@
         <b-col v-if="form.paisDA == 'PERU'">
           <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
             :state="validar_distritoDA"
+            class="label"
             invalid-feedback="Indique distrito">
               <b-form-select 
                 v-model="form_direccion.ubigeo_id" 
                 :options="optionDistritoDA"
                 :disabled="accion == 'Mostrar'" 
-                class="mt-0"
+                class="input mt-0"
                 trim
                 >
                 <template v-slot:first>
@@ -180,6 +209,7 @@
         <b-col>
           <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
             :state="validar_direccionDA"
+            class="label"
             invalid-feedback="Indique dirección">
               <b-form-input
               id="input-25"
@@ -188,6 +218,7 @@
               :formatter="formatter"
               :readonly="accion == 'Mostrar'" 
               autocomplete="off"
+              class="input"
               trim
               ></b-form-input>
           </b-form-group>
@@ -195,6 +226,7 @@
         <b-col>
           <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
             :state="validar_referenciaDA"
+            class="label"
             invalid-feedback="Indique referencia">
               <b-form-input
               id="input-26"
@@ -203,6 +235,7 @@
               autocomplete="off"
               :formatter="formatter"
               :readonly="accion == 'Mostrar'"
+              class="input"
               trim
               ></b-form-input>
           </b-form-group>
@@ -211,11 +244,19 @@
       </b-card>
     </b-container>
     <b-container fluid>
-      <b-card>
-      <h5 style="color: #64001D;">Dirección que registra en su DNI:</h5>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Dirección que registra en su DNI"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+      <!-- <h5 style="color: #64001D;">Dirección que registra en su DNI:</h5> -->
       <b-row>
         <b-col>
-          <b-form-group id="input-group-21" label="País:" label-for="input-21">
+          <b-form-group id="input-group-21" label="País:" label-for="input-21"
+          style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
+          >
             <v-select
               v-model="form.paisDNI"
               :options="optionPais"
@@ -224,7 +265,8 @@
               :reduce="(pais) => pais.value"
               placeholder="Búsqueda por nombre de país"
               :disabled="accion == 'Mostrar'"
-              class="mt-0"
+              class="mt-0 input"
+              style="border-radius:8px;"
               trim
             />
           </b-form-group>
@@ -232,12 +274,13 @@
         <b-col v-if="form.paisDNI == 'PERU'">
           <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
             :state="validar_departamentoDNI"
+            class="label"
             invalid-feedback="Indique departamento">
               <b-form-select 
                 v-model="form.departamentoDNI" 
                 :options="optionDepartamentoDNI"
                 :disabled="accion == 'Mostrar'" 
-                class="mt-0"
+                class="mt-0 input"
                 trim
                 >
                 <template v-slot:first>
@@ -249,12 +292,13 @@
         <b-col v-if="form.paisDNI == 'PERU'">
           <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
             :state="validar_provinciaDNI"
+            class="label"
             invalid-feedback="Indique provincia">
               <b-form-select 
                 v-model="form.provinciaDNI" 
                 :options="optionProvinciaDNI"
                 :disabled="accion == 'Mostrar'" 
-                class="mt-0"
+                class="mt-0 input"
                 trim
                 >
                 <template v-slot:first>
@@ -268,12 +312,13 @@
         <b-col v-if="form.paisDNI == 'PERU'">
           <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
             :state="validar_distritoDNI"
+            class="label"
             invalid-feedback="Indique distrito">
               <b-form-select 
                 v-model="form_dni.ubigeo_id" 
                 :options="optionDistritoDNI"
                 :disabled="accion == 'Mostrar'" 
-                class="mt-0"
+                class="mt-0 input"
                 trim
                 >
                 <template v-slot:first>
@@ -285,6 +330,7 @@
         <b-col>
           <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
             :state="validar_direccionDNI"
+            class="label"
             invalid-feedback="Indique dirección">
               <b-form-input
               id="input-25"
@@ -292,6 +338,7 @@
               placeholder="Ingrese dirección"
               :readonly="accion == 'Mostrar'" 
               :formatter="formatter"
+              class="input"
               autocomplete="off"
               trim
               ></b-form-input>
@@ -300,11 +347,13 @@
         <b-col>
           <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
             :state="validar_referenciaDNI"
+            class="label"
             invalid-feedback="Indique referencia">
               <b-form-input
               id="input-26"
               v-model="form_dni.referencia"
               placeholder="Ingrese referencia"
+              class="input"
               :readonly="accion == 'Mostrar'" 
               autocomplete="off"
               trim
@@ -319,18 +368,18 @@
       <!-- <b-card> -->
         <b-row>
           <b-col class="text-center">
-            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-            <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
+            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+            <b-button v-if="accion == 'Crear'" @click="validar()" variant="success" squared
             >
               Registrar
             </b-button>
-            <b-button
+            <b-button squared
               v-if="accion == 'Mostrar'"
               @click="accion = 'Editar'"
               variant="warning"
               >Editar</b-button
             >
-            <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
+            <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared>
               Actualizar
             </b-button>
           </b-col>
@@ -801,3 +850,14 @@ export default {
   },
 };
 </script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
+  }
+</style>

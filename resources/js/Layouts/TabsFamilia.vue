@@ -1,16 +1,25 @@
 <template>
   <div>
     <b-alert show variant="secondary">
-    <b-card>
-        <h5 style="color: #64001D;">Datos personales del {{ tipo }}</h5>
+    <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Información del Familiar"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+    >
+        <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+         variant="secondary">Datos Personales del {{ tipo }}</h5>
             <b-row>
               <b-col>
                 <b-form-group id="input-group-7" label="Nombres:" label-for="input-7"
                 :state="validar_nombre"
+                class="label"
                 invalid-feedback="Debe ingresar el nombre"
                 >
                     <b-form-input
                     id="input-7"
+                    class="input"
                     v-model="familiarForm.nombres"
                     placeholder="Ingrese nombre"
                     autocomplete="off"
@@ -24,10 +33,12 @@
               <b-col>
                 <b-form-group id="input-group-8" label="Apellido Paterno:" label-for="input-8"
                 :state="validar_apellidoP"
-                  invalid-feedback="Debe ingresar el apellido paterno"                
+                class="label"
+                invalid-feedback="Debe ingresar el apellido paterno"                
                 >
                     <b-form-input
                     id="input-8"
+                    class="input"
                     v-model="familiarForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
                     :readonly="accion == 'Mostrar'"
@@ -43,12 +54,14 @@
               <b-col>
                 <b-form-group id="input-group-9" label="Apellido Materno:" label-for="input-9"
                 :state="validar_apellidoM"
+                class="label"
                 invalid-feedback="Debe ingresar el apellido materno"        
                 >
                     <b-form-input
                     id="input-9"
                     v-model="familiarForm.apellido_materno"
                     :formatter="formatter"
+                    class="input"
                     placeholder="Ingrese apellido materno"
                     :readonly="accion == 'Mostrar'"
                     @keypress="isText($event)"
@@ -60,6 +73,7 @@
               <b-col>
                 <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10"
                 :state="validar_nacionalidad"
+                style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
                 invalid-feedback="Debe seleccionar el pais"        
                 >
                   <v-select 
@@ -67,10 +81,11 @@
                   :options="optionPais"
                   label="text"
                   value="value"
+                  style="border-radius:8px;"
                   :reduce="(pais) => pais.value"
                   placeholder="Búsqueda por nombre de país"
                   :disabled="accion == 'Mostrar'"
-                  class="mt-0"
+                  class="mt-0 input"
                   trim
                 />
                 </b-form-group>
@@ -80,6 +95,7 @@
               <b-col>
                 <b-form-group id="input-group-11" label="Sexo:" label-for="input-11"
                 :state="validar_sexo"
+                class="label"
                 invalid-feedback="Debe seleccionar el sexo"        
                 >
                     <b-form-radio
@@ -87,26 +103,34 @@
                       :disabled="accion == 'Mostrar'"
                       value="M"
                       trim
-                      >Masculino
+                      style="color: #3b3342;"
+                      ><span style="font-weight: 100 !important;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      ">Masculino</span>
                     </b-form-radio>
                     <b-form-radio
                       v-model="familiarForm.sexo"
                       :disabled="accion == 'Mostrar'"
                       value="F"
+                      style="color: #3b3342;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      "
                       trim
-                      >Femenino
+                      ><span style="font-weight: 100 !important">Femenino</span>
                     </b-form-radio>
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group id="input-group-14" label="Fecha nacimiento:" label-for="input-2"
                 :state="validar_fechaN"
+                class="label"
                 invalid-feedback="Debe seleccionar la fecha de nacimiento">
                   <b-form-datepicker
                     id="example-datepicker"
                     v-model="familiarForm.fecha_nacimiento"
                     :disabled="accion == 'Mostrar'"
                     locale="es-ES"
+                    class="input"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     trim
@@ -122,13 +146,14 @@
               <b-col>
                 <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17"
                   :state="validar_EstadoC"
+                  class="label"
                   invalid-feedback="Debe seleccionar el estado civil"  
                 >
                     <b-form-select 
                       v-model="familiarForm.estado_civil" 
                       :disabled="accion == 'Mostrar'"
                       :options="optionEstadoCivil"
-                      class="mt-0"
+                      class="input mt-0"
                       trim
                       >
                       <template v-slot:first>
@@ -141,6 +166,7 @@
               <b-col>
                 <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14"
                 :state="validar_correoP"
+                class="label"
                 invalid-feedback="Debe ingresar un correo personal válido"  
                 >
                     <b-form-input
@@ -150,6 +176,7 @@
                     placeholder="Ingrese correo personal"
                     autocomplete="off"
                     trim
+                    class="input"
                     ></b-form-input>
                 </b-form-group>
               </b-col>
@@ -159,6 +186,7 @@
               <b-col>
                 <b-form-group id="input-group-16" label="Celular:" label-for="input-16"
                 :state="validar_celular"
+                class="label"
                 invalid-feedback="Debe ingresar el número celular"  
                 >
                     <b-form-input
@@ -171,12 +199,14 @@
                     @keypress="isNumber($event)"
                     :formatter="formatCelular"
                     trim
+                    class="input"
                     ></b-form-input>
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group id="input-group-15" label="Teléfono:" label-for="input-15"
                 :state="validar_telefono"
+                class="label"
                 invalid-feedback="Debe ingresar el número teléfono"  
                 >
                     <b-form-input
@@ -185,6 +215,7 @@
                     placeholder="Ingrese numero de telefóno"
                     :readonly="accion == 'Mostrar'"
                     autocomplete="off"
+                    class="input"
                     type="text"
                     @keypress="isNumber($event)"
                     :formatter="formatTelefono"
@@ -196,9 +227,9 @@
                 </b-form-group>                
               </b-col>
             </b-row>
-            <br>
-
-            <h5 style="color: #64001D;">Dirección de nacimiento del familiar:</h5>
+            <hr>
+            <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 1.75rem;"
+         variant="secondary">Dirección de Nacimiento del {{ tipo }}</h5>
             <b-row>
               <b-col>
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
@@ -210,7 +241,8 @@
                     :reduce="(pais) => pais.value"
                     placeholder="Búsqueda por nombre de país"
                     :disabled="accion == 'Mostrar'"
-                    class="mt-0"
+                    class="mt-0 input"
+                    style="border-radius:8px;"
                     trim
                   />
                 </b-form-group>
@@ -218,12 +250,13 @@
               <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
                 :state="validar_departamentoN"
+                class="label"
                 invalid-feedback="Indique departamento">
                     <b-form-select 
                       v-model="form.departamentoN" 
                       :options="optionDepartamentoN"
                       :disabled="accion == 'Mostrar'"
-                      class="mt-0"
+                      class="input mt-0"
                       aria-describedby="input-live-feedback"
                       trim
                       >
@@ -236,12 +269,13 @@
               <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
                 :state="validar_provinciaN"
+                class="label"
                 invalid-feedback="Indique provincia">
                     <b-form-select 
                       v-model="form.provinciaN" 
                       :options="optionProvinciaN"
                       :disabled="accion == 'Mostrar'"
-                      class="mt-0"
+                      class="input mt-0"
                       trim
                       >
                       <template v-slot:first>
@@ -255,12 +289,13 @@
               <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
                 :state="validar_distritoN"
+                 class="label"
                 invalid-feedback="Indique distrito">
                     <b-form-select 
                       v-model="form_nacimiento.ubigeo_id" 
                       :options="optionDistritoN"
                       :disabled="accion == 'Mostrar'"
-                      class="mt-0"
+                      class="input mt-0"
                       trim
                       >
                       <template v-slot:first>
@@ -271,7 +306,8 @@
               </b-col>
               <b-col>
                 <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
-                :state="validar_direccionN"              
+                :state="validar_direccionN"     
+                class="label"         
                 invalid-feedback="Indique dirección">
                     <b-form-input
                     id="input-25"
@@ -279,6 +315,7 @@
                     :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese dirección"
                     autocomplete="off"
+                    class="input"
                     :formatter="formatter"
                     trim
                     ></b-form-input>
@@ -287,10 +324,12 @@
               <b-col>
                 <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
                 :state="validar_referenciaN"
+                class="label"  
                 invalid-feedback="Indique referencia"
                 >
                     <b-form-input
                     id="input-26"
+                    class="input"
                     v-model="form_nacimiento.referencia"
                     :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese referencia"
@@ -304,18 +343,18 @@
 
             <b-row>
               <b-col class="text-center">
-                <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-                <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
+                <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+                <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
                 >
                   Registrar
                 </b-button>
-                <b-button
+                <b-button squared
                   v-if="accion == 'Mostrar'"
                   @click="accion = 'Editar'"
                   variant="warning"
                   >Editar</b-button
                 >
-                <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
+                <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared>
                   Actualizar
                 </b-button>
               </b-col>
@@ -669,3 +708,14 @@ export default {
   },
 };
 </script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
+  }
+</style>

@@ -16,7 +16,7 @@
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="info_hijos.length <= i"
+                v-if=" i >= info_hijos.length  && tabs.length <= i"
                 size="sm"
                 variant="danger"
                 @click="closeTab(i)"

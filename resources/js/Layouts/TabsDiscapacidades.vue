@@ -1,19 +1,26 @@
 <template>
   <div>
   <b-container >
-    <b-card>
-        <h5 style="color: #64001D;">Datos para crear una discapacidad.</h5>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Datos para crear una discapacidad"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+        <!-- <h5 style="color: #64001D;">Datos para crear una discapacidad.</h5> -->
           <b-row>
             <b-col>
               <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23"
               :state="validar_discapacidadT"
+              class="label"
               invalid-feedback="Debe seleccionar el tipo de discapacidad"
               >
               <b-form-select 
                   v-model="discapacidadForm.tipo_discapacidad_id" 
                   :options="tipo_discapacidades"
                   :disabled="accion == 'Mostrar'"
-                  class="mt-0"
+                  class="mt-0 input"
                   aria-describedby="input-live-feedback"
                   trim
                   >
@@ -75,18 +82,18 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
+              <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
               </b-button>
-              <b-button
+              <b-button squared
                 v-if="accion == 'Mostrar'"
                 @click="accion = 'Editar'"
                 variant="warning"
                 >Editar</b-button
               >
-              <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
+              <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
                 Actualizar
               </b-button>
             </b-col>
@@ -249,3 +256,14 @@ export default {
   },
 };
 </script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
+  }
+</style>

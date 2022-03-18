@@ -1,8 +1,14 @@
 <template>
   <div>
   <b-container >
-    <b-card>
-        <h5 style="color: #64001D;">Datos Personales del Trabajador</h5>
+    <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Datos Personales del Trabajador"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+    >
+        <!-- <h5 style="color: #64001D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;">Datos Personales del Trabajador</h5> -->
             <b-row>
               <b-col>
                 <b-form-group id="input-group-7" 
@@ -70,7 +76,7 @@
               <b-col>
                 <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10"
                 :state="validar_nacionalidad"
-                style="color: #64001D;"
+                style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
                 invalid-feedback="Debe seleccionar el pais del trabajador"        
                 >
                   <v-select
@@ -101,14 +107,18 @@
                       :disabled="accion == 'Mostrar'"
                       value="M"
                       trim
-                      style="color: black;"
-                      ><span style="font-weight: 100 !important">Masculino</span>
+                      style="color: #3b3342;"
+                      ><span style="font-weight: 100 !important;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      ">Masculino</span>
                     </b-form-radio>
                     <b-form-radio
                       v-model="legajoForm.sexo"
                       :disabled="accion == 'Mostrar'"
                       value="F"
-                      style="color: black;"
+                      style="color: #3b3342;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      "
                       trim
                       ><span style="font-weight: 100 !important">Femenino</span>
                     </b-form-radio>
@@ -265,8 +275,8 @@
             </b-row>
             <b-row class="text-center">
               <b-col>
-                <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-                <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
+                <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+                <b-button v-if="accion == 'Crear'" @click="validar()" variant="success" squared  
                 >
                   Registrar
                 </b-button>
@@ -274,9 +284,10 @@
                   v-if="accion == 'Mostrar'"
                   @click="accion = 'Editar'"
                   variant="warning"
+                  squared
                   >Editar</b-button
                 >
-                <b-button v-if="accion == 'Editar'" @click="validar()" variant="success"
+                <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared
                 >Actualizar</b-button>
               </b-col>
             </b-row>
@@ -517,9 +528,11 @@ export default {
 <style scoped>
 /* estilo label */
   .label {
-    color: #64001D;
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
   }
   .input{
-    border: #AA9BB7 solid 1px;
+    border: #74788D solid 1px;
   }
 </style>

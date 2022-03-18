@@ -1,19 +1,26 @@
 <template>
   <div>
     <b-container>
-    <b-card>
-        <h5 style="color: #64001D;">Datos del Idioma {{ tipo }}</h5>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        :header="`Datos del Idioma ${tipo}`"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+              <!-- <h5 style="color: #64001D;">Datos del Idioma {{ tipo }}</h5> -->
             <b-row>
             <b-col>
             <b-form-group id="input-group-23" label="Idioma:" label-for="input-23"
             :state="validar_idiomaT"
+            class="label"
             invalid-feedback="Debe seleccionar el idioma"
             >
                 <b-form-select 
                     v-model="idiomaForm.idioma_id" 
                     :options="tipo_idiomas"
                     :disabled="accion == 'Mostrar'"
-                    class="mt-0"
+                    class="mt-0 input"
                     trim
                     >
                     <template v-slot:first>
@@ -25,13 +32,14 @@
             <b-col>
                 <b-form-group id="input-group-23" label="Nivel Conversación:" label-for="input-23"
                   :state="validar_idiomaNC"
+                  class="label"
                   invalid-feedback="Debe seleccionar el nivel de conversacion"
                 >
                 <b-form-select 
                     v-model="idiomaForm.nivel_conversacion" 
                     :options="optionsNivelIdioma" 
                     :disabled="accion == 'Mostrar'"
-                    class="mt-0"
+                    class="mt-0 input"
                     trim
                     >
                     <template v-slot:first>
@@ -43,13 +51,14 @@
             <b-col>
                 <b-form-group id="input-group-23" label="Nivel Escritura:" label-for="input-23"
                   :state="validar_idiomaNE"
+                  class="label"
                   invalid-feedback="Debe seleccionar el nivel de escritura"               
                 >
                 <b-form-select 
                     v-model="idiomaForm.nivel_escritura" 
                     :options="optionsNivelIdioma" 
                     :disabled="accion == 'Mostrar'"
-                    class="mt-0"
+                    class="mt-0 input"
                     trim
                     >
                     <template v-slot:first>
@@ -110,18 +119,18 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
+              <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
               </b-button>
-              <b-button
+              <b-button squared
                 v-if="accion == 'Mostrar'"
                 @click="accion = 'Editar'"
                 variant="warning"
                 >Editar</b-button
               >
-              <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
+              <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
                 Actualizar
               </b-button>
             </b-col>
@@ -307,3 +316,14 @@ export default {
   },
 };
 </script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
+  }
+</style>

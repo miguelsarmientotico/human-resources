@@ -1,12 +1,19 @@
 <template>
   <div>
     <b-container>
-    <b-card>
-        <h5 style="color: #64001D;">Datos del estudio</h5>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Datos del Estudio"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+        <!-- <h5 style="color: #64001D;">Datos del estudio</h5> -->
             <b-row>
               <b-col cols="4">
                 <b-form-group label-size="sm" id="input-group-19" label="Grado Académico:" label-for="input-2"
                 :state="validar_grado"
+                class="label"
                 invalid-feedback="Debe seleccionar el grado académico"
                 >
                   <b-form-select
@@ -14,6 +21,7 @@
                     size="sm"
                     :disabled="accion == 'Mostrar'"
                     :options="grados"
+                    class="mt-0 input"
                     trim
                     >
                     <template v-slot:first>
@@ -25,12 +33,14 @@
               <b-col >
                 <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2"
                 :state="validar_descripcionG"
+                class="label"
                 invalid-feedback="Debe ingresar la descripción"
                 >
                   <b-form-input
                     id="input-2"
                     v-model="estudioForm.descripcion_grado"
                     size="sm"
+                    class="input"
                     placeholder="Ingrese descripcion del grado"
                     @keypress="isText($event)"
                     :formatter="formatter"
@@ -46,6 +56,7 @@
               <b-col>
                 <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2"
                 :state="validar_sunedu"
+                class="label"
                 invalid-feedback="Debe seleccionar SI/NO"                
                 >
                   <b-form-radio
@@ -53,25 +64,33 @@
                     :disabled="accion == 'Mostrar'"
                     :value="true"
                     trim
-                    >Si
+                    style="color: #3b3342;"
+                    ><span style="font-weight: 100 !important;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      ">Si</span>
                   </b-form-radio>
                   <b-form-radio
                     v-model="estudioForm.validado_sunedu"
                     :disabled="accion == 'Mostrar'"
                     :value="false"
                     trim
-                    >No
+                    style="color: #3b3342;"
+                    ><span style="font-weight: 100 !important;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      ">No</span>
                   </b-form-radio>
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2"
                 :state="validar_institucion"
+                class="label"
                 invalid-feedback="Debe seleccionar la institucion"  
                 >
                   <b-form-select
                     v-model="estudioForm.institucion_id"
                     size="sm"
+                    class="mt-0 input"
                     :disabled="accion == 'Mostrar'"
                     :options="optionsInstitucion"
                     trim
@@ -85,15 +104,16 @@
               <b-col>
                 <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtención:" label-for="input-2"
                 :state="validar_fechaO"
+                class="label"
                 invalid-feedback="Fije la fecha de obtencion"  
                 >
                   <b-form-datepicker
                     v-model="estudioForm.fecha_obtencion"
                     size="sm"
+                    class="mb-2 input"
                     :disabled="accion == 'Mostrar'"
                     placeholder="Seleccione fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                    class="mb-2"
                     trim
                     >
                     </b-form-datepicker>
@@ -151,18 +171,18 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="validar()" variant="success"
+              <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
               </b-button>
-              <b-button
+              <b-button squared
                 v-if="accion == 'Mostrar'"
                 @click="accion = 'Editar'"
                 variant="warning"
                 >Editar</b-button
               >
-              <b-button v-if="accion == 'Editar'" @click="validar()" variant="success">
+              <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
                 Actualizar
               </b-button>
             </b-col>
@@ -389,3 +409,14 @@ export default {
   },
 };
 </script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
+  }
+</style>
