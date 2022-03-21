@@ -53,6 +53,59 @@
               
             </b-row>
             <b-row>
+              <b-col cols="4">
+                <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtención:" label-for="input-2"
+                :state="validar_fechaO"
+                class="label"
+                invalid-feedback="Fije la fecha de obtencion"  
+                >
+                  <b-form-datepicker
+                    v-model="estudioForm.fecha_obtencion"
+                    size="sm"
+                    class="mb-2 input"
+                    :disabled="accion == 'Mostrar'"
+                    placeholder="Seleccione fecha"
+                    :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
+                    trim
+                    >
+                    </b-form-datepicker>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2"
+                :state="validar_institucion"
+                class="label"
+                invalid-feedback="Debe seleccionar la institucion"  
+                >
+                  <!-- <b-form-select
+                    v-model="estudioForm.institucion_id"
+                    size="sm"
+                    class="mt-0 input"
+                    :disabled="accion == 'Mostrar'"
+                    :options="optionsInstitucion"
+                    trim
+                    >
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione institución</option>
+                    </template>
+                  </b-form-select> -->
+                  <v-select
+                      size="lg"
+                      v-model="estudioForm.institucion_id"
+                      :options="optionsInstitucion"
+                      class="input"
+                      style="border-radius:8px;"
+                      label="text"
+                      value="value"
+                      :reduce="(institucion) => institucion.value"
+                      placeholder="Búsqueda por nombre de la institución"
+                      :disabled="accion == 'Mostrar'"
+                      trim
+                  />
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
               <b-col>
                 <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2"
                 :state="validar_sunedu"
@@ -82,42 +135,8 @@
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2"
-                :state="validar_institucion"
-                class="label"
-                invalid-feedback="Debe seleccionar la institucion"  
-                >
-                  <b-form-select
-                    v-model="estudioForm.institucion_id"
-                    size="sm"
-                    class="mt-0 input"
-                    :disabled="accion == 'Mostrar'"
-                    :options="optionsInstitucion"
-                    trim
-                    >
-                    <template v-slot:first>
-                      <option :value="null" disabled>Seleccione institución</option>
-                    </template>
-                  </b-form-select>
-                </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtención:" label-for="input-2"
-                :state="validar_fechaO"
-                class="label"
-                invalid-feedback="Fije la fecha de obtencion"  
-                >
-                  <b-form-datepicker
-                    v-model="estudioForm.fecha_obtencion"
-                    size="sm"
-                    class="mb-2 input"
-                    :disabled="accion == 'Mostrar'"
-                    placeholder="Seleccione fecha"
-                    :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                    trim
-                    >
-                    </b-form-datepicker>
-                </b-form-group>
               </b-col>
             </b-row>
           <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
@@ -127,13 +146,14 @@
                   style="border-width: 3px !important"
                 >
                 <div v-if="has_file"
-                  class="m-0" style="text-align: right !important;">
+                  class="m-0 text-light rounded container" style="text-align: center !important;">
                   <b-button
-                    style="background-color:#311b92;"
+                    style="background-color:#311b92; width: 300px;"
                     size="sm"
                     @click="showDocument()"
                     title="Ver documento"
                   >
+                    <span style="font-size:14px;">Ver Documento</span>
                     <i class="fa fa-eye" style="color:white !important;"></i>
                   </b-button>
                 </div>

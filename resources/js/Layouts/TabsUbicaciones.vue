@@ -34,57 +34,65 @@
                 :state="validar_departamentoN"
                 class="label"
                 invalid-feedback="Indique departamento">
-                    <b-form-select 
-                      v-model="form.departamentoN" 
+                    <v-select
+                      v-model="form.departamentoN"
                       :options="optionDepartamentoN"
-                      :disabled="accion == 'Mostrar'" 
-                      class="input mt-0"
+                      label="text"
+                      value="value"
+                      :reduce="(departamento) => departamento.value"
+                      placeholder="Búsqueda por nombre de departamento"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
                       trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione departamento</option>
-                      </template>
-                    </b-form-select>
-                </b-form-group>
-              </b-col>
-              <b-col v-if="form.paisN == 'PERU'">
-                <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
-                 :state="validar_provinciaN"
-                class="label"
-                invalid-feedback="Indique provincia">
-                    <b-form-select 
-                      v-model="form.provinciaN" 
-                      :options="optionProvinciaN"
-                      :disabled="accion == 'Mostrar'" 
-                      class="input mt-0"
-                      trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione provincia</option>
-                      </template>
-                    </b-form-select>
+                    />
                 </b-form-group>
               </b-col>
             </b-row>
             <b-row>
               <b-col v-if="form.paisN == 'PERU'">
+                <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
+                 :state="validar_provinciaN"
+                class="label"
+                invalid-feedback="Indique provincia">
+                    <v-select
+                      v-model="form.provinciaN"
+                      :options="optionProvinciaN"
+                      label="text"
+                      value="value"
+                      :reduce="(provincia) => provincia.value"
+                      placeholder="Búsqueda por nombre de provincia"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px; $text-field-padding: 8px 0 8px !default;"
+                      trim
+                    />
+                </b-form-group>
+              </b-col>
+              <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
                  :state="validar_distritoN"
                  class="label"
                  invalid-feedback="Indique distrito">
-                    <b-form-select 
-                      v-model="form_nacimiento.ubigeo_id" 
+                    <v-select
+                      v-model="form_nacimiento.ubigeo_id"
                       :options="optionDistritoN"
-                      :disabled="accion == 'Mostrar'" 
-                      class="input mt-0"
+                      label= "text"
+                      value="value"
+                      :reduce="(distrito) => distrito.value"
+                      placeholder="Búsqueda por nombre de distrito"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
                       trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione distrito</option>
-                      </template>
-                    </b-form-select>
+                    />
                 </b-form-group>
               </b-col>
+            </b-row>
+            <b-row>
               <b-col>
                 <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
                   :state="validar_direccionN"
@@ -155,57 +163,65 @@
             :state="validar_departamentoDA"
             class="label"
             invalid-feedback="Indique departamento">
-              <b-form-select 
-                v-model="form.departamentoDA" 
+              <v-select
+                v-model="form.departamentoDA"
                 :options="optionDepartamentoDA"
-                :disabled="accion == 'Mostrar'" 
-                class="input mt-0"
+                label="text"
+                value="value"
+                :reduce="(departamento) => departamento.value"
+                placeholder="Búsqueda por nombre de departamento"
+                :disabled="accion == 'Mostrar'"
+                class="mt-0 input"
+                size="sm"
+                style="border-radius:8px;"
                 trim
-                >
-                <template v-slot:first>
-                  <option :value="null" disabled>Seleccione departamento</option>
-                </template>
-              </b-form-select>
-          </b-form-group>
-        </b-col>
-        <b-col v-if="form.paisDA == 'PERU'">
-          <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
-            :state="validar_provinciaDA"
-            class="label"
-            invalid-feedback="Indique provincia">
-              <b-form-select 
-                v-model="form.provinciaDA" 
-                :options="optionProvinciaDA"
-                :disabled="accion == 'Mostrar'" 
-                class="input mt-0"
-                trim
-                >
-                <template v-slot:first>
-                  <option :value="null" disabled>Seleccione provincia</option>
-                </template>
-              </b-form-select>
+              />
           </b-form-group>
         </b-col>
       </b-row>
       <b-row>
         <b-col v-if="form.paisDA == 'PERU'">
+          <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
+            :state="validar_provinciaDA"
+            class="label"
+            invalid-feedback="Indique provincia">
+              <v-select
+                v-model="form.provinciaDA"
+                :options="optionProvinciaDA"
+                label="text"
+                value="value"
+                :reduce="(provincia) => provincia.value"
+                placeholder="Búsqueda por nombre de provincia"
+                :disabled="accion == 'Mostrar'"
+                class="mt-0 input"
+                size="sm"
+                style="border-radius:8px;"
+                trim
+              />
+          </b-form-group>
+        </b-col>
+        <b-col v-if="form.paisDA == 'PERU'">
           <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
             :state="validar_distritoDA"
             class="label"
             invalid-feedback="Indique distrito">
-              <b-form-select 
-                v-model="form_direccion.ubigeo_id" 
+              <v-select
+                v-model="form_direccion.ubigeo_id"
                 :options="optionDistritoDA"
-                :disabled="accion == 'Mostrar'" 
-                class="input mt-0"
+                label="text"
+                value="value"
+                :reduce="(distrito) => distrito.value"
+                placeholder="Búsqueda por nombre de distrito"
+                :disabled="accion == 'Mostrar'"
+                class="mt-0 input"
+                size="sm"
+                style="border-radius:8px;"
                 trim
-                >
-                <template v-slot:first>
-                  <option :value="null" disabled>Seleccione distrito</option>
-                </template>
-              </b-form-select>
+              />
           </b-form-group>
         </b-col>
+      </b-row>
+      <b-row>
         <b-col>
           <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
             :state="validar_direccionDA"
@@ -276,7 +292,7 @@
             :state="validar_departamentoDNI"
             class="label"
             invalid-feedback="Indique departamento">
-              <b-form-select 
+              <!-- <b-form-select 
                 v-model="form.departamentoDNI" 
                 :options="optionDepartamentoDNI"
                 :disabled="accion == 'Mostrar'" 
@@ -286,15 +302,30 @@
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione departamento</option>
                 </template>
-              </b-form-select>
+              </b-form-select> -->
+              <v-select
+                v-model="form.departamentoDNI"
+                :options="optionDepartamentoDNI"
+                label="text"
+                value="value"
+                :reduce="(departamento) => departamento.value"
+                placeholder="Búsqueda por nombre de departamento"
+                :disabled="accion == 'Mostrar'"
+                class="mt-0 input"
+                size="sm"
+                style="border-radius:8px;"
+                trim
+              />
           </b-form-group>
         </b-col>
+      </b-row>
+      <b-row>
         <b-col v-if="form.paisDNI == 'PERU'">
           <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
             :state="validar_provinciaDNI"
             class="label"
             invalid-feedback="Indique provincia">
-              <b-form-select 
+              <!-- <b-form-select 
                 v-model="form.provinciaDNI" 
                 :options="optionProvinciaDNI"
                 :disabled="accion == 'Mostrar'" 
@@ -304,17 +335,28 @@
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione provincia</option>
                 </template>
-              </b-form-select>
+              </b-form-select> -->
+              <v-select
+                v-model="form.provinciaDNI"
+                :options="optionProvinciaDNI"
+                label="text"
+                value="value"
+                :reduce="(provincia) => provincia.value"
+                placeholder="Búsqueda por nombre de provincia"
+                :disabled="accion == 'Mostrar'"
+                class="mt-0 input"
+                size="sm"
+                style="border-radius:8px;"
+                trim
+              />
           </b-form-group>
         </b-col>
-      </b-row>
-      <b-row>
         <b-col v-if="form.paisDNI == 'PERU'">
           <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
             :state="validar_distritoDNI"
             class="label"
             invalid-feedback="Indique distrito">
-              <b-form-select 
+              <!-- <b-form-select 
                 v-model="form_dni.ubigeo_id" 
                 :options="optionDistritoDNI"
                 :disabled="accion == 'Mostrar'" 
@@ -324,9 +366,24 @@
                 <template v-slot:first>
                   <option :value="null" disabled>Seleccione distrito</option>
                 </template>
-              </b-form-select>
+              </b-form-select> -->
+              <v-select
+                v-model="form_dni.ubigeo_id"
+                :options="optionDistritoDNI"
+                label="text"
+                value="value"
+                :reduce="(distrito) => distrito.value"
+                placeholder="Búsqueda por nombre de distrito"
+                :disabled="accion == 'Mostrar'"
+                class="mt-0 input"
+                size="sm"
+                style="border-radius:8px;"
+                trim
+              />
           </b-form-group>
         </b-col>
+      </b-row>
+      <b-row>
         <b-col>
           <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
             :state="validar_direccionDNI"

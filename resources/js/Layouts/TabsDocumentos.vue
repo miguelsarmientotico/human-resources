@@ -185,13 +185,14 @@
                 style="border-width: 3px !important"
               >
               <div v-if="has_file"
-               class="m-0" style="text-align: right !important;">
+               class="m-0 text-light rounded container" style="text-align: center !important;">
                 <b-button
-                  style="background-color:#311b92;"
+                  style="background-color:#311b92; width: 300px;"
                   size="sm"
                   @click="showDocument()"
                   title="Ver documento"
                 >
+                  <span style="font-size:14px;">Ver Documento</span>
                   <i class="fa fa-eye" style="color:white !important;"></i>
                 </b-button>
               </div>

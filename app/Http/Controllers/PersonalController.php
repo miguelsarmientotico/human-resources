@@ -883,6 +883,7 @@ class PersonalController extends Controller
             $familiar->telefono = $request->form_familiar["telefono"];
             $familiar->celular = $request->form_familiar["celular"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
+            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->save();
 
             $info_direccion_nacimiento = new InfoDireccion;
@@ -930,6 +931,7 @@ class PersonalController extends Controller
             $familiar->telefono = $request->form_familiar["telefono"];
             $familiar->celular = $request->form_familiar["celular"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
+            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->update();
 
             $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();

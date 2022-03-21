@@ -197,7 +197,6 @@
                     autocomplete="off"
                     type="text"
                     @keypress="isNumber($event)"
-                    :formatter="formatCelular"
                     trim
                     class="input"
                     ></b-form-input>
@@ -218,7 +217,6 @@
                     class="input"
                     type="text"
                     @keypress="isNumber($event)"
-                    :formatter="formatTelefono"
                     trim
                     ></b-form-input>
                     <div v-if="$page.props.errors.telefono" class="text-danger">
@@ -226,6 +224,28 @@
                     </div>
                 </b-form-group>                
               </b-col>
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18"
+                :state="validar_grupoS"
+                class="label"
+                invalid-feedback="Debe seleccionar el grupo sanguineo del trabajador"  
+                >
+                    <b-form-select
+                      v-model="familiarForm.grupo_sanguineo"
+                      :disabled="accion == 'Mostrar'"
+                      :options="optionGrupoSanguineo"
+                      class="input mt-0"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione grupo sanguineo</option>
+                      </template>
+                    </b-form-select>
+                </b-form-group>
+              </b-col>
+              <b-col></b-col>
             </b-row>
             <hr>
             <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 1.75rem;"
@@ -385,6 +405,7 @@ export default {
         sexo: null,
         fecha_nacimiento: null,
         correo_principal: null,
+        grupo_sanguineo: null,
         telefono: null,
         celular: null,
         estado_civil: null,
@@ -413,9 +434,24 @@ export default {
       ],
       tipo: null,
       state_registro: false,
+      optionGrupoSanguineo: [
+          { value: 'A', text: 'A' },
+          { value: 'B', text: 'B' },
+          { value: 'AB', text: 'AB' },
+          { value: 'O', text: 'O' },
+          { value: 'O-', text: 'O-' },
+          { value: 'O+', text: 'O+' },
+          { value: 'A-', text: 'A-' },
+          { value: 'A+', text: 'A+' },
+          { value: 'B-', text: 'B-' },
+          { value: 'B+', text: 'B+' },
+          { value: 'AB-', text: 'AB-' },
+          { value: 'AB+', text: 'AB+' },
+      ],
     };
   },
   created() {
+    console.log("grupo_sanguineo:", this.info_familiar);
     if(!this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
     } else {
@@ -430,6 +466,7 @@ export default {
         telefono: this.info_familiar.telefono,
         celular: this.info_familiar.celular,
         estado_civil: this.info_familiar.estado_civil,
+        grupo_sanguineo: this.info_familiar.grupo_sanguineo.trim(),
       };
       this.form_nacimiento = {
         ubigeo_id: this.info_familiar.ubigeo_id,
@@ -471,14 +508,16 @@ export default {
       return (this.familiarForm.correo_principal == null) ? null : email_pattern.test(this.familiarForm.correo_principal) && this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
     },
     validar_celular() {
+      const celular_pattern = /[0123456789]{8,}/;
       if(this.state_registro)
-        return (this.familiarForm.celular == null) ? false : this.familiarForm.celular.length > 0 && this.familiarForm.celular.length <= 9;
-      return (this.familiarForm.celular == null) ? null : this.familiarForm.celular.length > 0 && this.familiarForm.celular.length <= 9;
+        return (this.familiarForm.celular == null) ? false : celular_pattern.test(this.familiarForm.celular) && this.familiarForm.celular.length >= 8;
+      return (this.familiarForm.celular == null) ? null : celular_pattern.test(this.familiarForm.celular) && this.familiarForm.celular.length >= 8;
     },
     validar_telefono() {
+      const telefono_pattern = /[0123456789]{6,9}/;
       if(this.state_registro)
-        return (this.familiarForm.telefono == null) ? false : this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 6;
-      return (this.familiarForm.telefono == null) ? null : this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 6;
+        return (this.familiarForm.telefono == null) ? false : telefono_pattern.test(this.familiarForm.telefono) && this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 9;
+      return (this.familiarForm.telefono == null) ? null : telefono_pattern.test(this.familiarForm.telefono) && this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 9;
     },
     validar_sexo() {
       if(this.state_registro)
@@ -516,6 +555,9 @@ export default {
       if(this.state_registro)
         return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
       return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+    },
+    validar_grupoS(){
+      return (this.state_registro && this.familiarForm.grupo_sanguineo == null) ?  false : true;
     },
   },
   watch: {
@@ -561,6 +603,7 @@ export default {
         this.validar_telefono == null || this.validar_telefono == false ||
         this.validar_sexo == null || this.validar_sexo == false ||
         this.validar_nacionalidad == false ||
+        this.validar_grupoS == false || this.validar_grupoS == null ||
         this.validar_fechaN == null || this.validar_fechaN == false ||
         this.validar_EstadoC == null || this.validar_EstadoC == false)
           return;
@@ -584,12 +627,12 @@ export default {
     isText (event) {
       if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
     },
-    formatCelular(e){
-     return String(e).substring(0,9);
-    },    
-    formatTelefono(e){
-     return String(e).substring(0,6);
-    },
+    // formatCelular(e){
+    //  return String(e).substring(0,9);
+    // },    
+    // formatTelefono(e){
+    //  return String(e).substring(0,6);
+    // },
     formatter (value) {
       return String(value).substring(0,50).toUpperCase();
     },
@@ -696,6 +739,7 @@ export default {
       this.familiarForm.telefono = null;
       this.familiarForm.celular = null;
       this.familiarForm.estado_civil = null;
+      this.familiarForm.grupo_sanguineo = null;
 
       this.form_nacimiento.ubigeo_id = null;
       this.form_nacimiento.direccion = null;
