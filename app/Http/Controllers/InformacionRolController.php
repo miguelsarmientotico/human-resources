@@ -15,10 +15,10 @@ class InformacionRolController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/InformacionRoles/Listar');
+      return Inertia::render('Escalafon/InformacionRoles/ListarEspecifico');
     }
 
-    $query = InformacionRol::where('codigo', 'like', '%' . $request->filter . '%')
+    $query = InformacionRol::where('rol_informacion_documento_legajo_id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -52,7 +52,13 @@ class InformacionRolController extends Controller
   public function create()
   {
     $informacion_rol = null;
-    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrar', compact('informacion_rol'));
+    $cargo_laborales = CargoLaboral::select('id', 'nombre' )
+      ->orderBy('nombre', 'ASC')
+      ->get();
+    $tipo_categorias = TipoCategoria::select('id', 'descripcion')
+      ->orderBy('descripcion', 'ASC')
+      ->get();
+    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrar', compact('informacion_rol', 'cargo_laborales', 'tipo_categorias'));
   }
 
   public function store(Request $request)
@@ -60,29 +66,19 @@ class InformacionRolController extends Controller
     $input = $request->validate([
       'codigo' => 'required',
       'estado' => 'required',
-      'cargo' => 'required',
-      'vinculo_laboral' => 'required',
       'horas_semanales' => 'required',
       'cargo_laboral_id' => 'required',
       'tipo_categoria_id' => 'required',
-      'categoria' => 'required',
-      'estudio_id' => 'required',
       'observacion' => 'required',
-      'historial_id' => 'required',
     ]);
-
     $informacion_rol = new InformacionRol;
     $informacion_rol->codigo = $request->codigo;
     $informacion_rol->estado = $request->estado;
-    $informacion_rol->cargo = $request->cargo;
-    $informacion_rol->vinculo_laboral = $request->vinculo_laboral;
     $informacion_rol->horas_semanales = $request->horas_semanales;
     $informacion_rol->cargo_laboral_id = $request->cargo_laboral_id;
     $informacion_rol->tipo_categoria_id = $request->tipo_categoria_id;
-    $informacion_rol->categoria = $request->categoria;
-    $informacion_rol->estudio_id = $request->estudio_id;
     $informacion_rol->observacion = $request->observacion;
-    $informacion_rol->historial_id = $request->historial_id;
+    $informacion_rol->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
     if ($informacion_rol->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -98,28 +94,20 @@ class InformacionRolController extends Controller
     $input = $request->validate([
       'codigo' => 'required',
       'estado' => 'required',
-      'cargo' => 'required',
-      'vinculo_laboral' => 'required',
       'horas_semanales' => 'required',
       'cargo_laboral_id' => 'required',
       'tipo_categoria_id' => 'required',
-      'categoria' => 'required',
-      'estudio_id' => 'required',
       'observacion' => 'required',
-      'historial_id' => 'required',
+      'rol_informacion_documento_legajo_id' => 'required',
     ]);
 
     $informacion_rol->codigo = $request->codigo;
     $informacion_rol->estado = $request->estado;
-    $informacion_rol->cargo = $request->cargo;
-    $informacion_rol->vinculo_laboral = $request->vinculo_laboral;
     $informacion_rol->horas_semanales = $request->horas_semanales;
     $informacion_rol->cargo_laboral_id = $request->cargo_laboral_id;
     $informacion_rol->tipo_categoria_id = $request->tipo_categoria_id;
-    $informacion_rol->categoria = $request->categoria;
-    $informacion_rol->estudio_id = $request->estudio_id;
     $informacion_rol->observacion = $request->observacion;
-    $informacion_rol->historial_id = $request->historial_id;
+    $informacion_rol->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
     if ($informacion_rol->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
@@ -153,5 +141,22 @@ class InformacionRolController extends Controller
     }        
 
     return redirect()->back()->with($result);
+  }
+
+  public function informacionrolridl(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
+    //dd($rol_informacion_documento_legajo);
+    $informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', 'like', '%' . $rol_informacion_documento_legajo->id . '%')
+      ->orderBy('id', 'ASC');
+    return Inertia::render('Escalafon/InformacionRoles/ListarEspecifico', compact('rol_informacion_documento_legajo', 'informacion_roles'));
+  }
+  
+  public function informacionrolridlcreate(Persona $persona){
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role'));
+  }
+  
+  public function informacionrolridlshow(Persona $persona, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'rol_informacion_documento_legajo'));
   }
 }

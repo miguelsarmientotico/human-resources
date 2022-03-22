@@ -22,6 +22,8 @@ use App\Http\Controllers\TipoDiscapacidadController;
 use App\Http\Controllers\GradoController;
 use App\Http\Controllers\InstitucionController;
 use App\Http\Controllers\UbigeoController;
+use App\Http\Controllers\PersonalController;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -65,4 +67,20 @@ Route::name('inst_tipos.')->prefix('inst_tipos')->group(function () {
 
 Route::name('ubig_tipos.')->prefix('ubig_tipos')->group(function () {
     Route::get('/tipo-ubigeos', [UbigeoController::class, 'buscarUbigTipo']);
+});
+
+Route::name('documentos.')->prefix('documentos')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verDocumento_DocumentoIdentidad'])->name('show');
+});
+
+Route::name('idiomas.')->prefix('idiomas')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Idioma'])->name('show');
+});
+
+Route::name('discapacidades.')->prefix('discapacidades')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Discapacidad'])->name('show');
+});
+
+Route::name('estudios.')->prefix('estudios')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Estudio'])->name('show');
 });

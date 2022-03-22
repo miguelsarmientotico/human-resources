@@ -1,39 +1,55 @@
 <template>
   <div>
   <b-container >
-    <b-card>
-        <h5 style="color: #64001D;">Datos para crear una discapacidad.</h5>
-            <b-row>
-                <b-col>
-                <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23"
-                :state="validar_discapacidadT"
-                invalid-feedback="Debe seleccionar el tipo de discapacidad"
-                >
-                <b-form-select 
-                    v-model="discapacidadForm.tipo_discapacidad_id" 
-                    :options="tipo_discapacidades"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
-                    class="mt-0"
-                    aria-describedby="input-live-feedback"
-                    trim
-                    >
-                    <template v-slot:first>
-                      <option :value="null" disabled>Seleccione discapacidad</option>
-                    </template>
-                </b-form-select>
-                </b-form-group>
-                </b-col>
-                <b-col>
-                </b-col>
-                <b-col>
-                </b-col>
-            </b-row>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Datos para crear una discapacidad"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+        <!-- <h5 style="color: #64001D;">Datos para crear una discapacidad.</h5> -->
           <b-row>
+            <b-col>
+              <b-form-group id="input-group-23" label="Discapacidad:" label-for="input-23"
+              :state="validar_discapacidadT"
+              class="label"
+              invalid-feedback="Debe seleccionar el tipo de discapacidad"
+              >
+              <b-form-select 
+                  v-model="discapacidadForm.tipo_discapacidad_id" 
+                  :options="tipo_discapacidades"
+                  :disabled="accion == 'Mostrar'"
+                  class="mt-0 input"
+                  aria-describedby="input-live-feedback"
+                  trim
+                  >
+                  <template v-slot:first>
+                    <option :value="null" disabled>Seleccione discapacidad</option>
+                  </template>
+              </b-form-select>
+            </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
             <b-card-body class="text-center tw-justify-items-center">
               <div
                   class="border border-secondary rounded text-secondary m-3 p-3"
                   style="border-width: 3px !important"
                 >
+                <div v-if="has_file" 
+                 class="m-0 text-light rounded container" style="text-align: center !important;"
+                 >
+                  <b-button
+                    style="background-color:#311b92; width: 300px;"
+                    size="sm"
+                    @click="showDocument()"
+                    title="Ver documento"
+                  >
+                    <span style="font-size:14px;">Ver Documento</span>
+                    <i class="fa fa-eye" style="color:white !important;"></i>
+                  </b-button>
+                </div>
                   <div class="w-8 border-r px-1">
                     <div class="container">
                       <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
@@ -57,7 +73,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
-                              :disabled="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
+                              :disabled="accion == 'Mostrar'"
                             />
                           </label>
                         </div>
@@ -68,18 +84,18 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
+              <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
               </b-button>
-              <b-button
-                v-if="accion == 'Mostrar' || accion == 'Mostrar_discapacidad'"
+              <b-button squared
+                v-if="accion == 'Mostrar'"
                 @click="accion = 'Editar'"
                 variant="warning"
                 >Editar</b-button
               >
-              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+              <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
                 Actualizar
               </b-button>
             </b-col>
@@ -95,9 +111,11 @@ export default {
   name: "tabs-discapacidades",
   props: {
      persona_id: Number,
+     info_discapacidad: Object,
   },
   data() {
     return {
+      discapacidad_id: null,
       accion: "",
       tipo_discapacidades: [],
       discapacidadForm:{
@@ -109,38 +127,40 @@ export default {
         status_doc: null,
         file_doc: null,
       },
-      tabs: [],
-      tabCounter: 1,
       state_registro:false,
+      has_file: false,
     };
   },
   created() {
-    this.buscarIdioTipo();
-    this.accion = "Crear";
+    if(!this.info_discapacidad || !this.info_discapacidad.id){
+      this.accion = "Crear";
+    }
+    else{
+      this.discapacidadForm = {
+        tipo_discapacidad_id: this.info_discapacidad.tipo_discapacidad_id,
+        tipo_documento_legajo_id: 3,
+        persona_id: this.persona_id,
+      };
+      this.accion = "Mostrar";
+      this.has_file = this.info_discapacidad.documento_legajo_id ? true : false;
+    }
+    this.buscarTipoDiscapacidad();
   },
   computed: {
-    // validar_state(){
-    //   if(
-    //     this.validar_discapacidadT == null || this.validar_discapacidadT == false 
-    //     ){
-    //     return true;
-    //   }
-    //   else{
-    //     return false;
-    //   }
-    // },
     validar_discapacidadT() {
-      // if(this.discapacidadForm.tipo_discapacidad_id == null) return null;
-      // if(this.discapacidadForm.tipo_discapacidad_id != null) return this.discapacidadForm.tipo_discapacidad_id > 0 ? true : false;
       return (this.state_registro && this.discapacidadForm.tipo_discapacidad_id == null) ?  false : true;
     },
   },
   methods: {
-    validar_state(){
+    validar(){
       this.state_registro = true;   
       if(this.validar_discapacidadT == false)
         return;
-      this.registrar();       
+      
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
     },
     verNombreArchivo(event) {
       this.$forceUpdate();
@@ -148,7 +168,6 @@ export default {
       this.files.status_doc =  true;
     },
     registrar(){
-       var self = this;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -162,12 +181,41 @@ export default {
 
       axios
         .post("escalafon/registrar-discapacidad", formData, config)
-        .then(function (response) {
-          self.accion = "Mostrar_discapacidad";
-          self.show_mensaje(response.data.mensaje, response.data.status);
+        .then((response) => {
+          if(response.data.status){
+            this.discapacidad_id = response.data.discapacidad_id;
+            if(this.files.file_doc != null) this.has_file = true;
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
-          self.$forceUpdate();
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
+    actualizar() {
+      let id_discapacidad =  this.discapacidad_id == null ? this.info_discapacidad.id : this.discapacidad_id;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.discapacidadForm);
+      formData.append("discapacidadForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_discapacidad", id_discapacidad), formData, config)
+        .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
           console.log("Error: " + error);
         });
     },
@@ -185,14 +233,12 @@ export default {
         variant: status ? "success" : "danger",
       });
     },
-    actualizar() {
-    },
     limpiar() {
       this.discapacidadForm.tipo_discapacidad_id = null;
       this.files.status_doc = null;
       this.files.file_doc = null;
     },
-    async buscarIdioTipo() {
+    async buscarTipoDiscapacidad() {
       let me = this;
       await axios
         .get(`api/disc_tipos/tipo-discapacidades`)
@@ -203,6 +249,23 @@ export default {
           console.log(error);
         });
     },
+    showDocument() {
+      let id_discapacidad =  this.discapacidad_id == null ? this.info_discapacidad.id : this.discapacidad_id;
+      window.open(process.env.MIX_APP_URL + `api/discapacidades/show/${id_discapacidad}`,
+          "_blanck"
+      );
+    },
   },
 };
 </script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
+  }
+</style>

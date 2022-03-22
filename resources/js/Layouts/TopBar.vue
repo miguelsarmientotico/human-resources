@@ -1,6 +1,6 @@
 <template>
   <header id="page-topbar">
-    <div class="navbar-header">
+    <div class="navbar-header" style="background-color:#AA9BB7;">
       <div class="d-flex">
         <div class="navbar-brand-box" style="background-color:white;">
           <a href="#" class="mt-3 d-block auth-logo">
@@ -86,7 +86,7 @@
               :alt="$page.props.user.name"
             />
             <span class="d-none d-xl-inline-block ml-1 font-weight-medium font-size-15">{{
-              $page.props.user.name
+              $page.props.user.name.toUpperCase()
             }}</span>
             <i class="uil-angle-down d-none d-xl-inline-block font-size-15"></i>
           </button>

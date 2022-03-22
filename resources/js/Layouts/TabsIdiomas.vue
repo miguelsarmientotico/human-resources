@@ -1,19 +1,26 @@
 <template>
   <div>
     <b-container>
-    <b-card>
-        <h5 style="color: #64001D;">Datos para crear un nuevo idioma.</h5>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        :header="`Datos del Idioma ${tipo}`"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+              <!-- <h5 style="color: #64001D;">Datos del Idioma {{ tipo }}</h5> -->
             <b-row>
             <b-col>
             <b-form-group id="input-group-23" label="Idioma:" label-for="input-23"
             :state="validar_idiomaT"
+            class="label"
             invalid-feedback="Debe seleccionar el idioma"
             >
                 <b-form-select 
                     v-model="idiomaForm.idioma_id" 
                     :options="tipo_idiomas"
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
-                    class="mt-0"
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0 input"
                     trim
                     >
                     <template v-slot:first>
@@ -25,13 +32,14 @@
             <b-col>
                 <b-form-group id="input-group-23" label="Nivel Conversación:" label-for="input-23"
                   :state="validar_idiomaNC"
+                  class="label"
                   invalid-feedback="Debe seleccionar el nivel de conversacion"
                 >
                 <b-form-select 
                     v-model="idiomaForm.nivel_conversacion" 
                     :options="optionsNivelIdioma" 
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
-                    class="mt-0"
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0 input"
                     trim
                     >
                     <template v-slot:first>
@@ -43,13 +51,14 @@
             <b-col>
                 <b-form-group id="input-group-23" label="Nivel Escritura:" label-for="input-23"
                   :state="validar_idiomaNE"
+                  class="label"
                   invalid-feedback="Debe seleccionar el nivel de escritura"               
                 >
                 <b-form-select 
                     v-model="idiomaForm.nivel_escritura" 
                     :options="optionsNivelIdioma" 
-                    :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
-                    class="mt-0"
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0 input"
                     trim
                     >
                     <template v-slot:first>
@@ -59,12 +68,24 @@
                 </b-form-group>
             </b-col>
           </b-row>
-          <b-row>
+          <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
             <b-card-body class="text-center tw-justify-items-center">
               <div
                   class="border border-secondary rounded text-secondary m-3 p-3"
                   style="border-width: 3px !important"
                 >
+                <div v-if="has_file"
+                  class="m-0 text-light rounded container" style="text-align: center !important;">
+                  <b-button
+                    style="background-color:#311b92; width: 300px;"
+                    size="sm"
+                    @click="showDocument()"
+                    title="Ver documento"
+                  >
+                    <span style="font-size:14px;">Ver Documento</span>
+                    <i class="fa fa-eye" style="color:white !important;"></i>
+                  </b-button>
+                </div>
                   <div class="w-8 border-r px-1">
                     <div class="container">
                       <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
@@ -88,7 +109,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
-                              :disabled="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
+                              :disabled="accion == 'Mostrar'"
                             />
                           </label>
                         </div>
@@ -99,18 +120,18 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-              <b-button v-if="accion == 'Crear'" @click="validar_state()" variant="success"
+              <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
               </b-button>
-              <b-button
-                v-if="accion == 'Mostrar' || accion == 'Mostrar_idioma'"
+              <b-button squared
+                v-if="accion == 'Mostrar'"
                 @click="accion = 'Editar'"
                 variant="warning"
                 >Editar</b-button
               >
-              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+              <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
                 Actualizar
               </b-button>
             </b-col>
@@ -127,21 +148,21 @@ export default {
   props: {
      persona_id: Number,
      principal: Boolean,
+     info_idioma: Object,
   },
   data() {
     return {
+      idioma_id: null,
       accion: "",
       tipo_idiomas: [],
       idiomaForm:{
           idioma_id: null,
           nivel_conversacion: null,
           nivel_escritura: null,
-
           tipo_documento_legajo_id: 2,
           persona_id: this.persona_id,
           es_principal: this.principal,
       },
-
       files: {
         status_doc: null,
         file_doc: null,
@@ -151,59 +172,52 @@ export default {
         { value: '2', text: 'INTERMEDIO' },
         { value: '3', text: 'AVANZADO' },
       ],
+      tipo: null,
       state_registro: false,
+      has_file: false,
     };
   },
   created() {
+    console.log("this.info_idioma", this.info_idioma);
+    if(!this.info_idioma || !this.info_idioma.id){
+      this.accion = "Crear";
+    } else {
+      this.idiomaForm = {
+        idioma_id: this.info_idioma.idioma_id,
+        nivel_conversacion: this.info_idioma.nivel_conversacion,
+        nivel_escritura: this.info_idioma.nivel_escritura,
+        tipo_documento_legajo_id: 2,
+        persona_id: this.persona_id,
+        es_principal: this.principal,
+      }
+      this.has_file = this.info_idioma.documento_legajo_id ? true : false;
+      this.accion = "Mostrar";
+    }
+    this.tipo = this.principal ? "Principal" : "Adicional";
     this.buscarIdioTipo();
-    this.accion = "Crear";
   },
   computed: {
-    // validar_state(){
-    //   if(
-    //     this.validar_idiomaT == null || this.validar_idiomaT == false ||
-    //     this.validar_idiomaNC == null || this.validar_idiomaNC == false ||
-    //     this.validar_idiomaNE == null || this.validar_idiomaNE == false 
-    //     ){
-    //     return true;
-    //   }
-    //   else{
-    //     return false;
-    //   }
-    // },
     validar_idiomaT() {
-      // if(this.idiomaForm.idioma_id == null) return null;
-      // if(this.idiomaForm.idioma_id != null) return this.idiomaForm.idioma_id > 0 ? true : false;
       return (this.state_registro && this.idiomaForm.idioma_id == null) ?  false : true;
     },
     validar_idiomaNC() {
-      // if(this.idiomaForm.nivel_conversacion == null) return null;
-      // if(this.idiomaForm.nivel_conversacion != null) return this.idiomaForm.nivel_conversacion > 0 ? true : false;
-      if(this.state_registro)
-        return (this.idiomaForm.nivel_conversacion == null) ? false : this.idiomaForm.nivel_conversacion.length > 0 && this.idiomaForm.nivel_conversacion.length < 251;
-      return (this.idiomaForm.nivel_conversacion == null) ? null : this.idiomaForm.nivel_conversacion.length > 0 && this.idiomaForm.nivel_conversacion.length < 251;
+      return (this.state_registro && this.idiomaForm.nivel_conversacion == null) ?  false : true;
     },
     validar_idiomaNE() {
-      // if(this.idiomaForm.nivel_escritura == null) return null;
-      // if(this.idiomaForm.nivel_escritura != null) return this.idiomaForm.nivel_escritura > 0 ? true : false;
-      if(this.state_registro)
-        return (this.idiomaForm.nivel_escritura == null) ? false : this.idiomaForm.nivel_escritura.length > 0 && this.idiomaForm.nivel_escritura.length < 251;
-      return (this.idiomaForm.nivel_escritura == null) ? null : this.idiomaForm.nivel_escritura.length > 0 && this.idiomaForm.nivel_escritura.length < 251;
-
+      return (this.state_registro && this.idiomaForm.nivel_escritura == null) ?  false : true;
     },
   },
   methods: {
-    validar_state(){
+    validar(){
       this.state_registro = true;
-      if(this.validar_idiomaT == false)
+
+      if(this.validar_idiomaT == false || this.validar_idiomaNC == false || this.validar_idiomaNE == false)
         return;
-      if(
-        // this.validar_idiomaT == null || this.validar_idiomaT == false ||
-        this.validar_idiomaNC == null || this.validar_idiomaNC == false ||
-        this.validar_idiomaNE == null || this.validar_idiomaNE == false 
-        )
-        return;
-      this.registrar();
+      
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
     },
     verNombreArchivo(event) {
       this.$forceUpdate();
@@ -211,7 +225,6 @@ export default {
       this.files.status_doc =  true;
     },
     registrar(){
-       var self = this;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -225,12 +238,41 @@ export default {
 
       axios
         .post("escalafon/registrar-idioma", formData, config)
-        .then(function (response) {
-          self.accion = "Mostrar_idioma";
-          self.show_mensaje(response.data.mensaje, response.data.status);
+        .then((response) => {
+          if(response.data.status){
+            this.idioma_id = response.data.idioma_id;
+            if(this.files.file_doc != null) this.has_file = true;
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
-          self.$forceUpdate();
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
+    actualizar() {
+      let id_idioma =  this.idioma_id == null ? this.info_idioma.id : this.idioma_id;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.idiomaForm);
+      formData.append("idiomaForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_idioma", id_idioma), formData, config)
+        .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
           console.log("Error: " + error);
         });
     },
@@ -247,8 +289,6 @@ export default {
         solid: true,
         variant: status ? "success" : "danger",
       });
-    },
-    actualizar() {
     },
     limpiar() {
       this.idiomaForm.idioma_id = null;
@@ -268,6 +308,23 @@ export default {
           console.log(error);
         });
     },
+    showDocument() {
+      let id_idioma =  this.idioma_id == null ? this.info_idioma.id : this.idioma_id;
+      window.open(process.env.MIX_APP_URL + `api/idiomas/show/${id_idioma}`,
+          "_blanck"
+      );
+    },
   },
 };
 </script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
+  }
+</style>

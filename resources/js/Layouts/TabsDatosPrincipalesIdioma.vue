@@ -2,27 +2,29 @@
   <div>
     <b-card no-body>
       <b-tabs card lazy>
-        <b-tab title="Idioma Principal y/o Nativo">
+        <b-tab :title="info_idioma_principal ? info_idioma_principal.descripcion : 'Idioma Principal'">
           <tabs-idiomas 
-            :principal="true" 
+            :info_idioma="info_idioma_principal"
             :persona_id="persona_id"
+            :principal="true" 
             @child-tabIndex="changeTabIndex">
           </tabs-idiomas>
         </b-tab>
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Idioma ' + i">
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Idioma ' + (i + 1)">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="i == (tabs.length + idioma.length)"
+                v-if="i >= info_idioma_secundarios.length && tabs.length <= i"
                 size="sm"
                 variant="danger"
-                @click="closeTab(i - idioma.length)"
+                @click="closeTab(i)"
               >Cerrar pestaña</b-button>
             </div>
           </div>
           <tabs-idiomas 
-            :principal="false" 
+            :info_idioma="info_idioma_secundarios[i]"
             :persona_id="persona_id"
+            :principal="false" 
             @child-tabIndex="changeTabIndex"
           ></tabs-idiomas>
         </b-tab>
@@ -43,21 +45,26 @@ import TabsIdiomas from "./TabsIdiomas";
 
 export default {
   name: "tabs-datos-principales-idioma",
-  props: {
-     persona_id: Number,
-  },
   components: {
     TabsIdiomas,
+  },
+  props: {
+     persona_id: Number,
+     info_idioma_principal: Object,
+     info_idioma_secundarios: Array,
   },
   data() {
     return {
       tabs: [],
+      titles: new Array(this.info_idioma_secundarios.length),
       tabCounter: 1,
-      idioma: [],
     };
   },
   created() {
-    
+    for (let i = 1; i < this.info_idioma_secundarios.length; i++){
+      this.tabs.push(this.tabCounter++);
+      this.titles[i] = this.info_idioma_secundarios[i].descripcion;
+    }
   },
   methods: {
     closeTab(x) {

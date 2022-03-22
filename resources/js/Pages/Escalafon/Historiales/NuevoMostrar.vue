@@ -61,6 +61,14 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
+          <b-form-file
+            v-model="file1"
+            :state="Boolean(file1)"
+            placeholder="Choose a file or drop it here..."
+            drop-placeholder="Drop file here..."
+          ></b-form-file>
+          <div class="my-3">
+          </div>
           <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
             Registrar
           </b-button>
@@ -83,7 +91,6 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
-
 export default {
   name: "escalafon.historiales.show",
   props: ["historiale","tipo_periodos"],
@@ -98,11 +105,12 @@ export default {
     //console.log(responseTipoInstituciones);
     //console.log(responseUbigeos);
     return {
+      file1: null,
+      file2: null,
       accion: "",
       institucionForm: {
         tipo_periodo_id: null,
       },
-
       // ejemplo para los selects
       selected: null,
       options: [
@@ -121,7 +129,6 @@ export default {
         fecha_inicio: this.historiale.fecha_inicio,
         fecha_fin: this.historiale.fecha_fin,
       };
-
       this.accion = "Mostrar";
     }
   },
@@ -141,15 +148,12 @@ export default {
 };
 </script>
 <style scoped>
-
   ::v-deep .nav-pills .mytab .nav-link:not(.active) {
     background-color: #F6F6F6 !important;
   }
-
   ::v-deep .nav-pills .mytab .nav-link {
     background-color: #64001D !important;
   }
-
   .tab-content > .tab-pane {
     border: 1px solid;
     border-left: 0px none;

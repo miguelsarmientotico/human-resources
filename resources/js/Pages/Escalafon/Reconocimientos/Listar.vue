@@ -4,7 +4,7 @@
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
           class="float-right btn btn-success"
-          :href="route('escalafon.reconocimientos.create')"
+          :href="route('escalafon.historiales.create')"
         >
           Nuevo
         </inertia-link>
@@ -12,7 +12,7 @@
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
           {{ $page.props.successMessage }}</b-alert
-        >
+      >
         <b-alert show variant="danger" v-if="$page.props.errorMessage">
           {{ $page.props.errorMessage }}
         </b-alert>
@@ -79,14 +79,14 @@
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
           <template v-slot:cell(condicion)="row">
-              <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
-              <b-badge v-else variant="secondary">Inactivo</b-badge>
+            <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+            <b-badge v-else variant="secondary">Inactivo</b-badge>
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.reconocimientos.show', row.item.id)"
+              :href="route('escalafon.historiales.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
@@ -109,7 +109,7 @@
               <b-icon icon="check"></b-icon>
             </b-button>
           </template>
-         </b-table>
+        </b-table>
         <b-row>
           <b-col offset-md="8" md="4" class="my-1">
             <b-pagination
@@ -131,6 +131,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.legajo.index",
+  props: ['tipo_periodos', 'informacion_role'],
   components: {
     AdminLayout,
   },
@@ -144,20 +145,26 @@ export default {
           class: "text-center",
         },
         {
-          key: "tipo_reconocimiento_id",
-          label: "Tipo de Reconocimiento",
+          key: "tipo_periodo_id",
+          label: "Tipo Periodo",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "tiempo_efectivo_unsa",
-          label: "Tiempo Efectivo",
+          key: "fecha_inicio",
+          label: "Fecha de Inicio",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "fecha",
-          label: "Fecha",
+          key: "fecha_fin",
+          label: "Fecha de Finalizacion",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "informacion_rol_id",
+          label: "Informacion Rol",
           class: "text-center",
           sortable: true,
         },
@@ -191,7 +198,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/reconocimientos${params}`);
+      const promise = axios.get(`escalafon/historiales${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;
@@ -201,8 +208,8 @@ export default {
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Reconocimiento?", {
-          title: "Desactivar Reconocimiento",
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
+          title: "Desactivar Legajo",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -210,15 +217,15 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.reconocimientos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.historiales.destroy", [item.id]));
             this.refreshTable();
           }
         });
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Reconocimiento?", {
-          title: "Restaurar Reconocimiento",
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+          title: "Restaurar Legajo",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -226,7 +233,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.reconocimientos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.historiales.restore", [item.id]));
             this.refreshTable();
           }
         });

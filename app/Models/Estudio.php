@@ -25,7 +25,13 @@ class Estudio extends Model
     public function grado(){
         return $this->belongsTo(Grado::class, 'grado_id', 'id');
     }
+    
     public function institucion(){
         return $this->belongsTo(Institucion::class, 'institucion_id', 'id');
+    }
+
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
     }
 }

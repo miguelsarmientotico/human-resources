@@ -1,0 +1,295 @@
+<?php
+
+use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use App\Http\Controllers\LoginWithGoogleController;
+use App\Http\Controllers\LegajoController;
+use App\Http\Controllers\UnavaibleController;
+use App\Http\Controllers\LinkController;
+use App\Http\Controllers\SupervisionController;
+use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\UsuariosRolesController;
+use App\Http\Controllers\ArchivoController;
+use App\Http\Controllers\CargoLaboralController;
+use App\Http\Controllers\DocumentoIdentidadController;
+use App\Http\Controllers\EstudioController;
+use App\Http\Controllers\FamiliaController;
+use App\Http\Controllers\GradoController;
+use App\Http\Controllers\HistorialController;
+use App\Http\Controllers\IdiomaController;
+use App\Http\Controllers\InfoDireccionController;
+use App\Http\Controllers\InfoDiscapacidadController;
+use App\Http\Controllers\InfoFamiliaController;
+use App\Http\Controllers\InfoIdiomaController;
+use App\Http\Controllers\InformacionRolController;
+use App\Http\Controllers\InfoLicenciaController;
+use App\Http\Controllers\InstitucionController;
+use App\Http\Controllers\MimeController;
+use App\Http\Controllers\PersonaController;
+use App\Http\Controllers\ReconocimientoController;
+use App\Http\Controllers\RolController;
+use App\Http\Controllers\RolUsuarioController;
+use App\Http\Controllers\RolInformacionDocumentoLegajoController;
+use App\Http\Controllers\RolInformacionDocumentoLegajoPersonaController;
+use App\Http\Controllers\TipoDiscapacidadController;
+use App\Http\Controllers\TipoDocumentoArchivoController;
+use App\Http\Controllers\TipoDocumentoController;
+use App\Http\Controllers\TipoDocumentoLegajoController;
+use App\Http\Controllers\TipoFamiliaController;
+use App\Http\Controllers\TipoInstitucionController;
+use App\Http\Controllers\TipoLicenciaController;
+use App\Http\Controllers\TipoPeriodoController;
+use App\Http\Controllers\TipoReconocimientoController;
+use App\Http\Controllers\UbigeoController;
+use App\Http\Controllers\DependenciaController;
+use App\Http\Controllers\PersonalController;
+use App\Http\Controllers\DocumentoLegajoController;
+use App\Http\Controllers\TipoCategoriaController;
+use App\Http\Controllers\FileController;
+use App\Http\Controllers\PDFController;
+
+
+use App\Http\Controllers\ReporteController;
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+ */
+
+Route::get('/', function () {
+  return redirect('/acceso-admin');
+});
+
+Route::get('/acceso-admin', function () {
+  return Inertia::render('Auth/LoginAdmin');
+})->name('admin.login');
+
+Route::name('admin.')->prefix('admin')->group(function () {
+  Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+  /*Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios');
+  Route::get('/usuarios/nuevo', [UsuariosController::class, 'create'])->name('udmionsuarios.nuevo');
+  Route::get('/usuarios/modificar', [UsuariosController::class, 'create'])->name('usuarios.show');
+
+
+  Route::post('/permisos/{permiso}/restaurar', [PermisosController::class, 'restore'])->name('permisos.restore');
+  Route::resource('permisos', PermisosController::class);
+  Route::post('/usuariosroles/{usuariosroles}/restaurar', [UsuariosRolesController::class, 'restore'])->name('usuariosroles.restore');
+  Route::resource('usuariosroles', UsuariosRolesController::class);*/
+
+
+});
+
+
+Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
+Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
+
+Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->name('SendTestEmail');
+Route::get('/usuarios/get_email',  [UsuarioController::class, 'get_user_email'])->name('usuarios.get_email');
+
+Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
+
+
+Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
+
+Route::name('escalafon.')->prefix('escalafon')->group(function () {
+  /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
+  Route::post('/legajos/{legajo}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
+  Route::resource('legajos', PersonalController::class);
+
+  /** MANEJO DE ARCHIVOS */
+  Route::post('/registrar-documento', [PersonalController::class, 'registrarDocumento'])->name('registrar_documento');
+  // AGREGANDO IDIOMAS CON ARCHIVOS
+  Route::post('/registrar-idioma', [PersonalController::class, 'registrarIdioma'])->name('registrar_idioma');
+
+  /** Crear documento identidades */
+  Route::post('documento_identidadess', [PersonalController::class, 'crearDocumento'])->name('documento_identidadess');
+
+  Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
+  Route::resource('cargolaborales', CargoLaboralesController::class);
+
+  Route::post('/estudios/{estudio}/restaurar', [EstudiosController::class, 'restore'])->name('estudios.restore');
+  Route::resource('estudios', EstudiosController::class);
+
+  Route::post('/historiales/{historial}/restaurar', [HistorialController::class, 'restore'])->name('historiales.restore');
+  Route::resource('historiales', HistorialController::class);
+
+  Route::get('/historialinformacionrol/{informacion_role}', [HistorialController::class, 'historialinformacionrol'])->name('historialinformacionrol');
+
+  Route::get('/historialinformacionrolcreate/{informacion_role}', [HistorialController::class, 'historialinformacionrolcreate'])->name('historialinformacionrolcreate');
+
+  Route::get('/historialinformacionrolshow/{informacion_role}', [HistorialController::class, 'historialinformacionrolshow'])->name('historialinformacionrolshow');
+
+  Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
+  Route::resource('reconocimientos', ReconocimientoController::class);
+
+  Route::get('/reconocimientoinformacionrol/{informacion_role}', [ReconocimientoController::class, 'reconocimientoinformacionrol'])->name('reconocimientoinformacionrol');
+
+  Route::get('/reconocimientoinformacionrolcreate/{informacion_role}', [ReconocimientoController::class, 'reconocimientoinformacionrolcreate'])->name('reconocimientoinformacionrolcreate');
+
+  Route::get('/reconocimientoinformacionrolshow/{informacion_role}', [ReconocimientoController::class, 'reconocimientoinformacionrolshow'])->name('reconocimientoinformacionrolshow');
+
+  Route::post('/informacion_roles/{informacion_role}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
+  Route::resource('informacion_roles', InformacionRolController::class);
+
+  Route::get('/informacion_rol_ridl/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridl'])->name('informacionrolridl');
+
+  Route::get('/informacion_rol_ridl_create/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridlcreate'])->name('informacionrolridlcreate');
+
+  Route::get('/informacion_rol_ridl_show/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridlshow'])->name('informacionrolridlshow');
+
+  Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
+  Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
+
+  Route::get('/rol_informacion_documento_legajo_persona/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersona'])->name('rolinformaciondocumentolegajopersona');
+
+  Route::get('/rol_informacion_documento_legajo_persona_create/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonacreate'])->name('rolinformaciondocumentolegajopersonacreate');
+
+  Route::get('/rol_informacion_documento_legajo_persona_show/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonashow'])->name('rolinformaciondocumentolegajopersonashow');
+
+  //Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
+  //Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
+  
+  Route::post('/archivos/{archivo}/restaurar', [ArchivosController::class, 'restore'])->name('archivos.restore');
+  Route::resource('archivos', ArchivosController::class);
+
+  Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
+  Route::resource('ubigeos', UbigeoController::class);
+
+  Route::post('/tipo_reconocimientos/{tipo_reconocimiento}/restaurar', [TipoReconocimientoController::class, 'restore'])->name('tipo_reconocimientos.restore');
+  Route::resource('tipo_reconocimientos', TipoReconocimientoController::class);
+
+  Route::post('/tipo_periodos/{tipo_periodo}/restaurar', [TipoPeriodoController::class, 'restore'])->name('tipo_periodos.restore');
+  Route::resource('tipo_periodos', TipoPeriodoController::class);
+
+  Route::post('/tipo_licencias/{tipo_licencia}/restaurar', [TipoLicenciaController::class, 'restore'])->name('tipo_licencias.restore');
+  Route::resource('tipo_licencias', TipoLicenciaController::class);
+
+  Route::post('/tipo_instituciones/{tipo_institucione}/restaurar', [TipoInstitucionController::class, 'restore'])->name('tipo_instituciones.restore');
+  Route::resource('tipo_instituciones', TipoInstitucionController::class);
+
+  Route::post('/tipo_categorias/{tipo_categoria}/restaurar', [TipoCategoriaController::class, 'restore'])->name('tipo_categorias.restore');
+  Route::resource('tipo_categorias', TipoCategoriaController::class);
+
+  Route::post('/tipo_familias/{tipo_familia}/restaurar', [TipoFamiliaController::class, 'restore'])->name('tipo_familias.restore');
+  Route::resource('tipo_familias', TipoFamiliaController::class);
+
+  Route::post('/documento_legajos/{documento_legajo}/restaurar', [DocumentoLegajoController::class, 'restore'])->name('documento_legajos.restore');
+  Route::resource('documento_legajos', DocumentoLegajoController::class);
+
+  Route::post('/tipo_documentos/{tipo_documento}/restaurar', [TipoDocumentoController::class, 'restore'])->name('tipo_documentos.restore');
+  Route::resource('tipo_documentos', TipoDocumentoController::class);
+
+  Route::post('/tipo_documento_legajos/{tipo_documento_legajo}/restaurar', [TipoDocumentoLegajoController::class, 'restore'])->name('tipo_documento_legajos.restore');
+  Route::resource('tipo_documento_legajos', TipoDocumentoLegajoController::class);
+
+  Route::post('/tipo_documento_archivos/{tipo_documento_archivo}/restaurar', [TipoDocumentoArchivoController::class, 'restore'])->name('tipo_documento_archivos.restore');
+  Route::resource('tipo_documento_archivos', TipoDocumentoArchivoController::class);
+
+  Route::post('/tipo_discapacidades/{tipo_discapacidade}/restaurar', [TipoDiscapacidadController::class, 'restore'])->name('tipo_discapacidades.restore');
+  Route::resource('tipo_discapacidades', TipoDiscapacidadController::class);
+
+
+  Route::post('/personas/{persona}/restaurar', [PersonaController::class, 'restore'])->name('personas.restore');
+  Route::resource('personas', PersonaController::class);
+
+  Route::post('/mimes/{mime}/restaurar', [MimesController::class, 'restore'])->name('mimes.restore');
+  Route::resource('mimes', MimeController::class);
+
+  Route::post('/instituciones/{institucion}/restaurar', [InstitucionController::class, 'restore'])->name('instituciones.restore');
+  Route::resource('instituciones', InstitucionController::class);
+
+  Route::post('/info_licencias/{info_licencia}/restaurar', [InfoLicenciaController::class, 'restore'])->name('info_licencias.restore');
+  Route::resource('info_licencias', InfoLicenciaController::class);
+
+  Route::post('/info_idiomas/{info_idioma}/restaurar', [InfoIdiomaController::class, 'restore'])->name('info_idiomas.restore');
+  Route::resource('info_idiomas', InfoIdiomaController::class);
+
+  Route::post('/info_discapacidades/{info_discapacidad}/restaurar', [InfoDiscapacidadController::class, 'restore'])->name('info_discapacidades.restore');
+  Route::resource('info_discapacidades', InfoDiscapacidadController::class);
+
+  Route::post('/info_direcciones/{info_direccion}/restaurar', [InfoDireccionController::class, 'restore'])->name('info_direcciones.restore');
+  Route::resource('info_direcciones', InfoDireccionController::class);
+
+  Route::post('/idiomas/{idioma}/restaurar', [IdiomaController::class, 'restore'])->name('idiomas.restore');
+  Route::resource('idiomas', IdiomaController::class);
+
+  Route::post('/historiales/{historial}/restaurar', [HistorialController::class, 'restore'])->name('historiales.restore');
+  Route::resource('historiales', HistorialController::class);
+
+  Route::post('/grados/{grado}/restaurar', [GradoController::class, 'restore'])->name('grados.restore');
+  Route::resource('grados', GradoController::class);
+
+  Route::post('/familias/{familia}/restaurar', [FamiliaController::class, 'restore'])->name('familias.restore');
+  Route::resource('familias', FamiliaController::class);
+
+  Route::post('/estudios/{estudio}/restaurar', [EstudioController::class, 'restore'])->name('estudios.restore');
+  Route::resource('estudios', EstudioController::class);
+
+  Route::post('/documento_identidades/{documento_identidad}/restaurar', [DocumentoIdentidadController::class, 'restore'])->name('documento_identidades.restore');
+  Route::resource('documento_identidades', DocumentoIdentidadController::class);
+
+  Route::post('/dependencias/{dependencia}/restaurar', [DependenciaController::class, 'restore'])->name('dependencias.restore');
+  Route::resource('dependencias', DependenciaController::class);
+
+  Route::post('/cargo_laborales/{cargo_laborale}/restaurar', [CargoLaboralController::class, 'restore'])->name('cargo_laborales.restore');
+  Route::resource('cargo_laborales', CargoLaboralController::class);
+
+  Route::post('/archivos/{archivo}/restaurar', [ArchivoController::class, 'restore'])->name('archivos.restore');
+  Route::resource('archivos', ArchivoController::class);
+
+  Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
+  Route::resource('ubigeos', UbigeoController::class);
+
+
+
+  //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
+    //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
+    //Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
+  //});
+//
+  //Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
+  //Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
+
+  Route::name('rol_informacion_documento_legajo.')->prefix('rol_informacion_documento_legajo')->group(function () {
+    Route::post('/ridl_personas/{ridl_persona}/restaurar', [RolInformacionDocumentoLegajoPersonaController::class, 'restore'])->name('ridl_personas.restore');
+    Route::resource('ridl_personas', RolInformacionDocumentoLegajoPersonaController::class);
+
+    Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
+    Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
+
+    Route::post('/informacion_roles/{informacion_role}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
+    Route::resource('informacion_roles', InformacionRolController::class);
+
+    Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
+    Route::resource('reconocimientos', ReconocimientoController::class);
+  });
+
+  Route::post('/permissions/{permission}/restaurar', [PermissionController::class, 'restore'])->name('permissions.restore');
+  Route::resource('permissions', PermissionController::class);
+
+  Route::post('/usuarios/{usuario}/restaurar', [UsuarioController::class, 'restore'])->name('usuarios.restore');
+  Route::resource('usuarios', UsuarioController::class);
+
+  Route::post('/rol_usuarios/{rol_usuario}/restaurar', [RolUsuarioController::class, 'restore'])->name('rol_usuarios.restore');
+  Route::resource('rol_usuarios', RolUsuarioController::class);
+
+  Route::post('/roles/{rol}/restaurar', [RolController::class, 'restore'])->name('roles.restore');
+  Route::resource('roles', RolController::class);
+});
+
+
+Route::name('reportes.')->prefix('reportes')->group(function () {
+  Route::post('inscritos', [ReporteController::class, 'getReporteInscritos'])->name('inscritos');
+  Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
+  Route::post('personas', [ReporteController::class, 'getReportePersonas'])->name('personas');
+  Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
+});
+
+Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');

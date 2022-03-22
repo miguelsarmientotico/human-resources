@@ -10,47 +10,56 @@
               <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                    <tabs-datos-personales 
+                    <tabs-datos-personales
+                      :personal="personal"
                       @persona_id="persona_id=$event"
                       @sgte="sgte=$event"
                      >
                     </tabs-datos-personales>
                     </b-alert>
                   </b-container>
-
                 </b-card-text>
               </b-tab>
 
-              <b-tab :active="step == 2" :disabled="false" title="Documentos de Identidad" title-item-class="mytab">
+              <b-tab :active="step == 2" :disabled="persona_id == null" title="Documentos de Identidad" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-doc-identidades
-                       :persona_id="persona_id">
+                       :info_documento_principal="info_documento_principal"
+                       :info_documento_secundarios="info_documento_secundarios"
+                       :persona_id="persona_id"
+                       :key="documento_key"
+                      >
                       </tabs-doc-identidades>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab :active="step == 3" :disabled="false" title="Datos Ubicaciones" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Datos Ubicaciones" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-ubicaciones
-                       :persona_id="persona_id">
+                       :ubicaciones="ubicaciones"
+                       :persona_id="persona_id"
+                       :key="ubicacion_key">
                       </tabs-ubicaciones>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab :active="step == 4" :disabled="false" title="Idiomas/Discapacidades" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Idiomas/Discapacidades" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                     <tabs-datos-principales-idioma 
+                     :info_idioma_principal="info_idioma_principal"
+                     :info_idioma_secundarios="info_idioma_secundarios"
                      :persona_id="persona_id"
+                     :key="idioma_key"
                      >
                     </tabs-datos-principales-idioma>
                     </b-alert>
@@ -60,7 +69,9 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                     <tabs-datos-principales-discapacidad 
+                      :info_discapacidades="info_discapacidades"
                       :persona_id="persona_id"
+                      :key="discapacidad_key"
                       >
                     </tabs-datos-principales-discapacidad>
                     </b-alert>
@@ -68,25 +79,30 @@
                 </b-card-text>
               </b-tab>
 
-              <b-tab :active="step == 5" :disabled="false" title="Estudios Realizados" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Estudios Realizados" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-estudios-realizado 
+                        :info_estudios="info_estudios"
                         :persona_id="persona_id"
+                        :key="estudio_key"
                         >
                       </tabs-estudios-realizado>
                     </b-alert>
                   </b-container>
-                </b-card-text>
+                </b-card-text>  
               </b-tab>
 
-              <b-tab :active="step == 6" :disabled="false" title="Datos Familiares" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-familiares 
+                        :info_conyugue="info_conyugue"
+                        :info_hijos="info_hijos"
                         :persona_id="persona_id"
+                        :key="familia_key"
                         >
                       </tabs-familiares>
                     </b-alert>
@@ -182,7 +198,7 @@ import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["persona", "tipo_documentos", "idiomas", "tipo_discapacidades", "grados"],
+  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades"],
   components: {
     AdminLayout,
     TabsFamilia,
@@ -199,69 +215,54 @@ export default {
       // STEPPER
       //current_step: 2,
       //max_step: 6,
-      persona_id: 1,
-      sgte: "",
+      persona_id: this.personal == null ? null : this.personal.id,
+      sgte: false,
       step: 1,
-      accion: "",
       num_dni: null,
       status_encontrado: null,
-      legajoForm: {},
-      cargoLaboralForm: {},
-      files: {
-        status_doc: null,
-        file_doc: null,
-      },
 
-      optionsSexo: [
-          { value: 'M', text: 'MASCULINO' },
-          { value: 'F', text: 'FEMENINO' }
-      ],
-      optionEstadoCivil: [
-          { value: 'S', text: 'SOLTERO' },
-          { value: 'C', text: 'CASADO' },
-          { value: 'V', text: 'VIUDO' },
-          { value: 'D', text: 'DIVORCIADO' },
-      ],
-      optionGrupoSanguineo: [
-          { value: 'A', text: 'A' },
-          { value: 'B', text: 'B' },
-          { value: 'AB', text: 'AB' },
-          { value: 'O', text: 'O' },
-          { value: 'O-', text: 'O-' },
-          { value: 'O+', text: 'O+' },
-          { value: 'A-', text: 'A-' },
-          { value: 'A+', text: 'A+' },
-          { value: 'B-', text: 'B-' },
-          { value: 'B+', text: 'B+' },
-          { value: 'AB-', text: 'AB-' },
-          { value: 'AB+', text: 'AB+' },
-      ],
+      legajoForm: {},
+      info_documento_principal: null,
+      info_documento_secundarios: [],
+      info_idioma_principal: null,
+      info_idioma_secundarios: [],
+      info_conyugue: null,
+      info_hijos: [],
+
+      //KEYS DE RENDERIZADO
+      documento_key: 0,
+      ubicacion_key: 0,
+      idioma_key: 0,
+      discapacidad_key: 0,
+      estudio_key: 0,
+      familia_key: 0,
     };
   },
   created() {
-    if (!this.legajo || !this.legajo.id) {
-      this.accion = "Crear";
-    } else {
-      this.legajoForm = {
-        nombres: this.legajo.nombres,
-        apellido_paterno: this.legajo.apellido_paterno,
-        apellido_materno: this.legajo.apellido_materno,
-        nacionalidad: this.legajo.nacionalidad,
-        sexo: this.legajo.sexo,
-        fecha_nacimiento: this.legajo.fecha_nacimiento,
-        correo_institucional: this.legajo.correo_institucional,
-        correo_principal: this.legajo.correo_principal,
-        telefono: this.legajo.telefono,
-        celular: this.legajo.celular,
-        estado_civil: this.legajo.estado_civil,
-        grupo_sanguineo: this.legajo.grupo_sanguineo,
-      };
-      this.accion = "Mostrar";
+    if(this.info_documentos.length){
+      this.info_documento_principal = this.info_documentos[0];
+      this.info_documento_secundarios = this.info_documentos.slice(0);
+    }
+    
+    if(this.info_idiomas.length){
+      this.info_idioma_principal = this.info_idiomas[0];
+      this.info_idioma_secundarios = this.info_idiomas.slice(0);
+    }
+
+    if(this.info_familiares.length){
+      this.info_conyugue = this.info_familiares[0];
+      this.info_hijos = this.info_familiares.slice(0);
     }
   },
   beforeUpdate() {
-    if(this.sgte){
+    if(this.sgte && this.persona_id != null){
       this.step++;
+      this.documento_key++;
+      this.ubicacion_key++;
+      this.idioma_key++;
+      this.discapacidad_key++;
+      this.estudio_key++;
+      this.familia_key++;
     }
   },
   /*updated() {
@@ -317,39 +318,6 @@ export default {
         })
         .catch((error) => {
           this.status_encontrado = false;
-        });
-    },
-    actualizar() {
-      this.$inertia.put(route("escalafon.legajos.update", [this.legajo.id]), this.legajoForm);
-    },
-    limpiar() {
-    },
-    verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.files.status_doc =  true;
-    },
-    addArchivo(){
-       var self = this;
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-
-      let formData = new FormData();
-      formData.append("tipo_documento_legajo_id", '1');
-      formData.append("documento", this.files.file_doc);
-      console.log(formData);
-
-      axios
-        .post("escalafon/subir-archivo", formData, config)
-        .then(function (response) {
-          console.log(response.data);
-        })
-        .catch((error) => {
-          self.$forceUpdate();
-          console.log("Error: " + error);
         });
     },
   },

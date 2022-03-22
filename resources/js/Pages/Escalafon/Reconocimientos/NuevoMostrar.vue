@@ -40,7 +40,7 @@
           <b-form-group id="input-group-2" label="Tiempo Efectivo Unsa:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="institucionForm.tiempo_efectivo_unsa"
+              v-model="institucionForm.tiempo_efectivo"
               placeholder="Tiempo Efectivo Unsa"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
@@ -61,6 +61,14 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
+          <b-form-file
+            v-model="file1"
+            :state="Boolean(file1)"
+            placeholder="Choose a file or drop it here..."
+            drop-placeholder="Drop file here..."
+          ></b-form-file>
+          <div class="my-3">
+          </div>
           <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
             Registrar
           </b-button>
@@ -86,7 +94,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.reconocimientos.show",
-  props: ["reconocimiento","tipo_reconocimientos"],
+  props: ["informacion_role", "reconocimiento","tipo_reconocimientos"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -118,8 +126,9 @@ export default {
     } else {
       this.institucionForm = {
         tipo_reconocimiento_id: this.reconocimiento.tipo_reconocimiento_id,
-        tiempo_efectivo_unsa: this.reconocimiento.tiempo_efectivo_unsa,
+        tiempo_efectivo: this.reconocimiento.tiempo_efectivo,
         fecha: this.reconocimiento.fecha,
+        informacion_rol_id: this.reconocimiento.informacion_rol_id,
       };
 
       this.accion = "Mostrar";

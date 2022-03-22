@@ -18,11 +18,16 @@ class CreateReconocimientosTable extends Migration
             $table->unsignedTinyInteger('tipo_reconocimiento_id')->comment('Identificador de tipos de reconocimiento del personal');
             $table->integer('tiempo_efectivo')->comment('tiempo efectivo laboral');
             $table->date('fecha')->comment('Fecha de obtención del reconocimiento');
+            $table->unsignedTinyInteger('informacion_rol_id')->nullable()->comment('Rol Informacion Id');
+            //$table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Rol Informacion Id');
 
             $table->timestamps();
             $table->softDeletes();            
 
             $table->foreign('tipo_reconocimiento_id')->references('id')->on('tipo_reconocimientos')->onUpdate('cascade');
+            $table->foreign('informacion_rol_id')->nullable()->references('id')->on('informacion_roles')->onUpdate('cascade');
+            //$table->foreign('documento_legajo_id')->nullable()->references('id')->on('documento_legajos')->onUpdate('cascade');
+
         });
     }
 

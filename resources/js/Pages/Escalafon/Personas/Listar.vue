@@ -1,9 +1,9 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="mt-3 mr-3 pr-1">
+      <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
+          class="float-right btn btn-success"
           :href="route('escalafon.legajos.create')"
         >
           Nuevo
@@ -83,6 +83,13 @@
               <b-badge v-else variant="secondary">Inactivo</b-badge>
           </template>
           <template v-slot:cell(acciones)="row">
+            <inertia-link
+              v-if="!row.item.deleted_at"
+              class="btn btn-primary btn-sm"
+              :href="route('escalafon.rolinformaciondocumentolegajopersona', row.item.id)"
+            >
+              Roles
+            </inertia-link>
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"

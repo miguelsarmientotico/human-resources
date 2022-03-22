@@ -3,26 +3,28 @@
     <b-card no-body>
       <b-tabs card lazy>
 
-        <b-tab title="Documento Principal">
+        <b-tab :title="info_documento_principal ? info_documento_principal.descripcion : 'Documento Principal'">
           <tabs-documentos
+            :info_documento="info_documento_principal"
             :persona_id="persona_id"
             :principal="true"
             @child-tabIndex="changeTabIndex"
           ></tabs-documentos>
         </b-tab>
 
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Documento ' + i">
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Documento ' + (i + 1)">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="i == (tabs.length + documentos.length)"
+                v-if="i >= info_documento_secundarios.length && tabs.length <= i"
                 size="sm"
                 variant="danger"
-                @click="closeTab(i - documentos.length)"
+                @click="closeTab(i)"
               >Cerrar pestaña</b-button>
             </div>
           </div>
           <tabs-documentos
+            :info_documento="info_documento_secundarios[i]"
             :persona_id="persona_id"
             :principal="false"
             @child-tabIndex="changeTabIndex"
@@ -42,7 +44,6 @@
 
 <script>
 import TabsDocumentos from "./TabsDocumentos";
-
 export default {
   name: "tabs-doc-identidades",
   components: {
@@ -50,14 +51,21 @@ export default {
   },
   props: {
     persona_id: Number,
-    tipo_documentos: Array,
+    info_documento_principal: Object,
+    info_documento_secundarios: Array,
   },
   data() {
     return {
       tabs: [],
+      titles: new Array(this.info_documento_secundarios.length),
       tabCounter: 1,
-      documentos: [],
     };
+  },
+  created() {
+    for (let i = 1; i < this.info_documento_secundarios.length; i++){
+      this.tabs.push(this.tabCounter++);
+      this.titles[i] = this.info_documento_secundarios[i].descripcion;
+    }
   },
   methods: {
     closeTab(x) {
@@ -67,19 +75,6 @@ export default {
     newTab() {
       this.tabs.push(this.tabCounter++);
     },
-    /*getDocumentoss() {
-      let me = this;
-
-      axios
-        .get(`parientes/${this.miembro.id}`)
-        .then((response) => {
-          me.documentos = response.data;
-          me.tabCounter = me.documentos.length + 1;
-        })
-        .catch((error) => {
-          console.log(error);
-        });
-    },*/
     changeTabIndex: function (value) {
       this.$emit("child-tabIndex", value);
     },
