@@ -261,10 +261,10 @@ export default {
               name: "Cargos Laborales",
               path: route("escalafon.cargo_laborales.index"),
               },
-              //{
-              //name: "Personas",
-              //path: route("escalafon.personas.index"),
-              //},
+              {
+              name: "Personas",
+              path: route("escalafon.personas.index"),
+              },
               {
                 name: "Reconocimientos",
                 path: route("escalafon.reconocimientos.index"),

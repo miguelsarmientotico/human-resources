@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\InformacionRol;
 use App\Models\Reconocimiento;
 use App\Models\TipoReconocimiento;
 use Inertia\Inertia;
@@ -46,6 +47,7 @@ class ReconocimientoController extends Controller
 
   public function store(Request $request)
   {
+    $informacion_role = InformacionRol::find($request->informacion_rol_id);
     $input = $request->validate([
       'tipo_reconocimiento_id' => 'required',
       'tiempo_efectivo' => 'required',
@@ -56,6 +58,7 @@ class ReconocimientoController extends Controller
     $reconocimiento->tipo_reconocimiento_id = $request->tipo_reconocimiento_id;
     $reconocimiento->tiempo_efectivo = $request->tiempo_efectivo;
     $reconocimiento->fecha = $request->fecha;
+    $reconocimiento->informacion_rol_id = $request->informacion_rol_id;
 
     if ($reconocimiento->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -63,7 +66,7 @@ class ReconocimientoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    return redirect()->route('escalafon.reconocimientos.index')->with($result);
+    return redirect()->route('escalafon.reconocimientoinformacionrol', compact('informacion_role'))->with($result);
   }
 
   public function update(Request $request, Reconocimiento $reconocimiento)
@@ -108,5 +111,22 @@ class ReconocimientoController extends Controller
     }        
 
     return redirect()->back()->with($result);
+  }
+
+  public function reconocimientoinformacionrol(InformacionRol $informacion_role){
+
+    $reconocimientos = Reconocimiento::where('informacion_rol_id', 'like', '%' . $informacion_role->id . '%')
+      ->orderBy('id', 'ASC');
+    return Inertia::render('Escalafon/Reconocimientos/ListarEspecifico', compact('informacion_role', 'reconocimientos'));
+  }
+  
+  public function reconocimientoinformacionrolcreate(InformacionRol $informacion_role){
+    $tipo_reconocimientos = TipoReconocimiento::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_reconocimientos', 'informacion_role'));
+  }
+  
+  public function reconocimientoinformacionrolshow(InformacionRol $informacion_role, Reconocimiento $reconocimiento){
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'reconocimiento'));
   }
 }

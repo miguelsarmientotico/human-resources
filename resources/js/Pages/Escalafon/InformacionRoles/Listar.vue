@@ -1,6 +1,14 @@
 <template>
   <admin-layout>
     <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.historiales.index')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item active">Lista de Informacion</li>
+        </ol>
+      </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
           class="float-right btn btn-success"
@@ -86,14 +94,14 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.historiales.index', row.item.id)"
+              :href="route('escalafon.historialinformacionrol', row.item.id)"
             >
               Historial
             </inertia-link>
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.reconocimientos.index', row.item.id)"
+              :href="route('escalafon.reconocimientoinformacionrol', row.item.id)"
             >
               Reconocimientos
             </inertia-link>

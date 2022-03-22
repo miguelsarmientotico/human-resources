@@ -61,6 +61,14 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
+          <b-form-file
+            v-model="file1"
+            :state="Boolean(file1)"
+            placeholder="Choose a file or drop it here..."
+            drop-placeholder="Drop file here..."
+          ></b-form-file>
+          <div class="my-3">
+          </div>
           <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
             Registrar
           </b-button>
@@ -97,6 +105,8 @@ export default {
     //console.log(responseTipoInstituciones);
     //console.log(responseUbigeos);
     return {
+      file1: null,
+      file2: null,
       accion: "",
       institucionForm: {
         tipo_periodo_id: null,

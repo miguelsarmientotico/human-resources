@@ -15,10 +15,10 @@ class InformacionRolController extends Controller
   public function index(Request $request)
   {
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/InformacionRoles/Listar');
+      return Inertia::render('Escalafon/InformacionRoles/ListarEspecifico');
     }
 
-    $query = InformacionRol::where('codigo', 'like', '%' . $request->filter . '%')
+    $query = InformacionRol::where('rol_informacion_documento_legajo_id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -141,5 +141,22 @@ class InformacionRolController extends Controller
     }        
 
     return redirect()->back()->with($result);
+  }
+
+  public function informacionrolridl(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
+    //dd($rol_informacion_documento_legajo);
+    $informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', 'like', '%' . $rol_informacion_documento_legajo->id . '%')
+      ->orderBy('id', 'ASC');
+    return Inertia::render('Escalafon/InformacionRoles/ListarEspecifico', compact('rol_informacion_documento_legajo', 'informacion_roles'));
+  }
+  
+  public function informacionrolridlcreate(Persona $persona){
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role'));
+  }
+  
+  public function informacionrolridlshow(Persona $persona, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'rol_informacion_documento_legajo'));
   }
 }
