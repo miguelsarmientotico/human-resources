@@ -1,0 +1,542 @@
+<template>
+  <div>
+  <b-container >
+    <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Datos Personales del Trabajador"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+    >
+        <!-- <h5 style="color: #64001D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;">Datos Personales del Trabajador</h5> -->
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-7" 
+                  label="Nombres:"
+                  class="label"
+                  label-for="input-7"
+                  :state="validar_nombre"
+                  invalid-feedback="Debe ingresar un nombre válido"
+                  >
+                    <b-form-input
+                    id="input-7"
+                    class="input"
+                    v-model="legajoForm.nombres"
+                    placeholder="Ingrese nombre"
+                    autocomplete="off"
+                    @keypress="isText($event)"
+                    :readonly="accion == 'Mostrar'"
+                    :formatter="formatter"
+                    required
+                    trim
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-8" label="Apellido Paterno:" label-for="input-8"
+                  :state="validar_apellidoP"
+                  class="label"
+                  invalid-feedback="Debe ingresar el apellido paterno del trabajador"                
+                >
+                    <b-form-input
+                    id="input-8"
+                    class="input"
+                    v-model="legajoForm.apellido_paterno"
+                    placeholder="Ingrese apellido paterno"
+                    :readonly="accion == 'Mostrar'"
+                    @keypress="isText($event)"
+                    :formatter="formatter"
+                    required
+                    autocomplete="off"
+                    trim
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-9" label="Apellido Materno:" label-for="input-9"
+                :state="validar_apellidoM"
+                class="label"
+                invalid-feedback="Debe ingresar el apellido materno del trabajador"        
+                >
+                    <b-form-input
+                    id="input-9"
+                    v-model="legajoForm.apellido_materno"
+                    :formatter="formatter"
+                    class="input"
+                    placeholder="Ingrese apellido materno"
+                    :readonly="accion == 'Mostrar'"
+                    @keypress="isText($event)"
+                    autocomplete="off"
+                    trim
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10"
+                :state="validar_nacionalidad"
+                style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
+                invalid-feedback="Debe seleccionar el pais del trabajador"        
+                >
+                  <v-select
+                    size="lg"
+                    v-model="legajoForm.nacionalidad"
+                    :options="optionPais"
+                    class="input"
+                    style="border-radius:8px;"
+                    label="text"
+                    value="value"
+                    :reduce="(pais) => pais.value"
+                    placeholder="Búsqueda por nombre de país"
+                    :disabled="accion == 'Mostrar'"
+                    trim
+                  />
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-11" label="Sexo:" label-for="input-11"
+                :state="validar_sexo"
+                class="label"
+                invalid-feedback="Debe seleccionar el sexo del trabajador"        
+                >
+                    <b-form-radio
+                      v-model="legajoForm.sexo"
+                      :disabled="accion == 'Mostrar'"
+                      value="M"
+                      trim
+                      style="color: #3b3342;"
+                      ><span style="font-weight: 100 !important;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      ">Masculino</span>
+                    </b-form-radio>
+                    <b-form-radio
+                      v-model="legajoForm.sexo"
+                      :disabled="accion == 'Mostrar'"
+                      value="F"
+                      style="color: #3b3342;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      "
+                      trim
+                      ><span style="font-weight: 100 !important">Femenino</span>
+                    </b-form-radio>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-14" label="Fecha nacimiento:" label-for="input-2"
+                :state="validar_fechaN"
+                class="label"
+                invalid-feedback="Debe seleccionar la fecha de nacimiento"  
+                >
+                  <b-form-datepicker
+                    id="example-datepicker"
+                    v-model="legajoForm.fecha_nacimiento"
+                    :disabled="accion == 'Mostrar'"
+                    class="input"
+                    locale="es-ES"
+                    placeholder="Seleccione fecha"
+                    :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
+                    trim
+                  >
+                  <template v-slot:first>
+                        <option :value="null" disabled>Fije fecha de nacimiento</option>
+                  </template>
+                  </b-form-datepicker>
+                </b-form-group>
+
+              </b-col>
+
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17"
+                  :state="validar_EstadoC"
+                  class="label"
+                  invalid-feedback="Debe seleccionar el estado civil del trabajador"  
+                >
+                    <b-form-select
+                      v-model="legajoForm.estado_civil"
+                      :disabled="accion == 'Mostrar'"
+                      class="input mt-0"
+                      :options="optionEstadoCivil"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione estado civil</option>
+                      </template>
+                    </b-form-select>
+                </b-form-group>
+
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18"
+                :state="validar_grupoS"
+                class="label"
+                invalid-feedback="Debe seleccionar el grupo sanguineo del trabajador"  
+                >
+                    <b-form-select
+                      v-model="legajoForm.grupo_sanguineo"
+                      :disabled="accion == 'Mostrar'"
+                      :options="optionGrupoSanguineo"
+                      class="input mt-0"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione grupo sanguineo</option>
+                      </template>
+                    </b-form-select>
+                </b-form-group>
+              </b-col>
+
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-13" label="Correo Institucional:" label-for="input-13"
+                :state="validar_correoI"
+                class="label"
+                invalid-feedback="Debe ingresar un correo institucional válido"  
+                >
+                    <b-form-input
+                    id="input-13"
+                    class="input"
+                    v-model="legajoForm.correo_institucional"
+                    :readonly="accion == 'Mostrar'"
+                    placeholder="Ingrese correo insitucional"
+                    autocomplete="off"
+                    required
+                    trim
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14"
+                :state="validar_correoP"
+                class="label"
+                invalid-feedback="Debe ingresar un correo personal válido"  
+                >
+                    <b-form-input
+                    id="input-14"
+                    class="input"
+                    v-model="legajoForm.correo_principal"
+                    :readonly="accion == 'Mostrar'"
+                    placeholder="Ingrese correo personal"
+                    autocomplete="off"
+                    required
+                    trim
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-16" label="Celular:" label-for="input-16"
+                :state="validar_celular"
+                class="label"
+                invalid-feedback="Debe ingresar un número celular válido"  
+                >
+                    <b-form-input
+                    id="input-16"
+                    class="input"
+                    v-model="legajoForm.celular"
+                    placeholder="Ingrese numero celular"
+                    :readonly="accion == 'Mostrar'"
+                    autocomplete="off"
+                    type="text"
+                    @keypress="isNumber($event)"
+                    required
+                    trim
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-15" label="Teléfono:" label-for="input-15"
+                :state="validar_telefono"
+                class="label"
+                invalid-feedback="Debe ingresar un número de teléfono válido"
+                >
+                    <b-form-input
+                    id="input-15"
+                    class="input"
+                    v-model="legajoForm.telefono"
+                    placeholder="Ingrese numero de telefóno"
+                    :readonly="accion == 'Mostrar'"
+                    autocomplete="off"
+                    type="text"
+                    @keypress="isNumber($event)"
+                    required
+                    trim
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row class="text-center">
+              <b-col>
+                <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+                <b-button v-if="accion == 'Crear'" @click="validar()" variant="success" squared  
+                >
+                  Registrar
+                </b-button>
+                <b-button
+                  v-if="accion == 'Mostrar'"
+                  @click="accion = 'Editar'"
+                  variant="warning"
+                  squared
+                  >Editar</b-button
+                >
+                <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared
+                >Actualizar</b-button>
+              </b-col>
+            </b-row>
+    </b-card>
+    </b-container>
+  </div>
+</template>
+
+<script>
+
+export default {
+  name: "tabs-datos-personales",
+  props: {
+    personal: Object,
+  },
+  data() {
+    return {
+      persona_id: null,
+      accion: "",
+      legajoForm: {
+        nombres: null,
+        apellido_paterno: null,
+        apellido_materno: null,
+        nacionalidad: null,
+        sexo: null,
+        fecha_nacimiento: null,
+        correo_institucional: null,
+        correo_principal: null,
+        telefono: null,
+        celular: null,
+        estado_civil: null,
+        grupo_sanguineo: null,
+      },
+      optionPais: [],
+      optionEstadoCivil: [
+          { value: 'S', text: 'SOLTERO' },
+          { value: 'C', text: 'CASADO' },
+          { value: 'V', text: 'VIUDO' },
+          { value: 'D', text: 'DIVORCIADO' },
+      ],
+      optionGrupoSanguineo: [
+          { value: 'A', text: 'A' },
+          { value: 'B', text: 'B' },
+          { value: 'AB', text: 'AB' },
+          { value: 'O', text: 'O' },
+          { value: 'O-', text: 'O-' },
+          { value: 'O+', text: 'O+' },
+          { value: 'A-', text: 'A-' },
+          { value: 'A+', text: 'A+' },
+          { value: 'B-', text: 'B-' },
+          { value: 'B+', text: 'B+' },
+          { value: 'AB-', text: 'AB-' },
+          { value: 'AB+', text: 'AB+' },
+      ],
+      state_registro: false,
+    };
+  },
+  created() {
+    if (!this.personal || !this.personal.id) {
+      this.accion = "Crear";
+    } else {
+      this.legajoForm = {
+        nombres: this.personal.nombres,
+        apellido_paterno: this.personal.apellido_paterno,
+        apellido_materno: this.personal.apellido_materno,
+        nacionalidad: this.personal.nacionalidad,
+        sexo: this.personal.sexo,
+        fecha_nacimiento: this.personal.fecha_nacimiento,
+        correo_institucional: this.personal.correo_institucional,
+        correo_principal: this.personal.correo_principal,
+        telefono: this.personal.telefono,
+        celular: this.personal.celular,
+        estado_civil: this.personal.estado_civil,
+        grupo_sanguineo: this.personal.grupo_sanguineo.trim(),
+      };
+      this.accion = "Mostrar";
+    }
+    this.loadPaises();
+  },
+  computed: {
+    validar_nombre() {
+      if(this.state_registro)
+        return (this.legajoForm.nombres == null) ? false : this.legajoForm.nombres.length > 1 && this.legajoForm.nombres.length <= 50;
+      return (this.legajoForm.nombres == null) ? null : this.legajoForm.nombres.length > 1 && this.legajoForm.nombres.length <= 50;
+    },
+    validar_apellidoP() {
+      if(this.state_registro)
+        return (this.legajoForm.apellido_paterno == null) ? false : this.legajoForm.apellido_paterno.length > 1 && this.legajoForm.apellido_paterno.length <= 50;
+      return (this.legajoForm.apellido_paterno == null) ? null : this.legajoForm.apellido_paterno.length > 1 && this.legajoForm.apellido_paterno.length <= 50;      
+    },
+    validar_apellidoM() {
+      if(this.state_registro)
+        return (this.legajoForm.apellido_materno == null) ? false : this.legajoForm.apellido_materno.length > 1 && this.legajoForm.apellido_materno.length <= 50;
+      return (this.legajoForm.apellido_materno == null) ? null : this.legajoForm.apellido_materno.length > 1 && this.legajoForm.apellido_materno.length <= 50;
+    },
+    validar_correoI() {
+      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)?(unsa.edu.pe)$/;
+      if(this.state_registro)
+        return (this.legajoForm.correo_institucional == null) ? false : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
+      return (this.legajoForm.correo_institucional == null) ? null : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
+    },
+    validar_correoP() {
+      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+      if(this.state_registro)
+        return (this.legajoForm.correo_principal == null) ? false : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
+      return (this.legajoForm.correo_principal == null) ? null : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
+    },
+    validar_celular() {
+      const celular_pattern = /[0123456789]{8,}/;
+      if(this.state_registro)
+        return (this.legajoForm.celular == null) ? false :  celular_pattern.test(this.legajoForm.celular) && this.legajoForm.celular.length >= 8;
+      return (this.legajoForm.celular == null) ? null : celular_pattern.test(this.legajoForm.celular) && this.legajoForm.celular.length >= 8;
+    },
+    validar_telefono() {
+      const telefono_pattern = /[0123456789]{6,9}/;
+      if(this.state_registro)
+        return (this.legajoForm.telefono == null) ? false : telefono_pattern.test(this.legajoForm.telefono) && this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length <= 9;
+      return (this.legajoForm.telefono == null) ? null : telefono_pattern.test(this.legajoForm.telefono) && this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length <= 9;
+    },
+    validar_sexo() {
+      return (this.state_registro && this.legajoForm.sexo == null) ?  false : true;
+    },
+    validar_nacionalidad() {
+      return (this.state_registro && this.legajoForm.nacionalidad == null) ?  false : true;
+    },
+    validar_fechaN(){
+      return (this.state_registro && this.legajoForm.fecha_nacimiento == null) ?  false : true;
+    },
+    validar_EstadoC(){
+      return (this.state_registro && this.legajoForm.estado_civil == null) ?  false : true;
+    },
+    validar_grupoS(){
+      return (this.state_registro && this.legajoForm.grupo_sanguineo == null) ?  false : true;
+    },
+  },
+  methods: {
+    validar(){
+      this.state_registro = true;
+
+      if(this.validar_nombre == false || this.validar_nombre == null ||
+         this.validar_apellidoP == false || this.validar_apellidoP == null ||
+         this.validar_apellidoM == false || this.validar_apellidoM == null || 
+         this.validar_correoI == false || this.validar_correoI == null ||
+         this.validar_correoP == false || this.validar_correoP == null || 
+         this.validar_celular == false || this.validar_celular == null ||
+         this.validar_telefono == false || this.validar_telefono == null || 
+         this.validar_sexo == false || this.validar_sexo == null ||
+         this.validar_nacionalidad == false || this.validar_nacionalidad == null || 
+         this.validar_fechaN == false || this.validar_fechaN == null ||
+         this.validar_EstadoC == false || this.validar_EstadoC == null || 
+         this.validar_grupoS == false || this.validar_grupoS == null)
+          return;
+
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
+    },
+    isNumber (event) {
+      if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();
+    },
+    isText (event) {
+      if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
+    },
+    // formatCelular(e){
+    //  return String(e).substring(0,9);
+    // },    
+    // formatTelefono(e){
+    //  return String(e).substring(0,9);
+    // },
+    formatter (value) {
+      return String(value).substring(0,50).toUpperCase();
+    },
+    
+    async loadPaises() {
+      await axios
+        .get(`api/ubigeos/paises`)
+        .then(response => {
+          this.optionPais = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    registrar() {
+      axios
+        .post(route("escalafon.personales.store"), this.legajoForm)
+        .then(response => {
+          if(response.data.status){
+            this.persona_id = response.data.persona_id;
+            this.accion = "Mostrar";
+            this.$emit('persona_id', this.persona_id);
+            this.$emit('sgte', true);
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
+    },
+    actualizar() {
+      let id_persona =  this.persona_id == null ? this.personal.id : this.persona_id;
+      axios
+        .put(route("escalafon.personales.update", id_persona), this.legajoForm)
+        .then(response => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
+    },
+    limpiar() {
+      this.legajoForm.nombres = null;
+      this.legajoForm.apellido_paterno = null;
+      this.legajoForm.apellido_materno = null;
+      this.legajoForm.nacionalidad = null;
+      this.legajoForm.sexo = null;
+      this.legajoForm.fecha_nacimiento = null;
+      this.legajoForm.correo_institucional = null;
+      this.legajoForm.correo_principal = null;
+      this.legajoForm.telefono = null;
+      this.legajoForm.celular = null;
+      this.legajoForm.estado_civil = null;
+      this.legajoForm.grupo_sanguineo = null;
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
+    },
+  },
+};
+</script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
+  }
+</style>

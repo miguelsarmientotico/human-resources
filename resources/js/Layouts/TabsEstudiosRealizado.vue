@@ -2,29 +2,28 @@
   <div>
     <b-card no-body>
       <b-tabs card lazy>
-        <b-tab title="Estudio Principal">
+        <b-tab :title="info_estudio_1 ? info_estudio_1.escuela_grado : 'Estudio 1'">
           <tabs-estudios 
-            :grados="grados"
+            :info_estudio="info_estudio_1"
             :persona_id="persona_id"
-            :institucion_id="institucion_id"
             @child-tabIndex="changeTabIndex">
           </tabs-estudios>
         </b-tab>
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Estudio ' + i">
+
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Estudio '+ (i + 1)">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="i == (tabs.length + estudio.length)"
+                v-if="i >= info_estudios.length && tabs.length <= i"
                 size="sm"
                 variant="danger"
-                @click="closeTab(i - estudio.length)"
+                @click="closeTab(i)"
               >Cerrar pestaña</b-button>
             </div>
           </div>
           <tabs-estudios 
-            :grados="grados"
+            :info_estudio="info_estudio_data[i]"
             :persona_id="persona_id"
-            :institucion_id="institucion_id"
             @child-tabIndex="changeTabIndex"
           ></tabs-estudios>
         </b-tab>
@@ -45,57 +44,34 @@ import TabsEstudios from "./TabsEstudios";
 
 export default {
   name: "tabs-estudios-realizado",
+  components: {
+    TabsEstudios,
+  },
   props: {
     persona_id: Number,
-    grados: Array,
-    institucion_id: Array,
-  },
-  components: {
-  TabsEstudios,
+    info_estudios: Array,
   },
   data() {
     return {
       tabs: [],
       tabCounter: 1,
-      estudio: [],
+      info_estudio_1: null,
+      info_estudio_data: [],
+      titles: new Array(this.info_estudios.length),
     };
   },
   created() {
-    
+    for (let i = 1; i < this.info_estudios.length; i++) {
+      this.tabs.push(this.tabCounter++);
+      this.titles[i] = this.info_estudios[i].escuela_grado;
+    }
+
+    if(this.info_estudios.length){
+      this.info_estudio_1 = this.info_estudios[0];
+      this.info_estudio_data = this.info_estudios.slice(0);
+    }
   },
   methods: {
-    verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.estudioForm.status_doc =  true;
-    },
-    registrar(){
-       var self = this;
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data",
-        },
-      };
-
-      let formData = new FormData();
-      formData.append("estudio", this.files.file_doc);
-      const json = JSON.stringify(this.estudioForm);
-      formData.append("estudioForm", json);
-
-      axios
-        .post("escalafon/subir-archivo", formData, config)
-        .then(function (response) {
-          console.log(response.data);
-        })
-        .catch((error) => {
-          self.$forceUpdate();
-          console.log("Error: " + error);
-        });
-    },
-    actualizar() {
-    },
-    limpiar() {
-    },
     closeTab(x) {
       this.tabs.splice(x - 1, 1);
       this.tabCounter--;

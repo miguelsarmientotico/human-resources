@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Ubigeo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class UbigeoController extends Controller
 {
@@ -133,4 +134,28 @@ class UbigeoController extends Controller
 
     return redirect()->back()->with($result);
   }
+
+  public function getPaises()
+    {
+      $ubigeos = Ubigeo::select('id', 'description as value', 'description as text')->where('dpto', '00')->where('prov', '00')->where('dist', '00')->get();
+      return $ubigeos;
+    }
+
+    public function getDepartamentos()
+    {
+      $ubigeos = Ubigeo::select('id as value', DB::raw("CONCAT(description, ' - ', dpto) AS text"))->where('parent_id', 1)->get();
+      return $ubigeos;
+    }
+
+    public function getProvincias($dpto)
+    {
+      $ubigeos = Ubigeo::select('id as value', DB::raw("CONCAT(description, ' - ', prov) AS text"))->where('parent_id', $dpto)->get();
+      return $ubigeos;
+    }
+
+    public function getDistritos($prov)
+    {
+      $ubigeos = Ubigeo::select('id as value', DB::raw("CONCAT(description, ' - ', dist) AS text"))->where('parent_id', $prov)->get();
+      return $ubigeos;
+    }
 }

@@ -13,7 +13,6 @@ class Persona extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        //'documento_identidad_id',
         'nombres',
         'apellido_paterno',
         'apellido_materno',
@@ -28,7 +27,4 @@ class Persona extends Model
         'grupo_sanguineo',
         'fecha_nacimiento',
     ];
-
-
-
 }

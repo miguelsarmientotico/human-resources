@@ -16,6 +16,13 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\BancoBcpController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\UniversidadController;
+use App\Http\Controllers\TipoDocumentoController;
+use App\Http\Controllers\IdiomaController;
+use App\Http\Controllers\TipoDiscapacidadController;
+use App\Http\Controllers\GradoController;
+use App\Http\Controllers\InstitucionController;
+use App\Http\Controllers\UbigeoController;
+use App\Http\Controllers\PersonalController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,61 +35,52 @@ use App\Http\Controllers\UniversidadController;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+// });
 
-/*Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
+Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
     Route::get('/paises', [UbigeoController::class, 'getPaises'])->name('paises');
     Route::get('/departamentos', [UbigeoController::class, 'getDepartamentos'])->name('departamentos');
     Route::get('/{dpto}/provincias', [UbigeoController::class, 'getProvincias'])->name('provincias');
     Route::get('/{prov}/distritos', [UbigeoController::class, 'getDistritos'])->name('distritos');
-});*/
-
-Route::name('colegios.')->prefix('colegios')->group(function () {
-    Route::get('/in/{ubigeo_id}', [ColegioController::class, 'getByUbigeo']);
-    Route::get('/colegio/{cod}', [ColegioController::class, 'getByCod']);
-});
-
-Route::name('proceso_fases.')->prefix('proceso_fases')->group(function () {
-    Route::get('/{year}/{proceso_id}', [ProcesoFaseController::class, 'findAllProcesoFases']);
-});
-
-Route::name('tipo_docs.')->prefix('tipo_docs')->group(function () {
-    Route::get('/{tipo_doc_id}', [TipoDocController::class, 'buscarTipoDoc']);
 });
 
 Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
-    Route::get('/{docu_tipo_id}', [DocuTipoController::class, 'buscarDocuTipo']);
+    Route::get('/tipo-documentos', [TipoDocumentoController::class, 'buscarDocuTipo']);
 });
 
-Route::name('escuelas.')->prefix('escuelas')->group(function () {
-    Route::get('/pregrado', [EscuelaController::class, 'pregrado']);
-    Route::get('/{nues}/{espe}/pregrado', [EscuelaController::class, 'pregradoTraslado']);
-    Route::get('/{nues}/especialidades', [EspecialidadController::class, 'especialidades']);
-    Route::get('/{nues_nueva}/{nues_anterior}/{espe}/especialidades-nuevo', [EspecialidadController::class, 'especialidades_nuevo']);
-    Route::get('/{nues}/{ndoc}/especialidades', [EspecialidadController::class, 'especialidadesTraslados']);
-    Route::get('/instrumentos', [InstrumentoController::class, 'instrumentos']);
-    Route::get('/universidades', [UniversidadController::class, 'universidades']);
-    Route::get('/universidades-lisenciadas', [UniversidadController::class, 'universidades_lisenciadas']);
-    Route::get('/universidades-no-lisenciadas', [UniversidadController::class, 'universidades_no_lisenciadas']);
+Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
+    Route::get('/tipo-idiomas', [IdiomaController::class, 'buscarIdioTipo']);
 });
 
-Route::name('inscripciones.')->prefix('inscripciones')->group(function() {
-    Route::get('/{proceso_fase_id}/total-preinscritos', [InscripcionController::class, 'getTotalPreinscritos'])->name('total-preinscritos');
+Route::name('disc_tipos.')->prefix('disc_tipos')->group(function () {
+    Route::get('/tipo-discapacidades', [TipoDiscapacidadController::class, 'buscarDiscTipo']);
 });
 
-Route::name('datos.')->prefix('datos')->group(function () {
-    Route::get('/consulta-registro-sisacad/{dni}', [UserController::class, 'consultaSisacad']);
-    Route::get('/consulta-registro-postantiguo/{dni}', [UserController::class, 'consultaPostAntiguo']);
-    Route::get('/consulta-postulante/{user_id}', [UserController::class, 'consultaPostulante']);
+Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {
+    Route::get('/tipo-grados', [GradoController::class, 'buscarGradTipo']);
+});
+Route::name('inst_tipos.')->prefix('inst_tipos')->group(function () {
+    Route::get('/tipo-instituciones', [InstitucionController::class, 'buscarInstTipo']);
 });
 
-Route::name('verificar.')->prefix('verificar')->group(function () {
-    Route::get('/{inscripcion}', [BancoBcpController::class, 'pagoListo']);
+Route::name('ubig_tipos.')->prefix('ubig_tipos')->group(function () {
+    Route::get('/tipo-ubigeos', [UbigeoController::class, 'buscarUbigTipo']);
 });
-
 
 Route::name('documentos.')->prefix('documentos')->group(function () {
-    Route::get('show/{inscripcion}', [FileController::class, 'show']);
+    Route::get('/show/{id}', [PersonalController::class, 'verDocumento_DocumentoIdentidad'])->name('show');
+});
+
+Route::name('idiomas.')->prefix('idiomas')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Idioma'])->name('show');
+});
+
+Route::name('discapacidades.')->prefix('discapacidades')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Discapacidad'])->name('show');
+});
+
+Route::name('estudios.')->prefix('estudios')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Estudio'])->name('show');
 });

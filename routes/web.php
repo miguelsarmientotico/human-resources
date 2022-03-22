@@ -49,7 +49,7 @@ use App\Http\Controllers\DocumentoLegajoController;
 use App\Http\Controllers\TipoCategoriaController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\PDFController;
-
+use App\Http\Controllers\BusquedaController;
 
 use App\Http\Controllers\ReporteController;
 /*
@@ -90,29 +90,64 @@ Route::name('admin.')->prefix('admin')->group(function () {
 Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
 Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
 
-Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->name('SendTestEmail');
+//Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->name('SendTestEmail');
 Route::get('/usuarios/get_email',  [UsuarioController::class, 'get_user_email'])->name('usuarios.get_email');
 
 Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
 
-Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
+//Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
 
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
   /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
-  Route::post('/legajos/{legajo}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
-  Route::resource('legajos', PersonalController::class);
+  Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
+  Route::resource('personales', PersonalController::class)->parameters([
+    'personales' => 'personal'
+]);
 
-  /** MANEJO DE ARCHIVOS */
+  //CONSULTA PERSONA DETALLE
+  Route::get('consulta-persona/{persona}', [PersonalController::class, 'getPersonaDetalle'])->name('consulta-persona');
+  Route::get('consulta-documentos/{persona}', [PersonalController::class, 'getDocumentosDetalle'])->name('consulta-documentos');
+  // CONSULTA UBICACIONES PERSONA
+  Route::get('consulta-ubicaciones/{persona}', [PersonalController::class, 'getUbicacionesDetalle'])->name('consulta-ubicaciones');
+  // CONSULTA IDIOMAS PERSONA
+  Route::get('consulta-idiomas/{persona}', [PersonalController::class, 'getIdiomas'])->name('consulta-idiomas');
+  // CONSULTA ESTUDIOS PERSONA
+  Route::get('consulta-estudios/{persona}', [PersonalController::class, 'getEstudios'])->name('consulta-estudios');
+  // CONSULTA FAMILIARES PERSONA
+  Route::get('consulta-familiar/{persona}', [PersonalController::class, 'getFamiliar'])->name('consulta-familiar');
+  // CONSULTA DISCAPACIDADES
+  Route::get('consulta-discapacidad/{persona}', [PersonalController::class, 'getDiscapacidad'])->name('consulta-discapacidad');
+      
+
+  // AGREGANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
   Route::post('/registrar-documento', [PersonalController::class, 'registrarDocumento'])->name('registrar_documento');
   // AGREGANDO IDIOMAS CON ARCHIVOS
   Route::post('/registrar-idioma', [PersonalController::class, 'registrarIdioma'])->name('registrar_idioma');
+  // AGREGANDO DISCAPACIDADES CON ARCHIVOS
+  Route::post('/registrar-discapacidad', [PersonalController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
+  // AGREGANDO ESTUDIO CON ARCHIVOS
+  Route::post('/registrar-estudio', [PersonalController::class, 'registrarEstudio'])->name('registrar_estudio');
+  // AGREGANDO DIRECCIONES
+  Route::post('/registrar-direcciones', [PersonalController::class, 'registrarDirecciones'])->name('registrar_direcciones');
+  // AGREGANDO FAMILIARES
+  Route::post('/registrar-familiar', [PersonalController::class, 'registrarFamiliar'])->name('registrar_familiar');
 
-  /** Crear documento identidades */
-  Route::post('documento_identidadess', [PersonalController::class, 'crearDocumento'])->name('documento_identidadess');
+  // ACTUALIZANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
+  Route::post('/actualizar-documento/{documento_identidad}', [PersonalController::class, 'actualizarDocumento'])->name('actualizar_documento');
+  // ACTUALIZANDO IDIOMAS CON ARCHIVOS
+  Route::post('/actualizar-idioma/{registro_idioma}', [PersonalController::class, 'actualizarIdioma'])->name('actualizar_idioma');
+  // ACTUALIZANDO DISCAPACIDADES CON ARCHIVOS
+  Route::post('/actualizar-discapacidad/{registro_discapacidad}', [PersonalController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
+  // ACTUALIZANDO ESTUDIO CON ARCHIVOS
+  Route::post('/actualizar-estudio/{registro_estudio}', [PersonalController::class, 'actualizarEstudio'])->name('actualizar_estudio');
+  // ACTUALIZANDO DIRECCIONES
+  Route::post('/actualizar-direccion/{persona}', [PersonalController::class, 'actualizarDireccion'])->name('actualizar_direccion');
+  // ACTUALIZANDO FAMILIAR
+  Route::post('/actualizar-familiar/{familiar}', [PersonalController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
 
-  Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
-  Route::resource('cargolaborales', CargoLaboralesController::class);
+  //Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
+  //Route::resource('cargolaborales', CargoLaboralesController::class);
 
   Route::post('/estudios/{estudio}/restaurar', [EstudiosController::class, 'restore'])->name('estudios.restore');
   Route::resource('estudios', EstudiosController::class);
@@ -193,8 +228,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/tipo_documento_legajos/{tipo_documento_legajo}/restaurar', [TipoDocumentoLegajoController::class, 'restore'])->name('tipo_documento_legajos.restore');
   Route::resource('tipo_documento_legajos', TipoDocumentoLegajoController::class);
 
-  Route::post('/tipo_documento_archivos/{tipo_documento_archivo}/restaurar', [TipoDocumentoArchivoController::class, 'restore'])->name('tipo_documento_archivos.restore');
-  Route::resource('tipo_documento_archivos', TipoDocumentoArchivoController::class);
+  //Route::post('/tipo_documento_archivos/{tipo_documento_archivo}/restaurar', [TipoDocumentoArchivoController::class, 'restore'])->name('tipo_documento_archivos.restore');
+  //Route::resource('tipo_documento_archivos', TipoDocumentoArchivoController::class);
 
   Route::post('/tipo_discapacidades/{tipo_discapacidade}/restaurar', [TipoDiscapacidadController::class, 'restore'])->name('tipo_discapacidades.restore');
   Route::resource('tipo_discapacidades', TipoDiscapacidadController::class);
@@ -203,8 +238,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/personas/{persona}/restaurar', [PersonaController::class, 'restore'])->name('personas.restore');
   Route::resource('personas', PersonaController::class);
 
-  Route::post('/mimes/{mime}/restaurar', [MimesController::class, 'restore'])->name('mimes.restore');
-  Route::resource('mimes', MimeController::class);
+  //Route::post('/mimes/{mime}/restaurar', [MimesController::class, 'restore'])->name('mimes.restore');
+  //Route::resource('mimes', MimeController::class);
 
   Route::post('/instituciones/{institucion}/restaurar', [InstitucionController::class, 'restore'])->name('instituciones.restore');
   Route::resource('instituciones', InstitucionController::class);
@@ -286,14 +321,20 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/roles/{rol}/restaurar', [RolController::class, 'restore'])->name('roles.restore');
   Route::resource('roles', RolController::class);
+
+  
+  Route::get('busqueda/search',[BusquedaController::class,'search'])->name('busqueda.search');
+  Route::resource('busqueda', BusquedaController::class);
 });
 
 
-Route::name('reportes.')->prefix('reportes')->group(function () {
+/*Route::name('reportes.')->prefix('reportes')->group(function () {
   Route::post('inscritos', [ReporteController::class, 'getReporteInscritos'])->name('inscritos');
   Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
   Route::post('personas', [ReporteController::class, 'getReportePersonas'])->name('personas');
   Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
-});
+});*/
 
 Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
+Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
+

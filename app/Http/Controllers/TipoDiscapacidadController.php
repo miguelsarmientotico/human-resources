@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Hash;
 
 class TipoDiscapacidadController extends Controller
 {
+  public function buscarDiscTipo()
+  {
+      $tipo_disc = TipoDiscapacidad::select('id as value', 'descripcion as text')->get(); 
+      return $tipo_disc;
+  }
     //
   public function index(Request $request)
   {

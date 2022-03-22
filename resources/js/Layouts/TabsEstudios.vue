@@ -1,88 +1,178 @@
 <template>
   <div>
     <b-container>
-    <b-card>
-        <h5 style="color: #64001D;">Datos para crear un nuevo estudio.</h5>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Datos del Estudio"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+        <!-- <h5 style="color: #64001D;">Datos del estudio</h5> -->
             <b-row>
-              <b-col>
-                <b-form-group label-size="sm" id="input-group-19" label="Seleccione Grado:" label-for="input-2">
+              <b-col cols="4">
+                <b-form-group label-size="sm" id="input-group-19" label="Grado Académico:" label-for="input-2"
+                :state="validar_grado"
+                class="label"
+                invalid-feedback="Debe seleccionar el grado académico"
+                >
                   <b-form-select
                     v-model="estudioForm.grado_id"
                     size="sm"
-                    :options="grados">
+                    :disabled="accion == 'Mostrar'"
+                    :options="grados"
+                    class="mt-0 input"
+                    trim
+                    >
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione grado</option>
+                    </template>
                   </b-form-select>
                 </b-form-group>
               </b-col>
-              <b-col>
-                <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2">
+              <b-col >
+                <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2"
+                :state="validar_descripcionG"
+                class="label"
+                invalid-feedback="Debe ingresar la descripción"
+                >
                   <b-form-input
                     id="input-2"
                     v-model="estudioForm.descripcion_grado"
                     size="sm"
+                    class="input"
                     placeholder="Ingrese descripcion del grado"
+                    @keypress="isText($event)"
+                    :formatter="formatter"
                     autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                    trim
                   ></b-form-input>
                 </b-form-group>
               </b-col>
+              
+            </b-row>
+            <b-row>
+              <b-col cols="4">
+                <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtención:" label-for="input-2"
+                :state="validar_fechaO"
+                class="label"
+                invalid-feedback="Fije la fecha de obtencion"  
+                >
+                  <b-form-datepicker
+                    v-model="estudioForm.fecha_obtencion"
+                    size="sm"
+                    class="mb-2 input"
+                    :disabled="accion == 'Mostrar'"
+                    placeholder="Seleccione fecha"
+                    :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
+                    trim
+                    >
+                    </b-form-datepicker>
+                </b-form-group>
+              </b-col>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2">
-                  <b-form-select
+                <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2"
+                :state="validar_institucion"
+                class="label"
+                invalid-feedback="Debe seleccionar la institucion"  
+                >
+                  <!-- <b-form-select
                     v-model="estudioForm.institucion_id"
                     size="sm"
-                    :options="optionsInstitucion">
-                  </b-form-select>
+                    class="mt-0 input"
+                    :disabled="accion == 'Mostrar'"
+                    :options="optionsInstitucion"
+                    trim
+                    >
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione institución</option>
+                    </template>
+                  </b-form-select> -->
+                  <v-select
+                      size="lg"
+                      v-model="estudioForm.institucion_id"
+                      :options="optionsInstitucion"
+                      class="input"
+                      style="border-radius:8px;"
+                      label="text"
+                      value="value"
+                      :reduce="(institucion) => institucion.value"
+                      placeholder="Búsqueda por nombre de la institución"
+                      :disabled="accion == 'Mostrar'"
+                      trim
+                  />
                 </b-form-group>
               </b-col>
             </b-row>
             <b-row>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtencion:" label-for="input-2">
-                  <b-form-datepicker
-                    v-model="estudioForm.fecha_obtencion"
-                    size="sm"
-                    class="mb-2">
-                    </b-form-datepicker>
+                <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2"
+                :state="validar_sunedu"
+                class="label"
+                invalid-feedback="Debe seleccionar SI/NO"                
+                >
+                  <b-form-radio
+                    v-model="estudioForm.validado_sunedu"
+                    :disabled="accion == 'Mostrar'"
+                    :value="true"
+                    trim
+                    style="color: #3b3342;"
+                    ><span style="font-weight: 100 !important;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      ">Si</span>
+                  </b-form-radio>
+                  <b-form-radio
+                    v-model="estudioForm.validado_sunedu"
+                    :disabled="accion == 'Mostrar'"
+                    :value="false"
+                    trim
+                    style="color: #3b3342;"
+                    ><span style="font-weight: 100 !important;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      ">No</span>
+                  </b-form-radio>
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2">
-                  <b-form-select
-                    v-model="estudioForm.fecha_obtencion"
-                    size="sm"
-                    :options="optionsSINO">
-                  </b-form-select>
-                </b-form-group>
               </b-col>
               <b-col>
-                <!-- <b-form-group label-size="sm" id="input-group-19" label="Realiza Investigación:" label-for="input-2">
-                  <b-form-select
-                    size="sm"
-                    :options="optionsSINO">
-                  </b-form-select>
-                </b-form-group> -->
               </b-col>
             </b-row>
-          <b-row>
+          <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
             <b-card-body class="text-center tw-justify-items-center">
               <div
                   class="border border-secondary rounded text-secondary m-3 p-3"
                   style="border-width: 3px !important"
                 >
+                <div v-if="has_file"
+                  class="m-0 text-light rounded container" style="text-align: center !important;">
+                  <b-button
+                    style="background-color:#311b92; width: 300px;"
+                    size="sm"
+                    @click="showDocument()"
+                    title="Ver documento"
+                  >
+                    <span style="font-size:14px;">Ver Documento</span>
+                    <i class="fa fa-eye" style="color:white !important;"></i>
+                  </b-button>
+                </div>
                   <div class="w-8 border-r px-1">
                     <div class="container">
-                      <div class="m-2" v-if="idiomaForm.status_doc == null || idiomaForm.status_doc == false">
+                      <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
                         Ningún archivo seleccionado
                       </div>
                       <div v-else class="m-2">
                         <b>Archivo cargado:</b> {{ files.file_doc.name }}
                       </div>
                       <div
-                          style="background-color: #113b66; width: 300px"
                           class="text-center text-light rounded container"
+                          :style="accion == 'Crear' || accion == 'Editar' ? 
+                          'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
                         >
                           <label>
                             <span
-                              v-if="idiomaForm.status_doc == null || idiomaForm.status_doc == false"
+                              v-if="files.status_doc == null || files.status_doc == false"
                               >Click para subir archivo
                             </span>
                             <span v-else>Click para cambiar archivo</span>
@@ -90,6 +180,7 @@
                               @change="verNombreArchivo($event)"
                               type="file"
                               class="sr-only"
+                              :disabled="accion == 'Mostrar'"
                             />
                           </label>
                         </div>
@@ -100,9 +191,19 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button variant="danger">Limpiar</b-button>
-              <b-button @click="registrar" variant="success">
+              <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
+              >
                 Registrar
+              </b-button>
+              <b-button squared
+                v-if="accion == 'Mostrar'"
+                @click="accion = 'Editar'"
+                variant="warning"
+                >Editar</b-button
+              >
+              <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
+                Actualizar
               </b-button>
             </b-col>
           </b-row>
@@ -117,39 +218,31 @@ export default {
   name: "tabs-estudios",
   props: {
     persona_id: Number,
-    grados: Array,
+    info_estudio: Object,
   },
   data() {
     return {
-      tabs: [],
-      tabCounter: 1,
-
+      estudio_id: null,
+      accion: "",
+      grados: [],
+      optionsInstitucion: [],
       estudioForm:{
-          grado_id: this.grado_id,
-          tipo_documento_legajo_id: 1,
-          descripcion_grado: this.descripcion_grado,
-          institucion_id: 1,
-          fecha_obtencion: this.fecha_obtencion,
-          validado_sunedu: this.validado_sunedu,
+          grado_id: null,
+          descripcion_grado: null,
+          institucion_id: null,
+          fecha_obtencion: null,
+          validado_sunedu: null,
+          tipo_documento_legajo_id: 4,
           persona_id: this.persona_id,
-
       },
-
       files: {
         status_doc: null,
         file_doc: null,
       },
-
       optionsNivelIdioma:[
         { value: '1', text: 'BÁSICO' },
         { value: '2', text: 'INTERMEDIO' },
         { value: '3', text: 'AVANZADO' },
-      ],
-      optionsInstitucion:[
-          { value: 'UNIVERSIDAD NACIONAL SAN AGUSTIN', text: 'UNIVERSIDAD NACIONAL SAN AGUSTIN' },
-          { value: 'UNIVERSISDAD NACIONAL DE INGENIERIAS', text: 'UNIVERSISDAD NACIONAL DE INGENIERIAS' },
-          { value: 'UNIVERSIDAD TECNOLOGICA DEL PERU', text: 'UNIVERSIDAD TECNOLOGICA DEL PERU' },
-          { value: 'UNIVERSODAD CATOLICA SANTA MARIA', text: 'UNIVERSODAD CATOLICA SANTA MARIA' },
       ],
       optionPais:[
         { value: 'PERÚ', text: 'PERÚ' },
@@ -164,19 +257,73 @@ export default {
         { value: true, text: 'SI' },
         { value: false, text: 'NO' },
       ],
+      state_registro: false,
+      has_file: false,
     };
   },
   created() {
-    
+    if(!this.info_estudio || !this.info_estudio.id){
+      this.accion = "Crear";
+    } else {
+      this.estudioForm = {
+        grado_id: this.info_estudio.grado_id,
+        descripcion_grado: this.info_estudio.escuela_grado,
+        institucion_id: this.info_estudio.institucion_id,
+        fecha_obtencion: this.info_estudio.fecha_obtencion,
+        validado_sunedu: this.info_estudio.validado_sunedu,
+        tipo_documento_legajo_id: 4,
+        persona_id: this.persona_id,
+      },
+      this.has_file = this.info_estudio.documento_legajo_id ? true : false;
+      this.accion = "Mostrar";
+    }
+    this.buscarTipoGrados();
+    this.buscarInstTipo();
+  },
+  computed: {
+    validar_grado() {
+      return (this.state_registro && this.estudioForm.grado_id == null) ?  false : true;
+    },
+    validar_descripcionG() {
+      if(this.state_registro)
+        return (this.estudioForm.descripcion_grado == null) ? false : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length <= 100;
+      return (this.estudioForm.descripcion_grado == null) ? null : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length <= 100;
+    },
+    validar_sunedu() {
+      return (this.state_registro && this.estudioForm.validado_sunedu == null) ?  false : true;
+    },
+    validar_institucion() {
+      return (this.state_registro && this.estudioForm.institucion_id == null) ?  false : true;
+    },
+    validar_fechaO() {
+      return (this.state_registro && this.estudioForm.fecha_obtencion == null) ?  false : true;
+    },
   },
   methods: {
+    validar(){
+      this.state_registro = true;
+
+      if(this.validar_grado == false || this.validar_descripcionG == false || this.validar_sunedu == false ||
+         this.validar_institucion == false || this.validar_fechaO == false)
+        return;
+      
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
+    },
+    formatter (value) {
+      return String(value).substring(0,100).toUpperCase();
+    },
+    isText (event) {
+      if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
+    },
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
-      this.idiomaForm.status_doc =  true;
+      this.files.status_doc =  true;
     },
     registrar(){
-       var self = this;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -185,34 +332,111 @@ export default {
 
       let formData = new FormData();
       formData.append("documento", this.files.file_doc);
-      const json = JSON.stringify(this.idiomaForm);
-      formData.append("idiomaForm", json);
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
 
       axios
-        .post("escalafon/subir-archivo", formData, config)
-        .then(function (response) {
-          console.log(response.data);
+        .post("escalafon/registrar-estudio", formData, config)
+        .then((response) => {
+          if(response.data.status){
+            this.estudio_id = response.data.estudio_id;
+            if(this.files.file_doc != null) this.has_file = true;
+            this.accion = "Mostrar";  
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
         })
         .catch((error) => {
-          self.$forceUpdate();
+          this.$forceUpdate();
           console.log("Error: " + error);
         });
     },
     actualizar() {
+      let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_estudio", id_estudio), formData, config)
+        .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
     },
     limpiar() {
+        this.estudioForm.grado_id = null;
+        this.estudioForm.descripcion_grado = null;
+        this.estudioForm.institucion_id = null;
+        this.estudioForm.fecha_obtencion = null;
+        this.estudioForm.validado_sunedu = null;
+        this.files.status_doc = null;
+        this.files.file_doc = null;
     },
-    closeTab(x) {
-      this.tabs.splice(x - 1, 1);
-      this.tabCounter--;
+    async buscarTipoGrados() {
+      let me = this;
+      await axios
+        .get(`api/grad_tipos/tipo-grados`)
+        .then(function (response) {
+          me.grados = response.data;
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
     },
-    newTab() {
-      this.tabs.push(this.tabCounter++);
+    async buscarInstTipo() {
+      let me = this;
+      await axios
+        .get(`api/inst_tipos/tipo-instituciones`)
+        .then(function (response) {
+          me.optionsInstitucion = response.data;
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
     },
-
-    changeTabIndex: function (value) {
-      this.$emit("child-tabIndex", value);
+    showDocument() {
+      let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
+      window.open(process.env.MIX_APP_URL + `api/estudios/show/${id_estudio}`,
+          "_blanck"
+      );
     },
   },
 };
 </script>
+<style scoped>
+/* estilo label */
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
+  }
+</style>

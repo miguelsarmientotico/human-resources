@@ -9,13 +9,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Familia extends Model
 {
     use HasFactory,SoftDeletes;
-    protected $table = 'familias';
+    protected $table = 'familiares';
     public $timestamps = true;
 
     protected $fillable = [
         'titular_persona_id',
         'familiar_persona_id',
-        'tipo_familia_id',
+        'tipo_familiar_id',
     ];
 
     public function titular_persona(){

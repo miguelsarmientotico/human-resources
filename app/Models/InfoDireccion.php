@@ -16,10 +16,11 @@ class InfoDireccion extends Model
         'ubigeo_id',
         'direccion',
         'referencia',
-        'tipo'
+        'tipo',
+        'persona_id'
     ];
 
-    public function ubigeo(){
+    public function ubigeo_info(){
         return $this->belongsTo(Ubigeo::class, 'ubigeo_id', 'id');
     }
 }

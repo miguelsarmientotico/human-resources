@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Grado extends Model
 {
     use HasFactory,SoftDeletes;
-    protected $table = 'grados';
+    protected $table = 'grados';    
     public $timestamps = true;
 
     protected $fillable = [

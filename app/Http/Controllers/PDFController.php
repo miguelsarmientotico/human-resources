@@ -138,4 +138,9 @@ class PDFController extends Controller
     return $pdf->download('test.pdf');
   }
 
+  public function downloadpdf2(Persona $persona)
+  {
+    $pdf = PDF::loadView('ficha_persona_2', ['persona'=>$persona]);
+    return $pdf->download('test.pdf');
+  }
 }

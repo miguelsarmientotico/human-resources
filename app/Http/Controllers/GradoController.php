@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Hash;
 
 class GradoController extends Controller
 {
+  public function buscarGradTipo()
+  {
+      $tipo_grad = Grado::select('id as value', 'descripcion as text')->get(); 
+      return $tipo_grad;
+  }
     //
   public function index(Request $request)
   {

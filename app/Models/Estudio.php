@@ -14,7 +14,7 @@ class Estudio extends Model
 
     protected $fillable = [
       'grado_id',
-      'descripcion_grado',
+      'escuela_grado',
       'institucion_id',
       'fecha_obtencion',
       'validado_sunedu' ,
@@ -25,7 +25,13 @@ class Estudio extends Model
     public function grado(){
         return $this->belongsTo(Grado::class, 'grado_id', 'id');
     }
+    
     public function institucion(){
         return $this->belongsTo(Institucion::class, 'institucion_id', 'id');
+    }
+
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
     }
 }

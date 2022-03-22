@@ -28,7 +28,8 @@
               <i :class="tab.icon" style="color:white;"></i>
               <span style="color:white;">{{ tab.name | capitalize }}</span>
             </inertia-link>
-            <template v-else>
+            <!-- <template v-else> -->
+            <template v-else-if="tab.show">
               <a
                 href="javascript: void(0);"
                 class="has-arrow waves-effect"
@@ -61,7 +62,7 @@
             </template>
           </li>
 
-          <li :class="{ 'mm-active': path == 'dashboard' }">
+          <!-- <li :class="{ 'mm-active': path == 'dashboard' }">
             <inertia-link
               :class="{ active: path == 'dashboard' }"
               :href="route('admin.dashboard')"
@@ -70,7 +71,7 @@
               <i class="uil-home-alt" style="color:white;"></i>
               <span style="color:white;">Dashboard</span>
             </inertia-link>
-          </li>
+          </li> -->
           <!--
           <li
           >
@@ -131,10 +132,16 @@ export default {
           icon: "uil-home-alt",
           children: null,
           path: route("admin.dashboard"), // Si no tiene children debe tener rutas
+          show: this.$permissions.can([{ name: 'Listar Inicio' }]),
         },
         {
           name: "administracion",
+          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
           children: [
+            {
+              name: "Permisos",
+              path: route("escalafon.permissions.index"),
+            },
             {
               name: "Usuarios ",
               path: route("escalafon.usuarios.index"), 
@@ -144,19 +151,16 @@ export default {
               name: "Roles",
               path: route("escalafon.roles.index"),
             },
-            {
-              name: "Permisos",
-              path: route("escalafon.permissions.index"),
-            },
           ],
-          icon: "uil-home-alt",
+          icon: "uil-user-square",
         },
         {
           name: "escalafon",
+          show: this.$permissions.can([{ name: 'Listar Escalafon' }]),
           children: [
             {
               name: "Legajos",
-              path: route("escalafon.legajos.index"),
+              path: route("escalafon.personales.index"),
             },
             {
               name: "Rol del Personal",
@@ -182,11 +186,16 @@ export default {
               name: "Personal",
               path: "#",
             },
+            {
+              name: "Busqueda de Personas",
+              path: route("escalafon.busqueda.index"),
+            },
           ],
-          icon: "uil-home-alt",
+          icon: "uil-books",
         },
         {
           name: "configuración",
+          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
           children: [
             {
               name: "Roles de Usuario",
@@ -241,11 +250,12 @@ export default {
               path: route("escalafon.ubigeos.index"),
             },
           ],
-          icon: "uil-home-alt",
+          icon: "uil-cog",
 
         },
         {
           name: "infomacion complementaria",
+          show: this.$permissions.can([{ name: 'Listar InfomacionComplementaria' }]),
           children: [
             //{
             //name: "Documentos Legajos",
@@ -291,24 +301,33 @@ export default {
               name: "Instituciones",
               path: route("escalafon.instituciones.index"),
             },
-            //{
-            //name: "Info Discapacidades",
-            //path: route("escalafon.info_discapacidades.index"),
-            //},
-            //{
-            //name: "Info Direcciones",
-            //path: route("escalafon.info_direcciones.index"),
-            //},
-            //{
-            //name: "Familias",
-            //path: route("escalafon.familias.index"),
-            //},
             {
-              name: "Reporte",
-              path: route("reportes.viewgenerales"),
+              name: "Info Discapacidades",
+              path: route("escalafon.info_discapacidades.index"),
+            },
+            {
+              name: "Info Direcciones",
+              path: route("escalafon.info_direcciones.index"),
+            },
+            {
+              name: "Familias",
+              path: route("escalafon.familias.index"),
             },
           ],
           icon: "uil-home-alt",
+
+        },
+        {
+          name: "operador",
+          show: this.$permissions.can([{ name: 'Listar Reportes' }]),
+          children: [
+            {
+              name: "Reporte",
+              //path: route("reportes.viewgenerales"),
+              path: "#",
+            },
+          ],
+          icon: "uil-phone-alt",
 
         },
         // {

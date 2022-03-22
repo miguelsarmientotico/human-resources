@@ -3,8 +3,8 @@
     <div class="card">
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="float-right btn btn-success"
-          :href="route('escalafon.legajos.create')"
+          class="btn btn-success float-right"
+          :href="route('escalafon.personales.create')"
         >
           Nuevo
         </inertia-link>
@@ -85,10 +85,11 @@
           <template v-slot:cell(acciones)="row">
              <inertia-link
               v-if="!row.item.deleted_at"
-              class="btn btn-primary btn-sm"
-              :href="route('escalafon.legajos.show', row.item.id)"
+              class="btn btn-warning btn-sm"
+              :href="route('escalafon.personales.show', row.item.id)"
             >
-              <b-icon icon="eye"></b-icon>
+              <b-icon icon="pencil-square"
+               variant="light"></b-icon>
             </inertia-link> 
             <!-- <b-button
               v-if="!row.item.deleted_at"
@@ -111,9 +112,19 @@
             <b-button
                 size="sm"
                 @click="row.toggleDetails"
-                class="mt-0 mr-2"
+                class="mr-2 mt-0"
+                variant="success"
+                style="font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font: 11pt/11pt 'Exo';"
             >
-                {{ row.detailsShowing ? "Ocultar" : "Mostrar" }} Detalles
+                {{row.detailsShowing ? "Ocultar" : "Mostrar"}} Ficha
+                <b-icon v-if="row.detailsShowing == true "
+                  icon="chevron-up"
+                  variant="light">
+                </b-icon>
+                <b-icon v-if="row.detailsShowing == false "
+                  icon="chevron-down"
+                  variant="light">
+                </b-icon>
             </b-button>
               <b-button
                 size="sm"
@@ -123,8 +134,8 @@
                 Descarga Pdf
               </b-button>
           </template>
-          <template v-slot:row-details="row" >
-              <data_form_legajo :consulta="row.item"></data_form_legajo>
+          <template v-slot:row-details="row">
+              <data_form_legajo :persona_id="row.item.id"></data_form_legajo>
           </template>
          </b-table>
         <b-row>
@@ -139,7 +150,7 @@
             ></b-pagination>
           </b-col>
         </b-row>          
-        <b-col id="pdf-viewer"> hols</b-col>
+        <!--<b-col id="pdf-viewer"> hols</b-col>-->
       </div>
     </div>
   </admin-layout>
@@ -151,7 +162,7 @@ import data_form_legajo from "@/Components/data-legajo.vue";
 import PDFObject from "pdfobject";
 
 export default {
-  name: "escalafon.legajo.index",
+  name: "escalafon.personales.index",
   components: {
     AdminLayout,
     data_form_legajo,
@@ -161,58 +172,34 @@ export default {
       fields: [
         {
           key: "id",
-          label: "ID",
+          label: "N°",
           sortable: true,
           class: "text-center",
         },
         {
-          key: "id",
-          label: "TIPO DOCUMENTO",
+          key: "nombre",
+          label: "Apellidos y Nombres",
+          sortable: true,
+          class: "text-center",
+        },
+         {
+          key: "numero_documento",
+          label: "# Documento Principal",
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: "correo_institucional",
+          label: "Correo institucional",
           class: "text-center",
           sortable: true,
         },
         {
-          key: "id",
-          label: "NUMERO DOCUMENTO",
+          key: "telefonos",
+          label: "Celular/Teléfono",
           class: "text-center",
           sortable: true,
         },
-        {
-          key: "nombres",
-          label: "NOMBRE",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "telefono",
-          label: "TELEFONO",
-          class: "text-center",
-          sortable: true,
-        },
-        // {
-        //   key: "vinculo_laboral",
-        //   label: "VINCULO LABORAL",
-        //   class: "text-center",
-        //   sortable: true,
-        // },
-        {
-          key: "celular",
-          label: "CELULAR",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "fecha_nacimiento",
-          label: "FECHA NACIMIENTO",
-          class: "text-center",
-          sortable: true,
-        },
-        // {
-        //   key: "sexo",
-        //   label: "OBSERVACIÓN",
-        //   class: "text-center",
-        //   sortable: true,
-        // },
         // { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
@@ -228,7 +215,7 @@ export default {
     };
   },
   created() {
-    console.log(data_form_legajo);
+    
   },
   methods: {
     loadDocument(persona) {
@@ -252,7 +239,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/legajos${params}`);
+      const promise = axios.get(`escalafon/personales${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;
@@ -271,7 +258,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.personales.destroy", [item.id]));
             this.refreshTable();
           }
         });
@@ -287,7 +274,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.personales.restore", [item.id]));
             this.refreshTable();
           }
         });

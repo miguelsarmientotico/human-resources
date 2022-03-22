@@ -15,6 +15,7 @@ use App\Models\InfoDiscapacidad;
 use App\Models\Grado;
 use App\Models\Institucion;
 use App\Models\InfoIdioma;
+use App\Models\InfoDireccion;
 use App\Models\Estudio;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -26,11 +27,19 @@ class PersonalController extends Controller
         if(!$request->has('page')){
             return Inertia::render('Escalafon/ListarLegajo');
         }
-        // busca por codigo de trabajador
-        $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%');
-        
-        $sortby = $request->sortby;
 
+        $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%')
+            ->leftJoin('documento_identidades', function ($join) {
+                $join->on('documento_identidades.persona_id', 'personas.id')
+                ->where('documento_identidades.es_principal', true);
+            })
+            ->select(\DB::raw("CONCAT(personas.apellido_paterno, ' ', personas.apellido_materno,'/ ',personas.nombres) as nombre"),
+             'documento_identidades.numero_documento as numero_documento',
+             'personas.correo_institucional', 'personas.id', \DB::raw("CONCAT(personas.celular,' / ',personas.telefono) as telefonos"),)
+            ->whereNotNull('path')
+            ->orderBy('id', 'ASC');
+
+        $sortby = $request->sortby;
         if ($sortby && !empty($sortby)) {                        
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
@@ -41,89 +50,159 @@ class PersonalController extends Controller
 
         return $query->paginate($request->size);
     }
-    public function show(Persona $legajo){
-        $tipo_documentos = TipoDocumento::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        $idiomas = Idioma::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        $tipo_discapacidades = TipoDiscapacidad::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        $grados = Grado::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        return Inertia::render('Escalafon/NuevoLegajo', compact('legajo', 'tipo_documentos', 'idiomas','tipo_discapacidades','grados'));
-    }
 
-    public function update(Request $request, Persona $legajo)
-    {
-        \Log::info($request);
-        dd($request);
-        $input = $request->validate([
-            'id' => 'required',
-        ]);
-        dd($legajo);
+    public function show(Persona $personal){
+        $info_documentos = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
+            ->select('documento_identidades.*', 'td.descripcion')
+            ->where('documento_identidades.persona_id', $personal->id)
+            ->orderBy('documento_identidades.id', 'ASC')
+            ->get();
 
-        $legajo->nombres = $request->nombres;
-        $legajo->apellido_paterno = $request->apellido_paterno;
-        $legajo->apellido_materno = $request->apellido_materno;
-        $legajo->nacionalidad = $request->nacionalidad;
-        $legajo->sexo = $request->sexo;
-        $legajo->edad = $request->edad;
-        $legajo->correo_institucional = $request->correo_institucional;
-        $legajo->correo_principal = $request->correo_principal;
-        $legajo->telefono = $request->telefono;
-        $legajo->celular = $request->celular;
-        $legajo->estado_civil = $request->estado_civil;
-        $legajo->grupo_sanguineo = $request->grupo_sanguineo;
-        $legajo->fecha_nacimiento = $request->fecha_nacimiento;
+        $ubicaciones = InfoDireccion::join('ubigeos as u', 'u.id', 'info_direcciones.ubigeo_id')
+            ->select('info_direcciones.*', 'u.*')
+            ->where('info_direcciones.persona_id', $personal->id)
+            ->get();
 
-        if ($legajo->update()) {
-            $result = ['successMessage' => 'Actualizado con éxito'];
-        } else {
-            $result = ['errorMessage' => 'No se pudo actualizar'];
+        foreach($ubicaciones as $u)
+        {
+            if($u->ubigeo_info->parent_id != null){
+                $u->distrito = $u->ubigeo_info->id;
+                $u->provincia = $u->ubigeo_info->ubigeo_parent->id;
+                $u->departamento = $u->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+                $u->pais = $u->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+            } else {
+                $u->pais = $u->ubigeo_info->description;
+            }
         }
 
-        return redirect()->route('escalafon.legajos.index')->with($result);
+        $info_idiomas = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
+            ->select('info_idiomas.*', 'i.descripcion')
+            ->where('info_idiomas.persona_id', $personal->id)
+            ->orderBy('info_idiomas.id', 'ASC')
+            ->get();
+
+        $info_estudios = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')
+            ->join('instituciones as i', 'i.id', 'estudios.institucion_id')
+            ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+            ->where('estudios.persona_id', $personal->id)
+            ->orderBy('estudios.id', 'ASC')
+            ->get();
+
+        $info_familiares = Familia::join('personas as p', 'p.id', 'familiares.familiar_persona_id')
+            ->select('familiares.*', 'p.*')
+            ->where('familiares.titular_persona_id', $personal->id)
+            ->orderBy('familiares.id', 'ASC')
+            ->get();
+
+        $direccion_familiares = InfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
+
+        foreach( $direccion_familiares as $i => $df ) {
+            $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
+            $info_familiares[$i]->direccion = $df->direccion;
+            $info_familiares[$i]->referencia =$df->referencia;
+            if($df->ubigeo_info->parent_id != null){
+                $info_familiares[$i]->distrito = $df->ubigeo_info->id;
+                $info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
+                $info_familiares[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+                $info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+            } else {
+                $info_familiares[$i]->pais = $df->ubigeo_info->description;
+            }
+        }
+
+        $info_discapacidades = InfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'info_discapacidades.tipo_discapacidad_id')
+            ->select('info_discapacidades.*', 'td.descripcion')
+            ->where('info_discapacidades.persona_id', $personal->id)
+            ->orderBy('info_discapacidades.id', 'ASC')
+            ->get();
+
+        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades'));
     }
 
     public function create()
     {
-        $legajo = null;
-        $tipo_documentos = TipoDocumento::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        $idiomas = Idioma::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        $tipo_discapacidades = TipoDiscapacidad::select('id as value', 'descripcion as text')->orderBy('descripcion', 'ASC')->get();
-        $grados = Grado::select('id as value', 'descripcion as text')->orderBy('id', 'ASC')->get();
-        return Inertia::render('Escalafon/NuevoLegajo', compact('legajo', 'tipo_documentos', 'idiomas','tipo_discapacidades','grados'));
+        $personal = null;
+        $info_documentos = [];
+        $ubicaciones = [];
+        $info_idiomas = [];
+        $info_estudios = [];
+        $info_familiares = [];
+        $info_discapacidades = [];
+        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades'));
     }
 
     public function store(Request $request)
     {
-        $persona = new Persona;
-        $persona->nombres = $request->nombres;
-        $persona->apellido_paterno = $request->apellido_paterno;
-        $persona->apellido_materno = $request->apellido_materno;
-        $persona->nacionalidad = $request->nacionalidad;
-        $persona->sexo = $request->sexo;
-        $persona->fecha_nacimiento = $request->fecha_nacimiento;
-        $persona->correo_institucional = $request->correo_institucional;
-        $persona->correo_principal = $request->correo_principal;
-        $persona->telefono = $request->telefono;
-        $persona->celular = $request->celular;
-        $persona->estado_civil = $request->estado_civil;
-        $persona->grupo_sanguineo = $request->grupo_sanguineo;
-        $year = now()->year;
-        $persona->path = $year.'/';
-        $persona->save();
+        try {
+            \DB::beginTransaction();
 
-        if($persona->save()){
-            return response()->json(['errors' => null, 'persona_id' => $persona->id]);
+            $persona = new Persona;
+            $persona->nombres = $request->nombres;
+            $persona->apellido_paterno = $request->apellido_paterno;
+            $persona->apellido_materno = $request->apellido_materno;
+            $persona->nacionalidad = $request->nacionalidad;
+            $persona->sexo = $request->sexo;
+            $persona->fecha_nacimiento = $request->fecha_nacimiento;
+            $persona->correo_institucional = $request->correo_institucional;
+            $persona->correo_principal = $request->correo_principal;
+            $persona->telefono = $request->telefono;
+            $persona->celular = $request->celular;
+            $persona->estado_civil = $request->estado_civil;
+            $persona->grupo_sanguineo = $request->grupo_sanguineo;
+            $year = now()->year;
+            $persona->path = $year.'/';
+            $persona->save();
+
+            $persona->path = $persona->path . $persona->id;
+            $persona->update();
+
+            \DB::commit();
+            $msg = "Personal registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
+
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $msg = "No se pudo registrar el Personal.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'persona_id' => null]);
         }
-        else{
-            return response()->json(['errors' => 'No se pudo crear el Personal', 'persona_id' => null]);
-        }
-        //return redirect()->route('escalafon.legajos.index')->with($result);
-        
     }
-    public function destroy(Persona $legajo){
-        if ($legajo->delete()) {
-            $result = ['successMessage' => 'Legajo eliminado con éxito'];
+
+    public function update(Request $request, Persona $personal)
+    {
+        try {
+            \DB::beginTransaction();
+
+            $personal->nombres = $request->nombres;
+            $personal->apellido_paterno = $request->apellido_paterno;
+            $personal->apellido_materno = $request->apellido_materno;
+            $personal->nacionalidad = $request->nacionalidad;
+            $personal->sexo = $request->sexo;
+            $personal->fecha_nacimiento = $request->fecha_nacimiento;
+            $personal->correo_institucional = $request->correo_institucional;
+            $personal->correo_principal = $request->correo_principal;
+            $personal->telefono = $request->telefono;
+            $personal->celular = $request->celular;
+            $personal->estado_civil = $request->estado_civil;
+            $personal->grupo_sanguineo = $request->grupo_sanguineo;
+            $personal->update();
+
+            \DB::commit();
+            $msg = "Personal actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $msg = "No se pudo actualizar el Personal.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function destroy(Persona $persona){
+        if ($persona->delete()) {
+            $result = ['successMessage' => 'Personal eliminado con éxito'];
         } else {
-            $result = ['errorMessage' => 'No se pudo eliminar el Legajo'];
+            $result = ['errorMessage' => 'No se pudo eliminar el Personal'];
         }
 
         return redirect()->back()->with($result);
@@ -132,13 +211,13 @@ class PersonalController extends Controller
     public function restore($id)
     {
         try {
-            $legajo = Persona::withTrashed()->findOrFail($id);
-            $legajo->restore();
-            $result = ['successMessage' => 'Legajo restaurado con éxito'];
+            $persona = Persona::withTrashed()->findOrFail($id);
+            $persona->restore();
+            $result = ['successMessage' => 'Personal restaurado con éxito'];
         }
         catch(\Exception $e) {
-            $result = ['errorMessage' => 'No se pudo restaurar el Legajo'];
-            \Log::warning('LegajoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+            $result = ['errorMessage' => 'No se pudo restaurar el Personal'];
+            \Log::warning('PersonaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
         }        
         return redirect()->back()->with($result);
     }
@@ -146,29 +225,25 @@ class PersonalController extends Controller
     public function registrarDocumento(Request $request)
     {
         $this->validate($request, [
-            'documento' => 'nullable|file|mimes:pdf|max:2048',
             'documentoForm' => 'required',
         ]);
-       
         $newData = $request->all();
         $form = json_decode($newData['documentoForm']);
 
         try {
             \DB::beginTransaction();
-
-            if($form->es_principal){ // Actualiza el path principal
-                $persona = Persona::find($form->persona_id);
-                $persona->path = substr($persona->path, 0, strrpos($persona->path, '/') + 1) . $form->numero_documento;
-                $persona->save();
-            }
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $tipo_documento = TipoDocumento::find($form->tipo_documento_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -195,23 +270,209 @@ class PersonalController extends Controller
             $documento_identidad->persona_id = $form->persona_id;
             $documento_identidad->fecha_vencimiento = $form->fecha_vencimiento;
             $documento_identidad->es_principal = $form->es_principal;
+            $documento_identidad->servicio_militar = $form ? $form->servicio_militar : null;
+            $documento_identidad->arma_militar = $form ? $form->arma_militar : null;
+            $documento_identidad->clase_militar = $form ? $form->clase_militar : null;
+            $documento_identidad->grado_militar = $form ? $form->grado_militar : null;
+            $documento_identidad->categoria_licencia = $form ? $form->categoria_licencia : null;
             $documento_identidad->save();
 
             \DB::commit();
+            $msg = "Documento de identidad registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'documento_id' => $documento_identidad->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarDocumento, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            throw new \Exception("No se pudo crear el documento de identidad");
+            $msg = "No se pudo registrar el Documento de identidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'documento_id' => null]);
+        }
+    }
+
+    public function actualizarDocumento(Request $request, DocumentoIdentidad $documento_identidad)
+    {
+        $this->validate($request, [
+            'documentoForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['documentoForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $tipo_documento = TipoDocumento::find($form->tipo_documento_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+
+                $archivo = new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+
+            $documento_identidad->tipo_documento_id = $form->tipo_documento_id;
+            $documento_identidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $documento_identidad->numero_documento = $form->numero_documento;
+            $documento_identidad->persona_id = $form->persona_id;
+            $documento_identidad->fecha_vencimiento = $form->fecha_vencimiento;
+            $documento_identidad->es_principal = $form->es_principal;
+            $documento_identidad->servicio_militar = $form ? $form->servicio_militar : null;
+            $documento_identidad->arma_militar = $form ? $form->arma_militar : null;
+            $documento_identidad->clase_militar = $form ? $form->clase_militar : null;
+            $documento_identidad->grado_militar = $form ? $form->grado_militar : null;
+            $documento_identidad->categoria_licencia = $form ? $form->categoria_licencia : null;
+            $documento_identidad->update();
+
+            \DB::commit();
+            $msg = "Documento de identidad actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarDocumento, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el Documento de identidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function registrarDirecciones(Request $request)
+    {
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'required|max:250',
+            "form_direccion.ubigeo_id" => 'required',
+            "form_direccion.direccion" => 'required|max:250',
+            "form_direccion.referencia" => 'required|max:250',
+            "form_dni.ubigeo_id" => 'required',
+            "form_dni.direccion" => 'required|max:250',
+            "form_dni.referencia" => 'required|max:250',
+        ]);
+
+        try {
+            \DB::beginTransaction();
+
+            $info_direccion_nacimiento = new InfoDireccion;
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
+            $info_direccion_nacimiento->save();
+
+            $info_direccion_actual = new InfoDireccion;
+            $info_direccion_actual->ubigeo_id = $request->form_direccion["ubigeo_id"];
+            $info_direccion_actual->direccion = $request->form_direccion["direccion"];
+            $info_direccion_actual->referencia = $request->form_direccion["referencia"];
+            $info_direccion_actual->tipo = $request->form_direccion["tipo"];
+            $info_direccion_actual->persona_id = $request->form_direccion["persona_id"];
+            $info_direccion_actual->save();
+
+            $info_direccion_dni = new InfoDireccion;
+            $info_direccion_dni->ubigeo_id = $request->form_dni["ubigeo_id"];
+            $info_direccion_dni->direccion = $request->form_dni["direccion"];
+            $info_direccion_dni->referencia = $request->form_dni["referencia"];
+            $info_direccion_dni->tipo = $request->form_dni["tipo"];
+            $info_direccion_dni->persona_id = $request->form_dni["persona_id"];
+            $info_direccion_dni->save();
+
+            \DB::commit();
+            $msg = "Direcciones registradas exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'direcciones_id' => [$info_direccion_nacimiento->id, $info_direccion_actual->id, $info_direccion_dni->id]]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarDirecciones, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar las direcciones.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'direcciones_id' => [null, null, null]]);
+        }
+    }
+
+    public function actualizarDireccion(Request $request, Persona $persona)
+    {
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'required|max:250',
+            "form_direccion.ubigeo_id" => 'required',
+            "form_direccion.direccion" => 'required|max:250',
+            "form_direccion.referencia" => 'required|max:250',
+            "form_dni.ubigeo_id" => 'required',
+            "form_dni.direccion" => 'required|max:250',
+            "form_dni.referencia" => 'required|max:250',
+        ]);
+
+        try {
+            \DB::beginTransaction();
+
+            $info_direccion_nacimiento = InfoDireccion::where('persona_id', $persona->id)->where('tipo', "N")->first();
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
+            $info_direccion_nacimiento->update();
+
+            $info_direccion_actual = InfoDireccion::where('persona_id', $persona->id)->where('tipo', "U")->first();
+            $info_direccion_actual->ubigeo_id = $request->form_direccion["ubigeo_id"];
+            $info_direccion_actual->direccion = $request->form_direccion["direccion"];
+            $info_direccion_actual->referencia = $request->form_direccion["referencia"];
+            $info_direccion_actual->tipo = $request->form_direccion["tipo"];
+            $info_direccion_actual->persona_id = $request->form_direccion["persona_id"];
+            $info_direccion_actual->update();
+
+            $info_direccion_dni = InfoDireccion::where('persona_id', $persona->id)->where('tipo', "D")->first();
+            $info_direccion_dni->ubigeo_id = $request->form_dni["ubigeo_id"];
+            $info_direccion_dni->direccion = $request->form_dni["direccion"];
+            $info_direccion_dni->referencia = $request->form_dni["referencia"];
+            $info_direccion_dni->tipo = $request->form_dni["tipo"];
+            $info_direccion_dni->persona_id = $request->form_dni["persona_id"];
+            $info_direccion_dni->update();
+
+            \DB::commit();
+            $msg = "Direcciones actualizadas exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarDirecciones, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar las direcciones.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
 
     public function registrarIdioma(Request $request)
     {
         $this->validate($request, [
-            'documento' => 'nullable|file|mimes:pdf|max:2048',
             'idiomaForm' => 'required',
         ]);
-       
         $newData = $request->all();
         $form = json_decode($newData['idiomaForm']);
 
@@ -220,11 +481,15 @@ class PersonalController extends Controller
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $idioma = Idioma::find($form->idioma_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -254,33 +519,109 @@ class PersonalController extends Controller
             $registro_idioma->save();
 
             \DB::commit();
+            $msg = "Idioma registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'idioma_id' => $registro_idioma->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarIdioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            throw new \Exception("No se pudo registrar el idioma");
+            $msg = "No se pudo registrar el Idioma.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'idioma_id' => null]);
         }
     }
 
-    public function registrarDiscapacidad(Request $request)
+    public function actualizarIdioma(Request $request, InfoIdioma $registro_idioma)
     {
         $this->validate($request, [
-            'documento' => 'nullable|file|mimes:pdf|max:2048',
-            'discapacidadForm' => 'required',
+            'idiomaForm' => 'required',
         ]);
-       
         $newData = $request->all();
-        $form = json_decode($newData['discapacidadForm']);
+        $form = json_decode($newData['idiomaForm']);
 
         try {
             \DB::beginTransaction();
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
-                $discapacidad = TipoDiscapacidad::find($form->discapacidad_id);
+                $idioma = Idioma::find($form->idioma_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+        
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+
+            $registro_idioma->idioma_id = $form->idioma_id;
+            $registro_idioma->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_idioma->es_principal = $form->es_principal;
+            $registro_idioma->nivel_conversacion = $form->nivel_conversacion;
+            $registro_idioma->nivel_escritura = $form->nivel_escritura;
+            $registro_idioma->persona_id = $form->persona_id;
+            $registro_idioma->update();
+
+            \DB::commit();
+            $msg = "Idioma actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarIdioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el Idioma.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function registrarDiscapacidad(Request $request)
+    {
+        $this->validate($request, [
+            'discapacidadForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['discapacidadForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+            
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -307,17 +648,87 @@ class PersonalController extends Controller
             $registro_discapacidad->save();
 
             \DB::commit();
+            $msg = "Discapacidad registrada exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'discapacidad_id' => $registro_discapacidad->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarDiscapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            throw new \Exception("No se pudo registrar la discapacidad");
+            $msg = "No se pudo registrar la discapacidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'discapacidad_id' => null]);
+        }
+    }
+
+    public function actualizarDiscapacidad(Request $request, InfoDiscapacidad $registro_discapacidad)
+    {
+        $this->validate($request, [
+            'discapacidadForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['discapacidadForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+            
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);   
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+
+            $registro_discapacidad->tipo_discapacidad_id = $form->tipo_discapacidad_id;
+            $registro_discapacidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_discapacidad->persona_id = $form->persona_id;
+            $registro_discapacidad->update();
+
+            \DB::commit();
+            $msg = "Discapacidad actualizada exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarDiscapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar la discapacidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
 
     public function registrarEstudio(Request $request)
     {
         $this->validate($request, [
-            'documento' => 'nullable|file|mimes:pdf|max:2048',
             'estudioForm' => 'required',
         ]);
        
@@ -329,11 +740,15 @@ class PersonalController extends Controller
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);  
+
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $grado = Grado::find($form->grado_id);
 
                 $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->numero_documento);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -356,7 +771,7 @@ class PersonalController extends Controller
             $registro_estudio = new Estudio;
             $registro_estudio->grado_id = $form->grado_id;
             $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
-            $registro_estudio->descripcion_grado = $form->descripcion_grado;
+            $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
             $registro_estudio->validado_sunedu = $form->validado_sunedu;
@@ -364,15 +779,181 @@ class PersonalController extends Controller
             $registro_estudio->save();
 
             \DB::commit();
+            $msg = "Estudio registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            throw new \Exception("No se pudo registrar el estudio");
+            $msg = "No se pudo registrar el Estudio.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_discapacidad->id]);
+        }
+    }
+
+    public function actualizarEstudio(Request $request, Estudio $registro_estudio)
+    {
+        $this->validate($request, [
+            'estudioForm' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['estudioForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]); 
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $grado = Grado::find($form->grado_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+
+            $registro_estudio->grado_id = $form->grado_id;
+            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->escuela_grado = $form->descripcion_grado;
+            $registro_estudio->institucion_id = $form->institucion_id;
+            $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
+            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->persona_id = $form->persona_id;
+            $registro_estudio->update();
+
+            \DB::commit();
+            $msg = "Estudio actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el Estudio.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function registrarFamiliar(Request $request){
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'required|max:250',
+        ]);
+        try {
+            \DB::beginTransaction();
+
+            $familiar = new Persona;
+            $familiar->nombres = $request->form_familiar["nombres"];
+            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
+            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
+            $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
+            $familiar->sexo = $request->form_familiar["sexo"];
+            $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
+            $familiar->correo_principal = $request->form_familiar["correo_principal"];
+            $familiar->telefono = $request->form_familiar["telefono"];
+            $familiar->celular = $request->form_familiar["celular"];
+            $familiar->estado_civil = $request->form_familiar["estado_civil"];
+            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->save();
+
+            $info_direccion_nacimiento = new InfoDireccion;
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $familiar->id;
+            $info_direccion_nacimiento->save();
+
+            $tipo_familiar = new Familia;
+            $tipo_familiar->titular_persona_id = $request->form_nacimiento["persona_id"];
+            $tipo_familiar->familiar_persona_id = $familiar->id;
+            $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
+            $tipo_familiar->save();
+
+            \DB::commit();
+            $msg = "Familiar registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'familia_id' => $familiar->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar el familiar.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'familia_id' => null]);
+        }
+    }
+
+    public function actualizarFamiliar(Request $request, Persona $familiar){
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'required|max:250',
+        ]);
+        try {
+            \DB::beginTransaction();
+
+            $familiar->nombres = $request->form_familiar["nombres"];
+            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
+            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
+            $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
+            $familiar->sexo = $request->form_familiar["sexo"];
+            $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
+            $familiar->correo_principal = $request->form_familiar["correo_principal"];
+            $familiar->telefono = $request->form_familiar["telefono"];
+            $familiar->celular = $request->form_familiar["celular"];
+            $familiar->estado_civil = $request->form_familiar["estado_civil"];
+            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->update();
+
+            $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $familiar->id;
+            $info_direccion_nacimiento->update();
+
+            \DB::commit();
+            $msg = "Familiar actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el familiar.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
     
-    public function getNombreArchivo($documento_legajo, $descripcion, $num_doc)
-    {
+    public function getNombreArchivo($documento_legajo, $descripcion, $num_doc){
         return strtolower($this->eliminar_acentos($documento_legajo.'_'.$descripcion.'_'.$num_doc.'_'.now()->format('Y-M-D_H:m:s').'.pdf'));
     }
 
@@ -417,4 +998,150 @@ class PersonalController extends Controller
             
             return $cadena;
     }
+
+    public function getPersonaDetalle(Persona $persona){
+        return $persona;
+    }
+
+    public function getDocumentosDetalle(Persona $persona)
+    {
+        $query = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
+            ->select('documento_identidades.*', 'td.descripcion')
+            ->where('documento_identidades.persona_id', $persona->id)
+            ->orderBy('documento_identidades.id', 'ASC')
+            ->get();
+        return $query;
+    }
+
+    public function getUbicacionesDetalle(Persona $persona)
+    {
+        $query = InfoDireccion::where('info_direcciones.persona_id', $persona->id)->get();
+        
+        foreach($query as $q)
+        {
+            if($q->ubigeo_info->parent_id != null){
+                $q->distrito = $q->ubigeo_info->description;
+                $q->provincia = $q->ubigeo_info->ubigeo_parent->description;
+                $q->departamento = $q->ubigeo_info->ubigeo_parent->ubigeo_parent->description;
+                $q->pais = $q->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+            } else {
+                $q->pais = $q->ubigeo_info->description;
+            }
+        }
+        return $query;
+    }
+
+    public function getIdiomas(Persona $persona)
+    {
+        $query = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
+            ->select('info_idiomas.*', 'i.descripcion')
+            ->where('info_idiomas.persona_id', $persona->id)
+            ->orderBy('info_idiomas.id', 'ASC')
+            ->get();
+        return $query;
+    }
+
+    public function getEstudios(Persona $persona)
+    {   
+        $query = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')
+            ->join('instituciones as i', 'i.id', 'estudios.institucion_id')
+            ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+            ->where('estudios.persona_id', $persona->id)
+            ->orderBy('estudios.id', 'ASC')
+            ->get();
+        return $query;
+    }
+
+    public function getFamiliar(Persona $persona)
+    {
+        $query = Familia::join('tipo_familiares as f', 'f.id', 'familiares.tipo_familiar_id')
+            ->join('personas as p', 'p.id', 'familiares.familiar_persona_id')
+            ->select('familiares.*', 'f.descripcion', 'p.*')
+            ->where('familiares.titular_persona_id', $persona->id)
+            ->orderBy('familiares.id', 'ASC')
+            ->get();
+        return $query;
+    }
+
+    public function getDiscapacidad(Persona $persona){
+        $query = InfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'info_discapacidades.tipo_discapacidad_id')
+        ->select('info_discapacidades.*', 'td.descripcion')
+        ->where('info_discapacidades.persona_id', $persona->id)
+        ->orderBy('info_discapacidades.id', 'ASC')
+        ->get();
+        return $query;
+    }
+
+    public function verDocumento_DocumentoIdentidad($id)
+    {
+        try {
+            $documento_identidad = DocumentoIdentidad::find($id);
+            $archivo =  $documento_identidad->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verDocumento_DocumentoIdentidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Idioma($id)
+    {
+        try {
+            $info_idioma = InfoIdioma::find($id);
+            $archivo =  $info_idioma->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('ververInfo_Idioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Discapacidad($id)
+    {
+        try {
+            $info_discapacidad = InfoDiscapacidad::find($id);
+            $archivo =  $info_discapacidad->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Discapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Estudio($id)
+    {
+        try {
+            $estudio = Estudio::find($id);
+            $archivo =  $estudio->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
 }
+
