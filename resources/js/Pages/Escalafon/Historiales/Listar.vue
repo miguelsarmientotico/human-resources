@@ -131,7 +131,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.legajo.index",
-  props: ['tipo_periodos'],
+  props: ['tipo_periodos', 'informacion_role'],
   components: {
     AdminLayout,
   },

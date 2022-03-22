@@ -1,6 +1,17 @@
 <template>
   <admin-layout>
     <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.historiales.index')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.historiales.index')">Lista de Informacion</inertia-link>
+          </li>
+          <li class="breadcrumb-item active">{{ accion }} Informacion</li>
+        </ol>
+      </div>
       <div class="card-body">
         <b-form>
           <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
