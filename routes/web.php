@@ -49,7 +49,7 @@ use App\Http\Controllers\DocumentoLegajoController;
 use App\Http\Controllers\TipoCategoriaController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\PDFController;
-
+use App\Http\Controllers\BusquedaController;
 
 use App\Http\Controllers\ReporteController;
 /*
@@ -94,7 +94,6 @@ Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->na
 Route::get('/usuarios/get_email',  [UsuarioController::class, 'get_user_email'])->name('usuarios.get_email');
 
 Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
-
 
 Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
 
@@ -270,6 +269,10 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/roles/{rol}/restaurar', [RolController::class, 'restore'])->name('roles.restore');
   Route::resource('roles', RolController::class);
+
+  
+  Route::get('busqueda/search',[BusquedaController::class,'search'])->name('busqueda.search');
+  Route::resource('busqueda', BusquedaController::class);
 });
 
 
@@ -281,3 +284,5 @@ Route::name('reportes.')->prefix('reportes')->group(function () {
 });
 
 Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
+Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
+

@@ -186,6 +186,10 @@ export default {
               name: "Personal",
               path: "#",
             },
+            {
+              name: "Busqueda de Personas",
+              path: route("escalafon.busqueda.index"),
+            },
           ],
           icon: "uil-home-alt",
         },
