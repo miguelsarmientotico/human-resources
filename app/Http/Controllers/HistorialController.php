@@ -121,6 +121,8 @@ class HistorialController extends Controller
 
     $historiales = Historial::where('informacion_rol_id', 'like', '%' . $informacion_role->id . '%')
       ->orderBy('id', 'ASC');
+    $informacion_role = InformacionRol::find($rol_informacion_documento_legajo->informacion_rol_id);
+    $query = InformacionRol::where('rol_informacion_documento_legajo_id', 'like', '%' . $rol_informacion_documento_legajo->id . '%')
     return Inertia::render('Escalafon/Historiales/ListarEspecifico', compact('informacion_role', 'historiales'));
   }
   public function historialinformacionrol(InformacionRol $informacion_role){
