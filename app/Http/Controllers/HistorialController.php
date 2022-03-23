@@ -118,17 +118,21 @@ class HistorialController extends Controller
   }
 
   public function historialrol(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
-
-    $historiales = Historial::where('informacion_rol_id', 'like', '%' . $informacion_role->id . '%')
-      ->orderBy('id', 'ASC');
-    $informacion_role = InformacionRol::find($rol_informacion_documento_legajo->informacion_rol_id);
-    $query = InformacionRol::where('rol_informacion_documento_legajo_id', 'like', '%' . $rol_informacion_documento_legajo->id . '%')
+    //$informacion_role = InformacionRol::find($rol_informacion_documento_legajo->informacion_rol_id);
+    $informacion_role = InformacionRol::where('rol_informacion_documento_legajo_id','like','%'.$rol_informacion_documento_legajo->id.'%')->first();
+    if($informacion_role == null){
+      $result = ['successMessage' => "Complete los Datos de Informacion Rol"];
+      return redirect()->back()->with($result);
+    }
+    $historiales = Historial::select('*')->where('informacion_rol_id',$informacion_role->id)
+      ->orderBy('id', 'ASC')->get();
     return Inertia::render('Escalafon/Historiales/ListarEspecifico', compact('informacion_role', 'historiales'));
   }
+
   public function historialinformacionrol(InformacionRol $informacion_role){
 
-    $historiales = Historial::where('informacion_rol_id', 'like', '%' . $informacion_role->id . '%')
-      ->orderBy('id', 'ASC');
+    $historiales = Historial::select('*')->where('informacion_rol_id', $informacion_role->id)
+      ->orderBy('id', 'ASC')->get();
     return Inertia::render('Escalafon/Historiales/ListarEspecifico', compact('informacion_role', 'historiales'));
   }
   
@@ -137,8 +141,29 @@ class HistorialController extends Controller
     return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role'));
   }
   
-  public function historialinformacionrolshow(InformacionRol $informacion_role, Historial $historiale){
+  public function historialinformacionrolshow(Historial $historiale){
+    //dd($historiale);
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'historiale'));
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale'));
+  }
+  public function historialinformacionrolupdate(Request $request, Historial $historiale){
+    $input = $request->validate([
+      'tipo_periodo_id' => 'required',
+      'fecha_inicio' => 'required',
+      'fecha_fin' => 'required',
+    ]);
+
+    $historiale->tipo_periodo_id = $request->tipo_periodo_id;
+    $historiale->fecha_inicio = $request->fecha_inicio;
+    $historiale->fecha_fin = $request->fecha_fin;
+
+    if ($historiale->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+    $informacion_role = InformacionRol::find($historiale->informacion_rol_id);
+
+    return redirect()->route('escalafon.historialinformacionrol', [$informacion_role])->with($result);
   }
 }

@@ -131,9 +131,9 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
 
   public function rolinformaciondocumentolegajopersona(Persona $persona){
-    $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::where('persona_id', 'like', '%' . $persona->id . '%')
-      ->orderBy('id', 'ASC');
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos'));
+    $rol_informacion_documento_legajos = rolinformaciondocumentolegajo::where('persona_id', 'like', '%' . $persona->id . '%')
+      ->orderby('id', 'asc');
+    return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos'));
   }
   
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
@@ -144,12 +144,29 @@ class RolInformacionDocumentoLegajoController extends Controller
     $tipo_categorias = TipoCategoria::select('id', 'descripcion')
       ->orderBy('descripcion', 'ASC')
       ->get();
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', compact('rol_usuarios', 'persona', 'cargo_laborales', 'tipo_categorias'));
+    //dd($persona);
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
+      compact(
+        'rol_usuarios', 
+        'cargo_laborales', 
+        'tipo_categorias',
+        'persona'
+      ));
   }
   
-  public function rolinformaciondocumentolegajopersonashow(Persona $persona, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
+  public function rolinformaciondocumentolegajopersonashow(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo ){
     $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecifico', compact('rol_usuarios', 'persona', 'rol_informacion_documento_legajo'));
+    $cargo_laborales = CargoLaboral::select('id', 'nombre' )
+      ->orderBy('nombre', 'ASC')
+      ->get();
+    $tipo_categorias = TipoCategoria::select('id', 'descripcion')
+      ->orderBy('descripcion', 'ASC')
+      ->get();
+    $persona = null;
+    $informacion_role = InformacionRol::select('*' )
+      ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
+      ->first();
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', compact('rol_informacion_documento_legajo','informacion_role','rol_usuarios', 'cargo_laborales', 'tipo_categorias','persona'));
   }
 
   public function rolstore(Request $request)
@@ -203,7 +220,55 @@ class RolInformacionDocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::find($informacion_role->rol_informacion_documento_legajo_id);
+    $persona = Persona::find($rol_informacion_documento_legajo->persona_id);
+
+    $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::where('persona_id', 'like', '%' . $persona->id . '%')
+      ->orderby('id', 'asc');
+    return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos'));
+    //return redirect()->back()->with($result);
+    //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
+  }
+  public function rolupdate(Request $request, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
+  {
+    $input = $request->validate([
+      'rol_usuario_id' => 'required',
+    ]);
+    $rol_informacion_documento_legajo->rol_usuario_id = $request->rol_usuario_id;
+
+    if ($rol_informacion_documento_legajo->update()) {
+      $result = ['successMessage' => 'Se actualizo el rol informacion documento legajo'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+    }
     return redirect()->back()->with($result);
+    //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
+  }
+
+  public function rolinformacionupdate(Request $request, InformacionRol $informacion_role)
+  {
+    $input = $request->validate([
+      'codigo' => 'required',
+      'estado' => 'required',
+      'horas_semanales' => 'required',
+      'cargo_laboral_id' => 'required',
+      'tipo_categoria_id' => 'required',
+    ]);
+
+    $informacion_role->codigo = $request->codigo;
+    $informacion_role->estado = $request->estado;
+    $informacion_role->horas_semanales = $request->horas_semanales;
+    $informacion_role->cargo_laboral_id = $request->cargo_laboral_id;
+    $informacion_role->tipo_categoria_id = $request->tipo_categoria_id;
+    $informacion_role->observacion = $request->observacion;
+
+    if ($informacion_role->update()) {
+      $result = ['successMessage' => 'Se Actulizo la Informacion'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+    }
+    return redirect()->back()->with($result);
+    //return redirect()->back()->with($result);
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 }

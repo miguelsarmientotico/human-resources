@@ -86,28 +86,21 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.informacionrolridl', row.item.id)"
-            >
-              Informaciones
-            </inertia-link>
-            <inertia-link
-              v-if="!row.item.deleted_at"
-              class="btn btn-primary btn-sm"
-              :href="route('escalafon.informacionrolridl', row.item.id)"
+              :href="route('escalafon.historialrol', row.item.id)"
             >
               Historial
             </inertia-link>
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.informacionrolridl', row.item.id)"
+              :href="route('escalafon.reconocimientorol', row.item.id)"
             >
               Reconocimiento
             </inertia-link>
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.legajos.show', row.item.id)"
+              :href="route('escalafon.rolinformaciondocumentolegajopersonashow', row.item.id )"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>

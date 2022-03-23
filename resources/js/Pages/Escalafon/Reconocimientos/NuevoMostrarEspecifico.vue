@@ -17,7 +17,7 @@
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="Tipo de Periodo:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Tipo de Reconocimiento:" label-for="input-2">
             <b-form-select 
               id="input-9" 
               v-model="institucionForm.tipo_reconocimiento_id"
@@ -64,12 +64,6 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-file
-            v-model="file1"
-            :state="Boolean(file1)"
-            placeholder="Choose a file or drop it here..."
-            drop-placeholder="Drop file here..."
-          ></b-form-file>
           <div class="my-3">
           </div>
           <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
@@ -125,14 +119,14 @@ export default {
   },
   created() {
     
-    if (!this.historiale || !this.historiale.id) {
+    if (!this.reconocimiento || !this.reconocimiento.id) {
       this.accion = "Crear";
     } else {
       this.institucionForm = {
-        tipo_periodo_id: this.historiale.tipo_periodo_id,
-        fecha_inicio: this.historiale.fecha_inicio,
-        fecha_fin: this.historiale.fecha_fin,
-        informacion_rol_id: this.historiale.informacion_rol_id
+        tipo_reconocimiento_id: this.reconocimiento.tipo_reconocimiento_id,
+        tiempo_efectivo: this.reconocimiento.tiempo_efectivo,
+        fecha: this.reconocimiento.fecha,
+        informacion_rol_id: this.reconocimiento.informacion_rol_id
       };
       this.accion = "Mostrar";
     }
@@ -152,7 +146,7 @@ export default {
     actualizar() {
       // debugger;
       // console.log("this.legajoForm:", this.legajoForm);
-      this.$inertia.put(route("escalafon.historiales.update", [this.historiale.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.reconocimientoinformacionrolupdate", [this.reconocimiento.id]), this.institucionForm);
     },
     cancelar() {
       this.$inertia.get(route("escalafon.historiales.index"));

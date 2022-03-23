@@ -64,12 +64,6 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-file
-            v-model="file1"
-            :state="Boolean(file1)"
-            placeholder="Choose a file or drop it here..."
-            drop-placeholder="Drop file here..."
-          ></b-form-file>
           <div class="my-3">
           </div>
           <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
@@ -152,7 +146,7 @@ export default {
     actualizar() {
       // debugger;
       // console.log("this.legajoForm:", this.legajoForm);
-      this.$inertia.put(route("escalafon.historiales.update", [this.historiale.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.historialinformacionrolupdate", [this.historiale.id]), this.institucionForm);
     },
     cancelar() {
       this.$inertia.get(route("escalafon.historiales.index"));

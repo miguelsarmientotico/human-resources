@@ -1,14 +1,6 @@
 <template>
   <admin-layout>
     <div class="card">
-      <div class="pr-1 mt-3 mr-3">
-        <inertia-link
-          class="float-right btn btn-success"
-          :href="route('escalafon.legajos.create')"
-        >
-          Nuevo
-        </inertia-link>
-      </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
           {{ $page.props.successMessage }}</b-alert
@@ -90,31 +82,6 @@
             >
               Roles
             </inertia-link>
-            <inertia-link
-              v-if="!row.item.deleted_at"
-              class="btn btn-primary btn-sm"
-              :href="route('escalafon.legajos.show', row.item.id)"
-            >
-              <b-icon icon="eye"></b-icon>
-            </inertia-link>
-            <b-button
-              v-if="!row.item.deleted_at"
-              variant="danger"
-              size="sm"
-              title="Eliminar"
-              @click="eliminar(row.item)"
-            >
-              <b-icon icon="trash"></b-icon>
-            </b-button>
-            <b-button
-              v-else
-              variant="success"
-              size="sm"
-              title="Restaurar"
-              @click="restaurar(row.item)"
-            >
-              <b-icon icon="check"></b-icon>
-            </b-button>
           </template>
          </b-table>
         <b-row>
@@ -258,7 +225,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/legajos${params}`);
+      const promise = axios.get(`escalafon/personas${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;
