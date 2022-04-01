@@ -87,7 +87,16 @@ class ReconocimientoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('escalafon.reconocimientos.index')->with($result);
+    $informacion_role = InformacionRol::select('*' )
+      ->where('id',$reconocimiento->informacion_rol_id)
+      ->first();
+
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow',compact('rol_informacion_documento_legajo'))->with($result);
+
   }
 
   public function destroy(Reconocimiento $reconocimiento){
