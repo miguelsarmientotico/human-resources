@@ -74,7 +74,7 @@
           small
           responsive
           stacked="md"
-          :items="myProvider"
+          :items="historiales"
           :fields="fields"
           :current-page="currentPage"
           :per-page="perPage"
@@ -94,7 +94,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.historiales.show', row.item.id)"
+              :href="route('escalafon.historialinformacionrolshow', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
@@ -192,7 +192,7 @@ export default {
   },
   created () {
     console.log('informacion_role', this.informacion_role);
-    console.log('historiales', this.historiales[0]);
+    console.log('historiales', this.historiales);
   },
   methods: {
     refreshTable() {

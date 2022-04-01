@@ -157,9 +157,13 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::get('/historialrol/{rol_informacion_documento_legajo}', [HistorialController::class, 'historialrol'])->name('historialrol');
 
+  Route::get('/historialinformacionrol/{informacion_role}', [HistorialController::class, 'historialinformacionrol'])->name('historialinformacionrol');
+
   Route::get('/historialinformacionrolcreate/{informacion_role}', [HistorialController::class, 'historialinformacionrolcreate'])->name('historialinformacionrolcreate');
 
-  Route::get('/historialinformacionrolshow/{informacion_role}', [HistorialController::class, 'historialinformacionrolshow'])->name('historialinformacionrolshow');
+  Route::get('/historialinformacionrolshow/{historiale}', [HistorialController::class, 'historialinformacionrolshow'])->name('historialinformacionrolshow');
+
+  Route::put('/historialinformacionrolupdate/{historiale}', [HistorialController::class, 'historialinformacionrolupdate'])->name('historialinformacionrolupdate');
 
   Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
   Route::resource('reconocimientos', ReconocimientoController::class);
@@ -170,7 +174,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::get('/reconocimientoinformacionrolcreate/{informacion_role}', [ReconocimientoController::class, 'reconocimientoinformacionrolcreate'])->name('reconocimientoinformacionrolcreate');
 
-  Route::get('/reconocimientoinformacionrolshow/{informacion_role}', [ReconocimientoController::class, 'reconocimientoinformacionrolshow'])->name('reconocimientoinformacionrolshow');
+  Route::get('/reconocimientoinformacionrolshow/{reconocimiento}', [ReconocimientoController::class, 'reconocimientoinformacionrolshow'])->name('reconocimientoinformacionrolshow');
+
+  Route::put('/reconocimientoinformacionrolupdate/{reconocimiento}', [ReconocimientoController::class, 'reconocimientoinformacionrolupdate'])->name('reconocimientoinformacionrolupdate');
 
   Route::post('/informacion_roles/{informacion_role}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
   Route::resource('informacion_roles', InformacionRolController::class);
@@ -188,10 +194,13 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::get('/rol_informacion_documento_legajo_persona_create/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonacreate'])->name('rolinformaciondocumentolegajopersonacreate');
 
-  Route::get('/rol_informacion_documento_legajo_persona_show/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonashow'])->name('rolinformaciondocumentolegajopersonashow');
+  Route::get('/rol_informacion_documento_legajo_persona_show/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonashow'])->name('rolinformaciondocumentolegajopersonashow');
 
   Route::post('/rol_informacion_documento_legajo_persona_rolstore', [RolInformacionDocumentoLegajoController::class, 'rolstore'])->name('rolstore');
   Route::post('/rol_informacion_documento_legajo_persona_informacionrol', [RolInformacionDocumentoLegajoController::class, 'rolinformacionstore'])->name('rolinformacionstore');
+
+  Route::put('/rol_informacion_documento_legajo_persona_rolupdate/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolupdate'])->name('rolupdate');
+  Route::put('/rol_informacion_documento_legajo_persona_informacionrolupdate/{informacion_role}', [RolInformacionDocumentoLegajoController::class, 'rolinformacionupdate'])->name('rolinformacionupdate');
   //Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
   //Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
   
