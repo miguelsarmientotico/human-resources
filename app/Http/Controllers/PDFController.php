@@ -11,6 +11,9 @@ use App\Models\TipoReconocimiento;
 use App\Models\Historial;
 use App\Models\Reconocimiento;
 use App\Models\RolUsuario;
+use App\Models\Estudio;
+use App\Models\Institucion;
+use App\Models\Grado;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use PDF;
@@ -140,7 +143,37 @@ class PDFController extends Controller
 
   public function downloadpdf2(Persona $persona)
   {
-    $pdf = PDF::loadView('ficha_persona_2', ['persona'=>$persona]);
+    // $idioma = "";
+
+//     SELECT info_idiomas.persona_id, info_idiomas.es_principal, info_idiomas.nivel_conversacion, 
+// info_idiomas.nivel_escritura, idiomas.descripcion FROM info_idiomas
+// INNER JOIN idiomas on info_idiomas.idioma_id = idiomas.id
+// WHERE persona_id = 128
+
+$idioma=\DB::table('info_idiomas')
+    ->join('idiomas', 'info_idiomas.idioma_id', '=', 'idiomas.id')
+    ->select("info_idiomas.persona_id","info_idiomas.es_principal","info_idiomas.nivel_conversacion","info_idiomas.nivel_escritura","idiomas.descripcion")
+    ->where('persona_id', '=', $persona->id)
+    ->get();   
+    // \Log::info($idioma);
+
+// SELECT estudios.persona_id, grados.descripcion, estudios.escuela_grado, instituciones.descripcion as institucion, 
+// tipo_instituciones.descripcion as tipo_institucion, estudios.fecha_obtencion, estudios.validado_sunedu FROM estudios 
+// INNER JOIN grados ON estudios.grado_id = grados.id
+// INNER JOIN instituciones ON estudios.institucion_id = instituciones.id
+// INNER JOIN tipo_instituciones ON instituciones.tipo_institucion_id = tipo_instituciones.id
+// WHERE persona_id = 128
+$estudios=\DB::table('estudios')
+  ->join('grados', 'estudios.grado_id', '=', 'grados.id')
+  ->join('instituciones', 'estudios.institucion_id', '=', 'instituciones.id')
+  ->join('tipo_instituciones', 'instituciones.tipo_institucion_id', '=', 'tipo_instituciones.id')
+  ->select("estudios.persona_id","grados.descripcion","estudios.escuela_grado","instituciones.descripcion as institucion","tipo_instituciones.descripcion as tipo_institucion","estudios.fecha_obtencion","estudios.validado_sunedu")
+  ->where('persona_id', '=', $persona->id)
+  ->get();   
+  \Log::info($estudios);
+
+
+    $pdf = PDF::loadView('ficha_persona_2', ['persona'=>$persona],['estudio'=>$estudios]);
     return $pdf->download('test.pdf');
   }
 }

@@ -116,13 +116,14 @@
                 </template> -->
       
         <template v-slot:cell(acciones)="row">
-            <b-button
-            v-if="row.item.id"
-            variant="danger"
-            size="sm"
-          >
-            <b-icon icon="clock-history"></b-icon
-          ></b-button>
+            <inertia-link
+              v-if="!row.item.deleted_at"
+              class="btn btn-warning btn-sm"
+              :href="route('escalafon.personales.show', row.item.id)"
+            >
+              <b-icon icon="pencil-square"
+               variant="light"></b-icon>
+            </inertia-link> 
             <b-button
                 size="sm"
                 @click="loadDocument(row.item)"
