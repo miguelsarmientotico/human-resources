@@ -67,8 +67,15 @@ class HistorialController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
+    $informacion_role = InformacionRol::select('*' )
+      ->where('id',$historial->informacion_rol_id)
+      ->first();
 
-    return redirect()->route('escalafon.historialinformacionrol',compact('informacion_role'))->with($result);
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow',compact('rol_informacion_documento_legajo'))->with($result);
   }
 
   public function update(Request $request, Historial $historial)

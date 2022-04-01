@@ -7,7 +7,7 @@
             <b-tabs pills card vertical start v-model="tabIndex">
               <b-tab 
                 title="Rol" 
-                :disabled="rolTab()"
+                :disabled="tabRol"
               >
                 <b-form>
                   <b-form-group id="input-group-2" label="Seleccionar Rol:" label-for="input-2">
@@ -42,13 +42,13 @@
                     Siguiente
                   </b-button>
                   <b-button
-                    v-else-if="accionRol == 'Mostrar'"
+                    v-if="accionRol == 'Mostrar'"
                     @click="accionRol = 'Editar'"
                     variant="warning"
                   >Editar</b-button
                 >
                   <b-button
-                    v-else-if="accionRol == 'Editar'"
+                    v-if="accionRol == 'Editar'"
                     @click="actualizarRol"
                     variant="success"
                   >
@@ -58,7 +58,7 @@
               </b-tab>
               <b-tab 
                 title="Informacion"
-                :disabled="informacionTab()"
+                :disabled="tabInfo"
               >
                 <b-form>
                   <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
@@ -183,6 +183,265 @@
                   </b-button>
                 </b-form>
               </b-tab>
+              <b-tab 
+                title="Historiales"
+                :disabled="tabHistoriales"
+              >
+                <div class="card">
+                  <div class="pr-1 mt-3 mr-3">
+                    <inertia-link
+                      class="float-right btn btn-success"
+                      :href="route('escalafon.historialinformacionrolcreate', informacion_role)"
+                    >
+                      Nuevo
+                    </inertia-link>
+                  </div>
+                  <div class="card-body">
+                    <b-alert show variant="success" v-if="$page.props.successMessage">
+                      {{ $page.props.successMessage }}</b-alert
+                  >
+                    <b-alert show variant="danger" v-if="$page.props.errorMessage">
+                      {{ $page.props.errorMessage }}
+                    </b-alert>
+                    <b-row>
+                      <b-col sm="12" md="4" lg="4" class="my-1">
+                        <b-form-group
+                          label="Registros por página: "
+                          label-cols-sm="6"
+                          label-align-sm="right"
+                          label-size="sm"
+                          label-for="perPageSelect"
+                          class="mb-0"
+                        >
+                          <b-form-select
+                            v-model="perPage"
+                            id="perPageSelect"
+                            size="sm"
+                            :options="pageOptions"
+                          ></b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
+                        <b-form-group
+                          label="Buscar: "
+                          label-cols-sm="3"
+                          label-align-sm="right"
+                          label-size="sm"
+                          label-for="filterInput"
+                          class="mb-0"
+                        >
+                          <b-input-group size="sm">
+                            <b-form-input
+                              v-model="filter"
+                              type="search"
+                              id="filterInput"
+                              placeholder="Escriba el texto a buscar..."
+                            ></b-form-input>
+                            <b-input-group-append>
+                              <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
+                            </b-input-group-append>
+                          </b-input-group>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <b-table
+                      ref="tbl_personas"
+                      show-empty
+                      striped
+                      hover
+                      bordered
+                      small
+                      responsive
+                      stacked="md"
+                      :items="historiales"
+                      :fields="fieldsHistorial"
+                      :current-page="currentPage"
+                      :per-page="perPage"
+                      :filter="filter"
+                      :sort-by:sync="sortBy"
+                      :sort-desc:sync="sortDesc"
+                      :sort-direction="sortDirection"
+                      @filtered="onFiltered"
+                      empty-text="No hay legajos para mostrar"
+                      empty-filtered-text="No hay legajos que coincidan con su búsqueda."
+                    >
+                      <template v-slot:cell(condicion)="row">
+                        <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+                        <b-badge v-else variant="secondary">Inactivo</b-badge>
+                      </template>
+                      <template v-slot:cell(acciones)="row">
+                        <inertia-link
+                          v-if="!row.item.deleted_at"
+                          class="btn btn-primary btn-sm"
+                          :href="route('escalafon.historialinformacionrolshow', row.item.id)"
+                        >
+                          <b-icon icon="eye"></b-icon>
+                        </inertia-link>
+                        <b-button
+                          v-if="!row.item.deleted_at"
+                          variant="danger"
+                          size="sm"
+                          title="Eliminar"
+                          @click="eliminar(row.item)"
+                        >
+                          <b-icon icon="trash"></b-icon>
+                        </b-button>
+                        <b-button
+                          v-else
+                          variant="success"
+                          size="sm"
+                          title="Restaurar"
+                          @click="restaurar(row.item)"
+                        >
+                          <b-icon icon="check"></b-icon>
+                        </b-button>
+                      </template>
+                    </b-table>
+                    <b-row>
+                      <b-col offset-md="8" md="4" class="my-1">
+                        <b-pagination
+                          v-model="currentPage"
+                          :total-rows="totalRows"
+                          :per-page="perPage"
+                          align="fill"
+                          size="sm"
+                          class="my-0"
+                        ></b-pagination>
+                      </b-col>
+                    </b-row>
+                  </div>
+                </div>
+              </b-tab>
+              <b-tab 
+                title="Reconocimientos"
+                :disabled="tabReconocimientos"
+              >
+
+                <div class="card">
+                  <div class="pr-1 mt-3 mr-3">
+                    <inertia-link
+                      class="float-right btn btn-success"
+                      :href="route('escalafon.reconocimientoinformacionrolcreate', informacion_role)"
+                    >
+                      Nuevo
+                    </inertia-link>
+                  </div>
+                  <div class="card-body">
+                    <b-alert show variant="success" v-if="$page.props.successMessage">
+                      {{ $page.props.successMessage }}</b-alert
+                  >
+                    <b-alert show variant="danger" v-if="$page.props.errorMessage">
+                      {{ $page.props.errorMessage }}
+                    </b-alert>
+                    <b-row>
+                      <b-col sm="12" md="4" lg="4" class="my-1">
+                        <b-form-group
+                          label="Registros por página: "
+                          label-cols-sm="6"
+                          label-align-sm="right"
+                          label-size="sm"
+                          label-for="perPageSelect"
+                          class="mb-0"
+                        >
+                          <b-form-select
+                            v-model="perPage"
+                            id="perPageSelect"
+                            size="sm"
+                            :options="pageOptions"
+                          ></b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
+                        <b-form-group
+                          label="Buscar: "
+                          label-cols-sm="3"
+                          label-align-sm="right"
+                          label-size="sm"
+                          label-for="filterInput"
+                          class="mb-0"
+                        >
+                          <b-input-group size="sm">
+                            <b-form-input
+                              v-model="filter"
+                              type="search"
+                              id="filterInput"
+                              placeholder="Escriba el texto a buscar..."
+                            ></b-form-input>
+                            <b-input-group-append>
+                              <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
+                            </b-input-group-append>
+                          </b-input-group>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <b-table
+                      ref="tbl_personas"
+                      show-empty
+                      striped
+                      hover
+                      bordered
+                      small
+                      responsive
+                      stacked="md"
+                      :items="reconocimientos"
+                      :fields="fieldsReconocimiento"
+                      :current-page="currentPage"
+                      :per-page="perPage"
+                      :filter="filter"
+                      :sort-by:sync="sortBy"
+                      :sort-desc:sync="sortDesc"
+                      :sort-direction="sortDirection"
+                      @filtered="onFiltered"
+                      empty-text="No hay legajos para mostrar"
+                      empty-filtered-text="No hay legajos que coincidan con su búsqueda."
+                    >
+                      <template v-slot:cell(condicion)="row">
+                        <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+                        <b-badge v-else variant="secondary">Inactivo</b-badge>
+                      </template>
+                      <template v-slot:cell(acciones)="row">
+                        <inertia-link
+                          v-if="!row.item.deleted_at"
+                          class="btn btn-primary btn-sm"
+                          :href="route('escalafon.reconocimientoinformacionrolshow', row.item.id)"
+                        >
+                          <b-icon icon="eye"></b-icon>
+                        </inertia-link>
+                        <b-button
+                          v-if="!row.item.deleted_at"
+                          variant="danger"
+                          size="sm"
+                          title="Eliminar"
+                          @click="eliminar(row.item)"
+                        >
+                          <b-icon icon="trash"></b-icon>
+                        </b-button>
+                        <b-button
+                          v-else
+                          variant="success"
+                          size="sm"
+                          title="Restaurar"
+                          @click="restaurar(row.item)"
+                        >
+                          <b-icon icon="check"></b-icon>
+                        </b-button>
+                      </template>
+                    </b-table>
+                    <b-row>
+                      <b-col offset-md="8" md="4" class="my-1">
+                        <b-pagination
+                          v-model="currentPage"
+                          :total-rows="totalRows"
+                          :per-page="perPage"
+                          align="fill"
+                          size="sm"
+                          class="my-0"
+                        ></b-pagination>
+                      </b-col>
+                    </b-row>
+                  </div>
+                </div>
+              </b-tab>
             </b-tabs>
           </b-card>
         </div>
@@ -202,14 +461,83 @@ export default {
     "rol_informacion_documento_legajo", 
     "cargo_laborales", 
     "tipo_categorias",
-    'informacion_role'
+    'informacion_role',
+    'historiales',
+    'reconocimientos'
   ],
   components: {
     AdminLayout
   },
   data() {
     return {
-      tabIndex: 0,
+      fieldsReconocimiento: [
+        {
+          key: "id",
+          label: "ID",
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: "tipo_reconocimiento_id",
+          label: "Tipo Reconocimientos",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "tiempo_efectivo",
+          label: "Tiempo Efectivo",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "fecha",
+          label: "Fecha",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "informacion_rol_id",
+          label: "Informacion Rol",
+          class: "text-center",
+          sortable: true,
+        },
+        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "acciones", label: "Acciones", class: "text-center" },
+      ],
+      fieldsHistorial: [
+        {
+          key: "id",
+          label: "ID",
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: "tipo_periodo_id",
+          label: "Tipo Periodo",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "fecha_inicio",
+          label: "Fecha de Inicio",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "fecha_fin",
+          label: "Fecha de Finalizacion",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "informacion_rol_id",
+          label: "Informacion Rol",
+          class: "text-center",
+          sortable: true,
+        },
+        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "acciones", label: "Acciones", class: "text-center" },
+      ],
       index: 1,
       totalRows: 1,
       currentPage: 1,
@@ -219,12 +547,11 @@ export default {
       sortDesc: false,
       sortDirection: "asc",
       filter: null,
+      tabIndex: 0,
       accion: "",
       accionRol: "",
       accionInfo: "",
       formRolInformacion:{
-        persona_id: !this.persona?this.persona.id:null,
-        rol_usuario_id: null,
       },
       formInformacionRol:{
         cargo_laboral_id: null,
@@ -233,7 +560,9 @@ export default {
       ubigeost: [],
       tabState: true,
       tabRol: false,
-      tabInfo: false
+      tabInfo: true,
+      tabHistoriales: false,
+      tabReconocimientos: false
 
     };
   },
@@ -245,6 +574,7 @@ export default {
     //console.log("cargo_laboral_id", this.cargo_laborales);
     //console.log("tipo_categorias", this.tipo_categorias);
     //console.log("person", this.persona);
+    console.log("accion rol",this.accionRol);
 
     if(this.$page.props.successMessage){
       this.tabIndex++;
@@ -253,23 +583,43 @@ export default {
     if (!this.rol_informacion_documento_legajo || !this.rol_informacion_documento_legajo.id) {
       this.accionRol = "Crear";
       this.accionInfo = "Crear";
+      this.formRolInformacion = {
+        persona_id: this.persona.id,
+        rol_usuario_id: null,
+      };
+      this.tabRol=false;
+      this.tabInfo=true;
+      this.tabHistoriales=true;
+      this.tabReconocimientos=true;
     } 
     else {
       this.formRolInformacion = {
+        //id: this.rol_informacion_documento_legajo.id,
         persona_id: this.rol_informacion_documento_legajo.persona_id,
         rol_usuario_id: this.rol_informacion_documento_legajo.rol_usuario_id,
       };
+      this.formInformacionRol = {};
       this.accionRol = "Mostrar";
-      this.formInformacionRol = {
-        codigo: this.informacion_role.codigo,
-        estado: this.informacion_role.estado,
-        horas_semanales: this.informacion_role.horas_semanales,
-        cargo_laboral_id: this.informacion_role.cargo_laboral_id,
-        tipo_categoria_id: this.informacion_role.tipo_categoria_id,
-        observacion: this.informacion_role.observacion,
-        rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id
-      };
-      this.accionInfo = "Mostrar";
+      console.log("formRolInformacion", this.informacion_role);
+      if(!this.informacion_role){
+        this.tabRol=true;
+        this.tabInfo=false;
+        this.accionInfo= "Crear";
+      }
+      else{
+        this.formInformacionRol = {
+          codigo: this.informacion_role.codigo,
+          estado: this.informacion_role.estado,
+          horas_semanales: this.informacion_role.horas_semanales,
+          cargo_laboral_id: this.informacion_role.cargo_laboral_id,
+          tipo_categoria_id: this.informacion_role.tipo_categoria_id,
+          observacion: this.informacion_role.observacion,
+          rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id
+        };
+        this.accionInfo = "Mostrar";
+        this.tabRol=false
+        this.tabInfo=false
+      }
     }
     console.log("acction", this.accion);
     //debugger;
@@ -278,44 +628,14 @@ export default {
     rolTab () {
       //console.log("data", this.$page.props);
       if(this.accionRol==="Mostrar"||this.accionRol==="Editar"){
-        return false;
-      }
-      try{
-        if(this.$page.props.successMessage.tipo ===2){
-          this.accion = "Mostrar";
-          return false;
-        }
-        else{
-          return true;
-        }
-      }
-      catch(e){
-
-      }
-      if(!this.tabState ){
-        return true;
-      }
-      else{
-        return false;
+        this.tabRol = false;
       }
     },
     informacionTab () {
       if(this.accionInfo==="Mostrar"||this.accionInfo==="Editar"){
-        return false;
+        this.tabInfo = false;
       }
       //console.log("data", this.$page.props);
-      try{
-        if(this.$page.props.successMessage.tipo ===1 || this.$page.props.successMessage.tipo ===2){
-          this.tabState = false
-          return false;
-        }
-        else{
-          return true;
-        }
-      }
-      catch(e){
-      }
-      return true;
     },
     formatter (value) {
       return value.toUpperCase();
@@ -332,9 +652,11 @@ export default {
     registrar() {
       console.log('rol informacion',this.formRolInformacion);
       this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
-
+      this.tabRol = true;
+      this.tabInfo = false;
     },
     registrarInformacionRol() {
+      console.log('form', this.formInformacionRol);
       this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
       console.log('form', this.formInformacionRol);
       this.$inertia.post(route("escalafon.rolinformacionstore"), this.formInformacionRol);
@@ -351,7 +673,7 @@ export default {
       this.$inertia.put(route("escalafon.rolinformacionupdate", [this.informacion_role.id]), this.formInformacionRol);
       this.accionInfo="Mostrar";
     },
-    
+
     onFiltered(filteredItems) {
       this.totalRows = filteredItems.length;
       this.currentPage = 1;

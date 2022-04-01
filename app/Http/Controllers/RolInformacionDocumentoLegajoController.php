@@ -166,7 +166,21 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role = InformacionRol::select('*' )
       ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
       ->first();
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', compact('rol_informacion_documento_legajo','informacion_role','rol_usuarios', 'cargo_laborales', 'tipo_categorias','persona'));
+    $historiales = Historial::select('*')->where('informacion_rol_id',$informacion_role->id)
+      ->orderBy('id', 'ASC')->get();
+    $reconocimientos = Reconocimiento::select('*')->where('informacion_rol_id', $informacion_role->id )
+      ->orderBy('id', 'ASC')->get();
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
+      compact(
+        'rol_informacion_documento_legajo',
+        'informacion_role',
+        'rol_usuarios', 
+        'cargo_laborales', 
+        'tipo_categorias',
+        'persona',
+        'historiales',
+        'reconocimientos'
+      ));
   }
 
   public function rolstore(Request $request)
