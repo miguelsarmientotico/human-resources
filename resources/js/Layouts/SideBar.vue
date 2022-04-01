@@ -255,7 +255,7 @@ export default {
         },
         {
           name: "infomacion complementaria",
-          show: this.$permissions.can([{ name: 'Listar InfomacionComplementaria' }]),
+          show: this.$permissions.can([{ name: 'Listar InformacionComplementaria' }]),
           children: [
             //{
             //name: "Documentos Legajos",
