@@ -504,12 +504,6 @@ export default {
           class: "text-center",
           sortable: true,
         },
-        {
-          key: "informacion_rol_id",
-          label: "Informacion Rol",
-          class: "text-center",
-          sortable: true,
-        },
         { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
@@ -535,12 +529,6 @@ export default {
         {
           key: "fecha_fin",
           label: "Fecha de Finalizacion",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "informacion_rol_id",
-          label: "Informacion Rol",
           class: "text-center",
           sortable: true,
         },
