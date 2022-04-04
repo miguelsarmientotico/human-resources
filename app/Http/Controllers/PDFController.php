@@ -143,37 +143,75 @@ class PDFController extends Controller
 
   public function downloadpdf2(Persona $persona)
   {
-    // $idioma = "";
-
+// $idioma = "";
 //     SELECT info_idiomas.persona_id, info_idiomas.es_principal, info_idiomas.nivel_conversacion, 
 // info_idiomas.nivel_escritura, idiomas.descripcion FROM info_idiomas
 // INNER JOIN idiomas on info_idiomas.idioma_id = idiomas.id
 // WHERE persona_id = 128
-
-$idioma=\DB::table('info_idiomas')
-    ->join('idiomas', 'info_idiomas.idioma_id', '=', 'idiomas.id')
-    ->select("info_idiomas.persona_id","info_idiomas.es_principal","info_idiomas.nivel_conversacion","info_idiomas.nivel_escritura","idiomas.descripcion")
-    ->where('persona_id', '=', $persona->id)
-    ->get();   
-    // \Log::info($idioma);
-
+  $idioma=\DB::table('info_idiomas')
+      ->join('idiomas', 'info_idiomas.idioma_id', '=', 'idiomas.id')
+      ->select("info_idiomas.persona_id","info_idiomas.es_principal","info_idiomas.nivel_conversacion","info_idiomas.nivel_escritura","idiomas.descripcion")
+      ->where('persona_id', '=', $persona->id)
+      ->get();   
+// \Log::info($idioma);
 // SELECT estudios.persona_id, grados.descripcion, estudios.escuela_grado, instituciones.descripcion as institucion, 
 // tipo_instituciones.descripcion as tipo_institucion, estudios.fecha_obtencion, estudios.validado_sunedu FROM estudios 
 // INNER JOIN grados ON estudios.grado_id = grados.id
 // INNER JOIN instituciones ON estudios.institucion_id = instituciones.id
 // INNER JOIN tipo_instituciones ON instituciones.tipo_institucion_id = tipo_instituciones.id
 // WHERE persona_id = 128
-$estudios=\DB::table('estudios')
-  ->join('grados', 'estudios.grado_id', '=', 'grados.id')
-  ->join('instituciones', 'estudios.institucion_id', '=', 'instituciones.id')
-  ->join('tipo_instituciones', 'instituciones.tipo_institucion_id', '=', 'tipo_instituciones.id')
-  ->select("estudios.persona_id","grados.descripcion","estudios.escuela_grado","instituciones.descripcion as institucion","tipo_instituciones.descripcion as tipo_institucion","estudios.fecha_obtencion","estudios.validado_sunedu")
-  ->where('persona_id', '=', $persona->id)
-  ->get();   
-  \Log::info($estudios);
+  $estudios=\DB::table('estudios')
+    ->join('grados', 'estudios.grado_id', '=', 'grados.id')
+    ->join('instituciones', 'estudios.institucion_id', '=', 'instituciones.id')
+    ->join('tipo_instituciones', 'instituciones.tipo_institucion_id', '=', 'tipo_instituciones.id')
+    ->select("estudios.persona_id","grados.descripcion","estudios.escuela_grado","instituciones.descripcion as institucion","tipo_instituciones.descripcion as tipo_institucion","estudios.fecha_obtencion","estudios.validado_sunedu")
+    ->where('persona_id', '=', $persona->id)
+    ->get();   
+    \Log::info($estudios);
 
+// SELECT personas.apellido_materno, personas.apellido_paterno, personas.nombres,
+// tipo_familiares.descripcion as tipo_familiar
+// from familiares
+// INNER JOIN personas on familiares.familiar_persona_id = personas.id
+// INNER JOIN tipo_familiares on familiares.tipo_familiar_id = tipo_familiares.id
+// WHERE familiares.titular_persona_id= 127
 
-    $pdf = PDF::loadView('ficha_persona_2', ['persona'=>$persona],['estudio'=>$estudios]);
+  $familiar= \DB::table('familiares')
+    ->join('personas', 'familiares.familiar_persona_id', '=','personas.id')
+    ->join('tipo_familiares', 'familiares.tipo_familiar_id', '=', 'tipo_familiares.id')
+    ->select("personas.apellido_materno","personas.apellido_paterno","personas.nombres", "tipo_familiares.descripcion as tipo_familiar")
+    ->where('familiares.titular_persona_id', '=', $persona->id)
+    ->get();   
+    // SELECT tipo_discapacidades.descripcion as discapacidad FROM info_discapacidades 
+    // INNER JOIN tipo_discapacidades on info_discapacidades.tipo_discapacidad_id = tipo_discapacidades.id 
+    // WHERE info_discapacidades.persona_id = 128
+
+  $discapacidad = \DB::table('info_discapacidades')
+    ->join('tipo_discapacidades', 'info_discapacidades.tipo_discapacidad_id', '=', 'tipo_discapacidades.id')
+    ->select("tipo_discapacidades.descripcion as discapacidad")
+    ->where('info_discapacidades.persona_id', '=', $persona->id)
+    ->get();   
+    // SELECT ubigeos.pais, ubigeos.dpto, ubigeos.prov, ubigeos.dist, ubigeos.description, ubigeos.ubigeo,
+    // info_direcciones.direccion, info_direcciones.referencia, info_direcciones.tipo
+    // FROM info_direcciones
+    // INNER JOIN ubigeos ON info_direcciones.ubigeo_id = ubigeos.id
+    // WHERE info_direcciones.persona_id = 129
+
+  $direcciones = \DB::table('info_direcciones')
+    ->join('ubigeos','info_direcciones.ubigeo_id', '=', 'ubigeos.id')
+    ->select("ubigeos.pais", "ubigeos.dpto", "ubigeos.prov", "ubigeos.dist", "ubigeos.description", "ubigeos.ubigeo", "info_direcciones.direccion", 
+    "info_direcciones.referencia", "info_direcciones.tipo")
+    ->where('info_direcciones.persona_id', '=', $persona->id)
+    ->get();
+    $pdf = PDF::loadView('ficha_persona_2', 
+    [
+      'persona' => $persona,
+      'estudios' => $estudios,
+      'idioma' => $idioma,
+      'familiar' => $familiar,
+      'discapacidad' => $discapacidad,
+      'direcciones' => $direcciones,
+    ]);
     return $pdf->download('test.pdf');
   }
 }
