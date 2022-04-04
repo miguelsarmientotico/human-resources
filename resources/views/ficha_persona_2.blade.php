@@ -4,85 +4,201 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">    
-        <title>CONSTANCIA DE PRE-INSCRIPCIÓN</title>
+        <title> Datos Personales </title>
     </head>
     <body>
-<h1>Ficha Persona</h1>
-
-    <table class="table table-bordered">
-        <tr>
-            <th>ID</th>
-            <th>Nombres</th>
-            <th>Apellido Paterno</th>
-            <th>Apellido Materno</th>
-            <th>nacionalidad</th>
-            <th>sexo</th>
-        </tr>
-        <tr>
-            <td>{{ $persona->id }}</td>
-            <td>{{ $persona->nombres }}</td>
-            <td>{{ $persona->apellido_paterno }}</td>
-            <td>{{ $persona->apellido_materno }}</td>
-            <td>{{ $persona->nacionalidad }}</td>
-            <td>{{ $persona->sexo }}</td>
-        </tr>
-    </table>
-    <table class="table table-bordered">
-        <tr>
-            <th>fecha nacimiento</th>
-            <th>correo institucional</th>
-            <th>correo principal</th>
-            <th>telefono</th>
-            <th>celular</th>
-            <th>estado civil</th>
-            <th>grupo sanguineo</th>
-        </tr>
-        <tr>
-            <td>{{ $persona->fecha_nacimiento }}</td>
-            <td>{{ $persona->correo_institucional }}</td>
-            <td>{{ $persona->correo_principal }}</td>
-            <td>{{ $persona->telefono }}</td>
-            <td>{{ $persona->celular }}</td>
-            <td>{{ $persona->estado_civil }}</td>
-            <td>{{ $persona->grupo_sanguineo }}</td>
-        </tr>
-    </table>
-
-    <br>
-
+    <div>
+            <table>
+                <tr>
+                    <img src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/recursoshumanos/recursoshumanos_guinda_negro_recortada.png" height="100">
+                </tr>
+            </table>
+            <div>
+                <h4>Datos Personales</h4>
+                     <table class="default">
+                    <tr>
+                        <th>Nombres y apellidos:</th>
+                        <td>{{$persona->nombres}} {{$persona->apellido_paterno}} {{$persona->apellido_materno}} </td>
+                    </tr>
+                    <tr>
+                        <th>Nacionalidad:</th>
+                        <td>{{$persona->nacionalidad}}</td>
+                    </tr>
+                    <tr>
+                        <th>Sexo:</th>
+                        <td>{{$persona->sexo}}</td>
+                    </tr>
+                    <tr>
+                        <th>Fecha de Nacimiento:</th>
+                        <td>{{$persona->fecha_nacimiento}}</td>
+                    </tr>
+                    <tr>
+                        <th>Correo Institucional:</th>
+                        <td>{{$persona->correo_institucional}}</td>
+                    </tr>
+                    <tr>
+                        <th>Correo Principal:</th>
+                        <td>{{$persona->correo_principal}}</td>
+                    </tr>
+                    <tr>
+                        <th>Correo Principal:</th>
+                        <td>{{$persona->telefono}}</td>
+                    </tr>
+                    <tr>
+                        <th>Telefono:</th>
+                        <td>{{$persona->telefono}}</td>
+                    </tr>
+                    <tr>
+                        <th>Celular:</th>
+                        <td>{{$persona->celular}}</td>
+                    </tr>
+                    <tr>
+                        <th>Estado Civil:</th>
+                        <td>{{$persona->estado_civil}}</td>
+                    </tr>
+                    <tr>
+                        <th>Grupo Sanguineo:</th>
+                        <td>{{$persona->grupo_sanguineo}}</td>
+                    </tr>
+                </table>
+                
+                <hr style="width:80%; color:#3e0b16;">
+            </div>
+    </div>
+    <div >
         
-    <table class="table table-bordered">
-        <!-- <tr>
-
-            <th>Descripcion</th>
-            <th>Escuela de Grado</th>
-            <th>Institución</th>
-            <th>Tipo de Institución</th>
-            <th>Fecha de Obtención</th>
-        
-        </tr> -->
-        <!-- <tr> -->
-        <?php
+        <h3>Estudios</h3>
+            <table class="custom_class">
+                <tr>
+                    <th>N°</th>
+                    <th>Grados</th>
+                    <th>Escuela Grados</th>
+                    <th>Nombre de la Institución</th>
+                    <th>Tipo de Institución</th>
+                </tr>
+                <?php
                     $i=1;
-                    foreach ($estudio as $r)
+                    foreach ($estudios as $r)
                     {
-                        echo'<tr>';
-                        //     <th scope="row">'.$i.'</td>';
-                        // echo'<td scope="row">'.$i.'</td>';
-                        echo'<td scope="row">'.$r->descripcion.'</td>';
-                        echo'<td scope="row">'.$r->escuela_grado.'</td>';
-                        echo'<td scope="row">'.$r->institucion.'</td>';
-                        echo'<td scope="row">'.$r->tipo_institucion.'</td>';
-                        echo'<td scope="row">'.$r->fecha_obtencion.'</td>';
-                        echo'<tr>';
-                        // echo'.$r->descripcion.';
+                        echo'<tr>
+                            <td scope="row">'.$i.'</td>';
+                        echo'<td>'.$r->descripcion.'</td>';
+                        echo'<td>'.$r->escuela_grado.'</td>';
+                        echo'<td>'.$r->institucion.'</td>';
+                        echo'<td>'.$r->tipo_institucion.'</td>';
+                        echo'</tr>';
                     $i++;
                     }
-          ?>
-          <!-- </tr> -->
-    </table>
-
-    
+                ?>
+        </table>
+    </div>
+    <div >
+        
+        <h3>Idiomas</h3>
+            <table class="custom_class">
+                <tr>
+                    <th>N°</th>
+                    <th>Principal</th>
+                    <th>Nivel Conversación</th>
+                    <th>Nivel de Escritura</th>
+                    <th>Descripción</th>
+                </tr>
+                <?php
+                    $i=1;
+                    foreach ($idioma as $r)
+                    {
+                        echo'<tr>
+                            <td scope="row">'.$i.'</td>';
+                        echo'<td>'.$r->es_principal.'</td>';
+                        echo'<td>'.$r->nivel_conversacion.'</td>';
+                        echo'<td>'.$r->nivel_escritura.'</td>';
+                        echo'<td>'.$r->descripcion.'</td>';
+                        echo'</tr>';
+                    $i++;
+                    }
+                ?>
+        </table>
+    </div>
+    <div >
+        
+        <h3>Familias</h3>
+            <table class="custom_class">
+                <tr>
+                    <th>N°</th>
+                    <th>Tipo</th>
+                    <th>Nombres</th>
+                    <th>Apellido Paterno</th>
+                    <th>Apellido Materno</th>
+                </tr>
+                <?php
+                    $i=1;
+                    foreach ($familiar as $r)
+                    {
+                        echo'<tr>
+                            <td scope="row">'.$i.'</td>';
+                        echo'<td>'.$r->tipo_familiar.'</td>';
+                        echo'<td>'.$r->nombres.'</td>';
+                        echo'<td>'.$r->apellido_paterno.'</td>';
+                        echo'<td>'.$r->apellido_materno.'</td>';
+                        echo'</tr>';
+                    $i++;
+                    }
+                ?>
+        </table>
+    </div>
+    <div >
+        
+        <h3>Discapacidad</h3>
+            <table class="custom_class">
+                <tr>
+                    <th>N°</th>
+                    <th>Descripción</th>
+                
+                </tr>
+                <?php
+                    $i=1;
+                    foreach ($discapacidad as $r)
+                    {
+                        echo'<tr>
+                            <td scope="row">'.$i.'</td>';
+                        echo'<td>'.$r->discapacidad.'</td>';
+                        echo'</tr>';
+                    $i++;
+                    }
+                ?>
+        </table>
+    </div>
+    <div >
+        
+        <h3>Direcciones</h3>
+            <table class="custom_class">
+                <tr>
+                    <th>N°</th>
+                    <th>Pais</th>
+                    <th>Departamento</th>
+                    <th>Distrito</th>
+                    <th>Ubigeo</th>
+                    <th>Dirección</th>
+                
+                </tr>
+                <?php
+                    $i=1;
+                    foreach ($direcciones as $r)
+                    {
+                        echo'<tr>
+                            <td scope="row">'.$i.'</td>';
+                        echo'<td>'.$r->pais.'</td>';
+                        echo'<td>'.$r->dpto.'</td>';
+                        echo'<td>'.$r->prov.'</td>';
+                        echo'<td>'.$r->dist.'</td>';
+                        echo'<td>'.$r->ubigeo.'</td>';
+                        echo'<td>'.$r->direccion.'</td>';
+                        echo'</tr>';
+                    $i++;
+                    }
+                ?>
+        </table>
+    </div>
     </body>
 </html>
 <style>
@@ -146,6 +262,7 @@
 
         h3 {
             margin: 20px 0;
+            
         }
 
         h6 {
@@ -228,6 +345,7 @@
         }
         table.custom_class {
             margin: 0 auto;
+            padding: 0 auto;
             line-height:22px;
             font-size:13px;
             font-family:Arial, Verdana, Tahoma, Helvetica, sans-serif;
