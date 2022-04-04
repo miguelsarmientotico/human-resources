@@ -3,7 +3,7 @@
     <div class="card">
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
-          class="btn btn-success float-right"
+          class="float-right btn btn-success"
           :href="route('escalafon.personales.create')"
         >
           Nuevo
@@ -112,7 +112,7 @@
             <b-button
                 size="sm"
                 @click="row.toggleDetails"
-                class="mr-2 mt-0"
+                class="mt-0 mr-2"
                 variant="success"
                 style="font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font: 11pt/11pt 'Exo';"
             >
@@ -133,6 +133,13 @@
               >
                 Descarga Pdf
               </b-button>
+            <inertia-link
+              v-if="!row.item.deleted_at"
+              class="btn btn-primary btn-sm"
+              :href="route('escalafon.rolinformaciondocumentolegajopersona', row.item.id)"
+            >
+              Roles
+            </inertia-link>
           </template>
           <template v-slot:row-details="row">
               <data_form_legajo :persona_id="row.item.id"></data_form_legajo>

@@ -185,12 +185,12 @@
               </b-tab>
               <b-tab 
                 title="Historiales"
-                :disabled="tabHistoriales"
-              >
+                :disabled="tabHistoriales" >
                 <div class="card">
                   <div class="pr-1 mt-3 mr-3">
                     <inertia-link
                       class="float-right btn btn-success"
+                      v-if="informacion_role"
                       :href="route('escalafon.historialinformacionrolcreate', informacion_role)"
                     >
                       Nuevo
@@ -265,6 +265,9 @@
                       empty-text="No hay legajos para mostrar"
                       empty-filtered-text="No hay legajos que coincidan con su búsqueda."
                     >
+                      <template v-slot:cell(tipo_periodo_id)="data">
+                        {{getTipoPeriodo(data.item.tipo_periodo_id)}}
+                      </template>
                       <template v-slot:cell(condicion)="row">
                         <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
                         <b-badge v-else variant="secondary">Inactivo</b-badge>
@@ -321,6 +324,7 @@
                   <div class="pr-1 mt-3 mr-3">
                     <inertia-link
                       class="float-right btn btn-success"
+                      v-if="informacion_role"
                       :href="route('escalafon.reconocimientoinformacionrolcreate', informacion_role)"
                     >
                       Nuevo
@@ -395,6 +399,9 @@
                       empty-text="No hay legajos para mostrar"
                       empty-filtered-text="No hay legajos que coincidan con su búsqueda."
                     >
+                      <template v-slot:cell(tipo_reconocimiento_id)="data">
+                        {{getTipoReconocimiento(data.item.tipo_reconocimiento_id)}}
+                      </template>
                       <template v-slot:cell(condicion)="row">
                         <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
                         <b-badge v-else variant="secondary">Inactivo</b-badge>
@@ -461,9 +468,11 @@ export default {
     "rol_informacion_documento_legajo", 
     "cargo_laborales", 
     "tipo_categorias",
-    'informacion_role',
+    "informacion_role",
     'historiales',
-    'reconocimientos'
+    'reconocimientos',
+    'tipo_periodos',
+    'tipo_reconocimientos'
   ],
   components: {
     AdminLayout
@@ -569,7 +578,7 @@ export default {
   created() {
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo);
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo.id);
-    //console.log("informacion_role", this.informacion_role);
+    console.log("informacion_role", this.informacion_role);
     //console.log("rol_ususarios", this.rol_usuarios);
     //console.log("cargo_laboral_id", this.cargo_laborales);
     //console.log("tipo_categorias", this.tipo_categorias);
@@ -625,6 +634,14 @@ export default {
     //debugger;
   },
   methods: {
+    getTipoReconocimiento(tipo_reconocimiento_id) {
+      const item = this.tipo_reconocimientos.find(element => element.id === tipo_reconocimiento_id);
+      return typeof(item) === 'undefined' ? "": item.descripcion;
+    },
+    getTipoPeriodo(tipo_periodo_id) {
+      const item = this.tipo_periodos.find(element => element.id === tipo_periodo_id);
+      return typeof(item) === 'undefined' ? "": item.descripcion;
+    },
     rolTab () {
       //console.log("data", this.$page.props);
       if(this.accionRol==="Mostrar"||this.accionRol==="Editar"){

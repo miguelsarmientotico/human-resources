@@ -12,6 +12,7 @@ use App\Models\Historial;
 use App\Models\Reconocimiento;
 use App\Models\RolUsuario;
 use App\Models\InformacionRol;
+use App\Models\TipoPeriodo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -133,7 +134,10 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function rolinformaciondocumentolegajopersona(Persona $persona){
     $rol_informacion_documento_legajos = rolinformaciondocumentolegajo::where('persona_id', 'like', '%' . $persona->id . '%')
       ->orderby('id', 'asc');
-    return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos'));
+    $rol_usuarios= RolUsuario::select('id', 'nombre' )
+      ->orderBy('nombre', 'ASC')
+      ->get();
+    return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos','rol_usuarios'));
   }
   
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
@@ -144,6 +148,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $tipo_categorias = TipoCategoria::select('id', 'descripcion')
       ->orderBy('descripcion', 'ASC')
       ->get();
+    $informacion_role = null;
     //dd($persona);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
@@ -170,6 +175,12 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderBy('id', 'ASC')->get();
     $reconocimientos = Reconocimiento::select('*')->where('informacion_rol_id', $informacion_role->id )
       ->orderBy('id', 'ASC')->get();
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')
+      ->orderBy('descripcion', 'ASC')
+      ->get();
+    $tipo_reconocimientos = TipoReconocimiento::select('id', 'descripcion')
+      ->orderBy('descripcion', 'ASC')
+      ->get();
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_informacion_documento_legajo',
@@ -179,7 +190,9 @@ class RolInformacionDocumentoLegajoController extends Controller
         'tipo_categorias',
         'persona',
         'historiales',
-        'reconocimientos'
+        'reconocimientos',
+        'tipo_periodos',
+        'tipo_reconocimientos'
       ));
   }
 
