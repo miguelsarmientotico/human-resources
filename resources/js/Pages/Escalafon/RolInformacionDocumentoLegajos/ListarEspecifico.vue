@@ -99,8 +99,8 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
-          <template v-slot:cell(rol_usuario_id)="data">
-            {{getRole(data.item.rol_usuario_id)}}
+          <template v-slot:cell(rol_id)="data">
+            {{getRole(data.item.rol_id)}}
           </template>
           <template v-slot:cell(condicion)="row">
             <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
@@ -155,7 +155,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.legajo.index",
-  props: ['persona', 'rol_informacion_documento_legajos', 'rol_usuarios'],
+  props: ['persona', 'rol_informacion_documento_legajos', 'rol_usuarios', 'roles'],
   components: {
     AdminLayout,
   },
@@ -168,7 +168,7 @@ export default {
           sortable: true,
           class: "text-center",
         },
-        { key: "rol_usuario_id", label: "Rol", class: "text-center", sortable: true },
+        { key: "rol_id", label: "Rol", class: "text-center", sortable: true },
         { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
@@ -184,9 +184,9 @@ export default {
     };
   },
   methods: {
-    getRole(rol_usuario_id){
-      const item = this.rol_usuarios.find(element => element.id === rol_usuario_id);
-      return typeof(item) === 'undefined' ? "": item.nombre;
+    getRole(rol_id){
+      const item = this.roles.find(element => element.id === rol_id);
+      return typeof(item) === 'undefined' ? "": item.name;
 
     },
     refreshTable() {

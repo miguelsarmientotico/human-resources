@@ -11,6 +11,7 @@ use App\Models\TipoReconocimiento;
 use App\Models\Historial;
 use App\Models\Reconocimiento;
 use App\Models\RolUsuario;
+use App\Models\Rol;
 use App\Models\InformacionRol;
 use App\Models\TipoPeriodo;
 use Inertia\Inertia;
@@ -134,13 +135,25 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function rolinformaciondocumentolegajopersona(Persona $persona){
     $rol_informacion_documento_legajos = rolinformaciondocumentolegajo::where('persona_id', 'like', '%' . $persona->id . '%')
       ->orderby('id', 'asc');
+    $roles= Rol::select('id', 'name' )
+      ->orderBy('name', 'ASC')
+      ->get();
     $rol_usuarios= RolUsuario::select('id', 'nombre' )
       ->orderBy('nombre', 'ASC')
       ->get();
-    return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos','rol_usuarios'));
+    return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', 
+      compact(
+        'persona', 
+        'rol_informacion_documento_legajos',
+        'roles',
+        'rol_usuarios'
+      ));
   }
   
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
+    $roles= Rol::select('id', 'name' )
+      ->orderBy('name', 'ASC')
+      ->get();
     $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
     $cargo_laborales = CargoLaboral::select('id', 'nombre' )
       ->orderBy('nombre', 'ASC')
@@ -155,11 +168,15 @@ class RolInformacionDocumentoLegajoController extends Controller
         'rol_usuarios', 
         'cargo_laborales', 
         'tipo_categorias',
+        'roles',
         'persona'
       ));
   }
   
   public function rolinformaciondocumentolegajopersonashow(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo ){
+    $roles= Rol::select('id', 'name' )
+      ->orderBy('name', 'ASC')
+      ->get();
     $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
     $cargo_laborales = CargoLaboral::select('id', 'nombre' )
       ->orderBy('nombre', 'ASC')
@@ -186,6 +203,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         'rol_informacion_documento_legajo',
         'informacion_role',
         'rol_usuarios', 
+        'roles',
         'cargo_laborales', 
         'tipo_categorias',
         'persona',
@@ -200,10 +218,10 @@ class RolInformacionDocumentoLegajoController extends Controller
   {
     $input = $request->validate([
       'persona_id' => 'required',
-      'rol_usuario_id' => 'required',
+      'rol_id' => 'required',
     ]);
     $rol_informacion_documento_legajo = new RolInformacionDocumentoLegajo;
-    $rol_informacion_documento_legajo->rol_usuario_id = $request->rol_usuario_id;
+    $rol_informacion_documento_legajo->rol_id = $request->rol_id;
     $rol_informacion_documento_legajo->persona_id = $request->persona_id;
 
     if ($rol_informacion_documento_legajo->save()) {
@@ -259,9 +277,9 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function rolupdate(Request $request, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
   {
     $input = $request->validate([
-      'rol_usuario_id' => 'required',
+      'rol_id' => 'required',
     ]);
-    $rol_informacion_documento_legajo->rol_usuario_id = $request->rol_usuario_id;
+    $rol_informacion_documento_legajo->rol_id = $request->rol_id;
 
     if ($rol_informacion_documento_legajo->update()) {
       $result = ['successMessage' => 'Se actualizo el rol informacion documento legajo'];

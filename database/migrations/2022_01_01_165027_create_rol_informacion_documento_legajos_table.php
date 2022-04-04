@@ -16,7 +16,7 @@ class CreateRolInformacionDocumentoLegajosTable extends Migration
         Schema::create('rol_informacion_documento_legajos', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de registro de rol de documentos legajos');
             $table->unsignedTinyInteger('persona_id')->comment('Identificador de persona');
-            $table->unsignedTinyInteger('rol_usuario_id')->comment('Identificador del rol del usuario');
+            $table->unsignedTinyInteger('rol_id')->comment('Identificador del rol del usuario');
 
             $table->string('path', 255)->nullable()->comment('Ruta de la ruta del archivo');
 
@@ -24,7 +24,7 @@ class CreateRolInformacionDocumentoLegajosTable extends Migration
             $table->softDeletes();
             
             $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
-            $table->foreign('rol_usuario_id')->references('id')->on('rol_usuarios')->onUpdate('cascade');
+            $table->foreign('rol_id')->references('id')->on('roles')->onUpdate('cascade');
         });
     }
 

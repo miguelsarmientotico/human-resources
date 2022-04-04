@@ -13,7 +13,7 @@
                   <b-form-group id="input-group-2" label="Seleccionar Rol:" label-for="input-2">
                     <b-form-select 
                       id="input-9" 
-                      v-model="formRolInformacion.rol_usuario_id"
+                      v-model="formRolInformacion.rol_id"
                       :disabled="accion == 'Mostrar'"
                     >
                       <template v-slot:first>
@@ -22,11 +22,11 @@
                         </option>
                       </template>
                       <option
-                        v-for="rol_usuario in rol_usuarios"
-                        :key="rol_usuario.id"
-                        :value="rol_usuario.id"
+                        v-for="rol in roles"
+                        :key="rol.id"
+                        :value="rol.id"
                       >
-                        {{ rol_usuario.nombre }}
+                        {{ rol.name }}
                       </option>
                     </b-form-select>
                     <div v-if="$page.props.errors.institucion" class="text-danger">
@@ -463,6 +463,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "ubigeos.mostrar",
   props: [
+    "roles",
     "rol_usuarios",
     "persona",
     "rol_informacion_documento_legajo", 
@@ -567,7 +568,7 @@ export default {
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo);
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo.id);
     console.log("informacion_role", this.informacion_role);
-    //console.log("rol_ususarios", this.rol_usuarios);
+    console.log("rol_ususarios", this.roles);
     //console.log("cargo_laboral_id", this.cargo_laborales);
     //console.log("tipo_categorias", this.tipo_categorias);
     //console.log("person", this.persona);
@@ -582,7 +583,7 @@ export default {
       this.accionInfo = "Crear";
       this.formRolInformacion = {
         persona_id: this.persona.id,
-        rol_usuario_id: null,
+        rol_id: null,
       };
       this.tabRol=false;
       this.tabInfo=true;
@@ -593,7 +594,7 @@ export default {
       this.formRolInformacion = {
         //id: this.rol_informacion_documento_legajo.id,
         persona_id: this.rol_informacion_documento_legajo.persona_id,
-        rol_usuario_id: this.rol_informacion_documento_legajo.rol_usuario_id,
+        rol_id: this.rol_informacion_documento_legajo.rol_id,
       };
       this.formInformacionRol = {};
       this.accionRol = "Mostrar";
