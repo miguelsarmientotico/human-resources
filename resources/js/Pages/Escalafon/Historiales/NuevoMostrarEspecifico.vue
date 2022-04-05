@@ -17,6 +17,7 @@
             </inertia-link>
             </li>
           <li class="breadcrumb-item active">Creando Rol</li>
+          <li class="breadcrumb-item active">Creando Historial</li>
         </ol>
       </div>
       <div class="container flex-column card-header d-flex">

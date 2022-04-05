@@ -4,16 +4,41 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.historiales.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.historiales.index')">Lista de Informacion</inertia-link>
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.historiales.index')">Lista de Historiales</inertia-link>
-          </li>
-          <li class="breadcrumb-item active">{{ accion }} Historial</li>
+            <inertia-link 
+              :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)"
+            >
+              Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+            </inertia-link>
+            </li>
+          <li class="breadcrumb-item">Creando Rol</li>
+          <li class="breadcrumb-item active">Creando Reconocimiento</li>
         </ol>
+      </div>
+      <div class="container flex-column card-header d-flex">
+        <h5 class="flex-row align-items-center d-flex ">
+          <p class="col-4">Nombres:</p>
+          <b-badge>
+            {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+          </b-badge>
+        </h5>
+        <h5 class="flex-row align-items-center d-flex ">
+          <p class="col-4">Correo Institucional:</p>
+          <b-badge>
+            {{persona.correo_institucional}}
+          </b-badge>
+        </h5>
+        <h5 class="flex-row align-items-center d-flex ">
+          <p class="col-4">Celular:</p>
+          <b-badge>
+            {{persona.celular}} 
+          </b-badge>
+        </h5>
       </div>
       <div class="card-body">
         <b-form>
@@ -90,7 +115,7 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 export default {
   name: "escalafon.historiales.show",
-  props: ["tipo_reconocimientos", "informacion_role","reconocimiento"],
+  props: ["tipo_reconocimientos", "informacion_role","reconocimiento", "persona"],
   components: {
     AdminLayout,
     TableCargoLaboral,
