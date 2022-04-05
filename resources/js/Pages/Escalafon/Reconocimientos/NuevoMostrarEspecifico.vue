@@ -159,9 +159,9 @@ export default {
     }
   },
   methods: {
-    formatter6 (value) {
+    formatter6(value) {
       console.log(value);
-      return this.formatter(value).substring(0,6);
+      return (value).substring(0,6);
     },
     registrar() {
       try{
