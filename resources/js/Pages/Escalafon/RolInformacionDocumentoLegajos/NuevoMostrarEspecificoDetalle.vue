@@ -1,6 +1,44 @@
 <template>
   <admin-layout>
     <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link 
+              :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)"
+            >
+              Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+            </inertia-link>
+            </li>
+          <li class="breadcrumb-item active">Creando Rol</li>
+        </ol>
+      </div>
+      <div class="container flex-column card-header d-flex">
+        <h5 class="flex-row align-items-center d-flex ">
+          <p class="col-4">Nombres:</p>
+          <b-badge>
+            {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+          </b-badge>
+        </h5>
+        <h5 class="flex-row align-items-center d-flex ">
+          <p class="col-4">Correo Institucional:</p>
+          <b-badge>
+            {{persona.correo_institucional}}
+          </b-badge>
+        </h5>
+        <h5 class="flex-row align-items-center d-flex ">
+          <p class="col-4">Celular:</p>
+          <b-badge>
+            {{persona.celular}} 
+          </b-badge>
+        </h5>
+      </div>
       <div class="card-body">
         <div>
           <b-card no-body>

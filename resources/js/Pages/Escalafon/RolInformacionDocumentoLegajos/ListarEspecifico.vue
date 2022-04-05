@@ -7,20 +7,30 @@
             <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.grados.index')">Lista de Grados</inertia-link>
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Grado</li>
+          <li class="breadcrumb-item active">Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}</li>
         </ol>
       </div>
-      <div class="card-header">
-        <h3>
-          <p>
-            Nombres: 
-          </p>
+      <div class="container flex-column card-header d-flex">
+        <h5 class="flex-row align-items-center d-flex ">
+          <p class="col-4">Nombres:</p>
           <b-badge>
             {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
           </b-badge>
-        </h3>
+        </h5>
+        <h5 class="flex-row align-items-center d-flex ">
+          <p class="col-4">Correo Institucional:</p>
+          <b-badge>
+            {{persona.correo_institucional}}
+          </b-badge>
+        </h5>
+        <h5 class="flex-row align-items-center d-flex ">
+          <p class="col-4">Celular:</p>
+          <b-badge>
+            {{persona.celular}} 
+          </b-badge>
+        </h5>
       </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link

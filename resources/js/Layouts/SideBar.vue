@@ -197,10 +197,10 @@ export default {
           name: "configuración",
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
           children: [
-            {
-              name: "Roles de Usuario",
-              path: route("escalafon.rol_usuarios.index"),
-            },
+            //{
+            //name: "Roles de Usuario",
+            //path: route("escalafon.rol_usuarios.index"),
+            //},
             {
               name: "Dependencias",
               path: route("escalafon.dependencias.index"),

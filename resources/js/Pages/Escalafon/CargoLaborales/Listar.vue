@@ -1,6 +1,16 @@
 <template>
   <admin-layout>
     <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.cargo_laborales.index')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.cargo_laborales.index')">Lista de Cargo Laborales</inertia-link>
+          </li>
+        </ol>
+      </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
           class="float-right btn btn-success"

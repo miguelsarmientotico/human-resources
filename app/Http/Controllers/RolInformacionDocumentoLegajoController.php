@@ -184,7 +184,9 @@ class RolInformacionDocumentoLegajoController extends Controller
     $tipo_categorias = TipoCategoria::select('id', 'descripcion')
       ->orderBy('descripcion', 'ASC')
       ->get();
-    $persona = null;
+    $persona = Persona::select('*' )
+      ->where('id',$rol_informacion_documento_legajo->persona_id)
+      ->first();
     $informacion_role = InformacionRol::select('*' )
       ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
       ->first();
@@ -257,11 +259,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
     if ($informacion_role->save()) {
-      $result = ['successMessage' => [
-        'informacion_role' => $informacion_role,
-        'tipo' => 2,
-        'message' => 'Informacion Creada con Exito'
-      ]];
+      $result = ['successMessage' => 'Rol creado Exitosamente'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
@@ -270,7 +268,9 @@ class RolInformacionDocumentoLegajoController extends Controller
 
     $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::where('persona_id', 'like', '%' . $persona->id . '%')
       ->orderby('id', 'asc');
-    return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos'));
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersona',compact('persona'))->with($result);
+    //return redirect()->back()->with($result);
+    //return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos'));
     //return redirect()->back()->with($result);
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }

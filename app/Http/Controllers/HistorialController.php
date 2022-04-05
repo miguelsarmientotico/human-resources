@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Historial;
 use App\Models\TipoPeriodo;
+use App\Models\Persona;
 use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\InformacionRol;
 use Inertia\Inertia;
@@ -145,13 +146,28 @@ class HistorialController extends Controller
   
   public function historialinformacionrolcreate(InformacionRol $informacion_role){
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role'));
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+    $persona = Persona::select('*' )
+      ->where('id',$rol_informacion_documento_legajo->persona_id)
+      ->first();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'persona'));
   }
   
   public function historialinformacionrolshow(Historial $historiale){
     //dd($historiale);
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale'));
+    $informacion_role = InformacionRol::select('*' )
+      ->where('id',$historiale->informacion_rol_id)
+      ->first();
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+    $persona = Persona::select('*' )
+      ->where('id',$rol_informacion_documento_legajo->persona_id)
+      ->first();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale','persona'));
   }
   public function historialinformacionrolupdate(Request $request, Historial $historiale){
     $input = $request->validate([
