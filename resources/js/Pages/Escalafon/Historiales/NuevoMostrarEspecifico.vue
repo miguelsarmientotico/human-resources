@@ -71,6 +71,7 @@
               v-model="institucionForm.fecha_inicio"
               placeholder="Nombre"
               autocomplete="off"
+              type="date"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
@@ -83,6 +84,7 @@
               v-model="institucionForm.fecha_fin"
               placeholder="Nombre"
               autocomplete="off"
+              type="date"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">

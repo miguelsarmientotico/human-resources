@@ -69,8 +69,9 @@
             <b-form-input
               id="input-2"
               v-model="institucionForm.tiempo_efectivo"
-              placeholder="Nombre"
+              placeholder="0"
               autocomplete="off"
+              :formatter="formatter6"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
@@ -83,6 +84,7 @@
               v-model="institucionForm.fecha"
               placeholder="Nombre"
               autocomplete="off"
+              type="date"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
@@ -157,6 +159,10 @@ export default {
     }
   },
   methods: {
+    formatter6 (value) {
+      console.log(value);
+      return this.formatter(value).substring(0,6);
+    },
     registrar() {
       try{
         if(this.institucionForm.informacion_rol_id===null){

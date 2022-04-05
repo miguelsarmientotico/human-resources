@@ -105,7 +105,7 @@
                       placeholder="Codigo del Trabajador"
                       autocomplete="off"
                       :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
+                      :formatter="formatter12"
                     ></b-form-input>
                     <div v-if="$page.props.errors.description" class="text-danger">
                       {{ $page.props.errors.description }}
@@ -113,17 +113,22 @@
                   </b-form-group>
 
                   <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
+                    <b-form-select 
+                      id="input-9" 
                       v-model="formInformacionRol.estado"
-                      placeholder="Estado del Trabajador"
-                      autocomplete="off"
-                      :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
-                    </div>                               
+                      :disabled="accion == 'Mostrar'"
+                    >
+                      <option
+                        v-for="estado in estados"
+                        :key="estado.key"
+                        :value="estado.key"
+                      >
+                        {{ estado.name }}
+                      </option>
+                    </b-form-select>
+                    <div v-if="$page.props.errors.institucion" class="text-danger">
+                      {{ $page.props.errors.institucion }}
+                    </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
                     <b-form-input
@@ -131,8 +136,9 @@
                       v-model="formInformacionRol.horas_semanales"
                       placeholder="Duracion Semanal de Actividades"
                       autocomplete="off"
+                      type="number"
                       :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
+                      :formatter="formatter2"
                     ></b-form-input>
                     <div v-if="$page.props.errors.description" class="text-danger">
                       {{ $page.props.errors.description }}
@@ -195,8 +201,8 @@
                       :readonly="accion == 'Mostrar'"
                       :formatter="formatter"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
+                    <div v-if="$page.props.errors.observacion" class="text-danger">
+                      {{ $page.props.errors.observacion }}
                     </div>                               
                   </b-form-group>
                   <b-button
@@ -518,6 +524,24 @@ export default {
   },
   data() {
     return {
+      estados: [
+        {
+          key: 'A',
+          name: 'Activo'
+        },
+        {
+          key: 'I',
+          name: 'Inactivo'
+        },
+        {
+          key: 'R',
+          name: 'Retirado'
+        },
+        {
+          key: 'Cese',
+          name: 'Cese'
+        },
+      ],
       fieldsReconocimiento: [
         {
           key: "id",
@@ -592,6 +616,7 @@ export default {
       formInformacionRol:{
         cargo_laboral_id: null,
         tipo_categoria_id: null,
+        estado: 'A'
       },
       ubigeost: [],
       tabState: true,
@@ -684,6 +709,9 @@ export default {
     formatter (value) {
       return value.toUpperCase();
     },
+    formatternumber (value) {
+      return this.formatter(value).substring(0,3);
+    },
     formatter3 (value) {
       return this.formatter(value).substring(0,3);
     },
@@ -692,6 +720,9 @@ export default {
     },
     formatter6 (value) {
       return this.formatter(value).substring(0,6);
+    },
+    formatter12 (value) {
+      return this.formatter(value).substring(0,12);
     },
     registrar() {
       console.log('rol informacion',this.formRolInformacion);
