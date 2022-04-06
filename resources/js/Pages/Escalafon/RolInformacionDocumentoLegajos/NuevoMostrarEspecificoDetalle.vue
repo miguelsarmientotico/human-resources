@@ -329,7 +329,7 @@
                           variant="danger"
                           size="sm"
                           title="Eliminar"
-                          @click="eliminar(row.item)"
+                          @click="eliminarHistorial(row.item)"
                         >
                           <b-icon icon="trash"></b-icon>
                         </b-button>
@@ -338,7 +338,7 @@
                           variant="success"
                           size="sm"
                           title="Restaurar"
-                          @click="restaurar(row.item)"
+                          @click="restaurarHistorial(row.item)"
                         >
                           <b-icon icon="check"></b-icon>
                         </b-button>
@@ -463,7 +463,7 @@
                           variant="danger"
                           size="sm"
                           title="Eliminar"
-                          @click="eliminar(row.item)"
+                          @click="eliminarReconocimiento(row.item)"
                         >
                           <b-icon icon="trash"></b-icon>
                         </b-button>
@@ -472,7 +472,7 @@
                           variant="success"
                           size="sm"
                           title="Restaurar"
-                          @click="restaurar(row.item)"
+                          @click="restaurarReconocimiento(row.item)"
                         >
                           <b-icon icon="check"></b-icon>
                         </b-button>
@@ -748,7 +748,71 @@ export default {
       this.$inertia.put(route("escalafon.rolinformacionupdate", [this.informacion_role.id]), this.formInformacionRol);
       this.accionInfo="Mostrar";
     },
-
+    eliminarHistorial(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
+          title: "Desactivar Legajo",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            console.log('item',item);
+            this.$inertia.delete(route("escalafon.historiales.destroy", [item.id]));
+            //this.refreshTable();
+          }
+        });
+    },
+    async restaurarHistorial(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+          title: "Restaurar Legajo",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("escalafon.historiales.restore", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
+    eliminarReconocimiento(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Historial?", {
+          title: "Desactivar Historial",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.delete(route("escalafon.reconocimientos.destroy", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
+    async restaurarReconocimiento(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este el Reconocimiento?", {
+          title: "Restaurar Reconocimiento",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("escalafon.reconocimientos.restore", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
     onFiltered(filteredItems) {
       this.totalRows = filteredItems.length;
       this.currentPage = 1;

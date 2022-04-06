@@ -97,9 +97,9 @@ class RolInformacionDocumentoLegajoController extends Controller
 
   public function destroy(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
     if ($rol_informacion_documento_legajo->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Rol eliminada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Rol'];
     }
 
     return redirect()->back()->with($result);
@@ -190,9 +190,10 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role = InformacionRol::select('*' )
       ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
       ->first();
-    $historiales = Historial::select('*')->where('informacion_rol_id',$informacion_role->id)
+    $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
       ->orderBy('id', 'ASC')->get();
-    $reconocimientos = Reconocimiento::select('*')->where('informacion_rol_id', $informacion_role->id )
+    //dd($historiales);
+    $reconocimientos = Reconocimiento::withTrashed()->select('*')->where('informacion_rol_id', $informacion_role->id )
       ->orderBy('id', 'ASC')->get();
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')
       ->orderBy('descripcion', 'ASC')

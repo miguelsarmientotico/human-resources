@@ -234,7 +234,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.rol_informacion_documento_legajos.destroy", [item.id]));
             this.refreshTable();
           }
         });
@@ -250,7 +250,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.rol_informacion_documento_legajos.restore", [item.id]));
             this.refreshTable();
           }
         });

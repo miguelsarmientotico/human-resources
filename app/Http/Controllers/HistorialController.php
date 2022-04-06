@@ -100,11 +100,11 @@ class HistorialController extends Controller
     return redirect()->route('escalafon.historiales.index')->with($result);
   }
 
-  public function destroy(Historial $historial){
-    if ($historial->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+  public function destroy(Historial $historiale){
+    if ($historiale->delete()) {
+      $result = ['successMessage' => 'Historial eliminada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Historial'];
     }
 
     return redirect()->back()->with($result);
@@ -113,9 +113,9 @@ class HistorialController extends Controller
   public function restore($id) 
   {                   
     try {
-      $historial = Historial::withTrashed()->findOrFail($id);
-      $historial->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $historiale = Historial::withTrashed()->findOrFail($id);
+      $historiale->restore();
+      $result = ['successMessage' => 'Historial restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];

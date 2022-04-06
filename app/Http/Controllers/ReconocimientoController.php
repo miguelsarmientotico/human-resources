@@ -109,9 +109,9 @@ class ReconocimientoController extends Controller
 
   public function destroy(Reconocimiento $reconocimiento){
     if ($reconocimiento->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Reconocimiento eliminada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Reconocimiento'];
     }
 
     return redirect()->back()->with($result);
@@ -122,7 +122,7 @@ class ReconocimientoController extends Controller
     try {
       $reconocimiento = Reconocimiento::withTrashed()->findOrFail($id);
       $reconocimiento->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Reconocimiento restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
