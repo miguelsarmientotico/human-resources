@@ -116,7 +116,7 @@
                 variant="success"
                 style="font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font: 11pt/11pt 'Exo';"
             >
-                {{row.detailsShowing ? "Ocultar" : "Mostrar"}} Ficha
+                Ficha
                 <b-icon v-if="row.detailsShowing == true "
                   icon="chevron-up"
                   variant="light">
