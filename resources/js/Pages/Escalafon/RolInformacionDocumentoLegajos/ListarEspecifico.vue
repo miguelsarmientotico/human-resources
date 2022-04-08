@@ -7,20 +7,31 @@
             <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.grados.index')">Lista de Grados</inertia-link>
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Grado</li>
+          <li class="breadcrumb-item active">Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}</li>
         </ol>
       </div>
-      <div class="card-header">
-        <h3>
-          <p>
-            Nombres: 
-          </p>
-          <b-badge>
-            {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
-          </b-badge>
-        </h3>
+      <div class="px-4 pt-2">
+        <b-card title="Personal" sub-title="Datos">
+          <b-card-text>
+            <h5 class="flex-row align-items-center d-flex ">
+              <p>
+                Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              </p>
+            </h5>
+            <h5 class="flex-row align-items-center d-flex ">
+              <p>
+                Correo Institucional: {{persona.correo_institucional}}
+              </p>
+            </h5>
+            <h5 class="flex-row align-items-center d-flex ">
+              <p>
+                Celular: {{persona.celular}} 
+              </p>
+            </h5>
+          </b-card-text>
+        </b-card>
       </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
@@ -224,7 +235,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.rol_informacion_documento_legajos.destroy", [item.id]));
             this.refreshTable();
           }
         });
@@ -240,7 +251,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.rol_informacion_documento_legajos.restore", [item.id]));
             this.refreshTable();
           }
         });

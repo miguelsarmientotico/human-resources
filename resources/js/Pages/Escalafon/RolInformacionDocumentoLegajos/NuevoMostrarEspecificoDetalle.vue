@@ -1,6 +1,45 @@
 <template>
   <admin-layout>
     <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link 
+              :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)"
+            >
+              Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+            </inertia-link>
+            </li>
+          <li class="breadcrumb-item active">Creando Rol</li>
+        </ol>
+      </div>
+      <div class="px-4 pt-2">
+        <b-card title="Personal" sub-title="Datos">
+          <b-card-text>
+            <h5 class="flex-row align-items-center d-flex ">
+              <p>
+                Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              </p>
+            </h5>
+            <h5 class="flex-row align-items-center d-flex ">
+              <p>
+                Correo Institucional: {{persona.correo_institucional}}
+              </p>
+            </h5>
+            <h5 class="flex-row align-items-center d-flex ">
+              <p>
+                Celular: {{persona.celular}} 
+              </p>
+            </h5>
+          </b-card-text>
+        </b-card>
+      </div>
       <div class="card-body">
         <div>
           <b-card no-body>
@@ -67,25 +106,31 @@
                       placeholder="Codigo del Trabajador"
                       autocomplete="off"
                       :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
+                      :formatter="formatter12"
                     ></b-form-input>
                     <div v-if="$page.props.errors.description" class="text-danger">
                       {{ $page.props.errors.description }}
                     </div>                               
                   </b-form-group>
-
-                  <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
+                  <b-form-group 
+                    v-if="accionInfo==='Mostrar'"
+                    id="input-group-2" label="Estado:" label-for="input-2">
+                    <b-form-select 
+                      id="input-9" 
                       v-model="formInformacionRol.estado"
-                      placeholder="Estado del Trabajador"
-                      autocomplete="off"
-                      :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
-                    </div>                               
+                      :disabled="accion == 'Mostrar'"
+                    >
+                      <option
+                        v-for="estado in estados"
+                        :key="estado.key"
+                        :value="estado.key"
+                      >
+                        {{ estado.name }}
+                      </option>
+                    </b-form-select>
+                    <div v-if="$page.props.errors.institucion" class="text-danger">
+                      {{ $page.props.errors.institucion }}
+                    </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
                     <b-form-input
@@ -93,8 +138,9 @@
                       v-model="formInformacionRol.horas_semanales"
                       placeholder="Duracion Semanal de Actividades"
                       autocomplete="off"
+                      type="number"
                       :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
+                      :formatter="formatter2"
                     ></b-form-input>
                     <div v-if="$page.props.errors.description" class="text-danger">
                       {{ $page.props.errors.description }}
@@ -157,8 +203,8 @@
                       :readonly="accion == 'Mostrar'"
                       :formatter="formatter"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
+                    <div v-if="$page.props.errors.observacion" class="text-danger">
+                      {{ $page.props.errors.observacion }}
                     </div>                               
                   </b-form-group>
                   <b-button
@@ -285,7 +331,7 @@
                           variant="danger"
                           size="sm"
                           title="Eliminar"
-                          @click="eliminar(row.item)"
+                          @click="eliminarHistorial(row.item)"
                         >
                           <b-icon icon="trash"></b-icon>
                         </b-button>
@@ -294,7 +340,7 @@
                           variant="success"
                           size="sm"
                           title="Restaurar"
-                          @click="restaurar(row.item)"
+                          @click="restaurarHistorial(row.item)"
                         >
                           <b-icon icon="check"></b-icon>
                         </b-button>
@@ -419,7 +465,7 @@
                           variant="danger"
                           size="sm"
                           title="Eliminar"
-                          @click="eliminar(row.item)"
+                          @click="eliminarReconocimiento(row.item)"
                         >
                           <b-icon icon="trash"></b-icon>
                         </b-button>
@@ -428,7 +474,7 @@
                           variant="success"
                           size="sm"
                           title="Restaurar"
-                          @click="restaurar(row.item)"
+                          @click="restaurarReconocimiento(row.item)"
                         >
                           <b-icon icon="check"></b-icon>
                         </b-button>
@@ -480,6 +526,24 @@ export default {
   },
   data() {
     return {
+      estados: [
+        {
+          key: 'A',
+          name: 'Activo'
+        },
+        {
+          key: 'I',
+          name: 'Inactivo'
+        },
+        {
+          key: 'R',
+          name: 'Retirado'
+        },
+        {
+          key: 'Cese',
+          name: 'Cese'
+        },
+      ],
       fieldsReconocimiento: [
         {
           key: "id",
@@ -554,6 +618,7 @@ export default {
       formInformacionRol:{
         cargo_laboral_id: null,
         tipo_categoria_id: null,
+        estado: 'A'
       },
       ubigeost: [],
       tabState: true,
@@ -585,6 +650,9 @@ export default {
         persona_id: this.persona.id,
         rol_id: null,
       };
+      this.formInformacionRol = {
+        estado: 'A'
+      }
       this.tabRol=false;
       this.tabInfo=true;
       this.tabHistoriales=true;
@@ -646,6 +714,9 @@ export default {
     formatter (value) {
       return value.toUpperCase();
     },
+    formatternumber (value) {
+      return this.formatter(value).substring(0,3);
+    },
     formatter3 (value) {
       return this.formatter(value).substring(0,3);
     },
@@ -654,6 +725,9 @@ export default {
     },
     formatter6 (value) {
       return this.formatter(value).substring(0,6);
+    },
+    formatter12 (value) {
+      return this.formatter(value).substring(0,12);
     },
     registrar() {
       console.log('rol informacion',this.formRolInformacion);
@@ -679,7 +753,71 @@ export default {
       this.$inertia.put(route("escalafon.rolinformacionupdate", [this.informacion_role.id]), this.formInformacionRol);
       this.accionInfo="Mostrar";
     },
-
+    eliminarHistorial(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
+          title: "Desactivar Legajo",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            console.log('item',item);
+            this.$inertia.delete(route("escalafon.historiales.destroy", [item.id]));
+            //this.refreshTable();
+          }
+        });
+    },
+    async restaurarHistorial(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+          title: "Restaurar Legajo",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("escalafon.historiales.restore", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
+    eliminarReconocimiento(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Historial?", {
+          title: "Desactivar Historial",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.delete(route("escalafon.reconocimientos.destroy", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
+    async restaurarReconocimiento(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este el Reconocimiento?", {
+          title: "Restaurar Reconocimiento",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("escalafon.reconocimientos.restore", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
     onFiltered(filteredItems) {
       this.totalRows = filteredItems.length;
       this.currentPage = 1;

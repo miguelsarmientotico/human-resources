@@ -34,6 +34,7 @@
               placeholder="Descripción"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
+              :formatter="formatternotnumber"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -125,16 +126,31 @@ export default {
     }
   },
   methods: {
+    formatternotnumber (value) {
+      if(parseInt(value)){
+        return "";
+      }
+      return value;
+    },
     formatter (value) {
+      if(parseInt(value)){
+        return "";
+      }
       return value.toUpperCase();
     },
     formatter3 (value) {
       return this.formatter(value).substring(0,4);
     },
     formatterLimit (value) {
+      if(parseInt(value)){
+        return "";
+      }
       return this.formatterLowerCase(value).substring(0,4);
     },
     formatterLowerCase (value) {
+      if(parseInt(value)){
+        return "";
+      }
       return value.toLowerCase();
     },
     registrar() {
