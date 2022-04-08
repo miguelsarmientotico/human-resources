@@ -19,25 +19,26 @@
           <li class="breadcrumb-item active">Creando Rol</li>
         </ol>
       </div>
-      <div class="container flex-column card-header d-flex">
-        <h5 class="flex-row align-items-center d-flex ">
-          <p class="col-4">Nombres:</p>
-          <b-badge>
-            {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
-          </b-badge>
-        </h5>
-        <h5 class="flex-row align-items-center d-flex ">
-          <p class="col-4">Correo Institucional:</p>
-          <b-badge>
-            {{persona.correo_institucional}}
-          </b-badge>
-        </h5>
-        <h5 class="flex-row align-items-center d-flex ">
-          <p class="col-4">Celular:</p>
-          <b-badge>
-            {{persona.celular}} 
-          </b-badge>
-        </h5>
+      <div class="px-4 pt-2">
+        <b-card title="Personal" sub-title="Datos">
+          <b-card-text>
+            <h5 class="flex-row align-items-center d-flex ">
+              <p>
+                Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              </p>
+            </h5>
+            <h5 class="flex-row align-items-center d-flex ">
+              <p>
+                Correo Institucional: {{persona.correo_institucional}}
+              </p>
+            </h5>
+            <h5 class="flex-row align-items-center d-flex ">
+              <p>
+                Celular: {{persona.celular}} 
+              </p>
+            </h5>
+          </b-card-text>
+        </b-card>
       </div>
       <div class="card-body">
         <div>
@@ -111,8 +112,9 @@
                       {{ $page.props.errors.description }}
                     </div>                               
                   </b-form-group>
-
-                  <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
+                  <b-form-group 
+                    v-if="accionInfo==='Mostrar'"
+                    id="input-group-2" label="Estado:" label-for="input-2">
                     <b-form-select 
                       id="input-9" 
                       v-model="formInformacionRol.estado"
@@ -648,6 +650,9 @@ export default {
         persona_id: this.persona.id,
         rol_id: null,
       };
+      this.formInformacionRol = {
+        estado: 'A'
+      }
       this.tabRol=false;
       this.tabInfo=true;
       this.tabHistoriales=true;
