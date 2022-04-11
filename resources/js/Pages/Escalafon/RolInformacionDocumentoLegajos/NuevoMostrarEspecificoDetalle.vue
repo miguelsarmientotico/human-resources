@@ -19,26 +19,47 @@
           <li class="breadcrumb-item active">Creando Rol</li>
         </ol>
       </div>
+
       <div class="px-4 pt-2">
-        <b-card title="Personal" sub-title="Datos">
-          <b-card-text>
-            <h5 class="flex-row align-items-center d-flex ">
-              <p>
-                Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
-              </p>
-            </h5>
-            <h5 class="flex-row align-items-center d-flex ">
+        <div class="row">
+          <div class="col-sm-6 picture">
+            <center><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3a%2f%2fwww.iconpacks.net%2ficons%2f2%2ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+          </div>
+          <div class="col-sm-6 details">
+            <center>
+              <p class="name"><b>
+                  Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              </b></p>
+            </center>
+            <center>
               <p>
                 Correo Institucional: {{persona.correo_institucional}}
               </p>
-            </h5>
-            <h5 class="flex-row align-items-center d-flex ">
+            </center>
+            <center>
               <p>
                 Celular: {{persona.celular}} 
               </p>
-            </h5>
-          </b-card-text>
-        </b-card>
+            </center>
+          </div>
+        </div>
+        <table class="table" hidden>
+          <tr>
+            <td>
+              <p><b>1,236</b></p>
+              <p>Posts</p>
+            </td>
+            <td>
+              <p><b>767K</b></p>
+              <p>Followers</p>
+            </td>
+            <td>
+              <p><b>892</b></p>
+              <p>Following</p>
+            </td>
+          </tr>
+        </table>
+        <center><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
       </div>
       <div class="card-body">
         <div>
@@ -50,24 +71,19 @@
               >
                 <b-form>
                   <b-form-group id="input-group-2" label="Seleccionar Rol:" label-for="input-2">
-                    <b-form-select 
-                      id="input-9" 
+                    <v-select
                       v-model="formRolInformacion.rol_id"
+                      :options="roles"
+                      label="name"
+                      value="id"
+                      :reduce="(rol) => rol.id"
+                      placeholder="Búsqueda por Rol"
                       :disabled="accion == 'Mostrar'"
-                    >
-                      <template v-slot:first>
-                        <option :value="null" selected >
-                          Seleccione...
-                        </option>
-                      </template>
-                      <option
-                        v-for="rol in roles"
-                        :key="rol.id"
-                        :value="rol.id"
-                      >
-                        {{ rol.name }}
-                      </option>
-                    </b-form-select>
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
                     <div v-if="$page.props.errors.institucion" class="text-danger">
                       {{ $page.props.errors.institucion }}
                     </div>
@@ -148,48 +164,38 @@
                   </b-form-group>
 
                   <b-form-group id="input-group-2" label="Seleccionar Cargo:" label-for="input-2">
-                    <b-form-select 
-                      id="input-9" 
+                    <v-select
                       v-model="formInformacionRol.cargo_laboral_id"
+                      :options="cargo_laborales"
+                      label="nombre"
+                      value="id"
+                      :reduce="(cargo_laboral) => cargo_laboral.id"
+                      placeholder="Búsqueda por Cargo Laboral"
                       :disabled="accion == 'Mostrar'"
-                    >
-                      <template v-slot:first>
-                        <option :value="null" selected >
-                          Seleccione...
-                        </option>
-                      </template>
-                      <option
-                        v-for="cargo_laboral in cargo_laborales"
-                        :key="cargo_laboral.id"
-                        :value="cargo_laboral.id"
-                      >
-                        {{ cargo_laboral.nombre }}
-                      </option>
-                    </b-form-select>
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
                     <div v-if="$page.props.errors.institucion" class="text-danger">
                       {{ $page.props.errors.institucion }}
                     </div>
                   </b-form-group>
 
                   <b-form-group id="input-group-2" label="Seleccionar Tipo de Categoria:" label-for="input-2">
-                    <b-form-select 
-                      id="input-9" 
+                    <v-select
                       v-model="formInformacionRol.tipo_categoria_id"
+                      :options="tipo_categorias"
+                      label="descripcion"
+                      value="id"
+                      :reduce="(tipo_categoria) => tipo_categoria.id"
+                      placeholder="Búsqueda por Tipo de Categoria"
                       :disabled="accion == 'Mostrar'"
-                    >
-                      <template v-slot:first>
-                        <option :value="null" selected >
-                          Seleccione...
-                        </option>
-                      </template>
-                      <option
-                        v-for="tipo_categoria in tipo_categorias"
-                        :key="tipo_categoria.id"
-                        :value="tipo_categoria.id"
-                      >
-                        {{ tipo_categoria.descripcion }}
-                      </option>
-                    </b-form-select>
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
                     <div v-if="$page.props.errors.institucion" class="text-danger">
                       {{ $page.props.errors.institucion }}
                     </div>
@@ -825,3 +831,99 @@ export default {
   }
 };
 </script>
+<style>
+
+body {
+  font-family: 'Saira Semi Condensed', sans-serif;
+}
+
+.tick {
+    position: relative;
+    top: 0.5vh
+}
+
+.main {
+    height: auto;
+    width: 35vw;
+    background-color: white;
+    margin: auto;
+    position: relative;
+    top: 15vh;
+    padding: 3vh
+}
+
+.picture img {
+    height: 8vw;
+    width: 8vw;
+    position: relative;
+    top: 1vw
+}
+
+.add {
+    background-color: #43a047;
+    position: relative;
+    top: 3vw;
+    right: 2vw
+}
+
+.name {
+    font-size: 20px
+}
+
+.details p {
+    position: relative;
+    top: 1vw
+}
+
+.name i {
+    color: blue
+}
+
+td {
+    text-align: center
+}
+
+tr {
+    border: 2px solid white
+}
+
+.table {
+    margin-top: 2vw
+}
+
+.edit {
+    background-color: #43a047;
+    width: 90%;
+    color: #fff !important
+}
+
+@media only screen and (max-width: 425px) {
+    .main {
+        width: 100vw;
+        height: auto
+    }
+
+    .picture img {
+        height: 40vw;
+        width: 40vw;
+        position: relative;
+        left: 5vw
+    }
+
+    .details p {
+        position: relative;
+        top: 5vw
+    }
+
+    .add {
+        position: relative;
+        top: 8vw
+    }
+}
+
+@media only screen and (max-height: 725px) {
+    .main {
+        height: auto
+    }
+}
+</style>

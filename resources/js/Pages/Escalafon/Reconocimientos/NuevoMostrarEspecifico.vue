@@ -15,31 +15,51 @@
             >
               Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
             </inertia-link>
-            </li>
+          </li>
           <li class="breadcrumb-item">Creando Rol</li>
           <li class="breadcrumb-item active">Creando Reconocimiento</li>
         </ol>
       </div>
       <div class="px-4 pt-2">
-        <b-card title="Personal" sub-title="Datos">
-          <b-card-text>
-            <h5 class="flex-row align-items-center d-flex ">
+        <div class="row">
+          <div class="col-sm-6 picture">
+            <center><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3a%2f%2fwww.iconpacks.net%2ficons%2f2%2ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+          </div>
+          <div class="col-sm-6 details">
+            <center>
+              <p class="name"><b>
+                  nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              </b></p>
+            </center>
+            <center>
               <p>
-                Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+                correo institucional: {{persona.correo_institucional}}
               </p>
-            </h5>
-            <h5 class="flex-row align-items-center d-flex ">
+            </center>
+            <center>
               <p>
-                Correo Institucional: {{persona.correo_institucional}}
+                celular: {{persona.celular}} 
               </p>
-            </h5>
-            <h5 class="flex-row align-items-center d-flex ">
-              <p>
-                Celular: {{persona.celular}} 
-              </p>
-            </h5>
-          </b-card-text>
-        </b-card>
+            </center>
+          </div>
+        </div>
+        <table class="table" hidden>
+          <tr>
+            <td>
+              <p><b>1,236</b></p>
+              <p>Posts</p>
+            </td>
+            <td>
+              <p><b>767K</b></p>
+              <p>Followers</p>
+            </td>
+            <td>
+              <p><b>892</b></p>
+              <p>Following</p>
+            </td>
+          </tr>
+        </table>
+        <center><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
       </div>
       <div class="card-body">
         <div>
@@ -65,24 +85,19 @@
               >
                 <b-form>
                   <b-form-group id="input-group-2" label="Tipo de Reconocimiento:" label-for="input-2">
-                    <b-form-select 
-                      id="input-9" 
+                    <v-select
                       v-model="institucionForm.tipo_reconocimiento_id"
+                      :options="tipo_reconocimientos"
+                      label="descripcion"
+                      value="id"
+                      :reduce="(tipo_reconocimiento) => tipo_reconocimiento.id"
+                      placeholder="Búsqueda por Tipo de Reconocimiento"
                       :disabled="accion == 'Mostrar'"
-                    >
-                      <template v-slot:first>
-                        <option :value="null" selected disabled>
-                          Seleccione una opción
-                        </option>
-                      </template>
-                      <option
-                        v-for="tipo_reconocimiento in tipo_reconocimientos"
-                        :key="tipo_reconocimiento.id"
-                        :value="tipo_reconocimiento.id"
-                      >
-                        {{ tipo_reconocimiento.descripcion }}
-                      </option>
-                    </b-form-select>
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
                     <div v-if="$page.props.errors.descripcion" class="text-danger">
                       {{ $page.props.errors.descripcion }}
                     </div>
@@ -165,13 +180,13 @@ export default {
       // ejemplo para los selects
       selected: null,
       options: [
-          { value: null, text: 'Seleccione una opcion' }
+        { value: null, text: 'Seleccione una opcion' }
       ]
       // datapicker'
     };
   },
   created() {
-    
+
     if (!this.reconocimiento || !this.reconocimiento.id) {
       this.accion = "Crear";
     } else {
@@ -212,15 +227,108 @@ export default {
 };
 </script>
 <style scoped>
-  ::v-deep .nav-pills .mytab .nav-link:not(.active) {
-    background-color: #F6F6F6 !important;
+::v-deep .nav-pills .mytab .nav-link:not(.active) {
+  background-color: #F6F6F6 !important;
+}
+::v-deep .nav-pills .mytab .nav-link {
+  background-color: #64001D !important;
+}
+.tab-content > .tab-pane {
+  border: 1px solid;
+  border-left: 0px none;
+  border-color: #F6F6F6;
+}
+body {
+  font-family: 'Saira Semi Condensed', sans-serif;
+}
+
+.tick {
+  position: relative;
+  top: 0.5vh
+}
+
+.main {
+  height: auto;
+  width: 35vw;
+  background-color: white;
+  margin: auto;
+  position: relative;
+  top: 15vh;
+  padding: 3vh
+}
+
+.picture img {
+  height: 8vw;
+  width: 8vw;
+  position: relative;
+  top: 1vw
+}
+
+.add {
+  background-color: #43a047;
+  position: relative;
+  top: 3vw;
+  right: 2vw
+}
+
+.name {
+  font-size: 20px
+}
+
+.details p {
+  position: relative;
+  top: 1vw
+}
+
+.name i {
+  color: blue
+}
+
+td {
+  text-align: center
+}
+
+tr {
+  border: 2px solid white
+}
+
+.table {
+  margin-top: 2vw
+}
+
+.edit {
+  background-color: #43a047;
+  width: 90%;
+  color: #fff !important
+}
+
+@media only screen and (max-width: 425px) {
+  .main {
+    width: 100vw;
+    height: auto
   }
-  ::v-deep .nav-pills .mytab .nav-link {
-    background-color: #64001D !important;
+
+  .picture img {
+    height: 40vw;
+    width: 40vw;
+    position: relative;
+    left: 5vw
   }
-  .tab-content > .tab-pane {
-    border: 1px solid;
-    border-left: 0px none;
-    border-color: #F6F6F6;
+
+  .details p {
+    position: relative;
+    top: 5vw
   }
+
+  .add {
+    position: relative;
+    top: 8vw
+  }
+}
+
+@media only screen and (max-height: 725px) {
+  .main {
+    height: auto
+  }
+}
 </style>
