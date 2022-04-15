@@ -316,9 +316,10 @@ export default {
       return (this.state_registro && this.documentoForm.tipo_documento_id == null) ?  false : true;
     },
     validar_numD() {
+      const num_doc_pattern = /[a-zA-Z0-9]{8,}/;
       if(this.state_registro)
-        return (this.documentoForm.numero_documento == null) ? false : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length <= 15;
-      return (this.documentoForm.numero_documento == null) ? null : this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length <= 15;
+        return (this.documentoForm.numero_documento == null) ? false : num_doc_pattern.test(this.documentoForm.numero_documento) && this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length <= 15;
+      return (this.documentoForm.numero_documento == null) ? null : num_doc_pattern.test(this.documentoForm.numero_documento) && this.documentoForm.numero_documento.length > 0 && this.documentoForm.numero_documento.length <= 15;
     },
     validar_fechaV() {
       return (this.state_registro && this.documentoForm.fecha_vencimiento == null) ?  false : true;
