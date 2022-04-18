@@ -128,10 +128,11 @@
             </b-button>
               <b-button
                 size="sm"
+                variant="danger"
                 @click="loadDocument(row.item)"
                 class="mt-0 mr-2"
               >
-                Descarga Pdf
+                <b-icon icon="cloud-download"></b-icon>
               </b-button>
             <inertia-link
               v-if="!row.item.deleted_at"
