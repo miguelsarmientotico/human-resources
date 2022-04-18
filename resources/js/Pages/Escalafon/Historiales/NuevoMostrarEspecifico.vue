@@ -59,7 +59,7 @@
             </td>
           </tr>
         </table>
-        <center><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
+        <center hidden><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
       </div>
       <div class="card-body">
         <div>

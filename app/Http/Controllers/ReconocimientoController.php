@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\InformacionRol;
 use App\Models\TipoPeriodo;
 use App\Models\Persona;
+use App\Models\DocumentoIdentidad;
 use App\Models\Reconocimiento;
 use App\Models\TipoReconocimiento;
 use App\Models\RolInformacionDocumentoLegajo;
@@ -159,7 +160,10 @@ class ReconocimientoController extends Controller
     $persona = Persona::select('*' )
       ->where('id',$rol_informacion_documento_legajo->persona_id)
       ->first();
-    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_reconocimientos', 'informacion_role', 'persona'));
+    $documento_identidad = DocumentoIdentidad::select('*' )
+      ->where('persona_id',$persona->id)
+      ->first();
+    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_reconocimientos', 'informacion_role', 'persona','documento_identidad'));
   }
   
   public function reconocimientoinformacionrolshow(Reconocimiento $reconocimiento){
@@ -173,7 +177,10 @@ class ReconocimientoController extends Controller
     $persona = Persona::select('*' )
       ->where('id',$rol_informacion_documento_legajo->persona_id)
       ->first();
-    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_reconocimientos', 'reconocimiento','persona')); 
+    $documento_identidad = DocumentoIdentidad::select('*' )
+      ->where('persona_id',$persona->id)
+      ->first();
+    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_reconocimientos', 'reconocimiento','persona','documento_identidad')); 
   }
   
   public function reconocimientoinformacionrolupdate(Request $request, Reconocimiento $reconocimiento){

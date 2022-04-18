@@ -15,9 +15,7 @@
       <div class="px-4 pt-2">
         <div class="row">
           <div class="col-sm-6 picture">
-            <center><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
-          </div>
-          <div class="col-sm-6 details">
+            <center class="mb-4"><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
             <center>
               <p class="name"><b>
                   Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
@@ -34,24 +32,24 @@
               </p>
             </center>
           </div>
+          <div class="flex-column d-flex justify-content-center col-sm-6 details">
+            <center v-if="documento_identidad">
+              <p>
+                Documento Identidad: {{documento_identidad.numero_documento}}
+              </p>
+            </center>
+            <center>
+              <p>
+                Nacionalidad: {{persona.nacionalidad}}
+              </p>
+            </center>
+            <center>
+              <p>
+                Fecha de Nacimiento: {{persona.fecha_nacimiento}} 
+              </p>
+            </center>
+          </div>
         </div>
-        <table class="table" hidden>
-          <tr>
-            <td>
-              <p><b>1,236</b></p>
-              <p>Posts</p>
-            </td>
-            <td>
-              <p><b>767K</b></p>
-              <p>Followers</p>
-            </td>
-            <td>
-              <p><b>892</b></p>
-              <p>Following</p>
-            </td>
-          </tr>
-        </table>
-        <center><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
       </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
@@ -186,7 +184,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.legajo.index",
-  props: ['persona', 'rol_informacion_documento_legajos', 'rol_usuarios', 'roles'],
+  props: ['persona', 'rol_informacion_documento_legajos', 'rol_usuarios', 'roles', 'documento_identidad'],
   components: {
     AdminLayout,
   },

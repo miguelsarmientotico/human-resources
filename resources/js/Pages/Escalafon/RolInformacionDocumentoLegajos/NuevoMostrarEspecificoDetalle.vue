@@ -59,7 +59,7 @@
             </td>
           </tr>
         </table>
-        <center><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
+        <center hidden><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
       </div>
       <div class="card-body">
         <div>
@@ -84,8 +84,8 @@
                       style="border-radius:8px;"
                       trim
                     />
-                    <div v-if="$page.props.errors.institucion" class="text-danger">
-                      {{ $page.props.errors.institucion }}
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
                     </div>
                   </b-form-group>
 
@@ -124,9 +124,9 @@
                       :readonly="accion == 'Mostrar'"
                       :formatter="formatter12"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
-                    </div>                               
+                    <div v-if="errors.codigo.value" class="text-danger">
+                      {{ errors.codigo.message }}
+                    </div>
                   </b-form-group>
                   <b-form-group 
                     v-if="accionInfo==='Mostrar'"
@@ -144,9 +144,6 @@
                         {{ estado.name }}
                       </option>
                     </b-form-select>
-                    <div v-if="$page.props.errors.institucion" class="text-danger">
-                      {{ $page.props.errors.institucion }}
-                    </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
                     <b-form-input
@@ -158,9 +155,9 @@
                       :readonly="accion == 'Mostrar'"
                       :formatter="formatter2"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
-                    </div>                               
+                    <div v-if="errors.horas.value" class="text-danger">
+                      {{ errors.horas.message }}
+                    </div>
                   </b-form-group>
 
                   <b-form-group id="input-group-2" label="Seleccionar Cargo:" label-for="input-2">
@@ -177,8 +174,8 @@
                       style="border-radius:8px;"
                       trim
                     />
-                    <div v-if="$page.props.errors.institucion" class="text-danger">
-                      {{ $page.props.errors.institucion }}
+                    <div v-if="errors.cargo.value" class="text-danger">
+                      {{ errors.cargo.message }}
                     </div>
                   </b-form-group>
 
@@ -196,8 +193,8 @@
                       style="border-radius:8px;"
                       trim
                     />
-                    <div v-if="$page.props.errors.institucion" class="text-danger">
-                      {{ $page.props.errors.institucion }}
+                    <div v-if="errors.categoria.value" class="text-danger">
+                      {{ errors.categoria.message }}
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
@@ -209,9 +206,9 @@
                       :readonly="accion == 'Mostrar'"
                       :formatter="formatter"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.observacion" class="text-danger">
-                      {{ $page.props.errors.observacion }}
-                    </div>                               
+                    <div v-if="errors.observacion.value" class="text-danger">
+                      {{ errors.observacion.message }}
+                    </div>
                   </b-form-group>
                   <b-button
                     v-if="accionInfo == 'Crear'"
@@ -631,8 +628,33 @@ export default {
       tabRol: false,
       tabInfo: true,
       tabHistoriales: false,
-      tabReconocimientos: false
-
+      tabReconocimientos: false,
+      errors:{
+        rol: {
+          message: 'No se asigno ningun rol',
+          value: false,
+        },
+        codigo: {
+          message: 'No se asigno ningun Codigo',
+          value: false,
+        },
+        horas: {
+          message: 'No se asigno ninguna Hora',
+          value: false,
+        },
+        cargo: {
+          message: 'No se asigno ningun Cargo',
+          value: false,
+        },
+        categoria: {
+          message: 'No se asigno ningun Categoria',
+          value: false,
+        },
+        observacion: {
+          message: 'No se asigno ningun Observacion',
+          value: false,
+        }
+      }
     };
   },
   created() {
@@ -676,6 +698,13 @@ export default {
       if(!this.informacion_role){
         this.tabRol=true;
         this.tabInfo=false;
+        this.tabHistoriales=true;
+        this.tabReconocimientos=true;
+        this.formInformacionRol = {
+          ...this.formInformacionRol,
+          rol_informacion_documento_legajo_id: this.rol_informacion_documento_legajo.id,
+          estado: 'A',
+        };
         this.accionInfo= "Crear";
       }
       else{
@@ -737,14 +766,41 @@ export default {
     },
     registrar() {
       console.log('rol informacion',this.formRolInformacion);
+      console.log(!!this.formRolInformacion.rol_id);
+      if(!this.formRolInformacion.rol_id){
+        this.errors.rol.value=true;
+        return;
+      }
       this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
       this.tabRol = true;
       this.tabInfo = false;
     },
     registrarInformacionRol() {
       console.log('form', this.formInformacionRol);
-      this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
+      if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
+        this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
+      }
       console.log('form', this.formInformacionRol);
+      if(!this.formInformacionRol.codigo){
+        this.errors.codigo.value=true;
+        return;
+      }
+      if(!this.formInformacionRol.horas_semanales){
+        this.errors.horas.value=true;
+        return;
+      }
+      if(!this.formInformacionRol.cargo_laboral_id){
+        this.errors.cargo.value=true;
+        return;
+      }
+      if(!this.formInformacionRol.tipo_categoria_id){
+        this.errors.categoria.value=true;
+        return;
+      }
+      if(!this.formInformacionRol.observacion){
+        this.errors.observacion.value=true;
+        return;
+      }
       this.$inertia.post(route("escalafon.rolinformacionstore"), this.formInformacionRol);
     },
     actualizar() {
