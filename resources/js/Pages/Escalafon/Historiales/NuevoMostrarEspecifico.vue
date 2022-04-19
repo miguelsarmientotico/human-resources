@@ -16,7 +16,12 @@
               Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
             </inertia-link>
             </li>
-          <li class="breadcrumb-item active">Creando Rol</li>
+          <li class="breadcrumb-item active">
+            <inertia-link 
+            >
+              Creando Rol
+            </inertia-link>
+          </li>
           <li class="breadcrumb-item active">Creando Historial</li>
         </ol>
       </div>
@@ -119,6 +124,20 @@
                       type="date"
                       :readonly="accion == 'Mostrar'"
                     ></b-form-input>
+                    <div v-if="$page.props.errors.descripcion" class="text-danger">
+                      {{ $page.props.errors.descripcion }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
+                    <div>
+                      <b-form-file
+                        v-model="file1"
+                        :state="Boolean(file1)"
+                        placeholder="Choose a file or drop it here..."
+                        drop-placeholder="Drop file here..."
+                      ></b-form-file>
+                      <div class="mt-3">Selected file: {{ file1 ? file1.name : '' }}</div>
+                    </div>
                     <div v-if="$page.props.errors.descripcion" class="text-danger">
                       {{ $page.props.errors.descripcion }}
                     </div>

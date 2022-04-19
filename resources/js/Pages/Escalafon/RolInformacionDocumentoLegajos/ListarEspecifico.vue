@@ -222,8 +222,9 @@ export default {
       this.$refs.tbl_personas.refresh();
     },
     myProvider(ctx) {
+      console.log(this.rol_informacion_documento_legajos);
 
-      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&persona_id=" + this.persona.id;
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&persona_id=" + 1;
 
       if (ctx.filter !== "" && ctx.filter !== null) {
         params += "&filter=" + ctx.filter;
@@ -232,6 +233,7 @@ export default {
       if (ctx.sortBy !== "" && ctx.sortBy !== null) {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
+      console.log(params);
 
       const promise = axios.get(`escalafon/rol_informacion_documento_legajos${params}`);
 

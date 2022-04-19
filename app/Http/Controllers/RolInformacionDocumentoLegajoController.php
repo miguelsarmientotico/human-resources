@@ -134,7 +134,7 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
 
   public function rolinformaciondocumentolegajopersona(Persona $persona){
-    $rol_informacion_documento_legajos = rolinformaciondocumentolegajo::where('persona_id', 'like', '%' . $persona->id . '%')
+    $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::where('persona_id', 'like', '%' . $persona->id . '%')
       ->orderby('id', 'asc');
     $roles= Rol::select('id', 'name' )
       ->orderBy('name', 'ASC')
