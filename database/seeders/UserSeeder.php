@@ -16,60 +16,91 @@ class UserSeeder extends Seeder
     public function run()
     {
         User::create([
-            'firstname' => 'SISTEMA',
-            'fathername' => 'ADMISION',
-            'mothername' => 'INSCRIPCIONES',
-            'google_id' => '112916808380545814827',
-            'email' => 'sisinscripcionadm@unsa.edu.pe',
-            'docu_tipo_id' => 1,
-            'ndoc' => '12345678',
-            'email_verified_at' => '2021-09-06 16:01:16',
-            'password' => bcrypt('12345678'),
+            'name' => 'Jean Vargas',
+            'email' => 'jvargasbe@unsa.edu.pe',
+            'password' => '123',
+            'google_id' => '100211937847026377972',
+            'created_at' => now(),
             'updated_at' => now(),
-            'two_factor_secret' => now(),
-            'two_factor_recovery_codes' => now(),
-
         ]);
 
         User::create([
-            'firstname' => 'JESUS',
-            'fathername' => 'ORTIZ',
-            'mothername' => 'CHAVEZ',
-            'google_id' => '112916808380545814827',
-            'email' => 'jortiz@unsa.edu.pe',
-            'docu_tipo_id' => 1,
-            'ndoc' => '88888888',
-            'email_verified_at' => '2021-09-06 16:01:16',
-            'password' => bcrypt('12345678'),
-            'updated_at' => now(),
-            'two_factor_secret' => now(),
-            'two_factor_recovery_codes' => now(),
-
-        ]);
-
-        Operador::create([
-            'id' => 1,
-            'is_admin' => true,
-            'supervisor_id' => null,
+            'name' => 'Luis Piccone Diaz',
+            'email' => 'lpiccone@unsa.edu.pe',
+            'password' => '12345678',
+            'google_id' => '107000254420915502693',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
-        Operador::create([
-            'id' => 2,
-            'is_admin' => true,
-            'supervisor_id' => null,
+        User::create([
+            'name' => 'marisol',
+            'email' => 'mperezl@unsa.edu.pe',
+            'password' => '12',
+            'google_id' => '106112583105047221766',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
-        $user = User::find(1);
-        $user->assignRole('Superadmin');
-        //$user->assignRole('Administrador');
-        //$user->assignRole('Supervisor');
-        //$user->assignRole('Operador');
+        User::create([
+            'name' => 'Miguel Sarmiento',
+            'email' => 'msarmientoti@unsa.edu.pe',
+            'password' => '1234',
+            'google_id' => '109177040780124905397',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
-        $jesus = User::find(2);
-        $jesus->assignRole('Operador');
+        User::create([
+            'name' => 'Robert Arce Apaza',
+            'email' => 'rarcea@unsa.edu.pe',
+            'password' => '111',
+            'google_id' => '114812855776111313122',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        User::create([
+            'name' => 'Fernando Bejarano',
+            'email' => 'fbejarano@unsa.edu.pe',
+            'password' => '1234',
+            'google_id' => '102706962031638550009',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        // Operador::create([
+        //     'id' => 1,
+        //     'is_admin' => true,
+        //     'supervisor_id' => null,
+        //     'created_at' => now(),
+        //     'updated_at' => now(),
+        // ]);
+
+        // Operador::create([
+        //     'id' => 2,
+        //     'is_admin' => true,
+        //     'supervisor_id' => null,
+        //     'created_at' => now(),
+        //     'updated_at' => now(),
+        // ]);
+
+        $jean = User::find(1);
+        $jean->assignRole('Superadmin');
+
+        $luis = User::find(2);
+        $luis->assignRole('Superadmin');
+
+        $marisol = User::find(3);
+        $marisol->assignRole('Superadmin');
+
+        $miguel = User::find(4);
+        $miguel->assignRole('Superadmin');
+
+        $robert = User::find(5);
+        $robert->assignRole('Superadmin');
+
+        $fernando = User::find(6);
+        $fernando->assignRole('Superadmin');
+     
     }
 }

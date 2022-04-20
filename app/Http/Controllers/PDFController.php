@@ -7,6 +7,7 @@ use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\Persona;
 use App\Models\CargoLaboral;
 use App\Models\TipoCategoria;
+use App\Models\TipoPeriodo;
 use App\Models\TipoReconocimiento;
 use App\Models\Historial;
 use App\Models\Reconocimiento;
@@ -15,6 +16,7 @@ use App\Models\Estudio;
 use App\Models\Institucion;
 use App\Models\Grado;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use PDF;
 
@@ -137,8 +139,82 @@ class PDFController extends Controller
   }
   public function downloadpdf(Persona $persona)
   {
-    $pdf = PDF::loadView('ficha_persona', ['persona'=>$persona]);
-    return $pdf->download('test.pdf');
+
+// $idioma = "";
+//     SELECT info_idiomas.persona_id, info_idiomas.es_principal, info_idiomas.nivel_conversacion, 
+// info_idiomas.nivel_escritura, idiomas.descripcion FROM info_idiomas
+// INNER JOIN idiomas on info_idiomas.idioma_id = idiomas.id
+// WHERE persona_id = 128
+$idioma=\DB::table('info_idiomas')
+->join('idiomas', 'info_idiomas.idioma_id', '=', 'idiomas.id')
+->select("info_idiomas.persona_id","info_idiomas.es_principal","info_idiomas.nivel_conversacion","info_idiomas.nivel_escritura","idiomas.descripcion")
+->where('persona_id', '=', $persona->id)
+->get();   
+// \Log::info($idioma);
+// SELECT estudios.persona_id, grados.descripcion, estudios.escuela_grado, instituciones.descripcion as institucion, 
+// tipo_instituciones.descripcion as tipo_institucion, estudios.fecha_obtencion, estudios.validado_sunedu FROM estudios 
+// INNER JOIN grados ON estudios.grado_id = grados.id
+// INNER JOIN instituciones ON estudios.institucion_id = instituciones.id
+// INNER JOIN tipo_instituciones ON instituciones.tipo_institucion_id = tipo_instituciones.id
+// WHERE persona_id = 128
+$estudios=\DB::table('estudios')
+->join('grados', 'estudios.grado_id', '=', 'grados.id')
+->join('instituciones', 'estudios.institucion_id', '=', 'instituciones.id')
+->join('tipo_instituciones', 'instituciones.tipo_institucion_id', '=', 'tipo_instituciones.id')
+->select("estudios.persona_id","grados.descripcion","estudios.escuela_grado","instituciones.descripcion as institucion","tipo_instituciones.descripcion as tipo_institucion","estudios.fecha_obtencion","estudios.validado_sunedu")
+->where('persona_id', '=', $persona->id)
+->get();   
+
+$familiar= \DB::table('familiares')
+->join('personas', 'familiares.familiar_persona_id', '=','personas.id')
+->join('tipo_familiares', 'familiares.tipo_familiar_id', '=', 'tipo_familiares.id')
+->select("personas.apellido_materno","personas.apellido_paterno","personas.nombres", "tipo_familiares.descripcion as tipo_familiar")
+->where('familiares.titular_persona_id', '=', $persona->id)
+->get();   
+
+$discapacidad = \DB::table('info_discapacidades')
+->join('tipo_discapacidades', 'info_discapacidades.tipo_discapacidad_id', '=', 'tipo_discapacidades.id')
+->select("tipo_discapacidades.descripcion as discapacidad")
+->where('info_discapacidades.persona_id', '=', $persona->id)
+->get();   
+
+
+$direcciones = \DB::table('info_direcciones')
+->join('ubigeos','info_direcciones.ubigeo_id', '=', 'ubigeos.id')
+->select("ubigeos.pais", "ubigeos.dpto", "ubigeos.prov", "ubigeos.dist", "ubigeos.description", "ubigeos.ubigeo", "info_direcciones.direccion", 
+"info_direcciones.referencia", "info_direcciones.tipo")
+->where('info_direcciones.persona_id', '=', $persona->id)
+->get();
+
+
+$historial = \DB::table('rol_informacion_documento_legajos')
+->join('informacion_roles','rol_informacion_documento_legajos.id', '=', 'informacion_roles.rol_informacion_documento_legajo_id')
+->join('cargo_laborales','informacion_roles.cargo_laboral_id', '=', 'cargo_laborales.id')
+->join('historiales','informacion_roles.id', '=', 'historiales.informacion_rol_id')
+->join('tipo_periodos','tipo_periodos.id', '=', 'historiales.tipo_periodo_id')
+->select("cargo_laborales.nombre as cargo", "tipo_periodos.descripcion as periodo", "historiales.fecha_inicio", "historiales.fecha_fin", "informacion_roles.horas_semanales")
+->where('rol_informacion_documento_legajos.persona_id', '=', $persona->id)
+->get();
+
+$reconocimiento = \DB::table('rol_informacion_documento_legajos')
+->join('informacion_roles','rol_informacion_documento_legajos.id', '=', 'informacion_roles.rol_informacion_documento_legajo_id')
+->join('reconocimientos','informacion_roles.id', '=', 'reconocimientos.informacion_rol_id')
+->join('tipo_reconocimientos','reconocimientos.tipo_reconocimiento_id', '=', 'tipo_reconocimientos.id')
+->select("tipo_reconocimientos.descripcion as reconocimiento", "reconocimientos.tiempo_efectivo", "reconocimientos.fecha")
+->where('rol_informacion_documento_legajos.persona_id', '=', $persona->id)
+->get();
+$pdf = PDF::loadView('ficha_persona', 
+[
+      'persona' => $persona,
+      'estudios' => $estudios,
+      'idioma' => $idioma,
+      'familiar' => $familiar,
+      'discapacidad' => $discapacidad,
+      'direcciones' => $direcciones,
+      'historial' => $historial,
+      'reconocimiento' => $reconocimiento,
+]);
+return $pdf->stream('test.pdf');
   }
 
   public function downloadpdf2(Persona $persona)
@@ -203,6 +279,53 @@ class PDFController extends Controller
     "info_direcciones.referencia", "info_direcciones.tipo")
     ->where('info_direcciones.persona_id', '=', $persona->id)
     ->get();
+
+    // SELECT historiales.fecha_inicio, historiales.fecha_fin, tipo_periodos.descripcion as tipo_periodo FROM rol_informacion_documento_legajos
+    // INNER JOIN informacion_roles ON rol_informacion_documento_legajos.informacion_rol_id = informacion_roles.id
+    // INNER JOIN historiales ON informacion_roles.historial_id = historiales.id
+    // INNER JOIN tipo_periodos ON tipo_periodos.id = historiales.tipo_periodo_id
+    
+    // WHERE rol_informacion_documento_legajos.persona_id = 128
+
+  // $historial = \DB::table('rol_informacion_documento_legajos')
+  //   ->join('informacion_roles','rol_informacion_documento_legajos.informacion_rol_id', '=', 'informacion_roles.id')
+  //   ->join('historiales','informacion_roles.historial_id', '=', 'historiales.id')
+  //   ->join('tipo_periodos','tipo_periodos.id', '=', 'historiales.tipo_periodo_id')
+  //   ->select("historiales.fecha_inicio", "historiales.fecha_fin", "tipo_periodos.descripcion")
+  //   ->where('rol_informacion_documento_legajos.persona_id', '=', $persona->id)
+  //   ->get();
+
+  // HISTORIALLLL:::::::::::::::::::::
+  // SELECT cargo_laborales.nombre as cargo ,tipo_periodos.descripcion as periodo ,historiales.fecha_inicio ,historiales.fecha_fin ,informacion_roles.horas_semanales FROM rol_informacion_documento_legajos
+  // INNER JOIN informacion_roles ON rol_informacion_documento_legajos.id = informacion_roles.rol_informacion_documento_legajo_id
+  // INNER JOIN cargo_laborales ON informacion_roles.cargo_laboral_id = cargo_laborales.id
+  // INNER JOIN historiales ON informacion_roles.id = historiales.informacion_rol_id
+  // INNER JOIN tipo_periodos ON tipo_periodos.id = historiales.tipo_periodo_id
+  // WHERE rol_informacion_documento_legajos.persona_id = 1
+
+$historial = \DB::table('rol_informacion_documento_legajos')
+->join('informacion_roles','rol_informacion_documento_legajos.id', '=', 'informacion_roles.rol_informacion_documento_legajo_id')
+->join('cargo_laborales','informacion_roles.cargo_laboral_id', '=', 'cargo_laborales.id')
+->join('historiales','informacion_roles.id', '=', 'historiales.informacion_rol_id')
+->join('tipo_periodos','tipo_periodos.id', '=', 'historiales.tipo_periodo_id')
+->select("cargo_laborales.nombre as cargo", "tipo_periodos.descripcion as periodo", "historiales.fecha_inicio", "historiales.fecha_fin", "informacion_roles.horas_semanales")
+->where('rol_informacion_documento_legajos.persona_id', '=', $persona->id)
+->get();
+
+// SELECT tipo_reconocimientos.descripcion , reconocimientos.tiempo_efectivo , reconocimientos.fecha  FROM rol_informacion_documento_legajos
+// 	INNER JOIN informacion_roles ON rol_informacion_documento_legajos.id = informacion_roles.rol_informacion_documento_legajo_id
+// 	INNER JOIN reconocimientos ON informacion_roles.id = reconocimientos.informacion_rol_id
+// 	INNER JOIN tipo_reconocimientos ON reconocimientos.tipo_reconocimiento_id = tipo_reconocimientos.id
+// 	WHERE rol_informacion_documento_legajos.persona_id = 1
+
+$reconocimiento = \DB::table('rol_informacion_documento_legajos')
+->join('informacion_roles','rol_informacion_documento_legajos.id', '=', 'informacion_roles.rol_informacion_documento_legajo_id')
+->join('reconocimientos','informacion_roles.id', '=', 'reconocimientos.informacion_rol_id')
+->join('tipo_reconocimientos','reconocimientos.tipo_reconocimiento_id', '=', 'tipo_reconocimientos.id')
+->select("tipo_reconocimientos.descripcion as reconocimiento", "reconocimientos.tiempo_efectivo", "reconocimientos.fecha")
+->where('rol_informacion_documento_legajos.persona_id', '=', $persona->id)
+->get();
+
     $pdf = PDF::loadView('ficha_persona_2', 
     [
       'persona' => $persona,
@@ -211,7 +334,9 @@ class PDFController extends Controller
       'familiar' => $familiar,
       'discapacidad' => $discapacidad,
       'direcciones' => $direcciones,
+      'historial' => $historial,
+      'reconocimiento' => $reconocimiento,
     ]);
-    return $pdf->download('test.pdf');
+    return $pdf->stream('test.pdf');
   }
 }

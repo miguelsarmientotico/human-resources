@@ -126,10 +126,11 @@
             </inertia-link> 
             <b-button
                 size="sm"
+                 variant="danger"
                 @click="loadDocument(row.item)"
                 class="mt-0 mr-2"
               >
-                Descarga Pdf
+                <b-icon icon="cloud-download"></b-icon>
             </b-button>
            <!-- <inertia-link
               v-if="!row.item.deleted_at"
@@ -285,6 +286,7 @@ export default {
           // Reset our form values
           this.form.field = null;
           this.form.keywords = "";
+          this. personas_encontradas= [];
           // Trick to reset/clear native browser form validation state
           this.show = false;
           this.$nextTick(() => {

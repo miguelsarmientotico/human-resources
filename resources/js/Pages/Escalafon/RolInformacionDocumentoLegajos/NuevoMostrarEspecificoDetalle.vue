@@ -1,6 +1,66 @@
 <template>
   <admin-layout>
     <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link 
+              :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)"
+            >
+              Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+            </inertia-link>
+            </li>
+          <li class="breadcrumb-item active">Creando Rol</li>
+        </ol>
+      </div>
+
+      <div class="px-4 pt-2">
+        <div class="row">
+          <div class="col-sm-6 picture">
+            <center><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3a%2f%2fwww.iconpacks.net%2ficons%2f2%2ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+          </div>
+          <div class="col-sm-6 details">
+            <center>
+              <p class="name"><b>
+                  Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              </b></p>
+            </center>
+            <center>
+              <p>
+                Correo Institucional: {{persona.correo_institucional}}
+              </p>
+            </center>
+            <center>
+              <p>
+                Celular: {{persona.celular}} 
+              </p>
+            </center>
+          </div>
+        </div>
+        <table class="table" hidden>
+          <tr>
+            <td>
+              <p><b>1,236</b></p>
+              <p>Posts</p>
+            </td>
+            <td>
+              <p><b>767K</b></p>
+              <p>Followers</p>
+            </td>
+            <td>
+              <p><b>892</b></p>
+              <p>Following</p>
+            </td>
+          </tr>
+        </table>
+        <center hidden><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
+      </div>
       <div class="card-body">
         <div>
           <b-card no-body>
@@ -11,26 +71,21 @@
               >
                 <b-form>
                   <b-form-group id="input-group-2" label="Seleccionar Rol:" label-for="input-2">
-                    <b-form-select 
-                      id="input-9" 
+                    <v-select
                       v-model="formRolInformacion.rol_id"
+                      :options="roles"
+                      label="name"
+                      value="id"
+                      :reduce="(rol) => rol.id"
+                      placeholder="Búsqueda por Rol"
                       :disabled="accion == 'Mostrar'"
-                    >
-                      <template v-slot:first>
-                        <option :value="null" selected >
-                          Seleccione...
-                        </option>
-                      </template>
-                      <option
-                        v-for="rol in roles"
-                        :key="rol.id"
-                        :value="rol.id"
-                      >
-                        {{ rol.name }}
-                      </option>
-                    </b-form-select>
-                    <div v-if="$page.props.errors.institucion" class="text-danger">
-                      {{ $page.props.errors.institucion }}
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
                     </div>
                   </b-form-group>
 
@@ -67,25 +122,28 @@
                       placeholder="Codigo del Trabajador"
                       autocomplete="off"
                       :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
+                      :formatter="formatter12"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
-                    </div>                               
+                    <div v-if="errors.codigo.value" class="text-danger">
+                      {{ errors.codigo.message }}
+                    </div>
                   </b-form-group>
-
-                  <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
+                  <b-form-group 
+                    v-if="accionInfo==='Mostrar'"
+                    id="input-group-2" label="Estado:" label-for="input-2">
+                    <b-form-select 
+                      id="input-9" 
                       v-model="formInformacionRol.estado"
-                      placeholder="Estado del Trabajador"
-                      autocomplete="off"
-                      :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
-                    </div>                               
+                      :disabled="accion == 'Mostrar'"
+                    >
+                      <option
+                        v-for="estado in estados"
+                        :key="estado.key"
+                        :value="estado.key"
+                      >
+                        {{ estado.name }}
+                      </option>
+                    </b-form-select>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
                     <b-form-input
@@ -93,59 +151,50 @@
                       v-model="formInformacionRol.horas_semanales"
                       placeholder="Duracion Semanal de Actividades"
                       autocomplete="off"
+                      type="number"
                       :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
+                      :formatter="formatter2"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
-                    </div>                               
+                    <div v-if="errors.horas.value" class="text-danger">
+                      {{ errors.horas.message }}
+                    </div>
                   </b-form-group>
 
                   <b-form-group id="input-group-2" label="Seleccionar Cargo:" label-for="input-2">
-                    <b-form-select 
-                      id="input-9" 
+                    <v-select
                       v-model="formInformacionRol.cargo_laboral_id"
+                      :options="cargo_laborales"
+                      label="nombre"
+                      value="id"
+                      :reduce="(cargo_laboral) => cargo_laboral.id"
+                      placeholder="Búsqueda por Cargo Laboral"
                       :disabled="accion == 'Mostrar'"
-                    >
-                      <template v-slot:first>
-                        <option :value="null" selected >
-                          Seleccione...
-                        </option>
-                      </template>
-                      <option
-                        v-for="cargo_laboral in cargo_laborales"
-                        :key="cargo_laboral.id"
-                        :value="cargo_laboral.id"
-                      >
-                        {{ cargo_laboral.nombre }}
-                      </option>
-                    </b-form-select>
-                    <div v-if="$page.props.errors.institucion" class="text-danger">
-                      {{ $page.props.errors.institucion }}
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.cargo.value" class="text-danger">
+                      {{ errors.cargo.message }}
                     </div>
                   </b-form-group>
 
                   <b-form-group id="input-group-2" label="Seleccionar Tipo de Categoria:" label-for="input-2">
-                    <b-form-select 
-                      id="input-9" 
+                    <v-select
                       v-model="formInformacionRol.tipo_categoria_id"
+                      :options="tipo_categorias"
+                      label="descripcion"
+                      value="id"
+                      :reduce="(tipo_categoria) => tipo_categoria.id"
+                      placeholder="Búsqueda por Tipo de Categoria"
                       :disabled="accion == 'Mostrar'"
-                    >
-                      <template v-slot:first>
-                        <option :value="null" selected >
-                          Seleccione...
-                        </option>
-                      </template>
-                      <option
-                        v-for="tipo_categoria in tipo_categorias"
-                        :key="tipo_categoria.id"
-                        :value="tipo_categoria.id"
-                      >
-                        {{ tipo_categoria.descripcion }}
-                      </option>
-                    </b-form-select>
-                    <div v-if="$page.props.errors.institucion" class="text-danger">
-                      {{ $page.props.errors.institucion }}
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.categoria.value" class="text-danger">
+                      {{ errors.categoria.message }}
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
@@ -157,9 +206,9 @@
                       :readonly="accion == 'Mostrar'"
                       :formatter="formatter"
                     ></b-form-input>
-                    <div v-if="$page.props.errors.description" class="text-danger">
-                      {{ $page.props.errors.description }}
-                    </div>                               
+                    <div v-if="errors.observacion.value" class="text-danger">
+                      {{ errors.observacion.message }}
+                    </div>
                   </b-form-group>
                   <b-button
                     v-if="accionInfo == 'Crear'"
@@ -285,7 +334,7 @@
                           variant="danger"
                           size="sm"
                           title="Eliminar"
-                          @click="eliminar(row.item)"
+                          @click="eliminarHistorial(row.item)"
                         >
                           <b-icon icon="trash"></b-icon>
                         </b-button>
@@ -294,7 +343,7 @@
                           variant="success"
                           size="sm"
                           title="Restaurar"
-                          @click="restaurar(row.item)"
+                          @click="restaurarHistorial(row.item)"
                         >
                           <b-icon icon="check"></b-icon>
                         </b-button>
@@ -419,7 +468,7 @@
                           variant="danger"
                           size="sm"
                           title="Eliminar"
-                          @click="eliminar(row.item)"
+                          @click="eliminarReconocimiento(row.item)"
                         >
                           <b-icon icon="trash"></b-icon>
                         </b-button>
@@ -428,7 +477,7 @@
                           variant="success"
                           size="sm"
                           title="Restaurar"
-                          @click="restaurar(row.item)"
+                          @click="restaurarReconocimiento(row.item)"
                         >
                           <b-icon icon="check"></b-icon>
                         </b-button>
@@ -480,6 +529,24 @@ export default {
   },
   data() {
     return {
+      estados: [
+        {
+          key: 'A',
+          name: 'Activo'
+        },
+        {
+          key: 'I',
+          name: 'Inactivo'
+        },
+        {
+          key: 'R',
+          name: 'Retirado'
+        },
+        {
+          key: 'Cese',
+          name: 'Cese'
+        },
+      ],
       fieldsReconocimiento: [
         {
           key: "id",
@@ -554,14 +621,40 @@ export default {
       formInformacionRol:{
         cargo_laboral_id: null,
         tipo_categoria_id: null,
+        estado: 'A'
       },
       ubigeost: [],
       tabState: true,
       tabRol: false,
       tabInfo: true,
       tabHistoriales: false,
-      tabReconocimientos: false
-
+      tabReconocimientos: false,
+      errors:{
+        rol: {
+          message: 'No se asigno ningun rol',
+          value: false,
+        },
+        codigo: {
+          message: 'No se asigno ningun Codigo',
+          value: false,
+        },
+        horas: {
+          message: 'No se asigno ninguna Hora',
+          value: false,
+        },
+        cargo: {
+          message: 'No se asigno ningun Cargo',
+          value: false,
+        },
+        categoria: {
+          message: 'No se asigno ningun Categoria',
+          value: false,
+        },
+        observacion: {
+          message: 'No se asigno ningun Observacion',
+          value: false,
+        }
+      }
     };
   },
   created() {
@@ -585,6 +678,9 @@ export default {
         persona_id: this.persona.id,
         rol_id: null,
       };
+      this.formInformacionRol = {
+        estado: 'A'
+      }
       this.tabRol=false;
       this.tabInfo=true;
       this.tabHistoriales=true;
@@ -602,6 +698,13 @@ export default {
       if(!this.informacion_role){
         this.tabRol=true;
         this.tabInfo=false;
+        this.tabHistoriales=true;
+        this.tabReconocimientos=true;
+        this.formInformacionRol = {
+          ...this.formInformacionRol,
+          rol_informacion_documento_legajo_id: this.rol_informacion_documento_legajo.id,
+          estado: 'A',
+        };
         this.accionInfo= "Crear";
       }
       else{
@@ -646,6 +749,9 @@ export default {
     formatter (value) {
       return value.toUpperCase();
     },
+    formatternumber (value) {
+      return this.formatter(value).substring(0,3);
+    },
     formatter3 (value) {
       return this.formatter(value).substring(0,3);
     },
@@ -655,16 +761,46 @@ export default {
     formatter6 (value) {
       return this.formatter(value).substring(0,6);
     },
+    formatter12 (value) {
+      return this.formatter(value).substring(0,12);
+    },
     registrar() {
       console.log('rol informacion',this.formRolInformacion);
+      console.log(!!this.formRolInformacion.rol_id);
+      if(!this.formRolInformacion.rol_id){
+        this.errors.rol.value=true;
+        return;
+      }
       this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
       this.tabRol = true;
       this.tabInfo = false;
     },
     registrarInformacionRol() {
       console.log('form', this.formInformacionRol);
-      this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
+      if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
+        this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
+      }
       console.log('form', this.formInformacionRol);
+      if(!this.formInformacionRol.codigo){
+        this.errors.codigo.value=true;
+        return;
+      }
+      if(!this.formInformacionRol.horas_semanales){
+        this.errors.horas.value=true;
+        return;
+      }
+      if(!this.formInformacionRol.cargo_laboral_id){
+        this.errors.cargo.value=true;
+        return;
+      }
+      if(!this.formInformacionRol.tipo_categoria_id){
+        this.errors.categoria.value=true;
+        return;
+      }
+      if(!this.formInformacionRol.observacion){
+        this.errors.observacion.value=true;
+        return;
+      }
       this.$inertia.post(route("escalafon.rolinformacionstore"), this.formInformacionRol);
     },
     actualizar() {
@@ -679,7 +815,71 @@ export default {
       this.$inertia.put(route("escalafon.rolinformacionupdate", [this.informacion_role.id]), this.formInformacionRol);
       this.accionInfo="Mostrar";
     },
-
+    eliminarHistorial(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
+          title: "Desactivar Legajo",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            console.log('item',item);
+            this.$inertia.delete(route("escalafon.historiales.destroy", [item.id]));
+            //this.refreshTable();
+          }
+        });
+    },
+    async restaurarHistorial(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+          title: "Restaurar Legajo",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("escalafon.historiales.restore", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
+    eliminarReconocimiento(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer desactivar este Historial?", {
+          title: "Desactivar Historial",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.delete(route("escalafon.reconocimientos.destroy", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
+    async restaurarReconocimiento(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este el Reconocimiento?", {
+          title: "Restaurar Reconocimiento",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("escalafon.reconocimientos.restore", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
     onFiltered(filteredItems) {
       this.totalRows = filteredItems.length;
       this.currentPage = 1;
@@ -687,3 +887,99 @@ export default {
   }
 };
 </script>
+<style>
+
+body {
+  font-family: 'Saira Semi Condensed', sans-serif;
+}
+
+.tick {
+    position: relative;
+    top: 0.5vh
+}
+
+.main {
+    height: auto;
+    width: 35vw;
+    background-color: white;
+    margin: auto;
+    position: relative;
+    top: 15vh;
+    padding: 3vh
+}
+
+.picture img {
+    height: 8vw;
+    width: 8vw;
+    position: relative;
+    top: 1vw
+}
+
+.add {
+    background-color: #43a047;
+    position: relative;
+    top: 3vw;
+    right: 2vw
+}
+
+.name {
+    font-size: 20px
+}
+
+.details p {
+    position: relative;
+    top: 1vw
+}
+
+.name i {
+    color: blue
+}
+
+td {
+    text-align: center
+}
+
+tr {
+    border: 2px solid white
+}
+
+.table {
+    margin-top: 2vw
+}
+
+.edit {
+    background-color: #43a047;
+    width: 90%;
+    color: #fff !important
+}
+
+@media only screen and (max-width: 425px) {
+    .main {
+        width: 100vw;
+        height: auto
+    }
+
+    .picture img {
+        height: 40vw;
+        width: 40vw;
+        position: relative;
+        left: 5vw
+    }
+
+    .details p {
+        position: relative;
+        top: 5vw
+    }
+
+    .add {
+        position: relative;
+        top: 8vw
+    }
+}
+
+@media only screen and (max-height: 725px) {
+    .main {
+        height: auto
+    }
+}
+</style>

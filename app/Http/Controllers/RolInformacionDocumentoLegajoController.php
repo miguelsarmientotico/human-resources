@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\Persona;
+use App\Models\DocumentoIdentidad;
 use App\Models\CargoLaboral;
 use App\Models\TipoCategoria;
 use App\Models\TipoReconocimiento;
@@ -97,9 +98,9 @@ class RolInformacionDocumentoLegajoController extends Controller
 
   public function destroy(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
     if ($rol_informacion_documento_legajo->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Rol eliminada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Rol'];
     }
 
     return redirect()->back()->with($result);
@@ -141,11 +142,15 @@ class RolInformacionDocumentoLegajoController extends Controller
     $rol_usuarios= RolUsuario::select('id', 'nombre' )
       ->orderBy('nombre', 'ASC')
       ->get();
+    $documento_identidad = DocumentoIdentidad::select('*' )
+      ->where('persona_id',$persona->id)
+      ->first();
     return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', 
       compact(
         'persona', 
         'rol_informacion_documento_legajos',
         'roles',
+        'documento_identidad',
         'rol_usuarios'
       ));
   }
@@ -184,20 +189,39 @@ class RolInformacionDocumentoLegajoController extends Controller
     $tipo_categorias = TipoCategoria::select('id', 'descripcion')
       ->orderBy('descripcion', 'ASC')
       ->get();
-    $persona = null;
-    $informacion_role = InformacionRol::select('*' )
-      ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
+    $persona = Persona::select('*' )
+      ->where('id',$rol_informacion_documento_legajo->persona_id)
       ->first();
-    $historiales = Historial::select('*')->where('informacion_rol_id',$informacion_role->id)
-      ->orderBy('id', 'ASC')->get();
-    $reconocimientos = Reconocimiento::select('*')->where('informacion_rol_id', $informacion_role->id )
-      ->orderBy('id', 'ASC')->get();
+    $documento_identidad = DocumentoIdentidad::select('*' )
+      ->where('persona_id',$persona->id)
+      ->first();
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')
       ->orderBy('descripcion', 'ASC')
       ->get();
     $tipo_reconocimientos = TipoReconocimiento::select('id', 'descripcion')
       ->orderBy('descripcion', 'ASC')
       ->get();
+    $informacion_role = InformacionRol::select('*')->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
+      ->first();
+    if($informacion_role==null){
+      return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
+        compact(
+          'rol_informacion_documento_legajo',
+          'informacion_role',
+          'rol_usuarios', 
+          'roles',
+          'cargo_laborales', 
+          'tipo_categorias',
+          'persona',
+          'documento_identidad',
+          'tipo_periodos',
+          'tipo_reconocimientos'
+        ));
+    }
+    $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
+      ->orderBy('id', 'ASC')->get();
+    $reconocimientos = Reconocimiento::withTrashed()->select('*')->where('informacion_rol_id', $informacion_role->id )
+      ->orderBy('id', 'ASC')->get();
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_informacion_documento_legajo',
@@ -207,6 +231,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         'cargo_laborales', 
         'tipo_categorias',
         'persona',
+        'documento_identidad',
         'historiales',
         'reconocimientos',
         'tipo_periodos',
@@ -257,11 +282,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
     if ($informacion_role->save()) {
-      $result = ['successMessage' => [
-        'informacion_role' => $informacion_role,
-        'tipo' => 2,
-        'message' => 'Informacion Creada con Exito'
-      ]];
+      $result = ['successMessage' => 'Rol creado Exitosamente'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
@@ -270,7 +291,9 @@ class RolInformacionDocumentoLegajoController extends Controller
 
     $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::where('persona_id', 'like', '%' . $persona->id . '%')
       ->orderby('id', 'asc');
-    return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos'));
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersona',compact('persona'))->with($result);
+    //return redirect()->back()->with($result);
+    //return inertia::render('Escalafon/RolInformacionDocumentoLegajos/ListarEspecifico', compact('persona', 'rol_informacion_documento_legajos'));
     //return redirect()->back()->with($result);
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }

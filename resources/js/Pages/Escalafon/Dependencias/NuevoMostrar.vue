@@ -118,7 +118,10 @@ export default {
   },
   methods: {
     formatter (value) {
-      return value.toUpperCase()
+      if(parseInt(value)){
+        return "";
+      }
+      return value.toUpperCase();
     },
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);

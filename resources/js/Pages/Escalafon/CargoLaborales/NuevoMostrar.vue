@@ -115,6 +115,9 @@ export default {
   },
   methods: {
     formatter (value) {
+      if(parseInt(value)){
+        return "";
+      }
       return value.toUpperCase()
     },
     registrar() {

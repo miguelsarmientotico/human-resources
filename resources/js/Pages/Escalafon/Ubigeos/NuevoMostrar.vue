@@ -210,6 +210,9 @@ export default {
   },
   methods: {
     formatter (value) {
+      if(parseInt(value)){
+        return "";
+      }
       return value.toUpperCase();
     },
     formatter3 (value) {

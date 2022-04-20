@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Historial;
+use App\Models\DocumentoIdentidad;
 use App\Models\TipoPeriodo;
+use App\Models\Persona;
 use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\InformacionRol;
 use Inertia\Inertia;
@@ -99,11 +101,11 @@ class HistorialController extends Controller
     return redirect()->route('escalafon.historiales.index')->with($result);
   }
 
-  public function destroy(Historial $historial){
-    if ($historial->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+  public function destroy(Historial $historiale){
+    if ($historiale->delete()) {
+      $result = ['successMessage' => 'Historial eliminada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Historial'];
     }
 
     return redirect()->back()->with($result);
@@ -112,9 +114,9 @@ class HistorialController extends Controller
   public function restore($id) 
   {                   
     try {
-      $historial = Historial::withTrashed()->findOrFail($id);
-      $historial->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $historiale = Historial::withTrashed()->findOrFail($id);
+      $historiale->restore();
+      $result = ['successMessage' => 'Historial restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
@@ -145,13 +147,34 @@ class HistorialController extends Controller
   
   public function historialinformacionrolcreate(InformacionRol $informacion_role){
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role'));
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+    $persona = Persona::select('*' )
+      ->where('id',$rol_informacion_documento_legajo->persona_id)
+      ->first();
+    $documento_identidad = DocumentoIdentidad::select('*' )
+      ->where('persona_id',$persona->id)
+      ->first();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'persona','documento_identidad'));
   }
   
   public function historialinformacionrolshow(Historial $historiale){
     //dd($historiale);
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale'));
+    $informacion_role = InformacionRol::select('*' )
+      ->where('id',$historiale->informacion_rol_id)
+      ->first();
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+    $persona = Persona::select('*' )
+      ->where('id',$rol_informacion_documento_legajo->persona_id)
+      ->first();
+    $documento_identidad = DocumentoIdentidad::select('*' )
+      ->where('persona_id',$persona->id)
+      ->first();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale','persona','documento_identidad'));
   }
   public function historialinformacionrolupdate(Request $request, Historial $historiale){
     $input = $request->validate([

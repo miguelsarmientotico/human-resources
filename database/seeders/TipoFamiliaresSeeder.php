@@ -1,7 +1,7 @@
 <?php
 
 namespace Database\Seeders;
-
+use App\Models\TipoFamilia;
 use Illuminate\Database\Seeder;
 
 class TipoFamiliaresSeeder extends Seeder
@@ -13,6 +13,20 @@ class TipoFamiliaresSeeder extends Seeder
      */
     public function run()
     {
-        //
+        TipoFamilia::create([
+            'descripcion' => 'CÓNYUGE',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        TipoFamilia::create([
+            'descripcion' => 'HIJO/HIJA',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        TipoFamilia::create([
+            'descripcion' => 'DESCENDIENTE',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 }

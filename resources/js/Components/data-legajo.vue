@@ -602,5 +602,7 @@ legend {
   padding: 3px 5px 3px 7px;
   width: auto;
   margin: 0 auto;
+  justify-content: center;
+  align-items: center;
 }
 </style>

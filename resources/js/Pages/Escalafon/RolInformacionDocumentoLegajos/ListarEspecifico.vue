@@ -7,20 +7,49 @@
             <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.grados.index')">Lista de Grados</inertia-link>
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Grado</li>
+          <li class="breadcrumb-item active">Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}</li>
         </ol>
       </div>
-      <div class="card-header">
-        <h3>
-          <p>
-            Nombres: 
-          </p>
-          <b-badge>
-            {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
-          </b-badge>
-        </h3>
+      <div class="px-4 pt-2">
+        <div class="row">
+          <div class="col-sm-6 picture">
+            <center class="mb-4"><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+            <center>
+              <p class="name"><b>
+                  Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              </b></p>
+            </center>
+            <center>
+              <p>
+                Correo Institucional: {{persona.correo_institucional}}
+              </p>
+            </center>
+            <center>
+              <p>
+                Celular: {{persona.celular}} 
+              </p>
+            </center>
+          </div>
+          <div class="flex-column d-flex justify-content-center col-sm-6 details">
+            <center v-if="documento_identidad">
+              <p>
+                Documento Identidad: {{documento_identidad.numero_documento}}
+              </p>
+            </center>
+            <center>
+              <p>
+                Nacionalidad: {{persona.nacionalidad}}
+              </p>
+            </center>
+            <center>
+              <p>
+                Fecha de Nacimiento: {{persona.fecha_nacimiento}} 
+              </p>
+            </center>
+          </div>
+        </div>
       </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
@@ -155,7 +184,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.legajo.index",
-  props: ['persona', 'rol_informacion_documento_legajos', 'rol_usuarios', 'roles'],
+  props: ['persona', 'rol_informacion_documento_legajos', 'rol_usuarios', 'roles', 'documento_identidad'],
   components: {
     AdminLayout,
   },
@@ -224,7 +253,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.legajos.destroy", [item.id]));
+            this.$inertia.delete(route("escalafon.rol_informacion_documento_legajos.destroy", [item.id]));
             this.refreshTable();
           }
         });
@@ -240,7 +269,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.$inertia.post(route("escalafon.rol_informacion_documento_legajos.restore", [item.id]));
             this.refreshTable();
           }
         });
@@ -252,3 +281,98 @@ export default {
   },
 };
 </script>
+<style>
+body {
+    font-family: 'Saira Semi Condensed', sans-serif;
+}
+
+.tick {
+    position: relative;
+    top: 0.5vh
+}
+
+.main {
+    height: auto;
+    width: 35vw;
+    background-color: white;
+    margin: auto;
+    position: relative;
+    top: 15vh;
+    padding: 3vh
+}
+
+.picture img {
+    height: 8vw;
+    width: 8vw;
+    position: relative;
+    top: 1vw
+}
+
+.add {
+    background-color: #43a047;
+    position: relative;
+    top: 3vw;
+    right: 2vw
+}
+
+.name {
+    font-size: 20px
+}
+
+.details p {
+    position: relative;
+    top: 1vw
+}
+
+.name i {
+    color: blue
+}
+
+td {
+    text-align: center
+}
+
+tr {
+    border: 2px solid white
+}
+
+.table {
+    margin-top: 2vw
+}
+
+.edit {
+    background-color: #43a047;
+    width: 90%;
+    color: #fff !important
+}
+
+@media only screen and (max-width: 425px) {
+    .main {
+        width: 100vw;
+        height: auto
+    }
+
+    .picture img {
+        height: 40vw;
+        width: 40vw;
+        position: relative;
+        left: 5vw
+    }
+
+    .details p {
+        position: relative;
+        top: 5vw
+    }
+
+    .add {
+        position: relative;
+        top: 8vw
+    }
+}
+
+@media only screen and (max-height: 725px) {
+    .main {
+        height: auto
+    }
+}
+</style>

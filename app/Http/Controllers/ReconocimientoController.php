@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\InformacionRol;
 use App\Models\TipoPeriodo;
+use App\Models\Persona;
+use App\Models\DocumentoIdentidad;
 use App\Models\Reconocimiento;
 use App\Models\TipoReconocimiento;
 use App\Models\RolInformacionDocumentoLegajo;
@@ -67,8 +69,15 @@ class ReconocimientoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+    $informacion_role = InformacionRol::select('*' )
+      ->where('id',$reconocimiento->informacion_rol_id)
+      ->first();
 
-    return redirect()->route('escalafon.reconocimientoinformacionrol', compact('informacion_role'))->with($result);
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow',compact('rol_informacion_documento_legajo'))->with($result);
   }
 
   public function update(Request $request, Reconocimiento $reconocimiento)
@@ -101,9 +110,9 @@ class ReconocimientoController extends Controller
 
   public function destroy(Reconocimiento $reconocimiento){
     if ($reconocimiento->delete()) {
-      $result = ['successMessage' => 'Area eliminada con éxito'];
+      $result = ['successMessage' => 'Reconocimiento eliminada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Area'];
+      $result = ['errorMessage' => 'No se pudo eliminar el Reconocimiento'];
     }
 
     return redirect()->back()->with($result);
@@ -114,7 +123,7 @@ class ReconocimientoController extends Controller
     try {
       $reconocimiento = Reconocimiento::withTrashed()->findOrFail($id);
       $reconocimiento->restore();
-      $result = ['successMessage' => 'Area restaurada con éxito'];
+      $result = ['successMessage' => 'Reconocimiento restaurada con éxito'];
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
@@ -145,12 +154,33 @@ class ReconocimientoController extends Controller
   
   public function reconocimientoinformacionrolcreate(InformacionRol $informacion_role){
     $tipo_reconocimientos = TipoReconocimiento::select('id', 'descripcion')->get();
-    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_reconocimientos', 'informacion_role'));
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+    $persona = Persona::select('*' )
+      ->where('id',$rol_informacion_documento_legajo->persona_id)
+      ->first();
+    $documento_identidad = DocumentoIdentidad::select('*' )
+      ->where('persona_id',$persona->id)
+      ->first();
+    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_reconocimientos', 'informacion_role', 'persona','documento_identidad'));
   }
   
   public function reconocimientoinformacionrolshow(Reconocimiento $reconocimiento){
     $tipo_reconocimientos = TipoReconocimiento::select('id', 'descripcion')->get();
-    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_reconocimientos', 'reconocimiento')); 
+    $informacion_role = InformacionRol::select('*' )
+      ->where('id',$reconocimiento->informacion_rol_id)
+      ->first();
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+    $persona = Persona::select('*' )
+      ->where('id',$rol_informacion_documento_legajo->persona_id)
+      ->first();
+    $documento_identidad = DocumentoIdentidad::select('*' )
+      ->where('persona_id',$persona->id)
+      ->first();
+    return Inertia::render('Escalafon/Reconocimientos/NuevoMostrarEspecifico', compact('tipo_reconocimientos', 'reconocimiento','persona','documento_identidad')); 
   }
   
   public function reconocimientoinformacionrolupdate(Request $request, Reconocimiento $reconocimiento){
