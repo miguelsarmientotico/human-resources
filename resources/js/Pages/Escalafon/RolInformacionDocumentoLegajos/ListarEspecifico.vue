@@ -116,7 +116,7 @@
           small
           responsive
           stacked="md"
-          :items="myProvider"
+          :items="rol_informacion_documento_legajos"
           :fields="fields"
           :current-page="currentPage"
           :per-page="perPage"

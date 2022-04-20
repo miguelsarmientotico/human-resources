@@ -11,7 +11,6 @@ use App\Models\TipoCategoria;
 use App\Models\TipoReconocimiento;
 use App\Models\Historial;
 use App\Models\Reconocimiento;
-use App\Models\RolUsuario;
 use App\Models\Rol;
 use App\Models\InformacionRol;
 use App\Models\TipoPeriodo;
@@ -45,14 +44,14 @@ class RolInformacionDocumentoLegajoController extends Controller
   }  
 
   public function show(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
-    $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
+    $rol_usuarios = null;
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrar', compact('rol_informacion_documento_legajo', 'rol_usuarios'));
   }
 
   //public function create(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
   public function create()
   {
-    $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
+    $rol_usuarios = null;
     $rol_informacion_documento_legajo = null;
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrar', 
       compact(
@@ -123,7 +122,7 @@ class RolInformacionDocumentoLegajoController extends Controller
 
   public function personas(Persona $persona)
   {
-    $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
+    $rol_usuarios = null;
     $rol_informacion_documento_legajo = null;
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Personas/NuevoMostrar', 
       compact(
@@ -134,14 +133,14 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
 
   public function rolinformaciondocumentolegajopersona(Persona $persona){
-    $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::where('persona_id', 'like', '%' . $persona->id . '%')
-      ->orderby('id', 'asc');
+    //dd($persona->id);
+    $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::select('*')->where('persona_id', $persona->id)
+      ->orderby('id', 'asc')->get();
+    //dd($rol_informacion_documento_legajos);
     $roles= Rol::select('id', 'name' )
       ->orderBy('name', 'ASC')
       ->get();
-    $rol_usuarios= RolUsuario::select('id', 'nombre' )
-      ->orderBy('nombre', 'ASC')
-      ->get();
+    $rol_usuarios = null;
     $documento_identidad = DocumentoIdentidad::select('*' )
       ->where('persona_id',$persona->id)
       ->first();
@@ -159,7 +158,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $roles= Rol::select('id', 'name' )
       ->orderBy('name', 'ASC')
       ->get();
-    $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
+    $rol_usuarios = null;
     $cargo_laborales = CargoLaboral::select('id', 'nombre' )
       ->orderBy('nombre', 'ASC')
       ->get();
@@ -182,7 +181,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $roles= Rol::select('id', 'name' )
       ->orderBy('name', 'ASC')
       ->get();
-    $rol_usuarios = RolUsuario::select('id', 'nombre')->get();
+    $rol_usuarios = null;
     $cargo_laborales = CargoLaboral::select('id', 'nombre' )
       ->orderBy('nombre', 'ASC')
       ->get();

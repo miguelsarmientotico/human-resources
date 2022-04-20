@@ -22,6 +22,7 @@
         "laravel/tinker": "^2.0",
         "maatwebsite/excel": "^3.1",
         "mauricesvay/php-facedetection": "^0.1.0",
+        "nesbot/carbon": "^2.57",
         "predis/predis": "^1.1",
         "sentry/sentry-laravel": "^2.10",
         "spatie/laravel-permission": "^5.5",
