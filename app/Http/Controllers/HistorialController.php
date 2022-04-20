@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Historial;
+use App\Models\DocumentoLegajo;
+use App\Models\Archivo;
 use App\Models\DocumentoIdentidad;
 use App\Models\TipoPeriodo;
 use App\Models\TipoDocumentoLegajo;
@@ -82,13 +84,12 @@ class HistorialController extends Controller
         $documento_legajo->archivo_id = $archivo->id;
         $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
         $documento_legajo->save();
-        dd($tipo_documento_legajo);
       }
+
     }
     catch(Exception $e){
       dd($e);
     }
-    return;
 
     $input = $request->validate([
       'tipo_periodo_id' => 'required',
@@ -96,13 +97,12 @@ class HistorialController extends Controller
       'fecha_fin' => 'required',
     ]);
 
-    $
-
     $historial = new Historial;
     $historial->tipo_periodo_id = $request->tipo_periodo_id;
     $historial->fecha_inicio = $request->fecha_inicio;
     $historial->fecha_fin = $request->fecha_fin;
     $historial->informacion_rol_id = $request->informacion_rol_id;
+    $historial->documento_legajo_id = $documento_legajo->id;
 
     if ($historial->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
