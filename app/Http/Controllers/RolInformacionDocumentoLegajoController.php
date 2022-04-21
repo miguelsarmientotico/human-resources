@@ -155,7 +155,7 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
   
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
-    $roles= Rol::select('id', 'name' )
+    $roles= Rol::select('id', 'name', 'tipo_rol_id' )
       ->orderBy('name', 'ASC')
       ->get();
     $rol_usuarios = null;

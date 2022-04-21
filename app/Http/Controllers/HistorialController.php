@@ -56,45 +56,11 @@ class HistorialController extends Controller
     $informacion_role = InformacionRol::find($request->informacion_rol_id);
     $tipo_periodo = TipoPeriodo::find($request->tipo_periodo_id);
 
-    try {
-      \DB::beginTransaction();
-      $documento_legajo = null;
-      if($request->hasfile('file')){
-        $this->validate($request, [
-          'file' => 'file|mimes:pdf|max:2048',
-        ]);
-        $tipo_documento_legajo = TipoDocumentoLegajo::find($request->tipo_documento_legajo_id);
-        $file = $request->file('file');
-        $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_periodo->descripcion, $request->informacion_rol_id);
-        $mytime = Carbon::now();
-
-        //dd($mytime->year);
-        $file->move(\Storage::path($mytime->year), $name);
-        $archivo = new Archivo();
-        $archivo->path = $mytime->year .'/'. $name;
-        $archivo->nombre = $name;
-        $archivo->extension = $tipo_documento_legajo->extension;
-        $archivo->mime = $tipo_documento_legajo->mime;
-        $archivo->estado = true;
-        $archivo->uploaded_at = now();
-        $archivo->user_id = auth()->user()->id;
-        $archivo->save();
-
-        $documento_legajo = new DocumentoLegajo();
-        $documento_legajo->archivo_id = $archivo->id;
-        $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
-        $documento_legajo->save();
-      }
-
-    }
-    catch(Exception $e){
-      dd($e);
-    }
-
     $input = $request->validate([
       'tipo_periodo_id' => 'required',
       'fecha_inicio' => 'required',
       'fecha_fin' => 'required',
+      'informacion_rol_id' => 'required',
     ]);
 
     $historial = new Historial;
@@ -102,7 +68,8 @@ class HistorialController extends Controller
     $historial->fecha_inicio = $request->fecha_inicio;
     $historial->fecha_fin = $request->fecha_fin;
     $historial->informacion_rol_id = $request->informacion_rol_id;
-    $historial->documento_legajo_id = $documento_legajo->id;
+    $historial->documento_legajo_id = strval(2);
+    //$historial->documento_legajo_id = strval($documento_legajo->id);
 
     if ($historial->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];

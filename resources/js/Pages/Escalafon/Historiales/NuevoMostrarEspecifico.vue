@@ -84,14 +84,14 @@
                 title="Historiales"
               >
                 <b-form>
-                  <b-form-group id="input-group-2" label="Tipo de Periodo:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Tipo de Historial:" label-for="input-2">
                     <v-select
                       v-model="institucionForm.tipo_periodo_id"
                       :options="tipo_periodos"
                       label="descripcion"
                       value="id"
                       :reduce="(tipo_periodo) => tipo_periodo.id"
-                      placeholder="Búsqueda por Tipo de Periodo"
+                      placeholder="Búsqueda por Tipo de Historial"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
@@ -176,11 +176,6 @@
                     Actualizar
                   </b-button>
                 </b-form>
-              </b-tab>
-              <b-tab 
-                title="Reconocimientos"
-                disabled
-              >
               </b-tab>
             </b-tabs>
           </b-card>
