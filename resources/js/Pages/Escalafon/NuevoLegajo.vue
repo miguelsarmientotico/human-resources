@@ -120,7 +120,16 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
-
+              <b-tab title="Datos Vacunación" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-vacunaciones>
+                      </tabs-vacunaciones>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
             </b-tabs>
           </b-card>
           <!-- NO BORRAR DATOS DE BUSQUEDA POR DOCUMENTO DNI -->
@@ -205,6 +214,7 @@ import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
 import TabsFamiliares from "@/Layouts/TabsFamiliares";
 import TabsDatosPersonales from "@/Layouts/TabsDatosPersonales";
 import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
+import TabsVacunaciones from "@/Layouts/TabsVacunaciones";
 
 
 export default {
@@ -220,6 +230,7 @@ export default {
     TabsFamiliares,
     TabsDatosPersonales,
     TabsUbicaciones,
+    TabsVacunaciones,
   },
   data() {
     return {

@@ -25,6 +25,9 @@ class InformacionRol extends Model
     public function cargo_laboral(){
         return $this->belongsTo(CargoLaboral::class, 'cargo_laboral_id', 'id');
     }
+    public function rol_informacion_documento_legajo(){
+        return $this->belongsTo(RolInformacionDocumentoLegajo::class);
+    }
     //public function estudio(){
         //return $this->belongsTo(Estudio::class, 'estudio_id', 'id');
     //}

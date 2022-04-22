@@ -6,14 +6,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class RolUsuario extends Model
+class TipoRol extends Model
 {
     use HasFactory,SoftDeletes;
-    protected $table = 'rol_usuarios';
+    protected $table = 'tipo_roles';
     public $timestamps = true;
 
     protected $fillable = [
-        'nombre',
         'descripcion',
     ];
 }

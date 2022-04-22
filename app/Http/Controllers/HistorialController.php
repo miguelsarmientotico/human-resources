@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Historial;
+use App\Models\DocumentoLegajo;
+use App\Models\Archivo;
 use App\Models\DocumentoIdentidad;
 use App\Models\TipoPeriodo;
+use App\Models\TipoDocumentoLegajo;
 use App\Models\Persona;
 use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\InformacionRol;
@@ -50,11 +54,13 @@ class HistorialController extends Controller
   public function store(Request $request)
   {
     $informacion_role = InformacionRol::find($request->informacion_rol_id);
+    $tipo_periodo = TipoPeriodo::find($request->tipo_periodo_id);
 
     $input = $request->validate([
       'tipo_periodo_id' => 'required',
       'fecha_inicio' => 'required',
       'fecha_fin' => 'required',
+      'informacion_rol_id' => 'required',
     ]);
 
     $historial = new Historial;
@@ -62,6 +68,8 @@ class HistorialController extends Controller
     $historial->fecha_inicio = $request->fecha_inicio;
     $historial->fecha_fin = $request->fecha_fin;
     $historial->informacion_rol_id = $request->informacion_rol_id;
+    $historial->documento_legajo_id = strval(2);
+    //$historial->documento_legajo_id = strval($documento_legajo->id);
 
     if ($historial->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -156,7 +164,8 @@ class HistorialController extends Controller
     $documento_identidad = DocumentoIdentidad::select('*' )
       ->where('persona_id',$persona->id)
       ->first();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'persona','documento_identidad'));
+    $tipo_documento_legajos = TipoDocumentoLegajo::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'persona','documento_identidad', 'tipo_documento_legajos'));
   }
   
   public function historialinformacionrolshow(Historial $historiale){
@@ -174,7 +183,8 @@ class HistorialController extends Controller
     $documento_identidad = DocumentoIdentidad::select('*' )
       ->where('persona_id',$persona->id)
       ->first();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale','persona','documento_identidad'));
+    $tipo_documento_legajos = TipoDocumentoLegajo::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale','persona','documento_identidad', 'tipo_documento_legajos'));
   }
   public function historialinformacionrolupdate(Request $request, Historial $historiale){
     $input = $request->validate([
@@ -196,4 +206,50 @@ class HistorialController extends Controller
 
     return redirect()->route('escalafon.historialinformacionrol', [$informacion_role])->with($result);
   }
+
+  public function getNombreArchivo($documento_legajo, $descripcion, $num_doc){
+    return strtolower($this->eliminar_acentos($documento_legajo.'_'.$descripcion.'_'.$num_doc.'_'.now()->format('Y-M-D_H:m:s').'.pdf'));
+  }
+
+    function eliminar_acentos($cadena){
+        //Reemplazamos la A y a
+		$cadena = str_replace(
+            array('Á', 'À', 'Â', 'Ä', 'á', 'à', 'ä', 'â', 'ª'),
+            array('A', 'A', 'A', 'A', 'a', 'a', 'a', 'a', 'a'),
+            $cadena
+            );
+     
+            //Reemplazamos la E y e
+            $cadena = str_replace(
+            array('É', 'È', 'Ê', 'Ë', 'é', 'è', 'ë', 'ê'),
+            array('E', 'E', 'E', 'E', 'e', 'e', 'e', 'e'),
+            $cadena );
+     
+            //Reemplazamos la I y i
+            $cadena = str_replace(
+            array('Í', 'Ì', 'Ï', 'Î', 'í', 'ì', 'ï', 'î'),
+            array('I', 'I', 'I', 'I', 'i', 'i', 'i', 'i'),
+            $cadena );
+     
+            //Reemplazamos la O y o
+            $cadena = str_replace(
+            array('Ó', 'Ò', 'Ö', 'Ô', 'ó', 'ò', 'ö', 'ô'),
+            array('O', 'O', 'O', 'O', 'o', 'o', 'o', 'o'),
+            $cadena );
+     
+            //Reemplazamos la U y u
+            $cadena = str_replace(
+            array('Ú', 'Ù', 'Û', 'Ü', 'ú', 'ù', 'ü', 'û'),
+            array('U', 'U', 'U', 'U', 'u', 'u', 'u', 'u'),
+            $cadena );
+     
+            //Reemplazamos la N, n, C y c
+            $cadena = str_replace(
+            array('Ñ', 'ñ', 'Ç', 'ç'),
+            array('N', 'n', 'C', 'c'),
+            $cadena
+            );
+            
+            return $cadena;
+    }
 }

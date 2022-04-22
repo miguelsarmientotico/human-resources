@@ -17,6 +17,8 @@ use App\Models\Institucion;
 use App\Models\InfoIdioma;
 use App\Models\InfoDireccion;
 use App\Models\Estudio;
+use App\Models\InfoVacuna;
+use App\Models\InfoNumeros;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -37,7 +39,7 @@ class PersonalController extends Controller
              'documento_identidades.numero_documento as numero_documento',
              'personas.correo_institucional', 'personas.id', \DB::raw("CONCAT(personas.celular,' / ',personas.telefono) as telefonos"),)
             ->whereNotNull('path')
-            ->orderBy('id', 'ASC');
+            ->orderBy('id', 'ASC');     
 
         $sortby = $request->sortby;
         if ($sortby && !empty($sortby)) {                        
@@ -599,6 +601,34 @@ class PersonalController extends Controller
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
+
+    public function registrarVacunas(Request $request){
+        $registro_vacuna = new InfoVacuna;
+        $registro_vacuna->tipo_vacuna_id = $request->tipo_vacuna_id;
+        $registro_vacuna->persona_id = $request->persona_id;
+        $registro_vacuna->fecha_vacuna = $request->fecha_vacuna;
+        $registro_vacuna->numero_dosis = $request->numero_dosis;
+        $registro_vacuna->fabricante_lote = $request->fabricante_lote;
+        $registro_vacuna->lugar_direccion = $request->lugar_direccion;
+        if($registro_vacuna->save()){
+            $registro_vacuna->save();
+        }
+    }
+
+    public function registrarNumeros(Request $request){
+        $registro_numero = new InfoNumeros;
+        $registro_numero->tipo_vacuna_id = $request->tipo_vacuna_id;
+        $registro_numero->persona_id = $request->persona_id;
+        $registro_numero->fecha_vacuna = $request->fecha_vacuna;
+        $registro_numero->numero_dosis = $request->numero_dosis;
+        $registro_numero->fabricante_lote = $request->fabricante_lote;
+        $registro_numero->lugar_direccion = $request->lugar_direccion;
+        if($registro_numero->save()){
+            $registro_numero->save();
+        }
+    }
+
+    
 
     public function registrarDiscapacidad(Request $request)
     {

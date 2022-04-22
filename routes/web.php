@@ -50,6 +50,7 @@ use App\Http\Controllers\TipoCategoriaController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\BusquedaController;
+use App\Http\Controllers\ReporteControllerGeneral;
 
 use App\Http\Controllers\ReporteController;
 /*
@@ -132,6 +133,10 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/registrar-direcciones', [PersonalController::class, 'registrarDirecciones'])->name('registrar_direcciones');
   // AGREGANDO FAMILIARES
   Route::post('/registrar-familiar', [PersonalController::class, 'registrarFamiliar'])->name('registrar_familiar');
+  // AGREGANDO VACUNAS
+  Route::post('/registrar-vacunas', [PersonalController::class, 'registrarVacunas'])->name('registrar_vacunas');
+// AGREGANDO NUMEROS
+  Route::post('/registrar-numeros', [PersonalController::class, 'registrarNumeros'])->name('registrar_numeros');
 
   // ACTUALIZANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
   Route::post('/actualizar-documento/{documento_identidad}', [PersonalController::class, 'actualizarDocumento'])->name('actualizar_documento');
@@ -334,9 +339,39 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   
   Route::get('busqueda/search',[BusquedaController::class,'search'])->name('busqueda.search');
   Route::resource('busqueda', BusquedaController::class);
+
+  // Reportes
+  Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
+
+  Route::get('/ccrelacionados', [ReporteControllerGeneral::class, 'getReporteRecursosHumanosRelacionados'])->name('ccrelacionados');
+
+  Route::get('/ccoordinadores', [ReporteControllerGeneral::class, 'getReporteConveniosCoordinadores'])->name('ccoordinadores');
+
+  Route::get('/ccreporteVarones', [ReporteControllerGeneral::class, 'getReporteVarones'])->name('ccreporteVarones');
+
+  Route::get('/ccreporteMujeres', [ReporteControllerGeneral::class, 'getReporteMujeres'])->name('ccreporteMujeres');
+
+  Route::get('/ccreporteCargoLaboral', [ReporteControllerGeneral::class, 'getReporteCargoLaboral'])->name('ccreporteCargoLaboral');
+
+  Route::get('/ccreporteSolteros', [ReporteControllerGeneral::class, 'getReporteSoltero'])->name('ccreporteSolteros');
+
+  Route::get('/ccreporteCasados', [ReporteControllerGeneral::class, 'getReporteCasados'])->name('ccreporteCasados');
+
+  Route::get('/ccreporteGrupoSanguineoB', [ReporteControllerGeneral::class, 'getReporteGrupoSanguineoB'])->name('ccreporteGrupoSanguineoB');
+
+  Route::get('/ccreporteGradosBachiller', [ReporteControllerGeneral::class, 'getReporteGradosBachiller'])->name('ccreporteGradosBachiller');
+
+  Route::get('/ccreporteDependenciaGeneral', [ReporteControllerGeneral::class, 'getReporteDependenciaGeneral'])->name('ccreporteDependenciaGeneral');
+
+  Route::get('/ccreporteGerencialGrupoSanguineo', [ReporteControllerGeneral::class, 'getReporteGerencialGrupoSanguineo'])->name('ccreporteGerencialGrupoSanguineo');
+  
+  Route::get('/reportes-general/generalPersona/export', [ReporteControllerGeneral::class, 'exportGeneralPersona'])->name('reportes.exportGeneralPersona');
+
+  Route::get('/reportes-general/listar-general-persona', [ReporteControllerGeneral::class, 'listarGeneralPersona'])->name('reportes.listarGeneralPersona');
+
 });
 
-
+// Route::get('/reportes-general/generalPersona/export', [ReporteControllerGeneral::class, 'exportGeneralPersona'])->name('reportes.exportGeneralPersona');
 /*Route::name('reportes.')->prefix('reportes')->group(function () {
   Route::post('inscritos', [ReporteController::class, 'getReporteInscritos'])->name('inscritos');
   Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');

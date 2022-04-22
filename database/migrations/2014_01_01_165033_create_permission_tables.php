@@ -33,10 +33,12 @@ class CreatePermissionTables extends Migration
             $table->bigIncrements('id');
             $table->string('name');
             $table->string('guard_name');
+            $table->unsignedTinyInteger('tipo_rol_id')->nullable()->comment('Tipo de Rol');
             $table->timestamps();
             $table->softDeletes();
 
             $table->unique(['name', 'guard_name']);
+            $table->foreign('tipo_rol_id')->nullable()->references('id')->on('tipo_roles')->onUpdate('cascade');
         });       
 
         Schema::create($tableNames['model_has_permissions'], function (Blueprint $table) use ($tableNames, $columnNames) {
