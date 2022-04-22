@@ -1,0 +1,765 @@
+<template>
+  <admin-layout>
+    Reportes generales
+    <div class="card">
+      <b-form-select
+        v-model="modalidad.categoria"
+        :options="categoria"
+        @change="modalidad.proceso_id = null"
+      >
+        <!-- This slot appears above the options from 'options' prop -->
+        <template #first>
+          <b-form-select-option :value="null" disabled
+            >-- Selecciona una Categoria --</b-form-select-option
+          >
+        </template>
+      </b-form-select>
+      <!-- <b-form-select v-model="modalidad" :disabled="!modalidad.proceso_id"> -->
+        <!-- <div v-if="modalidad.categoria == 2">
+          <b-form-select
+            v-model="filter2.sexo"
+            :options="sexo"
+          >
+          
+            <template #first>
+              <b-form-select-option :value="null" disabled
+                >-- Selecciona sexo --</b-form-select-option
+              >
+            </template>
+          </b-form-select>
+        </div> -->
+      
+      
+<br>
+    <b-container fluid>
+    <!-- User Interface controls -->
+    <b-row>
+         <!-- <b-col lg="6" class="my-1">
+        <b-form-group
+              label="Seleccione Sexo"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"
+            >
+              <b-form-select
+                id="initial-sort-select"
+                v-model="filter2.sexo"
+                :options="sexo"
+                size="sm"
+              ></b-form-select>
+            </b-form-group>
+      </b-col> -->
+         <b-col lg="6" class="my-1">
+        <b-form-group
+              label="Estado Civil"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"
+            >
+              <b-form-select
+                id="initial-sort-select"
+                v-model="filter2.estado_civil"
+                :options="estado_civil"
+                size="sm"
+              ></b-form-select>
+            </b-form-group>
+      </b-col>
+      <b-col lg="6" class="my-1">
+        <b-form-group
+              label="Grupo Sanguineo"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"
+            >
+              <b-form-select
+                id="initial-sort-select"
+                v-model="filter2.grupo_sanguineo"
+                :options="grupo_sanguineo"
+                size="sm"
+              ></b-form-select>
+            </b-form-group>
+      </b-col>
+      <b-col lg="6" class="my-1">
+        <b-form-group
+          label="Clasificar"
+          label-for="sort-by-select"
+          label-cols-sm="3"
+          label-align-sm="right"
+          label-size="sm"
+          class="mb-0" 
+          v-slot="{ ariaDescribedby }"
+        >
+          <b-input-group size="sm">
+            <b-form-select
+              id="sort-by-select"
+              v-model="sortBy"
+              :options="sortOptions"
+              :aria-describedby="ariaDescribedby"
+              class="w-75"
+            >
+              <template #first>
+                <option value="">-- none --</option>
+              </template>
+            </b-form-select>
+
+            <b-form-select
+              v-model="sortDesc"
+              :disabled="!sortBy"
+              :aria-describedby="ariaDescribedby"
+              size="sm"
+              class="w-25"
+            >
+              <option :value="false">Asc</option>
+              <option :value="true">Desc</option>
+            </b-form-select>
+          </b-input-group>
+        </b-form-group>
+      </b-col>
+   <b-col sm="5" md="6" class="my-1">
+        <b-form-group   v-model="sortDirection"
+          label-cols-sm="3"
+          label-align-sm="right"
+          label-size="sm" 
+          class="mb-0"
+          label="Sexo"
+           v-slot="{ ariaDescribedby }">
+          <b-form-radio-group
+            v-model="filter2.sexo"
+            :options="sexo"
+            :aria-describedby="ariaDescribedby"
+            name="plain-inline"
+            plain
+          ></b-form-radio-group>
+        </b-form-group>
+        <!-- <b-form-group
+          v-model="sortDirection"
+          label="Filter On"
+          label-cols-sm="3"
+          label-align-sm="right"
+          label-size="sm"
+          class="mb-0"
+          v-slot="{ ariaDescribedby }"
+        >
+          <b-form-checkbox-group
+            v-model="filterOn"
+            :aria-describedby="ariaDescribedby"
+            class="mt-1"
+          >
+            <b-form-checkbox value="name">Name</b-form-checkbox>
+            <b-form-checkbox value="age">Age</b-form-checkbox>
+            <b-form-checkbox value="isActive">Active</b-form-checkbox>
+          </b-form-checkbox-group>
+        </b-form-group> -->
+      </b-col>
+   
+
+      <b-col lg="6" class="my-1">
+        <b-form-group
+          label="Filtrar"
+          label-for="filter-input"
+          label-cols-sm="3"
+          label-align-sm="right"
+          label-size="sm"
+          class="mb-0"
+        >
+          <b-input-group size="sm">
+            <b-form-input
+              id="filter-input"
+              v-model="filter"
+              type="search"
+              placeholder="Tipo de Busqueda"
+            ></b-form-input>
+
+            <b-input-group-append>
+              <b-button :disabled="!filter" @click="filter = ''">Clear</b-button>
+            </b-input-group-append>
+          </b-input-group>
+        </b-form-group>
+      </b-col>
+
+      <b-col lg="6" class="my-1">
+        <b-form-group
+          label="Clasificación inicial"
+          label-for="initial-sort-select"
+          label-cols-sm="3"
+          label-align-sm="right"
+          label-size="sm"
+          class="mb-0"
+        >
+          <b-form-select
+            id="initial-sort-select"
+            v-model="sortDirection"
+            :options="['asc', 'desc', 'last']"
+            size="sm"
+          ></b-form-select>
+        </b-form-group>
+      </b-col>
+
+      <b-col sm="5" md="6" class="my-1">
+        <b-form-group
+          label="Per page"
+          label-for="per-page-select"
+          label-cols-sm="6"
+          label-cols-md="4"
+          label-cols-lg="3"
+          label-align-sm="right"
+          label-size="sm"
+          class="mb-0"
+        >
+          <b-form-select
+            id="per-page-select"
+            v-model="perPage"
+            :options="pageOptions"
+            size="sm"
+          ></b-form-select>
+        </b-form-group>
+      </b-col>
+    
+     
+    </b-row>
+  
+
+    <!-- Main table element -->
+        <b-card-group deck>
+    
+
+     <b-card border-variant="light" header="Reportes Rápidas" class="text-center">
+        <b-row>
+          <b-col lg="3" class="my-1">
+          <b-tr v-if="modalidad.categoria == 2">
+            <b-td class="text-left" >Reporte Varones</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteVarones"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+          </b-col>
+           <b-col lg="3" class="my-1">
+            <b-tr v-if="modalidad.categoria == 2">
+            <b-td class="text-left">Reporte  Mujeres </b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteMujeres"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+          </b-col>
+           <b-col lg="3" class="my-1">
+           <b-tr v-if="modalidad.categoria == 2">
+            <b-td class="text-left">Reporte  Solteras</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteSolteros"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+          </b-col>
+          <b-col lg="3" class="my-1">
+            <b-tr v-if="modalidad.categoria == 2">
+            <b-td class="text-left">Reporte  Casadas</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteCasados"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+          </b-col>
+        </b-row>
+
+      </b-card>
+
+     
+    </b-card-group>
+       <b-row>
+    <b-col  lg="6" class="my-1">
+          <b-button class="btn-warning" v-if="modalidad.categoria == 2" @click="exportReporte">Descargar Excel</b-button>
+      </b-col>   
+      <b-col  lg="6" class="my-1">
+           <b-button  v-if="modalidad.categoria == 2" class="btn-success" @click="filterTable()">Generar reporte</b-button>
+      </b-col>
+    </b-row>
+    <b-table
+      :items="items"
+      :fields="fields"
+      :current-page="currentPage"
+      :per-page="perPage"
+      :filter="filter"
+      :filter-included-fields="filterOn"
+      :sort-by.sync="sortBy"
+      :sort-desc.sync="sortDesc"
+      :sort-direction="sortDirection"
+      stacked="md"
+      show-empty
+      small
+      @filtered="onFiltered"
+    >
+      <!-- <template #cell(name)="row">
+        {{ row.value.first }} {{ row.value.last}} {{ row.value.nombres}}
+      </template> -->
+
+      <template #cell(actions)="row">
+        <b-button size="sm" @click="info(row.item, row.index, $event.target)" class="mr-1">
+          Info modal
+        </b-button>
+        <b-button size="sm" @click="row.toggleDetails">
+          {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
+        </b-button>
+      </template>
+
+      <template #row-details="row">
+        <b-card>
+          <ul>
+            <li v-for="(value, key) in row.item" :key="key">{{ key }}: {{ value }}</li>
+          </ul>
+        </b-card>
+      </template>
+    </b-table>
+  <b-col sm="7" md="6" class="my-1">
+        <b-pagination
+          v-model="currentPage"
+          :total-rows="totalRows"
+          :per-page="perPage"
+          align="fill"
+          size="sm"
+          class="my-0"
+        ></b-pagination>
+      </b-col>
+    <!-- Info modal -->
+    <b-modal :id="infoModal.id" :title="infoModal.title" ok-only @hide="resetInfoModal">
+      <pre>{{ infoModal.content }}</pre>
+    </b-modal>
+  </b-container>
+
+    
+       
+  
+
+      <!-- <b-table-simple
+        hover
+        small
+        caption-top
+        responsive
+        bordered
+        class="p-4 w-50"
+      >
+        <caption>
+          Universidad Nacional de San Agustin
+        </caption>
+        <b-thead head-variant="dark">
+          <b-tr >
+            <b-th colspan="2" class="text-center"
+              >Reportes generales de Recursos Humanos</b-th
+            >
+          </b-tr>
+          <b-tr>
+            <b-th class="text-left">Reporte</b-th>
+            <b-th class="text-center">Descarga</b-th>
+          </b-tr>
+        </b-thead>
+        <b-tbody style="border: 2px solid #555555">
+
+          <b-tr v-if="modalidad.categoria == 1" >
+            <b-td class="text-left">Reportes Generales de Rrhh</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteCCRelacionados"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+
+           <b-tr v-if="modalidad.categoria == 1">
+            <b-td class="text-left">Reporte Rrhh y Coordinadores</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteCCoordinador"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+
+           <b-tr v-if="modalidad.categoria == 2">
+            <b-td class="text-left">Reporte Personas Varones</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteVarones"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+          <b-tr v-if="modalidad.categoria == 2">
+            <b-td class="text-left">Reporte Personas Mujeres</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteMujeres"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+          <b-tr v-if="modalidad.categoria == 2">
+            <b-td class="text-left">Reporte Personas Solteras</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteSolteros"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+           <b-tr v-if="modalidad.categoria == 2">
+            <b-td class="text-left">Reporte Personas Casadas</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteCasados"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+          <b-tr v-if="modalidad.categoria == 2">
+          <b-td class="text-left">Reporte Personas Grupo Sanguineo B</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteGrupoSanguineoB"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+
+          <b-tr v-if="modalidad.categoria == 1">
+            <b-td class="text-left">Reporte Rrhh Cargo Laboral</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteCargoLaboral"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+
+          <b-tr v-if="modalidad.categoria == 3">
+            <b-td class="text-left">Reporte Rrhh Grado Bachiller</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteGradoBachiller"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+
+             <b-tr v-if="modalidad.categoria == 4">
+            <b-td class="text-left">Reporte Rrhh Dependencia General</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteDependenciaGeneral"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+
+          <b-tr v-if="modalidad.categoria == 5">
+            <b-td class="text-left">reporte de cantidad personas grupos sanguineos</b-td>
+            <b-td class="text-center"
+              ><b-button variant="outline-success" @click="getReporteGerencialGrupoSanguineo"
+                ><i class="fas fa-file-excel fa-2x" variant="success"></i
+              ></b-button>
+            </b-td>
+          </b-tr>
+
+        </b-tbody>
+        <b-tfoot>
+          <download-excel
+            :data="reportData"
+            :fields="(fields = getFields())"
+            ref="generator"
+            :name="(name = getName())"
+            style="display: none"
+          ></download-excel>
+        </b-tfoot>
+      </b-table-simple> -->
+    </div>
+  </admin-layout>
+</template>
+
+<script>
+import AdminLayout from "@/Layouts/AdminLayout";
+import JsonExcel from "vue-json-excel";
+
+export default {
+  name: "operador.reportes.generales",
+  props: ["procesos", "fases"],
+  components: {
+    AdminLayout,
+    downloadExcel: JsonExcel,
+  },
+  data() {
+    return {
+        
+        options: [
+          { text: 'First radio', value: 'first' },
+          { text: 'Second radio', value: 'second' },
+          { text: 'Third radio', value: 'third' }
+        ],
+      listPersonas: [],
+      items: [
+          // { isActive: true, age: 40, name: { first: 'Dickerson', last: 'Macdonald' } },
+          // { isActive: false, age: 21, name: { first: 'Larsen', last: 'Shaw' } },
+          // { isActive: false, age: 9,  name: { first: 'Mini', last: 'Navarro' }},
+          // { isActive: false, age: 89, name: { first: 'Geneva', last: 'Wilson' } },
+          // { isActive: true, age: 38, name: { first: 'Jami', last: 'Carney' } },
+          // { isActive: false, age: 27, name: { first: 'Essie', last: 'Dunlap' } },
+          // { isActive: true, age: 40, name: { first: 'Thor', last: 'Macdonald' } },
+          // { isActive: true, age: 87, name: { first: 'Larsen', last: 'Shaw' }},
+          // { isActive: false, age: 26, name: { first: 'Mitzi', last: 'Navarro' } },
+          // { isActive: false, age: 22, name: { first: 'Genevieve', last: 'Wilson' } },
+          // { isActive: true, age: 38, name: { first: 'John', last: 'Carney' } },
+          // { isActive: false, age: 29, name: { first: 'Dick', last: 'Dunlap' } }
+        ],
+        fields: [
+          // { key: 'name', label: 'Person full name', sortable: true, sortDirection: 'desc' },
+          { key: 'nombres', label: 'Nombre', sortable: true, sortDirection: 'desc' },
+          { key: 'apellido_paterno', label: 'Apellido Paterno', sortable: true, sortDirection: 'desc' },
+          { key: 'apellido_materno', label: 'Apellido Materno', sortable: true, sortDirection: 'desc' },
+          { key: 'nacionalidad', label: 'Nacionalidad', sortable: true, sortDirection: 'desc' },
+          { key: 'sexo', label: 'Sexo', sortable: true, sortDirection: 'desc' },
+          { key: 'fecha_nacimiento', label: 'Fecha Nacimiento', sortable: true, sortDirection: 'desc' },
+          { key: 'correo_institucional', label: 'Correo Institucional', sortable: true, sortDirection: 'desc' },
+          { key: 'telefono', label: 'Telefono', sortable: true, sortDirection: 'desc' },
+          { key: 'celular', label: 'Celular', sortable: true, sortDirection: 'desc' },
+          { key: 'estado_civil', label: 'Estado Civil', sortable: true, sortDirection: 'desc' },
+          { key: 'grupo_sanguineo', label: 'Grupo Sanguineo', sortable: true, sortDirection: 'desc' },
+          // { key: 'age', label: 'Person age', sortable: true, class: 'text-center' },
+          // { key: 'isActive', label: 'Is Active'},
+          { key: 'actions', label: 'Actions' }
+        ],
+        totalRows: 1,
+        currentPage: 1,
+        perPage: 5,
+        pageOptions: [5, 10, 15, { value: 100, text: "Show a lot" }],
+        sortBy: '',
+        sortDesc: false,
+        sortDirection: 'asc',
+        filter: null,
+        filterOn: [],
+        infoModal: {
+          id: 'info-modal',
+          title: '',
+          content: ''
+        },
+      selected: 'N',
+      sexo: [
+        { text: "Ninguno",value: 'N'  },
+        { text: "Varón",value: 'M'  },
+        { text: "Mujer",value: 'F'  },
+      ],
+      estado_civil:[
+        { value: 'S', text: "Soltero" },
+        { value: 'C', text: "Casado" },
+      ],
+      grupo_sanguineo:[
+        { value: 'B', text: "B" },
+        { value: 'B%2B', text: "B+" },
+        { value: 'O', text: "O" },
+        { value: "O%2B", text: "O+" },
+        { value: 'AB', text: "AB" },
+        { value: 'AB%2B', text: "AB+" },
+        { value: 'AB-', text: "AB-" },
+        { value: 'A', text: "A" },
+
+      ],
+      categoria: [
+        { value: 1, text: "Reporte Generales" },
+        { value: 2, text: "Reporte Persona" },
+        { value: 3, text: "Reporte Grado" },
+        { value: 4, text: "Reporte Dependencia" },
+        { value: 5, text: "Reporte Gerencial" }
+        // 'Persona',
+        // 'Categoria',
+        // 'Roles',
+        // 'Dependencia',
+        // 'Tipo Familiar',
+        // 'Tipo de Institución',
+      ],
+      filter2: {
+        sexo: "N",
+        estado_civil:"",
+        grupo_sanguineo:""
+      },
+      modalidad: {
+        categoria: null,
+        proceso_id: null,
+        id: null,
+
+      },
+      modalidades: [],
+      reportDocname: "",
+      columnasSeleccionadas: null,
+      reportData: [],
+    };
+  },
+  computed: {
+    nombre_modalidad() {
+      return this.modalidades.length > 0
+        ? this.modalidades.find((x) => x.value == this.modalidad.id).text
+        : "";
+    },
+    sortOptions() {
+        // Create an options list from our fields
+        return this.fields
+          .filter(f => f.sortable)
+          .map(f => {
+            return { text: f.label, value: f.key }
+          })
+      }
+  },
+  mounted() {
+      // Set the initial number of items
+      this.totalRows = this.items.length
+  },
+  created() {
+    // var today = new Date();
+    // today.setHours(today.getHours() - 5);
+    // var dateString = today.toISOString().split("T")[0];
+    // this.filename = "Reporte_general_contabilidad" + dateString + ".xls";
+    // this.filter.fechaInicio = dateString;
+    // this.filter.sexo = dateString;
+  },
+
+  methods: {
+     refreshTable() {
+      this.$refs.tbl_listPersonas.refresh();
+    },
+    async filterTable() {
+      
+      try {
+        let params =
+          "?tipo_sexo=" +
+          this.filter2.sexo +
+          "&tipo_estado_civil="+
+          this.filter2.estado_civil+
+          "&tipo_grupo_sanguineo="+
+          this.filter2.grupo_sanguineo
+        const response = await axios.get(
+          `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-general-persona${params}`
+        );
+        this.items = response.data;
+        console.log("asdadas",this.listPersonas);
+      } catch (error) {
+        console.log(error);
+      }
+    },
+     info(item, index, button) {
+        this.infoModal.title = `Row index: ${index}`
+        this.infoModal.content = JSON.stringify(item, null, 2)
+        this.$root.$emit('bv::show::modal', this.infoModal.id, button)
+      },
+         resetInfoModal() {
+        this.infoModal.title = ''
+        this.infoModal.content = ''
+      },
+        onFiltered(filteredItems) {
+        // Trigger pagination to update the number of buttons/pages due to filtering
+        this.totalRows = filteredItems.length
+        this.currentPage = 1
+      },
+    buscarModalidades() {
+      this.modalidad.id = null;
+      axios
+        .get(`api/proceso_fases/${this.modalidad.year}/${this.modalidad.proceso_id}`)
+        .then((response) => {
+          this.modalidades = response.data;
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    },
+    getFields() {
+      var myfields = {};
+      if (this.columnasSeleccionadas) {
+        this.columns.forEach((col, i) => {
+          if (this.columnasSeleccionadas.includes(i)) {
+            myfields[String(col.header)] = String(col.key);
+          }
+        });
+      }
+
+      return myfields;
+    },
+    getName() {
+      return (
+        this.reportDocname /*+ "_" + format(new Date(), "yyyy/mm/dd_HH:mm")*/ + ".xls"
+      );
+    },
+    getReporteCCRelacionados(){
+      window.open(route("escalafon.ccrelacionados"), "_blank");
+    },
+    getReporteCCoordinador(){
+      window.open(route("escalafon.ccoordinadores"), "_blank");
+    },
+    getReporteVarones(){
+      window.open(route("escalafon.ccreporteVarones"), "_blank");
+    },
+     getReporteCargoLaboral(){
+      window.open(route("escalafon.ccreporteCargoLaboral"), "_blank");
+    },
+    getReporteMujeres(){
+      window.open(route("escalafon.ccreporteMujeres"), "_blank");
+    },
+    getReporteSolteros(){
+      window.open(route("escalafon.ccreporteSolteros"), "_blank");
+    },
+     getReporteCasados(){
+      window.open(route("escalafon.ccreporteCasados"), "_blank");
+    },
+     getReporteGrupoSanguineoB(){
+      window.open(route("escalafon.ccreporteGrupoSanguineoB"), "_blank");
+    },
+     getReporteGradoBachiller(){
+      window.open(route("escalafon.ccreporteGradosBachiller"), "_blank");
+    },
+
+    getReporteDependenciaGeneral(){
+      window.open(route("escalafon.ccreporteDependenciaGeneral"), "_blank");
+    },
+
+    getReporteGerencialGrupoSanguineo(){
+      window.open(route("escalafon.ccreporteGerencialGrupoSanguineo"), "_blank");
+    },
+    exportReporte(){
+        let params =
+          "?tipo_sexo=" +
+          this.filter2.sexo +
+          "&tipo_estado_civil="+
+          this.filter2.estado_civil+
+          "&tipo_grupo_sanguineo="+
+          this.filter2.grupo_sanguineo
+      window.open(`https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/generalPersona/export${params}`, "_blank");
+    },
+    exportExcel() {
+      if (this.reportData.length > 0) {
+        this.$refs.generator.generate();
+      } else {
+        alert("No existen filas para generar el excel");
+      }
+    },
+    matricularExtraordinarioCeprunsa(){
+      axios
+        .post("operador/reportes/matricula-extraordinario")
+        .then(() => {
+          this.show_mensaje_good("Matricula ejecutada!");
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    },
+    show_mensaje_good(mensaje) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje!")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: "success",
+      });
+    },
+  },
+};
+</script> 

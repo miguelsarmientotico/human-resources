@@ -323,13 +323,27 @@ export default {
           children: [
             {
               name: "Reporte",
-              //path: route("reportes.viewgenerales"),
+               //path: route("escalafon.reportes"),
               path: "#",
             },
           ],
           icon: "uil-phone-alt",
 
         },
+        {
+          name: "Reportes",
+          show: this.$permissions.can([{ name: 'Listar Reportes' }]),
+          children: [
+            {
+              name: "Reporte",
+              path: route("escalafon.reportes"),
+            },
+          ],
+          icon: "uil-phone-alt",
+
+        },
+        
+        
         // {
         //   name: "Pensiones",
         //   icon: "uil-home-alt",
