@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateInfoVacunas extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('info_vacunas', function (Blueprint $table) {
+            $table->tinyIncrements('id')->comment('Identificador de registro de vacunas');
+            $table->unsignedTinyInteger('tipo_vacuna_id')->comment("Identificador de tipo de vacuna");
+            $table->unsignedTinyInteger('persona_id')->comment('Identificador del persona');
+
+
+            $table->date('fecha_vacuna')->nullable()->comment("Fecha de aplicacion de la vacuna");
+            $table->char('numero_dosis', 3)->nullable()->comment("Numero de dosis de la vacuna");
+            $table->char('fabricante_lote', 50)->nullable()->comment("Fabricante y numero de lote de la vacuna");
+            $table->string('lugar_direccion', 250)->nullable()->comment("Direccion donde se aplico la vacuna");
+
+            $table->timestamps();
+            $table->softDeletes();            
+
+            $table->foreign('tipo_vacuna_id')->references('id')->on('tipo_vacunas')->onUpdate('cascade');
+            $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
+
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('info_vacunas');
+    }
+}

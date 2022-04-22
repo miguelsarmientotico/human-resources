@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+
+class InfoVacuna extends Model
+{
+    use HasFactory,SoftDeletes;
+    protected $table = 'info_vacunas';
+    public $timestamps = true;
+
+    protected $fillable = [
+        'tipo_vacuna_id',
+        'persona_id',
+        'fecha_vacuna',
+        'numero_dosis',
+        'fabricante_lote',
+        'lugar_direccion',
+    ];
+
+}

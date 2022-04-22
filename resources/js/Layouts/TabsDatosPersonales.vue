@@ -271,6 +271,67 @@
                 </b-form-group>
               </b-col>
             </b-row>
+            <!-- INCREMENTABLE TELEFONO -->
+            <div class="previous"
+              v-for="(applicant, counter) in applicants"
+              v-bind:key="counter">
+              <b-row>
+                <b-col>
+                    <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+                    variant="secondary">Contacto #{{counter+1}}:</label>
+                  </b-col>
+                  <b-col class="text-right">
+                    <b-button style="background-color:white; border-color:white" @click="deleteVisa(counter)" size="sm">
+                      <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
+                    </b-button>
+                </b-col>
+              </b-row>
+              <b-row>
+                <b-col cols="4">
+                  <b-form-group label="Teléfono y/o Celular:"
+                  class="label"
+                  >
+                      <b-form-input
+                      class="input"
+                      placeholder="Ingrese numero teléfono y/o celular"
+                      type="text"
+                      @keypress="isNumber($event)"
+                      required
+                      trim
+                      ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col cols="6">
+                  <b-form-group label="Descripción:" 
+                  class="label"
+                  >
+                    <b-form-input
+                    :formatter="formatter"
+                    class="input"
+                    placeholder="Ingrese descripción del telefóno y/o celular"
+                    @keypress="isText($event)"
+                    autocomplete="off"
+                    trim
+                    ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col cols="2">
+                    <b-form-group label="Estado:" class="label">
+                      <b-form-select
+                      v-model="telefonoForm.estado"
+                      class="input mt-0"
+                      :options="optionEstadoTelefono"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione estado del número</option>
+                      </template>
+                      </b-form-select>
+                    </b-form-group>
+                </b-col>
+              </b-row>
+            </div>
+            <b-button size="sm" variant="success" @click="addVisa" class="text-center">(+) Añadir Número</b-button>
             <b-row class="text-center">
               <b-col>
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -319,12 +380,19 @@ export default {
         estado_civil: null,
         grupo_sanguineo: null,
       },
+      telefonoForm:{
+        estado:null,
+      },
       optionPais: [],
       optionEstadoCivil: [
           { value: 'S', text: 'SOLTERO' },
           { value: 'C', text: 'CASADO' },
           { value: 'V', text: 'VIUDO' },
           { value: 'D', text: 'DIVORCIADO' },
+      ],
+      optionEstadoTelefono: [
+          { value: true, text: 'ACTIVO' },
+          { value: false, text: 'INACTIVO' },
       ],
       optionGrupoSanguineo: [
           { value: 'A', text: 'A' },
@@ -341,6 +409,12 @@ export default {
           { value: 'AB+', text: 'AB+' },
       ],
       state_registro: false,
+      applicants:[
+        {
+          previous: '',
+          expiration:''
+        }
+      ]
     };
   },
   created() {
@@ -422,6 +496,15 @@ export default {
     },
   },
   methods: {
+    addVisa(){
+      this.applicants.push({
+        previous:'',
+        expiration: ''
+      })
+    },
+    deleteVisa(counter){
+      this.applicants.splice(counter,1);
+    },
     validar(){
       this.state_registro = true;
 

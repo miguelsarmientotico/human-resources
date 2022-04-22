@@ -132,6 +132,10 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/registrar-direcciones', [PersonalController::class, 'registrarDirecciones'])->name('registrar_direcciones');
   // AGREGANDO FAMILIARES
   Route::post('/registrar-familiar', [PersonalController::class, 'registrarFamiliar'])->name('registrar_familiar');
+  // AGREGANDO VACUNAS
+  Route::post('/registrar-vacunas', [PersonalController::class, 'registrarVacunas'])->name('registrar_vacunas');
+// AGREGANDO NUMEROS
+  Route::post('/registrar-numeros', [PersonalController::class, 'registrarNumeros'])->name('registrar_numeros');
 
   // ACTUALIZANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
   Route::post('/actualizar-documento/{documento_identidad}', [PersonalController::class, 'actualizarDocumento'])->name('actualizar_documento');
