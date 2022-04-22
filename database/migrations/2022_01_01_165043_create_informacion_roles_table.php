@@ -18,6 +18,8 @@ class CreateInformacionRolesTable extends Migration
             $table->string('codigo', 20)->comment("Codigo del trabajador");
             $table->enum('estado', ['A', 'I', 'R', 'C'])->comment("Estado del rol: Activo, Inactivo, Retirado, Cese");
             $table->char('horas_semanales', 2)->comment("Duracion se horas laborales a la semana");
+            $table->date('fecha_inicio')->comment('Fecha inicio del puesto laboral');
+            $table->date('fecha_fin')->comment('Fecha fin del puesto laboral');
             $table->unsignedTinyInteger('cargo_laboral_id')->comment('Identificador de carga laboral');
             $table->unsignedTinyInteger('tipo_categoria_id')->comment('Identificador de categoría');
             $table->string('observacion', 250)->comment("Observacion realizada");

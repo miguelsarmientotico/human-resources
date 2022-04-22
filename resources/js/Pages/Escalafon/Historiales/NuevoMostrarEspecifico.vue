@@ -71,7 +71,7 @@
           <b-card no-body>
             <b-tabs pills card vertical start v-model="tabIndex">
               <b-tab 
-                title="Rol" 
+                title="Puesto Laboral" 
                 disabled
               >
               </b-tab>
@@ -81,17 +81,17 @@
               >
               </b-tab>
               <b-tab 
-                title="Historiales"
+                title="Eventos Laborales"
               >
                 <b-form>
-                  <b-form-group id="input-group-2" label="Tipo de Historial:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Tipo de Evento:" label-for="input-2">
                     <v-select
                       v-model="institucionForm.tipo_periodo_id"
                       :options="tipo_periodos"
                       label="descripcion"
                       value="id"
                       :reduce="(tipo_periodo) => tipo_periodo.id"
-                      placeholder="Búsqueda por Tipo de Historial"
+                      placeholder="Búsqueda por Tipo de Evento"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"

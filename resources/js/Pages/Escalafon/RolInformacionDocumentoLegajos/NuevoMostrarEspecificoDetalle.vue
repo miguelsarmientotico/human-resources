@@ -63,18 +63,18 @@
           <b-card no-body>
             <b-tabs pills card vertical start v-model="tabIndex">
               <b-tab 
-                title="Rol" 
+                title="Puesto Laboral" 
                 :disabled="tabRol"
               >
                 <b-form>
-                  <b-form-group id="input-group-2" label="Seleccionar Rol:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Seleccionar el Nuevo Puesto Laboral:" label-for="input-2">
                     <v-select
                       v-model="formRolInformacion.rol_id"
                       :options="rolesfiltrado"
                       label="name"
                       value="id"
                       :reduce="(rol) => rol.id"
-                      placeholder="Búsqueda por Rol"
+                      placeholder="Búsqueda Puesto Laboral"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
@@ -194,6 +194,31 @@
                       {{ errors.categoria.message }}
                     </div>
                   </b-form-group>
+
+                  <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
+                    <b-form-input
+                      id="input-2"
+                      placeholder="Nombre"
+                      autocomplete="off"
+                      type="date"
+                      :readonly="accion == 'Mostrar'"
+                    ></b-form-input>
+                    <div v-if="$page.props.errors.descripcion" class="text-danger">
+                      {{ $page.props.errors.descripcion }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
+                    <b-form-input
+                      id="input-2"
+                      placeholder=""
+                      autocomplete="off"
+                      type="date"
+                      :readonly="accion == 'Mostrar'"
+                    ></b-form-input>
+                    <div v-if="$page.props.errors.descripcion" class="text-danger">
+                      {{ $page.props.errors.descripcion }}
+                    </div>
+                  </b-form-group>
                   <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
                     <b-form-input
                       id="input-2"
@@ -230,7 +255,7 @@
                 </b-form>
               </b-tab>
               <b-tab 
-                title="Historiales"
+                title="Eventos Laborales"
                 :disabled="tabHistoriales" >
                 <div class="card">
                   <div class="pr-1 mt-3 mr-3">
@@ -406,7 +431,7 @@ export default {
           name: 'Retirado'
         },
         {
-          key: 'Cese',
+          key: 'C',
           name: 'Cese'
         },
       ],

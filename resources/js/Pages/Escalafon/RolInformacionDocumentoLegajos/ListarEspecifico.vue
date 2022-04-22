@@ -135,6 +135,15 @@
             <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
             <b-badge v-else variant="secondary">Inactivo</b-badge>
           </template>
+          <template v-slot:cell(fecha_inicio)="data">
+            {{getFechaInicio(data)}}
+          </template>
+          <template v-slot:cell(fecha_fin)="data">
+            {{getFechaFin(data)}}
+          </template>
+          <template v-slot:cell(estado)="data">
+            <b-badge >{{getEstado(data)}}</b-badge>
+          </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
               v-if="!row.item.deleted_at"
@@ -197,7 +206,10 @@ export default {
           sortable: true,
           class: "text-center",
         },
-        { key: "rol_id", label: "Rol", class: "text-center", sortable: true },
+        { key: "rol_id", label: "Puesto", class: "text-center", sortable: true },
+        { key: "fecha_inicio", label: "Fecha de Inicio", class: "text-center", sortable: true },
+        { key: "fecha_fin", label: "Fecha de Finalizacion", class: "text-center", sortable: true },
+        { key: "estado", label: "Estado", class: "text-center", sortable: true },
         { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
@@ -212,7 +224,26 @@ export default {
       filter: null,
     };
   },
+  created(){
+    console.log(this.rol_informacion_documento_legajos);
+  },
   methods: {
+    getFechaInicio(informacion_rol){
+      return informacion_rol.item.informacion_rol.created_at?(informacion_rol.item.informacion_rol.created_at).substring(0,10):null;
+    },
+    getFechaFin(informacion_rol){
+      return informacion_rol.item.informacion_rol.deleted_at?(informacion_rol.item.informacion_rol.deleted_at).substring(0,10):null;
+    },
+    getEstado(informacion_rol){
+      //console.log("informacion rol",informacion_rol.item.informacion_rol.estado);
+      switch(informacion_rol.item.informacion_rol.estado){
+        case 'A': return 'Activo';
+        case 'I': return 'Inactivo';
+        case 'R': return 'Retirado';
+        case 'C': return 'Cese';
+        default: return 'Error';
+      }
+    },
     getRole(rol_id){
       const item = this.roles.find(element => element.id === rol_id);
       return typeof(item) === 'undefined' ? "": item.name;
