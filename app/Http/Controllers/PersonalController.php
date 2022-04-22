@@ -39,7 +39,7 @@ class PersonalController extends Controller
              'documento_identidades.numero_documento as numero_documento',
              'personas.correo_institucional', 'personas.id', \DB::raw("CONCAT(personas.celular,' / ',personas.telefono) as telefonos"),)
             ->whereNotNull('path')
-            ->orderBy('id', 'ASC');
+            ->orderBy('id', 'ASC');     
 
         $sortby = $request->sortby;
         if ($sortby && !empty($sortby)) {                        
