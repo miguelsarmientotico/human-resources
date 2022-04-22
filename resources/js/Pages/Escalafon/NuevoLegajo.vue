@@ -1,6 +1,17 @@
 <template>
   <admin-layout>
     <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
+          </li>
+          <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
+        </ol>
+      </div>
       <div class="card-body">
         <div>
           <b-card no-body>

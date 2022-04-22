@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
+            <inertia-link :href="route('escalafon.personas.index')">Lista de Personas</inertia-link>
           </li>
           <li class="breadcrumb-item">
             <inertia-link 

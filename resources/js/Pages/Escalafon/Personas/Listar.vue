@@ -1,6 +1,16 @@
 <template>
   <admin-layout>
     <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.personas.index')">Lista de Personas</inertia-link>
+          </li>
+        </ol>
+      </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
           {{ $page.props.successMessage }}</b-alert

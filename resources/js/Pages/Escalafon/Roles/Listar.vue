@@ -1,5 +1,6 @@
 <template>
     <admin-layout>
+        
         <div class="card-header d-flex align-items-center">
             <inertia-link
                 class="btn btn-success ml-auto"

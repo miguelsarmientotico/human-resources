@@ -4,7 +4,7 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.ubigeos.index')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.ubigeos.index')">Lista de ubigeos</inertia-link>
