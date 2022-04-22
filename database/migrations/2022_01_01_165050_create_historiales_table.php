@@ -19,14 +19,14 @@ class CreateHistorialesTable extends Migration
             $table->date('fecha_inicio')->comment('Fecha inicio del historial');
             $table->date('fecha_fin')->comment('Fecha fin del historial');
             $table->unsignedTinyInteger('informacion_rol_id')->nullable()->comment('Rol Informacion Id');
-            //$table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Rol Informacion Id');
+            $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Documento Legajo');
 
             $table->timestamps();
             $table->softDeletes();
             
             $table->foreign('tipo_periodo_id')->references('id')->on('tipo_periodos')->onUpdate('cascade');
             $table->foreign('informacion_rol_id')->nullable()->references('id')->on('informacion_roles')->onUpdate('cascade');
-            //$table->foreign('documento_legajo_id')->nullable()->references('id')->on('documento_legajos')->onUpdate('cascade');
+            $table->foreign('documento_legajo_id')->nullable()->references('id')->on('documento_legajos')->onUpdate('cascade');
         });
     }
 

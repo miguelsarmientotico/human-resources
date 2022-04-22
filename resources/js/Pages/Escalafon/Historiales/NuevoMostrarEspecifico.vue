@@ -16,7 +16,12 @@
               Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
             </inertia-link>
             </li>
-          <li class="breadcrumb-item active">Creando Rol</li>
+          <li class="breadcrumb-item active">
+            <inertia-link 
+            >
+              Creando Rol
+            </inertia-link>
+          </li>
           <li class="breadcrumb-item active">Creando Historial</li>
         </ol>
       </div>
@@ -66,7 +71,7 @@
           <b-card no-body>
             <b-tabs pills card vertical start v-model="tabIndex">
               <b-tab 
-                title="Rol" 
+                title="Puesto Laboral" 
                 disabled
               >
               </b-tab>
@@ -76,17 +81,17 @@
               >
               </b-tab>
               <b-tab 
-                title="Historiales"
+                title="Eventos Laborales"
               >
                 <b-form>
-                  <b-form-group id="input-group-2" label="Tipo de Periodo:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Tipo de Evento:" label-for="input-2">
                     <v-select
                       v-model="institucionForm.tipo_periodo_id"
                       :options="tipo_periodos"
                       label="descripcion"
                       value="id"
                       :reduce="(tipo_periodo) => tipo_periodo.id"
-                      placeholder="Búsqueda por Tipo de Periodo"
+                      placeholder="Búsqueda por Tipo de Evento"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
@@ -123,6 +128,39 @@
                       {{ $page.props.errors.descripcion }}
                     </div>
                   </b-form-group>
+
+                  <b-form-group id="input-group-2" label="Tipo de Documento:" label-for="input-2">
+                    <v-select
+                      v-model="institucionForm.tipo_documento_legajo_id"
+                      :options="tipo_documento_legajos"
+                      label="nombre"
+                      value="id"
+                      :reduce="(tipo_documento_legajo) => tipo_documento_legajo.id"
+                      placeholder="Búsqueda por Tipo de Documento"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="$page.props.errors.descripcion" class="text-danger">
+                      {{ $page.props.errors.descripcion }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Documento:" label-for="input-2">
+                    <div>
+                      <b-form-file
+                        v-model="institucionForm.file"
+                        :state="Boolean(institucionForm.file)"
+                        placeholder="Choose a file or drop it here..."
+                        drop-placeholder="Drop file here..."
+                      ></b-form-file>
+                      <div class="mt-3">Selected file: {{ institucionForm.file ? institucionForm.file.name : '' }}</div>
+                    </div>
+                    <div v-if="$page.props.errors.descripcion" class="text-danger">
+                      {{ $page.props.errors.descripcion }}
+                    </div>
+                  </b-form-group>
                   <div class="my-3">
                   </div>
                   <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
@@ -139,11 +177,6 @@
                   </b-button>
                 </b-form>
               </b-tab>
-              <b-tab 
-                title="Reconocimientos"
-                disabled
-              >
-              </b-tab>
             </b-tabs>
           </b-card>
         </div>
@@ -158,7 +191,7 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 export default {
   name: "escalafon.historiales.show",
-  props: ["tipo_periodos", "informacion_role","historiale","persona"],
+  props: ["tipo_periodos","tipo_documento_legajos","informacion_role","historiale","persona"],
   components: {
     AdminLayout,
     TableCargoLaboral,
