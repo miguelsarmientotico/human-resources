@@ -73,7 +73,7 @@ Route::get('/acceso-admin', function () {
 })->name('admin.login');
 
 Route::name('admin.')->prefix('admin')->group(function () {
-  Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+  Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
   /*Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios');
   Route::get('/usuarios/nuevo', [UsuariosController::class, 'create'])->name('udmionsuarios.nuevo');
   Route::get('/usuarios/modificar', [UsuariosController::class, 'create'])->name('usuarios.show');

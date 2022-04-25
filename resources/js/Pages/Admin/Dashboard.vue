@@ -1,7 +1,93 @@
 <template>
   <admin-layout>
-    <h1 style="text-align: center; margin-top: 2.5rem; color:#64001D;"> Bienvenido! </h1>
+    <!--<h1 style="text-align: center; margin-top: 2.5rem; color:#64001D;"> Bienvenido! </h1>-->
     <!--Charts-->
+    <div class="row">
+        <div class="col-xl-4">
+          <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Personas por Sexo
+                </h6>
+              </b-col>
+            </b-row>
+            <HorizontalBar
+              :height="350"
+              ref="barChart"
+              :chart-data="blackBarChart.chartData"
+            >
+            </HorizontalBar>
+          </b-card>
+        </div>
+        <div class="col-xl-4">
+          <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Personas por Estado Civil
+                </h6>
+              </b-col>
+            </b-row>
+
+            <BarChart :height="350" ref="barChart" :chart-data="redBarChart.chartData">
+            </BarChart>
+          </b-card>
+        </div>
+        <div class="col-xl-4">
+          <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Trabajadores por Categoria
+                </h6>
+              </b-col>
+            </b-row>
+            <Doughnut :height="350" ref="barChart" :chart-data="blueBarChart.chartData">
+            </Doughnut>
+          </b-card>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xl-12">
+          <b-card type="default" header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Trabajadores por Dependencia
+                </h6>
+              </b-col>
+            </b-row>
+            <LineChart
+              :height="350"
+              ref="bigChart"
+              :chart-data="bigLineChart.chartData"
+              :extra-options="bigLineChart.extraOptions"
+            >
+            </LineChart>
+          </b-card>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xl-12">
+          <b-card type="default" header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Personas por edad
+                </h6>
+              </b-col>
+            </b-row>
+            <LineChart
+              :height="350"
+              ref="bigChart"
+              :chart-data="bigLineChartS.chartData"
+              :extra-options="bigLineChartS.extraOptions"
+            >
+            </LineChart>
+          </b-card>
+        </div>
+      </div>
   </admin-layout>
 </template>
 
@@ -17,21 +103,16 @@ import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "admin.dashboard",
   props: [
-    "modalidades_activas",
-    "inscritos_escuela_dataset",
-    "inscritos_escuela_labels",
-    "atenciones_estado_dataset",
-    "atenciones_estado_labels",
-    "inscritos_estado_dataset",
-    "inscritos_estado_labels",
-    "inscritos_tipo_colegio_dataset",
-    "inscritos_tipo_colegio_labels",
-    "inscripciones_submodalidades_dataset",
-    "inscripciones_submodalidades_labels",
-    "inscripciones_area_dataset",
-    "inscripciones_area_labels",
-    "inscritos_suficiencia_labels",
-    "inscritos_suficiencia_dataset"
+    "personas_sexo_dataset",
+    "personas_sexo_labels",
+    "personas_estado_civil_dataset",
+    "personas_estado_civil_labels",
+    "personas_dependencias_dataset",
+    "personas_dependencias_labels",
+    "personas_categoria_dataset",
+    "personas_categoria_labels",
+    "personas_categoria_edad_dataset",
+    "personas_categoria_edad_labels"
   ],
   components: {
     AdminLayout,
@@ -160,10 +241,10 @@ export default {
         datasets: [
           {
             label: "Cantidad",
-            data: this.inscritos_escuela_dataset,
+            data: this.personas_dependencias_dataset,
           },
         ],
-        labels: this.inscritos_escuela_labels,
+        labels: this.personas_dependencias_labels,
       };
 
       this.bigLineChart.chartData = chartData;
@@ -173,25 +254,23 @@ export default {
         datasets: [
           {
             label: "Cantidad",
-            data: this.inscritos_suficiencia_dataset,
+            data: this.personas_categoria_edad_dataset,
           },
         ],
-        labels: this.inscritos_suficiencia_labels,
+        labels: this.personas_categoria_edad_labels,
       };
 
       this.bigLineChartS.chartData = chartData;
-      // console.log(this.inscritos_suficiencia_labels);
-      // console.log(this.inscritos_suficiencia_dataset);
     },
     initredBarChart() {
       let chartData = {
         datasets: [
           {
             label: "Cantidad",
-            data: this.atenciones_estado_dataset,
+            data: this.personas_estado_civil_dataset,
           },
         ],
-        labels: this.atenciones_estado_labels,
+        labels: this.personas_estado_civil_labels,
       };
       this.redBarChart.chartData = chartData;
     },
@@ -200,10 +279,10 @@ export default {
         datasets: [
           {
             label: "Cantidad",
-            data: this.inscritos_tipo_colegio_dataset,
+            data: this.personas_categoria_dataset,
           },
         ],
-        labels: this.inscritos_tipo_colegio_labels,
+        labels: this.personas_categoria_labels,
       };
       this.blueBarChart.chartData = chartData;
     },
@@ -224,10 +303,10 @@ export default {
         datasets: [
           {
             label: "Cantidad",
-            data: this.inscripciones_area_dataset,
+            data: this.personas_sexo_dataset,
           },
         ],
-        labels: this.inscripciones_area_labels,
+        labels: this.personas_sexo_labels,
       };
       this.blackBarChart.chartData = chartData;
     },
@@ -239,7 +318,7 @@ export default {
             data: this.inscritos_estado_dataset,
           },
         ],
-        labels: this.inscritos_estado_labels,
+        labels:this.inscritos_estado_labels,
       };
       this.blackBarChart2.chartData = chartData;
     },
