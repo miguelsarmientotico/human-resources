@@ -339,7 +339,7 @@ export default {
               path: route("escalafon.reportes"),
             },
           ],
-          icon: "uil-phone-alt",
+          icon: "uil-file-check-alt",
 
         },
         
