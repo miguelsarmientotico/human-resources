@@ -5,7 +5,7 @@
       <b-form-select
         v-model="modalidad.categoria"
         :options="categoria"
-        @change="modalidad.proceso_id = null"
+        @change="onChange($event)"
       >
         <!-- This slot appears above the options from 'options' prop -->
         <template #first>
@@ -14,44 +14,12 @@
           >
         </template>
       </b-form-select>
-      <!-- <b-form-select v-model="modalidad" :disabled="!modalidad.proceso_id"> -->
-        <!-- <div v-if="modalidad.categoria == 2">
-          <b-form-select
-            v-model="filter2.sexo"
-            :options="sexo"
-          >
-          
-            <template #first>
-              <b-form-select-option :value="null" disabled
-                >-- Selecciona sexo --</b-form-select-option
-              >
-            </template>
-          </b-form-select>
-        </div> -->
-      
-      
 <br>
     <b-container fluid>
     <!-- User Interface controls -->
     <b-row>
-         <!-- <b-col lg="6" class="my-1">
-        <b-form-group
-              label="Seleccione Sexo"
-              label-for="initial-sort-select"
-              label-cols-sm="3"
-              label-align-sm="right"
-              label-size="sm"
-              class="mb-0"
-            >
-              <b-form-select
-                id="initial-sort-select"
-                v-model="filter2.sexo"
-                :options="sexo"
-                size="sm"
-              ></b-form-select>
-            </b-form-group>
-      </b-col> -->
-         <b-col lg="6" class="my-1">
+     
+      <b-col lg="6" class="my-1" v-if="modalidad.categoria == 1">
         <b-form-group
               label="Estado Civil"
               label-for="initial-sort-select"
@@ -68,7 +36,7 @@
               ></b-form-select>
             </b-form-group>
       </b-col>
-      <b-col lg="6" class="my-1">
+      <b-col lg="6" class="my-1" v-if="modalidad.categoria == 1">
         <b-form-group
               label="Grupo Sanguineo"
               label-for="initial-sort-select"
@@ -85,7 +53,55 @@
               ></b-form-select>
             </b-form-group>
       </b-col>
-      <b-col lg="6" class="my-1">
+  
+      <b-col sm="5" md="6" class="my-1" v-if="modalidad.categoria == 1">
+            <b-form-group   v-model="sortDirection"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm" 
+              class="mb-0"
+              label="Sexo"
+              v-slot="{ ariaDescribedby }">
+              <b-form-radio-group
+                v-model="filter2.sexo"
+                :options="sexo"
+                :aria-describedby="ariaDescribedby"
+                name="plain-inline"
+                plain
+              ></b-form-radio-group>
+            </b-form-group>
+      
+        </b-col>
+    
+   
+    
+     
+    </b-row>
+    <b-row>
+         <b-col lg="6" class="my-1">
+        <b-form-group
+          label="Filtrar"
+          label-for="filter-input"
+          label-cols-sm="3"
+          label-align-sm="right"
+          label-size="sm"
+          class="mb-0"
+        >
+          <b-input-group size="sm">
+            <b-form-input
+              id="filter-input"
+              v-model="filter"
+              type="search"
+              placeholder="Tipo de Busqueda"
+            ></b-form-input>
+
+            <b-input-group-append>
+              <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
+            </b-input-group-append>
+          </b-input-group>
+        </b-form-group>
+      </b-col>
+    <b-col lg="6" class="my-1">
         <b-form-group
           label="Clasificar"
           label-for="sort-by-select"
@@ -121,65 +137,23 @@
           </b-input-group>
         </b-form-group>
       </b-col>
-   <b-col sm="5" md="6" class="my-1">
-        <b-form-group   v-model="sortDirection"
-          label-cols-sm="3"
-          label-align-sm="right"
-          label-size="sm" 
-          class="mb-0"
-          label="Sexo"
-           v-slot="{ ariaDescribedby }">
-          <b-form-radio-group
-            v-model="filter2.sexo"
-            :options="sexo"
-            :aria-describedby="ariaDescribedby"
-            name="plain-inline"
-            plain
-          ></b-form-radio-group>
-        </b-form-group>
-        <!-- <b-form-group
-          v-model="sortDirection"
-          label="Filter On"
-          label-cols-sm="3"
-          label-align-sm="right"
-          label-size="sm"
-          class="mb-0"
-          v-slot="{ ariaDescribedby }"
-        >
-          <b-form-checkbox-group
-            v-model="filterOn"
-            :aria-describedby="ariaDescribedby"
-            class="mt-1"
-          >
-            <b-form-checkbox value="name">Name</b-form-checkbox>
-            <b-form-checkbox value="age">Age</b-form-checkbox>
-            <b-form-checkbox value="isActive">Active</b-form-checkbox>
-          </b-form-checkbox-group>
-        </b-form-group> -->
-      </b-col>
-   
-
-      <b-col lg="6" class="my-1">
+    <b-col sm="5" md="6" class="my-1">
         <b-form-group
-          label="Filtrar"
-          label-for="filter-input"
-          label-cols-sm="3"
+          label="Per page"
+          label-for="per-page-select"
+          label-cols-sm="6"
+          label-cols-md="4"
+          label-cols-lg="3"
           label-align-sm="right"
           label-size="sm"
           class="mb-0"
         >
-          <b-input-group size="sm">
-            <b-form-input
-              id="filter-input"
-              v-model="filter"
-              type="search"
-              placeholder="Tipo de Busqueda"
-            ></b-form-input>
-
-            <b-input-group-append>
-              <b-button :disabled="!filter" @click="filter = ''">Clear</b-button>
-            </b-input-group-append>
-          </b-input-group>
+          <b-form-select
+            id="per-page-select"
+            v-model="perPage"
+            :options="pageOptions"
+            size="sm"
+          ></b-form-select>
         </b-form-group>
       </b-col>
 
@@ -201,27 +175,7 @@
         </b-form-group>
       </b-col>
 
-      <b-col sm="5" md="6" class="my-1">
-        <b-form-group
-          label="Per page"
-          label-for="per-page-select"
-          label-cols-sm="6"
-          label-cols-md="4"
-          label-cols-lg="3"
-          label-align-sm="right"
-          label-size="sm"
-          class="mb-0"
-        >
-          <b-form-select
-            id="per-page-select"
-            v-model="perPage"
-            :options="pageOptions"
-            size="sm"
-          ></b-form-select>
-        </b-form-group>
-      </b-col>
-    
-     
+  
     </b-row>
   
 
@@ -232,7 +186,7 @@
      <b-card border-variant="light" header="Reportes Rápidas" class="text-center">
         <b-row>
           <b-col lg="3" class="my-1">
-          <b-tr v-if="modalidad.categoria == 2">
+          <b-tr v-if="modalidad.categoria == 1">
             <b-td class="text-left" >Reporte Varones</b-td>
             <b-td class="text-center"
               ><b-button variant="outline-success" @click="getReporteVarones"
@@ -242,7 +196,7 @@
           </b-tr>
           </b-col>
            <b-col lg="3" class="my-1">
-            <b-tr v-if="modalidad.categoria == 2">
+            <b-tr v-if="modalidad.categoria == 1">
             <b-td class="text-left">Reporte  Mujeres </b-td>
             <b-td class="text-center"
               ><b-button variant="outline-success" @click="getReporteMujeres"
@@ -252,7 +206,7 @@
           </b-tr>
           </b-col>
            <b-col lg="3" class="my-1">
-           <b-tr v-if="modalidad.categoria == 2">
+           <b-tr v-if="modalidad.categoria == 1">
             <b-td class="text-left">Reporte  Solteras</b-td>
             <b-td class="text-center"
               ><b-button variant="outline-success" @click="getReporteSolteros"
@@ -262,7 +216,7 @@
           </b-tr>
           </b-col>
           <b-col lg="3" class="my-1">
-            <b-tr v-if="modalidad.categoria == 2">
+            <b-tr v-if="modalidad.categoria == 1">
             <b-td class="text-left">Reporte  Casadas</b-td>
             <b-td class="text-center"
               ><b-button variant="outline-success" @click="getReporteCasados"
@@ -272,22 +226,22 @@
           </b-tr>
           </b-col>
         </b-row>
-
       </b-card>
 
      
     </b-card-group>
-       <b-row>
-    <b-col  lg="6" class="my-1">
-          <b-button class="btn-warning" v-if="modalidad.categoria == 2" @click="exportReporte">Descargar Excel</b-button>
+    <b-row>
+      <b-col  lg="6" class="my-1">
+          <b-button class="btn-warning" v-if="modalidad.categoria == 1" @click="exportReporte">Descargar Excel</b-button>
       </b-col>   
       <b-col  lg="6" class="my-1">
-           <b-button  v-if="modalidad.categoria == 2" class="btn-success" @click="filterTable()">Generar reporte</b-button>
+           <b-button  v-if="modalidad.categoria == 1" class="btn-success" @click="filterTable()">Generar reporte</b-button>
       </b-col>
     </b-row>
+    <p>Cantidad de registros : {{this.totalRows}} </p>
     <b-table
       :items="items"
-      :fields="fields"
+      :fields="fieldsTotal[modalidad.categoria]"
       :current-page="currentPage"
       :per-page="perPage"
       :filter="filter"
@@ -334,6 +288,7 @@
     <!-- Info modal -->
     <b-modal :id="infoModal.id" :title="infoModal.title" ok-only @hide="resetInfoModal">
       <pre>{{ infoModal.content }}</pre>
+       <pre> prueba</pre>
     </b-modal>
   </b-container>
 
@@ -509,6 +464,9 @@ export default {
           // { isActive: true, age: 38, name: { first: 'John', last: 'Carney' } },
           // { isActive: false, age: 29, name: { first: 'Dick', last: 'Dunlap' } }
         ],
+          fields0: [
+
+        ],
         fields: [
           // { key: 'name', label: 'Person full name', sortable: true, sortDirection: 'desc' },
           { key: 'nombres', label: 'Nombre', sortable: true, sortDirection: 'desc' },
@@ -518,14 +476,25 @@ export default {
           { key: 'sexo', label: 'Sexo', sortable: true, sortDirection: 'desc' },
           { key: 'fecha_nacimiento', label: 'Fecha Nacimiento', sortable: true, sortDirection: 'desc' },
           { key: 'correo_institucional', label: 'Correo Institucional', sortable: true, sortDirection: 'desc' },
-          { key: 'telefono', label: 'Telefono', sortable: true, sortDirection: 'desc' },
-          { key: 'celular', label: 'Celular', sortable: true, sortDirection: 'desc' },
+          // { key: 'telefono', label: 'Telefono', sortable: true, sortDirection: 'desc' },
+          // { key: 'celular', label: 'Celular', sortable: true, sortDirection: 'desc' },
           { key: 'estado_civil', label: 'Estado Civil', sortable: true, sortDirection: 'desc' },
           { key: 'grupo_sanguineo', label: 'Grupo Sanguineo', sortable: true, sortDirection: 'desc' },
           // { key: 'age', label: 'Person age', sortable: true, class: 'text-center' },
           // { key: 'isActive', label: 'Is Active'},
           { key: 'actions', label: 'Actions' }
         ],
+          fields2: [
+          // { key: 'name', label: 'Person full name', sortable: true, sortDirection: 'desc' },
+          { key: 'nombres', label: 'General1', sortable: true, sortDirection: 'desc' },
+          { key: 'apellido_paterno', label: 'General2', sortable: true, sortDirection: 'desc' },
+          { key: 'apellido_materno', label: 'General3', sortable: true, sortDirection: 'desc' },
+          { key: 'nacionalidad', label: 'General4', sortable: true, sortDirection: 'desc' },
+          // { key: 'age', label: 'Person age', sortable: true, class: 'text-center' },
+          // { key: 'isActive', label: 'Is Active'},
+          { key: 'actions', label: 'Actions' }
+        ],
+        fieldsTotal :[],
         totalRows: 1,
         currentPage: 1,
         perPage: 5,
@@ -540,17 +509,19 @@ export default {
           title: '',
           content: ''
         },
-      selected: 'N',
+      selected: 'NA',
       sexo: [
-        { text: "Ninguno",value: 'N'  },
-        { text: "Varón",value: 'M'  },
-        { text: "Mujer",value: 'F'  },
+        { text: "N.A",value: 'NA'  },
+        { text: "Varón",value: 'Masculino'  },
+        { text: "Mujer",value: 'Femenino'  },
       ],
       estado_civil:[
+        { value: 'NA', text: "N.A" },
         { value: 'S', text: "Soltero" },
         { value: 'C', text: "Casado" },
       ],
       grupo_sanguineo:[
+        { value: 'NA', text: "N.A" },
         { value: 'B', text: "B" },
         { value: 'B%2B', text: "B+" },
         { value: 'O', text: "O" },
@@ -562,22 +533,16 @@ export default {
 
       ],
       categoria: [
-        { value: 1, text: "Reporte Generales" },
-        { value: 2, text: "Reporte Persona" },
-        { value: 3, text: "Reporte Grado" },
-        { value: 4, text: "Reporte Dependencia" },
-        { value: 5, text: "Reporte Gerencial" }
-        // 'Persona',
-        // 'Categoria',
-        // 'Roles',
-        // 'Dependencia',
-        // 'Tipo Familiar',
-        // 'Tipo de Institución',
+        { value: 0, text: "Reporte Generales" },
+        { value: 1, text: "Reporte Persona" },
+        { value: 2, text: "Reporte Grado" },
+        { value: 3, text: "Reporte Dependencia" },
+        { value: 4, text: "Reporte Gerencial" }
       ],
       filter2: {
-        sexo: "N",
-        estado_civil:"",
-        grupo_sanguineo:""
+        sexo: "NA",
+        estado_civil:"NA",
+        grupo_sanguineo:"NA"
       },
       modalidad: {
         categoria: null,
@@ -609,8 +574,14 @@ export default {
   mounted() {
       // Set the initial number of items
       this.totalRows = this.items.length
+       console.log("categoria :", this.modalidad.proceso_id);
   },
   created() {
+    this.fieldsTotal = [this.fields0,this.fields,this.fields2],
+    console.log("mm " ,this.fieldsTotal);
+    // this.fieldsTotal.push(this.fields);
+    // this.fieldsTotal.push(this.fields2);
+    // console.log("aaaa ",this.fieldsTotal);
     // var today = new Date();
     // today.setHours(today.getHours() - 5);
     // var dateString = today.toISOString().split("T")[0];
@@ -637,7 +608,7 @@ export default {
           `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-general-persona${params}`
         );
         this.items = response.data;
-        console.log("asdadas",this.listPersonas);
+        this.totalRows = this.items.length
       } catch (error) {
         console.log(error);
       }
@@ -647,25 +618,17 @@ export default {
         this.infoModal.content = JSON.stringify(item, null, 2)
         this.$root.$emit('bv::show::modal', this.infoModal.id, button)
       },
-         resetInfoModal() {
+      resetInfoModal() {
         this.infoModal.title = ''
         this.infoModal.content = ''
       },
-        onFiltered(filteredItems) {
+      onFiltered(filteredItems) {
         // Trigger pagination to update the number of buttons/pages due to filtering
         this.totalRows = filteredItems.length
         this.currentPage = 1
       },
-    buscarModalidades() {
-      this.modalidad.id = null;
-      axios
-        .get(`api/proceso_fases/${this.modalidad.year}/${this.modalidad.proceso_id}`)
-        .then((response) => {
-          this.modalidades = response.data;
-        })
-        .catch((error) => {
-          console.log(error);
-        });
+    selectCategoria(){
+      console.log("categoria :", modalidad.proceso_id);
     },
     getFields() {
       var myfields = {};
@@ -745,6 +708,12 @@ export default {
         .catch((error) => {
           console.log(error);
         });
+    },
+    onChange:function(event){
+        this.totalRows = 0;
+        this.items = 0;
+        console.log("ii",event);
+     
     },
     show_mensaje_good(mensaje) {
       const h = this.$createElement;
