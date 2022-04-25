@@ -45,7 +45,7 @@ class ReporteController extends Controller
         
         //Cantidad de personas por sexo
         $personas_sexo=\DB::table('personas')
-        ->select(\DB::raw("(CASE WHEN sexo = 'M' THEN 'Masculino' WHEN sexo = 'F' THEN 'Femenino' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
+        ->select(\DB::raw("(CASE WHEN sexo = 'Masculino' THEN 'Masculino' WHEN sexo = 'Femenino' THEN 'Femenino' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
         ->groupBy('sexo')
         ->get();
 
