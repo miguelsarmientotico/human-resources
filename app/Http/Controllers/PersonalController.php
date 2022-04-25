@@ -35,9 +35,12 @@ class PersonalController extends Controller
                 $join->on('documento_identidades.persona_id', 'personas.id')
                 ->where('documento_identidades.es_principal', true);
             })
-            ->select(\DB::raw("CONCAT(personas.apellido_paterno, ' ', personas.apellido_materno,'/ ',personas.nombres) as nombre"),
+            // ->select(\DB::raw("CONCAT(personas.apellido_paterno, ' ', personas.apellido_materno,'/ ',personas.nombres) as nombre"),
+            //  'documento_identidades.numero_documento as numero_documento',
+            //  'personas.correo_institucional', 'personas.id', \DB::raw("CONCAT(personas.celular,' / ',personas.telefono) as telefonos"),)
+             ->select(\DB::raw("CONCAT(personas.apellido_paterno, ' ', personas.apellido_materno,'/ ',personas.nombres) as nombre"),
              'documento_identidades.numero_documento as numero_documento',
-             'personas.correo_institucional', 'personas.id', \DB::raw("CONCAT(personas.celular,' / ',personas.telefono) as telefonos"),)
+             'personas.correo_institucional', 'personas.id',)
             ->whereNotNull('path')
             ->orderBy('id', 'ASC');     
 
@@ -147,8 +150,8 @@ class PersonalController extends Controller
             $persona->fecha_nacimiento = $request->fecha_nacimiento;
             $persona->correo_institucional = $request->correo_institucional;
             $persona->correo_principal = $request->correo_principal;
-            $persona->telefono = $request->telefono;
-            $persona->celular = $request->celular;
+            // $persona->telefono = $request->telefono;
+            // $persona->celular = $request->celular;
             $persona->estado_civil = $request->estado_civil;
             $persona->grupo_sanguineo = $request->grupo_sanguineo;
             $year = now()->year;
@@ -183,8 +186,8 @@ class PersonalController extends Controller
             $personal->fecha_nacimiento = $request->fecha_nacimiento;
             $personal->correo_institucional = $request->correo_institucional;
             $personal->correo_principal = $request->correo_principal;
-            $personal->telefono = $request->telefono;
-            $personal->celular = $request->celular;
+            // $personal->telefono = $request->telefono;
+            // $personal->celular = $request->celular;
             $personal->estado_civil = $request->estado_civil;
             $personal->grupo_sanguineo = $request->grupo_sanguineo;
             $personal->update();
@@ -603,15 +606,24 @@ class PersonalController extends Controller
     }
 
     public function registrarVacunas(Request $request){
-        $registro_vacuna = new InfoVacuna;
-        $registro_vacuna->tipo_vacuna_id = $request->tipo_vacuna_id;
-        $registro_vacuna->persona_id = $request->persona_id;
-        $registro_vacuna->fecha_vacuna = $request->fecha_vacuna;
-        $registro_vacuna->numero_dosis = $request->numero_dosis;
-        $registro_vacuna->fabricante_lote = $request->fabricante_lote;
-        $registro_vacuna->lugar_direccion = $request->lugar_direccion;
-        if($registro_vacuna->save()){
+        try{
+            \DB::beginTransaction();
+            $registro_vacuna = new InfoVacuna;
+            $registro_vacuna->tipo_vacuna_id = $request->tipo_vacuna_id;
+            $registro_vacuna->persona_id = $request->persona_id;
+            $registro_vacuna->fecha_vacuna = $request->fecha_vacuna;
+            $registro_vacuna->numero_dosis = $request->numero_dosis;
+            $registro_vacuna->fabricante_lote = $request->fabricante_lote;
+            $registro_vacuna->lugar_direccion = $request->lugar_direccion;
             $registro_vacuna->save();
+            \DB::commit();
+            $msg = "Registro de vacunación exitosa!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarVacuna, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar la vacuna.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
 
@@ -1174,4 +1186,3 @@ class PersonalController extends Controller
         }
     }
 }
-

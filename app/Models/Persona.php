@@ -21,8 +21,6 @@ class Persona extends Model
         'sexo',
         'correo_institucional',
         'correo_principal',
-        'telefono',    
-        'celular',
         'estado_civil',    
         'grupo_sanguineo',
         'fecha_nacimiento',
