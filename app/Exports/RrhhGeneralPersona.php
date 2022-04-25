@@ -42,10 +42,19 @@ class RrhhGeneralPersona implements WithStyles ,FromCollection, WithHeadings
         \Log::info($this->tipo_grupo_sanguineo);
         
         $query=\DB::table('personas')
-        ->select("nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","telefono","celular","estado_civil","grupo_sanguineo")
-        ->where('personas.sexo','=',$this->tipo_sexo)
-        ->where('personas.estado_civil',$this->tipo_estado_civil)
-        ->where('personas.grupo_sanguineo',$this->tipo_grupo_sanguineo)
+        ->select("nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","estado_civil","grupo_sanguineo")
+        // ->where('personas.sexo','=',$this->tipo_sexo)
+        ->when($this->tipo_sexo != 'NA', function ($q)  {
+            return $q->where('personas.sexo', '=' ,$this->tipo_sexo);
+        })
+        ->when($this->tipo_estado_civil != 'NA', function ($q)  {
+            return $q->where('personas.estado_civil', '=' ,$this->tipo_estado_civil);
+        })
+        ->when($this->tipo_grupo_sanguineo!= 'NA', function ($q)  {
+            return $q->where('personas.grupo_sanguineo', '=' ,$this->tipo_grupo_sanguineo);
+        })
+        // ->where('personas.estado_civil',$this->tipo_estado_civil)
+        // ->where('personas.grupo_sanguineo',$this->tipo_grupo_sanguineo)
         ->get();  
         return $query;
 
@@ -64,8 +73,6 @@ class RrhhGeneralPersona implements WithStyles ,FromCollection, WithHeadings
                 "Fecha Nacimiento",
                 "Correo Instituacional",
                 "Correo Principal",
-                "Correo Telefono",
-                "Celular",
                 "Estado Civil",
                 "Grupo Sanguineo"
             ]

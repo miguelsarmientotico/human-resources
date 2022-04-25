@@ -124,10 +124,19 @@ class ReporteControllerGeneral extends Controller
       
         \Log::info($request);
         $query=\DB::table('personas')
-        ->select("nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","telefono","celular","estado_civil","grupo_sanguineo")
-        ->where('personas.sexo','=',$request->tipo_sexo)
-        ->where('personas.estado_civil',$request->tipo_estado_civil)
-        ->where('personas.grupo_sanguineo',$request->tipo_grupo_sanguineo)
+        ->select("nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","estado_civil","grupo_sanguineo")
+        // ->where('personas.sexo','=',$request->tipo_sexo)
+        ->when($request->tipo_sexo != 'NA', function ($q) use ($request) {
+            return $q->where('personas.sexo', '=' ,$request->tipo_sexo);
+        })
+        ->when($request->tipo_estado_civil != 'NA', function ($q) use ($request) {
+            return $q->where('personas.estado_civil', '=' ,$request->tipo_estado_civil);
+        })
+        ->when($request->tipo_grupo_sanguineo != 'NA', function ($q) use ($request) {
+            return $q->where('personas.grupo_sanguineo', '=' ,$request->tipo_grupo_sanguineo);
+        })
+        // ->where('personas.estado_civil',$request->tipo_estado_civil)
+        // ->where('personas.grupo_sanguineo',$request->tipo_grupo_sanguineo)
         ->get();
         \Log::info($query);  
         if ($query){
