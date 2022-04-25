@@ -202,12 +202,12 @@ export default {
           class: "text-center",
           sortable: true,
         },
-        {
-          key: "telefonos",
-          label: "Celular/Teléfono",
-          class: "text-center",
-          sortable: true,
-        },
+        // {
+        //   key: "telefonos",
+        //   label: "Celular/Teléfono",
+        //   class: "text-center",
+        //   sortable: true,
+        // },
         // { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],

@@ -119,6 +119,16 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
+              <b-tab title="Datos Medicos" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-datos-medicos>
+                      </tabs-datos-medicos>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
             </b-tabs>
           </b-card>
           <!-- NO BORRAR DATOS DE BUSQUEDA POR DOCUMENTO DNI -->
@@ -204,6 +214,7 @@ import TabsFamiliares from "@/Layouts/TabsFamiliares";
 import TabsDatosPersonales from "@/Layouts/TabsDatosPersonales";
 import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 import TabsVacunaciones from "@/Layouts/TabsVacunaciones";
+import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 
 
 export default {
@@ -220,6 +231,7 @@ export default {
     TabsDatosPersonales,
     TabsUbicaciones,
     TabsVacunaciones,
+    TabsDatosMedicos,
   },
   data() {
     return {

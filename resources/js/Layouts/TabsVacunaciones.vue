@@ -162,10 +162,12 @@ export default {
         }
       ],
       optionVacuna: [
-          { value: 'COVID-19', text: 'COVID-19' },
+          { value: 1, text: 'COVID-19' },
       ],
       vacunaForm: {
+        persona_id: 1,
         tipo_vacuna_id: null,
+        numero_dosis: "1",
         fecha_vacuna: null,
         fabricante_lote: null,
         lugar_direccion: null,        
@@ -186,7 +188,36 @@ export default {
     },
     deleteVacuna(counter){
       this.applicants.splice(counter,1);
-    }
+    },
+    limpiar(){  
+    },
+    registrar(){
+      axios
+        .post(("escalafon/registrar-vacunas"), this.vacunaForm)
+        .then(response => {
+          if(response.data.status){
+            console.log("Se registro la vacuna correctamente");
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          console.log("Error:" + error);
+        })
+    },    
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
+    },
   },
 };
 </script>

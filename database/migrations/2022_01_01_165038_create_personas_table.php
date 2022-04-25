@@ -23,8 +23,6 @@ class CreatePersonasTable extends Migration
             $table->date('fecha_nacimiento')->comment("Fecha de nacimiento");
             $table->string('correo_institucional', 50)->nullable()->comment("Correo institucional de la persona");
             $table->string('correo_principal', 50)->comment("Correo principal de la persona");
-            $table->string('telefono', 50)->comment("Telefono de la persona");
-            $table->string('celular', 50)->comment("Celular de la persona");
             $table->enum('estado_civil', ['S', 'C', 'V', 'D'])->nullable()->comment("Estado civil de la persona: Soltero, Casado, Viudo, Divorciado");
             $table->char('grupo_sanguineo', 4)->nullable()->comment("Grupo sanguineo de la persona");
             $table->string('path', 255)->nullable()->comment('ruta de almacenamiento de archivos');
