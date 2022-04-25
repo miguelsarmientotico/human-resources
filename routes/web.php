@@ -42,6 +42,7 @@ use App\Http\Controllers\TipoInstitucionController;
 use App\Http\Controllers\TipoLicenciaController;
 use App\Http\Controllers\TipoPeriodoController;
 use App\Http\Controllers\TipoReconocimientoController;
+use App\Http\Controllers\UbicacionController;
 use App\Http\Controllers\UbigeoController;
 use App\Http\Controllers\DependenciaController;
 use App\Http\Controllers\PersonalController;
@@ -214,6 +215,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
   Route::resource('ubigeos', UbigeoController::class);
+
+  Route::post('/ubicaciones/{ubicacione}/restaurar', [UbicaionController::class, 'restore'])->name('ubicaciones.restore');
+  Route::resource('ubicaciones', UbicacionController::class);
 
   Route::post('/tipo_reconocimientos/{tipo_reconocimiento}/restaurar', [TipoReconocimientoController::class, 'restore'])->name('tipo_reconocimientos.restore');
   Route::resource('tipo_reconocimientos', TipoReconocimientoController::class);
