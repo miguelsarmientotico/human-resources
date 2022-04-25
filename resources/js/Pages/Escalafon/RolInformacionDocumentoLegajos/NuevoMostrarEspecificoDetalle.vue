@@ -61,6 +61,9 @@
       <div class="card-body">
         <div>
           <b-card no-body>
+            <div class="d-flex justify-content-center">
+              {{rolTitulo(formRolInformacion.rol_id)}}
+            </div>
             <b-tabs pills card vertical start v-model="tabIndex">
               <b-tab 
                 title="Puesto Laboral" 
@@ -118,7 +121,7 @@
                       id="input-2" v-model="formInformacionRol.codigo"
                       placeholder="Codigo del Trabajador"
                       autocomplete="off"
-                      :readonly="accion == 'Mostrar'"
+                      :readonly="accionInfo == 'Mostrar'"
                       :formatter="formatter12"
                     ></b-form-input>
                     <div v-if="errors.codigo.value" class="text-danger">
@@ -126,12 +129,15 @@
                     </div>
                   </b-form-group>
                   <b-form-group 
-                    v-if="accionInfo==='Mostrar'"
-                    id="input-group-2" label="Estado:" label-for="input-2">
+                    v-if="accionInfo==='Mostrar'|| accionInfo==='Editar'"
+                    id="input-group-2" 
+                    label="Estado:" 
+                    label-for="input-2"
+                  >
                     <b-form-select 
                       id="input-9" 
                       v-model="formInformacionRol.estado"
-                      :disabled="accion == 'Mostrar'"
+                      :disabled="accionInfo == 'Mostrar'"
                     >
                       <option
                         v-for="estado in estados"
@@ -149,7 +155,7 @@
                       placeholder="Duracion Semanal de Actividades"
                       autocomplete="off"
                       type="number"
-                      :readonly="accion == 'Mostrar'"
+                      :readonly="accionInfo == 'Mostrar'"
                       :formatter="formatter2"
                     ></b-form-input>
                     <div v-if="errors.horas.value" class="text-danger">
@@ -157,6 +163,23 @@
                     </div>
                   </b-form-group>
 
+                  <b-form-group id="input-group-2" label="Seleccionar Ubicacion:" label-for="input-2">
+                    <v-select
+                      :options="ubicaciones"
+                      label="nombre"
+                      value="id"
+                      :reduce="(ubicacione) => ubicacione.id"
+                      placeholder="Búsqueda Ubicacion"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
                   <b-form-group id="input-group-2" label="Seleccionar Cargo:" label-for="input-2">
                     <v-select
                       v-model="formInformacionRol.cargo_laboral_id"
@@ -165,7 +188,7 @@
                       value="id"
                       :reduce="(cargo_laboral) => cargo_laboral.id"
                       placeholder="Búsqueda por Cargo Laboral"
-                      :disabled="accion == 'Mostrar'"
+                      :disabled="accionInfo == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
                       style="border-radius:8px;"
@@ -184,7 +207,7 @@
                       value="id"
                       :reduce="(tipo_categoria) => tipo_categoria.id"
                       placeholder="Búsqueda por Tipo de Categoria"
-                      :disabled="accion == 'Mostrar'"
+                      :disabled="accionInfo == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
                       style="border-radius:8px;"
@@ -198,10 +221,11 @@
                   <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
                     <b-form-input
                       id="input-2"
+                      v-model="formInformacionRol.fecha_inicio"
                       placeholder="Nombre"
                       autocomplete="off"
                       type="date"
-                      :readonly="accion == 'Mostrar'"
+                      :readonly="accionInfo == 'Mostrar'"
                     ></b-form-input>
                     <div v-if="$page.props.errors.descripcion" class="text-danger">
                       {{ $page.props.errors.descripcion }}
@@ -210,10 +234,11 @@
                   <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
                     <b-form-input
                       id="input-2"
+                      v-model="formInformacionRol.fecha_fin"
                       placeholder=""
                       autocomplete="off"
                       type="date"
-                      :readonly="accion == 'Mostrar'"
+                      :readonly="accionInfo == 'Mostrar'"
                     ></b-form-input>
                     <div v-if="$page.props.errors.descripcion" class="text-danger">
                       {{ $page.props.errors.descripcion }}
@@ -225,7 +250,7 @@
                       v-model="formInformacionRol.observacion"
                       placeholder="Observacion"
                       autocomplete="off"
-                      :readonly="accion == 'Mostrar'"
+                      :readonly="accionInfo == 'Mostrar'"
                       :formatter="formatter"
                     ></b-form-input>
                     <div v-if="errors.observacion.value" class="text-danger">
@@ -410,6 +435,7 @@ export default {
     'historiales',
     'reconocimientos',
     'tipo_periodos',
+    'ubicaciones',
     'tipo_reconocimientos'
   ],
   components: {
@@ -544,10 +570,12 @@ export default {
         }
       },
       rolesfiltrado: [],
+      roltitulo: ''
     };
   },
   created() {
     console.log(this.roles);
+
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
     console.log("rol filtrado", this.rolesfiltrado);
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo);
@@ -606,6 +634,8 @@ export default {
           horas_semanales: this.informacion_role.horas_semanales,
           cargo_laboral_id: this.informacion_role.cargo_laboral_id,
           tipo_categoria_id: this.informacion_role.tipo_categoria_id,
+          fecha_inicio: this.informacion_role.fecha_inicio,
+          fecha_fin: this.informacion_role.fecha_fin,
           observacion: this.informacion_role.observacion,
           rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id
         };
@@ -625,6 +655,15 @@ export default {
     getTipoPeriodo(tipo_periodo_id) {
       const item = this.tipo_periodos.find(element => element.id === tipo_periodo_id);
       return typeof(item) === 'undefined' ? "": item.descripcion;
+    },
+    rolTitulo (id) {
+      console.log('iddd', id);
+      if(!id){
+        console.log('ninguno');
+        return 'Ninguno';
+      }
+      console.log("filtereddd",this.rolesfiltrado.find((rol)=>rol.id===id));
+      return this.rolesfiltrado.find((rol)=>rol.id===id).name;
     },
     rolTab () {
       //console.log("data", this.$page.props);

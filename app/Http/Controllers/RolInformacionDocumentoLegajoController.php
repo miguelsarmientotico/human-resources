@@ -14,6 +14,7 @@ use App\Models\Reconocimiento;
 use App\Models\Rol;
 use App\Models\InformacionRol;
 use App\Models\TipoPeriodo;
+use App\Models\Ubicacion;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -133,11 +134,8 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
 
   public function rolinformaciondocumentolegajopersona(Persona $persona){
-    //dd($persona->id);
     $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::select('*')->with('informacion_rol')->where('persona_id', $persona->id)
       ->orderby('id', 'asc')->get();
-    //dd($rol_informacion_documento_legajos);
-    //dd($rol_informacion_documento_legajos);
     $roles= Rol::select('id', 'name' )
       ->orderBy('name', 'ASC')
       ->get();
@@ -156,6 +154,10 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
   
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
+        $ubicaciones = Ubicacion::select('*')
+      ->orderBy('nombre', 'ASC')
+      ->get();
+
     $roles= Rol::select('id', 'name', 'tipo_rol_id' )
       ->orderBy('name', 'ASC')
       ->get();
@@ -174,12 +176,13 @@ class RolInformacionDocumentoLegajoController extends Controller
         'cargo_laborales', 
         'tipo_categorias',
         'roles',
+        'ubicaciones',
         'persona'
       ));
   }
   
   public function rolinformaciondocumentolegajopersonashow(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo ){
-    $roles= Rol::select('id', 'name' )
+    $roles= Rol::select('id', 'name', 'tipo_rol_id' )
       ->orderBy('name', 'ASC')
       ->get();
     $rol_usuarios = null;
@@ -268,6 +271,8 @@ class RolInformacionDocumentoLegajoController extends Controller
       'codigo' => 'required',
       'estado' => 'required',
       'horas_semanales' => 'required',
+      'fecha_inicio' => 'required',
+      'fecha_fin' => 'required',
       'cargo_laboral_id' => 'required',
       'tipo_categoria_id' => 'required',
       'rol_informacion_documento_legajo_id' => 'required',
@@ -276,6 +281,8 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role->codigo = $request->codigo;
     $informacion_role->estado = $request->estado;
     $informacion_role->horas_semanales = $request->horas_semanales;
+    $informacion_role->fecha_inicio = $request->fecha_inicio;
+    $informacion_role->fecha_fin = $request->fecha_fin;
     $informacion_role->cargo_laboral_id = $request->cargo_laboral_id;
     $informacion_role->tipo_categoria_id = $request->tipo_categoria_id;
     $informacion_role->observacion = $request->observacion;

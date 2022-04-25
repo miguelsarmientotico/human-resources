@@ -210,7 +210,6 @@ export default {
         { key: "fecha_inicio", label: "Fecha de Inicio", class: "text-center", sortable: true },
         { key: "fecha_fin", label: "Fecha de Finalizacion", class: "text-center", sortable: true },
         { key: "estado", label: "Estado", class: "text-center", sortable: true },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
@@ -225,23 +224,23 @@ export default {
     };
   },
   created(){
-    console.log(this.rol_informacion_documento_legajos);
+    console.log("rolsssss",this.rol_informacion_documento_legajos);
   },
   methods: {
     getFechaInicio(informacion_rol){
-      return informacion_rol.item.informacion_rol.created_at?(informacion_rol.item.informacion_rol.created_at).substring(0,10):null;
+      return informacion_rol.item.informacion_rol?.fecha_inicio?(informacion_rol.item.informacion_rol.fecha_inicio).substring(0,10):null;
     },
     getFechaFin(informacion_rol){
-      return informacion_rol.item.informacion_rol.deleted_at?(informacion_rol.item.informacion_rol.deleted_at).substring(0,10):null;
+      return informacion_rol.item.informacion_rol?.fecha_fin?(informacion_rol.item.informacion_rol.fecha_fin).substring(0,10):null;
     },
     getEstado(informacion_rol){
       //console.log("informacion rol",informacion_rol.item.informacion_rol.estado);
-      switch(informacion_rol.item.informacion_rol.estado){
+      switch(informacion_rol.item.informacion_rol?.estado){
         case 'A': return 'Activo';
         case 'I': return 'Inactivo';
         case 'R': return 'Retirado';
         case 'C': return 'Cese';
-        default: return 'Error';
+        default: return 'Incompleto';
       }
     },
     getRole(rol_id){

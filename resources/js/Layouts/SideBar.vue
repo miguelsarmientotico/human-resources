@@ -246,6 +246,10 @@ export default {
               path: route("escalafon.tipo_reconocimientos.index"),
             },
             {
+              name: "Ubicaciones",
+              path: route("escalafon.ubicaciones.index"),
+            },
+            {
               name: "Ubigeos",
               path: route("escalafon.ubigeos.index"),
             },
