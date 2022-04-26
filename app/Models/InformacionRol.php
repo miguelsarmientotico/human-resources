@@ -18,12 +18,16 @@ class InformacionRol extends Model
         'horas_semanales',
         'cargo_laboral_id',
         'tipo_categoria_id',
+        'ubicacion_id',
         'observacion',
         'rol_informacion_documento_legajo_id',
     ];
 
     public function cargo_laboral(){
         return $this->belongsTo(CargoLaboral::class, 'cargo_laboral_id', 'id');
+    }
+    public function ubicacion(){
+        return $this->belongsTo(Ubicacion::class);
     }
     public function rol_informacion_documento_legajo(){
         return $this->belongsTo(RolInformacionDocumentoLegajo::class);

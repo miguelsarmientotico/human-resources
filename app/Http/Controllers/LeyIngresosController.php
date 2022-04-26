@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\LeyIngreso;
+use Inertia\Inertia;
+use Illuminate\Support\Facades\Hash;
+
+class LeyIngresosController extends Controller
+{
+  public function index(Request $request)
+  {
+    $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
+    if(!$request->has('page')){
+      return Inertia::render('Escalafon/LeyMontos/Listar', compact('ley_ingresos'));
+    }
+
+    $query = LeyIngreso::where('descripcion', 'like', '%' . $request->filter . '%')
+      ->orderBy('id', 'ASC');
+
+    $sortby = $request->sortby;
+
+    if ($sortby && !empty($sortby)) {                        
+      $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+      $query = $query->orderBy($sortby, $sortdirection);
+    }
+    else {
+      $query = $query->withTrashed();
+    }      
+
+    return $query->paginate($request->size);
+  }  
+
+  public function show(Dependencia $dependencia){
+    //dd($dependencia);
+    $dependencias = Dependencia::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia','dependencias'));
+  }
+
+  public function create()
+  {
+    $dependencia = null;
+    $dependencias = Dependencia::select('id', 'nombre')->get();
+    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia', 'dependencias'));
+  }
+
+  public function store(Request $request)
+  {
+
+    $input = $request->validate([
+      'nombre' => 'required',
+    ]);
+
+    $dependencia = new Dependencia;
+    $dependencia->nombre = $request->nombre;
+    $dependencia->parent_id = $request->parent_id;
+
+    if ($dependencia->save()) {
+      $result = ['successMessage' => 'Dependencia creada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear el Dependencia'];
+    }
+
+    return redirect()->route('escalafon.dependencias.index')->with($result);
+  }
+
+  public function update(Request $request, Dependencia $dependencia)
+  {
+    $input = $request->validate([
+      'nombre' => 'required',
+    ]);
+
+    $dependencia->nombre = $request->nombre;
+    $dependencia->parent_id = $request->parent_id;
+
+    if ($dependencia->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
+    return redirect()->route('escalafon.dependencias.index')->with($result);
+  }
+
+  public function destroy(Dependencia $dependencia){
+    if ($dependencia->delete()) {
+      $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+    }
+
+    return redirect()->back()->with($result);
+  }
+
+  public function restore($id) 
+  {                   
+    try {
+      $dependencia = Dependencia::withTrashed()->findOrFail($id);
+      $dependencia->restore();
+      $result = ['successMessage' => 'Dependencia restaurada con éxito'];
+    }
+    catch(\Exception $e) {
+      $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];
+      \Log::warning('DependenciaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+    }        
+
+    return redirect()->back()->with($result);
+  }
+}

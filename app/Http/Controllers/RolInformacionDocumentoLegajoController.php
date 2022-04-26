@@ -182,6 +182,9 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
   
   public function rolinformaciondocumentolegajopersonashow(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo ){
+    $ubicaciones = Ubicacion::select('*')
+      ->orderBy('nombre', 'ASC')
+      ->get();
     $roles= Rol::select('id', 'name', 'tipo_rol_id' )
       ->orderBy('name', 'ASC')
       ->get();
@@ -218,6 +221,7 @@ class RolInformacionDocumentoLegajoController extends Controller
           'persona',
           'documento_identidad',
           'tipo_periodos',
+          'ubicaciones',
           'tipo_reconocimientos'
         ));
     }
@@ -234,6 +238,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         'cargo_laborales', 
         'tipo_categorias',
         'persona',
+        'ubicaciones',
         'documento_identidad',
         'historiales',
         'reconocimientos',
@@ -275,6 +280,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       'fecha_fin' => 'required',
       'cargo_laboral_id' => 'required',
       'tipo_categoria_id' => 'required',
+      'ubicacion_id' => 'required',
       'rol_informacion_documento_legajo_id' => 'required',
     ]);
     $informacion_role = new InformacionRol;
@@ -285,6 +291,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role->fecha_fin = $request->fecha_fin;
     $informacion_role->cargo_laboral_id = $request->cargo_laboral_id;
     $informacion_role->tipo_categoria_id = $request->tipo_categoria_id;
+    $informacion_role->ubicacion_id = $request->ubicacion_id;
     $informacion_role->observacion = $request->observacion;
     $informacion_role->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 

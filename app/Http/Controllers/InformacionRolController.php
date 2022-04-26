@@ -63,22 +63,27 @@ class InformacionRolController extends Controller
 
   public function store(Request $request)
   {
+    dd($request);
     $input = $request->validate([
       'codigo' => 'required',
       'estado' => 'required',
       'horas_semanales' => 'required',
       'cargo_laboral_id' => 'required',
       'tipo_categoria_id' => 'required',
+      'ubicacion_id' => 'required',
       'observacion' => 'required',
     ]);
+    dd($request);
     $informacion_rol = new InformacionRol;
     $informacion_rol->codigo = $request->codigo;
     $informacion_rol->estado = $request->estado;
     $informacion_rol->horas_semanales = $request->horas_semanales;
     $informacion_rol->cargo_laboral_id = $request->cargo_laboral_id;
     $informacion_rol->tipo_categoria_id = $request->tipo_categoria_id;
+    $informacion_rol->ubicacion_id = $request->ubicacion_id;
     $informacion_rol->observacion = $request->observacion;
     $informacion_rol->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
+    dd($informacion_rol);
 
     if ($informacion_rol->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
