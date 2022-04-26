@@ -734,8 +734,8 @@ export default {
         { value: 0, text: "Reporte Generales" },
         { value: 1, text: "Reporte Persona" },
         { value: 2, text: "Reporte Grado" },
-        { value: 3, text: "Reporte Dependencia" },
-        { value: 4, text: "Reporte Gerencial" }
+        // { value: 3, text: "Reporte Dependencia" },
+        // { value: 4, text: "Reporte Gerencial" }
       ],
       escuelas:[
            { value: 'N.A', text: "N.A" },
