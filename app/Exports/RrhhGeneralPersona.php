@@ -42,7 +42,7 @@ class RrhhGeneralPersona implements WithStyles ,FromCollection, WithHeadings
         \Log::info($this->tipo_grupo_sanguineo);
         
         $query=\DB::table('personas')
-        ->select("nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","estado_civil","grupo_sanguineo")
+        ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),"nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","estado_civil","grupo_sanguineo")
         // ->where('personas.sexo','=',$this->tipo_sexo)
         ->when($this->tipo_sexo != 'NA', function ($q)  {
             return $q->where('personas.sexo', '=' ,$this->tipo_sexo);
@@ -65,6 +65,7 @@ class RrhhGeneralPersona implements WithStyles ,FromCollection, WithHeadings
         return [
             ["REPORTE GENERAL "],
             [
+                "N°",
                 "Nombre",
                 "Apellido Paterno",
                 "Apellido Materno",

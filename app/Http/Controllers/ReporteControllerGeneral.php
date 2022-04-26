@@ -124,7 +124,7 @@ class ReporteControllerGeneral extends Controller
       
         \Log::info($request);
         $query=\DB::table('personas')
-        ->select("nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","estado_civil","grupo_sanguineo")
+        ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),"nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","estado_civil","grupo_sanguineo")
         // ->where('personas.sexo','=',$request->tipo_sexo)
         ->when($request->tipo_sexo != 'NA', function ($q) use ($request) {
             return $q->where('personas.sexo', '=' ,$request->tipo_sexo);
@@ -147,6 +147,59 @@ class ReporteControllerGeneral extends Controller
         }
   
     }
+
+    public function listarGradoPersona(Request $request){
+
+        // SELECT personas.nombres , personas.apellido_paterno ,personas.apellido_materno , estudios.escuela_grado as descripcion_grado, grados.descripcion as grado,instituciones.descripcion as institucion, 
+        // tipo_instituciones.descripcion as tipo_institucion, estudios.fecha_obtencion as fecha, estudios.validado_sunedu FROM personas
+        // INNER JOIN estudios ON personas.id = estudios.persona_id
+        // INNER JOIN grados ON estudios.grado_id = grados.id
+        // INNER JOIN instituciones ON estudios.institucion_id = instituciones.id
+        // INNER JOIN tipo_instituciones ON instituciones.tipo_institucion_id = tipo_instituciones.id
+        \Log::info($request);
+        $query=\DB::table('personas')
+        ->join('estudios', 'personas.id', '=', 'estudios.persona_id')
+        ->join('grados', 'estudios.grado_id', '=', 'grados.id')
+        ->join('instituciones', 'estudios.institucion_id', '=', 'instituciones.id')
+        ->join('tipo_instituciones', 'instituciones.tipo_institucion_id', '=', 'tipo_instituciones.id')
+        ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),"nombres","apellido_paterno","apellido_materno","grados.descripcion as grado","instituciones.descripcion as institucion",
+        "tipo_instituciones.descripcion as tipo_institucion","estudios.fecha_obtencion as fecha","estudios.validado_sunedu as validado")
+        ->when($request->grado != 'NA', function ($q) use ($request) {
+                     return $q->where('grados.descripcion', '=' ,$request->grado);
+            })
+    //     ->when($request->grado != 'undefined', function ($q) use ($request) {
+    //             return $q->where('grados.descripcion', '=' ,$request->grado);
+    //    })
+
+
+        // ->when($request->institucion != 'NA', function ($q) use ($request) {
+//     return $q->where('instituciones.descripcion', '=' ,$request->institucion);
+// $query=\DB::table('personas')
+// ->join('estudios', 'personas.id', '=', 'estudios.persona_id')
+// ->join('grados', 'estudios.grado_id', '=', 'grados.id')
+// ->join('instituciones', 'estudios.institucion_id', '=', 'instituciones.id')
+// ->join('tipo_instituciones', 'instituciones.tipo_institucion_id', '=', 'tipo_instituciones.id')
+// ->select("persona.nombres")
+
+// ->when($request->institucion != 'NA', function ($q) use ($request) {
+//     return $q->where('instituciones.descripcion', '=' ,$request->institucion);
+// })
+// ->when($request->tipo_institucion != 'NA', function ($q) use ($request) {
+//     return $q->where('tipo_instituciones.descripcion', '=' ,$request->tipo_institucion);
+// })
+// ->when($request->fecha_obtencion != 'NA', function ($q) use ($request) {
+//     return $q->where('estudios.fecha_obtencion', '=' ,$request->fecha_obtencion);
+// })
+->get();
+if ($query){
+    return $query;
+}
+else{
+    return [];
+}
+
+
+}
 
 
 
