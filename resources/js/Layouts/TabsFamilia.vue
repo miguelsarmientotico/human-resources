@@ -182,8 +182,8 @@
               </b-col>
             </b-row>
            
-            <b-row>
-              <b-col>
+            <!--<b-row>
+               <b-col>
                 <b-form-group id="input-group-16" label="Celular:" label-for="input-16"
                 :state="validar_celular"
                 class="label"
@@ -201,8 +201,8 @@
                     class="input"
                     ></b-form-input>
                 </b-form-group>
-              </b-col>
-              <b-col>
+              </b-col> -->
+              <!-- <b-col>
                 <b-form-group id="input-group-15" label="Teléfono:" label-for="input-15"
                 :state="validar_telefono"
                 class="label"
@@ -223,8 +223,8 @@
                     {{ $page.props.errors.telefono }}
                     </div>
                 </b-form-group>                
-              </b-col>
-            </b-row>
+              </b-col> 
+            </b-row>-->
             <b-row>
               <b-col>
                 <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18"
@@ -406,8 +406,8 @@ export default {
         fecha_nacimiento: null,
         correo_principal: null,
         grupo_sanguineo: null,
-        telefono: null,
-        celular: null,
+        // telefono: null,
+        // celular: null,
         estado_civil: null,
       },
       form_nacimiento: {
@@ -463,8 +463,8 @@ export default {
         sexo: this.info_familiar.sexo,
         fecha_nacimiento: this.info_familiar.fecha_nacimiento,
         correo_principal: this.info_familiar.correo_principal,
-        telefono: this.info_familiar.telefono,
-        celular: this.info_familiar.celular,
+        // telefono: this.info_familiar.telefono,
+        // celular: this.info_familiar.celular,
         estado_civil: this.info_familiar.estado_civil,
         grupo_sanguineo: this.info_familiar.grupo_sanguineo.trim(),
       };
@@ -507,18 +507,18 @@ export default {
         return (this.familiarForm.correo_principal == null) ? false : email_pattern.test(this.familiarForm.correo_principal) && this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
       return (this.familiarForm.correo_principal == null) ? null : email_pattern.test(this.familiarForm.correo_principal) && this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
     },
-    validar_celular() {
-      const celular_pattern = /[0123456789]{8,}/;
-      if(this.state_registro)
-        return (this.familiarForm.celular == null) ? false : celular_pattern.test(this.familiarForm.celular) && this.familiarForm.celular.length >= 8;
-      return (this.familiarForm.celular == null) ? null : celular_pattern.test(this.familiarForm.celular) && this.familiarForm.celular.length >= 8;
-    },
-    validar_telefono() {
-      const telefono_pattern = /[0123456789]{6,9}/;
-      if(this.state_registro)
-        return (this.familiarForm.telefono == null) ? false : telefono_pattern.test(this.familiarForm.telefono) && this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 9;
-      return (this.familiarForm.telefono == null) ? null : telefono_pattern.test(this.familiarForm.telefono) && this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 9;
-    },
+    // validar_celular() {
+    //   const celular_pattern = /[0123456789]{8,}/;
+    //   if(this.state_registro)
+    //     return (this.familiarForm.celular == null) ? false : celular_pattern.test(this.familiarForm.celular) && this.familiarForm.celular.length >= 8;
+    //   return (this.familiarForm.celular == null) ? null : celular_pattern.test(this.familiarForm.celular) && this.familiarForm.celular.length >= 8;
+    // },
+    // validar_telefono() {
+    //   const telefono_pattern = /[0123456789]{6,9}/;
+    //   if(this.state_registro)
+    //     return (this.familiarForm.telefono == null) ? false : telefono_pattern.test(this.familiarForm.telefono) && this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 9;
+    //   return (this.familiarForm.telefono == null) ? null : telefono_pattern.test(this.familiarForm.telefono) && this.familiarForm.telefono.length > 0 && this.familiarForm.telefono.length <= 9;
+    // },
     validar_sexo() {
       if(this.state_registro)
         return (this.familiarForm.sexo == null) ? false : this.familiarForm.sexo.length > 0 && this.familiarForm.sexo.length < 251;
@@ -599,8 +599,8 @@ export default {
         this.validar_apellidoP == null || this.validar_apellidoP == false ||
         this.validar_apellidoM == null || this.validar_apellidoM == false ||
         this.validar_correoP == null || this.validar_correoP == false ||
-        this.validar_celular == null || this.validar_celular == false ||
-        this.validar_telefono == null || this.validar_telefono == false ||
+        // this.validar_celular == null || this.validar_celular == false ||
+        // this.validar_telefono == null || this.validar_telefono == false ||
         this.validar_sexo == null || this.validar_sexo == false ||
         this.validar_nacionalidad == false ||
         this.validar_grupoS == false || this.validar_grupoS == null ||
@@ -736,8 +736,8 @@ export default {
       this.familiarForm.sexo = null;
       this.familiarForm.fecha_nacimiento = null;
       this.familiarForm.correo_principal = null;
-      this.familiarForm.telefono = null;
-      this.familiarForm.celular = null;
+      // this.familiarForm.telefono = null;
+      // this.familiarForm.celular = null;
       this.familiarForm.estado_civil = null;
       this.familiarForm.grupo_sanguineo = null;
 
