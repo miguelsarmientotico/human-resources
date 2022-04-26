@@ -246,6 +246,10 @@ export default {
               path: route("escalafon.tipo_reconocimientos.index"),
             },
             {
+              name: "Leyes de Ingreso",
+              path: route("escalafon.ley_ingresos.index"),
+            },
+            {
               name: "Ubicaciones",
               path: route("escalafon.ubicaciones.index"),
             },

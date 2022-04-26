@@ -62,7 +62,9 @@
         <div>
           <b-card no-body>
             <div class="d-flex justify-content-center">
-              {{rolTitulo(formRolInformacion.rol_id)}}
+              <h2>
+                {{rolTitulo(formRolInformacion.rol_id)}}
+              </h2>
             </div>
             <b-tabs pills card vertical start v-model="tabIndex">
               <b-tab 
@@ -165,6 +167,7 @@
 
                   <b-form-group id="input-group-2" label="Seleccionar Ubicacion:" label-for="input-2">
                     <v-select
+                      v-model="formInformacionRol.ubicacion_id"
                       :options="ubicaciones"
                       label="nombre"
                       value="id"
@@ -535,6 +538,7 @@ export default {
       formInformacionRol:{
         cargo_laboral_id: null,
         tipo_categoria_id: null,
+        ubicacion_id: null,
         estado: 'A'
       },
       ubigeost: [],
@@ -574,7 +578,7 @@ export default {
     };
   },
   created() {
-    console.log(this.roles);
+    console.log("aubcaciones",this.ubicaciones);
 
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
     console.log("rol filtrado", this.rolesfiltrado);
@@ -637,6 +641,7 @@ export default {
           fecha_inicio: this.informacion_role.fecha_inicio,
           fecha_fin: this.informacion_role.fecha_fin,
           observacion: this.informacion_role.observacion,
+          ubicacion_id: this.informacion_role.ubicacion_id,
           rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id
         };
         this.accionInfo = "Mostrar";
@@ -660,7 +665,7 @@ export default {
       console.log('iddd', id);
       if(!id){
         console.log('ninguno');
-        return 'Ninguno';
+        return '';
       }
       console.log("filtereddd",this.rolesfiltrado.find((rol)=>rol.id===id));
       return this.rolesfiltrado.find((rol)=>rol.id===id).name;
@@ -732,6 +737,7 @@ export default {
         this.errors.observacion.value=true;
         return;
       }
+      console.log("informacion",this.formInformacionRol);
       this.$inertia.post(route("escalafon.rolinformacionstore"), this.formInformacionRol);
     },
     actualizar() {

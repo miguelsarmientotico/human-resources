@@ -29,6 +29,7 @@ use App\Http\Controllers\InstitucionController;
 use App\Http\Controllers\MimeController;
 use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\ReconocimientoController;
+use App\Http\Controllers\LeyIngresosController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\RolUsuarioController;
 use App\Http\Controllers\RolInformacionDocumentoLegajoController;
@@ -294,6 +295,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/dependencias/{dependencia}/restaurar', [DependenciaController::class, 'restore'])->name('dependencias.restore');
   Route::resource('dependencias', DependenciaController::class);
+
+  Route::post('/ley_ingresos/{ley_ingreso}/restaurar', [LeyIngresosController::class, 'restore'])->name('ley_ingresos.restore');
+  Route::resource('ley_ingresos', LeyIngresosController::class);
 
   Route::post('/cargo_laborales/{cargo_laborale}/restaurar', [CargoLaboralController::class, 'restore'])->name('cargo_laborales.restore');
   Route::resource('cargo_laborales', CargoLaboralController::class);
