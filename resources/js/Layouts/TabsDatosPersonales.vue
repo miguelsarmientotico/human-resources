@@ -105,7 +105,7 @@
                     <b-form-radio
                       v-model="legajoForm.sexo"
                       :disabled="accion == 'Mostrar'"
-                      value="M"
+                      value="Masculino"
                       trim
                       style="color: #3b3342;"
                       ><span style="font-weight: 100 !important;
@@ -115,7 +115,7 @@
                     <b-form-radio
                       v-model="legajoForm.sexo"
                       :disabled="accion == 'Mostrar'"
-                      value="F"
+                      value="Femenino"
                       style="color: #3b3342;
                        font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
                       "
@@ -272,7 +272,7 @@
               </b-col>
             </b-row> -->
             <!-- INCREMENTABLE TELEFONO -->
-            <!-- <div class="previous"
+            <div class="previous"
               v-for="(applicant, counter) in applicants"
               v-bind:key="counter">
               <b-row>
@@ -330,7 +330,8 @@
                     </b-form-group>
                 </b-col>
               </b-row>
-            </div> -->
+              <hr>
+            </div> 
             <b-button size="sm" variant="success" @click="addVisa" class="text-center">(+) Añadir Número</b-button>
             <b-row class="text-center">
               <b-col>
@@ -385,10 +386,11 @@ export default {
       },
       optionPais: [],
       optionEstadoCivil: [
-          { value: 'S', text: 'SOLTERO' },
-          { value: 'C', text: 'CASADO' },
-          { value: 'V', text: 'VIUDO' },
-          { value: 'D', text: 'DIVORCIADO' },
+          { value: 'Soltero', text: 'SOLTERO' },
+          { value: 'Casado', text: 'CASADO' },
+          { value: 'Viudo', text: 'VIUDO' },
+          { value: 'Divorciado', text: 'DIVORCIADO' },
+          { value: 'N/D', text: 'N/D'},
       ],
       optionEstadoTelefono: [
           { value: true, text: 'ACTIVO' },
@@ -407,6 +409,7 @@ export default {
           { value: 'B+', text: 'B+' },
           { value: 'AB-', text: 'AB-' },
           { value: 'AB+', text: 'AB+' },
+          { value: 'N', text: 'N/D'}
       ],
       state_registro: false,
       applicants:[

@@ -114,7 +114,6 @@ class PersonalController extends Controller
                 $info_familiares[$i]->pais = $df->ubigeo_info->description;
             }
         }
-
         $info_discapacidades = InfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'info_discapacidades.tipo_discapacidad_id')
             ->select('info_discapacidades.*', 'td.descripcion')
             ->where('info_discapacidades.persona_id', $personal->id)
@@ -922,8 +921,8 @@ class PersonalController extends Controller
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
             $familiar->correo_principal = $request->form_familiar["correo_principal"];
-            $familiar->telefono = $request->form_familiar["telefono"];
-            $familiar->celular = $request->form_familiar["celular"];
+            // $familiar->telefono = $request->form_familiar["telefono"];
+            // $familiar->celular = $request->form_familiar["celular"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->save();
