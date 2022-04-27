@@ -32,62 +32,57 @@ class LeyIngresosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(Dependencia $dependencia){
-    //dd($dependencia);
-    $dependencias = Dependencia::select('id', 'nombre')->get();
-    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia','dependencias'));
+  public function show(LeyIngreso $ley_ingreso){
+    return Inertia::render('Escalafon/LeyMontos/NuevoMostrar', compact('ley_ingreso'));
   }
 
   public function create()
   {
-    $dependencia = null;
-    $dependencias = Dependencia::select('id', 'nombre')->get();
-    return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia', 'dependencias'));
+    $ley_ingreso = null;
+    return Inertia::render('Escalafon/LeyMontos/NuevoMostrar', compact('ley_ingreso'));
   }
 
   public function store(Request $request)
   {
 
     $input = $request->validate([
-      'nombre' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $dependencia = new Dependencia;
-    $dependencia->nombre = $request->nombre;
-    $dependencia->parent_id = $request->parent_id;
+    $ley_ingreso = new LeyIngreso;
+    $ley_ingreso->descripcion = $request->descripcion;
 
-    if ($dependencia->save()) {
-      $result = ['successMessage' => 'Dependencia creada con éxito'];
+    if ($ley_ingreso->save()) {
+      $result = ['successMessage' => 'LeyIngreso creada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo crear el Dependencia'];
+      $result = ['errorMessage' => 'No se pudo crear el LeyIngreso'];
     }
 
-    return redirect()->route('escalafon.dependencias.index')->with($result);
+    return redirect()->route('escalafon.ley_ingresos.index')->with($result);
   }
 
-  public function update(Request $request, Dependencia $dependencia)
+  public function update(Request $request, LeyIngreso $ley_ingreso)
   {
     $input = $request->validate([
-      'nombre' => 'required',
+      'descripcion' => 'required',
     ]);
 
-    $dependencia->nombre = $request->nombre;
-    $dependencia->parent_id = $request->parent_id;
+    $ley_ingreso->descripcion = $request->descripcion;
 
-    if ($dependencia->update()) {
+    if ($ley_ingreso->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('escalafon.dependencias.index')->with($result);
+    return redirect()->route('escalafon.ley_ingresos.index')->with($result);
   }
 
-  public function destroy(Dependencia $dependencia){
-    if ($dependencia->delete()) {
-      $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+  public function destroy(LeyIngreso $ley_ingreso){
+    if ($ley_ingreso->delete()) {
+      $result = ['successMessage' => 'LeyIngreso eliminada con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+      $result = ['errorMessage' => 'No se pudo eliminar el LeyIngreso'];
     }
 
     return redirect()->back()->with($result);
@@ -96,13 +91,13 @@ class LeyIngresosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $dependencia = Dependencia::withTrashed()->findOrFail($id);
-      $dependencia->restore();
-      $result = ['successMessage' => 'Dependencia restaurada con éxito'];
+      $ley_ingreso = LeyIngreso::withTrashed()->findOrFail($id);
+      $ley_ingreso->restore();
+      $result = ['successMessage' => 'LeyIngreso restaurada con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];
-      \Log::warning('DependenciaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      $result = ['errorMessage' => 'No se pudo restaurar el LeyIngreso'];
+      \Log::warning('LeyIngreso@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);
