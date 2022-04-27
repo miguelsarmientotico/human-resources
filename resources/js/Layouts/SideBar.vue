@@ -163,30 +163,6 @@ export default {
               path: route("escalafon.personales.index"),
             },
             {
-              name: "Rol del Personal",
-              path: route("escalafon.rol_informacion_documento_legajo.rol_informacion_documento_legajos.index"),
-            },
-            {
-              name: "Informes",
-              path: "#",
-            },
-            {
-              name: "Constancias",
-              path: "#",
-            },
-            {
-              name: "Oficios",
-              path: "#",
-            },
-            {
-              name: "Reportes",
-              path: "#",
-            },
-            {
-              name: "Personal",
-              path: "#",
-            },
-            {
               name: "Busqueda de Personas",
               path: route("escalafon.busqueda.index"),
             },
@@ -226,7 +202,7 @@ export default {
               path: route("escalafon.tipo_documento_legajos.index"),
             },
             {
-              name: "Tipo de Documentos",
+              name: "Tipo de Documentos Identidad",
               path: route("escalafon.tipo_documentos.index"),
             },
             {
@@ -273,26 +249,10 @@ export default {
               name: "Cargos Laborales",
               path: route("escalafon.cargo_laborales.index"),
               },
-              {
-              name: "Personas",
-              path: route("escalafon.personas.index"),
-              },
-              {
-                name: "Reconocimientos",
-                path: route("escalafon.reconocimientos.index"),
-              },
-              {
-                name: "Historiales",
-                path: route("escalafon.historiales.index"),
-              },
               //{
               //name: "Rol Informacion Documento Legajos",
               //path: route("escalafon.rol_informacion_documento_legajos.index"),
               //},
-              {
-                name: "Informacion Rol",
-                path: route("escalafon.informacion_roles.index"),
-              },
               //{
               //name: "Documentos de Identidad",
               //path: route("escalafon.documento_identidades.index"),
@@ -309,23 +269,11 @@ export default {
               name: "Instituciones",
               path: route("escalafon.instituciones.index"),
             },
-            {
-              name: "Info Discapacidades",
-              path: route("escalafon.info_discapacidades.index"),
-            },
-            {
-              name: "Info Direcciones",
-              path: route("escalafon.info_direcciones.index"),
-            },
-            {
-              name: "Familias",
-              path: route("escalafon.familias.index"),
-            },
           ],
           icon: "uil-home-alt",
 
         },
-        {
+       /* {
           name: "operador",
           show: this.$permissions.can([{ name: 'Listar Reportes' }]),
           children: [
@@ -337,7 +285,7 @@ export default {
           ],
           icon: "uil-phone-alt",
 
-        },
+        },*/
         {
           name: "Reportes",
           show: this.$permissions.can([{ name: 'Listar Reportes' }]),
@@ -347,7 +295,7 @@ export default {
               path: route("escalafon.reportes"),
             },
           ],
-          icon: "uil-phone-alt",
+          icon: "uil-file-check-alt",
 
         },
         

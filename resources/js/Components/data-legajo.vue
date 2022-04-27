@@ -50,12 +50,10 @@
             <b>Correo Personal:</b>
           </b-col>
           <b-col><span v-html="consulta.correo_principal" /></b-col>
-          <b-col sm="3" class="text-sm-right" style="color: #64001D;">
+          <!-- <b-col sm="3" class="text-sm-right" style="color: #64001D;">
             <b>Teléfono:</b>
-          </b-col>
-          <b-col><span v-html="consulta.telefono" /></b-col>
-        </b-row>
-        <b-row class="mb-2">
+          </b-col> -->
+          <!-- <b-col><span v-html="consulta.telefono" /></b-col> -->
           <b-col sm="3" class="text-sm-right" style="color: #64001D;">
             <b>Estado Civil:</b>
           </b-col>
@@ -63,10 +61,12 @@
           <b-col v-if="consulta.estado_civil == 'C' "> CASADO </b-col>
           <b-col v-if="consulta.estado_civil == 'V' "> VIUDO </b-col>
           <b-col v-if="consulta.estado_civil == 'D' "> DIVORCIADO </b-col>
-          <b-col sm="3" class="text-sm-right" style="color: #64001D;">
+        </b-row>
+        <b-row class="mb-2">
+          <!-- <b-col sm="3" class="text-sm-right" style="color: #64001D;">
             <b>Celular:</b>
           </b-col>
-          <b-col><span v-html="consulta.celular" /></b-col>
+          <b-col><span v-html="consulta.celular" /></b-col> -->
         </b-row>
         </b-alert>
         </fieldset>

@@ -75,7 +75,7 @@ Route::get('/acceso-admin', function () {
 })->name('admin.login');
 
 Route::name('admin.')->prefix('admin')->group(function () {
-  Route::get('/dashboard', [LinkController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+  Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
   /*Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios');
   Route::get('/usuarios/nuevo', [UsuariosController::class, 'create'])->name('udmionsuarios.nuevo');
   Route::get('/usuarios/modificar', [UsuariosController::class, 'create'])->name('usuarios.show');
@@ -376,6 +376,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::get('/reportes-general/generalPersona/export', [ReporteControllerGeneral::class, 'exportGeneralPersona'])->name('reportes.exportGeneralPersona');
 
   Route::get('/reportes-general/listar-general-persona', [ReporteControllerGeneral::class, 'listarGeneralPersona'])->name('reportes.listarGeneralPersona');
+
+  Route::get('/reportes-general/listar-grado-persona', [ReporteControllerGeneral::class, 'listarGradoPersona'])->name('reportes.listarGradoPersona');
 
 });
 

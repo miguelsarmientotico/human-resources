@@ -4,28 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Persona;
 use App\Models\CargoLaboral;
-use App\Models\Inscripcion;
-use App\Models\Atencion;
-use App\Models\Escuela;
-use App\Models\AdmisionEscuela;
-use App\Models\ProcesoFase;
-use App\Models\ProcesoFaseAula;
-use App\Models\Proceso;
-use App\Models\Fase;
-use App\Models\Ubigeo;
 use App\Models\User;
-use App\Models\Recibo;
-use App\Models\Colegio;
-use App\Models\Postulante;
-use App\Models\PostulanteAntiguo;
-use App\Models\RegistroInscripcion;
-use App\Models\Document;
-use App\Models\ConceptoMonto;
-use App\Models\ReciboConcepto;
-use App\Models\Idioma;
-use App\Models\Archivo;
-use App\Models\BancoBcp;
-use App\Models\AlumnoEscuela;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -45,12 +24,12 @@ class ReporteController extends Controller
     public function showDashboard(Request $request)
     {
 
-         $modalidades_activas = \DB::table('proceso_fases as pf')
+        /*$modalidades_activas = \DB::table('proceso_fases as pf')
             ->join('procesos as p', 'p.id', '=', 'pf.proceso_id')
             ->join('fases as f', 'f.id', '=', 'pf.fase_id')
             ->select('pf.id', 'pf.anho', 'pf.proceso_id', 'pf.fase_id', 'p.descripcion as proceso', 'f.descripcion as fase')
             ->where('pf.activo_insc', '=', true)
-            ->get(); 
+            ->get(); */
             
         //Inscritos por escuela y por proceso
         //  $inscritos_escuela = \DB::table('inscripciones')
@@ -63,23 +42,65 @@ class ReporteController extends Controller
         //     //->select('actescu.nues', 'actescu.nesc as labels', \DB::raw("COUNT(*) as datasets" ))
         //     //->groupBy('actescu.nues', 'actescu.nesc')
         //     ->get();  
-        $inscritos_escuela_dataset = [];
-        $inscritos_escuela_labels = [];
+        
+        //Cantidad de personas por sexo
+        $personas_sexo=\DB::table('personas')
+        ->select(\DB::raw("(CASE WHEN sexo = 'Masculino' THEN 'Masculino' WHEN sexo = 'Femenino' THEN 'Femenino' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
+        ->groupBy('sexo')
+        ->get();
 
-        $escuelas = Escuela::all();
-        foreach ($escuelas as $escuela){
-            $inscritos_escuela = Inscripcion::where('nues',$escuela->nues)
-            ->where('estado',3)
-            ->where('proceso_fase_id',94)
-            ->get();
-            if($inscritos_escuela->count() != 0){
-                
-                array_push($inscritos_escuela_labels,$escuela->nesc);
-                array_push($inscritos_escuela_dataset,$inscritos_escuela->count());
-                
-                //\Log::debug(['num'=>$inscritos_escuela->count()]);
-            }
-        }
+        $personas_sexo_dataset = $personas_sexo->pluck('datasets')->all();
+        $personas_sexo_labels = $personas_sexo->pluck('labels')->all();
+
+        //Cantidad de Personas por Estado Civil
+        $personas_estado_civil=\DB::table('personas')
+        ->select(\DB::raw("(CASE WHEN estado_civil = 'C' THEN 'Casado' WHEN estado_civil = 'S' THEN 'Soltero' WHEN estado_civil = 'D' THEN 'Divorciado' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
+        ->groupBy('estado_civil')
+        ->get();
+
+        $personas_estado_civil_dataset = $personas_estado_civil->pluck('datasets')->all();
+        $personas_estado_civil_labels = $personas_estado_civil->pluck('labels')->all();
+
+        //Cantidad de Trabajadores por dependencia
+        $personas_dependencias=\DB::table('personas')
+        ->join('rol_informacion_documento_legajos', 'rol_informacion_documento_legajos.persona_id', '=', 'personas.id')
+        ->join('informacion_roles', 'informacion_roles.rol_informacion_documento_legajo_id', '=', 'rol_informacion_documento_legajos.id')
+        ->join('cargo_laborales', 'cargo_laborales.id', '=', 'informacion_roles.cargo_laboral_id')
+        ->join('dependencias', 'dependencias.id', '=', 'cargo_laborales.dependencia_id')
+        ->select("dependencias.nombre as labels", \DB::raw("COUNT(*) as datasets" ))
+        ->groupBy('dependencias.nombre')
+        ->get();
+
+        $personas_dependencias_dataset = $personas_dependencias->pluck('datasets')->all();
+        $personas_dependencias_labels = $personas_dependencias->pluck('labels')->all();
+
+        //Cantidad de Trabajadores por Categoria de Contrato
+        $personas_categoria=\DB::table('personas')
+        ->join('rol_informacion_documento_legajos', 'rol_informacion_documento_legajos.persona_id', '=', 'personas.id')
+        ->join('informacion_roles', 'informacion_roles.rol_informacion_documento_legajo_id', '=', 'rol_informacion_documento_legajos.id')
+        ->join('tipo_categorias', 'tipo_categorias.id', '=', 'informacion_roles.tipo_categoria_id')
+        ->select("tipo_categorias.descripcion as labels", \DB::raw("COUNT(*) as datasets" ))
+        ->groupBy('tipo_categorias.descripcion')
+        ->get();
+
+        $personas_categoria_dataset = $personas_categoria->pluck('datasets')->all();
+        $personas_categoria_labels = $personas_categoria->pluck('labels')->all();
+
+        //Cantidad de Personas por Rango de edades
+        /*$personas_categoria_edad=\DB::table('personas')
+        ->join('rol_informacion_documento_legajos', 'rol_informacion_documento_legajos.persona_id', '=', 'personas.id')
+        ->join('informacion_roles', 'informacion_roles.rol_informacion_documento_legajo_id', '=', 'rol_informacion_documento_legajos.id')
+        ->get();*/
+        $personas_categoria_edad=\DB::table('personas')
+        ->select(\DB::raw("(date(now())-fecha_nacimiento)/365 as labels"),\DB::raw("count(*) as datasets"))
+        ->groupBy('labels')
+        ->orderBy('labels','ASC')
+        ->get();
+
+       
+        $personas_categoria_edad_dataset = $personas_categoria_edad->pluck('datasets')->all();
+        $personas_categoria_edad_labels = $personas_categoria_edad->pluck('labels')->all();
+        
         // \Log::debug(['$inscritos_escuela_dataset'=>$inscritos_escuela_dataset]);
         // \Log::debug(['$inscritos_escuela_labels'=>$inscritos_escuela_labels]);
 
@@ -94,7 +115,7 @@ class ReporteController extends Controller
         $inscritos_escuela_dataset = $inscritos_escuela->pluck('datasets')->all();
         $inscritos_escuela_labels = $inscritos_escuela->pluck('labels')->all();*/
 
-        /*Cantidad de inscritos suficiencia*/
+        /*Cantidad de inscritos suficiencia
         $inscritos_suficiencia_dataset = [];
         $inscritos_suficiencia_labels = [];
 
@@ -111,10 +132,10 @@ class ReporteController extends Controller
                 
                 //\Log::debug(['num'=>$inscritos_escuela->count()]);
             }
-        }
+        }*/
         
 
-        /* Cantidad de expedientes por estados de atencion */
+        /* Cantidad de expedientes por estados de atencion
          $atenciones_estado=\DB::table('atenciones')
         ->leftjoin('inscripciones', 'inscripciones.id', '=', 'atenciones.inscripcion_id')
         ->select(\DB::raw("(CASE WHEN atenciones.estado = '1' THEN 'Nuevos' WHEN atenciones.estado = '2' THEN 'Observado' WHEN atenciones.estado = '3' THEN 'Revisados' WHEN atenciones.estado = '8' THEN 'Beneficiado' ELSE 'Derivado' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
@@ -124,9 +145,9 @@ class ReporteController extends Controller
         ->get();
 
         $atenciones_estado_dataset = $atenciones_estado->pluck('datasets')->all();
-        $atenciones_estado_labels = $atenciones_estado->pluck('labels')->all();
+        $atenciones_estado_labels = $atenciones_estado->pluck('labels')->all(); */
 
-        /* Cantidad de expedientes por estados de Inscripción */
+        /* Cantidad de expedientes por estados de Inscripción 
         $inscripciones_estado=\DB::table('inscripciones')
         ->select(\DB::raw("(CASE WHEN estado = '1' THEN 'Pendiente de Revisión' WHEN estado = '2' THEN 'Observado' WHEN estado = '5' THEN 'Pendiente de Pago' WHEN estado = '3' THEN 'Inscritos/Pagaron' ELSE 'Sin Estado' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
         ->where('inscripciones.proceso_fase_id','=',94)
@@ -134,10 +155,10 @@ class ReporteController extends Controller
         ->get();
 
         $inscritos_estado_dataset = $inscripciones_estado->pluck('datasets')->all();
-        $inscritos_estado_labels = $inscripciones_estado->pluck('labels')->all();
+        $inscritos_estado_labels = $inscripciones_estado->pluck('labels')->all();*/
 
 
-        /* Cantidad de inscritos por tipo de colegio por Proceso Fase*/
+        /* Cantidad de inscritos por tipo de colegio por Proceso Fase
         $inscripciones_tipo_colegio=\DB::table('inscripciones')
         ->join('postulantes', 'postulantes.id', '=', 'inscripciones.postulante_id')
         ->join('colegios', 'colegios.codigo', '=', 'postulantes.colegio_id')
@@ -149,7 +170,7 @@ class ReporteController extends Controller
         ->get();  
 
         $inscritos_tipo_colegio_dataset = $inscripciones_tipo_colegio->pluck('datasets')->all();
-        $inscritos_tipo_colegio_labels = $inscripciones_tipo_colegio->pluck('labels')->all(); 
+        $inscritos_tipo_colegio_labels = $inscripciones_tipo_colegio->pluck('labels')->all(); */
         
 
 
@@ -168,7 +189,7 @@ class ReporteController extends Controller
         $inscritos_tipo_colegio_dataset = $inscripciones_tipo_colegio->pluck('datasets')->all();
         $inscritos_tipo_colegio_labels = $inscripciones_tipo_colegio->pluck('labels')->all(); */
 
-         /*Cantidad de inscritos por submodalidades de extraordinarios por Proceso Fase*/
+         /*Cantidad de inscritos por submodalidades de extraordinarios por Proceso Fase
          $inscripciones_submodalidades=\DB::table('inscripciones')
         ->join('proceso_fases', 'proceso_fases.id', '=', 'inscripciones.proceso_fase_id')
         ->join('tipo_extraordinarios', 'tipo_extraordinarios.id', '=', 'inscripciones.tipo_extraordinario_id')
@@ -180,7 +201,7 @@ class ReporteController extends Controller
         ->get();  
 
         $inscripciones_submodalidades_dataset = $inscripciones_submodalidades->pluck('datasets')->all();
-        $inscripciones_submodalidades_labels = $inscripciones_submodalidades->pluck('labels')->all(); 
+        $inscripciones_submodalidades_labels = $inscripciones_submodalidades->pluck('labels')->all(); */
 
         /* Cantidad de inscritos por areas y por Proceso Fase
          $inscripciones_area=\DB::table('inscripciones')
@@ -194,16 +215,16 @@ class ReporteController extends Controller
         ->get();  
 
         $inscripciones_area_dataset = $inscripciones_area->pluck('datasets')->all();
-        $inscripciones_area_labels = $inscripciones_area->pluck('labels')->all(); */
+        $inscripciones_area_labels = $inscripciones_area->pluck('labels')->all(); 
     
         $inscripciones_area_dataset = [];
-        $inscripciones_area_labels = []; 
+        $inscripciones_area_labels = []; */
 
         /*$escuelas = EscuelaArea::select(
             \DB::raw("(CASE WHEN area = '1' THEN 'Biomedicas' 
         WHEN area = '2' THEN 'Ingenierias' 
         ELSE 'Sociales' END) as label"),'area','nesc','nues')
-        ->where('area','<>','')->orderBy('area','DESC')->get();*/
+        ->where('area','<>','')->orderBy('area','DESC')->get();
         $escuelas =AdmisionEscuela::with([
                 'escuela_dufa' => function($q){ $q->select('nues', 'nesc'); }
             ])
@@ -234,7 +255,7 @@ class ReporteController extends Controller
             //\Log::debug(['key'=>$last_key,'total'=>$inscripciones_area_dataset[$last_key],'escuela'=>$inscritos_escuela->count()]);
          }
 
-         //\Log::debug(["labels"=>$inscripciones_area_labels,"counter"=>$inscripciones_area_dataset]);
+         //\Log::debug(["labels"=>$inscripciones_area_labels,"counter"=>$inscripciones_area_dataset]);*/
 
 
          
@@ -254,21 +275,16 @@ class ReporteController extends Controller
         ]); */
 
         return Inertia::render('Admin/Dashboard', [
-            'inscritos_escuela_dataset' => $inscritos_escuela_dataset,
-            'inscritos_escuela_labels' => $inscritos_escuela_labels,
-            'atenciones_estado_dataset' => $atenciones_estado_dataset,
-            'atenciones_estado_labels' => $atenciones_estado_labels,
-            'inscritos_estado_dataset' => $inscritos_estado_dataset,
-            'inscritos_estado_labels' => $inscritos_estado_labels,
-            'inscritos_tipo_colegio_dataset' => $inscritos_tipo_colegio_dataset,
-            'inscritos_tipo_colegio_labels' => $inscritos_tipo_colegio_labels,
-            'modalidades_activas' => $modalidades_activas,
-            'inscripciones_submodalidades_dataset' => '',
-            'inscripciones_submodalidades_labels' => '',
-            'inscripciones_area_dataset' => $inscripciones_area_dataset,
-            'inscripciones_area_labels' => $inscripciones_area_labels,
-            'inscritos_suficiencia_labels' => $inscritos_suficiencia_labels,
-            'inscritos_suficiencia_dataset' => $inscritos_suficiencia_dataset
+            'personas_sexo_dataset' => $personas_sexo_dataset,
+            'personas_sexo_labels' => $personas_sexo_labels,
+            'personas_estado_civil_dataset' => $personas_estado_civil_dataset,
+            'personas_estado_civil_labels'=> $personas_estado_civil_labels,
+            'personas_dependencias_dataset' => $personas_dependencias_dataset,
+            'personas_dependencias_labels' => $personas_dependencias_labels,
+            'personas_categoria_dataset' => $personas_categoria_dataset,
+            'personas_categoria_labels' => $personas_categoria_labels,
+            'personas_categoria_edad_dataset' => $personas_categoria_edad_dataset,
+            'personas_categoria_edad_labels' => $personas_categoria_edad_labels
         ]);
     }
 
