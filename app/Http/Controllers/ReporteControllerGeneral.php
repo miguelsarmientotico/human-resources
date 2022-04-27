@@ -150,7 +150,7 @@ class ReporteControllerGeneral extends Controller
       
         \Log::info($request);
         $query=\DB::table('personas')
-        ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),"nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","estado_civil","grupo_sanguineo")
+        ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),"nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento",\DB::raw("(date(now())-fecha_nacimiento)/365 as edad"),"correo_institucional","correo_principal","estado_civil","grupo_sanguineo")
         // ->where('personas.sexo','=',$request->tipo_sexo)
         ->when($request->tipo_sexo != 'NA', function ($q) use ($request) {
             return $q->where('personas.sexo', '=' ,$request->tipo_sexo);
@@ -161,7 +161,10 @@ class ReporteControllerGeneral extends Controller
         ->when($request->tipo_grupo_sanguineo != 'NA', function ($q) use ($request) {
             return $q->where('personas.grupo_sanguineo', '=' ,$request->tipo_grupo_sanguineo);
         })
-        // ->where('personas.estado_civil',$request->tipo_estado_civil)
+        ->when($request->signo != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo ,$request->valor);
+        })
+        // ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo,$request->valor)
         // ->where('personas.grupo_sanguineo',$request->tipo_grupo_sanguineo)
         ->get();
         \Log::info($query);  
