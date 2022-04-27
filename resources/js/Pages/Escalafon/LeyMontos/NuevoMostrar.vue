@@ -4,52 +4,25 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.ley_ingresos.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
+            <inertia-link :href="route('escalafon.ley_ingresos.index')">Lista de Leyes de Ingreso</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
+          <li class="breadcrumb-item active">{{ accion }} Ley Ingreso</li>
         </ol>
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="Nombre:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Descripcion:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="institucionForm.nombre"
+              v-model="institucionForm.descripcion"
               placeholder="Descripcion"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
               :formatter="formatter"
             ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Dependencia:" label-for="input-2">
-            <b-form-select 
-              id="input-9" 
-              v-model="institucionForm.parent_id"
-              :disabled="accion == 'Mostrar'"
-            >
-              <template v-slot:first>
-                <option 
-                  :value="null" 
-                  :key="null" 
-                  selected 
-                >
-                  NINGUNO
-                </option>
-              </template>
-              <option
-                v-for="dependencia in dependencias"
-                :key="dependencia.id"
-                :value="dependencia.id"
-              >
-                {{ dependencia.nombre }}
-              </option>
-            </b-form-select>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
             </div>
@@ -78,8 +51,8 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
-  name: "escalafon.dependencias.show",
-  props: ["dependencia","dependencias"],
+  name: "escalafon.ley_ingreso.show",
+  props: ["ley_ingreso"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -92,25 +65,22 @@ export default {
     //console.log(responseUbigeos);
     return {
       accion: "",
-      institucionForm: {
-        parent_id: null,
-      },
 
       // ejemplo para los selects
       selected: null,
       options: [
           { value: null, text: 'Seleccione una opcion' }
-      ]
+      ],
+      institucionForm: {}
       // datapicker'
     };
   },
   created() {
-    if (!this.dependencia || !this.dependencia.id) {
+    if (!this.ley_ingreso || !this.ley_ingreso.id) {
       this.accion = "Crear";
     } else {
       this.institucionForm = {
-        nombre: this.dependencia.nombre,
-        parent_id: this.dependencia.parent_id,
+        descripcion: this.ley_ingreso.descripcion,
       };
 
       this.accion = "Mostrar";
@@ -124,15 +94,15 @@ export default {
       return value.toUpperCase();
     },
     registrar() {
-      this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
+      this.$inertia.post(route("escalafon.ley_ingresos.store"), this.institucionForm);
     },
     actualizar() {
       // debugger;
       console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.ley_ingresos.update", [this.ley_ingreso.id]), this.institucionForm);
     },
     cancelar() {
-      this.$inertia.get(route("escalafon.dependencias.index"));
+      this.$inertia.get(route("escalafon.ley_ingresos.index"));
     }
   },
 };

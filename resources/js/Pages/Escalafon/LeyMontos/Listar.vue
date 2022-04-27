@@ -14,7 +14,7 @@
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
           class="float-right btn btn-success"
-          :href="route('escalafon.tipo_periodos.create')"
+          :href="route('escalafon.ley_ingresos.create')"
         >
           Nuevo
         </inertia-link>
@@ -96,7 +96,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.tipo_periodos.show', row.item.id)"
+              :href="route('escalafon.ley_ingresos.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
