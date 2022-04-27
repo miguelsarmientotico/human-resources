@@ -271,17 +271,17 @@
                 </b-form-group>
               </b-col>
             </b-row> -->
+
+
             <!-- INCREMENTABLE TELEFONO -->
-            <div class="previous"
-              v-for="(applicant, counter) in applicants"
-              v-bind:key="counter">
+            <div v-for="(input, i) in numeroForm" :key="i">
               <b-row>
                 <b-col>
                     <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-                    variant="secondary">Contacto #{{counter+1}}:</label>
+                    variant="secondary">Número de contacto</label>
                   </b-col>
                   <b-col class="text-right">
-                    <b-button style="background-color:white; border-color:white" @click="deleteVisa(counter)" size="sm">
+                    <b-button style="background-color:white; border-color:white" @click="remove(i)" size="sm">
                       <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
                     </b-button>
                 </b-col>
@@ -292,6 +292,7 @@
                   class="label"
                   >
                       <b-form-input
+                      v-model="input.numero"
                       class="input"
                       placeholder="Ingrese numero teléfono y/o celular"
                       type="text"
@@ -306,10 +307,10 @@
                   class="label"
                   >
                     <b-form-input
+                    v-model="input.descripcion"
                     :formatter="formatter"
                     class="input"
                     placeholder="Ingrese descripción del telefóno y/o celular"
-                    @keypress="isText($event)"
                     autocomplete="off"
                     trim
                     ></b-form-input>
@@ -318,7 +319,7 @@
                 <b-col cols="2">
                     <b-form-group label="Estado:" class="label">
                       <b-form-select
-                      v-model="telefonoForm.estado"
+                      v-model="input.estado"
                       class="input mt-0"
                       :options="optionEstadoTelefono"
                       trim
@@ -332,7 +333,7 @@
               </b-row>
               <hr>
             </div> 
-            <b-button size="sm" variant="success" @click="addVisa" class="text-center">(+) Añadir Número</b-button>
+            <b-button size="sm" variant="success" @click="add" class="text-center">(+) Añadir Número</b-button>
             <b-row class="text-center">
               <b-col>
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -367,6 +368,12 @@ export default {
     return {
       persona_id: null,
       accion: "",
+      numeroForm: [{
+        persona_id: null,
+        numero:null,
+        descripcion:null,
+        estado:null,
+      }],
       legajoForm: {
         nombres: null,
         apellido_paterno: null,
@@ -376,8 +383,6 @@ export default {
         fecha_nacimiento: null,
         correo_institucional: null,
         correo_principal: null,
-        // telefono: null,
-        // celular: null,
         estado_civil: null,
         grupo_sanguineo: null,
       },
@@ -412,12 +417,6 @@ export default {
           { value: 'N', text: 'N/D'}
       ],
       state_registro: false,
-      applicants:[
-        {
-          previous: '',
-          expiration:''
-        }
-      ]
     };
   },
   created() {
@@ -499,14 +498,16 @@ export default {
     },
   },
   methods: {
-    addVisa(){
-      this.applicants.push({
-        previous:'',
-        expiration: ''
+    add(){
+      this.numeroForm.push({
+        persona_id: null,
+        numero:null,
+        descripcion:null,
+        estado:null,
       })
     },
-    deleteVisa(counter){
-      this.applicants.splice(counter,1);
+    remove(index){
+      this.numeroForm.splice(index, 1)
     },
     validar(){
       this.state_registro = true;
@@ -557,8 +558,14 @@ export default {
         });
     },
     registrar() {
+      let formData = new FormData();
+      const json1 = JSON.stringify(this.legajoForm);
+      const json2 = JSON.stringify(this.numeroForm);
+      
+      formData.append("legajoForm", json1);
+      formData.append("numeroForm", json2);
       axios
-        .post(route("escalafon.personales.store"), this.legajoForm)
+        .post(route("escalafon.personales.store"), formData)
         .then(response => {
           if(response.data.status){
             this.persona_id = response.data.persona_id;
@@ -572,6 +579,22 @@ export default {
           console.log("Error: " + error);
         });
     },
+    // registrar_numeros(){
+    //   let formData = new FormData();
+    //   const json = JSON.stringify(this.numeroForm);
+    //   formData.append("numeroForm", json);
+
+    //   axios
+    //     .post(("escalafon/registrar-numeros"), formData)
+    //     .then(response => {
+    //       if(response.data.status){
+    //         this.show_mensaje(response.data.mensaje, response.data.status);
+    //       }
+    //     })
+    //     .catch((error) => {
+    //       console.log("Error:" + error);
+    //     })
+    // },
     actualizar() {
       let id_persona =  this.persona_id == null ? this.personal.id : this.persona_id;
       axios

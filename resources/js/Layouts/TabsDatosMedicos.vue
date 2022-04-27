@@ -30,11 +30,12 @@
               label-size="sm"
             >
               <b-form-datepicker
-                        size="sm"
-                        class="mb-2 input"
-                        placeholder="Fije fecha que realizó el examen medico"
-                        :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                        trim
+                    v-model="infoMedicaForm.fecha_examen"
+                    size="sm"
+                    class="mb-2 input"
+                    placeholder="Fije fecha que realizó el examen medico"
+                    :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
+                    trim
               >
               </b-form-datepicker>
             </b-form-group>
@@ -47,6 +48,7 @@
               label-size="sm"
             >
               <b-form-datepicker
+                v-model="infoMedicaForm.fecha_inicio_descanso"
                 size="sm"
                 class="mb-2 input"
                 placeholder="Fije fecha inicio"
@@ -62,6 +64,7 @@
               label-size="sm"
             >
               <b-form-datepicker
+                v-model="infoMedicaForm.fecha_fin_descanso"
                 size="sm"
                 class="mb-2 input"
                 placeholder="Fije fecha fin"
@@ -77,6 +80,7 @@
               label-size="sm"
             >
               <b-form-input
+                    v-model="infoMedicaForm.horas_descanso"
                     size="sm"
                     autocomplete="off"
                     placeholder="Ingrese las horas del descanso medico"
@@ -138,6 +142,9 @@
 <script>
 export default {
     name: "tabs-datos-medicos",
+    props: {
+      persona_id: Number,
+    },
     data() {
       return {
           files: {
@@ -145,7 +152,7 @@ export default {
             file_doc: null,
           },
           infoMedicaForm:{
-            persona_id: 1,
+            persona_id: this.persona_id,
             descripcion_examen: null,
             fecha_examen: null,
             fecha_inicio_descanso: null,
@@ -160,6 +167,34 @@ export default {
       },
       isNumber (event) {
         if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();
+      },
+      registrar(){
+        axios
+          .post(("escalafon/registrar-datos-medicos"), this.infoMedicaForm)
+          .then(response => {
+              if(response.data.status){
+                this.show_mensaje(response.data.mensaje, response.data.status);
+              }
+            }
+          ).catch(
+            (error) => {
+              console.log("Error:" + error);
+            }
+          )
+      },
+      show_mensaje(mensaje, status) {
+        const h = this.$createElement;
+        const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+        const vNodesTitle = h(
+          "div",
+          { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+          [h("strong", { class: "mr-2" }, "Mensaje:")]
+        );
+        this.$bvToast.toast([vNodesMsg], {
+          title: [vNodesTitle],
+          solid: true,
+          variant: status ? "success" : "danger",
+        });
       },
     }
 }

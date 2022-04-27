@@ -224,7 +224,6 @@ export default {
         .post(("escalafon/registrar-vacunas"), formData)
         .then(response => {
           if(response.data.status){
-            console.log("Se registro la vacuna correctamente");
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
         })
