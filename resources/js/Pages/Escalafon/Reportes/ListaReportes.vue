@@ -99,7 +99,7 @@
       </b-col> -->
         <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
 
-              <!-- <b-form-group  
+              <b-form-group  
               label="Grado"
               label-for="initial-sort-select"
               label-cols-sm="3"
@@ -115,11 +115,11 @@
                     style="border-radius:8px;"
                     label="text"
                     value="value"
-                    placeholder="Búsqueda por escuela"
+                    placeholder="Búsqueda por Grado"
                     trim
                   />
-                </b-form-group> -->
-                 <b-form-group
+                </b-form-group>
+                 <!-- <b-form-group
           label="Grados"
           label-for="per-page-select"
           label-cols-sm="6"
@@ -135,7 +135,7 @@
             :options="grados"
             size="sm"
           ></b-form-select>
-        </b-form-group>
+        </b-form-group> -->
         <!-- <b-form-group
               label="Grado"
               label-for="initial-sort-select"
@@ -194,7 +194,7 @@
       <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
 
           <b-form-group  
-              label="Institución"
+              label="Tipo Institución"
               label-for="initial-sort-select"
               label-cols-sm="3"
               label-align-sm="right"
@@ -203,13 +203,13 @@
                 >
                   <v-select
                     size="lg"
-                    v-model="filterGrados.tipo_institucion"
-                    :options="list_tipo_institucion"
+                    v-model="filterGrados.tipo_instituciones"
+                    :options="tipo_instituciones"
                     class="input"
                     style="border-radius:8px;"
                     label="text"
                     value="value"
-                    placeholder="Búsqueda por institución"
+                    placeholder="Búsqueda por tipo de institución"
       
                     trim
                   />
@@ -230,7 +230,7 @@
               ></b-form-select>
             </b-form-group> -->
       </b-col>
-       <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
+       <!-- <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
 
                <b-form-group   label="Fecha de Obtención"
               label-for="initial-sort-select"
@@ -254,26 +254,10 @@
                   </template>
                   </b-form-datepicker>
                 </b-form-group>
-
-        <!-- <b-form-group
-              label="Fecha de Obtención"
-              label-for="initial-sort-select"
-              label-cols-sm="3"
-              label-align-sm="right"
-              label-size="sm"
-              class="mb-0"
-            >
-              <b-form-select
-                id="initial-sort-select"
-                v-model="filterGrados.tipo_categorias"
-                :options="estado_civil"
-                size="sm"
-              ></b-form-select>
-            </b-form-group> -->
-      </b-col>
+      </b-col> -->
     </b-row>
     <b-row>
-         <b-col lg="6" class="my-1">
+      <b-col lg="6" class="my-1">
         <b-form-group
           label="Filtrar"
           label-for="filter-input"
@@ -296,42 +280,7 @@
           </b-input-group>
         </b-form-group>
       </b-col>
-    <!-- <b-col lg="6" class="my-1">
-        <b-form-group
-          label="Clasificar"
-          label-for="sort-by-select"
-          label-cols-sm="3"
-          label-align-sm="right"
-          label-size="sm"
-          class="mb-0" 
-          v-slot="{ ariaDescribedby }"
-        >
-          <b-input-group size="sm">
-            <b-form-select
-              id="sort-by-select"
-              v-model="sortBy"
-              :options="sortOptions"
-              :aria-describedby="ariaDescribedby"
-              class="w-75"
-            >
-              <template #first>
-                <option value="">-- none --</option>
-              </template>
-            </b-form-select>
-
-            <b-form-select
-              v-model="sortDesc"
-              :disabled="!sortBy"
-              :aria-describedby="ariaDescribedby"
-              size="sm"
-              class="w-25"
-            >
-              <option :value="false">Asc</option>
-              <option :value="true">Desc</option>
-            </b-form-select>
-          </b-input-group>
-        </b-form-group>
-      </b-col> -->
+    
     <b-col sm="5" md="6" class="my-1">
         <b-form-group
           label="Per page"
@@ -427,10 +376,10 @@
     </b-card-group>
     <b-row>
       <b-col  lg="6" class="my-1">
-          <b-button class="btn-warning" v-if="modalidad.categoria == 1" @click="exportReporte">Descargar Excel</b-button>
+          <b-button class="btn-warning" v-if="modalidad.categoria == 1 || modalidad.categoria == 2" @click="exportReporte">Descargar Excel</b-button>
       </b-col>   
       <b-col  lg="6" class="my-1">
-           <b-button  v-if="modalidad.categoria == 1 || modalidad.categoria == 2" class="btn-success" @click="filterTable()">Generar reporte</b-button>
+           <b-button  v-if="modalidad.categoria == 1 || modalidad.categoria == 2" class="btn-success" @click="filterTable()">Buscar</b-button>
       </b-col>
     </b-row>
     <p>Cantidad de registros : {{this.totalRows}} </p>
@@ -635,7 +584,7 @@ import JsonExcel from "vue-json-excel";
 
 export default {
   name: "operador.reportes.generales",
-  props: ["procesos", "fases"],
+  props: ["grados", "institucion","tipo_instituciones"],
   components: {
     AdminLayout,
     downloadExcel: JsonExcel,
@@ -682,14 +631,14 @@ export default {
         ],
           fieldsGrados: [
           { key: 'idgenerado', label: 'N°'},
-          { key: 'nombres', label: 'Nombres', sortable: true, sortDirection: 'desc' },
-          { key: 'apellido_paterno', label: 'Apellido Paterno', sortable: true, sortDirection: 'desc' },
-          { key: 'apellido_materno', label: 'Apellido Materno', sortable: true, sortDirection: 'desc' },
+          { key: 'nombres_apellido', label: 'Nombres', sortable: true, sortDirection: 'desc' },
+          // { key: 'apellido_paterno', label: 'Apellido Paterno', sortable: true, sortDirection: 'desc' },
+          // { key: 'apellido_materno', label: 'Apellido Materno', sortable: true, sortDirection: 'desc' },
           { key: 'grado', label: 'grado', sortable: true, sortDirection: 'desc' },
           { key: 'institucion', label: 'institución', sortable: true, sortDirection: 'desc' },
           { key: 'tipo_institucion', label: 'tipo institución', sortable: true, sortDirection: 'desc' },
-          { key: 'fecha', label: 'Fecha Obtención', sortable: true, sortDirection: 'desc' },
-          { key: 'validado', label: 'Valido por Sunedu', sortable: true, sortDirection: 'desc' },
+          // { key: 'fecha', label: 'Fecha Obtención', sortable: true, sortDirection: 'desc' },
+          // { key: 'validado', label: 'Valido por Sunedu', sortable: true, sortDirection: 'desc' },
           { key: 'actions', label: 'Actions' }
         ],
         fieldsTotal :[],
@@ -743,32 +692,25 @@ export default {
            { value: 'F', text: "FISICA" },
            { value: 'M', text: "MATEMATICAS" },
       ],
-      grados:[
-           { value: 'NA', text: "NA" },
-           { value: 'BACHILLER', text: "BACHILLER" },
-           { value: 'DOCTORADO', text: "DOCTORADO" },
-           { value: 'MAESTRIA', text: "MAESTRIA" },
-            { value: 'TECNICO', text: "TECNICO" },
-      ],
-      institucion:[
-           { value: 'UNIVERSIDAD NACIONAL DE SAN AGUSTIN', text: "UNIVERSIDAD NACIONAL DE SAN AGUSTIN" },
-           { value: 'LA SALLE', text: "LA SALLE" },
-           { value: 'CESCA', text: "CESCA" },
-
-      ],
-      list_tipo_institucion:[
-           { value: 'SUPERIOR', text: "SUPERIOR" },
-           { value: 'TECNICO', text: "TECNICO" },
-      ],
+     
+      // institucion:[
+      //      { value: 'UNIVERSIDAD NACIONAL DE SAN AGUSTIN', text: "UNIVERSIDAD NACIONAL DE SAN AGUSTIN" },
+      //      { value: 'LA SALLE', text: "LA SALLE" },
+      //      { value: 'CESCA', text: "CESCA" },
+      // ],
+      // list_tipo_institucion:[
+      //      { value: 'SUPERIOR', text: "SUPERIOR" },
+      //      { value: 'TECNICO', text: "TECNICO" },
+      // ],
       filter2: {
         sexo: "NA",
         estado_civil:"NA",
         grupo_sanguineo:"NA"
       },
       filterGrados: {
-        grado:"NA",
-        institucion:"NA",
-        tipo_institucion:"NA",
+        grado:{value:'NA',text:'NA'},
+        institucion:{value:'NA',text:'NA'},
+        tipo_instituciones:{value:'NA',text:'NA'},
         fecha_obtencion:"NA"
       },
 
@@ -806,8 +748,17 @@ export default {
   },
   created() {
     this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados],
-    console.log("mm " ,this.fieldsTotal);
     this.items = [];
+    this.grados.unshift({value:'NA',text:'NA'})
+    this.institucion.unshift({value:'NA',text:'NA'})
+    this.tipo_instituciones.unshift({value:'NA',text:'NA'})
+    // if(this.filterGrados.institucion.value='undefined')this.filterGrados.institucion.value='NA'
+    // this.filterGrados.tipo_institucion.value ='NA'
+    //this.grados.reverse();
+
+
+
+   
     // this.fieldsTotal.push(this.fields);
     // this.fieldsTotal.push(this.fields2);
     // console.log("aaaa ",this.fieldsTotal);
@@ -826,7 +777,7 @@ export default {
     async filterTable() {
     //  this.items=[];
       try {
-        console.log("aaaa" ,this.modalidad.categoria);
+        console.log("aaaa" ,this.filterGrados.institucion.value);
      
 
         switch(this.modalidad.categoria){
@@ -850,11 +801,11 @@ export default {
             console.log("entre 2");
             let params =
             "?grado=" +
-            this.filterGrados.grado +
+            this.filterGrados.grado.value +
             "&institucion="+
             this.filterGrados.institucion.value+
             "&tipo_institucion="+
-            this.filterGrados.tipo_institucion.value+
+            this.filterGrados.tipo_instituciones.value+
             "&fecha_obtencion="+
             this.filterGrados.fecha_obtencion
             const response = await axios.get(
@@ -943,6 +894,9 @@ export default {
       window.open(route("escalafon.ccreporteGerencialGrupoSanguineo"), "_blank");
     },
     exportReporte(){
+
+      switch(this.modalidad.categoria){
+        case 1 :{
         let params =
           "?tipo_sexo=" +
           this.filter2.sexo +
@@ -950,7 +904,23 @@ export default {
           this.filter2.estado_civil+
           "&tipo_grupo_sanguineo="+
           this.filter2.grupo_sanguineo
-      window.open(`https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/generalPersona/export${params}`, "_blank");
+          window.open(`https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/generalPersona/export${params}`, "_blank");
+          break;
+        }
+        case 2 :{
+            let params =
+            "?grado=" +
+            this.filterGrados.grado.value +
+            "&institucion="+
+            this.filterGrados.institucion.value+
+            "&tipo_institucion="+
+            this.filterGrados.tipo_instituciones.value
+            window.open(`https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/generalGrados/export${params}`, "_blank");
+            break;
+        }
+         default:
+      
+      }
     },
     exportExcel() {
       if (this.reportData.length > 0) {

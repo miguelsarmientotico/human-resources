@@ -124,7 +124,9 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                      <tabs-vacunaciones>
+                      <tabs-vacunaciones
+                        :persona_id="persona_id"
+                      >
                       </tabs-vacunaciones>
                     </b-alert>
                   </b-container>

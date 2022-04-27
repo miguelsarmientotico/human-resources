@@ -42,7 +42,6 @@
                     size="sm"
                     class="input"
                     placeholder="Ingrese descripcion del grado"
-                    @keypress="isText($event)"
                     :formatter="formatter"
                     autocomplete="off"
                     :readonly="accion == 'Mostrar'"

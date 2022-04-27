@@ -21,18 +21,37 @@ use App\Exports\RrrhhGradosBachiller;
 use App\Exports\RrhhDependenciaGeneral;
 use App\Exports\RrhhGerencialGrupoSanguineo;
 use App\Exports\RrhhGeneralPersona;
+use App\Exports\RrhhGeneralGrados;
 
+use App\Models\Grado;
+use App\Models\Institucion;
+use App\Models\TipoInstitucion;
 
 class ReporteControllerGeneral extends Controller
 {
-    public function showDashboard()
+    public function showReportes()
     {
-        
+        \Log::info("entreee");
     }
 
     public function index()
     {
-        return Inertia::render('Escalafon/Reportes/ListaReportes');
+        
+        // $grados = ['value' => 'NA', 'text' => 'NA'];
+        $grados = Grado::select('descripcion as value', 'descripcion as text')->orderBy('descripcion','ASC')->get();
+
+        $institucion = Institucion::select('descripcion as value', 'descripcion as text')->orderBy('descripcion','ASC')->get();
+
+        $tipo_institucion = TipoInstitucion::select('descripcion as value', 'descripcion as text')->orderBy('descripcion','ASC')->get();
+
+        \Log::info($grados);
+        $convenios_dataset=2;
+        return Inertia::render('Escalafon/Reportes/ListaReportes',[
+            'grados' => $grados,
+            'institucion' => $institucion,
+            'tipo_instituciones' => $tipo_institucion
+        ]);
+       
     }
 
     public function getReporteRecursosHumanosRelacionados() 
@@ -119,6 +138,13 @@ class ReporteControllerGeneral extends Controller
         return Excel::download(new RrhhGeneralPersona( $request->tipo_sexo,$request->tipo_estado_civil,$request->tipo_grupo_sanguineo
     ), 'generalPersona.xlsx');
     }
+    public function exportGeneralGrados(Request $request)
+    {
+        return Excel::download(new RrhhGeneralGrados( $request->grado,$request->institucion,$request->tipo_institucion
+    ), 'generalGrados.xlsx');
+    }
+
+
     public function listarGeneralPersona(Request $request)
     {
       
@@ -156,47 +182,34 @@ class ReporteControllerGeneral extends Controller
         // INNER JOIN grados ON estudios.grado_id = grados.id
         // INNER JOIN instituciones ON estudios.institucion_id = instituciones.id
         // INNER JOIN tipo_instituciones ON instituciones.tipo_institucion_id = tipo_instituciones.id
-        \Log::info($request);
+        
         $query=\DB::table('personas')
         ->join('estudios', 'personas.id', '=', 'estudios.persona_id')
         ->join('grados', 'estudios.grado_id', '=', 'grados.id')
         ->join('instituciones', 'estudios.institucion_id', '=', 'instituciones.id')
         ->join('tipo_instituciones', 'instituciones.tipo_institucion_id', '=', 'tipo_instituciones.id')
-        ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),"nombres","apellido_paterno","apellido_materno","grados.descripcion as grado","instituciones.descripcion as institucion",
+        ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),\DB::raw("CONCAT(nombres,' ',apellido_paterno,' ',apellido_materno) as nombres_apellido"),"grados.descripcion as grado","instituciones.descripcion as institucion",
         "tipo_instituciones.descripcion as tipo_institucion","estudios.fecha_obtencion as fecha","estudios.validado_sunedu as validado")
+
+
         ->when($request->grado != 'NA', function ($q) use ($request) {
                      return $q->where('grados.descripcion', '=' ,$request->grado);
             })
-    //     ->when($request->grado != 'undefined', function ($q) use ($request) {
-    //             return $q->where('grados.descripcion', '=' ,$request->grado);
-    //    })
+        ->when($request->institucion != 'NA', function ($q) use ($request) {
+                return $q->where('instituciones.descripcion', '=' ,$request->institucion);
+        })
+        ->when($request->tipo_institucion != 'NA', function ($q) use ($request) {
+            return $q->where('tipo_instituciones.descripcion', '=' ,$request->tipo_institucion);
+    })->get();
 
+    \Log::info($query);
 
-        // ->when($request->institucion != 'NA', function ($q) use ($request) {
-//     return $q->where('instituciones.descripcion', '=' ,$request->institucion);
-// $query=\DB::table('personas')
-// ->join('estudios', 'personas.id', '=', 'estudios.persona_id')
-// ->join('grados', 'estudios.grado_id', '=', 'grados.id')
-// ->join('instituciones', 'estudios.institucion_id', '=', 'instituciones.id')
-// ->join('tipo_instituciones', 'instituciones.tipo_institucion_id', '=', 'tipo_instituciones.id')
-// ->select("persona.nombres")
-
-// ->when($request->institucion != 'NA', function ($q) use ($request) {
-//     return $q->where('instituciones.descripcion', '=' ,$request->institucion);
-// })
-// ->when($request->tipo_institucion != 'NA', function ($q) use ($request) {
-//     return $q->where('tipo_instituciones.descripcion', '=' ,$request->tipo_institucion);
-// })
-// ->when($request->fecha_obtencion != 'NA', function ($q) use ($request) {
-//     return $q->where('estudios.fecha_obtencion', '=' ,$request->fecha_obtencion);
-// })
-->get();
-if ($query){
-    return $query;
-}
-else{
-    return [];
-}
+    if ($query){
+        return $query;
+    }
+    else{
+        return [];
+    }
 
 
 }

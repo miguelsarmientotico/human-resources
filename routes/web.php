@@ -90,6 +90,10 @@ Route::name('admin.')->prefix('admin')->group(function () {
 });
 
 
+Route::name('admin.')->prefix('admin')->group(function () {
+  Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
+});
+// Route::get('/reportes', [ReporteControllerGeneral::class, 'showReportes'])->name('reportes');
 Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
 Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
 
@@ -137,8 +141,10 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/registrar-familiar', [PersonalController::class, 'registrarFamiliar'])->name('registrar_familiar');
   // AGREGANDO VACUNAS
   Route::post('/registrar-vacunas', [PersonalController::class, 'registrarVacunas'])->name('registrar_vacunas');
-// AGREGANDO NUMEROS
+  // AGREGANDO NUMEROS
   Route::post('/registrar-numeros', [PersonalController::class, 'registrarNumeros'])->name('registrar_numeros');
+  // AGREGANDO DATOS MEDICOS
+  Route::post('/registrar-datos-medicos', [PersonalController::class, 'registrarDatosMedicos'])->name('registrar_datos_medicos');
 
   // ACTUALIZANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
   Route::post('/actualizar-documento/{documento_identidad}', [PersonalController::class, 'actualizarDocumento'])->name('actualizar_documento');
@@ -375,9 +381,13 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   
   Route::get('/reportes-general/generalPersona/export', [ReporteControllerGeneral::class, 'exportGeneralPersona'])->name('reportes.exportGeneralPersona');
 
+  Route::get('/reportes-general/generalGrados/export', [ReporteControllerGeneral::class, 'exportGeneralGrados'])->name('reportes.exportGeneralGrados');
+
   Route::get('/reportes-general/listar-general-persona', [ReporteControllerGeneral::class, 'listarGeneralPersona'])->name('reportes.listarGeneralPersona');
 
   Route::get('/reportes-general/listar-grado-persona', [ReporteControllerGeneral::class, 'listarGradoPersona'])->name('reportes.listarGradoPersona');
+  
+  
 
 });
 

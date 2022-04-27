@@ -7,26 +7,26 @@
             :header="`Información de Vacuna`"
             header-bg-variant="secondary"
             header-text-variant="white">
-              <div 
-              v-for="(applicant, counter) in applicants"
-              v-bind:key="counter">
+              <div v-for="(input, i) in vacunaForm" :key="i">
                 <b-row>
                   <b-col>
+                    <!-- <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+                    variant="secondary" >{{counter+1}}° Dosis:</label> -->
                     <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-                    variant="secondary">{{counter+1}}° Dosis:</label>
+                    variant="secondary" >Ingrese datos de vacunación</label>
                   </b-col>
                   <b-col class="text-right">
-                    <b-button style="background-color:white; border-color:white" @click="deleteVacuna(counter)" size="sm">
+                    <b-button style="background-color:white; border-color:white" @click="remove(i)" size="sm">
                       <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
                     </b-button>
                   </b-col>
                 </b-row>
                 <b-row>
-                  <b-col cols="3">
+                  <b-col>
                     <b-form-group label-size="sm" label="Tipo de Vacuna:" class="label">
                       <b-form-select
                       size="sm"
-                      v-model="vacunaForm.tipo_vacuna_id"
+                      v-model="input.tipo_vacuna_id"
                       class="input mt-0"
                       :options="optionVacuna"
                       trim
@@ -37,16 +37,31 @@
                       </b-form-select>
                     </b-form-group>
                   </b-col>
-                
-
-                  <b-col cols="3">
+                  <b-col>
+                    <b-form-group label-size="sm" label="Número de Dosis:" class="label">
+                      <b-form-select
+                      size="sm"
+                      v-model="input.numero_dosis"
+                      class="input mt-0"
+                      :options="optionNDosis"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione # dosis</option>
+                      </template>
+                      </b-form-select>
+                    </b-form-group>
+                  </b-col>
+                </b-row>
+                <b-row>
+                  <b-col>
                     <b-form-group
                       label="Fecha de vacunación:"
                       class="label"
                       label-size="sm"
                     >
                       <b-form-datepicker
-                        v-model="vacunaForm.fecha_vacuna"
+                        v-model="input.fecha_vacuna"
                         size="sm"
                         class="mb-2 input"
                         placeholder="Seleccione fecha"
@@ -56,14 +71,14 @@
                         </b-form-datepicker>
                     </b-form-group>
                   </b-col>
-                  <b-col cols="6">
+                  <b-col>
                     <b-form-group
                       label="Fabricante - #Lote:"
                       class="label"
                       label-size="sm"
                     >
                       <b-form-input
-                        v-model="vacunaForm.fabricante_lote"
+                        v-model="input.fabricante_lote"
                         size="sm"
                         class="input"
                         placeholder="Ingrese el fabricante y el número de lote"
@@ -84,7 +99,7 @@
                     >
                       <b-form-input
                         size="sm"
-                        v-model="vacunaForm.lugar_direccion"
+                        v-model="input.lugar_direccion"
                         class="input"
                         placeholder="Ingrese el lugar de vacunación"
                         autocomplete="off"
@@ -97,7 +112,7 @@
                 </b-row>
                 <hr>
               </div>
-            <b-button size="sm" variant="success" @click="addVacuna" class="text-center">(+) Añadir Dosis</b-button>
+            <b-button size="sm" variant="success" @click="add" class="text-center">(+) Añadir dosis</b-button>
             <b-row>
               <b-card-body class="text-center tw-justify-items-center">
                 <div
@@ -149,51 +164,64 @@
 <script>
 export default {
   name: "tabs-vacunaciones",
+  props: {
+    persona_id: Number,
+  },
   data() {
     return {
       files: {
         status_doc: null,
         file_doc: null,
       },
-      applicants:[
-        {
-          previous: '',
-          expiration:''
-        }
-      ],
       optionVacuna: [
           { value: 1, text: 'COVID-19' },
       ],
-      vacunaForm: {
-        persona_id: 1,
+      optionNDosis: [
+        { value: "1", text: "Primera"},
+        { value: "2", text: "Segunda"},
+        { value: "3", text: "Tercera"},
+      ],
+      vacunaForm: [{
+        persona_id: this.persona_id,
         tipo_vacuna_id: null,
-        numero_dosis: "1",
+        numero_dosis: null,
         fecha_vacuna: null,
         fabricante_lote: null,
-        lugar_direccion: null,        
-      },
+        lugar_direccion: null,
+      }],
     }
   },
   methods: {
+    add () {
+      this.vacunaForm.push({
+        persona_id: this.persona_id,
+        tipo_vacuna_id: null,
+        numero_dosis: null,
+        fecha_vacuna: null,
+        fabricante_lote: null,
+        lugar_direccion: null,
+      })
+    },
+
+    remove (index) {
+      this.vacunaForm.splice(index, 1)
+      //console.log(this.vacunaForm)  
+    },
+
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
       this.files.status_doc =  true;
     },
-    addVacuna(){
-      this.applicants.push({
-        previous:'',
-        expiration: ''
-      })
-    },
-    deleteVacuna(counter){
-      this.applicants.splice(counter,1);
-    },
     limpiar(){  
     },
     registrar(){
+      let formData = new FormData();
+      const json = JSON.stringify(this.vacunaForm);
+      formData.append("vacunaForm", json);
+
       axios
-        .post(("escalafon/registrar-vacunas"), this.vacunaForm)
+        .post(("escalafon/registrar-vacunas"), formData)
         .then(response => {
           if(response.data.status){
             console.log("Se registro la vacuna correctamente");
