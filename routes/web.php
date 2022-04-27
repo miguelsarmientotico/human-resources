@@ -89,6 +89,10 @@ Route::name('admin.')->prefix('admin')->group(function () {
 });
 
 
+Route::name('admin.')->prefix('admin')->group(function () {
+  Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
+});
+// Route::get('/reportes', [ReporteControllerGeneral::class, 'showReportes'])->name('reportes');
 Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
 Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
 
@@ -371,9 +375,13 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   
   Route::get('/reportes-general/generalPersona/export', [ReporteControllerGeneral::class, 'exportGeneralPersona'])->name('reportes.exportGeneralPersona');
 
+  Route::get('/reportes-general/generalGrados/export', [ReporteControllerGeneral::class, 'exportGeneralGrados'])->name('reportes.exportGeneralGrados');
+
   Route::get('/reportes-general/listar-general-persona', [ReporteControllerGeneral::class, 'listarGeneralPersona'])->name('reportes.listarGeneralPersona');
 
   Route::get('/reportes-general/listar-grado-persona', [ReporteControllerGeneral::class, 'listarGradoPersona'])->name('reportes.listarGradoPersona');
+  
+  
 
 });
 
