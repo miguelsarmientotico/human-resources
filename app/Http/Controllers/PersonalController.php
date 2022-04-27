@@ -19,6 +19,7 @@ use App\Models\InfoDireccion;
 use App\Models\Estudio;
 use App\Models\InfoVacuna;
 use App\Models\InfoNumeros;
+use App\Models\InfoMedica;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -604,17 +605,26 @@ class PersonalController extends Controller
         }
     }
 
-    public function registrarVacunas(Request $request){
+    public function registrarVacunas(Request $request)
+    {
+        $this->validate($request, [
+            'vacunaForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['vacunaForm']);
+
         try{
             \DB::beginTransaction();
-            $registro_vacuna = new InfoVacuna;
-            $registro_vacuna->tipo_vacuna_id = $request->tipo_vacuna_id;
-            $registro_vacuna->persona_id = $request->persona_id;
-            $registro_vacuna->fecha_vacuna = $request->fecha_vacuna;
-            $registro_vacuna->numero_dosis = $request->numero_dosis;
-            $registro_vacuna->fabricante_lote = $request->fabricante_lote;
-            $registro_vacuna->lugar_direccion = $request->lugar_direccion;
-            $registro_vacuna->save();
+            foreach($form as $data){
+                $infoVacuna = new InfoVacuna();
+                $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
+                $infoVacuna->persona_id = $data->persona_id;
+                $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
+                $infoVacuna->numero_dosis = $data->numero_dosis;
+                $infoVacuna->fabricante_lote = $data->fabricante_lote;
+                $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                $infoVacuna->save();
+            }
             \DB::commit();
             $msg = "Registro de vacunación exitosa!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
@@ -624,6 +634,10 @@ class PersonalController extends Controller
             $msg = "No se pudo registrar la vacuna.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
+    }
+    public function registrarDatosMedicos(Request $request){
+
+
     }
 
     public function registrarNumeros(Request $request){
