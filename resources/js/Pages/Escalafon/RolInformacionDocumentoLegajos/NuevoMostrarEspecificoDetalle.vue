@@ -72,7 +72,7 @@
                 :disabled="tabRol"
               >
                 <b-form>
-                  <b-form-group id="input-group-2" label="Seleccionar el Nuevo Puesto Laboral:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Seleccionar Rol:" label-for="input-2">
                     <v-select
                       v-model="formRolInformacion.rol_id"
                       :options="rolesfiltrado"
@@ -80,6 +80,23 @@
                       value="id"
                       :reduce="(rol) => rol.id"
                       placeholder="Búsqueda Puesto Laboral"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Seleccionar Categoria Laboral:" label-for="input-2">
+                    <v-select
+                      :options="categorias"
+                      label="name"
+                      value="id"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda por Categoria Laboral"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
@@ -202,6 +219,40 @@
                     </div>
                   </b-form-group>
 
+                  <b-form-group id="input-group-2" label="Seleccionar Tipo de Ley de Ingreso:" label-for="input-2">
+                    <v-select
+                      :options="ley_ingresos"
+                      label="descripcion"
+                      value="id"
+                      :reduce="(ley_ingreso) => ley_ingreso.id"
+                      placeholder="Búsqueda por Tipo de Categoria"
+                      :disabled="accionInfo == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.categoria.value" class="text-danger">
+                      {{ errors.categoria.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Seleccione el Regimen:" label-for="input-2">
+                    <v-select
+                      :options="regimenes"
+                      label="descripcion"
+                      value="id"
+                      :reduce="(regimene) => regimene.id"
+                      placeholder="Búsqueda por Regimen"
+                      :disabled="accionInfo == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.categoria.value" class="text-danger">
+                      {{ errors.categoria.message }}
+                    </div>
+                  </b-form-group>
                   <b-form-group id="input-group-2" label="Seleccionar Tipo de Categoria:" label-for="input-2">
                     <v-select
                       v-model="formInformacionRol.tipo_categoria_id"
@@ -574,7 +625,41 @@ export default {
         }
       },
       rolesfiltrado: [],
-      roltitulo: ''
+      roltitulo: '',
+      regimenes: [
+        {
+          id: 1,
+          descripcion: "Docente 1"
+        },
+        {
+          id: 2,
+          descripcion: "Docente 2"
+        },
+        {
+          id: 3,
+          descripcion: "Docente 3"
+        },
+      ],
+      ley_ingresos: [
+        {
+          id: 1,
+          descripcion: "CAS"
+        },
+        {
+          id: 2,
+          descripcion: "Ley 00001"
+        },
+      ],
+      categorias: [
+        {
+          id: 1,
+          name: "administrativo"
+        },
+        {
+          id: 2,
+          name: "docente"
+        },
+      ]
     };
   },
   created() {
