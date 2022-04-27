@@ -138,28 +138,43 @@ class PersonalController extends Controller
 
     public function store(Request $request)
     {
+        $this->validate($request, [
+            'legajoForm' => 'required',
+            'numeroForm' => 'required',            
+        ]);
+        $newData = $request->all();
+        $form_legajo = json_decode($newData['legajoForm']);
+        $form_numero = json_decode($newData['numeroForm']);
+        // dd($form_legajo);
         try {
             \DB::beginTransaction();
 
             $persona = new Persona;
-            $persona->nombres = $request->nombres;
-            $persona->apellido_paterno = $request->apellido_paterno;
-            $persona->apellido_materno = $request->apellido_materno;
-            $persona->nacionalidad = $request->nacionalidad;
-            $persona->sexo = $request->sexo;
-            $persona->fecha_nacimiento = $request->fecha_nacimiento;
-            $persona->correo_institucional = $request->correo_institucional;
-            $persona->correo_principal = $request->correo_principal;
-            // $persona->telefono = $request->telefono;
-            // $persona->celular = $request->celular;
-            $persona->estado_civil = $request->estado_civil;
-            $persona->grupo_sanguineo = $request->grupo_sanguineo;
+            $persona->nombres = $form_legajo->nombres;
+            $persona->apellido_paterno = $form_legajo->apellido_paterno;
+            $persona->apellido_materno = $form_legajo->apellido_materno;
+            $persona->nacionalidad = $form_legajo->nacionalidad;
+            $persona->sexo = $form_legajo->sexo;
+            $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
+            $persona->correo_institucional = $form_legajo->correo_institucional;
+            $persona->correo_principal = $form_legajo->correo_principal;
+            $persona->estado_civil = $form_legajo->estado_civil;
+            $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
             $year = now()->year;
             $persona->path = $year.'/';
             $persona->save();
 
             $persona->path = $persona->path . $persona->id;
             $persona->update();
+
+            foreach($form_numero as $data){            
+                $registro_numero = new InfoNumeros;
+                $registro_numero->persona_id = $persona->id;
+                $registro_numero->numero = $data->numero;
+                $registro_numero->descripcion = $data->descripcion;
+                $registro_numero->estado = $data->estado;
+                $registro_numero->save();
+            }
 
             \DB::commit();
             $msg = "Personal registrado exitosamente!";
@@ -605,6 +620,34 @@ class PersonalController extends Controller
         }
     }
 
+    public function registrarNumeros(Request $request){
+        $this->validate($request, [
+            'numeroForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['numeroForm']);
+
+        try{
+            \DB::beginTransaction();
+            foreach($form as $data){            
+                $registro_numero = new InfoNumeros;
+                $registro_numero->persona_id = $data->persona_id;
+                $registro_numero->numero = $data->numero;
+                $registro_numero->descripcion = $data->descripcion;
+                $registro_numero->estado = $data->estado;
+                $registro_numero->save();
+            }
+            \DB::commit();
+            $msg = "Registro de numeros exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarNumeros, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar el numero.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
     public function registrarVacunas(Request $request)
     {
         $this->validate($request, [
@@ -635,23 +678,30 @@ class PersonalController extends Controller
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
+
     public function registrarDatosMedicos(Request $request){
-
-
-    }
-
-    public function registrarNumeros(Request $request){
-        $registro_numero = new InfoNumeros;
-        $registro_numero->tipo_vacuna_id = $request->tipo_vacuna_id;
-        $registro_numero->persona_id = $request->persona_id;
-        $registro_numero->fecha_vacuna = $request->fecha_vacuna;
-        $registro_numero->numero_dosis = $request->numero_dosis;
-        $registro_numero->fabricante_lote = $request->fabricante_lote;
-        $registro_numero->lugar_direccion = $request->lugar_direccion;
-        if($registro_numero->save()){
-            $registro_numero->save();
+        try{
+            \DB::beginTransaction();
+            $datosMedicos = new InfoMedica();
+            $datosMedicos->persona_id = $request->persona_id;
+            $datosMedicos->descripcion_examen = $request->descripcion_examen;
+            $datosMedicos->fecha_examen = $request->fecha_examen;
+            $datosMedicos->fecha_inicio_descanso = $request->fecha_inicio_descanso;
+            $datosMedicos->fecha_fin_descanso = $request->fecha_fin_descanso;
+            $datosMedicos->horas_descanso = $request->horas_descanso;
+            $datosMedicos->save();            
+            \DB::commit();
+            $msg = "Registro de datos medicos exitoso!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e){
+            \DB::rollBack();
+            \Log::warning('registrarDatosMedicos, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar los datos medicos.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
         }
+
     }
+
 
     
 

@@ -136,7 +136,9 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                      <tabs-datos-medicos>
+                      <tabs-datos-medicos
+                        :persona_id="persona_id"
+                      >
                       </tabs-datos-medicos>
                     </b-alert>
                   </b-container>
