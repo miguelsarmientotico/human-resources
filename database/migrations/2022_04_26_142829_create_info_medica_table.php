@@ -23,6 +23,9 @@ class CreateInfoMedicaTable extends Migration
             $table->date('fecha_fin_descanso')->nullable()->comment("Fecha fin del examen medico");
             $table->integer('horas_descanso')->nullable()->comment("horas del descanso medico");
 
+            $table->timestamps();
+            $table->softDeletes();   
+
             $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
 
         });
