@@ -72,6 +72,38 @@
             </b-form-group>
       
         </b-col>
+        <b-col sm="5" md="6" class="my-1" v-if="modalidad.categoria == 1">
+          <b-row>
+           <b-col sm="5" md="6" class="my-1">
+             <b-form-group
+              label="signo"
+              label-for="initial-sort-select"
+              label-cols-sm="6"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"
+            >
+              <b-form-select
+                id="initial-sort-select"
+                v-model="filter2.signo"
+                :options="signo"
+                size="sm"
+                label-cols-sm="2"
+              ></b-form-select>
+            </b-form-group>
+            </b-col>
+            <b-col sm="5" md="6" class="my-1">
+                 <b-form-group   label="Edad"
+                  label-for="initial-sort-select"
+                  label-cols-sm="2"
+                  label-align-sm="right"
+                  label-size="sm"
+                  class="mb-0">
+                  <b-form-input  v-model="filter2.valor" id="input-sm" size="sm"></b-form-input>
+                </b-form-group>
+            </b-col>
+          </b-row>
+        </b-col>
     
     <!-- <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
 
@@ -623,6 +655,7 @@ export default {
           { key: 'nacionalidad', label: 'Nacionalidad', sortable: true, sortDirection: 'desc' },
           { key: 'sexo', label: 'Sexo', sortable: true, sortDirection: 'desc' },
           { key: 'fecha_nacimiento', label: 'Fecha Nacimiento', sortable: true, sortDirection: 'desc' },
+           { key: 'edad', label: 'Edad', sortable: true, sortDirection: 'desc' },
           { key: 'correo_institucional', label: 'Correo Institucional', sortable: true, sortDirection: 'desc' },
           { key: 'estado_civil', label: 'Estado Civil', sortable: true, sortDirection: 'desc' },
           { key: 'grupo_sanguineo', label: 'Grupo Sanguineo', sortable: true, sortDirection: 'desc' },
@@ -692,7 +725,14 @@ export default {
            { value: 'F', text: "FISICA" },
            { value: 'M', text: "MATEMATICAS" },
       ],
-     
+     signo:[
+        { value: 'NA', text: "NA" },
+        { value: '=', text: "=" },
+        { value: '<', text: "<" },
+        { value: '<=', text: "<=" },
+        { value: '>', text: ">" },
+        { value: '>=', text: ">=" },
+     ],
       // institucion:[
       //      { value: 'UNIVERSIDAD NACIONAL DE SAN AGUSTIN', text: "UNIVERSIDAD NACIONAL DE SAN AGUSTIN" },
       //      { value: 'LA SALLE', text: "LA SALLE" },
@@ -705,7 +745,9 @@ export default {
       filter2: {
         sexo: "NA",
         estado_civil:"NA",
-        grupo_sanguineo:"NA"
+        grupo_sanguineo:"NA",
+        singo:"NA",
+        valor:" "
       },
       filterGrados: {
         grado:{value:'NA',text:'NA'},
@@ -752,6 +794,7 @@ export default {
     this.grados.unshift({value:'NA',text:'NA'})
     this.institucion.unshift({value:'NA',text:'NA'})
     this.tipo_instituciones.unshift({value:'NA',text:'NA'})
+    // this.tipo_instituciones.unshift({value:'NA',text:'NA'})
     // if(this.filterGrados.institucion.value='undefined')this.filterGrados.institucion.value='NA'
     // this.filterGrados.tipo_institucion.value ='NA'
     //this.grados.reverse();
@@ -777,7 +820,7 @@ export default {
     async filterTable() {
     //  this.items=[];
       try {
-        console.log("aaaa" ,this.filterGrados.institucion.value);
+        console.log("aaaa" ,this.filter2.singo);
      
 
         switch(this.modalidad.categoria){
@@ -788,7 +831,11 @@ export default {
             "&tipo_estado_civil="+
             this.filter2.estado_civil+
             "&tipo_grupo_sanguineo="+
-            this.filter2.grupo_sanguineo
+            this.filter2.grupo_sanguineo+
+            "&signo="+
+            this.filter2.signo+
+            "&valor="+
+            this.filter2.valor
             const response = await axios.get(
             `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-general-persona${params}`
            )
