@@ -386,6 +386,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::get('/reportes-general/listar-general-persona', [ReporteControllerGeneral::class, 'listarGeneralPersona'])->name('reportes.listarGeneralPersona');
 
   Route::get('/reportes-general/listar-grado-persona', [ReporteControllerGeneral::class, 'listarGradoPersona'])->name('reportes.listarGradoPersona');
+
+  Route::get('/reportes-general/listar-idioma-persona', [ReporteControllerGeneral::class, 'listarIdiomaPersona'])->name('reportes.listarIdiomaPersona');
   
   
 
