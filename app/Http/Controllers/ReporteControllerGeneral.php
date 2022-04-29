@@ -250,8 +250,48 @@ public function listarIdiomaPersona(Request $request){
     else{
         return [];
     }
-    }
+}
 
+
+public function listarVacunaPersona(Request $request){
+
+    
+    // select nombres,info_vacunas.fecha_vacuna,info_vacunas.numero_dosis,info_vacunas.lugar_direccion ,tipo_vacunas.descripcion,info_vacunas.fabricante_lote
+    // from personas
+    // inner join info_vacunas on persona_id = info_vacunas.persona_id 
+    // inner join tipo_vacunas on info_vacunas.persona_id = tipo_vacunas.id
+  // ->when($request->direccion != 'NA', function ($q) use ($request) {
+        //     return $q->where('info_vacunas.lugar_direccion', '=' ,$request->direccion);
+        // })
+          // ->when($request->fecha_vacuna != 'NA', function ($q) use ($request) {
+        //         return $q->where('info_idiomas.nivel_conversacion', '=' ,$request->fecha_vacuna);
+        // })
+        $query=\DB::table('personas')
+        ->leftjoin('info_vacunas', 'personas.id', '=', 'info_vacunas.persona_id')
+        ->leftjoin('tipo_vacunas', 'info_vacunas.persona_id', '=', 'tipo_vacunas.id')
+        ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),\DB::raw("CONCAT(nombres,' ',apellido_paterno,' ',apellido_materno) as nombres_apellido"),"info_vacunas.fecha_vacuna","info_vacunas.numero_dosis","info_vacunas.lugar_direccion","tipo_vacunas.descripcion","info_vacunas.fabricante_lote")
+      
+        ->when($request->numero_dosis != 'NA', function ($q) use ($request) {
+                return $q->where('info_vacunas.numero_dosis', '=' ,$request->numero_dosis);
+        })
+        ->when($request->tipo_vacuna != 'NA', function ($q) use ($request) {
+            return $q->where('tipo_vacunas.descripcion', '=' ,$request->tipo_vacuna);
+        })
+        ->when($request->fabricante_vacuna != 'NA', function ($q) use ($request) {
+            return $q->where('info_vacunas.fabricante_lote', '=' ,$request->fabricante_vacuna);
+        })
+        // ->groupBy('info_vacunas.fecha_vacuna')->first()
+        ->get();
+    
+        \Log::info($query);
+    
+        if ($query){
+            return $query;
+        }
+        else{
+            return [];
+        }
+    }
 
 
     public function getReporteConveniosCoordinadores()
