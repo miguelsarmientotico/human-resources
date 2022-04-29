@@ -94,6 +94,12 @@ class PersonalController extends Controller
             ->orderBy('estudios.id', 'ASC')
             ->get();
 
+        $info_vacunas = InfoVacuna::join('tipo_vacunas as tv', 'tv.id', 'info_vacunas.tipo_vacuna_id')
+            ->select('info_vacunas.*', 'tv.descripcion')
+            ->where('info_vacunas.persona_id', $personal->id)
+            ->orderBy('info_vacunas.id', 'ASC')
+            ->get();
+
         $info_familiares = Familia::join('personas as p', 'p.id', 'familiares.familiar_persona_id')
             ->select('familiares.*', 'p.*')
             ->where('familiares.titular_persona_id', $personal->id)
@@ -121,7 +127,7 @@ class PersonalController extends Controller
             ->orderBy('info_discapacidades.id', 'ASC')
             ->get();
 
-        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades'));
+        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas'));
     }
 
     public function create()

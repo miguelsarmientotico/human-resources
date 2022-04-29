@@ -126,6 +126,7 @@
                     <b-alert variant="secondary" show>
                       <tabs-vacunaciones
                         :persona_id="persona_id"
+                        :info_vacunas="info_vacunas"
                       >
                       </tabs-vacunaciones>
                     </b-alert>
@@ -234,7 +235,7 @@ import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades"],
+  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas"],
   components: {
     AdminLayout,
     TabsFamilia,
@@ -290,6 +291,9 @@ export default {
     if(this.info_familiares.length){
       this.info_conyugue = this.info_familiares[0];
       this.info_hijos = this.info_familiares.slice(0);
+    }
+    if(this.info_vacunas.length){
+      console.log("info_vacunas", this.info_vacunas);
     }
   },
   beforeUpdate() {

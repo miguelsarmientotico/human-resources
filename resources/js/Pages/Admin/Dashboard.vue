@@ -48,7 +48,7 @@
           </b-card>
         </div>
       </div>
-      <div class="row">
+      <!--<div class="row">
         <div class="col-xl-12">
           <b-card type="default" header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
@@ -67,7 +67,7 @@
             </LineChart>
           </b-card>
         </div>
-      </div>
+      </div>-->
       <div class="row">
         <div class="col-xl-12">
           <b-card type="default" header-classes="bg-transparent">

@@ -166,6 +166,7 @@ export default {
   name: "tabs-vacunaciones",
   props: {
     persona_id: Number,
+    info_vacunas: Array,
   },
   data() {
     return {
@@ -174,7 +175,7 @@ export default {
         file_doc: null,
       },
       optionVacuna: [
-          { value: 1, text: 'COVID-19' },
+          // { value: 1, text: 'COVID-19' },
       ],
       optionNDosis: [
         { value: "1", text: "Primera"},
@@ -190,6 +191,10 @@ export default {
         lugar_direccion: null,
       }],
     }
+  },
+  created() {
+    console.log("info_vacunas", this.info_vacunas);
+    this.buscarDocuTipo();
   },
   methods: {
     add () {
@@ -231,6 +236,16 @@ export default {
           console.log("Error:" + error);
         })
     },    
+    async buscarDocuTipo() {
+      await axios
+        .get(`api/vacu_tipos/tipo-vacunas`)
+        .then(response => {
+          this.optionVacuna = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
       const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);

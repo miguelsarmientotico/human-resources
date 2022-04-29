@@ -89,6 +89,7 @@
                 :options="signo"
                 size="sm"
                 label-cols-sm="2"
+                @change="onChangeSigno($event)"
               ></b-form-select>
             </b-form-group>
             </b-col>
@@ -99,36 +100,12 @@
                   label-align-sm="right"
                   label-size="sm"
                   class="mb-0">
-                  <b-form-input  v-model="filter2.valor" id="input-sm" size="sm"></b-form-input>
+                  <b-form-input :disabled="txtbool" v-model="filter2.valor" id="input-sm" size="sm"></b-form-input>
                 </b-form-group>
             </b-col>
           </b-row>
         </b-col>
-    
-    <!-- <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
-
-             <b-form-group  
-              label="escuela"
-              label-for="initial-sort-select"
-              label-cols-sm="3"
-              label-align-sm="right"
-              label-size="sm"
-              class="mb-0"     
-                >
-                  <v-select
-                    size="lg"
-                    v-model="filterGrados.escuela_grado"
-                    :options="escuelas"
-                    class="input"
-                    style="border-radius:8px;"
-                    label="text"
-                    value="value"
-                    placeholder="Búsqueda por escuela"
-                    :disabled="accion == 'Mostrar'"
-                    trim
-                  />
-                </b-form-group>
-      </b-col> -->
+  
         <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
 
               <b-form-group  
@@ -151,38 +128,7 @@
                     trim
                   />
                 </b-form-group>
-                 <!-- <b-form-group
-          label="Grados"
-          label-for="per-page-select"
-          label-cols-sm="6"
-          label-cols-md="4"
-          label-cols-lg="3"
-          label-align-sm="right"
-          label-size="sm"
-          class="mb-0"
-        >
-          <b-form-select
-            id="per-page-select"
-            v-model="filterGrados.grado"
-            :options="grados"
-            size="sm"
-          ></b-form-select>
-        </b-form-group> -->
-        <!-- <b-form-group
-              label="Grado"
-              label-for="initial-sort-select"
-              label-cols-sm="3"
-              label-align-sm="right"
-              label-size="sm"
-              class="mb-0"
-            >
-              <b-form-select
-                id="initial-sort-select"
-                v-model="filterGrados.grado"
-                :options="grados"
-                size="sm"
-              ></b-form-select>
-            </b-form-group> -->
+         
       </b-col>
         <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
 
@@ -207,21 +153,6 @@
                     trim
                   />
               </b-form-group>
-        <!-- <b-form-group
-              label="Institución"
-              label-for="initial-sort-select"
-              label-cols-sm="3"
-              label-align-sm="right"
-              label-size="sm"
-              class="mb-0"
-            >
-              <b-form-select
-                id="initial-sort-select"
-                v-model="filterGrados.institucion"
-                :options="estado_civil"
-                size="sm"
-              ></b-form-select>
-            </b-form-group> -->
       </b-col>
       <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
 
@@ -246,8 +177,35 @@
                     trim
                   />
               </b-form-group>
-        <!-- <b-form-group
-              label="Tipo de Institución"
+      </b-col>
+         <b-col lg="6" class="my-1" v-if="modalidad.categoria == 3">
+
+          <b-form-group  
+              label="Idioma"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"     
+                >
+                  <v-select
+                    size="lg"
+                    v-model="filterIdioma.idioma"
+                    :options="idiomas"
+                    class="input"
+                    style="border-radius:8px;"
+                    label="text"
+                    value="value"
+                    placeholder="Búsqueda por tipo de institución"
+      
+                    trim
+                  />
+              </b-form-group>
+      </b-col>
+        <b-col lg="6" class="my-1" v-if="modalidad.categoria == 3">
+
+          <b-form-group
+              label="Nivel de Conversación"
               label-for="initial-sort-select"
               label-cols-sm="3"
               label-align-sm="right"
@@ -256,37 +214,149 @@
             >
               <b-form-select
                 id="initial-sort-select"
-                v-model="filterGrados.tipo_institucion"
-                :options="list_tipo_institucion"
+                v-model="filterIdioma.nivel_conversacion"
+                :options="nivelEscritura"
                 size="sm"
               ></b-form-select>
-            </b-form-group> -->
-      </b-col>
-       <!-- <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
+            </b-form-group>
+         </b-col>
+        <b-col lg="6" class="my-1" v-if="modalidad.categoria == 3">
 
-               <b-form-group   label="Fecha de Obtención"
+          <b-form-group
+              label="Nivel de Escritura"
               label-for="initial-sort-select"
               label-cols-sm="3"
               label-align-sm="right"
               label-size="sm"
               class="mb-0"
-                >
+            >
+              <b-form-select
+                id="initial-sort-select"
+                v-model="filterIdioma.nivel_escritura"
+                :options="nivelEscritura"
+                size="sm"
+              ></b-form-select>
+            </b-form-group>
+         </b-col>
+         <b-col sm="5" md="6" class="my-1" v-if="modalidad.categoria == 3">
+            <b-form-group   v-model="sortDirection"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm" 
+              class="mb-0"
+              label="¿Buscar idioma principal?"
+              v-slot="{ ariaDescribedby }">
+              <b-form-radio-group
+                v-model="filter2.es_principal"
+                :options="es_principal"
+                :aria-describedby="ariaDescribedby"
+                name="plain-inline"
+                plain
+              ></b-form-radio-group>
+          </b-form-group>
+        </b-col>
+        <b-col lg="6" class="my-1" v-if="modalidad.categoria == 4">
+
+          <b-form-group
+              label="Número de dosis"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"
+            >
+              <b-form-select
+                id="initial-sort-select"
+                v-model="filterVacuna.numero_dosis"
+                :options="list_numerodosis"
+                size="sm"
+              ></b-form-select>
+            </b-form-group>
+         </b-col>
+           <b-col lg="6" class="my-1" v-if="modalidad.categoria == 4">
+
+          <b-form-group
+              label="Tipo de Vacuna"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"
+            >
+              <b-form-select
+                id="initial-sort-select"
+                v-model="filterVacuna.tipo_vacuna"
+                :options="list_tipo_vacuna"
+                size="sm"
+              ></b-form-select>
+            </b-form-group>
+         </b-col>
+        <b-col lg="6" class="my-1" v-if="modalidad.categoria == 4">
+
+          <b-form-group
+              label="Fabricante"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"
+            >
+              <b-form-select
+                id="initial-sort-select"
+                v-model="filterVacuna.fabricante_vacuna"
+                :options="list_fabricante_vacuna"
+                size="sm"
+              ></b-form-select>
+            </b-form-group>
+         </b-col>
+
+           <b-col lg="6" class="my-1" v-if="modalidad.categoria == 5">
+              <template>
+                <div>
+                  <label for="datepicker-buttons">Fecha de Examen</label>
                   <b-form-datepicker
-                    id="example-datepicker"
-                    v-model="filterGrados.fecha_obtencion"
-    
-                    class="input"
-                    locale="es-ES"
-                    placeholder="Seleccione fecha"
-                    :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                    trim
-                  >
-                  <template v-slot:first>
-                        <option :value="null" disabled>Fije fecha de nacimiento</option>
-                  </template>
-                  </b-form-datepicker>
-                </b-form-group>
-      </b-col> -->
+                    id="datepicker-buttons0"
+                    today-button
+                    reset-button
+                    close-button
+                    v-model="filterHistorialMedico.fecha_examen"
+                    locale="es"
+                  ></b-form-datepicker>
+                </div>
+              </template>
+          </b-col>
+             <b-col lg="6" class="my-1" v-if="modalidad.categoria == 5">
+              <template>
+                <div>
+                  <label for="datepicker-buttons">Fecha Inicio Descanso </label>
+                  <b-form-datepicker
+                    id="datepicker-buttons1"
+                    today-button
+                    reset-button
+                    close-button
+                    v-model="filterHistorialMedico.fecha_inicio_descanso"
+                    locale="es"
+                  ></b-form-datepicker>
+                </div>
+              </template>
+          </b-col>
+             <b-col lg="6" class="my-1" v-if="modalidad.categoria == 5">
+              <template>
+                <div>
+                  <label for="datepicker-buttons2">Fecha Fin Descanso</label>
+                  <b-form-datepicker
+                    id="datepicker-buttons"
+                    today-button
+                    reset-button
+                    close-button
+                    v-model="filterHistorialMedico.fecha_fin_descanso"
+                    locale="es"
+                  ></b-form-datepicker>
+                </div>
+              </template>
+          </b-col>
+
+
     </b-row>
     <b-row>
       <b-col lg="6" class="my-1">
@@ -411,7 +481,8 @@
           <b-button class="btn-warning" v-if="modalidad.categoria == 1 || modalidad.categoria == 2" @click="exportReporte">Descargar Excel</b-button>
       </b-col>   
       <b-col  lg="6" class="my-1">
-           <b-button  v-if="modalidad.categoria == 1 || modalidad.categoria == 2" class="btn-success" @click="filterTable()">Buscar</b-button>
+           <b-button  v-if="modalidad.categoria == 1 || modalidad.categoria == 2 || 
+           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5" class="btn-success" @click="filterTable()">Buscar</b-button>
       </b-col>
     </b-row>
     <p>Cantidad de registros : {{this.totalRows}} </p>
@@ -616,34 +687,21 @@ import JsonExcel from "vue-json-excel";
 
 export default {
   name: "operador.reportes.generales",
-  props: ["grados", "institucion","tipo_instituciones"],
+  props: ["grados", "institucion","tipo_instituciones","idiomas"],
   components: {
     AdminLayout,
     downloadExcel: JsonExcel,
   },
   data() {
     return {
-        
-        options: [
+      txtbool:true,
+      options: [
           { text: 'First radio', value: 'first' },
           { text: 'Second radio', value: 'second' },
           { text: 'Third radio', value: 'third' }
         ],
       listPersonas: [],
-      items: [
-          // { isActive: true, age: 40, name: { first: 'Dickerson', last: 'Macdonald' } },
-          // { isActive: false, age: 21, name: { first: 'Larsen', last: 'Shaw' } },
-          // { isActive: false, age: 9,  name: { first: 'Mini', last: 'Navarro' }},
-          // { isActive: false, age: 89, name: { first: 'Geneva', last: 'Wilson' } },
-          // { isActive: true, age: 38, name: { first: 'Jami', last: 'Carney' } },
-          // { isActive: false, age: 27, name: { first: 'Essie', last: 'Dunlap' } },
-          // { isActive: true, age: 40, name: { first: 'Thor', last: 'Macdonald' } },
-          // { isActive: true, age: 87, name: { first: 'Larsen', last: 'Shaw' }},
-          // { isActive: false, age: 26, name: { first: 'Mitzi', last: 'Navarro' } },
-          // { isActive: false, age: 22, name: { first: 'Genevieve', last: 'Wilson' } },
-          // { isActive: true, age: 38, name: { first: 'John', last: 'Carney' } },
-          // { isActive: false, age: 29, name: { first: 'Dick', last: 'Dunlap' } }
-        ],
+      items: [],
           fields0: [
 
         ],
@@ -655,25 +713,51 @@ export default {
           { key: 'nacionalidad', label: 'Nacionalidad', sortable: true, sortDirection: 'desc' },
           { key: 'sexo', label: 'Sexo', sortable: true, sortDirection: 'desc' },
           { key: 'fecha_nacimiento', label: 'Fecha Nacimiento', sortable: true, sortDirection: 'desc' },
-           { key: 'edad', label: 'Edad', sortable: true, sortDirection: 'desc' },
+          { key: 'edad', label: 'Edad', sortable: true, sortDirection: 'desc' },
           { key: 'correo_institucional', label: 'Correo Institucional', sortable: true, sortDirection: 'desc' },
           { key: 'estado_civil', label: 'Estado Civil', sortable: true, sortDirection: 'desc' },
           { key: 'grupo_sanguineo', label: 'Grupo Sanguineo', sortable: true, sortDirection: 'desc' },
           { key: 'actions', label: 'Actions' },
-          // { key: 'index', label: 'index' }
         ],
-          fieldsGrados: [
+        fieldsGrados: [
           { key: 'idgenerado', label: 'N°'},
           { key: 'nombres_apellido', label: 'Nombres', sortable: true, sortDirection: 'desc' },
-          // { key: 'apellido_paterno', label: 'Apellido Paterno', sortable: true, sortDirection: 'desc' },
-          // { key: 'apellido_materno', label: 'Apellido Materno', sortable: true, sortDirection: 'desc' },
           { key: 'grado', label: 'grado', sortable: true, sortDirection: 'desc' },
           { key: 'institucion', label: 'institución', sortable: true, sortDirection: 'desc' },
           { key: 'tipo_institucion', label: 'tipo institución', sortable: true, sortDirection: 'desc' },
-          // { key: 'fecha', label: 'Fecha Obtención', sortable: true, sortDirection: 'desc' },
-          // { key: 'validado', label: 'Valido por Sunedu', sortable: true, sortDirection: 'desc' },
           { key: 'actions', label: 'Actions' }
         ],
+          fieldsIdiomas: [
+          { key: 'idgenerado', label: 'N°'},
+          { key: 'nombres_apellido', label: 'nombres', sortable: true, sortDirection: 'desc' },         
+          { key: 'idioma', label: 'grado', sortable: true, sortDirection: 'desc' },
+          { key: 'nivel_conversacion', label: 'nivel conversacion', sortable: true, sortDirection: 'desc' },
+          { key: 'nivel_escritura', label: 'nivel escritura', sortable: true, sortDirection: 'desc' },
+          { key: 'idioma_principal', label: 'idioma principal', sortable: true, sortDirection: 'desc' },
+          { key: 'actions', label: 'Actions' }
+        ],
+          fieldsVacunas: [
+          { key: 'idgenerado', label: 'N°'},
+          { key: 'nombres_apellido', label: 'nombres', sortable: true, sortDirection: 'desc' },         
+          { key: 'fecha_vacuna', label: 'Fecha de Vacunación', sortable: true, sortDirection: 'desc' },
+          { key: 'numero_dosis', label: 'Número de dosis', sortable: true, sortDirection: 'desc' },
+          { key: 'lugar_direccion', label: 'Lugar', sortable: true, sortDirection: 'desc' },
+          { key: 'descripcion', label: 'Tipo de Vacuna', sortable: true, sortDirection: 'desc' },
+          { key: 'fabricante_lote', label: 'Fabricante', sortable: true, sortDirection: 'desc' },
+          { key: 'actions', label: 'Actions' }
+        ],
+
+          fieldsHistorialVacuna: [
+          { key: 'idgenerado', label: 'N°'},
+          { key: 'nombres_apellido', label: 'nombres', sortable: true, sortDirection: 'desc' },         
+          { key: 'descripcion_examen', label: 'decripción', sortable: true, sortDirection: 'desc' },
+          { key: 'fecha_examen', label: 'fecha de exámen', sortable: true, sortDirection: 'desc' },
+          { key: 'fecha_inicio_descanso', label: 'fecha inicio descanso', sortable: true, sortDirection: 'desc' },
+          { key: 'fecha_fin_descanso', label: 'fecha fin descanso', sortable: true, sortDirection: 'desc' },
+          { key: 'horas_descanso', label: 'horas descanso', sortable: true, sortDirection: 'desc' },
+          { key: 'actions', label: 'Actions' }
+        ],
+
         fieldsTotal :[],
         totalRows: 1,
         currentPage: 1,
@@ -695,6 +779,11 @@ export default {
         { text: "Masculino",value: 'Masculino'  },
         { text: "Femenino",value: 'Femenino'  },
       ],
+      es_principal: [
+        { text: "N.A",value: 'NA'  },
+        { text: "Si",value: true  },
+        { text: "No",value: false  },
+      ],
       estado_civil:[
         { value: 'NA', text: "N.A" },
         { value: 'S', text: "Soltero" },
@@ -712,11 +801,20 @@ export default {
         { value: 'A', text: "A" },
 
       ],
+      nivelEscritura: [
+        { value: 'NA', text: "NA" },
+        { value: 1, text: "BÁSICO" },
+        { value: 2, text: "INTERMEDIO" },
+        { value: 3, text: "AVANZADO" },
+      ],
+  
       categoria: [
         { value: 0, text: "Reporte Generales" },
         { value: 1, text: "Reporte Persona" },
         { value: 2, text: "Reporte Grado" },
-        // { value: 3, text: "Reporte Dependencia" },
+        { value: 3, text: "Reporte Idiomas" },
+        { value: 4, text: "Reporte Vacunas" },
+        { value: 5, text: "Reporte Historial Medico" },
         // { value: 4, text: "Reporte Gerencial" }
       ],
       escuelas:[
@@ -733,20 +831,12 @@ export default {
         { value: '>', text: ">" },
         { value: '>=', text: ">=" },
      ],
-      // institucion:[
-      //      { value: 'UNIVERSIDAD NACIONAL DE SAN AGUSTIN', text: "UNIVERSIDAD NACIONAL DE SAN AGUSTIN" },
-      //      { value: 'LA SALLE', text: "LA SALLE" },
-      //      { value: 'CESCA', text: "CESCA" },
-      // ],
-      // list_tipo_institucion:[
-      //      { value: 'SUPERIOR', text: "SUPERIOR" },
-      //      { value: 'TECNICO', text: "TECNICO" },
-      // ],
+   
       filter2: {
         sexo: "NA",
         estado_civil:"NA",
         grupo_sanguineo:"NA",
-        singo:"NA",
+        signo:"NA",
         valor:" "
       },
       filterGrados: {
@@ -755,7 +845,41 @@ export default {
         tipo_instituciones:{value:'NA',text:'NA'},
         fecha_obtencion:"NA"
       },
+       filterIdioma: {
+        idioma:{value:'NA',text:'NA'},
+        nivel_escritura:'NA',
+        nivel_conversacion:'NA',
+        esprincipal:'NA'
+      },
 
+      filterVacuna: {
+        fecha_vacuna:'NA',
+        numero_dosis:'NA',
+        tipo_vacuna:'NA',
+        fabricante_vacuna:'NA'
+      },
+      filterHistorialMedico:{
+        fecha_examen:'NA',
+        fecha_inicio_descanso:'NA',
+        fecha_fin_descanso:'NA'
+      },
+
+      list_numerodosis: [
+        { value: 'NA', text: "NA" },
+        { value: '1', text: "1" },
+        { value: '2', text: "2" },
+        { value: '3', text: "3" },
+      ],
+      list_tipo_vacuna: [
+        { value: 'NA', text: "NA" },
+        { value: 'COVID-19', text: "COVID-19" },
+      ],
+       list_fabricante_vacuna: [
+        { value: 'NA', text: "NA" },
+        { value: 'ASTRAZENECA', text: "ASTRAZENECA" },
+        { value: 'PFIZER', text: "PFIZER" },
+        { value: 'SINOPHARM', text: "SINOPHARM" },
+      ],
       modalidad: {
         categoria: null,
         proceso_id: null,
@@ -789,11 +913,13 @@ export default {
        console.log("categoria :", this.modalidad.proceso_id);
   },
   created() {
-    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados],
+    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna],
     this.items = [];
     this.grados.unshift({value:'NA',text:'NA'})
     this.institucion.unshift({value:'NA',text:'NA'})
     this.tipo_instituciones.unshift({value:'NA',text:'NA'})
+    this.idiomas.unshift({value:'NA',text:'NA'})
+    this.filterVacuna.fecha_vacuna = 'NA';
     // this.tipo_instituciones.unshift({value:'NA',text:'NA'})
     // if(this.filterGrados.institucion.value='undefined')this.filterGrados.institucion.value='NA'
     // this.filterGrados.tipo_institucion.value ='NA'
@@ -820,7 +946,7 @@ export default {
     async filterTable() {
     //  this.items=[];
       try {
-        console.log("aaaa" ,this.filter2.singo);
+       
      
 
         switch(this.modalidad.categoria){
@@ -861,6 +987,63 @@ export default {
              this.items = response.data;
              this.totalRows = this.items.length
              break;
+          }
+            case 3 : {
+              let params =
+              "?nivel_conversacion=" +
+              this.filterIdioma.nivel_conversacion +
+              "&nivel_escritura="+
+              this.filterIdioma.nivel_escritura+
+              "&idioma="+
+              this.filterIdioma.idioma.value+
+              "&es_principal="+
+              this.filterIdioma.es_principal
+              const response = await axios.get(
+              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-idioma-persona${params}`
+            )
+              this.items = response.data;
+              this.totalRows = this.items.length
+              break;
+          }
+             case 4 : {
+              
+              let params =
+              "?fecha_vacuna=" +
+              this.filterVacuna.fecha_vacuna +
+              "&numero_dosis="+
+              this.filterVacuna.numero_dosis+
+              "&tipo_vacuna="+
+              this.filterVacuna.tipo_vacuna+
+              "&fabricante_vacuna="+
+              this.filterVacuna.fabricante_vacuna
+              const response = await axios.get(
+              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-vacuna-persona${params}`
+            )
+           
+              this.items = response.data;
+              this.totalRows = this.items.length
+              break;
+          }
+             case 5 : {
+              //  debugger;
+              if(this.filterHistorialMedico.fecha_examen.length == 0) this.filterHistorialMedico.fecha_examen ='NA'
+              if(this.filterHistorialMedico.fecha_inicio_descanso == 0) this.filterHistorialMedico.fecha_inicio_descanso= 'NA'
+              if(this.filterHistorialMedico.fecha_fin_descanso == 0) this.filterHistorialMedico.fecha_fin_descanso= 'NA'
+               console.log("aaaa" ,this.filterHistorialMedico.fecha_examen);
+              let params =
+              "?fecha_examen=" +
+              this.filterHistorialMedico.fecha_examen +
+              "&fecha_inicio_descanso="+
+              this.filterHistorialMedico.fecha_inicio_descanso+
+              "&fecha_fin_descanso="+
+              this.filterHistorialMedico.fecha_fin_descanso
+              const response = await axios.get(
+              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-historial-medico-persona${params}`
+            )
+           
+              this.items = response.data;
+              this.totalRows = this.items.length
+              break;
           }
            default:
 
@@ -990,6 +1173,17 @@ export default {
         this.totalRows = 0;
         this.items = [];
         console.log("ii",event);
+     
+    },
+  
+    onChangeSigno:function(event){
+        if(event=='NA'){
+            this.filter2.valor=" ";
+            this.txtbool = true;
+        }else{
+            this.txtbool = false;
+        }
+      
      
     },
     show_mensaje_good(mensaje) {

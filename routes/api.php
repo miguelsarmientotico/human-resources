@@ -23,6 +23,7 @@ use App\Http\Controllers\GradoController;
 use App\Http\Controllers\InstitucionController;
 use App\Http\Controllers\UbigeoController;
 use App\Http\Controllers\PersonalController;
+use App\Http\Controllers\TipoVacunaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -48,6 +49,10 @@ Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
 
 Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
     Route::get('/tipo-documentos', [TipoDocumentoController::class, 'buscarDocuTipo']);
+});
+// LLENAR EL SELECT DE TIPO DE VACUNAS
+Route::name('vacu_tipos.')->prefix('vacu_tipos')->group(function () {
+    Route::get('/tipo-vacunas', [TipoVacunaController::class, 'buscarVacuTipo']);
 });
 
 Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
