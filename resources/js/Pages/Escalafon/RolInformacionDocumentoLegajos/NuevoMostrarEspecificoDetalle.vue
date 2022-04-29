@@ -72,14 +72,13 @@
                 :disabled="tabRol"
               >
                 <b-form>
-                  <b-form-group id="input-group-2" label="Seleccionar Rol:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Seleccionar Tipo de Trabajador:" label-for="input-2">
                     <v-select
-                      v-model="formRolInformacion.rol_id"
-                      :options="rolesfiltrado"
+                      :options="categorias"
                       label="name"
                       value="id"
-                      :reduce="(rol) => rol.id"
-                      placeholder="Búsqueda Puesto Laboral"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda por Categoria Laboral"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
@@ -90,13 +89,105 @@
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
-                  <b-form-group id="input-group-2" label="Seleccionar Categoria Laboral:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Seleccionar Condicion del Trabajador:" label-for="input-2">
                     <v-select
                       :options="categorias"
                       label="name"
                       value="id"
                       :reduce="(categoria) => categoria.id"
                       placeholder="Búsqueda por Categoria Laboral"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Seleccionar Categoria del Trabajador:" label-for="input-2">
+                    <v-select
+                      :options="categorias"
+                      label="name"
+                      value="id"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda por Categoria Laboral"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Dependencia del Trabajador:" label-for="input-2">
+                    <v-select
+                      :options="categorias"
+                      label="name"
+                      value="id"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda por Categoria Laboral"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Ubicacion del Trabajador:" label-for="input-2">
+                    <v-select
+                      :options="categorias"
+                      label="name"
+                      value="id"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda por Categoria Laboral"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
+                  
+          <b-form-group
+            id="input-group-3"
+            label="Es Operador:"
+            label-for="checkboxes"
+          >
+            <b-form-checkbox
+              id="input-40"
+              v-model="flag_upda"
+              name="check-button"
+              :disabled="accion == 'Mostrar'"
+              switch
+            >
+              Activo
+            </b-form-checkbox>
+            <div
+              v-if="$page.props.errors.flag_upda"
+              class="text-danger"
+            >
+              {{ $page.props.errors.flag_upda }}
+            </div>
+          </b-form-group>
+
+                  <b-form-group v-if="flag_upda" id="input-group-2" label="Seleccionar Rol en el Sistema:" label-for="input-2">
+                    <v-select
+                      v-model="formRolInformacion.rol_id"
+                      :options="rolesfiltrado"
+                      label="name"
+                      value="id"
+                      :reduce="(rol) => rol.id"
+                      placeholder="Búsqueda Puesto Laboral"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
@@ -497,6 +588,7 @@ export default {
   },
   data() {
     return {
+      flag_upda: false,
       estados: [
         {
           key: 'A',

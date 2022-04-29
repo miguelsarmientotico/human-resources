@@ -22,7 +22,6 @@ class CreateInformacionRolesTable extends Migration
             $table->date('fecha_fin')->comment('Fecha fin del puesto laboral');
             $table->unsignedTinyInteger('cargo_laboral_id')->comment('Identificador de carga laboral');
             $table->unsignedTinyInteger('tipo_categoria_id')->comment('Identificador de categoría');
-            $table->unsignedTinyInteger('ubicacion_id')->comment('Ubicacion Id');
             $table->string('observacion', 250)->comment("Observacion realizada");
 
             $table->unsignedTinyInteger('rol_informacion_documento_legajo_id')->nullable()->comment('Rol Informacion Documento Legajo Id');
@@ -33,7 +32,6 @@ class CreateInformacionRolesTable extends Migration
             $table->timestamps();
             $table->softDeletes();
             
-            $table->foreign('ubicacion_id')->references('id')->on('ubicaciones')->onUpdate('cascade');
             $table->foreign('tipo_categoria_id')->references('id')->on('tipo_categorias')->onUpdate('cascade');
             $table->foreign('cargo_laboral_id')->references('id')->on('cargo_laborales')->onUpdate('cascade');
             $table->foreign('rol_informacion_documento_legajo_id')->nullable()->references('id')->on('rol_informacion_documento_legajos')->onUpdate('cascade');
