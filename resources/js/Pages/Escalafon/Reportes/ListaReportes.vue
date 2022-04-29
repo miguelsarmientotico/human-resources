@@ -291,7 +291,7 @@
               ></b-form-select>
             </b-form-group>
          </b-col>
-           <b-col lg="6" class="my-1" v-if="modalidad.categoria == 4">
+        <b-col lg="6" class="my-1" v-if="modalidad.categoria == 4">
 
           <b-form-group
               label="Fabricante"
@@ -309,6 +309,53 @@
               ></b-form-select>
             </b-form-group>
          </b-col>
+
+           <b-col lg="6" class="my-1" v-if="modalidad.categoria == 5">
+              <template>
+                <div>
+                  <label for="datepicker-buttons">Fecha de Examen</label>
+                  <b-form-datepicker
+                    id="datepicker-buttons0"
+                    today-button
+                    reset-button
+                    close-button
+                    v-model="filterHistorialMedico.fecha_examen"
+                    locale="es"
+                  ></b-form-datepicker>
+                </div>
+              </template>
+          </b-col>
+             <b-col lg="6" class="my-1" v-if="modalidad.categoria == 5">
+              <template>
+                <div>
+                  <label for="datepicker-buttons">Fecha Inicio Descanso </label>
+                  <b-form-datepicker
+                    id="datepicker-buttons1"
+                    today-button
+                    reset-button
+                    close-button
+                    v-model="filterHistorialMedico.fecha_inicio_descanso"
+                    locale="es"
+                  ></b-form-datepicker>
+                </div>
+              </template>
+          </b-col>
+             <b-col lg="6" class="my-1" v-if="modalidad.categoria == 5">
+              <template>
+                <div>
+                  <label for="datepicker-buttons2">Fecha Fin Descanso</label>
+                  <b-form-datepicker
+                    id="datepicker-buttons"
+                    today-button
+                    reset-button
+                    close-button
+                    v-model="filterHistorialMedico.fecha_fin_descanso"
+                    locale="es"
+                  ></b-form-datepicker>
+                </div>
+              </template>
+          </b-col>
+
 
     </b-row>
     <b-row>
@@ -434,7 +481,8 @@
           <b-button class="btn-warning" v-if="modalidad.categoria == 1 || modalidad.categoria == 2" @click="exportReporte">Descargar Excel</b-button>
       </b-col>   
       <b-col  lg="6" class="my-1">
-           <b-button  v-if="modalidad.categoria == 1 || modalidad.categoria == 2 || modalidad.categoria == 3 || modalidad.categoria == 4" class="btn-success" @click="filterTable()">Buscar</b-button>
+           <b-button  v-if="modalidad.categoria == 1 || modalidad.categoria == 2 || 
+           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5" class="btn-success" @click="filterTable()">Buscar</b-button>
       </b-col>
     </b-row>
     <p>Cantidad de registros : {{this.totalRows}} </p>
@@ -699,6 +747,17 @@ export default {
           { key: 'actions', label: 'Actions' }
         ],
 
+          fieldsHistorialVacuna: [
+          { key: 'idgenerado', label: 'N°'},
+          { key: 'nombres_apellido', label: 'nombres', sortable: true, sortDirection: 'desc' },         
+          { key: 'descripcion_examen', label: 'decripción', sortable: true, sortDirection: 'desc' },
+          { key: 'fecha_examen', label: 'fecha de exámen', sortable: true, sortDirection: 'desc' },
+          { key: 'fecha_inicio_descanso', label: 'fecha inicio descanso', sortable: true, sortDirection: 'desc' },
+          { key: 'fecha_fin_descanso', label: 'fecha fin descanso', sortable: true, sortDirection: 'desc' },
+          { key: 'horas_descanso', label: 'horas descanso', sortable: true, sortDirection: 'desc' },
+          { key: 'actions', label: 'Actions' }
+        ],
+
         fieldsTotal :[],
         totalRows: 1,
         currentPage: 1,
@@ -755,6 +814,7 @@ export default {
         { value: 2, text: "Reporte Grado" },
         { value: 3, text: "Reporte Idiomas" },
         { value: 4, text: "Reporte Vacunas" },
+        { value: 5, text: "Reporte Historial Medico" },
         // { value: 4, text: "Reporte Gerencial" }
       ],
       escuelas:[
@@ -798,6 +858,12 @@ export default {
         tipo_vacuna:'NA',
         fabricante_vacuna:'NA'
       },
+      filterHistorialMedico:{
+        fecha_examen:'NA',
+        fecha_inicio_descanso:'NA',
+        fecha_fin_descanso:'NA'
+      },
+
       list_numerodosis: [
         { value: 'NA', text: "NA" },
         { value: '1', text: "1" },
@@ -847,7 +913,7 @@ export default {
        console.log("categoria :", this.modalidad.proceso_id);
   },
   created() {
-    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas],
+    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna],
     this.items = [];
     this.grados.unshift({value:'NA',text:'NA'})
     this.institucion.unshift({value:'NA',text:'NA'})
@@ -880,7 +946,7 @@ export default {
     async filterTable() {
     //  this.items=[];
       try {
-        console.log("aaaa" ,this.filter2.singo);
+       
      
 
         switch(this.modalidad.categoria){
@@ -940,6 +1006,7 @@ export default {
               break;
           }
              case 4 : {
+              
               let params =
               "?fecha_vacuna=" +
               this.filterVacuna.fecha_vacuna +
@@ -950,9 +1017,30 @@ export default {
               "&fabricante_vacuna="+
               this.filterVacuna.fabricante_vacuna
               const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-medico-persona${params}`
+              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-vacuna-persona${params}`
             )
-            debugger;
+           
+              this.items = response.data;
+              this.totalRows = this.items.length
+              break;
+          }
+             case 5 : {
+              //  debugger;
+              if(this.filterHistorialMedico.fecha_examen.length == 0) this.filterHistorialMedico.fecha_examen ='NA'
+              if(this.filterHistorialMedico.fecha_inicio_descanso == 0) this.filterHistorialMedico.fecha_inicio_descanso= 'NA'
+              if(this.filterHistorialMedico.fecha_fin_descanso == 0) this.filterHistorialMedico.fecha_fin_descanso= 'NA'
+               console.log("aaaa" ,this.filterHistorialMedico.fecha_examen);
+              let params =
+              "?fecha_examen=" +
+              this.filterHistorialMedico.fecha_examen +
+              "&fecha_inicio_descanso="+
+              this.filterHistorialMedico.fecha_inicio_descanso+
+              "&fecha_fin_descanso="+
+              this.filterHistorialMedico.fecha_fin_descanso
+              const response = await axios.get(
+              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-historial-medico-persona${params}`
+            )
+           
               this.items = response.data;
               this.totalRows = this.items.length
               break;
