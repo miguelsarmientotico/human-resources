@@ -34,7 +34,7 @@
             </BarChart>
           </b-card>
         </div>
-        <div class="col-xl-4">
+        <!--<div class="col-xl-4">
           <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
               <b-col>
@@ -46,7 +46,7 @@
             <Doughnut :height="350" ref="barChart" :chart-data="blueBarChart.chartData">
             </Doughnut>
           </b-card>
-        </div>
+        </div>-->
       </div>
       <!--<div class="row">
         <div class="col-xl-12">
