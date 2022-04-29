@@ -62,7 +62,7 @@ class ReporteController extends Controller
         $personas_estado_civil_labels = $personas_estado_civil->pluck('labels')->all();
 
         //Cantidad de Trabajadores por dependencia
-        $personas_dependencias=\DB::table('personas')
+       /* $personas_dependencias=\DB::table('personas')
         ->join('rol_informacion_documento_legajos', 'rol_informacion_documento_legajos.persona_id', '=', 'personas.id')
         ->join('informacion_roles', 'informacion_roles.rol_informacion_documento_legajo_id', '=', 'rol_informacion_documento_legajos.id')
         ->join('cargo_laborales', 'cargo_laborales.id', '=', 'informacion_roles.cargo_laboral_id')
@@ -72,7 +72,7 @@ class ReporteController extends Controller
         ->get();
 
         $personas_dependencias_dataset = $personas_dependencias->pluck('datasets')->all();
-        $personas_dependencias_labels = $personas_dependencias->pluck('labels')->all();
+        $personas_dependencias_labels = $personas_dependencias->pluck('labels')->all();*/
 
         //Cantidad de Trabajadores por Categoria de Contrato
         $personas_categoria=\DB::table('personas')
