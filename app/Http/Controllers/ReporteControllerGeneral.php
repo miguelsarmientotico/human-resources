@@ -26,6 +26,7 @@ use App\Exports\RrhhGeneralGrados;
 use App\Models\Grado;
 use App\Models\Institucion;
 use App\Models\TipoInstitucion;
+use App\Models\Idioma;
 
 class ReporteControllerGeneral extends Controller
 {
@@ -44,12 +45,15 @@ class ReporteControllerGeneral extends Controller
 
         $tipo_institucion = TipoInstitucion::select('descripcion as value', 'descripcion as text')->orderBy('descripcion','ASC')->get();
 
+        $tipo_idioma = Idioma::select('descripcion as value', 'descripcion as text')->orderBy('descripcion','ASC')->get();
+
         \Log::info($grados);
         $convenios_dataset=2;
         return Inertia::render('Escalafon/Reportes/ListaReportes',[
             'grados' => $grados,
             'institucion' => $institucion,
-            'tipo_instituciones' => $tipo_institucion
+            'tipo_instituciones' => $tipo_institucion,
+            'idiomas' => $tipo_idioma
         ]);
        
     }
@@ -213,9 +217,40 @@ class ReporteControllerGeneral extends Controller
     else{
         return [];
     }
-
-
 }
+
+public function listarIdiomaPersona(Request $request){
+
+//     SELECT personas.nombres,personas.apellido_paterno,personas.apellido_materno , info_idiomas.es_principal, info_idiomas.nivel_conversacion, 
+// info_idiomas.nivel_escritura, idiomas.descripcion FROM personas
+// INNER JOIN info_idiomas on personas.id = info_idiomas.persona_id
+// INNER JOIN idiomas on info_idiomas.id = idiomas.id
+    
+    $query=\DB::table('personas')
+    ->join('info_idiomas', 'personas.id', '=', 'info_idiomas.persona_id')
+    ->join('idiomas', 'info_idiomas.id', '=', 'idiomas.id')
+    ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),\DB::raw("CONCAT(nombres,' ',apellido_paterno,' ',apellido_materno) as nombres_apellido"),"info_idiomas.es_principal as idioma_principal","info_idiomas.nivel_conversacion",
+    "info_idiomas.nivel_escritura","idiomas.descripcion as idioma")
+    ->when($request->nivel_conversacion != 'NA', function ($q) use ($request) {
+            return $q->where('info_idiomas.nivel_conversacion', '=' ,$request->nivel_conversacion);
+    })
+    ->when($request->nivel_escritura != 'NA', function ($q) use ($request) {
+            return $q->where('info_idiomas.nivel_escritura', '=' ,$request->nivel_escritura);
+    })
+    ->when($request->idioma != 'NA', function ($q) use ($request) {
+        return $q->where('idiomas.descripcion', '=' ,$request->idioma);
+    })
+    ->get();
+
+    \Log::info($query);
+
+    if ($query){
+        return $query;
+    }
+    else{
+        return [];
+    }
+    }
 
 
 
