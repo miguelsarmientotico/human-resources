@@ -17,8 +17,8 @@ class RemoveUbicacionCategoriaCargoToInformacionRolesTable extends Migration
             
           $table->dropColumn('cargo_laboral_id');
           $table->dropColumn('tipo_categoria_id');
-          $table->unsignedTinyInteger('ley_ingreso_id')->comment('Ley de Ingreso');
-          $table->foreign('ley_ingreso_id')->references('id')->on('ley_ingresos')->onUpdate('cascade');
+          $table->unsignedTinyInteger('ley_ingreso_id')->nullable()->comment('Ley de Ingreso');
+          $table->foreign('ley_ingreso_id')->nullable()->references('id')->on('ley_ingresos')->onUpdate('cascade');
           
         });
     }
