@@ -44,7 +44,7 @@ class RolInformacionDocumentoLegajo extends Model
     public function ubicacion(){
         return $this->belongsTo(Ubicacion::class, 'ubicacion_id', 'id');
     }
-    //public function informacion_rol(){
-        //return $this->hasOne(InformacionRol::class);
-    //}
+    public function informacion_rol(){
+        return $this->hasOne(InformacionRol::class);
+    }
 }
