@@ -17,7 +17,7 @@ class RolInformacionDocumentoLegajo extends Model
         'rol_id',
         'tipo_trabajador_id',
         'condicion_trabajador_id',
-        'categoría_trabajador_id',
+        'categoria_trabajador_id',
         'dependencia_id',
         'ubicacion_id',
         'path',
@@ -36,7 +36,7 @@ class RolInformacionDocumentoLegajo extends Model
         return $this->belongsTo(CondicionTrabajador::class, 'condicion_trabajador_id', 'id');
     }
     public function categoria_trabajador(){
-        return $this->belongsTo(CategoriaTrabajador::class, 'categoría_trabajador_id', 'id');
+        return $this->belongsTo(CategoriaTrabajador::class, 'categoria_trabajador_id', 'id');
     }
     public function dependencia(){
         return $this->belongsTo(Dependencia::class, 'dependencia_id', 'id');
