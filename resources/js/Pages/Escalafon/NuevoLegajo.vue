@@ -23,6 +23,7 @@
                     <b-alert variant="secondary" show>
                     <tabs-datos-personales
                       :personal="personal"
+                      :info_numeros="info_numeros"
                       @persona_id="persona_id=$event"
                       @sgte="sgte=$event"
                      >
@@ -235,7 +236,7 @@ import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas"],
+  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros"],
   components: {
     AdminLayout,
     TabsFamilia,
@@ -254,6 +255,7 @@ export default {
       // STEPPER
       //current_step: 2,
       //max_step: 6,
+      accion:"",
       persona_id: this.personal == null ? null : this.personal.id,
       sgte: false,
       step: 1,
@@ -291,9 +293,6 @@ export default {
     if(this.info_familiares.length){
       this.info_conyugue = this.info_familiares[0];
       this.info_hijos = this.info_familiares.slice(0);
-    }
-    if(this.info_vacunas.length){
-      console.log("info_vacunas", this.info_vacunas);
     }
   },
   beforeUpdate() {

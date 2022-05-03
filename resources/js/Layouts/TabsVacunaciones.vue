@@ -28,6 +28,7 @@
                       size="sm"
                       v-model="input.tipo_vacuna_id"
                       class="input mt-0"
+                      :disabled="accion == 'Mostrar'"
                       :options="optionVacuna"
                       trim
                       >
@@ -45,6 +46,7 @@
                       class="input mt-0"
                       :options="optionNDosis"
                       trim
+                      :disabled="accion == 'Mostrar'"
                       >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione # dosis</option>
@@ -62,6 +64,7 @@
                     >
                       <b-form-datepicker
                         v-model="input.fecha_vacuna"
+                        :disabled="accion == 'Mostrar'"
                         size="sm"
                         class="mb-2 input"
                         placeholder="Seleccione fecha"
@@ -80,6 +83,7 @@
                       <b-form-input
                         v-model="input.fabricante_lote"
                         size="sm"
+                        :readonly="accion == 'Mostrar'"
                         class="input"
                         placeholder="Ingrese el fabricante y el número de lote"
                         autocomplete="off"
@@ -101,6 +105,7 @@
                         size="sm"
                         v-model="input.lugar_direccion"
                         class="input"
+                        :readonly="accion == 'Mostrar'"
                         placeholder="Ingrese el lugar de vacunación"
                         autocomplete="off"
                         required
@@ -151,11 +156,20 @@
             </b-row>
             <b-row class="text-center">
               <b-col>
-                <b-button @click="limpiar" variant="danger" squared>Limpiar</b-button>
-              <b-button @click="registrar()" variant="success" squared  
-              >
-                Registrar
-              </b-button>
+                <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+                <b-button squared v-if="accion == 'Crear'" @click="registrar()" variant="success"
+                >
+                  Registrar
+                </b-button>
+                <b-button squared
+                  v-if="accion == 'Mostrar'"
+                  @click="accion = 'Editar'"
+                  variant="warning"
+                  >Editar</b-button
+                >              
+                <b-button squared v-if="accion == 'Editar'" @click="actualizar()" variant="success">
+                  Actualizar
+                </b-button>
               </b-col>
             </b-row>
         </b-card>
@@ -170,6 +184,7 @@ export default {
   },
   data() {
     return {
+      accion: "",
       files: {
         status_doc: null,
         file_doc: null,
@@ -193,8 +208,38 @@ export default {
     }
   },
   created() {
-    console.log("info_vacunas", this.info_vacunas);
-    this.buscarDocuTipo();
+    console.log(this.info_vacunas)
+    if(!this.persona_id || !this.info_vacunas){
+      this.accion = "Crear";
+    } else {
+      for(let i=0; i<this.info_vacunas.length ; i++){
+        //this.ids_vacunas[i] = this.info_vacunas[i].id;
+        if(i == 0){
+          this.vacunaForm[0]={
+            id: this.info_vacunas[i].id,
+            tipo_vacuna_id: this.info_vacunas[i].tipo_vacuna_id,
+            persona_id: this.info_vacunas[i].persona_id,
+            numero_dosis: this.info_vacunas[i].numero_dosis.trim(),
+            fecha_vacuna: this.info_vacunas[i].fecha_vacuna,
+            fabricante_lote: this.info_vacunas[i].fabricante_lote,
+            lugar_direccion: this.info_vacunas[i].lugar_direccion,
+          };
+        }else{
+          this.vacunaForm.push({
+            id: this.info_vacunas[i].id,
+            tipo_vacuna_id: this.info_vacunas[i].tipo_vacuna_id,
+            persona_id: this.info_vacunas[i].persona_id,
+            numero_dosis: this.info_vacunas[i].numero_dosis.trim(),
+            fecha_vacuna: this.info_vacunas[i].fecha_vacuna,
+            fabricante_lote: this.info_vacunas[i].fabricante_lote,
+            lugar_direccion: this.info_vacunas[i].lugar_direccion,
+          });
+        }
+      }
+    this.accion = "Mostrar";
+    }
+    this.buscarTipoVacuna();
+//    this.actualizar();
   },
   methods: {
     add () {
@@ -236,7 +281,23 @@ export default {
           console.log("Error:" + error);
         })
     },    
-    async buscarDocuTipo() {
+    actualizar(){
+      let formData = new FormData();
+      const json = JSON.stringify(this.vacunaForm);
+      formData.append("vacunaForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_vacuna"), formData)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
+    async buscarTipoVacuna() {
       await axios
         .get(`api/vacu_tipos/tipo-vacunas`)
         .then(response => {
