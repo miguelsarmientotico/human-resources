@@ -54,7 +54,7 @@ class ReporteController extends Controller
 
         //Cantidad de Personas por Estado Civil
         $personas_estado_civil=\DB::table('personas')
-        ->select(\DB::raw("(CASE WHEN estado_civil = 'Casado' THEN 'Casado' WHEN estado_civil = 'Soltero' THEN 'Soltero' WHEN estado_civil = 'Divorciado' THEN 'Divorciado' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
+        ->select(\DB::raw("(CASE WHEN estado_civil = 'Casado' THEN 'Casado' WHEN estado_civil = 'Soltero' THEN 'Soltero' WHEN estado_civil = 'Viudo' THEN 'Viudo' WHEN estado_civil = 'Divorciado' THEN 'Divorciado' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
         ->groupBy('estado_civil')
         ->get();
 
