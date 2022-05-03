@@ -389,7 +389,12 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::get('/reportes-general/listar-general-persona', [ReporteControllerGeneral::class, 'listarGeneralPersona'])->name('reportes.listarGeneralPersona');
 
   Route::get('/reportes-general/listar-grado-persona', [ReporteControllerGeneral::class, 'listarGradoPersona'])->name('reportes.listarGradoPersona');
+
+  Route::get('/reportes-general/listar-idioma-persona', [ReporteControllerGeneral::class, 'listarIdiomaPersona'])->name('reportes.listarIdiomaPersona');
+
+  Route::get('/reportes-general/listar-vacuna-persona', [ReporteControllerGeneral::class, 'listarVacunaPersona'])->name('reportes.listarVacunaersona');
   
+  Route::get('/reportes-general/listar-historial-medico-persona', [ReporteControllerGeneral::class, 'listarHistorialMedico'])->name('reportes.listarHistorialMedicoPersona');
   
 
 });
