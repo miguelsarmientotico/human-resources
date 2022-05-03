@@ -136,8 +136,8 @@
           <b-col>
                 <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
                 <b-button squared v-if="accion == 'Crear'" @click="registrar()" variant="success"
-                      >
-                Registrar
+                >
+                  Registrar
                 </b-button>
                 <b-button squared
                   v-if="accion == 'Mostrar'"
@@ -178,10 +178,12 @@ export default {
       }
     },
     created(){
+      console.log("this.info_datos_medicos", this.persona_id);
       console.log("this.info_datos_medicos", this.info_datos_medicos);
       if(!this.persona_id || !this.info_datos_medicos){
-        this.accion = "Crear"
+        this.accion = "Crear";
       } else {
+        this.accion = "Mostrar";
         this.infoMedicaForm = {
             id: this.info_datos_medicos[0].id,
             persona_id: this.persona_id,
@@ -191,7 +193,6 @@ export default {
             fecha_fin_descanso: this.info_datos_medicos[0].fecha_fin_descanso,
             horas_descanso: this.info_datos_medicos[0].horas_descanso,
         }
-        this.accion = "Mostrar";
       }
     },
     methods:{
@@ -216,8 +217,7 @@ export default {
             }
           )
       },
-      actualizar(){
-        
+      actualizar(){        
         axios
         .post(route("escalafon.actualizar_datos_medicos"), this.infoMedicaForm)
         .then((response) => {

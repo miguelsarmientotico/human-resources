@@ -730,17 +730,32 @@ class PersonalController extends Controller
     }
 
     public function actualizarDatosMedicos(Request $request){
-        
         try{
             \DB::beginTransaction();
-            $infoMedica = InfoMedica::find($request->id);
-            $infoMedica->persona_id = $request->persona_id;   
-            $infoMedica->descripcion_examen = $request->descripcion_examen;
-            $infoMedica->fecha_examen = $request->fecha_examen;
-            $infoMedica->fecha_inicio_descanso = $request->fecha_inicio_descanso;
-            $infoMedica->fecha_fin_descanso = $request->fecha_fin_descanso;
-            $infoMedica->horas_descanso = $request->horas_descanso;
-            $infoMedica->update();
+    
+            if($request->id != null){
+                $infoMedica = InfoMedica::find($request->id);
+                $infoMedica->persona_id = $request->persona_id;   
+                $infoMedica->descripcion_examen = $request->descripcion_examen;
+                $infoMedica->fecha_examen = $request->fecha_examen;
+                $infoMedica->fecha_inicio_descanso = $request->fecha_inicio_descanso;
+                $infoMedica->fecha_fin_descanso = $request->fecha_fin_descanso;
+                $infoMedica->horas_descanso = $request->horas_descanso;
+                $infoMedica->update();
+            }
+
+            if($request->id == null){
+                $datosMedicos = new InfoMedica();
+                $datosMedicos->persona_id = $request->persona_id;
+                $datosMedicos->descripcion_examen = $request->descripcion_examen;
+                $datosMedicos->fecha_examen = $request->fecha_examen;
+                $datosMedicos->fecha_inicio_descanso = $request->fecha_inicio_descanso;
+                $datosMedicos->fecha_fin_descanso = $request->fecha_fin_descanso;
+                $datosMedicos->horas_descanso = $request->horas_descanso;
+                $datosMedicos->save();  
+            }
+            
+            
 
             \DB::commit();
             $msg = "Datos Medicos actualizado exitosamente!";
