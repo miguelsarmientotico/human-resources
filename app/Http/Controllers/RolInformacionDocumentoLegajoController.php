@@ -291,10 +291,9 @@ class RolInformacionDocumentoLegajoController extends Controller
   {
     $input = $request->validate([
       'persona_id' => 'required',
-      'rol_id' => 'required',
       'tipo_trabajador_id' => 'required',
       'condicion_trabajador_id' => 'required',
-      'categoría_trabajador_id' => 'required',
+      'categoria_trabajador_id' => 'required',
       'dependencia_id' => 'required',
       'ubicacion_id' => 'required',
     ]);
@@ -302,7 +301,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $rol_informacion_documento_legajo->rol_id = $request->rol_id;
     $rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
     $rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
-    $rol_informacion_documento_legajo->categoría_trabajador_id = $request->categoría_trabajador_id;
+    $rol_informacion_documento_legajo->categoria_trabajador_id = $request->categoria_trabajador_id;
     $rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
     $rol_informacion_documento_legajo->ubicacion_id = $request->ubicacion_id;
     $rol_informacion_documento_legajo->persona_id = $request->persona_id;

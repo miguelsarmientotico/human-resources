@@ -74,8 +74,8 @@
                       label="nombre"
                       value="id"
                       :reduce="(tipo_trabajadore) => tipo_trabajadore.id"
-                      placeholder="Búsqueda por Categoria Laboral"
-                      :disabled="accion == 'Mostrar'"
+                      placeholder="Búsqueda por Tipo de Trabajador"
+                      :disabled="accionRol == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
                       style="border-radius:8px;"
@@ -92,8 +92,8 @@
                       label="nombre"
                       value="id"
                       :reduce="(categoria) => categoria.id"
-                      placeholder="Búsqueda por Categoria Laboral"
-                      :disabled="accion == 'Mostrar'"
+                      placeholder="Búsqueda por Condicion del trabajador"
+                      :disabled="accionRol == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
                       style="border-radius:8px;"
@@ -105,13 +105,13 @@
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Seleccionar Categoria del Trabajador:" label-for="input-2">
                     <v-select
-                      v-model="formRolInformacion.categoría_trabajador_id"
+                      v-model="formRolInformacion.categoria_trabajador_id"
                       :options="filterCategoriaTrabajadores()"
                       label="nombre"
                       value="id"
                       :reduce="(categoria) => categoria.id"
-                      placeholder="Búsqueda por Categoria Laboral"
-                      :disabled="accion == 'Mostrar'"
+                      placeholder="Búsqueda por Categoria del Trabajador"
+                      :disabled="accionRol == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
                       style="border-radius:8px;"
@@ -128,8 +128,8 @@
                       label="nombre"
                       value="id"
                       :reduce="(categoria) => categoria.id"
-                      placeholder="Búsqueda por Categoria Laboral"
-                      :disabled="accion == 'Mostrar'"
+                      placeholder="Búsqueda por Dependencias"
+                      :disabled="accionRol == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
                       style="border-radius:8px;"
@@ -146,8 +146,8 @@
                       label="nombre"
                       value="id"
                       :reduce="(categoria) => categoria.id"
-                      placeholder="Búsqueda por Categoria Laboral"
-                      :disabled="accion == 'Mostrar'"
+                      placeholder="Búsqueda por Ubicacion"
+                      :disabled="accionRol == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
                       style="border-radius:8px;"
@@ -167,7 +167,7 @@
               id="input-40"
               v-model="flag_upda"
               name="check-button"
-              :disabled="accion == 'Mostrar'"
+              :disabled="accionRol == 'Mostrar'"
               switch
             >
               Activo
@@ -180,15 +180,15 @@
             </div>
           </b-form-group>
 
-                  <b-form-group v-if="flag_upda" id="input-group-2" label="Seleccionar Rol en el Sistema:" label-for="input-2">
+                  <b-form-group v-if="getFlag()" id="input-group-2" label="Seleccionar Rol en el Sistema:" label-for="input-2">
                     <v-select
                       v-model="formRolInformacion.rol_id"
                       :options="rolesfiltrado"
                       label="name"
                       value="id"
                       :reduce="(rol) => rol.id"
-                      placeholder="Búsqueda Puesto Laboral"
-                      :disabled="accion == 'Mostrar'"
+                      placeholder="Búsqueda Rol en el Sistema"
+                      :disabled="accionRol == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
                       style="border-radius:8px;"
@@ -681,6 +681,7 @@ export default {
   },
   created() {
     console.log("aubcaciones",this.ubicaciones);
+    console.log("categorias",this.categoria_trabajadores);
 
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
     console.log("rol filtrado", this.rolesfiltrado);
@@ -730,6 +731,8 @@ export default {
         dependencia_id: this.rol_informacion_documento_legajo.dependencia_id,
         ubicacion_id: this.rol_informacion_documento_legajo.ubicacion_id,
       };
+      console.log("formrolinformaicon", this.formRolInformacion);
+      this.flag_upda = !!this.formRolInformacion.rol_id;
       console.log("form rol", this.formInformacionRol);
       this.formInformacionRol = {};
       this.accionRol = "Mostrar";
@@ -766,6 +769,10 @@ export default {
     //debugger;
   },
   methods: {
+    getFlag(){
+      if(!this.flag_upda) this.formRolInformacion.rol_id = null;
+      return this.flag_upda;
+    },
     filterCondicionTrabajadores() {
       return this.condicion_trabajadores.filter(condicion_trabajadore => condicion_trabajadore.tipo_trabajador_id===this.formRolInformacion.tipo_trabajador_id);
       //const item = this.tipo_reconocimientos.find(element => element.id === tipo_reconocimiento_id);

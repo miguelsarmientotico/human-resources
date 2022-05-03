@@ -266,7 +266,7 @@ export default {
       return categoria_trabajador.nombre;
     },
     getRole(rol){
-      return rol.name;
+      return !rol?'Ninguno':rol.name;
     },
     refreshTable() {
       this.$refs.tbl_personas.refresh();
