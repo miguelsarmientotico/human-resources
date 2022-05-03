@@ -206,6 +206,7 @@ export default {
           .post(("escalafon/registrar-datos-medicos"), this.infoMedicaForm)
           .then(response => {
               if(response.data.status){
+                this.accion = "Mostrar";
                 this.show_mensaje(response.data.mensaje, response.data.status);
               }
             }

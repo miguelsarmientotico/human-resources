@@ -42,7 +42,7 @@ class PersonalController extends Controller
              'documento_identidades.numero_documento as numero_documento',
              'personas.correo_institucional', 'personas.id',)
             ->whereNotNull('path')
-            ->orderBy('id', 'ASC');     
+            ->orderBy('id', 'DESC');     
 
         $sortby = $request->sortby;
         if ($sortby && !empty($sortby)) {                        
@@ -938,7 +938,7 @@ class PersonalController extends Controller
             \DB::rollBack();
             \Log::warning('registrarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo registrar el Estudio.";
-            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_discapacidad->id]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
         }
     }
 

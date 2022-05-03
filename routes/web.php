@@ -138,7 +138,7 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   // AGREGANDO DIRECCIONES
   Route::post('/registrar-direcciones', [PersonalController::class, 'registrarDirecciones'])->name('registrar_direcciones');
   // AGREGANDO FAMILIARES
-  Route::post('/registrar-familiar', [PersonalController::class, 'registrarFam  iliar'])->name('registrar_familiar');
+  Route::post('/registrar-familiar', [PersonalController::class, 'registrarFamiliar'])->name('registrar_familiar');
   // AGREGANDO VACUNAS
   Route::post('/registrar-vacunas', [PersonalController::class, 'registrarVacunas'])->name('registrar_vacunas');
   // AGREGANDO NUMEROS
