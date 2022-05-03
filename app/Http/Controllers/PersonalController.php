@@ -42,7 +42,7 @@ class PersonalController extends Controller
              'documento_identidades.numero_documento as numero_documento',
              'personas.correo_institucional', 'personas.id',)
             ->whereNotNull('path')
-            ->orderBy('id', 'ASC');     
+            ->orderBy('id', 'DESC');     
 
         $sortby = $request->sortby;
         if ($sortby && !empty($sortby)) {                        
@@ -730,17 +730,32 @@ class PersonalController extends Controller
     }
 
     public function actualizarDatosMedicos(Request $request){
-        
         try{
             \DB::beginTransaction();
-            $infoMedica = InfoMedica::find($request->id);
-            $infoMedica->persona_id = $request->persona_id;   
-            $infoMedica->descripcion_examen = $request->descripcion_examen;
-            $infoMedica->fecha_examen = $request->fecha_examen;
-            $infoMedica->fecha_inicio_descanso = $request->fecha_inicio_descanso;
-            $infoMedica->fecha_fin_descanso = $request->fecha_fin_descanso;
-            $infoMedica->horas_descanso = $request->horas_descanso;
-            $infoMedica->update();
+    
+            if($request->id != null){
+                $infoMedica = InfoMedica::find($request->id);
+                $infoMedica->persona_id = $request->persona_id;   
+                $infoMedica->descripcion_examen = $request->descripcion_examen;
+                $infoMedica->fecha_examen = $request->fecha_examen;
+                $infoMedica->fecha_inicio_descanso = $request->fecha_inicio_descanso;
+                $infoMedica->fecha_fin_descanso = $request->fecha_fin_descanso;
+                $infoMedica->horas_descanso = $request->horas_descanso;
+                $infoMedica->update();
+            }
+
+            if($request->id == null){
+                $datosMedicos = new InfoMedica();
+                $datosMedicos->persona_id = $request->persona_id;
+                $datosMedicos->descripcion_examen = $request->descripcion_examen;
+                $datosMedicos->fecha_examen = $request->fecha_examen;
+                $datosMedicos->fecha_inicio_descanso = $request->fecha_inicio_descanso;
+                $datosMedicos->fecha_fin_descanso = $request->fecha_fin_descanso;
+                $datosMedicos->horas_descanso = $request->horas_descanso;
+                $datosMedicos->save();  
+            }
+            
+            
 
             \DB::commit();
             $msg = "Datos Medicos actualizado exitosamente!";
@@ -938,7 +953,7 @@ class PersonalController extends Controller
             \DB::rollBack();
             \Log::warning('registrarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo registrar el Estudio.";
-            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_discapacidad->id]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
         }
     }
 
