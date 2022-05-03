@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.personas.index')">Lista de Personas</inertia-link>
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Personas</inertia-link>
           </li>
           <li class="breadcrumb-item">
             <inertia-link 
@@ -816,10 +816,6 @@ export default {
     registrar() {
       console.log('rol informacion',this.formRolInformacion);
       console.log(!!this.formRolInformacion.rol_id);
-      if(!this.formRolInformacion.rol_id){
-        this.errors.rol.value=true;
-        return;
-      }
       this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
       this.tabRol = true;
       this.tabInfo = false;
