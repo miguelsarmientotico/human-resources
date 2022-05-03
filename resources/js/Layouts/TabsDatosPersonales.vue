@@ -1,6 +1,6 @@
 <template>
   <div>
-  <b-container >
+  <b-container>
     <b-card
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
@@ -9,6 +9,43 @@
         header-text-variant="white"
     >
         <!-- <h5 style="color: #64001D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;">Datos Personales del Trabajador</h5> -->
+            <b-row v-if="this.flag_buscar_dni == true">
+              <b-col>
+                <b-alert show variant="dark">
+                  <b-container fluid>
+                    <b-row>
+                      <b-col class="text-left">
+                        <h3 class="text-left" style="color: #64001D; font-size: 16px;"><b>Búsqueda de Personal UNSA</b></h3>
+                      </b-col>
+                    </b-row>
+                    <b-row>
+                      <b-col cols="11">
+                        <b-form-group
+                        class="label"
+                        >
+                          <b-form-input
+                            required
+                            v-model="num_dni"
+                            placeholder="Ingrese número de documento nacional de identidad (D.N.I)"
+                            @keypress="isNumber"
+                            maxlength="8"
+                            autocomplete="off"
+                            size="sm"
+                          ></b-form-input>
+                        </b-form-group>
+                      </b-col>
+                      <b-col cols="1" class="text-right">
+                          <b-button size="sm" style="background-color:#64001D !important;" @click="getNameFromApisPeru(num_dni)" 
+                            ><b-icon icon="search"
+                          ><span>BUSCAR</span></b-icon>
+                          </b-button>
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                </b-alert>
+              </b-col>
+            </b-row>
+            <hr v-if="this.flag_buscar_dni == true">
             <b-row>
               <b-col>
                 <b-form-group id="input-group-7" 
@@ -275,10 +312,11 @@
 
             <!-- INCREMENTABLE TELEFONO -->
             <div v-for="(input, i) in numeroForm" :key="i">
+              <hr>
               <b-row>
-                <b-col>
-                    <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-                    variant="secondary">Número de contacto</label>
+                  <b-col class="text-left">
+                    <label for="duration" style="font-size: 13px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+                    variant="secondary"><b>Número de celular y/o teléfono de contacto #{{i+1}}</b></label>
                   </b-col>
                   <b-col class="text-right">
                     <b-button style="background-color:white; border-color:white" @click="remove(i)" size="sm">
@@ -287,14 +325,15 @@
                 </b-col>
               </b-row>
               <b-row>
-                <b-col cols="4">
-                  <b-form-group label="Teléfono y/o Celular:"
+                <b-col cols="3">
+                  <b-form-group label="Número:"
                   class="label"
                   >
                       <b-form-input
                       v-model="input.numero"
                       class="input"
                       placeholder="Ingrese numero teléfono y/o celular"
+                      :readonly="accion == 'Mostrar'"
                       type="text"
                       @keypress="isNumber($event)"
                       required
@@ -309,6 +348,7 @@
                     <b-form-input
                     v-model="input.descripcion"
                     :formatter="formatter"
+                    :readonly="accion == 'Mostrar'"
                     class="input"
                     placeholder="Ingrese descripción del telefóno y/o celular"
                     autocomplete="off"
@@ -316,11 +356,12 @@
                     ></b-form-input>
                   </b-form-group>
                 </b-col>
-                <b-col cols="2">
+                <b-col cols="3">
                     <b-form-group label="Estado:" class="label">
                       <b-form-select
                       v-model="input.estado"
                       class="input mt-0"
+                      :disabled="accion == 'Mostrar'"
                       :options="optionEstadoTelefono"
                       trim
                       >
@@ -331,9 +372,8 @@
                     </b-form-group>
                 </b-col>
               </b-row>
-              <hr>
             </div> 
-            <b-button size="sm" variant="success" @click="add" class="text-center">(+) Añadir Número</b-button>
+            <b-button :disabled="accion == 'Mostrar'" size="sm" variant="success" @click="add" class="text-center">(+) Añadir Número</b-button>
             <b-row class="text-center">
               <b-col>
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -363,17 +403,15 @@ export default {
   name: "tabs-datos-personales",
   props: {
     personal: Object,
+    info_numeros: Array,
   },
   data() {
     return {
+      flag_buscar_dni: false,
+      num_dni:null,
+      status_encontrado: false,
       persona_id: null,
       accion: "",
-      numeroForm: [{
-        persona_id: null,
-        numero:null,
-        descripcion:null,
-        estado:null,
-      }],
       legajoForm: {
         nombres: null,
         apellido_paterno: null,
@@ -417,11 +455,19 @@ export default {
           { value: 'N', text: 'N/D'}
       ],
       state_registro: false,
+      numeroForm: [{
+        id:null,
+        persona_id: null,
+        numero:null,
+        descripcion:null,
+        estado:null,
+      }],
     };
   },
   created() {
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
+      this.flag_buscar_dni = true;
     } else {
       this.legajoForm = {
         nombres: this.personal.nombres,
@@ -437,6 +483,30 @@ export default {
         estado_civil: this.personal.estado_civil,
         grupo_sanguineo: this.personal.grupo_sanguineo.trim(),
       };
+      console.log("numeros", this.info_numeros);
+      if(this.info_numeros.length>=1){
+        for(let i=0; i<this.info_numeros.length; i++){
+          if(i == 0){
+            this.numeroForm[0]={
+              id: this.info_numeros[i].id,  
+              numero: this.info_numeros[i].numero,  
+              persona_id: this.info_numeros[i].persona_id,  
+              descripcion: this.info_numeros[i].descripcion.toUpperCase(),  
+              estado: this.info_numeros[i].estado,  
+            };
+          }
+          else{
+            this.numeroForm.push({
+              id: this.info_numeros[i].id,  
+              numero: this.info_numeros[i].numero,  
+              persona_id: this.info_numeros[i].persona_id,  
+              descripcion: this.info_numeros[i].descripcion.toUpperCase(),  
+              estado: this.info_numeros[i].estado,  
+            });
+          }
+        }
+      }
+      this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
     this.loadPaises();
@@ -500,7 +570,8 @@ export default {
   methods: {
     add(){
       this.numeroForm.push({
-        persona_id: null,
+        id:null,
+        persona_id: this.personal.id,
         numero:null,
         descripcion:null,
         estado:null,
@@ -557,6 +628,44 @@ export default {
           console.log(error);
         });
     },
+    async getNameFromApisPeru(dni) {
+      await axios
+        .get(
+          `https://apiperu.dev/api/dni/${dni}?api_token=cead8aaca89d237f5f2c0dc3c844b0df13146051e15fbb2fc883fcc79069290f`
+        )
+        .then((response) => {
+          //console.log("response: ");
+          //console.log(response);
+          if (response.data) {
+            if (!response.data.success) {
+              this.status_encontrado = false;
+            } else {
+              this.status_encontrado = true;
+              console.log("ENCONTRADO:", response.data);
+              this.$nextTick(() => {
+                this.legajoForm.nombres = response.data.data.nombres;              
+                this.legajoForm.apellido_paterno = response.data.data.apellido_paterno;
+                this.legajoForm.apellido_materno = response.data.data.apellido_materno;
+                this.legajoForm.nacionalidad = "PERU";
+                // if(response.data.data.sexo == "MASCULINO") this.legajoForm.sexo = "Masculino";
+                response.data.data.sexo == "MASCULINO" ? this.legajoForm.sexo = "Masculino" : this.legajoForm.sexo = "Femenino"
+                this.legajoForm.fecha_nacimiento = response.data.data.fecha_nacimiento;
+              });
+            }
+            /*console.log("getNameFromApisPeru");
+            console.log("this.status_encontrado: ");
+            console.log(this.status_encontrado);*/
+            
+          }
+        })
+        .catch((error) => {
+          this.status_encontrado = false;
+          /*console.log(error);
+          console.log("getNameFromApisPeru");
+          console.log("this.status_encontrado: ");
+          console.log(this.status_encontrado);*/
+        });
+    },
     registrar() {
       let formData = new FormData();
       const json1 = JSON.stringify(this.legajoForm);
@@ -579,22 +688,6 @@ export default {
           console.log("Error: " + error);
         });
     },
-    // registrar_numeros(){
-    //   let formData = new FormData();
-    //   const json = JSON.stringify(this.numeroForm);
-    //   formData.append("numeroForm", json);
-
-    //   axios
-    //     .post(("escalafon/registrar-numeros"), formData)
-    //     .then(response => {
-    //       if(response.data.status){
-    //         this.show_mensaje(response.data.mensaje, response.data.status);
-    //       }
-    //     })
-    //     .catch((error) => {
-    //       console.log("Error:" + error);
-    //     })
-    // },
     actualizar() {
       let id_persona =  this.persona_id == null ? this.personal.id : this.persona_id;
       axios
@@ -602,8 +695,26 @@ export default {
         .then(response => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.actualizar_numero();
         })
         .catch((error) => {
+          console.log("Error: " + error);
+        });
+    },
+    actualizar_numero(){
+      let formData = new FormData();
+      const json = JSON.stringify(this.numeroForm);
+      formData.append("numeroForm", json);
+
+      axios
+        .post(route("escalafon.actualizar_numero"), formData)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+          location.reload();
+        })
+        .catch((error) => {
+          this.$forceUpdate();
           console.log("Error: " + error);
         });
     },

@@ -22,7 +22,6 @@ use App\Models\InfoNumeros;
 use App\Models\InfoMedica;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-
 class PersonalController extends Controller
 {
     public function index(Request $request)
@@ -100,6 +99,14 @@ class PersonalController extends Controller
             ->orderBy('info_vacunas.id', 'ASC')
             ->get();
 
+        $info_numeros = InfoNumeros::select('info_numeros.*')
+            ->where('info_numeros.persona_id', $personal->id)
+            ->orderBy('info_numeros.id', 'ASC')
+            ->get();
+        $info_datos_medicos = InfoMedica::select('info_medica.*')
+            ->where('info_medica.persona_id', $personal->id)
+            ->orderBy('info_medica.id', 'ASC')
+            ->get();
         $info_familiares = Familia::join('personas as p', 'p.id', 'familiares.familiar_persona_id')
             ->select('familiares.*', 'p.*')
             ->where('familiares.titular_persona_id', $personal->id)
@@ -127,7 +134,7 @@ class PersonalController extends Controller
             ->orderBy('info_discapacidades.id', 'ASC')
             ->get();
 
-        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas'));
+        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos'));
     }
 
     public function create()
@@ -207,8 +214,6 @@ class PersonalController extends Controller
             $personal->fecha_nacimiento = $request->fecha_nacimiento;
             $personal->correo_institucional = $request->correo_institucional;
             $personal->correo_principal = $request->correo_principal;
-            // $personal->telefono = $request->telefono;
-            // $personal->celular = $request->celular;
             $personal->estado_civil = $request->estado_civil;
             $personal->grupo_sanguineo = $request->grupo_sanguineo;
             $personal->update();
@@ -626,7 +631,7 @@ class PersonalController extends Controller
         }
     }
 
-    public function registrarNumeros(Request $request){
+    public function actualizarNumero(Request $request){
         $this->validate($request, [
             'numeroForm' => 'required',
         ]);
@@ -635,21 +640,38 @@ class PersonalController extends Controller
 
         try{
             \DB::beginTransaction();
-            foreach($form as $data){            
-                $registro_numero = new InfoNumeros;
-                $registro_numero->persona_id = $data->persona_id;
-                $registro_numero->numero = $data->numero;
-                $registro_numero->descripcion = $data->descripcion;
-                $registro_numero->estado = $data->estado;
-                $registro_numero->save();
+            // dd($form);
+            foreach($form as $data){ 
+                if($data->id != null){
+                    $registro_numero = InfoNumeros::find($data->id);           
+                    // $registro_numero = new InfoNumeros;
+                    $registro_numero->persona_id = $data->persona_id;
+                    $registro_numero->numero = $data->numero;
+                    $registro_numero->descripcion = $data->descripcion;
+                    $registro_numero->estado = $data->estado;
+                    $registro_numero->update();
+                }
+                if($data->id == null){
+                    $registro_numero = new InfoNumeros;
+                    $registro_numero->persona_id = $data->persona_id;
+                    $registro_numero->numero = $data->numero;
+                    $registro_numero->descripcion = $data->descripcion;
+                    $registro_numero->estado = $data->estado;
+                    $registro_numero->save();
+                }
+                // dd($request->id);
+                // if($form->id == null){
+                // }else{
+                // }
             }
+            
             \DB::commit();
-            $msg = "Registro de numeros exitosamente!";
+            $msg = "Numeros actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
-            \Log::warning('registrarNumeros, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $msg = "No se pudo registrar el numero.";
+            \Log::warning('actualizarNumeros, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el numero.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
@@ -705,11 +727,31 @@ class PersonalController extends Controller
             $msg = "No se pudo registrar los datos medicos.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
-
     }
 
+    public function actualizarDatosMedicos(Request $request){
+        
+        try{
+            \DB::beginTransaction();
+            $infoMedica = InfoMedica::find($request->id);
+            $infoMedica->persona_id = $request->persona_id;   
+            $infoMedica->descripcion_examen = $request->descripcion_examen;
+            $infoMedica->fecha_examen = $request->fecha_examen;
+            $infoMedica->fecha_inicio_descanso = $request->fecha_inicio_descanso;
+            $infoMedica->fecha_fin_descanso = $request->fecha_fin_descanso;
+            $infoMedica->horas_descanso = $request->horas_descanso;
+            $infoMedica->update();
 
-    
+            \DB::commit();
+            $msg = "Datos Medicos actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarDatosMedicos, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar los datos medicos.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
 
     public function registrarDiscapacidad(Request $request)
     {
@@ -1022,6 +1064,50 @@ class PersonalController extends Controller
         }
     }
 
+    public function actualizarVacuna(Request $request){
+        $this->validate($request, [
+            "vacunaForm" => 'required'
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['vacunaForm']);
+
+        try {
+            \DB::beginTransaction();
+
+            foreach($form as $data){
+                if($data->id != null){
+                    $infoVacuna = InfoVacuna::find($data->id);
+                    $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
+                    $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
+                    $infoVacuna->numero_dosis = $data->numero_dosis;
+                    $infoVacuna->fabricante_lote = $data->fabricante_lote;
+                    $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                    $infoVacuna->update();
+                }
+                if($data->id == null){
+                    $infoVacuna = new InfoVacuna();
+                    $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
+                    $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
+                    $infoVacuna->numero_dosis = $data->numero_dosis;
+                    $infoVacuna->fabricante_lote = $data->fabricante_lote;
+                    $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                    $infoVacuna->save();
+                }
+            }
+
+            \DB::commit();
+            $msg = "Vacuna actualizada exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarVacunas, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar la vacuna.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+    
     public function actualizarFamiliar(Request $request, Persona $familiar){
 
         $this->validate($request, [
