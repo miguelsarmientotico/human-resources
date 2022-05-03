@@ -68,7 +68,7 @@ class HistorialController extends Controller
     $historial->fecha_inicio = $request->fecha_inicio;
     $historial->fecha_fin = $request->fecha_fin;
     $historial->informacion_rol_id = $request->informacion_rol_id;
-    $historial->documento_legajo_id = strval(2);
+    //$historial->documento_legajo_id = strval(2);
     //$historial->documento_legajo_id = strval($documento_legajo->id);
 
     if ($historial->save()) {
