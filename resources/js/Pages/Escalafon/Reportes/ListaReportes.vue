@@ -357,7 +357,7 @@
           </b-col>
           <b-col lg="6" class="my-1" v-if="modalidad.categoria == 6">
             <b-col sm="5" md="6" class="my-1">
-                 <b-form-group   label="Valor maximo"
+                 <b-form-group   label="Edad máxima"
                   label-for="initial-sort-select"
                   label-cols-sm="2"
                   label-align-sm="right"
@@ -369,7 +369,7 @@
           </b-col>
             <b-col lg="6" class="my-1" v-if="modalidad.categoria == 6">
             <b-col sm="5" md="6" class="my-1">
-                 <b-form-group   label="Valor Minimo"
+                 <b-form-group   label="Edad Mínima"
                   label-for="initial-sort-select"
                   label-cols-sm="2"
                   label-align-sm="right"
@@ -896,9 +896,9 @@ export default {
       ],
       nivelEscritura: [
         { value: 'NA', text: "NA" },
-        { value: 1, text: "BÁSICO" },
-        { value: 2, text: "INTERMEDIO" },
-        { value: 3, text: "AVANZADO" },
+        { value: 'BÁSICO', text: "BÁSICO" },
+        { value: 'INTERMEDIO', text: "INTERMEDIO" },
+        { value: 'AVANZADO', text: "AVANZADO" },
       ],
   
       categoria: [
@@ -908,7 +908,7 @@ export default {
         { value: 3, text: "Reporte Idiomas" },
         { value: 4, text: "Reporte Vacunas" },
         { value: 5, text: "Reporte Historial Medico" },
-        { value: 6, text: "Reporte Contador Persona" },
+        { value: 6, text: "Reporte Contador Persona Edad" },
         // { value: 4, text: "Reporte Gerencial" }
       ],
       escuelas:[
