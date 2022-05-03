@@ -103,7 +103,10 @@ class PersonalController extends Controller
             ->where('info_numeros.persona_id', $personal->id)
             ->orderBy('info_numeros.id', 'ASC')
             ->get();
-
+        $info_datos_medicos = InfoMedica::select('info_medica.*')
+            ->where('info_medica.persona_id', $personal->id)
+            ->orderBy('info_medica.id', 'ASC')
+            ->get();
         $info_familiares = Familia::join('personas as p', 'p.id', 'familiares.familiar_persona_id')
             ->select('familiares.*', 'p.*')
             ->where('familiares.titular_persona_id', $personal->id)
@@ -131,7 +134,7 @@ class PersonalController extends Controller
             ->orderBy('info_discapacidades.id', 'ASC')
             ->get();
 
-        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros'));
+        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos'));
     }
 
     public function create()
@@ -724,11 +727,31 @@ class PersonalController extends Controller
             $msg = "No se pudo registrar los datos medicos.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
-
     }
 
+    public function actualizarDatosMedicos(Request $request){
+        
+        try{
+            \DB::beginTransaction();
+            $infoMedica = InfoMedica::find($request->id);
+            $infoMedica->persona_id = $request->persona_id;   
+            $infoMedica->descripcion_examen = $request->descripcion_examen;
+            $infoMedica->fecha_examen = $request->fecha_examen;
+            $infoMedica->fecha_inicio_descanso = $request->fecha_inicio_descanso;
+            $infoMedica->fecha_fin_descanso = $request->fecha_fin_descanso;
+            $infoMedica->horas_descanso = $request->horas_descanso;
+            $infoMedica->update();
 
-    
+            \DB::commit();
+            $msg = "Datos Medicos actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarDatosMedicos, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar los datos medicos.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
 
     public function registrarDiscapacidad(Request $request)
     {
@@ -1052,14 +1075,26 @@ class PersonalController extends Controller
             \DB::beginTransaction();
 
             foreach($form as $data){
-                $infoVacuna = InfoVacuna::find($data->id);
-                $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                $infoVacuna->persona_id = $data->persona_id;
-                $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
-                $infoVacuna->numero_dosis = $data->numero_dosis;
-                $infoVacuna->fabricante_lote = $data->fabricante_lote;
-                $infoVacuna->lugar_direccion = $data->lugar_direccion;
-                $infoVacuna->update();
+                if($data->id != null){
+                    $infoVacuna = InfoVacuna::find($data->id);
+                    $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
+                    $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
+                    $infoVacuna->numero_dosis = $data->numero_dosis;
+                    $infoVacuna->fabricante_lote = $data->fabricante_lote;
+                    $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                    $infoVacuna->update();
+                }
+                if($data->id == null){
+                    $infoVacuna = new InfoVacuna();
+                    $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
+                    $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
+                    $infoVacuna->numero_dosis = $data->numero_dosis;
+                    $infoVacuna->fabricante_lote = $data->fabricante_lote;
+                    $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                    $infoVacuna->save();
+                }
             }
 
             \DB::commit();

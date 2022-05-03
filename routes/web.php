@@ -162,6 +162,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/actualizar-vacuna', [PersonalController::class, 'actualizarVacuna'])->name('actualizar_vacuna');
   // ACTUALIZAR TELEFONO -> PERSONA  
   Route::post('/actualizar-numero', [PersonalController::class, 'actualizarNumero'])->name('actualizar_numero');
+  // ACTUALIZAR DATOS MEDICOS
+  Route::post('/actualizar-datos-medicos', [PersonalController::class, 'actualizarDatosMedicos'])->name('actualizar_datos_medicos');
   //Route::post('/cargolaborales/{cargolaboral}/restaurar', [CargoLaboralesController::class, 'restore'])->name('cargolaborales.restore');
   //Route::resource('cargolaborales', CargoLaboralesController::class);
 

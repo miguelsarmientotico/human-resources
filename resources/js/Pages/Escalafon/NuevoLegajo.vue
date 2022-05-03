@@ -121,13 +121,14 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
-              <b-tab title="Datos Vacunación" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Datos Vacunación" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-vacunaciones
                         :persona_id="persona_id"
                         :info_vacunas="info_vacunas"
+                        :key="vacuna_key"
                       >
                       </tabs-vacunaciones>
                     </b-alert>
@@ -140,6 +141,7 @@
                     <b-alert variant="secondary" show>
                       <tabs-datos-medicos
                         :persona_id="persona_id"
+                        :info_datos_medicos="info_datos_medicos"
                       >
                       </tabs-datos-medicos>
                     </b-alert>
@@ -236,7 +238,7 @@ import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros"],
+  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros", "info_datos_medicos"],
   components: {
     AdminLayout,
     TabsFamilia,
@@ -277,6 +279,7 @@ export default {
       discapacidad_key: 0,
       estudio_key: 0,
       familia_key: 0,
+      vacuna_key: 0,
     };
   },
   created() {
@@ -304,6 +307,7 @@ export default {
       this.discapacidad_key++;
       this.estudio_key++;
       this.familia_key++;
+      this.vacuna_key++;
     }
   },
   /*updated() {

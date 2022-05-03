@@ -16,6 +16,7 @@
             >
               <b-form-input
                     v-model="infoMedicaForm.descripcion_examen"
+                    :readonly="accion == 'Mostrar'"
                     size="sm"
                     autocomplete="off"
                     placeholder="Ingrese descripción y/o nombre del examen medico ha registrar"
@@ -31,6 +32,7 @@
             >
               <b-form-datepicker
                     v-model="infoMedicaForm.fecha_examen"
+                    :disabled="accion == 'Mostrar'"
                     size="sm"
                     class="mb-2 input"
                     placeholder="Fije fecha que realizó el examen medico"
@@ -49,6 +51,7 @@
             >
               <b-form-datepicker
                 v-model="infoMedicaForm.fecha_inicio_descanso"
+                :disabled="accion == 'Mostrar'"
                 size="sm"
                 class="mb-2 input"
                 placeholder="Fije fecha inicio"
@@ -65,6 +68,7 @@
             >
               <b-form-datepicker
                 v-model="infoMedicaForm.fecha_fin_descanso"
+                :disabled="accion == 'Mostrar'"
                 size="sm"
                 class="mb-2 input"
                 placeholder="Fije fecha fin"
@@ -82,6 +86,7 @@
               <b-form-input
                     v-model="infoMedicaForm.horas_descanso"
                     size="sm"
+                    :readonly="accion == 'Mostrar'"
                     autocomplete="off"
                     placeholder="Ingrese las horas del descanso medico"
                     class="input"
@@ -129,11 +134,20 @@
         </b-row>
         <b-row class="text-center">
           <b-col>
-            <b-button @click="limpiar" variant="danger" squared>Limpiar</b-button>
-          <b-button @click="registrar()" variant="success" squared  
-          >
-            Registrar
-          </b-button>
+                <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+                <b-button squared v-if="accion == 'Crear'" @click="registrar()" variant="success"
+                      >
+                Registrar
+                </b-button>
+                <b-button squared
+                  v-if="accion == 'Mostrar'"
+                  @click="accion = 'Editar'"
+                  variant="warning"
+                  >Editar</b-button
+                >              
+                <b-button squared v-if="accion == 'Editar'" @click="actualizar()" variant="success">
+                  Actualizar
+                </b-button>
           </b-col>
         </b-row>
         </b-card>
@@ -144,9 +158,11 @@ export default {
     name: "tabs-datos-medicos",
     props: {
       persona_id: Number,
+      info_datos_medicos: Array,
     },
     data() {
       return {
+        accion: "",
           files: {
             status_doc: null,
             file_doc: null,
@@ -159,6 +175,23 @@ export default {
             fecha_fin_descanso: null,
             horas_descanso: null,
           }
+      }
+    },
+    created(){
+      console.log("this.info_datos_medicos", this.info_datos_medicos);
+      if(!this.persona_id || !this.info_datos_medicos){
+        this.accion = "Crear"
+      } else {
+        this.infoMedicaForm = {
+            id: this.info_datos_medicos[0].id,
+            persona_id: this.persona_id,
+            descripcion_examen: this.info_datos_medicos[0].descripcion_examen,
+            fecha_examen: this.info_datos_medicos[0].fecha_examen,
+            fecha_inicio_descanso: this.info_datos_medicos[0].fecha_inicio_descanso,
+            fecha_fin_descanso: this.info_datos_medicos[0].fecha_fin_descanso,
+            horas_descanso: this.info_datos_medicos[0].horas_descanso,
+        }
+        this.accion = "Mostrar";
       }
     },
     methods:{
@@ -181,6 +214,19 @@ export default {
               console.log("Error:" + error);
             }
           )
+      },
+      actualizar(){
+        
+        axios
+        .post(route("escalafon.actualizar_datos_medicos"), this.infoMedicaForm)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
       },
       show_mensaje(mensaje, status) {
         const h = this.$createElement;

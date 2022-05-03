@@ -20,8 +20,8 @@ class CreateInfoIdiomasTable extends Migration
             $table->unsignedTinyInteger('persona_id')->comment('Identificador de persona');
 
             $table->boolean('es_principal')->comment("Si el idioma es principal");
-            $table->char('nivel_conversacion', 1)->comment("Nivel de conversacion: 1: Básico, 2: Intermedio, 3:Avanzado");
-            $table->char('nivel_escritura', 1)->comment("Nivel de escritura: 1: Básico, 2: Intermedio, 3:Avanzado");
+            $table->char('nivel_conversacion', 11)->comment("Nivel de conversacion: 1: Básico, 2: Intermedio, 3:Avanzado");
+            $table->char('nivel_escritura', 11)->comment("Nivel de escritura: 1: Básico, 2: Intermedio, 3:Avanzado");
 
             $table->timestamps();
             $table->softDeletes();

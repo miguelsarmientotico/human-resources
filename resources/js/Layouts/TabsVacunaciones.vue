@@ -198,6 +198,7 @@ export default {
         { value: "3", text: "Tercera"},
       ],
       vacunaForm: [{
+        id: null,
         persona_id: this.persona_id,
         tipo_vacuna_id: null,
         numero_dosis: null,
@@ -208,7 +209,7 @@ export default {
     }
   },
   created() {
-    console.log(this.info_vacunas)
+    // console.log("persona_id", this.persona_id)
     if(!this.persona_id || !this.info_vacunas){
       this.accion = "Crear";
     } else {
@@ -218,7 +219,7 @@ export default {
           this.vacunaForm[0]={
             id: this.info_vacunas[i].id,
             tipo_vacuna_id: this.info_vacunas[i].tipo_vacuna_id,
-            persona_id: this.info_vacunas[i].persona_id,
+            persona_id: this.persona_id,
             numero_dosis: this.info_vacunas[i].numero_dosis.trim(),
             fecha_vacuna: this.info_vacunas[i].fecha_vacuna,
             fabricante_lote: this.info_vacunas[i].fabricante_lote,
@@ -228,7 +229,7 @@ export default {
           this.vacunaForm.push({
             id: this.info_vacunas[i].id,
             tipo_vacuna_id: this.info_vacunas[i].tipo_vacuna_id,
-            persona_id: this.info_vacunas[i].persona_id,
+            persona_id: this.persona_id,
             numero_dosis: this.info_vacunas[i].numero_dosis.trim(),
             fecha_vacuna: this.info_vacunas[i].fecha_vacuna,
             fabricante_lote: this.info_vacunas[i].fabricante_lote,
@@ -244,6 +245,7 @@ export default {
   methods: {
     add () {
       this.vacunaForm.push({
+        id: null,
         persona_id: this.persona_id,
         tipo_vacuna_id: null,
         numero_dosis: null,
@@ -274,6 +276,7 @@ export default {
         .post(("escalafon/registrar-vacunas"), formData)
         .then(response => {
           if(response.data.status){
+            this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
         })
@@ -291,6 +294,7 @@ export default {
         .then((response) => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
+          location.reload();
         })
         .catch((error) => {
           this.$forceUpdate();

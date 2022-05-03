@@ -29,6 +29,7 @@
                             placeholder="Ingrese número de documento nacional de identidad (D.N.I)"
                             @keypress="isNumber"
                             maxlength="8"
+                            autocomplete="off"
                             size="sm"
                           ></b-form-input>
                         </b-form-group>
@@ -325,7 +326,7 @@
               </b-row>
               <b-row>
                 <b-col cols="3">
-                  <b-form-group label="# Teléfono y/o Celular:"
+                  <b-form-group label="Número:"
                   class="label"
                   >
                       <b-form-input

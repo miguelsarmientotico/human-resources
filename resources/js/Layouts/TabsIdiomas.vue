@@ -168,9 +168,9 @@ export default {
         file_doc: null,
       },
       optionsNivelIdioma:[
-        { value: '1', text: 'BÁSICO' },
-        { value: '2', text: 'INTERMEDIO' },
-        { value: '3', text: 'AVANZADO' },
+        { value: 'BÁSICO', text: 'BÁSICO' },
+        { value: 'INTERMEDIO', text: 'INTERMEDIO' },
+        { value: 'AVANZADO', text: 'AVANZADO' },
       ],
       tipo: null,
       state_registro: false,
