@@ -355,7 +355,42 @@
                 </div>
               </template>
           </b-col>
-
+          <b-col lg="6" class="my-1" v-if="modalidad.categoria == 6">
+            <b-col sm="5" md="6" class="my-1">
+                 <b-form-group   label="Valor maximo"
+                  label-for="initial-sort-select"
+                  label-cols-sm="2"
+                  label-align-sm="right"
+                  label-size="sm"
+                  class="mb-0">
+                  <b-form-input  v-model="filterContadorPersona.valor_maximo" id="input-sm" size="sm"></b-form-input>
+                </b-form-group>
+            </b-col>
+          </b-col>
+            <b-col lg="6" class="my-1" v-if="modalidad.categoria == 6">
+            <b-col sm="5" md="6" class="my-1">
+                 <b-form-group   label="Valor Minimo"
+                  label-for="initial-sort-select"
+                  label-cols-sm="2"
+                  label-align-sm="right"
+                  label-size="sm"
+                  class="mb-0">
+                  <b-form-input v-model="filterContadorPersona.valor_minimo" id="input-sm" size="sm"></b-form-input>
+                </b-form-group>
+            </b-col>
+          </b-col>
+            <b-col lg="6" class="my-1" v-if="modalidad.categoria == 6">
+            <b-col sm="5" md="6" class="my-1">
+                 <b-form-group   label="Amplitud"
+                  label-for="initial-sort-select"
+                  label-cols-sm="2"
+                  label-align-sm="right"
+                  label-size="sm"
+                  class="mb-0">
+                  <b-form-input  v-model="filterContadorPersona.valor_amplitud" id="input-sm" size="sm"></b-form-input>
+                </b-form-group>
+            </b-col>
+          </b-col>
 
     </b-row>
     <b-row>
@@ -478,69 +513,95 @@
     </b-card-group>
     <b-row>
       <b-col  lg="6" class="my-1">
-          <b-button class="btn-warning" v-if="modalidad.categoria == 1 || modalidad.categoria == 2" @click="exportReporte">Descargar Excel</b-button>
+          <b-button class="btn-warning" v-if="modalidad.categoria == 1 || modalidad.categoria == 2|| modalidad.categoria == 6" @click="exportReporte">Descargar Excel</b-button>
       </b-col>   
       <b-col  lg="6" class="my-1">
            <b-button  v-if="modalidad.categoria == 1 || modalidad.categoria == 2 || 
-           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5" class="btn-success" @click="filterTable()">Buscar</b-button>
+           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5 || modalidad.categoria == 6" class="btn-success" @click="filterTable()">Buscar</b-button>
       </b-col>
     </b-row>
-    <p>Cantidad de registros : {{this.totalRows}} </p>
-    <b-table
-      :items="items"
-      :fields="fieldsTotal[modalidad.categoria]"
-      :current-page="currentPage"
-      :per-page="perPage"
-      :filter="filter"
-      :filter-included-fields="filterOn"
-      :sort-by.sync="sortBy"
-      :sort-desc.sync="sortDesc"
-      :sort-direction="sortDirection"
-      stacked="md"
-      show-empty
-      small
-      @filtered="onFiltered"
-    >
-      <!-- <template #cell(name)="row">
-        {{ row.value.first }} {{ row.value.last}} {{ row.value.nombres}}
-      </template> -->
+    <b-container fluid>
+      <b-row>
+        <b-col>
+           <b-card header-classes="bg-transparent">
+      <p>Cantidad de registros : {{this.totalRows}} </p>
+      <b-table
+        :items="items"
+        :fields="fieldsTotal[modalidad.categoria]"
+        :current-page="currentPage"
+        :per-page="perPage"
+        :filter="filter"
+        :filter-included-fields="filterOn"
+        :sort-by.sync="sortBy"
+        :sort-desc.sync="sortDesc"
+        :sort-direction="sortDirection"
+        stacked="md"
+        show-empty
+        small
+        @filtered="onFiltered"
+      >
+        <!-- <template #cell(name)="row">
+          {{ row.value.first }} {{ row.value.last}} {{ row.value.nombres}}
+        </template> -->
 
-      <!-- <template #cell(index)="data">
-        {{ data.index + 1 }}
-      </template> -->
+        <!-- <template #cell(index)="data">
+          {{ data.index + 1 }}
+        </template> -->
 
-      <template #cell(actions)="row">
-        <b-button size="sm" @click="info(row.item, row.index, $event.target)" class="mr-1">
-          Info modal
-        </b-button>
-        <b-button size="sm" @click="row.toggleDetails">
-          {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
-        </b-button>
-      </template>
+        <template #cell(actions)="row">
+          <b-button size="sm" @click="info(row.item, row.index, $event.target)" class="mr-1">
+            Info modal
+          </b-button>
+          <b-button size="sm" @click="row.toggleDetails">
+            {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
+          </b-button>
+        </template>
 
-      <template #row-details="row">
-        <b-card>
-          <ul>
-            <li v-for="(value, key) in row.item" :key="key">{{ key }}: {{ value }}</li>
-          </ul>
-        </b-card>
-      </template>
-    </b-table>
-  <b-col sm="7" md="6" class="my-1">
-        <b-pagination
-          v-model="currentPage"
-          :total-rows="totalRows"
-          :per-page="perPage"
-          align="fill"
-          size="sm"
-          class="my-0"
-        ></b-pagination>
+        <template #row-details="row">
+          <b-card>
+            <ul>
+              <li v-for="(value, key) in row.item" :key="key">{{ key }}: {{ value }}</li>
+            </ul>
+          </b-card>
+        </template>
+      </b-table>
+    <b-col sm="7" md="6" class="my-1">
+          <b-pagination
+            v-model="currentPage"
+            :total-rows="totalRows"
+            :per-page="perPage"
+            align="fill"
+            size="sm"
+            class="my-0"
+          ></b-pagination>
+        </b-col>
+      <!-- Info modal -->
+      <b-modal :id="infoModal.id" :title="infoModal.title" ok-only @hide="resetInfoModal">
+        <pre>{{ infoModal.content }}</pre>
+        <pre> prueba</pre>
+      </b-modal>
+           </b-card>
       </b-col>
-    <!-- Info modal -->
-    <b-modal :id="infoModal.id" :title="infoModal.title" ok-only @hide="resetInfoModal">
-      <pre>{{ infoModal.content }}</pre>
-       <pre> prueba</pre>
-    </b-modal>
+        <b-col  v-if="modalidad.categoria == 6" >
+        
+          <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Personas {{txt_cantidad_personas}} : 
+                    <b-button squared variant="success" @click="btnpersona('masculino')">Masculino</b-button>
+                    <b-button squared variant="info" @click="btnpersona('femenino')">Femenino</b-button>
+                </h6>
+              </b-col>
+            </b-row>
+
+            <BarChart :height="350"  ref="barChart" :chart-data="redBarChart.chartData">
+            </BarChart>
+          </b-card>
+       
+        </b-col>
+        </b-row>
+     </b-container>
   </b-container>
 
     
@@ -682,8 +743,10 @@
 </template>
 
 <script>
+import * as chartConfigs from "@/Components/Graficos/config";
 import AdminLayout from "@/Layouts/AdminLayout";
 import JsonExcel from "vue-json-excel";
+import BarChart from "@/Components/Graficos/BarChart.js";
 
 export default {
   name: "operador.reportes.generales",
@@ -691,10 +754,12 @@ export default {
   components: {
     AdminLayout,
     downloadExcel: JsonExcel,
+    BarChart,
   },
   data() {
     return {
       txtbool:true,
+      txt_cantidad_personas:'MASCULINAS',
       options: [
           { text: 'First radio', value: 'first' },
           { text: 'Second radio', value: 'second' },
@@ -705,6 +770,18 @@ export default {
           fields0: [
 
         ],
+      redBarChart: {
+        chartData: {
+          labels: [],
+          datasets: [
+            {
+              label: "Cantidad",
+              data: [],
+            },
+          ],
+        },
+        extraOptions: chartConfigs.lineChartOptionsBlue,
+      },
         fields: [
           { key: 'idgenerado', label: 'N°'},
           { key: 'nombres', label: 'Nombre', sortable: true, sortDirection: 'desc' },
@@ -758,6 +835,19 @@ export default {
           { key: 'actions', label: 'Actions' }
         ],
 
+         fieldsContadorPersona: [
+          { key: '1', label: 'N\/D'},
+          { key: 'Femenino', label: 'Femenino'},
+          { key: '0', label: 'Masculino'},
+          // { key: 'numero', label: 'valor', sortable: true, sortDirection: 'desc' },         
+          // { key: 'descripcion_examen', label: 'decripción', sortable: true, sortDirection: 'desc' },
+          // { key: 'fecha_examen', label: 'fecha de exámen', sortable: true, sortDirection: 'desc' },
+          // { key: 'fecha_inicio_descanso', label: 'fecha inicio descanso', sortable: true, sortDirection: 'desc' },
+          // { key: 'fecha_fin_descanso', label: 'fecha fin descanso', sortable: true, sortDirection: 'desc' },
+          // { key: 'horas_descanso', label: 'horas descanso', sortable: true, sortDirection: 'desc' },
+          // { key: 'actions', label: 'Actions' }
+        ],
+
         fieldsTotal :[],
         totalRows: 1,
         currentPage: 1,
@@ -773,6 +863,9 @@ export default {
           title: '',
           content: ''
         },
+      personas_contador_labels:[],
+      personas_contador_dataset:[],
+      personas_contador_dataset2:[],
       selected: 'NA',
       sexo: [
         { text: "N.A",value: 'NA'  },
@@ -815,6 +908,7 @@ export default {
         { value: 3, text: "Reporte Idiomas" },
         { value: 4, text: "Reporte Vacunas" },
         { value: 5, text: "Reporte Historial Medico" },
+        { value: 6, text: "Reporte Contador Persona" },
         // { value: 4, text: "Reporte Gerencial" }
       ],
       escuelas:[
@@ -863,6 +957,12 @@ export default {
         fecha_inicio_descanso:'NA',
         fecha_fin_descanso:'NA'
       },
+      filterContadorPersona:{
+        valor_maximo:100,
+        valor_minimo:5,
+        valor_amplitud:10
+      },
+
 
       list_numerodosis: [
         { value: 'NA', text: "NA" },
@@ -909,11 +1009,12 @@ export default {
   },
   mounted() {
       // Set the initial number of items
+      //  this.initredBarChart();
       this.totalRows = this.items.length
        console.log("categoria :", this.modalidad.proceso_id);
   },
   created() {
-    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna],
+    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna,this.fieldsContadorPersona],
     this.items = [];
     this.grados.unshift({value:'NA',text:'NA'})
     this.institucion.unshift({value:'NA',text:'NA'})
@@ -942,6 +1043,29 @@ export default {
   methods: {
      refreshTable() {
       this.$refs.tbl_listPersonas.refresh();
+    },
+    initredBarChart(personas_contador) {
+      let chartData = {
+        datasets: [
+          {
+            label: "Cantidad",
+            data: personas_contador,
+          },
+        ],
+        labels: this.personas_contador_labels,
+      };
+      this.redBarChart.chartData = chartData;
+    },
+    btnpersona(sexo2){
+      console.log("aaaaa",sexo2);
+      if(sexo2=='masculino'){
+        this.txt_cantidad_personas = 'MASCULINOS'
+        this.initredBarChart(this.personas_contador_dataset); 
+      }
+      else{
+        this.txt_cantidad_personas = 'FEMENINOS'
+        this.initredBarChart(this.personas_contador_dataset2);  
+      }
     },
     async filterTable() {
     //  this.items=[];
@@ -1042,6 +1166,36 @@ export default {
             )
            
               this.items = response.data;
+              this.totalRows = this.items.length
+              break;
+          }
+
+              case 6 : {
+              //  debugger;
+              let params =
+              "?valor_maximo=" +
+              this.filterContadorPersona.valor_maximo+
+              "&valor_minimo="+
+              this.filterContadorPersona.valor_minimo+
+              "&valor_amplitud="+
+              this.filterContadorPersona.valor_amplitud
+              const response = await axios.get(
+              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-contador-persona${params}`
+            )
+           
+              this.items = response.data;
+              console.log(this.items);
+              this.personas_contador_labels=[];
+              this.personas_contador_dataset=[];
+              this.items.forEach(element => {
+                // console.log(element[0]);
+                this.personas_contador_labels.push(element[1]);
+                this.personas_contador_dataset.push(element[0]);
+                this.personas_contador_dataset2.push(element['Femenino']);
+              });
+              this.initredBarChart(this.personas_contador_dataset);
+               console.log(this.personas_contador_dataset2);
+      
               this.totalRows = this.items.length
               break;
           }
@@ -1146,6 +1300,17 @@ export default {
             "&tipo_institucion="+
             this.filterGrados.tipo_instituciones.value
             window.open(`https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/generalGrados/export${params}`, "_blank");
+            break;
+        }
+        case 6 :{
+             let params =
+              "?valor_maximo=" +
+              this.filterContadorPersona.valor_maximo+
+              "&valor_minimo="+
+              this.filterContadorPersona.valor_minimo+
+              "&valor_amplitud="+
+              this.filterContadorPersona.valor_amplitud
+            window.open(`https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/general-contador-personas/export${params}`, "_blank");
             break;
         }
          default:

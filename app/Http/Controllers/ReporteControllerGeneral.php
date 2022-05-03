@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 
 use Inertia\Inertia;
 use Carbon\Carbon;
@@ -22,7 +22,7 @@ use App\Exports\RrhhDependenciaGeneral;
 use App\Exports\RrhhGerencialGrupoSanguineo;
 use App\Exports\RrhhGeneralPersona;
 use App\Exports\RrhhGeneralGrados;
-
+use App\Exports\RrhhPersonaContador;
 use App\Models\Grado;
 use App\Models\Institucion;
 use App\Models\TipoInstitucion;
@@ -146,6 +146,10 @@ class ReporteControllerGeneral extends Controller
     {
         return Excel::download(new RrhhGeneralGrados( $request->grado,$request->institucion,$request->tipo_institucion
     ), 'generalGrados.xlsx');
+    }
+    public function exportPersonaContador(Request $request)
+    {
+        return Excel::download(new RrhhPersonaContador($request->valor_maximo,$request->valor_minimo,$request->valor_amplitud), 'generalGrados.xlsx');
     }
 
 
@@ -325,10 +329,103 @@ public function listarVacunaPersona(Request $request){
             }
         }
     
+        public function listarContadorPersona(Request $request){
+
+            $query2 =collect();
+            $inicio=0;
+            $fin=0;
+            // \Log::info($request->valor_amplitud);
+            // \Log::info($request->valor_maximo);
+            // \Log::info($request->valor_minimo);
+            $a=collect();
+            $b=collect();
+            $c=collect();
+            $query3=collect();
+            for ($i = $request->valor_minimo; $i < $request->valor_maximo; $i=$i+$request->valor_amplitud){
+               
+                // \Log::info($i);
+                $query=\DB::table('personas')
+                ->select("sexo",\DB::raw("count((date(now())-fecha_nacimiento)/365) as numero"))
+                ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), ">=" ,$i)
+                ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), "<=" ,$i+$request->valor_amplitud)
+                ->groupBy('sexo')
+                ->get();
+               
+                // \Log::info($query);
+
+                //  \Log::info($query->count());
+                $inicio =$i;
+                $fin =$i+$request->valor_amplitud;
+                
+                if($query->count()==0){
+                     \Log::info('vacio');
+                    $query2->push(["Femenino"=>0,"0"=>0,"1"=>"[".$inicio.' , '.$fin."]"]);
+                }
+
+                 if($query->count() == 2){
+                    //$query->put('numero', 0);
+                    // $query3->push('numero', 0);
+                    // $combinar = $query->combine(['George', 29]);
+                    // $query3= $query->concat(['valor'=>'numero','numero'=>0]);
+                    // \Log::info($query3);
+                 }
+                 
+                // $query2->push($query);
+                $s= 0;
+                $a=collect([]);
+                $b=collect([]);
+                $c=collect([]);
+               
+                \Log::info($inicio);
+              
+                // $todo= strval("[".$inicio."]");
+                // \Log::info($todo);
+                foreach ($query as $key => $detalle) {
+                   
+                    if($detalle->sexo =='Femenino'){
+                        $a=collect(['Femenino'=> $detalle->numero]);
+                        
+                    }
+                    else if($detalle->sexo =='Masculino' ){
+                        $b=collect(['Masculino'=> $detalle->numero]);
+                        $c=collect(['Masculino'=> "[".$inicio.' , '.$fin."]"]);
+                        $b = $a->concat($b);
+                        $c = $b->concat($c);
+
+                        $query2->push($c); 
+                    }
+                    // else {
+                    //     $c=collect(['Masculino'=> $detalle->numero]);
+                    //     $c = $b->concat($c);
+                    //     $query2->push($c); 
+                    // }
+                   
+                }
+    
+            }
+
+            // \Log::info($query2);
+            //     \Log::info($query2[0]);
+
+                 \Log::info($query2);
+                if ($query2){
+                    return $query2;
+                }
+                else{
+                    return [];
+                }
+            }
 
     public function getReporteConveniosCoordinadores()
     {
        
        
     }
+
+    
+}
+
+class MyClass 
+{
+    /* métodos y/o atributos */
 }

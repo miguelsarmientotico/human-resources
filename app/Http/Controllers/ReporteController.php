@@ -60,6 +60,8 @@ class ReporteController extends Controller
 
         $personas_estado_civil_dataset = $personas_estado_civil->pluck('datasets')->all();
         $personas_estado_civil_labels = $personas_estado_civil->pluck('labels')->all();
+        \Log::info($personas_estado_civil_dataset );
+        \Log::info($personas_estado_civil_labels );
 
         //Cantidad de Trabajadores por dependencia
         $personas_dependencias=\DB::table('personas')
