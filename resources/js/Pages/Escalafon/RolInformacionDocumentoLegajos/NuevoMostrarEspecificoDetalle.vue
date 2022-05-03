@@ -88,7 +88,7 @@
                   <b-form-group id="input-group-2" label="Seleccionar Condicion del Trabajador:" label-for="input-2">
                     <v-select
                       v-model="formRolInformacion.condicion_trabajador_id"
-                      :options="condicion_trabajadores"
+                      :options="filterCondicionTrabajadores()"
                       label="nombre"
                       value="id"
                       :reduce="(categoria) => categoria.id"
@@ -106,7 +106,7 @@
                   <b-form-group id="input-group-2" label="Seleccionar Categoria del Trabajador:" label-for="input-2">
                     <v-select
                       v-model="formRolInformacion.categoría_trabajador_id"
-                      :options="categoria_trabajadores"
+                      :options="filterCategoriaTrabajadores()"
                       label="nombre"
                       value="id"
                       :reduce="(categoria) => categoria.id"
@@ -766,6 +766,16 @@ export default {
     //debugger;
   },
   methods: {
+    filterCondicionTrabajadores() {
+      return this.condicion_trabajadores.filter(condicion_trabajadore => condicion_trabajadore.tipo_trabajador_id===this.formRolInformacion.tipo_trabajador_id);
+      //const item = this.tipo_reconocimientos.find(element => element.id === tipo_reconocimiento_id);
+      //return typeof(item) === 'undefined' ? "": item.descripcion;
+    },
+    filterCategoriaTrabajadores() {
+      return this.categoria_trabajadores.filter(categoria_trabajadore => categoria_trabajadore.condicion_trabajador_id===this.formRolInformacion.condicion_trabajador_id);
+      //const item = this.tipo_reconocimientos.find(element => element.id === tipo_reconocimiento_id);
+      //return typeof(item) === 'undefined' ? "": item.descripcion;
+    },
     getTipoReconocimiento(tipo_reconocimiento_id) {
       const item = this.tipo_reconocimientos.find(element => element.id === tipo_reconocimiento_id);
       return typeof(item) === 'undefined' ? "": item.descripcion;
