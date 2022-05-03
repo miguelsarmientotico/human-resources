@@ -40,11 +40,6 @@
             </center>
           </div>
           <div class="flex-column d-flex justify-content-center col-sm-6 details">
-            <center v-if="documento_identidad">
-              <p>
-                Documento Identidad: {{documento_identidad.numero_documento}}
-              </p>
-            </center>
             <center>
               <p>
                 Nacionalidad: {{persona.nacionalidad}}
@@ -78,7 +73,7 @@
                       :options="tipo_trabajadores"
                       label="nombre"
                       value="id"
-                      :reduce="(categoria) => categoria.id"
+                      :reduce="(tipo_trabajadore) => tipo_trabajadore.id"
                       placeholder="Búsqueda por Categoria Laboral"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
@@ -696,7 +691,7 @@ export default {
     //console.log("cargo_laboral_id", this.cargo_laborales);
     //console.log("tipo_categorias", this.tipo_categorias);
     //console.log("person", this.persona);
-    console.log("accion rol",this.accionRol);
+    console.log("accion rol",this.rol_informacion_documento_legajo);
 
     if(this.$page.props.successMessage){
       this.tabIndex++;
@@ -723,16 +718,19 @@ export default {
       this.tabReconocimientos=true;
     } 
     else {
+      console.log("si existe el puesto");
+      console.log(this.rol_informacion_documento_legajo);
       this.formRolInformacion = {
         //id: this.rol_informacion_documento_legajo.id,
         persona_id: this.rol_informacion_documento_legajo.persona_id,
         rol_id: this.rol_informacion_documento_legajo.rol_id,
-        tipo_trabajador_id: nullthis.rol_informacion_documento_legajo.tipo_trabajador_id,
+        tipo_trabajador_id: this.rol_informacion_documento_legajo.tipo_trabajador_id,
         condicion_trabajador_id: this.rol_informacion_documento_legajo.condicion_trabajador_id,
         categoria_trabajador_id: this.rol_informacion_documento_legajo.categoria_trabajador_id,
         dependencia_id: this.rol_informacion_documento_legajo.dependencia_id,
         ubicacion_id: this.rol_informacion_documento_legajo.ubicacion_id,
       };
+      console.log("form rol", this.formInformacionRol);
       this.formInformacionRol = {};
       this.accionRol = "Mostrar";
       console.log("formRolInformacion", this.informacion_role);
