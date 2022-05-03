@@ -53,8 +53,13 @@ use App\Http\Controllers\FileController;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\BusquedaController;
 use App\Http\Controllers\ReporteControllerGeneral;
-
 use App\Http\Controllers\ReporteController;
+
+use App\Http\Controllers\TipoEventoController;
+use App\Http\Controllers\EventoController;
+use App\Http\Controllers\TipoTrabajadorController;
+use App\Http\Controllers\CondicionTrabajadorController;
+use App\Http\Controllers\CategoriaTrabajadorController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -314,7 +319,20 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
   Route::resource('ubigeos', UbigeoController::class);
 
+  Route::post('/tipo_eventos/{tipo_evento}/restaurar', [TipoEventoController::class, 'restore'])->name('tipo_eventos.restore');
+  Route::resource('tipo_eventos', TipoEventoController::class);
 
+  Route::post('/eventos/{evento}/restaurar', [EventoController::class, 'restore'])->name('eventos.restore');
+  Route::resource('eventos', EventoController::class);
+
+  Route::post('/tipo_trabajadores/{tipo_trabajadore}/restaurar', [TipoTrabajadorController::class, 'restore'])->name('tipo_trabajadores.restore');
+  Route::resource('tipo_trabajadores', TipoTrabajadorController::class);
+
+  Route::post('/condicion_trabajadores/{condicion_trabajadore}/restaurar', [CondicionTrabajadorController::class, 'restore'])->name('condicion_trabajadores.restore');
+  Route::resource('condicion_trabajadores', CondicionTrabajadorController::class);
+
+  Route::post('/categoria_trabajadores/{categoria_trabajadore}/restaurar', [CategoriaTrabajadorController::class, 'restore'])->name('categoria_trabajadores.restore');
+  Route::resource('categoria_trabajadores', CategoriaTrabajadorController::class);
 
   //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
     //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
