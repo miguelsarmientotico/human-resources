@@ -128,8 +128,17 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
-          <template v-slot:cell(rol_id)="data">
-            {{getRole(data.item.rol_id)}}
+          <template v-slot:cell(tipo_trabajador)="data">
+            {{getTipoTrabajador(data.item.tipo_trabajador)}}
+          </template>
+          <template v-slot:cell(condicion_trabajador)="data">
+            {{getCondicionTrabajador(data.item.condicion_trabajador)}}
+          </template>
+          <template v-slot:cell(categoria_trabajador)="data">
+            {{getCategoriaTrabajador(data.item.categoria_trabajador)}}
+          </template>
+          <template v-slot:cell(rol)="data">
+            {{getRole(data.item.rol)}}
           </template>
           <template v-slot:cell(condicion)="row">
             <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
@@ -206,7 +215,10 @@ export default {
           sortable: true,
           class: "text-center",
         },
-        { key: "rol_id", label: "Puesto", class: "text-center", sortable: true },
+        { key: "tipo_trabajador", label: "Tipo de Trabajador", class: "text-center", sortable: true },
+        { key: "condicion_trabajador", label: "Condicion de Trabajador", class: "text-center", sortable: true },
+        { key: "categoria_trabajador", label: "Categoria de Trabajador", class: "text-center", sortable: true },
+        { key: "rol", label: "Rol en el Sistema", class: "text-center", sortable: true },
         { key: "fecha_inicio", label: "Fecha de Inicio", class: "text-center", sortable: true },
         { key: "fecha_fin", label: "Fecha de Finalizacion", class: "text-center", sortable: true },
         { key: "estado", label: "Estado", class: "text-center", sortable: true },
@@ -243,10 +255,18 @@ export default {
         default: return 'Incompleto';
       }
     },
-    getRole(rol_id){
-      const item = this.roles.find(element => element.id === rol_id);
-      return typeof(item) === 'undefined' ? "": item.name;
+    getTipoTrabajador(tipo_trabajador){
+      return tipo_trabajador.nombre;
+    },
+    getCondicionTrabajador(condicion_trabajador){
+      return condicion_trabajador.nombre;
 
+    },
+    getCategoriaTrabajador(categoria_trabajador){
+      return categoria_trabajador.nombre;
+    },
+    getRole(rol){
+      return rol.name;
     },
     refreshTable() {
       this.$refs.tbl_personas.refresh();
