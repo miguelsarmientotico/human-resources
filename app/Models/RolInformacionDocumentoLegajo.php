@@ -14,19 +14,35 @@ class RolInformacionDocumentoLegajo extends Model
 
     protected $fillable = [
         'persona_id',
-        'documento_legajo_id',
         'rol_id',
-        'informacion_rol_id'
+        'tipo_trabajador_id',
+        'condicion_trabajador_id',
+        'categoría_trabajador_id',
+        'dependencia_id',
+        'ubicacion_id',
+        'path',
     ];
 
     public function persona(){
         return $this->belongsTo(Persona::class, 'persona_id', 'id');
     }
-    public function documento_legajo(){
-        return $this->belongsTo(DocumentoLegajo::class, 'documento_legajo_id', 'id');
-    }
     public function rol(){
         return $this->belongsTo(Rol::class, 'rol_id', 'id');
+    }
+    public function tipo_trabajador(){
+        return $this->belongsTo(TipoTrabajador::class, 'tipo_trabajador_id', 'id');
+    }
+    public function condicion_trabajador(){
+        return $this->belongsTo(CondicionTrabajador::class, 'condicion_trabajador_id', 'id');
+    }
+    public function categoria_trabajador(){
+        return $this->belongsTo(CategoriaTrabajador::class, 'categoría_trabajador_id', 'id');
+    }
+    public function dependencia(){
+        return $this->belongsTo(Dependencia::class, 'dependencia_id', 'id');
+    }
+    public function ubicacion(){
+        return $this->belongsTo(Ubicacion::class, 'ubicacion_id', 'id');
     }
     public function informacion_rol(){
         return $this->hasOne(InformacionRol::class);

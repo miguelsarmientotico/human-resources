@@ -72,14 +72,14 @@
                 :disabled="tabRol"
               >
                 <b-form>
-                  <b-form-group id="input-group-2" label="Seleccionar Rol:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Seleccionar Tipo de Trabajador:" label-for="input-2">
                     <v-select
-                      v-model="formRolInformacion.rol_id"
-                      :options="rolesfiltrado"
-                      label="name"
+                      v-model="formRolInformacion.tipo_trabajador_id"
+                      :options="tipo_trabajadores"
+                      label="nombre"
                       value="id"
-                      :reduce="(rol) => rol.id"
-                      placeholder="Búsqueda Puesto Laboral"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda por Categoria Laboral"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
@@ -90,13 +90,109 @@
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
-                  <b-form-group id="input-group-2" label="Seleccionar Categoria Laboral:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Seleccionar Condicion del Trabajador:" label-for="input-2">
                     <v-select
-                      :options="categorias"
-                      label="name"
+                      v-model="formRolInformacion.condicion_trabajador_id"
+                      :options="condicion_trabajadores"
+                      label="nombre"
                       value="id"
                       :reduce="(categoria) => categoria.id"
                       placeholder="Búsqueda por Categoria Laboral"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Seleccionar Categoria del Trabajador:" label-for="input-2">
+                    <v-select
+                      v-model="formRolInformacion.categoría_trabajador_id"
+                      :options="categoria_trabajadores"
+                      label="nombre"
+                      value="id"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda por Categoria Laboral"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Dependencia del Trabajador:" label-for="input-2">
+                    <v-select
+                      v-model="formRolInformacion.dependencia_id"
+                      :options="dependencias"
+                      label="nombre"
+                      value="id"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda por Categoria Laboral"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Ubicacion del Trabajador:" label-for="input-2">
+                    <v-select
+                      v-model="formRolInformacion.ubicacion_id"
+                      :options="ubicaciones"
+                      label="nombre"
+                      value="id"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda por Categoria Laboral"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
+                  
+          <b-form-group
+            id="input-group-3"
+            label="Es Operador:"
+            label-for="checkboxes"
+          >
+            <b-form-checkbox
+              id="input-40"
+              v-model="flag_upda"
+              name="check-button"
+              :disabled="accion == 'Mostrar'"
+              switch
+            >
+              Activo
+            </b-form-checkbox>
+            <div
+              v-if="$page.props.errors.flag_upda"
+              class="text-danger"
+            >
+              {{ $page.props.errors.flag_upda }}
+            </div>
+          </b-form-group>
+
+                  <b-form-group v-if="flag_upda" id="input-group-2" label="Seleccionar Rol en el Sistema:" label-for="input-2">
+                    <v-select
+                      v-model="formRolInformacion.rol_id"
+                      :options="rolesfiltrado"
+                      label="name"
+                      value="id"
+                      :reduce="(rol) => rol.id"
+                      placeholder="Búsqueda Puesto Laboral"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="lg"
@@ -182,84 +278,14 @@
                     </div>
                   </b-form-group>
 
-                  <b-form-group id="input-group-2" label="Seleccionar Ubicacion:" label-for="input-2">
-                    <v-select
-                      v-model="formInformacionRol.ubicacion_id"
-                      :options="ubicaciones"
-                      label="nombre"
-                      value="id"
-                      :reduce="(ubicacione) => ubicacione.id"
-                      placeholder="Búsqueda Ubicacion"
-                      :disabled="accion == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
-                    <div v-if="errors.rol.value" class="text-danger">
-                      {{ errors.rol.message }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Seleccionar Cargo:" label-for="input-2">
-                    <v-select
-                      v-model="formInformacionRol.cargo_laboral_id"
-                      :options="cargo_laborales"
-                      label="nombre"
-                      value="id"
-                      :reduce="(cargo_laboral) => cargo_laboral.id"
-                      placeholder="Búsqueda por Cargo Laboral"
-                      :disabled="accionInfo == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
-                    <div v-if="errors.cargo.value" class="text-danger">
-                      {{ errors.cargo.message }}
-                    </div>
-                  </b-form-group>
 
                   <b-form-group id="input-group-2" label="Seleccionar Tipo de Ley de Ingreso:" label-for="input-2">
                     <v-select
+                      v-model="formInformacionRol.ley_ingreso_id"
                       :options="ley_ingresos"
                       label="descripcion"
                       value="id"
                       :reduce="(ley_ingreso) => ley_ingreso.id"
-                      placeholder="Búsqueda por Tipo de Categoria"
-                      :disabled="accionInfo == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
-                    <div v-if="errors.categoria.value" class="text-danger">
-                      {{ errors.categoria.message }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Seleccione el Regimen:" label-for="input-2">
-                    <v-select
-                      :options="regimenes"
-                      label="descripcion"
-                      value="id"
-                      :reduce="(regimene) => regimene.id"
-                      placeholder="Búsqueda por Regimen"
-                      :disabled="accionInfo == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
-                    <div v-if="errors.categoria.value" class="text-danger">
-                      {{ errors.categoria.message }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Seleccionar Tipo de Categoria:" label-for="input-2">
-                    <v-select
-                      v-model="formInformacionRol.tipo_categoria_id"
-                      :options="tipo_categorias"
-                      label="descripcion"
-                      value="id"
-                      :reduce="(tipo_categoria) => tipo_categoria.id"
                       placeholder="Búsqueda por Tipo de Categoria"
                       :disabled="accionInfo == 'Mostrar'"
                       class="mt-0 input"
@@ -489,7 +515,12 @@ export default {
     'historiales',
     'reconocimientos',
     'tipo_periodos',
+    'tipo_trabajadores',
+    'condicion_trabajadores',
+    'categoria_trabajadores',
+    'dependencias',
     'ubicaciones',
+        'ley_ingresos',
     'tipo_reconocimientos'
   ],
   components: {
@@ -497,6 +528,7 @@ export default {
   },
   data() {
     return {
+      flag_upda: false,
       estados: [
         {
           key: 'A',
@@ -640,16 +672,6 @@ export default {
           descripcion: "Docente 3"
         },
       ],
-      ley_ingresos: [
-        {
-          id: 1,
-          descripcion: "CAS"
-        },
-        {
-          id: 2,
-          descripcion: "Ley 00001"
-        },
-      ],
       categorias: [
         {
           id: 1,
@@ -686,6 +708,11 @@ export default {
       this.formRolInformacion = {
         persona_id: this.persona.id,
         rol_id: null,
+        tipo_trabajador_id: null,
+        condicion_trabajador_id: null,
+        categoria_trabajador_id: null,
+        dependencia_id: null,
+        ubicacion_id: null,
       };
       this.formInformacionRol = {
         estado: 'A'
@@ -700,6 +727,11 @@ export default {
         //id: this.rol_informacion_documento_legajo.id,
         persona_id: this.rol_informacion_documento_legajo.persona_id,
         rol_id: this.rol_informacion_documento_legajo.rol_id,
+        tipo_trabajador_id: nullthis.rol_informacion_documento_legajo.tipo_trabajador_id,
+        condicion_trabajador_id: this.rol_informacion_documento_legajo.condicion_trabajador_id,
+        categoria_trabajador_id: this.rol_informacion_documento_legajo.categoria_trabajador_id,
+        dependencia_id: this.rol_informacion_documento_legajo.dependencia_id,
+        ubicacion_id: this.rol_informacion_documento_legajo.ubicacion_id,
       };
       this.formInformacionRol = {};
       this.accionRol = "Mostrar";
@@ -721,12 +753,10 @@ export default {
           codigo: this.informacion_role.codigo,
           estado: this.informacion_role.estado,
           horas_semanales: this.informacion_role.horas_semanales,
-          cargo_laboral_id: this.informacion_role.cargo_laboral_id,
-          tipo_categoria_id: this.informacion_role.tipo_categoria_id,
           fecha_inicio: this.informacion_role.fecha_inicio,
           fecha_fin: this.informacion_role.fecha_fin,
           observacion: this.informacion_role.observacion,
-          ubicacion_id: this.informacion_role.ubicacion_id,
+          ley_ingreso_id: this.informacion_role.ley_ingreso_id,
           rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id
         };
         this.accionInfo = "Mostrar";
@@ -808,14 +838,6 @@ export default {
       }
       if(!this.formInformacionRol.horas_semanales){
         this.errors.horas.value=true;
-        return;
-      }
-      if(!this.formInformacionRol.cargo_laboral_id){
-        this.errors.cargo.value=true;
-        return;
-      }
-      if(!this.formInformacionRol.tipo_categoria_id){
-        this.errors.categoria.value=true;
         return;
       }
       if(!this.formInformacionRol.observacion){

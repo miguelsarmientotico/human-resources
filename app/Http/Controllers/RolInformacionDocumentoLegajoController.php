@@ -15,6 +15,11 @@ use App\Models\Rol;
 use App\Models\InformacionRol;
 use App\Models\TipoPeriodo;
 use App\Models\Ubicacion;
+use App\Models\Dependencia;
+use App\Models\TipoTrabajador;
+use App\Models\CondicionTrabajador;
+use App\Models\CategoriaTrabajador;
+use App\Models\LeyIngreso;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -154,7 +159,12 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
   
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
-        $ubicaciones = Ubicacion::select('*')
+
+    $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
+    $condicion_trabajadores = CondicionTrabajador::select('id', 'nombre', 'tipo_trabajador_id')->get();
+    $categoria_trabajadores = CategoriaTrabajador::select('id', 'nombre', 'condicion_trabajador_id')->get();
+    $dependencias = Dependencia::select('id', 'nombre')->get();
+    $ubicaciones = Ubicacion::select('*')
       ->orderBy('nombre', 'ASC')
       ->get();
 
@@ -165,9 +175,10 @@ class RolInformacionDocumentoLegajoController extends Controller
     $cargo_laborales = CargoLaboral::select('id', 'nombre' )
       ->orderBy('nombre', 'ASC')
       ->get();
-    $tipo_categorias = TipoCategoria::select('id', 'descripcion')
+    $tipo_categorias = TipoCategoria::select('*')
       ->orderBy('descripcion', 'ASC')
       ->get();
+    $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
     $informacion_role = null;
     //dd($persona);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
@@ -176,12 +187,21 @@ class RolInformacionDocumentoLegajoController extends Controller
         'cargo_laborales', 
         'tipo_categorias',
         'roles',
+        'tipo_trabajadores',
+        'condicion_trabajadores',
+        'categoria_trabajadores',
+        'dependencias',
         'ubicaciones',
+        'ley_ingresos',
         'persona'
       ));
   }
   
   public function rolinformaciondocumentolegajopersonashow(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo ){
+    $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
+    $condicion_trabajadores = CondicionTrabajador::select('id', 'nombre', 'tipo_trabajador_id')->get();
+    $categoria_trabajadores = CategoriaTrabajador::select('id', 'nombre', 'condicion_trabajador_id')->get();
+    $dependencias = Dependencia::select('id', 'nombre')->get();
     $ubicaciones = Ubicacion::select('*')
       ->orderBy('nombre', 'ASC')
       ->get();
@@ -209,6 +229,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->get();
     $informacion_role = InformacionRol::select('*')->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
       ->first();
+    $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
     if($informacion_role==null){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
         compact(
@@ -221,7 +242,12 @@ class RolInformacionDocumentoLegajoController extends Controller
           'persona',
           'documento_identidad',
           'tipo_periodos',
+          'tipo_trabajadores',
+          'condicion_trabajadores',
+          'categoria_trabajadores',
+          'dependencias',
           'ubicaciones',
+        'ley_ingresos',
           'tipo_reconocimientos'
         ));
     }
@@ -238,7 +264,12 @@ class RolInformacionDocumentoLegajoController extends Controller
         'cargo_laborales', 
         'tipo_categorias',
         'persona',
+          'tipo_trabajadores',
+          'condicion_trabajadores',
+          'categoria_trabajadores',
+          'dependencias',
         'ubicaciones',
+        'ley_ingresos',
         'documento_identidad',
         'historiales',
         'reconocimientos',
@@ -252,9 +283,19 @@ class RolInformacionDocumentoLegajoController extends Controller
     $input = $request->validate([
       'persona_id' => 'required',
       'rol_id' => 'required',
+      'tipo_trabajador_id' => 'required',
+      'condicion_trabajador_id' => 'required',
+      'categoría_trabajador_id' => 'required',
+      'dependencia_id' => 'required',
+      'ubicacion_id' => 'required',
     ]);
     $rol_informacion_documento_legajo = new RolInformacionDocumentoLegajo;
     $rol_informacion_documento_legajo->rol_id = $request->rol_id;
+    $rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
+    $rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
+    $rol_informacion_documento_legajo->categoría_trabajador_id = $request->categoría_trabajador_id;
+    $rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
+    $rol_informacion_documento_legajo->ubicacion_id = $request->ubicacion_id;
     $rol_informacion_documento_legajo->persona_id = $request->persona_id;
 
     if ($rol_informacion_documento_legajo->save()) {
@@ -278,9 +319,6 @@ class RolInformacionDocumentoLegajoController extends Controller
       'horas_semanales' => 'required',
       'fecha_inicio' => 'required',
       'fecha_fin' => 'required',
-      'cargo_laboral_id' => 'required',
-      'tipo_categoria_id' => 'required',
-      'ubicacion_id' => 'required',
       'rol_informacion_documento_legajo_id' => 'required',
     ]);
     $informacion_role = new InformacionRol;
@@ -289,9 +327,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role->horas_semanales = $request->horas_semanales;
     $informacion_role->fecha_inicio = $request->fecha_inicio;
     $informacion_role->fecha_fin = $request->fecha_fin;
-    $informacion_role->cargo_laboral_id = $request->cargo_laboral_id;
-    $informacion_role->tipo_categoria_id = $request->tipo_categoria_id;
-    $informacion_role->ubicacion_id = $request->ubicacion_id;
+    $informacion_role->ley_ingreso_id = $request->ley_ingreso_id;
     $informacion_role->observacion = $request->observacion;
     $informacion_role->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 

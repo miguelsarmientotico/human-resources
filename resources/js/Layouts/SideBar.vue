@@ -178,10 +178,6 @@ export default {
             //path: route("escalafon.rol_usuarios.index"),
             //},
             {
-              name: "Dependencias",
-              path: route("escalafon.dependencias.index"),
-            },
-            {
               name: "Grados",
               path: route("escalafon.grados.index"),
             },
@@ -214,10 +210,6 @@ export default {
               path: route("escalafon.tipo_instituciones.index"),
             },
             {
-              name: "Tipo de Periodos",
-              path: route("escalafon.tipo_periodos.index"),
-            },
-            {
               name: "Tipo de Reconocimientos",
               path: route("escalafon.tipo_reconocimientos.index"),
             },
@@ -226,12 +218,36 @@ export default {
               path: route("escalafon.ley_ingresos.index"),
             },
             {
+              name: "Tipo de Eventos Laborales",
+              path: route("escalafon.tipo_eventos.index"),
+            },
+            {
+              name: "Tipos de Trabajador",
+              path: route("escalafon.tipo_trabajadores.index"),
+            },
+            {
+              name: "Condiciones de Trabajador",
+              path: route("escalafon.condicion_trabajadores.index"),
+            },
+            {
+              name: "Categorias de Trabajador",
+              path: route("escalafon.categoria_trabajadores.index"),
+            },
+            {
+              name: "Dependencias",
+              path: route("escalafon.dependencias.index"),
+            },
+            {
               name: "Ubicaciones",
               path: route("escalafon.ubicaciones.index"),
             },
             {
               name: "Ubigeos",
               path: route("escalafon.ubigeos.index"),
+            },
+            {
+              name: "Instituciones",
+              path: route("escalafon.instituciones.index"),
             },
           ],
           icon: "uil-cog",
@@ -245,10 +261,10 @@ export default {
             //name: "Documentos Legajos",
             //path: route("escalafon.documento_legajos.index"),
             //},
-            {
-              name: "Cargos Laborales",
-              path: route("escalafon.cargo_laborales.index"),
-              },
+            //{
+            //name: "Cargos Laborales",
+            //path: route("escalafon.cargo_laborales.index"),
+            //},
               //{
               //name: "Rol Informacion Documento Legajos",
               //path: route("escalafon.rol_informacion_documento_legajos.index"),
