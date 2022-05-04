@@ -42,6 +42,7 @@ use App\Http\Controllers\TipoFamiliaController;
 use App\Http\Controllers\TipoInstitucionController;
 use App\Http\Controllers\TipoLicenciaController;
 use App\Http\Controllers\TipoPeriodoController;
+use App\Http\Controllers\TipoIngresoController;
 use App\Http\Controllers\TipoReconocimientoController;
 use App\Http\Controllers\UbicacionController;
 use App\Http\Controllers\UbigeoController;
@@ -247,6 +248,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/tipo_instituciones/{tipo_institucione}/restaurar', [TipoInstitucionController::class, 'restore'])->name('tipo_instituciones.restore');
   Route::resource('tipo_instituciones', TipoInstitucionController::class);
+
+  Route::post('/tipo_ingresos/{tipo_ingreso}/restaurar', [TipoIngresoController::class, 'restore'])->name('tipo_ingresos.restore');
+  Route::resource('tipo_ingresos', TipoIngresoController::class);
 
   Route::post('/tipo_categorias/{tipo_categoria}/restaurar', [TipoCategoriaController::class, 'restore'])->name('tipo_categorias.restore');
   Route::resource('tipo_categorias', TipoCategoriaController::class);

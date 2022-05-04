@@ -218,6 +218,10 @@ export default {
               path: route("escalafon.ley_ingresos.index"),
             },
             {
+              name: "Tipos de Ingreso",
+              path: route("escalafon.tipo_ingresos.index"),
+            },
+            {
               name: "Tipo de Eventos Laborales",
               path: route("escalafon.tipo_eventos.index"),
             },
