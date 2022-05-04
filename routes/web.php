@@ -419,6 +419,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::get('/reportes-general/listar-contador-persona', [ReporteControllerGeneral::class, 'listarContadorPersona'])->name('reportes.listarContadorPersona');
 
   Route::get('/reportes-general/general-contador-personas/export', [ReporteControllerGeneral::class, 'exportPersonaContador'])->name('reportes.generalPersonaContador');
+
+  Route::get('/reportes-general/listar-contador-dependencia-persona', [ReporteControllerGeneral::class, 'listarContadorDependenciaPersona'])->name('reportes.listarContadorDependenciaPersona');
   
 
 });
