@@ -486,6 +486,138 @@
                   </div>
                 </div>
               </b-tab>
+              <b-tab 
+                title="Ingresos-Bonos"
+                :disabled="tabHistoriales" >
+                <div class="card">
+                  <div class="pr-1 mt-3 mr-3">
+                    <inertia-link
+                      class="float-right btn btn-success"
+                      v-if="informacion_role"
+                      :href="route('escalafon.historialinformacionrolcreate', informacion_role)"
+                    >
+                      Nuevo Bono
+                    </inertia-link>
+                  </div>
+                  <div class="card-body">
+                    <b-alert show variant="success" v-if="$page.props.successMessage">
+                      {{ $page.props.successMessage }}</b-alert
+                  >
+                    <b-alert show variant="danger" v-if="$page.props.errorMessage">
+                      {{ $page.props.errorMessage }}
+                    </b-alert>
+                    <b-row>
+                      <b-col sm="12" md="4" lg="4" class="my-1">
+                        <b-form-group
+                          label="Registros por página: "
+                          label-cols-sm="6"
+                          label-align-sm="right"
+                          label-size="sm"
+                          label-for="perPageSelect"
+                          class="mb-0"
+                        >
+                          <b-form-select
+                            v-model="perPage"
+                            id="perPageSelect"
+                            size="sm"
+                            :options="pageOptions"
+                          ></b-form-select>
+                        </b-form-group>
+                      </b-col>
+                      <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
+                        <b-form-group
+                          label="Buscar: "
+                          label-cols-sm="3"
+                          label-align-sm="right"
+                          label-size="sm"
+                          label-for="filterInput"
+                          class="mb-0"
+                        >
+                          <b-input-group size="sm">
+                            <b-form-input
+                              v-model="filter"
+                              type="search"
+                              id="filterInput"
+                              placeholder="Escriba el texto a buscar..."
+                            ></b-form-input>
+                            <b-input-group-append>
+                              <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
+                            </b-input-group-append>
+                          </b-input-group>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <b-table
+                      ref="tbl_personas"
+                      show-empty
+                      striped
+                      hover
+                      bordered
+                      small
+                      responsive
+                      stacked="md"
+                      :items="historiales"
+                      :fields="fieldsIngreso"
+                      :current-page="currentPage"
+                      :per-page="perPage"
+                      :filter="filter"
+                      :sort-by:sync="sortBy"
+                      :sort-desc:sync="sortDesc"
+                      :sort-direction="sortDirection"
+                      @filtered="onFiltered"
+                      empty-text="No hay legajos para mostrar"
+                      empty-filtered-text="No hay legajos que coincidan con su búsqueda."
+                    >
+                      <template v-slot:cell(tipo_periodo_id)="data">
+                        {{getTipoPeriodo(data.item.tipo_periodo_id)}}
+                      </template>
+                      <template v-slot:cell(condicion)="row">
+                        <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+                        <b-badge v-else variant="secondary">Inactivo</b-badge>
+                      </template>
+                      <template v-slot:cell(acciones)="row">
+                        <inertia-link
+                          v-if="!row.item.deleted_at"
+                          class="btn btn-primary btn-sm"
+                          :href="route('escalafon.historialinformacionrolshow', row.item.id)"
+                        >
+                          <b-icon icon="eye"></b-icon>
+                        </inertia-link>
+                        <b-button
+                          v-if="!row.item.deleted_at"
+                          variant="danger"
+                          size="sm"
+                          title="Eliminar"
+                          @click="eliminarHistorial(row.item)"
+                        >
+                          <b-icon icon="trash"></b-icon>
+                        </b-button>
+                        <b-button
+                          v-else
+                          variant="success"
+                          size="sm"
+                          title="Restaurar"
+                          @click="restaurarHistorial(row.item)"
+                        >
+                          <b-icon icon="check"></b-icon>
+                        </b-button>
+                      </template>
+                    </b-table>
+                    <b-row>
+                      <b-col offset-md="8" md="4" class="my-1">
+                        <b-pagination
+                          v-model="currentPage"
+                          :total-rows="totalRows"
+                          :per-page="perPage"
+                          align="fill"
+                          size="sm"
+                          class="my-0"
+                        ></b-pagination>
+                      </b-col>
+                    </b-row>
+                  </div>
+                </div>
+              </b-tab>
             </b-tabs>
           </b-card>
         </div>
@@ -592,6 +724,22 @@ export default {
         {
           key: "fecha_fin",
           label: "Fecha de Finalizacion",
+          class: "text-center",
+          sortable: true,
+        },
+        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "acciones", label: "Acciones", class: "text-center" },
+      ],
+      fieldsIngreso: [
+        {
+          key: "id",
+          label: "ID",
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: "bono_id",
+          label: "Descripcion del Bono",
           class: "text-center",
           sortable: true,
         },
