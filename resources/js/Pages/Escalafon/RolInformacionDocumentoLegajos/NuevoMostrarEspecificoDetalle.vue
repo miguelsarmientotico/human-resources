@@ -15,7 +15,7 @@
             >
               Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
             </inertia-link>
-            </li>
+          </li>
           <li class="breadcrumb-item active">Creando Rol</li>
         </ol>
       </div>
@@ -124,7 +124,7 @@
                   <b-form-group id="input-group-2" label="Dependencia del Trabajador:" label-for="input-2">
                     <v-select
                       v-model="formRolInformacion.dependencia_id"
-                      :options="dependencias"
+                      :options="ordenarDependencias()"
                       label="nombre"
                       value="id"
                       :reduce="(categoria) => categoria.id"
@@ -157,28 +157,28 @@
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
-                  
-          <b-form-group
-            id="input-group-3"
-            label="Es Operador:"
-            label-for="checkboxes"
-          >
-            <b-form-checkbox
-              id="input-40"
-              v-model="flag_upda"
-              name="check-button"
-              :disabled="accionRol == 'Mostrar'"
-              switch
-            >
-              Activo
-            </b-form-checkbox>
-            <div
-              v-if="$page.props.errors.flag_upda"
-              class="text-danger"
-            >
-              {{ $page.props.errors.flag_upda }}
-            </div>
-          </b-form-group>
+
+                  <b-form-group
+                    id="input-group-3"
+                    label="Es Operador:"
+                    label-for="checkboxes"
+                  >
+                    <b-form-checkbox
+                      id="input-40"
+                      v-model="flag_upda"
+                      name="check-button"
+                      :disabled="accionRol == 'Mostrar'"
+                      switch
+                    >
+                      Activo
+                    </b-form-checkbox>
+                    <div
+                      v-if="$page.props.errors.flag_upda"
+                      class="text-danger"
+                    >
+                      {{ $page.props.errors.flag_upda }}
+                    </div>
+                  </b-form-group>
 
                   <b-form-group v-if="getFlag()" id="input-group-2" label="Seleccionar Rol en el Sistema:" label-for="input-2">
                     <v-select
@@ -487,16 +487,16 @@
                 </div>
               </b-tab>
               <b-tab 
-                title="Ingresos-Bonos"
+                title="Ingresos"
                 :disabled="tabHistoriales" >
                 <div class="card">
                   <div class="pr-1 mt-3 mr-3">
                     <inertia-link
                       class="float-right btn btn-success"
                       v-if="informacion_role"
-                      :href="route('escalafon.historialinformacionrolcreate', informacion_role)"
+                      :href="route('escalafon.ingresoinformacionrolcreate', informacion_role)"
                     >
-                      Nuevo Bono
+                      Nuevo
                     </inertia-link>
                   </div>
                   <div class="card-body">
@@ -556,7 +556,7 @@
                       small
                       responsive
                       stacked="md"
-                      :items="historiales"
+                      :items="ingresos"
                       :fields="fieldsIngreso"
                       :current-page="currentPage"
                       :per-page="perPage"
@@ -579,7 +579,7 @@
                         <inertia-link
                           v-if="!row.item.deleted_at"
                           class="btn btn-primary btn-sm"
-                          :href="route('escalafon.historialinformacionrolshow', row.item.id)"
+                          :href="route('escalafon.ingresoinformacionrolshow', row.item.id)"
                         >
                           <b-icon icon="eye"></b-icon>
                         </inertia-link>
@@ -640,6 +640,7 @@ export default {
     "tipo_categorias",
     "informacion_role",
     'historiales',
+    'ingresos',
     'reconocimientos',
     'tipo_periodos',
     'tipo_trabajadores',
@@ -647,7 +648,7 @@ export default {
     'categoria_trabajadores',
     'dependencias',
     'ubicaciones',
-        'ley_ingresos',
+    'ley_ingresos',
     'tipo_reconocimientos'
   ],
   components: {
@@ -738,8 +739,20 @@ export default {
           class: "text-center",
         },
         {
-          key: "bono_id",
-          label: "Descripcion del Bono",
+          key: "descripcion",
+          label: "Descripcion",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "monto",
+          label: "Monto S/.",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "tipo_ingreso_id",
+          label: "Tipo de Ingreso",
           class: "text-center",
           sortable: true,
         },
@@ -830,7 +843,7 @@ export default {
   created() {
     console.log("aubcaciones",this.ubicaciones);
     console.log("categorias",this.categoria_trabajadores);
-
+    console.log("dependencias",this.dependencias);
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
     console.log("rol filtrado", this.rolesfiltrado);
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo);
@@ -917,6 +930,20 @@ export default {
     //debugger;
   },
   methods: {
+
+    ordenarDependencias() {
+      let dependenciasRes = [];
+      const dependenciasTemp = this.dependencias.filter(element => element.parent_id===null);
+      for(let i = 0;i<dependenciasTemp.length; i++){
+        dependenciasRes.push(dependenciasTemp[i]);
+        let dependenciast = this.dependencias.filter(element => element.parent_id===dependenciasTemp[i].id);
+        for(let j = 0;j<dependenciast.length; j++){
+          dependenciast[j].nombre = `${("-"+dependenciast[j].nombre.toString()).replace("--------------------","")}`;
+          dependenciasRes.push(dependenciast[j]);
+        }
+      }
+      return dependenciasRes;
+    },
     getFlag(){
       if(!this.flag_upda) this.formRolInformacion.rol_id = null;
       return this.flag_upda;
@@ -940,12 +967,10 @@ export default {
       return typeof(item) === 'undefined' ? "": item.descripcion;
     },
     rolTitulo (id) {
-      console.log('iddd', id);
       if(!id){
-        console.log('ninguno');
         return '';
       }
-      console.log("filtereddd",this.rolesfiltrado.find((rol)=>rol.id===id));
+      //console.log("filtereddd",this.rolesfiltrado.find((rol)=>rol.id===id));
       return this.rolesfiltrado.find((rol)=>rol.id===id).name;
     },
     rolTab () {
@@ -1097,92 +1122,92 @@ body {
 }
 
 .tick {
-    position: relative;
-    top: 0.5vh
+  position: relative;
+  top: 0.5vh
 }
 
 .main {
-    height: auto;
-    width: 35vw;
-    background-color: white;
-    margin: auto;
-    position: relative;
-    top: 15vh;
-    padding: 3vh
+  height: auto;
+  width: 35vw;
+  background-color: white;
+  margin: auto;
+  position: relative;
+  top: 15vh;
+  padding: 3vh
 }
 
 .picture img {
-    height: 8vw;
-    width: 8vw;
-    position: relative;
-    top: 1vw
+  height: 8vw;
+  width: 8vw;
+  position: relative;
+  top: 1vw
 }
 
 .add {
-    background-color: #43a047;
-    position: relative;
-    top: 3vw;
-    right: 2vw
+  background-color: #43a047;
+  position: relative;
+  top: 3vw;
+  right: 2vw
 }
 
 .name {
-    font-size: 20px
+  font-size: 20px
 }
 
 .details p {
-    position: relative;
-    top: 1vw
+  position: relative;
+  top: 1vw
 }
 
 .name i {
-    color: blue
+  color: blue
 }
 
 td {
-    text-align: center
+  text-align: center
 }
 
 tr {
-    border: 2px solid white
+  border: 2px solid white
 }
 
 .table {
-    margin-top: 2vw
+  margin-top: 2vw
 }
 
 .edit {
-    background-color: #43a047;
-    width: 90%;
-    color: #fff !important
+  background-color: #43a047;
+  width: 90%;
+  color: #fff !important
 }
 
 @media only screen and (max-width: 425px) {
-    .main {
-        width: 100vw;
-        height: auto
-    }
+  .main {
+    width: 100vw;
+    height: auto
+  }
 
-    .picture img {
-        height: 40vw;
-        width: 40vw;
-        position: relative;
-        left: 5vw
-    }
+  .picture img {
+    height: 40vw;
+    width: 40vw;
+    position: relative;
+    left: 5vw
+  }
 
-    .details p {
-        position: relative;
-        top: 5vw
-    }
+  .details p {
+    position: relative;
+    top: 5vw
+  }
 
-    .add {
-        position: relative;
-        top: 8vw
-    }
+  .add {
+    position: relative;
+    top: 8vw
+  }
 }
 
 @media only screen and (max-height: 725px) {
-    .main {
-        height: auto
-    }
+  .main {
+    height: auto
+  }
 }
 </style>

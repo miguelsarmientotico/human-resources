@@ -18,6 +18,7 @@ use App\Http\Controllers\EstudioController;
 use App\Http\Controllers\FamiliaController;
 use App\Http\Controllers\GradoController;
 use App\Http\Controllers\HistorialController;
+use App\Http\Controllers\IngresoController;
 use App\Http\Controllers\IdiomaController;
 use App\Http\Controllers\InfoDireccionController;
 use App\Http\Controllers\InfoDiscapacidadController;
@@ -188,6 +189,13 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::get('/historialinformacionrolshow/{historiale}', [HistorialController::class, 'historialinformacionrolshow'])->name('historialinformacionrolshow');
 
   Route::put('/historialinformacionrolupdate/{historiale}', [HistorialController::class, 'historialinformacionrolupdate'])->name('historialinformacionrolupdate');
+
+  Route::post('/ingresos/{ingreso}/restaurar', [IngresoController::class, 'restore'])->name('ingresos.restore');
+  Route::resource('ingresos', IngresoController::class);
+
+  Route::get('/ingresoinformacionrolcreate/{informacion_role}', [IngresoController::class, 'ingresoinformacionrolcreate'])->name('ingresoinformacionrolcreate');
+
+  Route::get('/ingresoinformacionrolshow/{historiale}', [IngresoController::class, 'ingresoinformacionrolshow'])->name('ingresoinformacionrolshow');
 
   Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
   Route::resource('reconocimientos', ReconocimientoController::class);
