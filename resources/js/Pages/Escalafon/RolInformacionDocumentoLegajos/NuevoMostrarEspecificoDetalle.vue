@@ -124,7 +124,7 @@
                   <b-form-group id="input-group-2" label="Dependencia del Trabajador:" label-for="input-2">
                     <v-select
                       v-model="formRolInformacion.dependencia_id"
-                      :options="ordenarDependencias()"
+                      :options="dependencias"
                       label="nombre"
                       value="id"
                       :reduce="(categoria) => categoria.id"
