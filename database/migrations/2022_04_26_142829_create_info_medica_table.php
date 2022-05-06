@@ -16,6 +16,7 @@ class CreateInfoMedicaTable extends Migration
         Schema::create('info_medica', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de registro de datos medicos');
             $table->unsignedTinyInteger('persona_id')->comment('Identificador del persona');
+            $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Identificador de información de idioma');
 
             $table->string('descripcion_examen', 250)->nullable()->comment("Descripcion del examen medico");
             $table->date('fecha_examen')->nullable()->comment("Fecha del examen medico");
@@ -27,6 +28,7 @@ class CreateInfoMedicaTable extends Migration
             $table->softDeletes();   
 
             $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
+            $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->onUpdate('cascade');     
 
         });
     }

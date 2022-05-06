@@ -1,179 +1,228 @@
 <template>
-    <div>
-        <br>
-        <b-card
-            style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-            border-variant="secondary"
-            :header="`Información de Vacuna`"
-            header-bg-variant="secondary"
-            header-text-variant="white">
-              <div v-for="(input, i) in vacunaForm" :key="i">
-                <b-row>
-                  <b-col>
-                    <!-- <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+  <div>
+    <br />
+    <b-card
+      style="
+        font-size: 16px;
+        font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+      "
+      border-variant="secondary"
+      :header="`Información de Vacuna`"
+      header-bg-variant="secondary"
+      header-text-variant="white"
+    >
+      <div v-for="(input, i) in vacunaForm" :key="i">
+        <b-row>
+          <b-col>
+            <!-- <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
                     variant="secondary" >{{counter+1}}° Dosis:</label> -->
-                    <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-                    variant="secondary" >Ingrese datos de vacunación</label>
-                  </b-col>
-                  <b-col class="text-right">
-                    <b-button style="background-color:white; border-color:white" @click="remove(i)" size="sm">
-                      <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                    </b-button>
-                  </b-col>
-                </b-row>
-                <b-row>
-                  <b-col>
-                    <b-form-group label-size="sm" label="Tipo de Vacuna:" class="label">
-                      <b-form-select
-                      size="sm"
-                      v-model="input.tipo_vacuna_id"
-                      class="input mt-0"
-                      :disabled="accion == 'Mostrar'"
-                      :options="optionVacuna"
-                      trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione vacuna</option>
-                      </template>
-                      </b-form-select>
-                    </b-form-group>
-                  </b-col>
-                  <b-col>
-                    <b-form-group label-size="sm" label="Número de Dosis:" class="label">
-                      <b-form-select
-                      size="sm"
-                      v-model="input.numero_dosis"
-                      class="input mt-0"
-                      :options="optionNDosis"
-                      trim
-                      :disabled="accion == 'Mostrar'"
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione # dosis</option>
-                      </template>
-                      </b-form-select>
-                    </b-form-group>
-                  </b-col>
-                </b-row>
-                <b-row>
-                  <b-col>
-                    <b-form-group
-                      label="Fecha de vacunación:"
-                      class="label"
-                      label-size="sm"
-                    >
-                      <b-form-datepicker
-                        v-model="input.fecha_vacuna"
-                        :disabled="accion == 'Mostrar'"
-                        size="sm"
-                        class="mb-2 input"
-                        placeholder="Seleccione fecha"
-                        :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                        trim
-                        >
-                        </b-form-datepicker>
-                    </b-form-group>
-                  </b-col>
-                  <b-col>
-                    <b-form-group
-                      label="Fabricante - #Lote:"
-                      class="label"
-                      label-size="sm"
-                    >
-                      <b-form-input
-                        v-model="input.fabricante_lote"
-                        size="sm"
-                        :readonly="accion == 'Mostrar'"
-                        class="input"
-                        placeholder="Ingrese el fabricante y el número de lote"
-                        autocomplete="off"
-                        required
-                        trim
-                      >
-                      </b-form-input>
-                    </b-form-group>
-                  </b-col>
-                </b-row>
-                <b-row>
-                  <b-col>
-                    <b-form-group
-                      label="Lugar de vacunación:"
-                      class="label"
-                      label-size="sm"
-                    >
-                      <b-form-input
-                        size="sm"
-                        v-model="input.lugar_direccion"
-                        class="input"
-                        :readonly="accion == 'Mostrar'"
-                        placeholder="Ingrese el lugar de vacunación"
-                        autocomplete="off"
-                        required
-                        trim
-                      >
-                      </b-form-input>
-                    </b-form-group>
-                  </b-col>
-                </b-row>
-                <hr>
-              </div>
-            <b-button size="sm" variant="success" @click="add" class="text-center">(+) Añadir dosis</b-button>
-            <b-row>
-              <b-card-body class="text-center tw-justify-items-center">
+            <label
+              for="duration"
+              style="
+                font-size: 16px;
+                font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+              "
+              variant="secondary"
+              >Ingrese datos de vacunación</label
+            >
+          </b-col>
+          <b-col class="text-right">
+            <b-button
+              style="background-color: white; border-color: white"
+              @click="remove(i)"
+              size="sm"
+            >
+              <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
+            </b-button>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col>
+            <b-form-group label-size="sm" label="Tipo de Vacuna:" class="label">
+              <b-form-select
+                size="sm"
+                v-model="input.tipo_vacuna_id"
+                class="input mt-0"
+                :disabled="accion == 'Mostrar'"
+                :options="optionVacuna"
+                trim
+              >
+                <template v-slot:first>
+                  <option :value="null" disabled>Seleccione vacuna</option>
+                </template>
+              </b-form-select>
+            </b-form-group>
+          </b-col>
+          <b-col>
+            <b-form-group label-size="sm" label="Número de Dosis:" class="label">
+              <b-form-select
+                size="sm"
+                v-model="input.numero_dosis"
+                class="input mt-0"
+                :options="optionNDosis"
+                trim
+                :disabled="accion == 'Mostrar'"
+              >
+                <template v-slot:first>
+                  <option :value="null" disabled>Seleccione # dosis</option>
+                </template>
+              </b-form-select>
+            </b-form-group>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col>
+            <b-form-group label="Fecha de vacunación:" class="label" label-size="sm">
+              <b-form-datepicker
+                v-model="input.fecha_vacuna"
+                :disabled="accion == 'Mostrar'"
+                size="sm"
+                class="mb-2 input"
+                placeholder="Seleccione fecha"
+                :date-format-options="{
+                  year: 'numeric',
+                  month: 'numeric',
+                  day: 'numeric',
+                }"
+                trim
+              >
+              </b-form-datepicker>
+            </b-form-group>
+          </b-col>
+          <b-col>
+            <b-form-group label="Fabricante - #Lote:" class="label" label-size="sm">
+              <b-form-input
+                v-model="input.fabricante_lote"
+                size="sm"
+                :readonly="accion == 'Mostrar'"
+                class="input"
+                placeholder="Ingrese el fabricante y el número de lote"
+                autocomplete="off"
+                required
+                trim
+              >
+              </b-form-input>
+            </b-form-group>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col>
+            <b-form-group label="Lugar de vacunación:" class="label" label-size="sm">
+              <b-form-input
+                size="sm"
+                v-model="input.lugar_direccion"
+                class="input"
+                :readonly="accion == 'Mostrar'"
+                placeholder="Ingrese el lugar de vacunación"
+                autocomplete="off"
+                required
+                trim
+              >
+              </b-form-input>
+            </b-form-group>
+          </b-col>
+        </b-row>
+        <hr />
+      </div>
+      <b-button
+        :disabled="accion == 'Mostrar'"
+        size="sm"
+        variant="success"
+        @click="add"
+        class="text-center"
+        >(+) Añadir dosis
+      </b-button>
+      <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
+        <b-card-body class="text-center tw-justify-items-center">
+          <div
+            class="border border-secondary rounded text-secondary p-3"
+            style="border-width: 3px !important"
+          >
+            <div
+              v-if="has_file"
+              class="m-0 text-light rounded container"
+              style="text-align: center !important"
+            >
+              <b-button
+                style="background-color: #311b92; width: 300px"
+                size="sm"
+                @click="showDocument()"
+                title="Ver documento"
+              >
+                <span style="font-size: 14px">Ver Documento</span>
+                <i class="fa fa-eye" style="color: white !important"></i>
+              </b-button>
+            </div>
+            <div class="w-8 border-r px-1">
+              <div class="container">
                 <div
-                  class="border border-secondary rounded text-secondary p-3"
-                  style="border-width: 3px !important"
+                  class="m-2"
+                  v-if="files.status_doc == null || files.status_doc == false"
                 >
-                  <div class="w-8 border-r px-1">
-                    <div class="container">
-                      <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
-                        Ningún archivo seleccionado
-                      </div>
-                      <div v-else class="m-2">
-                        <b>Archivo cargado:</b> {{ files.file_doc.name }}
-                      </div>
-                      <div
-                        class="text-center text-light rounded container"
-                        style="background-color: #113b66 !important;"
-                      >
-                        <label>
-                          <span
-                            v-if="files.status_doc == null || files.status_doc == false"
-                            >Click para subir archivo
-                          </span>
-                          <span v-else>Click para cambiar archivo</span>
-                          <input
-                            @change="verNombreArchivo($event)"
-                            type="file"
-                            class="sr-only"
-                          />
-                        </label>
-                        </div>
-                    </div>
-                  </div>
+                  Ningún archivo seleccionado
                 </div>
-              </b-card-body>
-            </b-row>
-            <b-row class="text-center">
-              <b-col>
-                <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-                <b-button squared v-if="accion == 'Crear'" @click="registrar()" variant="success"
+                <div v-else class="m-2">
+                  <b>Archivo cargado:</b> {{ files.file_doc.name }}
+                </div>
+                <div
+                  class="text-center text-light rounded container"
+                  :style="accion == 'Crear' || accion == 'Editar' ? 
+                  'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
                 >
-                  Registrar
-                </b-button>
-                <b-button squared
-                  v-if="accion == 'Mostrar'"
-                  @click="accion = 'Editar'"
-                  variant="warning"
-                  >Editar</b-button
-                >              
-                <b-button squared v-if="accion == 'Editar'" @click="actualizar()" variant="success">
-                  Actualizar
-                </b-button>
-              </b-col>
-            </b-row>
-        </b-card>
-    </div>
+                  <label>
+                    <span v-if="files.status_doc == null || files.status_doc == false"
+                      >Click para subir archivo
+                    </span>
+                    <span v-else>Click para cambiar archivo</span>
+                    <input
+                      @change="verNombreArchivo($event)"
+                      type="file"
+                      class="sr-only"
+                      :disabled="accion == 'Mostrar'"
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </b-card-body>
+      </b-row>
+      <b-row class="text-center">
+        <b-col>
+          <b-button
+            squared
+            v-if="accion == 'Crear' || accion == 'Editar'"
+            variant="danger"
+            @click="limpiar"
+            >Limpiar</b-button
+          >
+          <b-button
+            squared
+            v-if="accion == 'Crear'"
+            @click="registrar()"
+            variant="success"
+          >
+            Registrar
+          </b-button>
+          <b-button
+            squared
+            v-if="accion == 'Mostrar'"
+            @click="accion = 'Editar'"
+            variant="warning"
+            >Editar</b-button
+          >
+          <b-button
+            squared
+            v-if="accion == 'Editar'"
+            @click="actualizar()"
+            variant="success"
+          >
+            Actualizar
+          </b-button>
+        </b-col>
+      </b-row>
+    </b-card>
+  </div>
 </template>
 <script>
 export default {
@@ -184,39 +233,45 @@ export default {
   },
   data() {
     return {
+      vacuna_id: null,
+      has_file: false,
       accion: "",
       files: {
         status_doc: null,
         file_doc: null,
       },
       optionVacuna: [
-          // { value: 1, text: 'COVID-19' },
+        // { value: 1, text: 'COVID-19' },
       ],
       optionNDosis: [
-        { value: "1", text: "Primera"},
-        { value: "2", text: "Segunda"},
-        { value: "3", text: "Tercera"},
+        { value: "1", text: "Primera" },
+        { value: "2", text: "Segunda" },
+        { value: "3", text: "Tercera" },
       ],
-      vacunaForm: [{
-        id: null,
-        persona_id: this.persona_id,
-        tipo_vacuna_id: null,
-        numero_dosis: null,
-        fecha_vacuna: null,
-        fabricante_lote: null,
-        lugar_direccion: null,
-      }],
-    }
+      vacunaForm: [
+        {
+          id: null,
+          persona_id: this.persona_id,
+          tipo_vacuna_id: null,
+          numero_dosis: null,
+          fecha_vacuna: null,
+          fabricante_lote: null,
+          lugar_direccion: null,
+          tipo_documento_legajo_id: 6,
+        },
+      ],
+    };
   },
   created() {
-    // console.log("persona_id", this.persona_id)
-    if(!this.persona_id || !this.info_vacunas){
+    console.log("info_vacunas", this.info_vacunas);
+    this.buscarTipoVacuna();
+    if (!this.info_vacunas || this.info_vacunas.length == 0) {
       this.accion = "Crear";
     } else {
-      for(let i=0; i<this.info_vacunas.length ; i++){
+      for (let i = 0; i < this.info_vacunas.length; i++) {
         //this.ids_vacunas[i] = this.info_vacunas[i].id;
-        if(i == 0){
-          this.vacunaForm[0]={
+        if (i == 0) {
+          this.vacunaForm[0] = {
             id: this.info_vacunas[i].id,
             tipo_vacuna_id: this.info_vacunas[i].tipo_vacuna_id,
             persona_id: this.persona_id,
@@ -224,8 +279,9 @@ export default {
             fecha_vacuna: this.info_vacunas[i].fecha_vacuna,
             fabricante_lote: this.info_vacunas[i].fabricante_lote,
             lugar_direccion: this.info_vacunas[i].lugar_direccion,
+            tipo_documento_legajo_id: 6,
           };
-        }else{
+        } else {
           this.vacunaForm.push({
             id: this.info_vacunas[i].id,
             tipo_vacuna_id: this.info_vacunas[i].tipo_vacuna_id,
@@ -237,13 +293,14 @@ export default {
           });
         }
       }
-    this.accion = "Mostrar";
+      this.accion = "Mostrar";
+      // console.log(this.info_vacunas[0]);
+      this.has_file = this.info_vacunas[0].documento_legajo_id ? true : false;
     }
-    this.buscarTipoVacuna();
-//    this.actualizar();
+    //    this.actualizar();
   },
   methods: {
-    add () {
+    add() {
       this.vacunaForm.push({
         id: null,
         persona_id: this.persona_id,
@@ -252,46 +309,62 @@ export default {
         fecha_vacuna: null,
         fabricante_lote: null,
         lugar_direccion: null,
-      })
+      });
     },
 
-    remove (index) {
-      this.vacunaForm.splice(index, 1)
-      //console.log(this.vacunaForm)  
+    remove(index) {
+      this.vacunaForm.splice(index, 1);
+      //console.log(this.vacunaForm)
     },
 
     verNombreArchivo(event) {
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
-      this.files.status_doc =  true;
+      this.files.status_doc = true;
     },
-    limpiar(){  
-    },
-    registrar(){
+    limpiar() {},
+    registrar() {
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
       let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
       const json = JSON.stringify(this.vacunaForm);
       formData.append("vacunaForm", json);
 
       axios
-        .post(("escalafon/registrar-vacunas"), formData)
-        .then(response => {
-          if(response.data.status){
+        .post("escalafon/registrar-vacunas", formData, config)
+        .then((response) => {
+          if (response.data.status) {
+            this.vacuna_id = response.data.persona_id;
+            if (this.files.file_doc != null) this.has_file = true;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
         })
         .catch((error) => {
           console.log("Error:" + error);
-        })
-    },    
-    actualizar(){
+        });
+    },
+    actualizar() {
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
       let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
       const json = JSON.stringify(this.vacunaForm);
       formData.append("vacunaForm", json);
 
       axios
-        .post(route("escalafon.actualizar_vacuna"), formData)
+        .post(route("escalafon.actualizar_vacuna"), formData, config)
         .then((response) => {
+          if (this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
           location.reload();
@@ -304,10 +377,10 @@ export default {
     async buscarTipoVacuna() {
       await axios
         .get(`api/vacu_tipos/tipo-vacunas`)
-        .then(response => {
+        .then((response) => {
           this.optionVacuna = response.data;
         })
-        .catch(error => {
+        .catch((error) => {
           console.log(error);
         });
     },
@@ -325,18 +398,24 @@ export default {
         variant: status ? "success" : "danger",
       });
     },
+    showDocument() {
+      window.open(
+        process.env.MIX_APP_URL + `api/vacunas/show/${this.persona_id}`,
+        "_blanck"
+      );
+    },
   },
 };
 </script>
 
 <style scoped>
 /* estilo label */
-  .label {
-    color: #74788D;
-    font-size: 14px;
-    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
-  }
-  .input{
-    border: #74788D solid 1px;
-  }
+.label {
+  color: #74788d;
+  font-size: 14px;
+  font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+}
+.input {
+  border: #74788d solid 1px;
+}
 </style>
