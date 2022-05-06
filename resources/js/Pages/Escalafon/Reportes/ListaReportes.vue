@@ -72,7 +72,7 @@
             </b-form-group>
       
         </b-col>
-        <b-col sm="5" md="6" class="my-1" v-if="modalidad.categoria == 1">
+        <b-col sm="5" md="6" class="my-1" v-if="modalidad.categoria == 1 || modalidad.categoria == 7">
           <b-row>
            <b-col sm="5" md="6" class="my-1">
              <b-form-group
@@ -391,7 +391,29 @@
                 </b-form-group>
             </b-col>
           </b-col>
-
+            <b-col lg="6" class="my-1" v-if="modalidad.categoria == 7">
+             <b-form-group  
+              label="Idioma"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"     
+                >
+                  <v-select
+                    size="lg"
+                    v-model="filterContadorPersonaDependencia.dependencia"
+                    :options="dependencias"
+                    class="input"
+                    style="border-radius:8px;"
+                    label="text"
+                    value="value"
+                    placeholder="Búsqueda por tipo de institución"
+      
+                    trim
+                  />
+              </b-form-group>
+            </b-col>
     </b-row>
     <b-row>
       <b-col lg="6" class="my-1">
@@ -517,7 +539,7 @@
       </b-col>   
       <b-col  lg="6" class="my-1">
            <b-button  v-if="modalidad.categoria == 1 || modalidad.categoria == 2 || 
-           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5 || modalidad.categoria == 6" class="btn-success" @click="filterTable()">Buscar</b-button>
+           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5 || modalidad.categoria == 6 || modalidad.categoria == 7" class="btn-success" @click="filterTable()">Buscar</b-button>
       </b-col>
     </b-row>
     <b-container fluid>
@@ -582,7 +604,7 @@
       </b-modal>
            </b-card>
       </b-col>
-        <b-col  v-if="modalidad.categoria == 6" >
+        <b-col  v-if="modalidad.categoria == 6  || modalidad.categoria == 7"  >
         
           <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
@@ -750,7 +772,7 @@ import BarChart from "@/Components/Graficos/BarChart.js";
 
 export default {
   name: "operador.reportes.generales",
-  props: ["grados", "institucion","tipo_instituciones","idiomas"],
+  props: ["grados", "institucion","tipo_instituciones","idiomas","dependencias"],
   components: {
     AdminLayout,
     downloadExcel: JsonExcel,
@@ -839,13 +861,11 @@ export default {
           { key: '1', label: 'N\/D'},
           { key: 'Femenino', label: 'Femenino'},
           { key: '0', label: 'Masculino'},
-          // { key: 'numero', label: 'valor', sortable: true, sortDirection: 'desc' },         
-          // { key: 'descripcion_examen', label: 'decripción', sortable: true, sortDirection: 'desc' },
-          // { key: 'fecha_examen', label: 'fecha de exámen', sortable: true, sortDirection: 'desc' },
-          // { key: 'fecha_inicio_descanso', label: 'fecha inicio descanso', sortable: true, sortDirection: 'desc' },
-          // { key: 'fecha_fin_descanso', label: 'fecha fin descanso', sortable: true, sortDirection: 'desc' },
-          // { key: 'horas_descanso', label: 'horas descanso', sortable: true, sortDirection: 'desc' },
-          // { key: 'actions', label: 'Actions' }
+        ],
+          fieldsContadorDependenciaPersona: [
+          { key: 'nombre', label: 'Nombre'},
+          { key: 'sexo', label: 'Sexo'},
+          { key: 'numero', label: 'Número'},
         ],
 
         fieldsTotal :[],
@@ -866,6 +886,10 @@ export default {
       personas_contador_labels:[],
       personas_contador_dataset:[],
       personas_contador_dataset2:[],
+
+      contador_dependencia_labels:[],
+      contador_dependencia_masculino_dataset:[],
+      contador_dependencia_femenino_dataset:[],
       selected: 'NA',
       sexo: [
         { text: "N.A",value: 'NA'  },
@@ -909,6 +933,7 @@ export default {
         { value: 4, text: "Reporte Vacunas" },
         { value: 5, text: "Reporte Historial Medico" },
         { value: 6, text: "Reporte Contador Persona Edad" },
+        { value: 7, text: "Reporte Contador Dependencia Edad" },
         // { value: 4, text: "Reporte Gerencial" }
       ],
       escuelas:[
@@ -962,6 +987,9 @@ export default {
         valor_minimo:5,
         valor_amplitud:10
       },
+      filterContadorPersonaDependencia:{
+        dependencia:{value:'NA',text:'NA'},
+      },
 
 
       list_numerodosis: [
@@ -990,7 +1018,11 @@ export default {
       reportDocname: "",
       columnasSeleccionadas: null,
       reportData: [],
+      m: "",
+      f1: "",
+      cont:0,
     };
+
   },
   computed: {
     nombre_modalidad() {
@@ -1014,13 +1046,15 @@ export default {
        console.log("categoria :", this.modalidad.proceso_id);
   },
   created() {
-    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna,this.fieldsContadorPersona],
+    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna,this.fieldsContadorPersona,this.fieldsContadorDependenciaPersona],
     this.items = [];
     this.grados.unshift({value:'NA',text:'NA'})
     this.institucion.unshift({value:'NA',text:'NA'})
     this.tipo_instituciones.unshift({value:'NA',text:'NA'})
     this.idiomas.unshift({value:'NA',text:'NA'})
+    this.dependencias.unshift({value:'NA',text:'NA'})
     this.filterVacuna.fecha_vacuna = 'NA';
+    this.filterContadorPersonaDependencia.dependencia.value = 'NA'
     // this.tipo_instituciones.unshift({value:'NA',text:'NA'})
     // if(this.filterGrados.institucion.value='undefined')this.filterGrados.institucion.value='NA'
     // this.filterGrados.tipo_institucion.value ='NA'
@@ -1044,12 +1078,20 @@ export default {
      refreshTable() {
       this.$refs.tbl_listPersonas.refresh();
     },
-    initredBarChart(personas_contador) {
+    initredBarChart(personas_contador,personas_contador2) {
       let chartData = {
         datasets: [
           {
-            label: "Cantidad",
+            label: "Masculinos",
             data: personas_contador,
+            backgroundColor: '#123bd1',
+            // labels: this.personas_contador_labels,
+          },
+          {
+            label: "Femeninos",
+            data: personas_contador2,
+            backgroundColor: '#0ae338',
+            // labels: this.personas_contador_labels,
           },
         ],
         labels: this.personas_contador_labels,
@@ -1196,6 +1238,59 @@ export default {
               this.initredBarChart(this.personas_contador_dataset);
                console.log(this.personas_contador_dataset2);
       
+              this.totalRows = this.items.length
+              break;
+          }
+
+            case 7 : {
+              //  debugger;
+              let params =
+              "?signo="+
+              this.filter2.signo+
+              "&valor="+
+              this.filter2.valor+
+              "&tipo_dependencia="+
+              this.filterContadorPersonaDependencia.dependencia.value
+              const response = await axios.get(
+              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-contador-dependencia-persona${params}`
+            )
+            
+              this.items = response.data;
+              this.personas_contador_dataset=[];
+              this.personas_contador_dataset2=[];
+              this.personas_contador_labels=[];
+           
+              this.items.forEach(element => {
+
+
+                    // if(element.nombre=="OFICINA UNIVERSITARIA DE INFORMÁTICA Y SISTEMAS"){
+                    //   this.personas_contador_labels.push(element.sexo+"-"+"OUIS");
+                    // }else if (element.nombre=="SUB OFICINA DE DESARROLLO DE SOFTWARE"){
+                    //    this.personas_contador_labels.push(element.sexo+"-"+"SODS");
+                    // }
+                    // this.personas_contador_labels.push(element.sexo+"-"+"SODS");
+                    // if(element.nombre ){
+
+                    // }
+                    // this.personas_contador_dataset.push(element.numero);
+                    // this.personas_contador_labels.push(element.nombre);
+
+                    if(element.sexo =='Masculino'){
+                      this.$m=element.nombre;
+                      this.personas_contador_dataset.push(element.numero);
+                    }else if(element.sexo =='Femenino'){
+                      this.$f1=element.nombre;
+                      this.personas_contador_dataset2.push(element.numero);
+                    } 
+                    if(this.$m ==this.$f1){
+                      this.personas_contador_labels.push(element.acronimo);
+                    }
+              });
+             this.initredBarChart(this.personas_contador_dataset ,this.personas_contador_dataset2);
+              console.log(this.items);
+              // console.log("Masculino" ,this.contador_dependencia_masculino_dataset);
+              // console.log("Femenino" ,this.contador_dependencia_femenino_dataset);
+              // console.log("Labels" ,this.contador_dependencia_labels);
               this.totalRows = this.items.length
               break;
           }
