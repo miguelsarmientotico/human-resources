@@ -10,6 +10,7 @@ use App\Models\CargoLaboral;
 use App\Models\TipoCategoria;
 use App\Models\TipoReconocimiento;
 use App\Models\Historial;
+use App\Models\Ingreso;
 use App\Models\Reconocimiento;
 use App\Models\Rol;
 use App\Models\InformacionRol;
@@ -140,7 +141,7 @@ class RolInformacionDocumentoLegajoController extends Controller
 
   public function rolinformaciondocumentolegajopersona(Persona $persona){
     $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::select('*')
-      ->with('informacion_rol.ley_ingreso')
+      ->with('informacion_rol')
       ->with('rol')
       ->with('tipo_trabajador')
       ->with('condicion_trabajador')
@@ -172,7 +173,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
     $condicion_trabajadores = CondicionTrabajador::select('id', 'nombre', 'tipo_trabajador_id')->get();
     $categoria_trabajadores = CategoriaTrabajador::select('id', 'nombre', 'condicion_trabajador_id')->get();
-    $dependencias = Dependencia::select('id', 'nombre')->get();
+    $dependencias = Dependencia::select('*')->get();
     $ubicaciones = Ubicacion::select('*')
       ->orderBy('nombre', 'ASC')
       ->get();
@@ -187,7 +188,6 @@ class RolInformacionDocumentoLegajoController extends Controller
     $tipo_categorias = TipoCategoria::select('*')
       ->orderBy('descripcion', 'ASC')
       ->get();
-    $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
     $informacion_role = null;
     //dd($persona);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
@@ -201,7 +201,6 @@ class RolInformacionDocumentoLegajoController extends Controller
         'categoria_trabajadores',
         'dependencias',
         'ubicaciones',
-        'ley_ingresos',
         'persona'
       ));
   }
@@ -210,7 +209,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
     $condicion_trabajadores = CondicionTrabajador::select('id', 'nombre', 'tipo_trabajador_id')->get();
     $categoria_trabajadores = CategoriaTrabajador::select('id', 'nombre', 'condicion_trabajador_id')->get();
-    $dependencias = Dependencia::select('id', 'nombre')->get();
+    $dependencias = Dependencia::select('*')->get();
     $ubicaciones = Ubicacion::select('*')
       ->orderBy('nombre', 'ASC')
       ->get();
@@ -264,6 +263,8 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderBy('id', 'ASC')->get();
     $reconocimientos = Reconocimiento::withTrashed()->select('*')->where('informacion_rol_id', $informacion_role->id )
       ->orderBy('id', 'ASC')->get();
+    $ingresos = Ingreso::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
+      ->orderBy('id', 'ASC')->get();
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_informacion_documento_legajo',
@@ -281,6 +282,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         'ley_ingresos',
         'documento_identidad',
         'historiales',
+        'ingresos',
         'reconocimientos',
         'tipo_periodos',
         'tipo_reconocimientos'
@@ -335,7 +337,6 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role->horas_semanales = $request->horas_semanales;
     $informacion_role->fecha_inicio = $request->fecha_inicio;
     $informacion_role->fecha_fin = $request->fecha_fin;
-    $informacion_role->ley_ingreso_id = $request->ley_ingreso_id;
     $informacion_role->observacion = $request->observacion;
     $informacion_role->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 

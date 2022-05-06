@@ -18,16 +18,12 @@ class InformacionRol extends Model
         'horas_semanales',
         'observacion',
         'rol_informacion_documento_legajo_id',
-        'ley_ingreso_id',
     ];
 
     public function rol_informacion_documento_legajo(){
         return $this->belongsTo(RolInformacionDocumentoLegajo::class);
     }
 
-    public function ley_ingreso(){
-        return $this->belongsTo(LeyIngreso::class, 'ley_ingreso_id', 'id');
-    }
     //public function estudio(){
         //return $this->belongsTo(Estudio::class, 'estudio_id', 'id');
     //}

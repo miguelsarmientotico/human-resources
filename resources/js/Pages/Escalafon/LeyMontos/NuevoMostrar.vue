@@ -27,6 +27,43 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
+          <b-form-group id="input-group-2" label="Monto S/. :" label-for="input-2">
+            <b-form-input
+              id="input-2"
+              v-model="institucionForm.descripcion"
+              placeholder="Descripcion"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
+            ></b-form-input>
+            <div v-if="$page.props.errors.descripcion" class="text-danger">
+              {{ $page.props.errors.descripcion }}
+            </div>
+          </b-form-group>
+
+          <b-form-group id="input-group-2" label="Tipo de Ingreso:" label-for="input-2">
+            <b-form-select 
+              id="input-9" 
+              v-model="institucionForm.dependencia_id"
+              :disabled="accion == 'Mostrar'"
+            >
+              <template v-slot:first>
+                <option :value="null" selected disabled>
+                  Seleccione una opción
+                </option>
+              </template>
+              <option
+                v-for="dependencia in dependencias"
+                :key="dependencia.id"
+                :value="dependencia.id"
+              >
+                {{ dependencia.nombre }}
+              </option>
+            </b-form-select>
+            <div v-if="$page.props.errors.descripcion" class="text-danger">
+              {{ $page.props.errors.descripcion }}
+            </div>
+          </b-form-group>
           <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
             Registrar
           </b-button>
