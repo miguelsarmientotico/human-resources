@@ -89,3 +89,11 @@ Route::name('discapacidades.')->prefix('discapacidades')->group(function () {
 Route::name('estudios.')->prefix('estudios')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verInfo_Estudio'])->name('show');
 });
+
+Route::name('vacunas.')->prefix('vacunas')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Vacuna'])->name('show');
+});
+
+Route::name('info_medica.')->prefix('info_medica')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Medica'])->name('show');
+});

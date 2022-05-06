@@ -96,42 +96,61 @@
             </b-form-group>
           </b-col>
         </b-row>
-        <b-row>
-              <b-card-body class="text-center tw-justify-items-center">
+            <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
+        <b-card-body class="text-center tw-justify-items-center">
+          <div
+            class="border border-secondary rounded text-secondary p-3"
+            style="border-width: 3px !important"
+          >
+            <div
+              v-if="has_file"
+              class="m-0 text-light rounded container"
+              style="text-align: center !important"
+            >
+              <b-button
+                style="background-color: #311b92; width: 300px"
+                size="sm"
+                @click="showDocument()"
+                title="Ver documento"
+              >
+                <span style="font-size: 14px">Ver Documento</span>
+                <i class="fa fa-eye" style="color: white !important"></i>
+              </b-button>
+            </div>
+            <div class="w-8 border-r px-1">
+              <div class="container">
                 <div
-                  class="border border-secondary rounded text-secondary p-3"
-                  style="border-width: 3px !important"
+                  class="m-2"
+                  v-if="files.status_doc == null || files.status_doc == false"
                 >
-                  <div class="w-8 border-r px-1">
-                    <div class="container">
-                      <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
-                        Ningún archivo seleccionado
-                      </div>
-                      <div v-else class="m-2">
-                        <b>Archivo cargado:</b> {{ files.file_doc.name }}
-                      </div>
-                      <div
-                        class="text-center text-light rounded container"
-                        style="background-color: #113b66 !important;"
-                      >
-                        <label>
-                          <span
-                            v-if="files.status_doc == null || files.status_doc == false"
-                            >Click para subir archivo
-                          </span>
-                          <span v-else>Click para cambiar archivo</span>
-                          <input
-                            @change="verNombreArchivo($event)"
-                            type="file"
-                            class="sr-only"
-                          />
-                        </label>
-                        </div>
-                    </div>
-                  </div>
+                  Ningún archivo seleccionado
                 </div>
-              </b-card-body>
-        </b-row>
+                <div v-else class="m-2">
+                  <b>Archivo cargado:</b> {{ files.file_doc.name }}
+                </div>
+                <div
+                  class="text-center text-light rounded container"
+                  :style="accion == 'Crear' || accion == 'Editar' ? 
+                  'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
+                >
+                  <label>
+                    <span v-if="files.status_doc == null || files.status_doc == false"
+                      >Click para subir archivo
+                    </span>
+                    <span v-else>Click para cambiar archivo</span>
+                    <input
+                      @change="verNombreArchivo($event)"
+                      type="file"
+                      class="sr-only"
+                      :disabled="accion == 'Mostrar'"
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </b-card-body>
+      </b-row>
         <b-row class="text-center">
           <b-col>
                 <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
@@ -162,7 +181,8 @@ export default {
     },
     data() {
       return {
-        accion: "",
+          accion: "",
+          has_file: false,
           files: {
             status_doc: null,
             file_doc: null,
@@ -174,16 +194,16 @@ export default {
             fecha_inicio_descanso: null,
             fecha_fin_descanso: null,
             horas_descanso: null,
+            tipo_documento_legajo_id: 7,
           }
       }
     },
     created(){
-      console.log("this.info_datos_medicos", this.persona_id);
+      // console.log("this.info_datos_medicos", this.persona_id);
       console.log("this.info_datos_medicos", this.info_datos_medicos);
-      if(!this.persona_id || !this.info_datos_medicos){
+      if(!this.info_datos_medicos || this.info_datos_medicos.length == 0){
         this.accion = "Crear";
       } else {
-        this.accion = "Mostrar";
         this.infoMedicaForm = {
             id: this.info_datos_medicos[0].id,
             persona_id: this.persona_id,
@@ -192,7 +212,10 @@ export default {
             fecha_inicio_descanso: this.info_datos_medicos[0].fecha_inicio_descanso,
             fecha_fin_descanso: this.info_datos_medicos[0].fecha_fin_descanso,
             horas_descanso: this.info_datos_medicos[0].horas_descanso,
-        }
+            tipo_documento_legajo_id: this.info_datos_medicos[0].tipo_documento_legajo_id,
+        };
+        this.accion = "Mostrar";
+        this.has_file = this.info_datos_medicos[0].documento_legajo_id ? true : false;
       }
     },
     methods:{
@@ -203,10 +226,23 @@ export default {
         if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();
       },
       registrar(){
+        const config = {
+          headers: {
+            "content-type": "multipart/form-data",
+          },
+        };
+
+        let formData = new FormData();
+        formData.append("documento", this.files.file_doc);
+        const json = JSON.stringify(this.infoMedicaForm);
+        formData.append("infoMedicaForm", json);
+        // console.log(">>>", this.infoMedicaForm);
+
         axios
-          .post(("escalafon/registrar-datos-medicos"), this.infoMedicaForm)
+          .post("escalafon/registrar-datos-medicos", formData, config)
           .then(response => {
               if(response.data.status){
+                if (this.files.file_doc != null) this.has_file = true;
                 this.accion = "Mostrar";
                 this.show_mensaje(response.data.mensaje, response.data.status);
               }
@@ -218,9 +254,21 @@ export default {
           )
       },
       actualizar(){        
+        const config = {
+          headers: {
+            "content-type": "multipart/form-data",
+          },
+        };
+
+        let formData = new FormData();
+        formData.append("documento", this.files.file_doc);
+        const json = JSON.stringify(this.infoMedicaForm);
+        formData.append("infoMedicaForm", json);
+
         axios
-        .post(route("escalafon.actualizar_datos_medicos"), this.infoMedicaForm)
+        .post(route("escalafon.actualizar_datos_medicos"), formData, config)
         .then((response) => {
+          if (this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
@@ -242,6 +290,17 @@ export default {
           solid: true,
           variant: status ? "success" : "danger",
         });
+      },
+      showDocument() {
+        window.open(
+          process.env.MIX_APP_URL + `api/info_medica/show/${this.persona_id}`,
+          "_blanck"
+        );
+      },
+      verNombreArchivo(event) {
+        this.$forceUpdate();
+        this.files.file_doc = event.target.files[0];
+        this.files.status_doc = true;
       },
     }
 }
