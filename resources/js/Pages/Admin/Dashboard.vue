@@ -34,6 +34,23 @@
             </BarChart>
           </b-card>
         </div>
+         <div class="col-xl-4">
+          <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Personas por Sexo y Edad
+                </h6>
+              </b-col>
+            </b-row>
+
+            <BarChart :height="350" ref="barChart" :chart-data="rededadChart.chartData" :chart-options="rededadChart.extraOptions.legend">
+            </BarChart>
+          </b-card>
+        </div>
+          
+
+      
         <!--<div class="col-xl-4">
           <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
@@ -112,7 +129,12 @@ export default {
     "personas_categoria_dataset",
     "personas_categoria_labels",
     "personas_categoria_edad_dataset",
-    "personas_categoria_edad_labels"
+    "personas_categoria_edad_labels",
+    "personas_edad_masculino_dataset",
+    "personas_edad_femenino_dataset",
+    "personas_edad_labels",
+    "personas_edad_nodefinidos_dataset",
+    
   ],
   components: {
     AdminLayout,
@@ -162,6 +184,18 @@ export default {
         },
         extraOptions: chartConfigs.lineChartOptionsBlue,
       },
+      redBarChart: {
+        chartData: {
+          labels: [],
+          datasets: [
+            {
+              label: "Cantidad",
+              data: [],
+            },
+          ],
+        },
+        extraOptions: chartConfigs.lineChartOptionsBlue,
+      },
       blueBarChart: {
         chartData: {
           labels: [],
@@ -186,7 +220,38 @@ export default {
         },
         extraOptions: chartConfigs.lineChartOptionsBlue,
       },
-      blackBarChart: {
+      rededadChart: {
+        chartData: {
+          labels: [],
+          datasets: [
+            {
+              label: "Cantidad",
+              data: [],
+            },
+          ],
+        },
+        extraOptions: {
+          responsive: true,
+          legend: {
+            display: true,
+            labels: ["a","b"],
+          },
+          title: {
+            display: true,
+            text: 'Monthly Income'
+          },
+          scales: {
+            yAxes: [
+              {
+                ticks: {
+                  beginAtZero: true
+                }
+              }
+            ]
+          }
+        },
+      },
+         blackBarChart: {
         chartData: {
           labels: [],
           datasets: [
@@ -206,7 +271,7 @@ export default {
               label: "Cantidad",
               data: [],
             },
-          ],
+          ],   
         },
         extraOptions: chartConfigs.lineChartOptionsBlue,
       },
@@ -220,6 +285,8 @@ export default {
     this.initgrayBarChart();
     this.initblackBarChart();
     this.initblackBarChart2();
+    this.initedadBarChart();
+    console.log(this.personas_edad_nodefinidos_dataset);
   },
   created() {
     //console.log(this.modalidades_activas);
@@ -235,6 +302,37 @@ export default {
       window.location.replace(modifiedUrl);
       console.log(modifiedUrl)*/
       this.renderKey++;
+    },
+    initedadBarChart() {
+      let chartData = {
+        datasets: [
+          {
+            label: "No definidos",
+            data: this.personas_edad_nodefinidos_dataset,
+            backgroundColor: '#c90722',
+          },
+          {
+            label: "Masculinos",
+            data: this.personas_edad_masculino_dataset,
+            backgroundColor: '#123bd1',
+          },
+           {
+            label: "Femeninos",
+            data: this.personas_edad_femenino_dataset,
+             backgroundColor: '#0ae338',
+           },
+        ],
+        labels: this.personas_edad_labels,
+      };
+      let extraOptions = {
+        legend:{
+          display:true,
+          labels:['varon','mujer']
+        }
+      }
+
+      this.rededadChart.chartData = chartData;
+      this.rededadChart.extraOptions = extraOptions;
     },
     initBigChart() {
       let chartData = {
@@ -273,7 +371,7 @@ export default {
         labels: this.personas_estado_civil_labels,
       };
       this.redBarChart.chartData = chartData;
-    },
+    },    
     initblueBarChart() {
       let chartData = {
         datasets: [

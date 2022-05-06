@@ -426,7 +426,7 @@ public function listarVacunaPersona(Request $request){
 
         
         $query=\DB::table('personas')
-        ->select("sexo","dependencias.nombre",\DB::raw("count((date(now())-fecha_nacimiento)/365) as numero"),\DB::raw("SUM(COUNT(date_part('year',age( fecha_nacimiento )))) OVER (ORDER BY dependencias.nombre ASC) AS total"))
+        ->select("sexo","dependencias.nombre","dependencias.acronimo",\DB::raw("count((date(now())-fecha_nacimiento)/365) as numero"),\DB::raw("SUM(COUNT(date_part('year',age( fecha_nacimiento )))) OVER (ORDER BY dependencias.nombre ASC) AS total"))
         ->join('rol_informacion_documento_legajos', 'personas.id', '=', 'rol_informacion_documento_legajos.persona_id')
         ->join('dependencias', 'dependencias.id', '=', 'rol_informacion_documento_legajos.dependencia_id')
         ->when($request->signo != 'NA', function ($q) use ($request) {
@@ -439,6 +439,7 @@ public function listarVacunaPersona(Request $request){
         // ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), "<=" ,)
         ->groupBy('sexo')
         ->groupBy('dependencias.nombre')
+        ->groupBy('dependencias.acronimo')
         ->get();
         \Log::info($query);
        

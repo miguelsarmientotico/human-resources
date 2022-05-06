@@ -1283,7 +1283,7 @@ export default {
                       this.personas_contador_dataset2.push(element.numero);
                     } 
                     if(this.$m ==this.$f1){
-                      this.personas_contador_labels.push(element.nombre);
+                      this.personas_contador_labels.push(element.acronimo);
                     }
               });
              this.initredBarChart(this.personas_contador_dataset ,this.personas_contador_dataset2);
