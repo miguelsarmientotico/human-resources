@@ -212,7 +212,7 @@ export default {
             fecha_inicio_descanso: this.info_datos_medicos[0].fecha_inicio_descanso,
             fecha_fin_descanso: this.info_datos_medicos[0].fecha_fin_descanso,
             horas_descanso: this.info_datos_medicos[0].horas_descanso,
-            tipo_documento_legajo_id: this.info_datos_medicos[0].tipo_documento_legajo_id,
+            tipo_documento_legajo_id: 7,
         };
         this.accion = "Mostrar";
         this.has_file = this.info_datos_medicos[0].documento_legajo_id ? true : false;

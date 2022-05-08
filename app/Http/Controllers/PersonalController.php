@@ -813,7 +813,7 @@ class PersonalController extends Controller
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
-                // dd($form);
+                // dd($form);documento_legajo_id
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $info_medica = $form->descripcion_examen;
 
@@ -857,11 +857,11 @@ class PersonalController extends Controller
                 $infoMedica->fecha_inicio_descanso = $form->fecha_inicio_descanso;
                 $infoMedica->fecha_fin_descanso = $form->fecha_fin_descanso;
                 $infoMedica->horas_descanso = $form->horas_descanso;
-                $infoMedica->documento_legajo_id = $form->tipo_documento_legajo_id;
+                $infoMedica->documento_legajo_id = $documento_legajo->id;
                 $infoMedica->update();
             }
 
-            // dd($form);
+            // dd($form);   
             if($request->id == null){
                 $infoMedica = new InfoMedica();
                 $infoMedica->persona_id = $form->persona_id;
@@ -870,7 +870,7 @@ class PersonalController extends Controller
                 $infoMedica->fecha_inicio_descanso = $form->fecha_inicio_descanso;
                 $infoMedica->fecha_fin_descanso = $form->fecha_fin_descanso;
                 $infoMedica->horas_descanso = $form->horas_descanso;
-                $infoMedica->documento_legajo_id = $form->tipo_documento_legajo_id;
+                $infoMedica->documento_legajo_id = $documento_legajo->id;
                 $infoMedica->save();  
             }
             
