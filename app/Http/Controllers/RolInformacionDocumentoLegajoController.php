@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\Persona;
 use App\Models\DocumentoIdentidad;
-use App\Models\CargoLaboral;
 use App\Models\TipoCategoria;
 use App\Models\TipoReconocimiento;
 use App\Models\Historial;
@@ -182,9 +181,6 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderBy('name', 'ASC')
       ->get();
     $rol_usuarios = null;
-    $cargo_laborales = CargoLaboral::select('id', 'nombre' )
-      ->orderBy('nombre', 'ASC')
-      ->get();
     $tipo_categorias = TipoCategoria::select('*')
       ->orderBy('descripcion', 'ASC')
       ->get();
@@ -193,7 +189,6 @@ class RolInformacionDocumentoLegajoController extends Controller
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_usuarios', 
-        'cargo_laborales', 
         'tipo_categorias',
         'roles',
         'tipo_trabajadores',
@@ -217,9 +212,6 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderBy('name', 'ASC')
       ->get();
     $rol_usuarios = null;
-    $cargo_laborales = CargoLaboral::select('id', 'nombre' )
-      ->orderBy('nombre', 'ASC')
-      ->get();
     $tipo_categorias = TipoCategoria::select('id', 'descripcion')
       ->orderBy('descripcion', 'ASC')
       ->get();
@@ -245,7 +237,6 @@ class RolInformacionDocumentoLegajoController extends Controller
           'informacion_role',
           'rol_usuarios', 
           'roles',
-          'cargo_laborales', 
           'tipo_categorias',
           'persona',
           'documento_identidad',
@@ -271,7 +262,6 @@ class RolInformacionDocumentoLegajoController extends Controller
         'informacion_role',
         'rol_usuarios', 
         'roles',
-        'cargo_laborales', 
         'tipo_categorias',
         'persona',
           'tipo_trabajadores',
@@ -378,14 +368,12 @@ class RolInformacionDocumentoLegajoController extends Controller
       'codigo' => 'required',
       'estado' => 'required',
       'horas_semanales' => 'required',
-      'cargo_laboral_id' => 'required',
       'tipo_categoria_id' => 'required',
     ]);
 
     $informacion_role->codigo = $request->codigo;
     $informacion_role->estado = $request->estado;
     $informacion_role->horas_semanales = $request->horas_semanales;
-    $informacion_role->cargo_laboral_id = $request->cargo_laboral_id;
     $informacion_role->tipo_categoria_id = $request->tipo_categoria_id;
     $informacion_role->observacion = $request->observacion;
 
