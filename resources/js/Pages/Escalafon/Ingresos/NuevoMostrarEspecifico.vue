@@ -124,6 +124,8 @@ export default {
     } else {
       this.institucionForm = {
         descripcion: this.ingreso.descripcion,
+        monto: this.ingreso.monto,
+        tipo_ingreso_id: this.ingreso.tipo_ingreso_id,
       };
 
       this.accion = "Mostrar";
@@ -155,7 +157,7 @@ export default {
     actualizar() {
       // debugger;
       console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.tipo_ingresos.update", [this.ingreso.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.ingresoinformacionrolupdate", [this.ingreso.id]), this.institucionForm);
     },
     cancelar() {
       this.$inertia.get(route("escalafon.tipo_ingresos.index"));
