@@ -290,6 +290,7 @@ export default {
             fecha_vacuna: this.info_vacunas[i].fecha_vacuna,
             fabricante_lote: this.info_vacunas[i].fabricante_lote,
             lugar_direccion: this.info_vacunas[i].lugar_direccion,
+            tipo_documento_legajo_id: 6,
           });
         }
       }
