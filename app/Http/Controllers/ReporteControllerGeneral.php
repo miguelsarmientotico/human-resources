@@ -27,6 +27,8 @@ use App\Models\Grado;
 use App\Models\Institucion;
 use App\Models\TipoInstitucion;
 use App\Models\Idioma;
+use App\Models\Dependencia;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class ReporteControllerGeneral extends Controller
 {
@@ -47,13 +49,17 @@ class ReporteControllerGeneral extends Controller
 
         $tipo_idioma = Idioma::select('descripcion as value', 'descripcion as text')->orderBy('descripcion','ASC')->get();
 
+        $tipo_dependencia = Dependencia::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
+
+
         \Log::info($grados);
         $convenios_dataset=2;
         return Inertia::render('Escalafon/Reportes/ListaReportes',[
             'grados' => $grados,
             'institucion' => $institucion,
             'tipo_instituciones' => $tipo_institucion,
-            'idiomas' => $tipo_idioma
+            'idiomas' => $tipo_idioma,
+            'dependencias' => $tipo_dependencia,
         ]);
        
     }
@@ -414,7 +420,37 @@ public function listarVacunaPersona(Request $request){
                 else{
                     return [];
                 }
-            }
+    }
+    public function listarContadorDependenciaPersona(Request $request){
+
+
+        
+        $query=\DB::table('personas')
+        ->select("sexo","dependencias.nombre","dependencias.acronimo",\DB::raw("count((date(now())-fecha_nacimiento)/365) as numero"),\DB::raw("SUM(COUNT(date_part('year',age( fecha_nacimiento )))) OVER (ORDER BY dependencias.nombre ASC) AS total"))
+        ->join('rol_informacion_documento_legajos', 'personas.id', '=', 'rol_informacion_documento_legajos.persona_id')
+        ->join('dependencias', 'dependencias.id', '=', 'rol_informacion_documento_legajos.dependencia_id')
+        ->when($request->signo != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo ,$request->valor);
+        })
+        ->when($request->tipo_dependencia != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("dependencias.nombre"),'=' ,$request->tipo_dependencia);
+        })
+        // ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo ,$request->valor)
+        // ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), "<=" ,)
+        ->groupBy('sexo')
+        ->groupBy('dependencias.nombre')
+        ->groupBy('dependencias.acronimo')
+        ->get();
+        \Log::info($query);
+       
+
+        if ($query){
+            return $query;
+        }
+        else{
+            return [];
+        }
+    }
 
     public function getReporteConveniosCoordinadores()
     {

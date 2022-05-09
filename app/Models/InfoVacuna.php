@@ -20,6 +20,12 @@ class InfoVacuna extends Model
         'numero_dosis',
         'fabricante_lote',
         'lugar_direccion',
+        'documento_legajo_id',
     ];
+
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
+    }
 
 }

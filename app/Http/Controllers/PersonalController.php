@@ -20,6 +20,7 @@ use App\Models\Estudio;
 use App\Models\InfoVacuna;
 use App\Models\InfoNumeros;
 use App\Models\InfoMedica;
+use App\Models\TipoVacuna;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 class PersonalController extends Controller
@@ -42,7 +43,7 @@ class PersonalController extends Controller
              'documento_identidades.numero_documento as numero_documento',
              'personas.correo_institucional', 'personas.id',)
             ->whereNotNull('path')
-            ->orderBy('id', 'ASC');     
+            ->orderBy('id', 'DESC');     
 
         $sortby = $request->sortby;
         if ($sortby && !empty($sortby)) {                        
@@ -683,9 +684,40 @@ class PersonalController extends Controller
         ]);
         $newData = $request->all();
         $form = json_decode($newData['vacunaForm']);
-
+        
         try{
             \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasFile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form[0]->tipo_documento_legajo_id);
+                $vacuna = TipoVacuna::find($form[0]->tipo_vacuna_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $vacuna->descripcion, $form[0]->persona_id);
+                $persona = Persona::find($form[0]->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
             foreach($form as $data){
                 $infoVacuna = new InfoVacuna();
                 $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
@@ -694,6 +726,7 @@ class PersonalController extends Controller
                 $infoVacuna->numero_dosis = $data->numero_dosis;
                 $infoVacuna->fabricante_lote = $data->fabricante_lote;
                 $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                $infoVacuna->documento_legajo_id = $documento_legajo->id;
                 $infoVacuna->save();
             }
             \DB::commit();
@@ -707,16 +740,52 @@ class PersonalController extends Controller
         }
     }
 
-    public function registrarDatosMedicos(Request $request){
+    public function registrarDatosMedicos(Request $request)
+    {
+        $this->validate($request, [
+            'infoMedicaForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['infoMedicaForm']);
         try{
             \DB::beginTransaction();
+            // dd($request->toArray());
+            if($request->hasFile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $info_medica = $form->descripcion_examen;
+                // dd($info_medica);
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $info_medica, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
             $datosMedicos = new InfoMedica();
-            $datosMedicos->persona_id = $request->persona_id;
-            $datosMedicos->descripcion_examen = $request->descripcion_examen;
-            $datosMedicos->fecha_examen = $request->fecha_examen;
-            $datosMedicos->fecha_inicio_descanso = $request->fecha_inicio_descanso;
-            $datosMedicos->fecha_fin_descanso = $request->fecha_fin_descanso;
-            $datosMedicos->horas_descanso = $request->horas_descanso;
+            $datosMedicos->persona_id = $form->persona_id;
+            $datosMedicos->descripcion_examen = $form->descripcion_examen;
+            $datosMedicos->fecha_examen = $form->fecha_examen;
+            $datosMedicos->fecha_inicio_descanso = $form->fecha_inicio_descanso;
+            $datosMedicos->fecha_fin_descanso = $form->fecha_fin_descanso;
+            $datosMedicos->horas_descanso = $form->horas_descanso;
+            $datosMedicos->documento_legajo_id = $documento_legajo->id;
             $datosMedicos->save();            
             \DB::commit();
             $msg = "Registro de datos medicos exitoso!";
@@ -730,17 +799,82 @@ class PersonalController extends Controller
     }
 
     public function actualizarDatosMedicos(Request $request){
-        
+
+        $this->validate($request, [
+            'infoMedicaForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['infoMedicaForm']);
+
         try{
             \DB::beginTransaction();
-            $infoMedica = InfoMedica::find($request->id);
-            $infoMedica->persona_id = $request->persona_id;   
-            $infoMedica->descripcion_examen = $request->descripcion_examen;
-            $infoMedica->fecha_examen = $request->fecha_examen;
-            $infoMedica->fecha_inicio_descanso = $request->fecha_inicio_descanso;
-            $infoMedica->fecha_fin_descanso = $request->fecha_fin_descanso;
-            $infoMedica->horas_descanso = $request->horas_descanso;
-            $infoMedica->update();
+
+            if($request->hasFile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                // dd($form);documento_legajo_id
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $info_medica = $form->descripcion_examen;
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $info_medica, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+    
+            if($request->id != null){
+                $infoMedica = InfoMedica::find($form->id);
+                $infoMedica->persona_id = $form->persona_id;   
+                $infoMedica->descripcion_examen = $form->descripcion_examen;
+                $infoMedica->fecha_examen = $form->fecha_examen;
+                $infoMedica->fecha_inicio_descanso = $form->fecha_inicio_descanso;
+                $infoMedica->fecha_fin_descanso = $form->fecha_fin_descanso;
+                $infoMedica->horas_descanso = $form->horas_descanso;
+                $infoMedica->documento_legajo_id = $documento_legajo->id;
+                $infoMedica->update();
+            }
+
+            // dd($form);   
+            if($request->id == null){
+                $infoMedica = new InfoMedica();
+                $infoMedica->persona_id = $form->persona_id;
+                $infoMedica->descripcion_examen = $form->descripcion_examen;
+                $infoMedica->fecha_examen = $form->fecha_examen;
+                $infoMedica->fecha_inicio_descanso = $form->fecha_inicio_descanso;
+                $infoMedica->fecha_fin_descanso = $form->fecha_fin_descanso;
+                $infoMedica->horas_descanso = $form->horas_descanso;
+                $infoMedica->documento_legajo_id = $documento_legajo->id;
+                $infoMedica->save();  
+            }
+            
+            
 
             \DB::commit();
             $msg = "Datos Medicos actualizado exitosamente!";
@@ -938,7 +1072,7 @@ class PersonalController extends Controller
             \DB::rollBack();
             \Log::warning('registrarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo registrar el Estudio.";
-            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_discapacidad->id]);
+            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
         }
     }
 
@@ -1074,7 +1208,48 @@ class PersonalController extends Controller
         try {
             \DB::beginTransaction();
 
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048'
+                ]);
+                // dd($form[0]);
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form[0]->tipo_documento_legajo_id);
+                $vacuna = TipoVacuna::find($form[0]->tipo_vacuna_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $vacuna->descripcion, $form[0]->persona_id);
+                $persona = Persona::find($form[0]->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                //dd($documento_legajo->toArray());
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
             foreach($form as $data){
+                // dd($data);
                 if($data->id != null){
                     $infoVacuna = InfoVacuna::find($data->id);
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
@@ -1083,6 +1258,7 @@ class PersonalController extends Controller
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
                     $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                    $infoVacuna->documento_legajo_id = $documento_legajo->id;
                     $infoVacuna->update();
                 }
                 if($data->id == null){
@@ -1093,6 +1269,7 @@ class PersonalController extends Controller
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
                     $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                    $infoVacuna->documento_legajo_id = $documento_legajo->id;
                     $infoVacuna->save();
                 }
             }
@@ -1318,6 +1495,46 @@ class PersonalController extends Controller
             ]);
         } catch (\Exception $e) {
             \Log::warning('verInfo_Discapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Vacuna($id){
+        try{
+            $persona = Persona::find($id);
+
+            $info_vacuna = InfoVacuna::where('persona_id', $persona->id)->first();
+            $archivo =  $info_vacuna->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        }
+        catch (\Exception $e) {
+            \Log::warning('verInfo_Vacuna, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Medica($id){
+        try{
+            $persona = Persona::find($id);
+
+            $info_medica = InfoMedica::where('persona_id', $persona->id)->first();
+            $archivo =  $info_medica->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        }
+        catch (\Exception $e) {
+            \Log::warning('verInfo_Medica, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "Ocurrió un error al descargar el documento";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }

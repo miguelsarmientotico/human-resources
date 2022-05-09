@@ -491,7 +491,7 @@ export default {
               id: this.info_numeros[i].id,  
               numero: this.info_numeros[i].numero,  
               persona_id: this.info_numeros[i].persona_id,  
-              descripcion: this.info_numeros[i].descripcion.toUpperCase(),  
+              descripcion: this.info_numeros[i].descripcion,  
               estado: this.info_numeros[i].estado,  
             };
           }
@@ -500,7 +500,7 @@ export default {
               id: this.info_numeros[i].id,  
               numero: this.info_numeros[i].numero,  
               persona_id: this.info_numeros[i].persona_id,  
-              descripcion: this.info_numeros[i].descripcion.toUpperCase(),  
+              descripcion: this.info_numeros[i].descripcion,  
               estado: this.info_numeros[i].estado,  
             });
           }

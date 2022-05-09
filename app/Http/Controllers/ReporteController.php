@@ -54,14 +54,14 @@ class ReporteController extends Controller
 
         //Cantidad de Personas por Estado Civil
         $personas_estado_civil=\DB::table('personas')
-        ->select(\DB::raw("(CASE WHEN estado_civil = 'Casado' THEN 'Casado' WHEN estado_civil = 'Soltero' THEN 'Soltero' WHEN estado_civil = 'Viudo' THEN 'Viudo' WHEN estado_civil = 'Divorciado' THEN 'Divorciado' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
+        ->select(\DB::raw("(CASE WHEN estado_civil = 'Casado' THEN 'Casado' WHEN estado_civil = 'Soltero' THEN 'Soltero' WHEN estado_civil = 'Viudo' THEN 'Viudo' WHEN estado_civil = 'Divorciado' THEN 'Divorciado' WHEN estado_civil = 'Conviviente' THEN 'Conviviente' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
         ->groupBy('estado_civil')
         ->get();
 
         $personas_estado_civil_dataset = $personas_estado_civil->pluck('datasets')->all();
         $personas_estado_civil_labels = $personas_estado_civil->pluck('labels')->all();
-        \Log::info($personas_estado_civil_dataset );
-        \Log::info($personas_estado_civil_labels );
+        // \Log::info($personas_estado_civil_dataset );
+        // \Log::info($personas_estado_civil_labels );
 
         //Cantidad de Trabajadores por dependencia
        /* $personas_dependencias=\DB::table('personas')
@@ -103,6 +103,7 @@ class ReporteController extends Controller
         $personas_categoria_edad_dataset = $personas_categoria_edad->pluck('datasets')->all();
         $personas_categoria_edad_labels = $personas_categoria_edad->pluck('labels')->all();
         
+        // listarContadorPersona()
         // \Log::debug(['$inscritos_escuela_dataset'=>$inscritos_escuela_dataset]);
         // \Log::debug(['$inscritos_escuela_labels'=>$inscritos_escuela_labels]);
 
@@ -258,9 +259,65 @@ class ReporteController extends Controller
          }
 
          //\Log::debug(["labels"=>$inscripciones_area_labels,"counter"=>$inscripciones_area_dataset]);*/
+        $query2 =collect();
+        $inicio=0;
+        $fin=0;
+        $a=collect();
+        $b=collect();
+        $c=collect();
+        for ($i = 0; $i < 100; $i=$i+10){
+    
+            $query=\DB::table('personas')
+            ->select("sexo",\DB::raw("count((date(now())-fecha_nacimiento)/365) as numero"))
+            ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), ">=" ,$i)
+            ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), "<" ,$i+10)
+            ->groupBy('sexo')
+            ->get();
+            $inicio =$i;
+            $fin =$i+10-1;
+            if($query->count()==0){
+                 \Log::info('vacio');
+                $query2->push(["Femenino"=>0,"0"=>0,"1"=>"[".$inicio.' , '.$fin."]"]);
+            }
+             if($query->count() == 2){ 
+             }
+            $s= 0;
+            $a=collect([]);
+            $b=collect([]);
+            $c=collect([]);
+            // \Log::info($inicio);
+            foreach ($query as $key => $detalle) {
+                if($detalle->sexo =='Femenino'){
+                    $a=collect(['Femenino'=> $detalle->numero]);
+                }
+                else if($detalle->sexo =='Masculino' ){
+                    $b=collect(['Masculino'=> $detalle->numero]);
+                    $c=collect(['Masculino'=> "[".$inicio.' , '.$fin."]"]);
+                    $b = $a->concat($b);
+                    $c = $b->concat($c);
 
+                    $query2->push($c); 
+                }
+     
+            }
 
-         
+        }
+              
+            $listnodefinidos=collect([]);
+             $query3=$query2->shift(); 
+             \Log::info($query3); 
+             
+             $listnodefinidos->push($query3->pull('Femenino')+$query3->pull('0'));
+
+             $personas_edad_nodefinidos_dataset = $listnodefinidos;
+             \Log::info($personas_edad_nodefinidos_dataset); 
+             $personas_edad_masculino_dataset = $query2->pluck('0')->all();
+             $personas_edad_femenino_dataset = $query2->pluck('Femenino')->all();
+             $personas_edad_labels = $query2->pluck('1')->all();
+
+            //  \Log::info($personas_edad_masculino_dataset);
+            //  \Log::info($personas_edad_femenino_dataset);   
+            //  \Log::info($personas_edad_labels);      
 
         /* return Inertia::render('Admin/Dashboard', [
             'inscritos_escuela_dataset' => $inscritos_escuela_dataset,
@@ -286,11 +343,20 @@ class ReporteController extends Controller
             /*'personas_categoria_dataset' => $personas_categoria_dataset,
             'personas_categoria_labels' => $personas_categoria_labels,*/
             'personas_categoria_edad_dataset' => $personas_categoria_edad_dataset,
-            'personas_categoria_edad_labels' => $personas_categoria_edad_labels
+            'personas_categoria_edad_labels' => $personas_categoria_edad_labels,
+
+            'personas_edad_masculino_dataset' => $personas_edad_masculino_dataset,
+            'personas_edad_femenino_dataset' => $personas_edad_femenino_dataset,
+            'personas_edad_labels' => $personas_edad_labels,
+            'personas_edad_nodefinidos_dataset' => $personas_edad_nodefinidos_dataset,
+
         ]);
     }
 
+    public function listarContadorPersona(){
 
+          
+}
 ///////CHEQUEA LA DEFINICION (esta consulta trae todos los expedientes atendidos por mi en estado 3 de la tabla atenciones)
     // Retorna todas las inscripciones de un proceso para repartir entre los operadores 
     public function getReporteViewAtendidos(Request $request)

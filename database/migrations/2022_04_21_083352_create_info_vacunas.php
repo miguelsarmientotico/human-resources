@@ -17,7 +17,7 @@ class CreateInfoVacunas extends Migration
             $table->tinyIncrements('id')->comment('Identificador de registro de vacunas');
             $table->unsignedTinyInteger('tipo_vacuna_id')->comment("Identificador de tipo de vacuna");
             $table->unsignedTinyInteger('persona_id')->comment('Identificador del persona');
-
+            $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Identificador de información de la vacunas');
 
             $table->date('fecha_vacuna')->nullable()->comment("Fecha de aplicacion de la vacuna");
             $table->char('numero_dosis', 3)->nullable()->comment("Numero de dosis de la vacuna");
@@ -29,6 +29,7 @@ class CreateInfoVacunas extends Migration
 
             $table->foreign('tipo_vacuna_id')->references('id')->on('tipo_vacunas')->onUpdate('cascade');
             $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
+            $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->onUpdate('cascade');     
 
         });
     }

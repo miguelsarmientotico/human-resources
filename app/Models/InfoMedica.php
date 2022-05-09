@@ -21,5 +21,11 @@ class InfoMedica extends Model
         'fecha_inicio_descanso',
         'fecha_fin_descanso',
         'horas_descanso',        
+        'documento_legajo_id',
     ];
+
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
+    }
 }
