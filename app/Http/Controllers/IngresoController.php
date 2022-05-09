@@ -163,7 +163,7 @@ class IngresoController extends Controller
   }
   
   public function ingresoinformacionrolshow(Ingreso $ingreso){
-    //dd($ingreso);
+    $tipo_ingresos = TipoIngreso::select('id', 'descripcion')->get();
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
     $informacion_role = InformacionRol::select('*' )
       ->where('id',$ingreso->informacion_rol_id)
@@ -178,18 +178,16 @@ class IngresoController extends Controller
       ->where('persona_id',$persona->id)
       ->first();
     $tipo_documento_legajos = TipoDocumentoLegajo::select('id', 'nombre')->get();
-    return Inertia::render('Escalafon/Ingresos/NuevoMostrarEspecifico', compact('tipo_periodos',  'ingreso','persona','documento_identidad', 'tipo_documento_legajos'));
+    return Inertia::render('Escalafon/Ingresos/NuevoMostrarEspecifico', compact('tipo_periodos','tipo_ingresos', 'ingreso','persona','documento_identidad', 'tipo_documento_legajos'));
   }
   public function ingresoinformacionrolupdate(Request $request, Ingreso $ingreso){
     $input = $request->validate([
-      'tipo_periodo_id' => 'required',
-      'fecha_inicio' => 'required',
-      'fecha_fin' => 'required',
     ]);
 
-    $ingreso->tipo_periodo_id = $request->tipo_periodo_id;
-    $ingreso->fecha_inicio = $request->fecha_inicio;
-    $ingreso->fecha_fin = $request->fecha_fin;
+    $ingreso->tipo_ingreso_id = $request->tipo_ingreso_id;
+    $ingreso->descripcion = $request->descripcion;
+    $ingreso->monto = $request->monto;
+    $ingreso->informacion_rol_id = $request->informacion_rol_id;
 
     if ($ingreso->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
