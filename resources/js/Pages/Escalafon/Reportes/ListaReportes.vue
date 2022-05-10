@@ -509,7 +509,7 @@
         <b-card-group deck>
     
 
-     <b-card border-variant="light" header="Reportes Rápidas" class="text-center">
+     <b-card border-variant="light" header="Reportes Rápidos" class="text-center">
         <b-row>
           <b-col lg="3" class="my-1">
           <b-tr v-if="modalidad.categoria == 1">

@@ -186,10 +186,6 @@ export default {
               path: route("escalafon.idiomas.index"),
             },
             {
-              name: "Tipo de Categorias",
-              path: route("escalafon.tipo_categorias.index"),
-            },
-            {
               name: "Tipo de Discapacidades",
               path: route("escalafon.tipo_discapacidades.index"),
             },
@@ -206,24 +202,16 @@ export default {
               path: route("escalafon.tipo_familias.index"),
             },
             {
-              name: "Tipo de Instituciones",
-              path: route("escalafon.tipo_instituciones.index"),
-            },
-            {
               name: "Tipo de Reconocimientos",
               path: route("escalafon.tipo_reconocimientos.index"),
             },
             {
-              name: "Leyes de Ingreso",
-              path: route("escalafon.ley_ingresos.index"),
-            },
-            {
-              name: "Tipos de Ingreso",
-              path: route("escalafon.tipo_ingresos.index"),
-            },
-            {
               name: "Tipo de Eventos Laborales",
               path: route("escalafon.tipo_eventos.index"),
+            },
+            {
+              name: "Tipo de Categorias",
+              path: route("escalafon.tipo_categorias.index"),
             },
             {
               name: "Tipos de Trabajador",
@@ -238,6 +226,14 @@ export default {
               path: route("escalafon.categoria_trabajadores.index"),
             },
             {
+              name: "Leyes de Ingreso",
+              path: route("escalafon.ley_ingresos.index"),
+            },
+            {
+              name: "Tipos de Ingreso",
+              path: route("escalafon.tipo_ingresos.index"),
+            },
+            {
               name: "Dependencias",
               path: route("escalafon.dependencias.index"),
             },
@@ -250,6 +246,10 @@ export default {
               path: route("escalafon.ubigeos.index"),
             },
             {
+              name: "Tipo de Instituciones",
+              path: route("escalafon.tipo_instituciones.index"),
+            },
+            {
               name: "Instituciones",
               path: route("escalafon.instituciones.index"),
             },
@@ -257,7 +257,7 @@ export default {
           icon: "uil-cog",
 
         },
-        {
+        /*{
           name: "infomacion complementaria",
           show: this.$permissions.can([{ name: 'Listar InformacionComplementaria' }]),
           children: [
@@ -292,7 +292,7 @@ export default {
           ],
           icon: "uil-home-alt",
 
-        },
+        },*/
        /* {
           name: "operador",
           show: this.$permissions.can([{ name: 'Listar Reportes' }]),
