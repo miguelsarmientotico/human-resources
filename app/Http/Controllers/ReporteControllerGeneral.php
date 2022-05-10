@@ -29,6 +29,10 @@ use App\Models\TipoInstitucion;
 use App\Models\Idioma;
 use App\Models\Dependencia;
 use App\Models\Ubicacion;
+use App\Models\TipoTrabajador;
+use App\Models\CondicionTrabajador;
+use App\Models\CategoriaTrabajador;
+
 
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
@@ -53,6 +57,9 @@ class ReporteControllerGeneral extends Controller
 
         $tipo_dependencia = Dependencia::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
         $tipo_ubicacion_dependencia = Ubicacion::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
+        $tipo_trabajadores = TipoTrabajador::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
+        $condicion_trabajadores = CondicionTrabajador::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
+        $categoria_trabajador = CategoriaTrabajador::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
 
 
         \Log::info($grados);
@@ -64,6 +71,9 @@ class ReporteControllerGeneral extends Controller
             'idiomas' => $tipo_idioma,
             'dependencias' => $tipo_dependencia,
             'ubicacion_dependencia' => $tipo_ubicacion_dependencia,
+            'tipo_trabajadores' => $tipo_trabajadores,
+            'condicion_trabajadores' => $condicion_trabajadores,
+            'categoria_trabajador' => $categoria_trabajador,
         ]);
        
     }
@@ -434,6 +444,13 @@ public function listarVacunaPersona(Request $request){
         ->join('rol_informacion_documento_legajos', 'personas.id', '=', 'rol_informacion_documento_legajos.persona_id')
         ->join('ubicaciones', 'rol_informacion_documento_legajos.ubicacion_id', '=', 'ubicaciones.id')
         ->join('dependencias', 'dependencias.id', '=', 'rol_informacion_documento_legajos.dependencia_id')
+        ->join('informacion_roles', 'rol_informacion_documento_legajos.id', '=', 'informacion_roles.rol_informacion_documento_legajo_id')
+        ->join('tipo_trabajadores', 'rol_informacion_documento_legajos.tipo_trabajador_id', '=', 
+        'tipo_trabajadores.id')
+        ->join('condicion_trabajadores','rol_informacion_documento_legajos.condicion_trabajador_id', '=', 
+        'condicion_trabajadores.id')
+        ->join('categoria_trabajadores','rol_informacion_documento_legajos.categoria_trabajador_id', '=', 
+        'categoria_trabajadores.id')
         ->when($request->signo != 'NA', function ($q) use ($request) {
             return $q->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo ,$request->valor);
         })
@@ -443,11 +460,23 @@ public function listarVacunaPersona(Request $request){
         ->when($request->tipo_dependencia_ubicacion != 'NA', function ($q) use ($request) {
             return $q->where(\DB::raw("ubicaciones.descripcion"),'=' ,$request->tipo_dependencia_ubicacion);
         })
+        ->when($request->tipo_trabajador != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("tipo_trabajadores.nombre"),'=' ,$request->tipo_trabajador);
+        })
+        ->when($request->condicion_trabajador != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("condicion_trabajadores.nombre"),'=' ,$request->condicion_trabajador);
+        })
+        ->when($request->categoria_trabajador != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("categoria_trabajadores.nombre"),'=' ,$request->categoria_trabajador);
+        })
         // ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo ,$request->valor)
         // ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), "<=" ,)
         ->groupBy('sexo')
         ->groupBy('ubicaciones.descripcion')
         ->groupBy('dependencias.nombre')
+        // ->groupBy('tipo_trabajadores.nombre')
+        // ->groupBy('condicion_trabajadores.nombre')
+        // ->groupBy('categoria_trabajadores.nombre')
         ->groupBy('dependencias.acronimo')
         ->get();
 
@@ -462,7 +491,7 @@ public function listarVacunaPersona(Request $request){
         });
        
         //  \Log::info($counted->all());
-         $contador = Arr::get($counted, 'DPTO ACAD. CIRUGIA');
+        //  $contador = Arr::get($counted, 'DPTO ACAD. CIRUGIA');
         $i=-1;
         foreach ($query as $key => $detalle) {
             $contador = Arr::get($counted, $detalle->nombre);
@@ -482,7 +511,31 @@ public function listarVacunaPersona(Request $request){
                     $i=-1;
                 }
                 
+            }else{
+                if($detalle->sexo=='Masculino'){
+                    $query2->push($detalle);
+                      $x = (object) array( 'sexo'=>'Femenino',
+                                           'descripcion'=>$detalle->descripcion, 
+                                           'nombre'=>$detalle->nombre, 
+                                           'acronimo'=>$detalle->acronimo,
+                                           'numero'=>0,
+                                           'total'=>$detalle->total);
+                    $query2->push($x);
+                }
+                if($detalle->sexo=='Femenino'){
+                    
+                  $x = (object) array( 'sexo'=>'Masculino',
+                                         'descripcion'=>$detalle->descripcion, 
+                                         'nombre'=>$detalle->nombre, 
+                                         'acronimo'=>$detalle->acronimo,
+                                         'numero'=>0,
+                                         'total'=>$detalle->total);
+                  $query2->push($x);
+                  $query2->push($detalle);
+                }
             }
+
+            
         }
         
         // \Log::info($counted);
@@ -503,6 +556,7 @@ public function listarVacunaPersona(Request $request){
         ->join('rol_informacion_documento_legajos', 'personas.id', '=', 'rol_informacion_documento_legajos.persona_id')
         ->join('ubicaciones', 'rol_informacion_documento_legajos.ubicacion_id', '=', 'ubicaciones.id')
         ->join('dependencias', 'dependencias.id', '=', 'rol_informacion_documento_legajos.dependencia_id')
+        ->join('informacion_roles', 'rol_informacion_documento_legajos.id', '=', 'informacion_roles.rol_informacion_documento_legajo_id')
         ->when($request->signo != 'NA', function ($q) use ($request) {
             return $q->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo ,$request->valor);
         })

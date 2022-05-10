@@ -437,6 +437,75 @@
                   />
               </b-form-group>
             </b-col>
+            <b-col lg="6" class="my-1" v-if="modalidad.categoria == 7">
+             <b-form-group  
+              label="Tipo Trabajador"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"     
+                >
+                  <v-select
+                    size="lg"
+                    v-model="filterContadorPersonaDependencia.tipo_trabajador"
+                    :options="tipo_trabajadores"
+                    class="input"
+                    style="border-radius:8px;"
+                    label="text"
+                    value="value"
+                    placeholder="Búsqueda por tipo de institución"
+      
+                    trim
+                  />
+              </b-form-group>
+            </b-col>
+            <b-col lg="6" class="my-1" v-if="modalidad.categoria == 7">
+             <b-form-group  
+              label="Condicion del Trabajador"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"     
+                >
+                  <v-select
+                    size="lg"
+                    v-model="filterContadorPersonaDependencia.condicion_trabajador"
+                    :options="condicion_trabajadores"
+                    class="input"
+                    style="border-radius:8px;"
+                    label="text"
+                    value="value"
+                    placeholder="Búsqueda por tipo de institución"
+      
+                    trim
+                  />
+              </b-form-group>
+            </b-col>
+                   <b-col lg="6" class="my-1" v-if="modalidad.categoria == 7">
+             <b-form-group  
+              label="Categoria del Trabajador"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"     
+                >
+                  <v-select
+                    size="lg"
+                    v-model="filterContadorPersonaDependencia.categoria_trabajador"
+                    :options="categoria_trabajador"
+                    class="input"
+                    style="border-radius:8px;"
+                    label="text"
+                    value="value"
+                    placeholder="Búsqueda por tipo de institución"
+      
+                    trim
+                  />
+              </b-form-group>
+            </b-col>
     </b-row>
     <b-row>
       <b-col lg="6" class="my-1">
@@ -843,7 +912,8 @@ import BarChart from "@/Components/Graficos/BarChart.js";
 import HorizontalBar from "@/Components/Graficos/HorizontalBar.js";
 export default {
   name: "operador.reportes.generales",
-  props: ["grados", "institucion","tipo_instituciones","idiomas","dependencias","ubicacion_dependencia"],
+  props: ["grados", "institucion","tipo_instituciones","idiomas","dependencias","ubicacion_dependencia","ubicacion_dependencia",
+  "tipo_trabajadores","condicion_trabajadores","categoria_trabajador"],
   components: {
     AdminLayout,
     downloadExcel: JsonExcel,
@@ -1085,6 +1155,10 @@ export default {
       filterContadorPersonaDependencia:{
         dependencia:{value:'NA',text:'NA'},
         ubicacion:{value:'NA',text:'NA'},
+        tipo_trabajador:{value:'NA',text:'NA'},
+        condicion_trabajador:{value:'NA',text:'NA'},
+        categoria_trabajador:{value:'NA',text:'NA'},
+
       },
 
       personaContent:{
@@ -1152,6 +1226,9 @@ export default {
     this.idiomas.unshift({value:'NA',text:'NA'});
     this.dependencias.unshift({value:'NA',text:'NA'});
     this.ubicacion_dependencia.unshift({value:'NA',text:'NA'});
+    this.tipo_trabajadores.unshift({value:'NA',text:'NA'});
+    this.condicion_trabajadores.unshift({value:'NA',text:'NA'});
+    this.categoria_trabajador.unshift({value:'NA',text:'NA'});
     this.filterVacuna.fecha_vacuna = 'NA';
     // this.filterContadorPersonaDependencia.dependencia.value = 'NA';
     // this.filterContadorPersonaDependencia.ubicacion.value='NA';
@@ -1352,7 +1429,13 @@ export default {
               "&tipo_dependencia="+
               this.filterContadorPersonaDependencia.dependencia.value+
               "&tipo_dependencia_ubicacion="+
-              this.filterContadorPersonaDependencia.ubicacion.value
+              this.filterContadorPersonaDependencia.ubicacion.value+
+              "&tipo_trabajador="+
+              this.filterContadorPersonaDependencia.tipo_trabajador.value+
+              "&condicion_trabajador="+
+              this.filterContadorPersonaDependencia.condicion_trabajador.value+
+              "&categoria_trabajador="+
+              this.filterContadorPersonaDependencia.categoria_trabajador.value
               const response = await axios.get(
               `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-contador-dependencia-persona${params}`
             )
@@ -1371,7 +1454,7 @@ export default {
                       this.personas_contador_dataset2.push(element.numero);
                     } 
                     if(this.$m ==this.$f1){
-                      this.personas_contador_labels.push(element.acronimo);
+                      this.personas_contador_labels.push(element.nombre);
                     }
               });
              this.initredBarChart(this.personas_contador_dataset ,this.personas_contador_dataset2);
@@ -1555,7 +1638,7 @@ export default {
         this.items = [];
         this.personas_contador_dataset.length=0;
         this.personas_contador_dataset2.length=0;
-        this.personas_contador_labels.length=0;
+        this.personas_contador_labels.legend=0;
         // console.log(this.redBarChart.chartData);
         // console.log("ii",event);
      
