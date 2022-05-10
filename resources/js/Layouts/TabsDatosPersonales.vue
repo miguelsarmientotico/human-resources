@@ -434,7 +434,7 @@ export default {
       numeroForm: [
         {
           id: null,
-          persona_id: this.persona_id,
+          persona_id: this.personal.id,
           numero: null,
           descripcion: null,
           estado: null,
@@ -489,14 +489,14 @@ export default {
         estado_civil: this.personal.estado_civil,
         grupo_sanguineo: this.personal.grupo_sanguineo.trim(),
       };
-      console.log("numeros", this.info_numeros);
+      console.log("numeros", this.personal);
       if(this.info_numeros.length >= 1){
         for(let i=0; i<this.info_numeros.length; i++){
           if(i == 0){
             this.numeroForm[0] = {
               id: this.info_numeros[i].id,  
               numero: this.info_numeros[i].numero,  
-              persona_id: this.info_numeros[i].persona_id,  
+              persona_id: this.personal.id,  
               descripcion: this.info_numeros[i].descripcion,  
               estado: this.info_numeros[i].estado,  
             };
@@ -505,7 +505,7 @@ export default {
             this.numeroForm.push({
               id: this.info_numeros[i].id,  
               numero: this.info_numeros[i].numero,  
-              persona_id: this.info_numeros[i].persona_id,  
+              persona_id: this.personal.id,  
               descripcion: this.info_numeros[i].descripcion,  
               estado: this.info_numeros[i].estado,  
             });
@@ -577,7 +577,7 @@ export default {
     add() {
       this.numeroForm.push({
         id: null,
-        persona_id: this.persona_id,
+        persona_id: this.personal.id,
         numero: null,
         descripcion: null,
         estado: null,
@@ -719,7 +719,7 @@ export default {
         .then((response) => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
-          location.reload();
+          // location.reload();
         })
         .catch((error) => {
           this.$forceUpdate();

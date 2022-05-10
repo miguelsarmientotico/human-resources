@@ -653,6 +653,7 @@ class PersonalController extends Controller
                     $registro_numero->update();
                 }
                 if($data->id == null){
+                    // dd($data);
                     $registro_numero = new InfoNumeros;
                     $registro_numero->persona_id = $data->persona_id;
                     $registro_numero->numero = $data->numero;
