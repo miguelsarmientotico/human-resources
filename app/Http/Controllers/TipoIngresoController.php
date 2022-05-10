@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\TipoIngreso;
+use App\Models\LeyIngreso;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -38,7 +39,8 @@ class TipoIngresoController extends Controller
   public function create()
   {
     $tipo_ingreso = null;
-    return Inertia::render('Escalafon/TipoIngresos/NuevoMostrar', compact('tipo_ingreso'));
+    $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
+    return Inertia::render('Escalafon/TipoIngresos/NuevoMostrar', compact('tipo_ingreso', 'ley_ingresos'));
   }
 
   public function store(Request $request)
@@ -47,12 +49,14 @@ class TipoIngresoController extends Controller
       'descripcion' => 'required',
       'monto' => 'required',
       'variable' => 'required',
+      'ley_ingreso_id' => 'required',
     ]);
 
     $tipo_ingreso = new TipoIngreso;
     $tipo_ingreso->descripcion = $request->descripcion;
     $tipo_ingreso->variable = $request->variable;
     $tipo_ingreso->monto = $request->monto;
+    $tipo_ingreso->ley_ingreso_id = $request->ley_ingreso_id;
 
     if ($tipo_ingreso->save()) {
       $result = ['successMessage' => 'Tipo de Categoria creado con éxito'];

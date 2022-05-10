@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_ingresos.index')">Lista de Tipos de Periodo</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_ingresos.index')">Lista de Tipos de Ingreso</inertia-link>
           </li>
         </ol>
       </div>
@@ -168,6 +168,12 @@ export default {
         {
           key: "monto",
           label: "Monto",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "ley_ingreso_id",
+          label: "Ley de Ingreso",
           class: "text-center",
           sortable: true,
         },

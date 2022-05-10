@@ -7,7 +7,7 @@
             <inertia-link :href="route('escalafon.ley_ingresos.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.ley_ingresos.index')">Lista de Leyes de Ingreso</inertia-link>
+            <inertia-link :href="route('escalafon.ley_ingresos.index')">Lista de Leyes de Ingresos</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Ley Ingreso</li>
         </ol>
