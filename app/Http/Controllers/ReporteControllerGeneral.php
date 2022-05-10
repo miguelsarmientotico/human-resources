@@ -28,6 +28,8 @@ use App\Models\Institucion;
 use App\Models\TipoInstitucion;
 use App\Models\Idioma;
 use App\Models\Dependencia;
+use App\Models\Ubicacion;
+
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class ReporteControllerGeneral extends Controller
@@ -50,6 +52,7 @@ class ReporteControllerGeneral extends Controller
         $tipo_idioma = Idioma::select('descripcion as value', 'descripcion as text')->orderBy('descripcion','ASC')->get();
 
         $tipo_dependencia = Dependencia::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
+        $tipo_ubicacion_dependencia = Ubicacion::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
 
 
         \Log::info($grados);
@@ -60,6 +63,7 @@ class ReporteControllerGeneral extends Controller
             'tipo_instituciones' => $tipo_institucion,
             'idiomas' => $tipo_idioma,
             'dependencias' => $tipo_dependencia,
+            'ubicacion_dependencia' => $tipo_ubicacion_dependencia,
         ]);
        
     }
@@ -424,10 +428,11 @@ public function listarVacunaPersona(Request $request){
     public function listarContadorDependenciaPersona(Request $request){
 
 
-        
+        $query2=collect([]);
         $query=\DB::table('personas')
-        ->select("sexo","dependencias.nombre","dependencias.acronimo",\DB::raw("count((date(now())-fecha_nacimiento)/365) as numero"),\DB::raw("SUM(COUNT(date_part('year',age( fecha_nacimiento )))) OVER (ORDER BY dependencias.nombre ASC) AS total"))
+        ->select("sexo","ubicaciones.descripcion","dependencias.nombre","dependencias.acronimo",\DB::raw("count((date(now())-fecha_nacimiento)/365) as numero"),\DB::raw("SUM(COUNT(date_part('year',age( fecha_nacimiento )))) OVER (ORDER BY dependencias.nombre ASC) AS total"))
         ->join('rol_informacion_documento_legajos', 'personas.id', '=', 'rol_informacion_documento_legajos.persona_id')
+        ->join('ubicaciones', 'rol_informacion_documento_legajos.ubicacion_id', '=', 'ubicaciones.id')
         ->join('dependencias', 'dependencias.id', '=', 'rol_informacion_documento_legajos.dependencia_id')
         ->when($request->signo != 'NA', function ($q) use ($request) {
             return $q->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo ,$request->valor);
@@ -435,23 +440,88 @@ public function listarVacunaPersona(Request $request){
         ->when($request->tipo_dependencia != 'NA', function ($q) use ($request) {
             return $q->where(\DB::raw("dependencias.nombre"),'=' ,$request->tipo_dependencia);
         })
+        ->when($request->tipo_dependencia_ubicacion != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("ubicaciones.descripcion"),'=' ,$request->tipo_dependencia_ubicacion);
+        })
         // ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo ,$request->valor)
         // ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), "<=" ,)
         ->groupBy('sexo')
+        ->groupBy('ubicaciones.descripcion')
         ->groupBy('dependencias.nombre')
         ->groupBy('dependencias.acronimo')
         ->get();
-        \Log::info($query);
-       
 
-        if ($query){
-            return $query;
+
+      
+        
+
+
+       \Log::info($query);
+        $counted = $query->countBy(function ($detalle) {
+            return $detalle->nombre;
+        });
+       
+        //  \Log::info($counted->all());
+         $contador = Arr::get($counted, 'DPTO ACAD. CIRUGIA');
+        $i=-1;
+        foreach ($query as $key => $detalle) {
+            $contador = Arr::get($counted, $detalle->nombre);
+            if($contador==2){
+                $i++;
+                if($i==0){
+                    $query2->push($detalle);
+                }
+                if($i==1){
+                    // $x = (object) array('sexo'=>$detalle->sexo,
+                    //                     'nombre'=>'', 
+                    //                     'acronimo'=>$detalle->acronimo,
+                    //                     'numero'=>$detalle->numero,
+                    //                     'total'=>$detalle->total);
+                    $query2->push($detalle);
+                    // $query2=$query2->merge([$detalle->nombre => '']);
+                    $i=-1;
+                }
+                
+            }
+        }
+        
+        // \Log::info($counted);
+     
+        if ($query2){
+            return $query2;
         }
         else{
             return [];
         }
     }
+    
 
+    public function listarDependenciaPersonas(Request $request)
+    {
+        $query4=\DB::table('personas')
+        ->select("personas.nombres","personas.apellido_paterno","personas.apellido_materno","sexo","ubicaciones.descripcion","dependencias.nombre","dependencias.acronimo","dependencias.acronimo",\DB::raw("(date(now())-fecha_nacimiento)/365 as edad"))
+        ->join('rol_informacion_documento_legajos', 'personas.id', '=', 'rol_informacion_documento_legajos.persona_id')
+        ->join('ubicaciones', 'rol_informacion_documento_legajos.ubicacion_id', '=', 'ubicaciones.id')
+        ->join('dependencias', 'dependencias.id', '=', 'rol_informacion_documento_legajos.dependencia_id')
+        ->when($request->signo != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), $request->signo ,$request->valor);
+        })
+        ->when($request->tipo_dependencia != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("dependencias.nombre"),'=' ,$request->tipo_dependencia);
+        })
+        ->when($request->tipo_dependencia_ubicacion != 'NA', function ($q) use ($request) {
+            return $q->where(\DB::raw("ubicaciones.descripcion"),'=' ,$request->tipo_dependencia_ubicacion);
+        })
+        ->where('personas.sexo', '=', $request->sexo)
+        ->get();
+        if ($query4){
+            return $query4;
+        }
+        else{
+            return [];
+        }
+       
+    }
     public function getReporteConveniosCoordinadores()
     {
        

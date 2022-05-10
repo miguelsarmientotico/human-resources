@@ -393,7 +393,7 @@
           </b-col>
             <b-col lg="6" class="my-1" v-if="modalidad.categoria == 7">
              <b-form-group  
-              label="Idioma"
+              label="Dependencias"
               label-for="initial-sort-select"
               label-cols-sm="3"
               label-align-sm="right"
@@ -404,6 +404,29 @@
                     size="lg"
                     v-model="filterContadorPersonaDependencia.dependencia"
                     :options="dependencias"
+                    class="input"
+                    style="border-radius:8px;"
+                    label="text"
+                    value="value"
+                    placeholder="Búsqueda por tipo de institución"
+      
+                    trim
+                  />
+              </b-form-group>
+            </b-col>
+            <b-col lg="6" class="my-1" v-if="modalidad.categoria == 7">
+             <b-form-group  
+              label="Ubicación"
+              label-for="initial-sort-select"
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              class="mb-0"     
+                >
+                  <v-select
+                    size="lg"
+                    v-model="filterContadorPersonaDependencia.ubicacion"
+                    :options="ubicacion_dependencia"
                     class="input"
                     style="border-radius:8px;"
                     label="text"
@@ -544,7 +567,7 @@
     </b-row>
     <b-container fluid>
       <b-row>
-        <b-col>
+     <b-col  v-bind:class="[modalidad.categoria == 7 ? 'cols=5' : '', errorClass]">
            <b-card header-classes="bg-transparent">
       <p>Cantidad de registros : {{this.totalRows}} </p>
       <b-table
@@ -571,19 +594,23 @@
         </template> -->
 
         <template #cell(actions)="row">
-          <b-button size="sm" @click="info(row.item, row.index, $event.target)" class="mr-1">
+          <b-button size="sm" v-if="modalidad.categoria != 7" @click="info(row.item, row.index, $event.target)" class="mr-1">
             Info modal
           </b-button>
-          <b-button size="sm" @click="row.toggleDetails">
+          <b-button v-if="modalidad.categoria == 7" size="sm" @click="info2(row.item, row.index, $event.target)" class="mr-1">
+            Info modal
+          </b-button>
+          <b-button size="sm" v-if="modalidad.categoria != 7" @click="row.toggleDetails">
             {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
           </b-button>
         </template>
 
         <template #row-details="row">
           <b-card>
-            <ul>
+            <ul >
               <li v-for="(value, key) in row.item" :key="key">{{ key }}: {{ value }}</li>
             </ul>
+           
           </b-card>
         </template>
       </b-table>
@@ -599,12 +626,35 @@
         </b-col>
       <!-- Info modal -->
       <b-modal :id="infoModal.id" :title="infoModal.title" ok-only @hide="resetInfoModal">
-        <pre>{{ infoModal.content }}</pre>
-        <pre> prueba</pre>
+        <!-- <pre>{{ infoModal.content}}</pre> -->
+        <div v-if="modalidad.categoria == 7"> 
+
+          <table class="default">
+            <tr>
+              <th>N°</th>
+              <th>Nombre y Apellidos</th>
+              <th> Edad</th>
+            </tr>
+             <tr v-for="(value, key) in infoModal.content" :key="key">
+               <td>{{key +1}}.-</td>
+              <td>{{value.nombre}}</td>
+              <td>{{value.edad}}</td>
+            </tr>
+          </table>
+          <!-- <li v-for="(value, key) in infoModal.content" :key="key">
+            
+            {{ key+1 }}: {{ value }}</li> -->
+        </div>
+         <li v-if="modalidad.categoria != 7">{{infoModal.content}}</li>
       </b-modal>
            </b-card>
+       <!-- <div v-if="modalidad.categoria == 7">
+    
+      </div> -->
+
+
       </b-col>
-        <b-col  v-if="modalidad.categoria == 6  || modalidad.categoria == 7"  >
+        <b-col  v-if="modalidad.categoria == 6" >
         
           <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
@@ -621,6 +671,27 @@
             </BarChart>
           </b-card>
        
+     
+        </b-col>
+        <b-col cols="7" v-if="modalidad.categoria == 7" >
+        
+               <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Personas por Sexo
+                </h6>
+              </b-col>
+            </b-row>
+            <HorizontalBar
+              :height="800"
+              ref="barChart"
+              :chart-data="redBarChart.chartData"
+            >
+            </HorizontalBar>
+          </b-card>
+       
+     
         </b-col>
         </b-row>
      </b-container>
@@ -769,26 +840,35 @@ import * as chartConfigs from "@/Components/Graficos/config";
 import AdminLayout from "@/Layouts/AdminLayout";
 import JsonExcel from "vue-json-excel";
 import BarChart from "@/Components/Graficos/BarChart.js";
-
+import HorizontalBar from "@/Components/Graficos/HorizontalBar.js";
 export default {
   name: "operador.reportes.generales",
-  props: ["grados", "institucion","tipo_instituciones","idiomas","dependencias"],
+  props: ["grados", "institucion","tipo_instituciones","idiomas","dependencias","ubicacion_dependencia"],
   components: {
     AdminLayout,
     downloadExcel: JsonExcel,
     BarChart,
+    HorizontalBar
   },
   data() {
     return {
       txtbool:true,
+      errorClass:false,
       txt_cantidad_personas:'MASCULINAS',
+
       options: [
           { text: 'First radio', value: 'first' },
           { text: 'Second radio', value: 'second' },
           { text: 'Third radio', value: 'third' }
         ],
       listPersonas: [],
+      lista_personas:[],
+      persona:"",
       items: [],
+          fields0: [
+
+        ],
+      items2: [],
           fields0: [
 
         ],
@@ -800,7 +880,18 @@ export default {
               label: "Cantidad",
               data: [],
             },
+            
           ],
+        },
+        options:  {
+          plugins: {
+              legend: {
+                  display: true,
+                  labels: {
+                      color: 'rgb(255, 99, 132)'
+                  }
+              }
+          }
         },
         extraOptions: chartConfigs.lineChartOptionsBlue,
       },
@@ -864,8 +955,11 @@ export default {
         ],
           fieldsContadorDependenciaPersona: [
           { key: 'nombre', label: 'Nombre'},
+          { key: 'acronimo', label: 'Acronimo'},
+          { key: 'descripcion', label: 'Ubicación'},
           { key: 'sexo', label: 'Sexo'},
           { key: 'numero', label: 'Número'},
+          { key: 'actions', label: 'Actions' }
         ],
 
         fieldsTotal :[],
@@ -884,6 +978,7 @@ export default {
           content: ''
         },
       personas_contador_labels:[],
+      personas_contador_labels2:[],
       personas_contador_dataset:[],
       personas_contador_dataset2:[],
 
@@ -989,9 +1084,12 @@ export default {
       },
       filterContadorPersonaDependencia:{
         dependencia:{value:'NA',text:'NA'},
+        ubicacion:{value:'NA',text:'NA'},
       },
 
+      personaContent:{
 
+      },
       list_numerodosis: [
         { value: 'NA', text: "NA" },
         { value: '1', text: "1" },
@@ -1048,13 +1146,15 @@ export default {
   created() {
     this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna,this.fieldsContadorPersona,this.fieldsContadorDependenciaPersona],
     this.items = [];
-    this.grados.unshift({value:'NA',text:'NA'})
-    this.institucion.unshift({value:'NA',text:'NA'})
-    this.tipo_instituciones.unshift({value:'NA',text:'NA'})
-    this.idiomas.unshift({value:'NA',text:'NA'})
-    this.dependencias.unshift({value:'NA',text:'NA'})
+    this.grados.unshift({value:'NA',text:'NA'});
+    this.institucion.unshift({value:'NA',text:'NA'});
+    this.tipo_instituciones.unshift({value:'NA',text:'NA'});
+    this.idiomas.unshift({value:'NA',text:'NA'});
+    this.dependencias.unshift({value:'NA',text:'NA'});
+    this.ubicacion_dependencia.unshift({value:'NA',text:'NA'});
     this.filterVacuna.fecha_vacuna = 'NA';
-    this.filterContadorPersonaDependencia.dependencia.value = 'NA'
+    // this.filterContadorPersonaDependencia.dependencia.value = 'NA';
+    // this.filterContadorPersonaDependencia.ubicacion.value='NA';
     // this.tipo_instituciones.unshift({value:'NA',text:'NA'})
     // if(this.filterGrados.institucion.value='undefined')this.filterGrados.institucion.value='NA'
     // this.filterGrados.tipo_institucion.value ='NA'
@@ -1250,7 +1350,9 @@ export default {
               "&valor="+
               this.filter2.valor+
               "&tipo_dependencia="+
-              this.filterContadorPersonaDependencia.dependencia.value
+              this.filterContadorPersonaDependencia.dependencia.value+
+              "&tipo_dependencia_ubicacion="+
+              this.filterContadorPersonaDependencia.ubicacion.value
               const response = await axios.get(
               `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-contador-dependencia-persona${params}`
             )
@@ -1259,22 +1361,8 @@ export default {
               this.personas_contador_dataset=[];
               this.personas_contador_dataset2=[];
               this.personas_contador_labels=[];
-           
               this.items.forEach(element => {
-
-
-                    // if(element.nombre=="OFICINA UNIVERSITARIA DE INFORMÁTICA Y SISTEMAS"){
-                    //   this.personas_contador_labels.push(element.sexo+"-"+"OUIS");
-                    // }else if (element.nombre=="SUB OFICINA DE DESARROLLO DE SOFTWARE"){
-                    //    this.personas_contador_labels.push(element.sexo+"-"+"SODS");
-                    // }
-                    // this.personas_contador_labels.push(element.sexo+"-"+"SODS");
-                    // if(element.nombre ){
-
-                    // }
-                    // this.personas_contador_dataset.push(element.numero);
-                    // this.personas_contador_labels.push(element.nombre);
-
+                   
                     if(element.sexo =='Masculino'){
                       this.$m=element.nombre;
                       this.personas_contador_dataset.push(element.numero);
@@ -1304,8 +1392,41 @@ export default {
       }
     },
      info(item, index, button) {
+        
         this.infoModal.title = `Row index: ${index}`
         this.infoModal.content = JSON.stringify(item, null, 2)
+        this.$root.$emit('bv::show::modal', this.infoModal.id, button)
+      },
+     async info2(item, index, button) {
+          console.log(item);
+          this.items2.length=0;
+          let params =
+              "?signo="+
+              this.filter2.signo+
+              "&valor="+
+              this.filter2.valor+
+              "&tipo_dependencia="+
+              item.nombre+
+              "&tipo_dependencia_ubicacion="+
+              item.descripcion+
+              "&sexo="+
+              item.sexo
+              const response = await axios.get(
+              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-dependencia-personas${params}`
+            )
+            this.items2 = response.data;
+            this.lista_personas=[];
+            this.items2.forEach(element => {
+            this.persona={"nombre":element.nombres + " " +element.apellido_paterno + " " + element.apellido_materno,
+                          "edad" :element.edad
+            }
+             
+             this.lista_personas.push(this.persona);
+            })
+
+        // console.log(this.items);
+        this.infoModal.title = `Row index: ${index}`
+        this.infoModal.content = this.lista_personas
         this.$root.$emit('bv::show::modal', this.infoModal.id, button)
       },
       resetInfoModal() {
@@ -1432,7 +1553,11 @@ export default {
     onChange:function(event){
         this.totalRows = 0;
         this.items = [];
-        console.log("ii",event);
+        this.personas_contador_dataset.length=0;
+        this.personas_contador_dataset2.length=0;
+        this.personas_contador_labels.length=0;
+        // console.log(this.redBarChart.chartData);
+        // console.log("ii",event);
      
     },
   
