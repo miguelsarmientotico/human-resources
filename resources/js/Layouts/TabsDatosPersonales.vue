@@ -434,7 +434,6 @@ export default {
       numeroForm: [
         {
           id: null,
-          persona_id: this.personal.id,
           numero: null,
           descripcion: null,
           estado: null,
@@ -577,7 +576,6 @@ export default {
     add() {
       this.numeroForm.push({
         id: null,
-        persona_id: this.personal.id,
         numero: null,
         descripcion: null,
         estado: null,
