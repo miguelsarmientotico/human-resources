@@ -373,7 +373,14 @@
                 </b-col>
               </b-row>
             </div> 
-            <b-button :disabled="accion == 'Mostrar'" size="sm" variant="success" @click="add" class="text-center">(+) Añadir Número</b-button>
+            <b-button 
+              :disabled="accion == 'Mostrar'" 
+              size="sm" 
+              variant="success" 
+              @click="add" 
+              class="text-center"
+              >(+) Añadir Número
+              </b-button>
             <b-row class="text-center">
               <b-col>
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -424,9 +431,15 @@ export default {
         estado_civil: null,
         grupo_sanguineo: null,
       },
-      telefonoForm:{
-        estado:null,
-      },
+      numeroForm: [
+        {
+          id: null,
+          persona_id: this.persona_id,
+          numero: null,
+          descripcion: null,
+          estado: null,
+        },
+      ],
       optionPais: [],
       optionEstadoCivil: [
           { value: 'Soltero', text: 'SOLTERO' },
@@ -455,13 +468,6 @@ export default {
           { value: 'N', text: 'N/D'}
       ],
       state_registro: false,
-      numeroForm: [{
-        id:null,
-        persona_id: null,
-        numero:null,
-        descripcion:null,
-        estado:null,
-      }],
     };
   },
   created() {
@@ -484,10 +490,10 @@ export default {
         grupo_sanguineo: this.personal.grupo_sanguineo.trim(),
       };
       console.log("numeros", this.info_numeros);
-      if(this.info_numeros.length>=1){
+      if(this.info_numeros.length >= 1){
         for(let i=0; i<this.info_numeros.length; i++){
           if(i == 0){
-            this.numeroForm[0]={
+            this.numeroForm[0] = {
               id: this.info_numeros[i].id,  
               numero: this.info_numeros[i].numero,  
               persona_id: this.info_numeros[i].persona_id,  
@@ -568,18 +574,20 @@ export default {
     },
   },
   methods: {
-    add(){
+    add() {
       this.numeroForm.push({
-        id:null,
-        persona_id: this.personal.id,
-        numero:null,
-        descripcion:null,
-        estado:null,
-      })
+        id: null,
+        persona_id: this.persona_id,
+        numero: null,
+        descripcion: null,
+        estado: null,
+      });
     },
+
     remove(index){
       this.numeroForm.splice(index, 1)
     },
+
     validar(){
       this.state_registro = true;
 
