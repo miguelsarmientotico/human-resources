@@ -193,11 +193,13 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/ingresos/{ingreso}/restaurar', [IngresoController::class, 'restore'])->name('ingresos.restore');
   Route::resource('ingresos', IngresoController::class);
 
+  Route::get('/ingresoinformacionrol/{informacion_role}', [IngresoController::class, 'ingresoinformacionrolcreate'])->name('ingresoinformacionrol');
+
   Route::get('/ingresoinformacionrolcreate/{informacion_role}', [IngresoController::class, 'ingresoinformacionrolcreate'])->name('ingresoinformacionrolcreate');
 
   Route::get('/ingresoinformacionrolshow/{ingreso}', [IngresoController::class, 'ingresoinformacionrolshow'])->name('ingresoinformacionrolshow');
 
-  Route::put('/ingresoinformacionrolupdate/{ingreso}', [IngresoController::class, 'ingresoinformacionrolupdate'])->name('ingresoinformacionrolupdate');
+  Route::put('/ingresoinformacionrolupdate/{informacion_role}', [IngresoController::class, 'ingresoinformacionrolupdate'])->name('ingresoinformacionrolupdate');
 
   Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
   Route::resource('reconocimientos', ReconocimientoController::class);

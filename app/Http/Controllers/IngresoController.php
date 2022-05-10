@@ -141,9 +141,11 @@ class IngresoController extends Controller
 
   public function ingresoinformacionrol(InformacionRol $informacion_role){
 
-    $ingresos = Ingreso::select('*')->where('informacion_rol_id', $informacion_role->id)
-      ->orderBy('id', 'ASC')->get();
-    return Inertia::render('Escalafon/Ingresos/ListarEspecifico', compact('informacion_role', 'ingresos'));
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
+      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow',compact('rol_informacion_documento_legajo'))->with($result);
   }
   
   public function ingresoinformacionrolcreate(InformacionRol $informacion_role){
@@ -163,11 +165,13 @@ class IngresoController extends Controller
   }
   
   public function ingresoinformacionrolshow(Ingreso $ingreso){
+    //dd($ingreso);
     $tipo_ingresos = TipoIngreso::select('id', 'descripcion')->get();
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
     $informacion_role = InformacionRol::select('*' )
       ->where('id',$ingreso->informacion_rol_id)
       ->first();
+    //dd($informacion_role);
     $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
       ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
       ->first();
