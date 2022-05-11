@@ -18,7 +18,7 @@ class CondicionTrabajadorController extends Controller
       return Inertia::render('Escalafon/CondicionTrabajadores/Listar', compact('tipo_trabajadores'));
     }
 
-    $query = CondicionTrabajador::where('nombre', 'like', '%' . $request->filter . '%')
+    $query = CondicionTrabajador::with('tipo_trabajador')->where('nombre', 'like', '%' . $request->filter . '%')
     //$query = CondicionTrabajadores::join('')->where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 

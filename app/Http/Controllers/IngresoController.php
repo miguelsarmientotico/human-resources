@@ -141,6 +141,7 @@ class IngresoController extends Controller
 
   public function ingresoinformacionrol(InformacionRol $informacion_role){
 
+    //dd($informacion_role);
     $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
       ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
       ->first();
@@ -185,21 +186,28 @@ class IngresoController extends Controller
     return Inertia::render('Escalafon/Ingresos/NuevoMostrarEspecifico', compact('tipo_periodos','tipo_ingresos', 'ingreso','persona','documento_identidad', 'tipo_documento_legajos'));
   }
   public function ingresoinformacionrolupdate(Request $request, Ingreso $ingreso){
+    //dd($ingreso);
+    //dd($request);
     $input = $request->validate([
+      'descripcion' => 'required',
+      'monto' => 'required',
+      'tipo_ingreso_id' => 'required',
+      'informacion_rol_id' => 'required',
     ]);
 
     $ingreso->tipo_ingreso_id = $request->tipo_ingreso_id;
     $ingreso->descripcion = $request->descripcion;
     $ingreso->monto = $request->monto;
-    $ingreso->informacion_rol_id = $request->informacion_rol_id;
+    //dd($ingreso);
 
     if ($ingreso->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    //dd($result);
     $informacion_role = InformacionRol::find($ingreso->informacion_rol_id);
-
+    //dd($informacion_role);
     return redirect()->route('escalafon.ingresoinformacionrol', [$informacion_role])->with($result);
   }
 

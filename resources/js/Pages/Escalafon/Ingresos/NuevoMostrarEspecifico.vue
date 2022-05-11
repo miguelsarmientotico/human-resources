@@ -126,6 +126,7 @@ export default {
         descripcion: this.ingreso.descripcion,
         monto: this.ingreso.monto,
         tipo_ingreso_id: this.ingreso.tipo_ingreso_id,
+        informacion_rol_id: this.ingreso.informacion_rol_id,
       };
 
       this.accion = "Mostrar";

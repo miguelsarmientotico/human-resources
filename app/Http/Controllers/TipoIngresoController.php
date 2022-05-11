@@ -16,7 +16,7 @@ class TipoIngresoController extends Controller
       return Inertia::render('Escalafon/TipoIngresos/Listar');
     }
 
-    $query = TipoIngreso::where('descripcion', 'like', '%' . $request->filter . '%')
+    $query = TipoIngreso::with('ley_ingreso')->where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;

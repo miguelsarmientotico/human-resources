@@ -20,7 +20,7 @@ class CategoriaTrabajadorController extends Controller
       return Inertia::render('Escalafon/CategoriaTrabajadores/Listar', compact('tipo_trabajadores', 'condicion_trabajadores'));
     }
 
-    $query = CategoriaTrabajador::where('nombre', 'like', '%' . $request->filter . '%');
+    $query = CategoriaTrabajador::with('condicion_trabajador')->where('nombre', 'like', '%' . $request->filter . '%');
     //$query = CondicionTrabajadores::join('')->where('descripcion', 'like', '%' . $request->filter . '%') ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;

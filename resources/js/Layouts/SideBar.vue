@@ -223,7 +223,7 @@ export default {
             },
             {
               name: "Tipo de Eventos Laborales",
-              path: route("escalafon.tipo_eventos.index"),
+              path: route("escalafon.tipo_periodos.index"),
             },
             {
               name: "Tipos de Trabajador",

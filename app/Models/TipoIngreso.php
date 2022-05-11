@@ -16,5 +16,7 @@ class TipoIngreso extends Model
         'variable',
         'monto',
     ];
-
+    public function ley_ingreso(){
+        return $this->belongsTo(LeyIngreso::class, 'ley_ingreso_id', 'id');
+    }
 }
