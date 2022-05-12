@@ -663,9 +663,9 @@
         </template> -->
 
         <template #cell(actions)="row">
-          <b-button size="sm" v-if="modalidad.categoria != 7" @click="info(row.item, row.index, $event.target)" class="mr-1">
+          <!-- <b-button size="sm" v-if="modalidad.categoria != 7" @click="info(row.item, row.index, $event.target)" class="mr-1">
             Info modal
-          </b-button>
+          </b-button> -->
           <b-button v-if="modalidad.categoria == 7" size="sm" @click="info2(row.item, row.index, $event.target)" class="mr-1">
             Info modal
           </b-button>

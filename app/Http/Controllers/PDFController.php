@@ -189,10 +189,11 @@ $direcciones = \DB::table('info_direcciones')
 
 $historial = \DB::table('rol_informacion_documento_legajos')
 ->join('informacion_roles','rol_informacion_documento_legajos.id', '=', 'informacion_roles.rol_informacion_documento_legajo_id')
-->join('cargo_laborales','informacion_roles.cargo_laboral_id', '=', 'cargo_laborales.id')
+// ->join('cargo_laborales','informacion_roles.cargo_laboral_id', '=', 'cargo_laborales.id')
 ->join('historiales','informacion_roles.id', '=', 'historiales.informacion_rol_id')
 ->join('tipo_periodos','tipo_periodos.id', '=', 'historiales.tipo_periodo_id')
-->select("cargo_laborales.nombre as cargo", "tipo_periodos.descripcion as periodo", "historiales.fecha_inicio", "historiales.fecha_fin", "informacion_roles.horas_semanales")
+// ->select("cargo_laborales.nombre as cargo", "tipo_periodos.descripcion as periodo", "historiales.fecha_inicio", "historiales.fecha_fin", "informacion_roles.horas_semanales")
+->select("tipo_periodos.descripcion as periodo", "historiales.fecha_inicio", "historiales.fecha_fin", "informacion_roles.horas_semanales")
 ->where('rol_informacion_documento_legajos.persona_id', '=', $persona->id)
 ->get();
 
@@ -305,10 +306,11 @@ return $pdf->stream('test.pdf');
 
 $historial = \DB::table('rol_informacion_documento_legajos')
 ->join('informacion_roles','rol_informacion_documento_legajos.id', '=', 'informacion_roles.rol_informacion_documento_legajo_id')
-->join('cargo_laborales','informacion_roles.cargo_laboral_id', '=', 'cargo_laborales.id')
+// ->join('cargo_laborales','informacion_roles.cargo_laboral_id', '=', 'cargo_laborales.id')
 ->join('historiales','informacion_roles.id', '=', 'historiales.informacion_rol_id')
 ->join('tipo_periodos','tipo_periodos.id', '=', 'historiales.tipo_periodo_id')
-->select("cargo_laborales.nombre as cargo", "tipo_periodos.descripcion as periodo", "historiales.fecha_inicio", "historiales.fecha_fin", "informacion_roles.horas_semanales")
+// ->select("cargo_laborales.nombre as cargo", "tipo_periodos.descripcion as periodo", "historiales.fecha_inicio", "historiales.fecha_fin", "informacion_roles.horas_semanales")
+->select("tipo_periodos.descripcion as periodo", "historiales.fecha_inicio", "historiales.fecha_fin", "informacion_roles.horas_semanales")
 ->where('rol_informacion_documento_legajos.persona_id', '=', $persona->id)
 ->get();
 
