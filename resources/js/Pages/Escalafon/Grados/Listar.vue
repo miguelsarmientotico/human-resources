@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.grados.index')">Lista de Grados</inertia-link>
+            <inertia-link :href="route('escalafon.grados.index')">Lista de Tipos de Grados</inertia-link>
           </li>
         </ol>
       </div>

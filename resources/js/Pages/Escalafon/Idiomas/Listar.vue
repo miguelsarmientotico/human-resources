@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.idiomas.index')">Lista de Idiomas</inertia-link>
+            <inertia-link :href="route('escalafon.idiomas.index')">Lista de Tipo de Idiomas</inertia-link>
           </li>
         </ol>
       </div>

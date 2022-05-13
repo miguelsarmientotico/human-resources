@@ -178,11 +178,11 @@ export default {
             //path: route("escalafon.rol_usuarios.index"),
             //},
             {
-              name: "Grados",
+              name: "Tipo de Grados",
               path: route("escalafon.grados.index"),
             },
             {
-              name: "Idiomas",
+              name: "Tipo de Idiomas",
               path: route("escalafon.idiomas.index"),
             },
             {
