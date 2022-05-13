@@ -576,6 +576,148 @@ public function listarVacunaPersona(Request $request){
         }
        
     }
+
+    public function getReporteListarNoDefinidos()
+    {
+       
+        // select sexo ,Count (personas.id) as numero from personas
+		// inner join rol_informacion_documento_legajos on personas.id = rol_informacion_documento_legajos.persona_id
+		// where rol_informacion_documento_legajos.dependencia_id is null 
+		// group by sexo
+		
+		// select sexo ,Count (personas.id) as numero from personas
+		// inner join rol_informacion_documento_legajos on personas.id = rol_informacion_documento_legajos.persona_id
+		// where rol_informacion_documento_legajos.ubicacion_id is null 
+		// group by sexo
+		
+		// select sexo ,Count (personas.id) as numero from personas
+		// inner join rol_informacion_documento_legajos on personas.id = rol_informacion_documento_legajos.persona_id
+		// where rol_informacion_documento_legajos.categoria_trabajador_id is null 
+		// group by sexo
+        $lista=collect([]);
+        $query1=\DB::table('personas')
+        ->select("sexo",\DB::raw("Count (personas.id) as numero"))
+        ->join('rol_informacion_documento_legajos', 'personas.id', '=', 'rol_informacion_documento_legajos.persona_id')
+        ->whereNull('rol_informacion_documento_legajos.dependencia_id')
+        ->groupBy('sexo')
+        ->get();
+        $query2=\DB::table('personas')
+        ->select("sexo",\DB::raw("Count (personas.id) as numero"))
+        ->join('rol_informacion_documento_legajos', 'personas.id', '=', 'rol_informacion_documento_legajos.persona_id')
+        ->whereNull('rol_informacion_documento_legajos.ubicacion_id')
+        ->groupBy('sexo')
+        ->get();
+        $query3=\DB::table('personas')
+        ->select("sexo",\DB::raw("Count (personas.id) as numero"))
+        ->join('rol_informacion_documento_legajos', 'personas.id', '=', 'rol_informacion_documento_legajos.persona_id')
+        ->whereNull('rol_informacion_documento_legajos.categoria_trabajador_id')
+        ->groupBy('sexo')
+        ->get();
+
+        $query4=\DB::table('personas')
+        ->select("personas.sexo",\DB::raw("Count (personas.id) as numero"))
+        ->leftjoin('rol_informacion_documento_legajos', 'rol_informacion_documento_legajos.persona_id', '=', 'personas.id')
+        ->whereNull('rol_informacion_documento_legajos.id')
+        ->groupBy('personas.sexo')
+        ->get();
+
+        $query5=\DB::table('personas')
+        ->select("personas.sexo",\DB::raw("Count (personas.id) as numero"))
+        ->leftjoin('familiares', 'familiares.titular_persona_id', '=', 'personas.id')
+        ->whereNull('familiares.id')
+        ->groupBy('personas.sexo')
+        ->get();
+
+        $query6=\DB::table('personas')
+        ->select("personas.sexo",\DB::raw("Count (personas.id) as numero"))
+        ->groupBy('personas.sexo')
+        ->get();
+
+
+
+        // select personas.sexo ,Count (personas.id) as numero from personas
+		// group by personas.sexo
+
+
+        // select personas.sexo ,Count (personas.id) as numero from personas
+		// left join rol_informacion_documento_legajos on rol_informacion_documento_legajos.persona_id = personas.id
+		// WHERE rol_informacion_documento_legajos.id is null
+		// group by personas.sexo
+
+    
+
+        foreach ($query1 as $key => $detalle) {
+            // $lista->push($detalle);
+            $x = (object) array('sexo'=>$detalle->sexo,
+                                'numero'=>$detalle->numero,
+                                'nombre'=>'dependencia');
+            $lista->push($x);
+        }
+        // $x = (object) array('nombre'=>'dependencia');
+        // $lista->push($x);
+        foreach ($query2 as $key => $detalle) {
+            // $lista->push($detalle);
+            $x = (object) array('sexo'=>$detalle->sexo,
+                                'numero'=>$detalle->numero,
+                                'nombre'=>'ubicacion');
+            $lista->push($x);
+            // $x = (object) array($detalle->sexo=>$detalle->numero);
+            // $lista->push($x);
+        }
+        // $x = (object) array('nombre'=>'ubicacion');
+        // $lista->push($x);
+        foreach ($query3 as $key => $detalle) {
+            // $lista->push($detalle);
+            $x = (object) array('sexo'=>$detalle->sexo,
+                                'numero'=>$detalle->numero,
+                                'nombre'=>'categoria_trabajador');
+            $lista->push($x);
+            // $x = (object) array($detalle->sexo=>$detalle->numero);
+            // $lista->push($x);
+        }
+
+        foreach ($query4 as $key => $detalle) {
+            // $lista->push($detalle);
+            $x = (object) array('sexo'=>$detalle->sexo,
+                                'numero'=>$detalle->numero,
+                                'nombre'=>'Familiares');
+            $lista->push($x);
+            // $x = (object) array($detalle->sexo=>$detalle->numero);
+            // $lista->push($x);
+        }
+
+        foreach ($query5 as $key => $detalle) {
+            // $lista->push($detalle);
+            $x = (object) array('sexo'=>$detalle->sexo,
+                                'numero'=>$detalle->numero,
+                                'nombre'=>'Familiares');
+            $lista->push($x);
+            // $x = (object) array($detalle->sexo=>$detalle->numero);
+            // $lista->push($x);
+        }
+
+        foreach ($query6 as $key => $detalle) {
+            // $lista->push($detalle);
+            $x = (object) array('sexo'=>$detalle->sexo,
+                                'numero'=>$detalle->numero,
+                                'nombre'=>'Familiares');
+            $lista->push($x);
+            // $x = (object) array($detalle->sexo=>$detalle->numero);
+            // $lista->push($x);
+        }
+        // $x = (object) array('nombre'=>'categoria_trabajador');
+        // $lista->push($x);
+      
+        \Log::info($lista);
+        if ($lista){
+            return $lista;
+        }
+        else{
+            return [];
+        }
+
+    }
+
     public function getReporteConveniosCoordinadores()
     {
        

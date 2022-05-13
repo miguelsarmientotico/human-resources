@@ -67,7 +67,6 @@ class BusquedaController extends Controller
           'documento_identidades.numero_documento as ndoc',
           \DB::raw("CONCAT(personas.apellido_paterno, ' ', personas.apellido_materno, ', ' , personas.nombres ) as nombre"),
           'personas.nacionalidad',
-          'personas.celular',
           'personas.id',
       )->whereNull("documento_identidades.deleted_at")
        ->where($searchField, 'ilike', '%' . $request->keywords . '%')

@@ -630,13 +630,13 @@
           <b-button class="btn-warning" v-if="modalidad.categoria == 1 || modalidad.categoria == 2|| modalidad.categoria == 6" @click="exportReporte">Descargar Excel</b-button>
       </b-col>   
       <b-col  lg="6" class="my-1">
-           <b-button  v-if="modalidad.categoria == 1 || modalidad.categoria == 2 || 
+           <b-button  v-if="modalidad.categoria == 0|| modalidad.categoria == 1 || modalidad.categoria == 2 || 
            modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5 || modalidad.categoria == 6 || modalidad.categoria == 7" class="btn-success" @click="filterTable()">Buscar</b-button>
       </b-col>
     </b-row>
     <b-container fluid>
       <b-row>
-     <b-col  v-bind:class="[modalidad.categoria == 7 ? 'cols=5' : '', errorClass]">
+     <b-col  v-bind:class="[modalidad.categoria == 7 || modalidad.categoria == 0? 'cols=5' : '', errorClass]">
            <b-card header-classes="bg-transparent">
       <p>Cantidad de registros : {{this.totalRows}} </p>
       <b-table
@@ -663,9 +663,9 @@
         </template> -->
 
         <template #cell(actions)="row">
-          <b-button size="sm" v-if="modalidad.categoria != 7" @click="info(row.item, row.index, $event.target)" class="mr-1">
+          <!-- <b-button size="sm" v-if="modalidad.categoria != 7" @click="info(row.item, row.index, $event.target)" class="mr-1">
             Info modal
-          </b-button>
+          </b-button> -->
           <b-button v-if="modalidad.categoria == 7" size="sm" @click="info2(row.item, row.index, $event.target)" class="mr-1">
             Info modal
           </b-button>
@@ -742,9 +742,9 @@
        
      
         </b-col>
-        <b-col cols="7" v-if="modalidad.categoria == 7" >
-        
-               <b-card header-classes="bg-transparent">
+        <b-col cols="7" v-if="modalidad.categoria == 7 || modalidad.categoria == 0" >
+       <div v-if="modalidad.categoria == 7" >
+          <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
               <b-col>
                 <h6 class="text-uppercase text-muted ls-1 mb-1">
@@ -759,6 +759,25 @@
             >
             </HorizontalBar>
           </b-card>
+       </div>
+        <div v-if="modalidad.categoria == 0">
+            <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Personas con campos pendientes
+                </h6>
+              </b-col>
+            </b-row>
+            <BarChart 
+              :height="350"
+              ref="barChart"
+              :chart-data="redBarChartIndef.chartData"
+            >
+            </BarChart >
+          </b-card>
+        </div>
+        
        
      
         </b-col>
@@ -965,6 +984,29 @@ export default {
         },
         extraOptions: chartConfigs.lineChartOptionsBlue,
       },
+      redBarChartIndef: {
+        chartData: {
+          labels: [],
+          datasets: [
+            {
+              label: "Cantidad",
+              data: [],
+            },
+            
+          ],
+        },
+        options:  {
+          plugins: {
+              legend: {
+                  display: true,
+                  labels: {
+                      color: 'rgb(255, 99, 132)'
+                  }
+              }
+          }
+        },
+        extraOptions: chartConfigs.lineChartOptionsBlue,
+      },
         fields: [
           { key: 'idgenerado', label: 'N°'},
           { key: 'nombres', label: 'Nombre', sortable: true, sortDirection: 'desc' },
@@ -1052,6 +1094,12 @@ export default {
       personas_contador_dataset:[],
       personas_contador_dataset2:[],
 
+      contador_no_definidos_data1:[],
+      contador_no_definidos_data2:[],
+      contador_no_definidos_data3:[],
+      contador_no_definidos_data4:[],
+      labels_no_definido_data:[],
+
       contador_dependencia_labels:[],
       contador_dependencia_masculino_dataset:[],
       contador_dependencia_femenino_dataset:[],
@@ -1091,7 +1139,7 @@ export default {
       ],
   
       categoria: [
-        { value: 0, text: "Reporte Generales" },
+        { value: 0, text: "Reporte de Cantidad de Usuarios con campos Pendientes" },
         { value: 1, text: "Reporte Persona" },
         { value: 2, text: "Reporte Grado" },
         { value: 3, text: "Reporte Idiomas" },
@@ -1230,6 +1278,8 @@ export default {
     this.condicion_trabajadores.unshift({value:'NA',text:'NA'});
     this.categoria_trabajador.unshift({value:'NA',text:'NA'});
     this.filterVacuna.fecha_vacuna = 'NA';
+  
+
     // this.filterContadorPersonaDependencia.dependencia.value = 'NA';
     // this.filterContadorPersonaDependencia.ubicacion.value='NA';
     // this.tipo_instituciones.unshift({value:'NA',text:'NA'})
@@ -1275,6 +1325,32 @@ export default {
       };
       this.redBarChart.chartData = chartData;
     },
+    initredBarChartIndef(data1,data2,data3,label_data) {
+      let chartData = {
+        datasets: [
+          {
+            label: "N/D",
+            data: data1,
+            backgroundColor: '#123bd1',
+            // labels: this.personas_contador_labels,
+          },
+          {
+            label: "Femeninos",
+            data: data2,
+            backgroundColor: '#0ae338',
+            // labels: this.personas_contador_labels,
+          },
+          {
+            label: "Masculinos",
+            data: data3,
+            backgroundColor: '#bb2ab2',
+            // labels: this.personas_contador_labels,
+           },
+        ],
+        labels: label_data,
+      };
+      this.redBarChartIndef.chartData = chartData;
+    },
     btnpersona(sexo2){
       console.log("aaaaa",sexo2);
       if(sexo2=='masculino'){
@@ -1293,6 +1369,57 @@ export default {
      
 
         switch(this.modalidad.categoria){
+           case 0 :  {
+            let params =
+            "?tipo_sexo=" +
+            this.filter2.sexo +
+            "&tipo_estado_civil="+
+            this.filter2.estado_civil+
+            "&tipo_grupo_sanguineo="+
+            this.filter2.grupo_sanguineo+
+            "&signo="+
+            this.filter2.signo+
+            "&valor="+
+            this.filter2.valor
+            const response = await axios.get(
+            `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-nodefinidos-personas${params}`
+           )
+
+            this.items = response.data;
+            this.totalRows = this.items.length
+            this.contador_no_definidos_data1=[]
+            this.contador_no_definidos_data2=[]
+            this.contador_no_definidos_data3=[]
+            // this.contador_no_definidos_data4=[]
+            this.labels_no_definido_data=[]
+            this.labels_no_definido_data.push('Dependencia');
+            this.labels_no_definido_data.push('Ubicación'); 
+            this.labels_no_definido_data.push('Categoria_trabajador');
+            this.labels_no_definido_data.push('Información legajos');  
+            this.labels_no_definido_data.push('Familiares');
+              this.labels_no_definido_data.push('Total de Personas');  
+             this.items.forEach(element => {
+                if(element.sexo=='N\/D'){
+                  this.contador_no_definidos_data1.push(element.numero);
+                }
+                if(element.sexo=='Femenino'){
+                  this.contador_no_definidos_data2.push(element.numero);
+                }
+                if(element.sexo=='Masculino'){
+                  this.contador_no_definidos_data3.push(element.numero);
+                }
+             })
+             this.initredBarChartIndef(this.contador_no_definidos_data1,this.contador_no_definidos_data2,
+                           this.contador_no_definidos_data3,this.labels_no_definido_data);
+            console.log(this.contador_no_definidos_data1);
+            console.log(this.contador_no_definidos_data2);
+            console.log(this.contador_no_definidos_data3);
+          
+            console.log(this.labels_no_definido_data);
+             break;
+            //  this.items = response.data
+           };
+
           case 1 :  {
             let params =
             "?tipo_sexo=" +

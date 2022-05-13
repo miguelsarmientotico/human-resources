@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Traits\HasRoles;
 
+
+
 //class User extends Authenticatable
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -36,7 +38,13 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array
      */
     protected $fillable = [
-        'name', 'email','email_verified_at', 'password','remember_token', 'google_id'
+        'id',
+        'name', 
+        'email',
+        'email_verified_at', 
+        'password',
+        'remember_token', 
+        'google_id'
     ];
 
     /**
@@ -74,7 +82,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->getAllPermissions();
     }
-
+ 
     /** .......
      * Send the email verification notification.
      *
