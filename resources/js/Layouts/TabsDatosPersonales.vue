@@ -328,14 +328,16 @@
                 <b-col cols="3">
                   <b-form-group label="Número:"
                   class="label"
+                  :state="v_telefono(i)"
+                  invalid-feedback="Debe ingresar un número de teléfono válido"
                   >
                       <b-form-input
                       v-model="input.numero"
                       class="input"
                       placeholder="Ingrese numero teléfono y/o celular"
                       :readonly="accion == 'Mostrar'"
+                      :formatter="formatter"
                       type="text"
-                      @keypress="isNumber($event)"
                       required
                       trim
                       ></b-form-input>
@@ -344,6 +346,8 @@
                 <b-col cols="6">
                   <b-form-group label="Descripción:" 
                   class="label"
+                  :state="v_descricion(i)"
+                  invalid-feedback="Debe ingresar descripcion del telefono"
                   >
                     <b-form-input
                     v-model="input.descripcion"
@@ -357,9 +361,12 @@
                   </b-form-group>
                 </b-col>
                 <b-col cols="3">
-                    <b-form-group label="Estado:" class="label">
+                    <b-form-group label="Estado:" class="label"
+                    :state="v_estado(i)"
+                    invalid-feedback="Debe seleccionar un estado"
+                    >
                       <b-form-select
-                      v-model="input.estado"
+                      v-model.trim="input.estado"
                       class="input mt-0"
                       :disabled="accion == 'Mostrar'"
                       :options="optionEstadoTelefono"
@@ -373,7 +380,14 @@
                 </b-col>
               </b-row>
             </div> 
-            <b-button :disabled="accion == 'Mostrar'" size="sm" variant="success" @click="add" class="text-center">(+) Añadir Número</b-button>
+            <b-button 
+              :disabled="accion == 'Mostrar'" 
+              size="sm" 
+              variant="success" 
+              @click="add" 
+              class="text-center"
+              >(+) Añadir Número
+              </b-button>
             <b-row class="text-center">
               <b-col>
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -424,9 +438,14 @@ export default {
         estado_civil: null,
         grupo_sanguineo: null,
       },
-      telefonoForm:{
-        estado:null,
-      },
+      numeroForm: [
+        {
+          id: null,
+          numero: null,
+          descripcion: null,
+          estado: null,
+        },
+      ],
       optionPais: [],
       optionEstadoCivil: [
           { value: 'Soltero', text: 'SOLTERO' },
@@ -455,13 +474,7 @@ export default {
           { value: 'N', text: 'N/D'}
       ],
       state_registro: false,
-      numeroForm: [{
-        id:null,
-        persona_id: null,
-        numero:null,
-        descripcion:null,
-        estado:null,
-      }],
+      idx: 0,
     };
   },
   created() {
@@ -483,14 +496,14 @@ export default {
         estado_civil: this.personal.estado_civil,
         grupo_sanguineo: this.personal.grupo_sanguineo.trim(),
       };
-      console.log("numeros", this.info_numeros);
-      if(this.info_numeros.length>=1){
+      console.log("numeros", this.personal);
+      if(this.info_numeros.length >= 1){
         for(let i=0; i<this.info_numeros.length; i++){
           if(i == 0){
-            this.numeroForm[0]={
+            this.numeroForm[0] = {
               id: this.info_numeros[i].id,  
-              numero: this.info_numeros[i].numero,  
-              persona_id: this.info_numeros[i].persona_id,  
+              numero: this.info_numeros[i].numero.trim(),  
+              persona_id: this.personal.id,  
               descripcion: this.info_numeros[i].descripcion,  
               estado: this.info_numeros[i].estado,  
             };
@@ -499,7 +512,7 @@ export default {
             this.numeroForm.push({
               id: this.info_numeros[i].id,  
               numero: this.info_numeros[i].numero,  
-              persona_id: this.info_numeros[i].persona_id,  
+              persona_id: this.personal.id,  
               descripcion: this.info_numeros[i].descripcion,  
               estado: this.info_numeros[i].estado,  
             });
@@ -546,10 +559,10 @@ export default {
     //   return (this.legajoForm.celular == null) ? null : celular_pattern.test(this.legajoForm.celular) && this.legajoForm.celular.length >= 8;
     // },
     // validar_telefono() {
-    //   const telefono_pattern = /[0123456789]{6,9}/;
+    //   const telefono_pattern = /[0123456789]{6,}/;
     //   if(this.state_registro)
-    //     return (this.legajoForm.telefono == null) ? false : telefono_pattern.test(this.legajoForm.telefono) && this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length <= 9;
-    //   return (this.legajoForm.telefono == null) ? null : telefono_pattern.test(this.legajoForm.telefono) && this.legajoForm.telefono.length > 0 && this.legajoForm.telefono.length <= 9;
+    //     return (this.numeroForm[idx].numero == null) ? false : telefono_pattern.test(this.numeroForm[idx].numero) && this.numeroForm[idx].numero.length <= 9;
+    //   return (this.numeroForm[idx].numero == null) ? null : telefono_pattern.test(this.numeroForm[idx].numero) && this.numeroForm[idx].numero.length <= 9;
     // },
     validar_sexo() {
       return (this.state_registro && this.legajoForm.sexo == null) ?  false : true;
@@ -568,18 +581,37 @@ export default {
     },
   },
   methods: {
-    add(){
-      this.numeroForm.push({
-        id:null,
-        persona_id: this.personal.id,
-        numero:null,
-        descripcion:null,
-        estado:null,
-      })
+    v_telefono(idx){
+      if(this.state_registro)
+        return (this.numeroForm[idx].numero == null) ? false : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
+      return (this.numeroForm[idx].numero == null) ? null : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
     },
+
+    v_descricion(idx){
+      if(this.state_registro)
+        return (this.numeroForm[idx].descripcion == null) ? false : this.numeroForm[idx].descripcion.length > 3 && this.numeroForm[idx].descripcion.length <= 50;
+      return (this.numeroForm[idx].descripcion == null) ? null : this.numeroForm[idx].descripcion.length > 3 && this.numeroForm[idx].descripcion.length <= 50;
+    },
+
+    v_estado(idx){
+      return (this.state_registro && this.numeroForm[idx].estado == null) ?  false : true;
+    },
+
+    add() {
+      this.idx++;
+      this.numeroForm.push({
+        id: null,
+        numero: null,
+        descripcion: null,
+        estado: null,
+      });
+    },
+
     remove(index){
+      this.idx--;
       this.numeroForm.splice(index, 1)
     },
+
     validar(){
       this.state_registro = true;
 
@@ -590,6 +622,9 @@ export default {
          this.validar_correoP == false || this.validar_correoP == null || 
         //  this.validar_celular == false || this.validar_celular == null ||
         //  this.validar_telefono == false || this.validar_telefono == null || 
+        //  this.v_telefono() == false || this.v_telefono() == null ||
+        //  this.v_descricion() == false || this.v_descricion() == null ||
+        //  this.v_estado() == false || this.v_estado() == null || 
          this.validar_sexo == false || this.validar_sexo == null ||
          this.validar_nacionalidad == false || this.validar_nacionalidad == null || 
          this.validar_fechaN == false || this.validar_fechaN == null ||
@@ -711,7 +746,7 @@ export default {
         .then((response) => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
-          location.reload();
+          // location.reload();
         })
         .catch((error) => {
           this.$forceUpdate();
