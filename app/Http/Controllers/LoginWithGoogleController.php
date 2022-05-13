@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Laravel\Socialite\Facades\Socialite;
-use App\Models\User;
+use App\Models\Persona;
 use App\Models\ModelRoles;
 use App\Models\AccesoGoogle;
 use Illuminate\Support\Facades\Auth;
@@ -37,17 +37,42 @@ class LoginWithGoogleController extends Controller
                 return redirect()->intended('admin/dashboard');
             }else{
                
-                $list_roles=collect([]);
-                $list_roles->push(5);
-                $usuario = new User;
-                $usuario ->email =$google_user->email;
-                $usuario ->name =$google_user->name;
-                $usuario ->password ='123';
-                $usuario ->google_id =$google_user->id;
-                $usuario->syncRoles($list_roles);
-                $usuario->save();
-        
-                return redirect()->intended('admin/dashboard');
+                try {
+                    // $finduser = Persona::where('email', $google_user->email)->first();
+                    $list_roles=collect([]);
+                    $list_roles->push(5);
+                    $usuario = new User();
+                    $usuario->name = $google_user->name;
+                    $usuario->password = "12345678";
+                    $usuario->email =$google_user->email;
+                    //$usuario->password = bcrypt($request->password);
+                    $usuario->syncRoles($list_roles);
+                    
+                    if($usuario->save()){
+                        $finduser = User::where('email', $google_user->email)->first();
+                        Auth::login($finduser);
+                        return redirect()->intended('admin/dashboard');
+                    }
+               
+                } catch (\Exception $e) {
+             
+                }
+               
+                // $list_roles=collect([]);
+                // $list_roles->push(5);
+                // $usuario = new User;
+                // $usuario ->email =$google_user->email;
+                // $usuario ->name =$google_user->name;
+                // $usuario ->password ='123';
+                // $usuario ->google_id =$google_user->id;
+                // $usuario-> syncRoles($list_roles);
+                // Auth::login($usuario);
+                //return redirect()->intended('admin/dashboard');  
+                // if($usuario->save()){
+                  
+                //     return redirect()->intended('admin/dashboard');  
+                // }
+                
             }
       
         } catch (Exception $e) {
