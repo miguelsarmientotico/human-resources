@@ -8,6 +8,7 @@ use App\Http\Controllers\LegajoController;
 use App\Http\Controllers\UnavaibleController;
 use App\Http\Controllers\LinkController;
 use App\Http\Controllers\SupervisionController;
+use App\Http\Controllers\TrabajadorController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\UsuariosRolesController;
@@ -93,6 +94,14 @@ Route::name('admin.')->prefix('admin')->group(function () {
 Route::name('admin.')->prefix('admin')->group(function () {
   Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
 });
+
+Route::name('trabajador.')->prefix('trabajador')->group(function () {
+  Route::get('/datos-personales', [TrabajadorController::class, 'index'])->withoutMiddleware(['trabajadores'])->name('datos-personales.index');
+});
+// Route::name('trabajador.')->prefix('trabajador')->group(function () {
+//   Route::resource('trabajador', TrabajadorController::class);
+// });
+
 // Route::get('/reportes', [ReporteControllerGeneral::class, 'showReportes'])->name('reportes');
 Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
 Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);

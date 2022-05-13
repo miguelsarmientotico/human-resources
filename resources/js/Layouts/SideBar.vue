@@ -296,7 +296,17 @@ export default {
             },
           ],
           icon: "uil-file-check-alt",
-
+        },
+        {
+          name: "Trabajador",
+          show: this.$permissions.can([{ name: 'Listar Trabajador' }]),
+          children: [
+            {
+              name: "Datos Personales",
+              path: route("trabajador.datos-personales.index"),
+            },
+          ],
+          icon: "uil-user",
         },
         
         
