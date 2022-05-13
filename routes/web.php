@@ -103,7 +103,7 @@ Route::name('admin.')->prefix('admin')->group(function () {
 });
 
 Route::name('trabajador.')->prefix('trabajador')->group(function () {
-  Route::get('/datos-personales', [TrabajadorController::class, 'index'])->withoutMiddleware(['trabajadores'])->name('datos-personales.index');
+  Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.index');
 });
 // Route::name('trabajador.')->prefix('trabajador')->group(function () {
 //   Route::resource('trabajador', TrabajadorController::class);
