@@ -478,6 +478,7 @@ export default {
     };
   },
   created() {
+    console.log("personal", this.personal);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
       this.flag_buscar_dni = true;

@@ -19,7 +19,10 @@
                     <b-container fluid>
                       <b-alert variant="secondary" show>
                         <!-- <h1>EL TAB PARA DATOS PERSONALES</h1> -->
-                        <tabs-datos-personales>
+                        <tabs-datos-personales
+                          :personal="personal"
+                          :info_numeros="info_numeros"
+                        >
                         </tabs-datos-personales>
                       </b-alert>
                     </b-container>
@@ -141,7 +144,8 @@ import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 
 
 export default {
-  name: "trabajador.datos-personales.index",
+  name: "trabajador.datos-personales.show",
+  props: ["personal", "info_numeros"],
   components:{
     AdminLayout,
     TabsFamilia,
@@ -158,8 +162,10 @@ export default {
   data(){
     return {
       accion:"",
-
     };
+  },
+  created(){
+    console.log("correo_personal", this.correo_personal);
   },
 
 }

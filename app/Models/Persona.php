@@ -13,10 +13,11 @@ class Persona extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'id',
         'nombres',
         'apellido_paterno',
         'apellido_materno',
-        'info_direccion_id',
+        // 'info_direccion_id',
         'nacionalidad',
         'sexo',
         'correo_institucional',
