@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_periodos.index')">Lista de Tipos de Periodo</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_periodos.index')">Lista de Tipos de Eventos Laborales</inertia-link>
           </li>
         </ol>
       </div>

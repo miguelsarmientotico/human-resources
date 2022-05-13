@@ -272,27 +272,6 @@
                       {{ errors.horas.message }}
                     </div>
                   </b-form-group>
-
-
-                  <b-form-group id="input-group-2" label="Seleccionar Tipo de Ley de Ingreso:" label-for="input-2">
-                    <v-select
-                      v-model="formInformacionRol.ley_ingreso_id"
-                      :options="ley_ingresos"
-                      label="descripcion"
-                      value="id"
-                      :reduce="(ley_ingreso) => ley_ingreso.id"
-                      placeholder="Búsqueda por Tipo de Categoria"
-                      :disabled="accionInfo == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
-                    <div v-if="errors.categoria.value" class="text-danger">
-                      {{ errors.categoria.message }}
-                    </div>
-                  </b-form-group>
-
                   <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
                     <b-form-input
                       id="input-2"
@@ -568,8 +547,8 @@
                       empty-text="No hay legajos para mostrar"
                       empty-filtered-text="No hay legajos que coincidan con su búsqueda."
                     >
-                      <template v-slot:cell(tipo_periodo_id)="data">
-                        {{getTipoPeriodo(data.item.tipo_periodo_id)}}
+                      <template v-slot:cell(tipo_ingreso_id)="data">
+                        {{data.item.tipo_ingreso.descripcion}}
                       </template>
                       <template v-slot:cell(condicion)="row">
                         <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
@@ -841,23 +820,23 @@ export default {
     };
   },
   created() {
-    console.log("aubcaciones",this.ubicaciones);
-    console.log("categorias",this.categoria_trabajadores);
-    console.log("dependencias",this.dependencias);
+    //console.log("aubcaciones",this.ubicaciones);
+    //console.log("categorias",this.categoria_trabajadores);
+    //console.log("dependencias",this.dependencias);
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
-    console.log("rol filtrado", this.rolesfiltrado);
+    //console.log("rol filtrado", this.rolesfiltrado);
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo);
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo.id);
-    console.log("informacion_role", this.informacion_role);
-    console.log("rol_ususarios", this.roles);
+    //console.log("informacion_role", this.informacion_role);
+    //console.log("rol_ususarios", this.roles);
     //console.log("cargo_laboral_id", this.cargo_laborales);
     //console.log("tipo_categorias", this.tipo_categorias);
     //console.log("person", this.persona);
-    console.log("accion rol",this.rol_informacion_documento_legajo);
+    //console.log("accion rol",this.rol_informacion_documento_legajo);
 
     if(this.$page.props.successMessage){
       this.tabIndex++;
-      console.log("data", this.$page.props);
+      //console.log("data", this.$page.props);
     }
     if (!this.rol_informacion_documento_legajo || !this.rol_informacion_documento_legajo.id) {
       this.accionRol = "Crear";
@@ -880,8 +859,8 @@ export default {
       this.tabReconocimientos=true;
     } 
     else {
-      console.log("si existe el puesto");
-      console.log(this.rol_informacion_documento_legajo);
+      //console.log("si existe el puesto");
+      //console.log(this.rol_informacion_documento_legajo);
       this.formRolInformacion = {
         //id: this.rol_informacion_documento_legajo.id,
         persona_id: this.rol_informacion_documento_legajo.persona_id,
@@ -892,12 +871,12 @@ export default {
         dependencia_id: this.rol_informacion_documento_legajo.dependencia_id,
         ubicacion_id: this.rol_informacion_documento_legajo.ubicacion_id,
       };
-      console.log("formrolinformaicon", this.formRolInformacion);
+      //console.log("formrolinformaicon", this.formRolInformacion);
       this.flag_upda = !!this.formRolInformacion.rol_id;
-      console.log("form rol", this.formInformacionRol);
+      //console.log("form rol", this.formInformacionRol);
       this.formInformacionRol = {};
       this.accionRol = "Mostrar";
-      console.log("formRolInformacion", this.informacion_role);
+      //console.log("formRolInformacion", this.informacion_role);
       if(!this.informacion_role){
         this.tabRol=true;
         this.tabInfo=false;
@@ -918,7 +897,6 @@ export default {
           fecha_inicio: this.informacion_role.fecha_inicio,
           fecha_fin: this.informacion_role.fecha_fin,
           observacion: this.informacion_role.observacion,
-          ley_ingreso_id: this.informacion_role.ley_ingreso_id,
           rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id
         };
         this.accionInfo = "Mostrar";
@@ -926,7 +904,7 @@ export default {
         this.tabInfo=false
       }
     }
-    console.log("acction", this.accion);
+    //console.log("acction", this.accion);
     //debugger;
   },
   methods: {
@@ -1004,18 +982,18 @@ export default {
       return this.formatter(value).substring(0,12);
     },
     registrar() {
-      console.log('rol informacion',this.formRolInformacion);
-      console.log(!!this.formRolInformacion.rol_id);
+      //console.log('rol informacion',this.formRolInformacion);
+      //console.log(!!this.formRolInformacion.rol_id);
       this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
       this.tabRol = true;
       this.tabInfo = false;
     },
     registrarInformacionRol() {
-      console.log('form', this.formInformacionRol);
+      //console.log('form', this.formInformacionRol);
       if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
         this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
       }
-      console.log('form', this.formInformacionRol);
+      //console.log('form', this.formInformacionRol);
       if(!this.formInformacionRol.codigo){
         this.errors.codigo.value=true;
         return;
@@ -1028,18 +1006,19 @@ export default {
         this.errors.observacion.value=true;
         return;
       }
-      console.log("informacion",this.formInformacionRol);
+      //console.log("informacion",this.formInformacionRol);
       this.$inertia.post(route("escalafon.rolinformacionstore"), this.formInformacionRol);
     },
     actualizar() {
       this.$inertia.put(route("escalafon.rol_informacion_documento_legajo.rol_informacion_documento_legajos.update", [this.rol_informacion_documento_legajo.id]), this.formRolInformacion);
     },
     actualizarRol() {
-      console.log("actualizando Rol");
+      //console.log("actualizando Rol");
       this.$inertia.put(route("escalafon.rolupdate", [this.rol_informacion_documento_legajo.id]), this.formRolInformacion);
       this.accionRol="Mostrar";
     },
     actualizarInfo() {
+      //console.log("registro", this.formInformacionRol);
       this.$inertia.put(route("escalafon.rolinformacionupdate", [this.informacion_role.id]), this.formInformacionRol);
       this.accionInfo="Mostrar";
     },
@@ -1054,7 +1033,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            console.log('item',item);
+            //console.log('item',item);
             this.$inertia.delete(route("escalafon.historiales.destroy", [item.id]));
             //this.refreshTable();
           }

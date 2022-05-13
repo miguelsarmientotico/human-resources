@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.tipo_ingresos.index')">Lista de Tipos de Periodo</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_ingresos.index')">Lista de Tipos de Ingreso</inertia-link>
           </li>
         </ol>
       </div>
@@ -88,6 +88,9 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
+          <template v-slot:cell(ley_ingreso_id)="data">
+            {{!data.item.ley_ingreso?'ninguno':data.item.ley_ingreso.descripcion}}
+          </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
@@ -168,6 +171,12 @@ export default {
         {
           key: "monto",
           label: "Monto",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "ley_ingreso_id",
+          label: "Ley de Ingreso",
           class: "text-center",
           sortable: true,
         },

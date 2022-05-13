@@ -15,6 +15,8 @@ class Dependencia extends Model
     protected $fillable = [
         'nombre',
         'parent_id',
+        'acronimo',
+        'short',
     ];
 
     public function parent(){

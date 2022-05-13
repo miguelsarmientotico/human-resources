@@ -169,6 +169,18 @@ export default {
           class: "text-center",
           sortable: true,
         },
+        {
+          key: "acronimo",
+          label: "Acronimo",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "short",
+          label: "Short",
+          class: "text-center",
+          sortable: true,
+        },
         { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],

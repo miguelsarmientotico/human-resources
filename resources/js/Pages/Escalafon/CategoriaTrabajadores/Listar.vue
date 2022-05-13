@@ -88,6 +88,9 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
+          <template v-slot:cell(condicion_trabajador_id)="data">
+            {{data.item.condicion_trabajador.nombre}}
+          </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>

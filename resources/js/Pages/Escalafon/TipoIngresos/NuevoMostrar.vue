@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.ley_ingresos.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_ingresos.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.ley_ingresos.index')">Lista de Leyes de Ingreso</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_ingresos.index')">Lista de Tipo de Ingreso</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Ley Ingreso</li>
         </ol>
@@ -53,6 +53,33 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
+          <b-form-group id="input-group-2" label="Ley de Ingreso:" label-for="input-2">
+            <b-form-select 
+              id="input-9" 
+              v-model="institucionForm.ley_ingreso_id"
+              :disabled="accion == 'Mostrar'"
+            >
+              <template v-slot:first>
+                <option 
+                  :value="null" 
+                  :key="null" 
+                  selected 
+                >
+                  NINGUNO
+                </option>
+              </template>
+              <option
+                v-for="dependencia in ley_ingresos"
+                :key="dependencia.id"
+                :value="dependencia.id"
+              >
+                {{ dependencia.descripcion }}
+              </option>
+            </b-form-select>
+            <div v-if="$page.props.errors.descripcion" class="text-danger">
+              {{ $page.props.errors.descripcion }}
+            </div>
+          </b-form-group>
           <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
             Registrar
           </b-button>
@@ -77,8 +104,8 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
-  name: "escalafon.ley_ingreso.show",
-  props: ["ley_ingreso"],
+  name: "escalafon.tipo_ingresos.show",
+  props: ["tipo_ingreso", "ley_ingresos"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -104,11 +131,11 @@ export default {
     };
   },
   created() {
-    if (!this.ley_ingreso || !this.ley_ingreso.id) {
+    if (!this.tipo_ingreso || !this.tipo_ingreso.id) {
       this.accion = "Crear";
     } else {
       this.institucionForm = {
-        descripcion: this.ley_ingreso.descripcion,
+        descripcion: this.tipo_ingreso.descripcion,
       };
 
       this.accion = "Mostrar";
@@ -128,9 +155,8 @@ export default {
       this.$inertia.post(route("escalafon.tipo_ingresos.store"), this.institucionForm);
     },
     actualizar() {
-      // debugger;
       console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.tipo_ingresos.update", [this.ley_ingreso.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.tipo_ingresos.update", [this.tipo_ingreso.id]), this.institucionForm);
     },
     cancelar() {
       this.$inertia.get(route("escalafon.tipo_ingresos.index"));

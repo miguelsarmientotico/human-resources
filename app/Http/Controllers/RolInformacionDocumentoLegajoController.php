@@ -254,7 +254,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderBy('id', 'ASC')->get();
     $reconocimientos = Reconocimiento::withTrashed()->select('*')->where('informacion_rol_id', $informacion_role->id )
       ->orderBy('id', 'ASC')->get();
-    $ingresos = Ingreso::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
+    $ingresos = Ingreso::withTrashed()->select('*')->with('tipo_ingreso')->where('informacion_rol_id',$informacion_role->id)
       ->orderBy('id', 'ASC')->get();
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
@@ -364,17 +364,22 @@ class RolInformacionDocumentoLegajoController extends Controller
 
   public function rolinformacionupdate(Request $request, InformacionRol $informacion_role)
   {
+    //dd($request);
     $input = $request->validate([
       'codigo' => 'required',
       'estado' => 'required',
       'horas_semanales' => 'required',
-      'tipo_categoria_id' => 'required',
+      'fecha_inicio' => 'required',
+      'fecha_fin' => 'required',
+      'rol_informacion_documento_legajo_id' => 'required',
     ]);
 
     $informacion_role->codigo = $request->codigo;
     $informacion_role->estado = $request->estado;
     $informacion_role->horas_semanales = $request->horas_semanales;
-    $informacion_role->tipo_categoria_id = $request->tipo_categoria_id;
+    $informacion_role->fecha_inicio = $request->fecha_inicio;
+    $informacion_role->fecha_fin = $request->fecha_fin;
+    $informacion_role->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
     $informacion_role->observacion = $request->observacion;
 
     if ($informacion_role->update()) {

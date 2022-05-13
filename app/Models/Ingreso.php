@@ -17,4 +17,9 @@ class Ingreso extends Model
         'tipo_ingreso_id',
         'informacion_rol_id',
     ];
+
+    public function tipo_ingreso(){
+        return $this->belongsTo(TipoIngreso::class, 'tipo_ingreso_id', 'id');
+    }
+
 }

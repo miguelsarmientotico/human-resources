@@ -27,6 +27,32 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
+          <b-form-group id="input-group-2" label="Acronimo:" label-for="input-2">
+            <b-form-input
+              id="input-2"
+              v-model="institucionForm.acronimo"
+              placeholder="Acronimo"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
+            ></b-form-input>
+            <div v-if="$page.props.errors.descripcion" class="text-danger">
+              {{ $page.props.errors.descripcion }}
+            </div>
+          </b-form-group>
+          <b-form-group id="input-group-2" label="Short:" label-for="input-2">
+            <b-form-input
+              id="input-2"
+              v-model="institucionForm.short"
+              placeholder="Short"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+              :formatter="formatter"
+            ></b-form-input>
+            <div v-if="$page.props.errors.descripcion" class="text-danger">
+              {{ $page.props.errors.descripcion }}
+            </div>
+          </b-form-group>
           <b-form-group id="input-group-2" label="Dependencia:" label-for="input-2">
             <b-form-select 
               id="input-9" 
@@ -111,6 +137,8 @@ export default {
       this.institucionForm = {
         nombre: this.dependencia.nombre,
         parent_id: this.dependencia.parent_id,
+        acronimo: this.dependencia.acronimo,
+        short: this.dependencia.short,
       };
 
       this.accion = "Mostrar";

@@ -50,11 +50,15 @@ class DependenciaController extends Controller
 
     $input = $request->validate([
       'nombre' => 'required',
+      'acronimo' => 'required',
+      'short' => 'required',
     ]);
 
     $dependencia = new Dependencia;
     $dependencia->nombre = $request->nombre;
     $dependencia->parent_id = $request->parent_id;
+    $dependencia->acronimo = $request->acronimo;
+    $dependencia->short = $request->short;
 
     if ($dependencia->save()) {
       $result = ['successMessage' => 'Dependencia creada con éxito'];
@@ -69,10 +73,14 @@ class DependenciaController extends Controller
   {
     $input = $request->validate([
       'nombre' => 'required',
+      'acronimo' => 'required',
+      'short' => 'required',
     ]);
 
     $dependencia->nombre = $request->nombre;
     $dependencia->parent_id = $request->parent_id;
+    $dependencia->acronimo = $request->acronimo;
+    $dependencia->short = $request->short;
 
     if ($dependencia->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
