@@ -14,7 +14,7 @@
               <b-card no-body>
               <b-tabs pills card vertical>
 
-                <b-tab title="Datos Personales" title-item-class="mytab">
+                <b-tab :active="step == 1" title="Datos Personales" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
                       <b-alert variant="secondary" show>
@@ -22,6 +22,8 @@
                         <tabs-datos-personales
                           :personal="personal"
                           :info_numeros="info_numeros"
+                          @persona_id="persona_id=$event"
+                          @sgte="sgte=$event"
                         >
                         </tabs-datos-personales>
                       </b-alert>
@@ -29,36 +31,50 @@
                   </b-card-text>
                 </b-tab>
 
-                <b-tab title="Documentos de Identidad" title-item-class="mytab">
+                <b-tab :active="step == 2" :disabled="persona_id == null" title="Documentos de Identidad" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
                       <b-alert variant="secondary" show>
                         <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
-                        <tabs-doc-identidades>
+                        <tabs-doc-identidades
+                          :info_documento_principal="info_documento_principal"
+                          :info_documento_secundarios="info_documento_secundarios"
+                          :persona_id="persona_id"
+                          :key="documento_key"                        
+                        >
                         </tabs-doc-identidades>
                       </b-alert>
                     </b-container>
                   </b-card-text>
                 </b-tab>
 
-                <b-tab title="Datos Ubicaciones" title-item-class="mytab">
+                <b-tab :disabled="persona_id == null" title="Datos Ubicaciones" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
                       <b-alert variant="secondary" show>
                         <!-- <h1>EL TAB PARA LOS LAS UBICACIONES</h1> -->
-                        <tabs-ubicaciones>
+                        <tabs-ubicaciones
+                          :ubicaciones="ubicaciones"
+                          :persona_id="persona_id"
+                          :key="ubicacion_key"
+                        >
                         </tabs-ubicaciones>
                       </b-alert>
                     </b-container>
                   </b-card-text>
                 </b-tab>          
 
-                <b-tab title="Idiomas/Discapacidades" title-item-class="mytab">
+                <b-tab :disabled="persona_id == null" title="Idiomas/Discapacidades" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
                       <b-alert variant="secondary" show>
                         <!-- <h1>EL TAB PARA LOS IDIOMAS Y DISCAPACIDADES</h1> -->
-                        <tabs-datos-principales-idioma>
+                        <tabs-datos-principales-idioma
+                          :info_idioma_principal="info_idioma_principal"
+                          :info_idioma_secundarios="info_idioma_secundarios"
+                          :persona_id="persona_id"
+                          :key="idioma_key"
+                        >
                         </tabs-datos-principales-idioma>
                       </b-alert>
                     </b-container>
@@ -66,31 +82,44 @@
                   <b-card-text>
                     <b-container fluid>
                     <b-alert variant="secondary" show>
-                    <tabs-datos-principales-discapacidad>
+                    <tabs-datos-principales-discapacidad
+                      :info_discapacidades="info_discapacidades"
+                      :persona_id="persona_id"
+                      :key="discapacidad_key"
+                    >
                     </tabs-datos-principales-discapacidad>
                     </b-alert>
                   </b-container>
                   </b-card-text>
                 </b-tab>
 
-                <b-tab title="Estudios Realizados" title-item-class="mytab">
+                <b-tab :disabled="persona_id == null" title="Estudios Realizados" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
                       <b-alert variant="secondary" show>
                         <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
-                        <tabs-estudios-realizado>
+                        <tabs-estudios-realizado
+                          :info_estudios="info_estudios"
+                          :persona_id="persona_id"
+                          :key="estudio_key"
+                        >
                         </tabs-estudios-realizado>
                       </b-alert>
                     </b-container>
                   </b-card-text>
                 </b-tab>
 
-                <b-tab title="Datos Familiares" title-item-class="mytab">
+                <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
                       <b-alert variant="secondary" show>
                         <!-- <h1>EL TAB PARA LOS DATOS FAMILIARES</h1> -->
-                        <tabs-familiares>
+                        <tabs-familiares
+                          :info_conyugue="info_conyugue"
+                          :info_hijos="info_hijos"
+                          :persona_id="persona_id"
+                          :key="familia_key"
+                        >
                         </tabs-familiares>
                       </b-alert>
                     </b-container>
@@ -102,7 +131,11 @@
                     <b-container fluid>
                       <b-alert variant="secondary" show>
                         <!-- <h1>EL TAB PARA LOS DATOS VACUNACION</h1> -->
-                        <tabs-vacunaciones>
+                        <tabs-vacunaciones
+                          :persona_id="persona_id"
+                          :info_vacunas="info_vacunas"
+                          :key="vacuna_key"
+                        >
                         </tabs-vacunaciones>
                       </b-alert>
                     </b-container>
@@ -114,7 +147,10 @@
                     <b-container fluid>
                       <b-alert variant="secondary" show>
                         <!-- <h1>EL TAB PARA LOS DATOS MEDICOS</h1> -->
-                        <tabs-datos-medicos>
+                        <tabs-datos-medicos
+                          :persona_id="persona_id"
+                          :info_datos_medicos="info_datos_medicos"
+                        >
                         </tabs-datos-medicos>
                       </b-alert>
                     </b-container>
@@ -145,7 +181,7 @@ import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 
 export default {
   name: "trabajador.datos-personales.show",
-  props: ["personal", "info_numeros"],
+  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros", "info_datos_medicos"],
   components:{
     AdminLayout,
     TabsFamilia,
@@ -162,10 +198,57 @@ export default {
   data(){
     return {
       accion:"",
+      persona_id: this.personal == null ? null : this.personal.id,
+      sgte: false,
+      step: 1,
+      num_dni: null,
+      status_encontrado: null,
+
+      info_documento_principal: null,
+      info_documento_secundarios: [],
+      info_idioma_principal: null,
+      info_idioma_secundarios: [],
+      info_conyugue: null,
+      info_hijos: [],
+
+      //KEYS DE RENDERIZADO
+      documento_key: 0,
+      ubicacion_key: 0,
+      idioma_key: 0,
+      discapacidad_key: 0,
+      estudio_key: 0,
+      familia_key: 0,
+      vacuna_key: 0,
     };
   },
   created(){
-    console.log("correo_personal", this.correo_personal);
+    // console.log("correo_personal", this.correo_personal);
+    if(this.info_documentos.length){
+      this.info_documento_principal = this.info_documentos[0];
+      this.info_documento_secundarios = this.info_documentos.slice(0);
+    }
+    
+    if(this.info_idiomas.length){
+      this.info_idioma_principal = this.info_idiomas[0];
+      this.info_idioma_secundarios = this.info_idiomas.slice(0);
+    }
+
+    if(this.info_familiares.length){
+      this.info_conyugue = this.info_familiares[0];
+      this.info_hijos = this.info_familiares.slice(0);
+    }
+  },
+  beforeUpdate() {
+    if(this.sgte && this.persona_id != null){
+      this.step++;
+      this.documento_key++;
+      this.ubicacion_key++;
+      this.idioma_key++;
+      this.discapacidad_key++;
+      this.estudio_key++;
+      this.familia_key++;
+      this.vacuna_key++;
+    }
   },
 
 }

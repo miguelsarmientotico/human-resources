@@ -750,6 +750,8 @@ class PersonalController extends Controller
         $form = json_decode($newData['infoMedicaForm']);
         try{
             \DB::beginTransaction();
+            $documento_legajo = null;
+
             // dd($request->toArray());
             if($request->hasFile('documento')){
                 $this->validate($request, [
@@ -786,7 +788,7 @@ class PersonalController extends Controller
             $datosMedicos->fecha_inicio_descanso = $form->fecha_inicio_descanso;
             $datosMedicos->fecha_fin_descanso = $form->fecha_fin_descanso;
             $datosMedicos->horas_descanso = $form->horas_descanso;
-            $datosMedicos->documento_legajo_id = $documento_legajo->id;
+            $datosMedicos->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
             $datosMedicos->save();            
             \DB::commit();
             $msg = "Registro de datos medicos exitoso!";
@@ -809,6 +811,7 @@ class PersonalController extends Controller
 
         try{
             \DB::beginTransaction();
+            $documento_legajo = null;
 
             if($request->hasFile('documento')){
                 $this->validate($request, [
@@ -858,7 +861,8 @@ class PersonalController extends Controller
                 $infoMedica->fecha_inicio_descanso = $form->fecha_inicio_descanso;
                 $infoMedica->fecha_fin_descanso = $form->fecha_fin_descanso;
                 $infoMedica->horas_descanso = $form->horas_descanso;
-                $infoMedica->documento_legajo_id = $documento_legajo->id;
+                // $infoMedica->documento_legajo_id = $documento_legajo->id;
+                $infoMedica->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
                 $infoMedica->update();
             }
 
@@ -871,7 +875,7 @@ class PersonalController extends Controller
                 $infoMedica->fecha_inicio_descanso = $form->fecha_inicio_descanso;
                 $infoMedica->fecha_fin_descanso = $form->fecha_fin_descanso;
                 $infoMedica->horas_descanso = $form->horas_descanso;
-                $infoMedica->documento_legajo_id = $documento_legajo->id;
+                // $infoMedica->documento_legajo_id = $documento_legajo->id;
                 $infoMedica->save();  
             }
             
@@ -1259,7 +1263,7 @@ class PersonalController extends Controller
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
                     $infoVacuna->lugar_direccion = $data->lugar_direccion;
-                    $infoVacuna->documento_legajo_id = $documento_legajo->id;
+                    // $infoVacuna->documento_legajo_id = $documento_legajo->id;
                     $infoVacuna->update();
                 }
                 if($data->id == null){
@@ -1270,7 +1274,7 @@ class PersonalController extends Controller
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
                     $infoVacuna->lugar_direccion = $data->lugar_direccion;
-                    $infoVacuna->documento_legajo_id = $documento_legajo->id;
+                    // $infoVacuna->documento_legajo_id = $documento_legajo->id;
                     $infoVacuna->save();
                 }
             }

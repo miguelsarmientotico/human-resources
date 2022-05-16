@@ -184,8 +184,8 @@ export default {
     } else {
       this.idiomaForm = {
         idioma_id: this.info_idioma.idioma_id,
-        nivel_conversacion: this.info_idioma.nivel_conversacion,
-        nivel_escritura: this.info_idioma.nivel_escritura,
+        nivel_conversacion: this.info_idioma.nivel_conversacion.trim(),
+        nivel_escritura: this.info_idioma.nivel_escritura.trim(),
         tipo_documento_legajo_id: 2,
         persona_id: this.persona_id,
         es_principal: this.principal,
