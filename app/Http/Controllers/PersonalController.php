@@ -21,6 +21,7 @@ use App\Models\InfoVacuna;
 use App\Models\InfoNumeros;
 use App\Models\InfoMedica;
 use App\Models\TipoVacuna;
+use App\Models\TemporalPersona;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 class PersonalController extends Controller
@@ -204,9 +205,11 @@ class PersonalController extends Controller
 
     public function update(Request $request, Persona $personal)
     {
+
+
         try {
             \DB::beginTransaction();
-
+            
             $personal->nombres = $request->nombres;
             $personal->apellido_paterno = $request->apellido_paterno;
             $personal->apellido_materno = $request->apellido_materno;
@@ -217,6 +220,7 @@ class PersonalController extends Controller
             $personal->correo_principal = $request->correo_principal;
             $personal->estado_civil = $request->estado_civil;
             $personal->grupo_sanguineo = $request->grupo_sanguineo;
+            \Log::info( $personal);
             $personal->update();
 
             \DB::commit();
@@ -228,6 +232,7 @@ class PersonalController extends Controller
             $msg = "No se pudo actualizar el Personal.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
+     
     }
 
     public function destroy(Persona $persona){
