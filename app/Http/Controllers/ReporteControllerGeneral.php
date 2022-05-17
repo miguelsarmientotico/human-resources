@@ -32,6 +32,8 @@ use App\Models\Ubicacion;
 use App\Models\TipoTrabajador;
 use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
+use App\Models\TemporalPersona;
+use App\Models\Persona;
 
 
 use Illuminate\Database\Eloquent\Relations\Pivot;
@@ -46,7 +48,8 @@ class ReporteControllerGeneral extends Controller
     public function index()
     {
         
-        // $grados = ['value' => 'NA', 'text' => 'NA'];
+  
+
         $grados = Grado::select('descripcion as value', 'descripcion as text')->orderBy('descripcion','ASC')->get();
 
         $institucion = Institucion::select('descripcion as value', 'descripcion as text')->orderBy('descripcion','ASC')->get();
@@ -62,7 +65,7 @@ class ReporteControllerGeneral extends Controller
         $categoria_trabajador = CategoriaTrabajador::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
 
 
-        \Log::info($grados);
+        
         $convenios_dataset=2;
         return Inertia::render('Escalafon/Reportes/ListaReportes',[
             'grados' => $grados,
@@ -716,6 +719,87 @@ public function listarVacunaPersona(Request $request){
             return [];
         }
 
+    }
+
+    public function getReporteListarNoRegistrados(Request $request)
+    {
+             // \Log::info($personal);
+             $listaTemp=collect([]);
+             $personal= new Persona();
+             $temporal = TemporalPersona::select('dni','correo')->get();
+         
+             try{
+                 foreach ($temporal as $key => $detalle) {
+                     $x = (object) array('dni'=>trim($detalle->dni),
+                                         'correo'=>trim($detalle->correo));
+                     // $listaTemp->push($x);
+                     $listPersona = Persona::select('personas.*','documento_identidades.numero_documento')
+                     ->join('documento_identidades','personas.id','=', 
+                     'documento_identidades.persona_id')
+                     ->where('documento_identidades.numero_documento','=', $x->dni)
+                     ->get();
+                     // $listPersonas = Persona::select('personas.*')   
+                     // ->where('fecha_nacimiento','=', $listPersona[0]->fecha_nacimiento)
+                     // ->get();
+                     if($listPersona->count()!=0){
+                     foreach ((object)$listPersona as $key => $per) {
+                         
+                         try{
+                             // \DB::beginTransaction();
+                             $personal =  $per;
+                             // $persona = new Persona();
+                             // $per->id = $per->id;
+                             // $per->nombres = $per->nombres;
+                             // $per->apellido_paterno = $per->apellido_paterno;
+                             // $per->apellido_materno = $per->apellido_materno;
+                             // $per->nacionalidad = $per->nacionalidad;
+                             // $per->sexo = $per->sexo;
+                             // $per->fecha_nacimiento = $per->fecha_nacimiento;
+                             $personal->correo_institucional =$x->correo;
+                             $personal->correo_principal=$x->correo;
+                             // $per->estado_civil = $per->estado_civil;
+                             // $per->grupo_sanguineo = $per->grupo_sanguineo;
+                             // $per->path = $per->path;
+                             // $per->created_at = now();
+                             // $per->updated_at = now();
+                             // $per->deleted_at = $per->deleted_at;
+                             // $personal->update();
+                             // \Log::info($personal);
+                          
+                     }catch(\Exception $e){
+                         \DB::rollBack();
+                         \Log::info("No se actualizo");
+                         \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+                         $msg = "No se pudo actualizar el Personal.";
+                         return response()->json(['status' => false, 'mensaje' => $msg]);
+                     }   
+     
+                     }
+                 }else{
+             
+                     $n = (object) array('dni'=>trim($detalle->dni),
+                                      'correo'=>trim($detalle->correo));
+                    
+                     $listaTemp->push($n);
+                  
+     
+                 }
+
+                 }
+              }catch(\Exception $e){
+     
+              }
+     
+              
+
+            if($listaTemp){
+                return $listaTemp;
+            }
+            else{
+                return [];
+            }
+            //   \Log::info($listaTemp);
+       
     }
 
     public function getReporteConveniosCoordinadores()

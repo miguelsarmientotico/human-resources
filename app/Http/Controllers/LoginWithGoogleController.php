@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Laravel\Socialite\Facades\Socialite;
 use App\Models\Persona;
+use App\Models\User;
 use App\Models\ModelRoles;
 use App\Models\AccesoGoogle;
 use App\Models\User;
@@ -39,21 +40,29 @@ class LoginWithGoogleController extends Controller
             }else{
                
                 try {
-                    // $finduser = Persona::where('email', $google_user->email)->first();
-                    $list_roles=collect([]);
-                    $list_roles->push(5);
-                    $usuario = new User();
-                    $usuario->name = $google_user->name;
-                    $usuario->password = "12345678";
-                    $usuario->email =$google_user->email;
-                    //$usuario->password = bcrypt($request->password);
-                    $usuario->syncRoles($list_roles);
-                    
-                    if($usuario->save()){
-                        $finduser = User::where('email', $google_user->email)->first();
-                        Auth::login($finduser);
-                        return redirect()->intended('admin/dashboard');
+                    $finduser = Persona::where('correo_institucional', $google_user->email)->first();
+                    \Log::info($finduser);
+                    \Log::info("--------------");
+                    if($finduser){
+                        $list_roles=collect([]);
+                        $list_roles->push(5);
+                        $usuario = new User();
+                        $usuario->name = $google_user->name;
+                        $usuario->password = "12345678";
+                        $usuario->email =$google_user->email;
+                        //$usuario->password = bcrypt($request->password);
+                        $usuario->syncRoles($list_roles);
+                        
+                        if($usuario->save()){
+                            $finduser = User::where('email', $google_user->email)->first();
+                            Auth::login($finduser);
+                            return redirect()->intended('admin/dashboard');
+                        }
+                    }else{
+                        \Session::flash('errorLoginMessage', "Lo sentimos, esta aplicación es solo para personal registrado en el Sistema de Recursos Humanos");
+                        return redirect()->to('acceso-admin');
                     }
+                  
                
                 } catch (\Exception $e) {
              
