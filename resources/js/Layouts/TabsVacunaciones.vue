@@ -73,12 +73,15 @@
         <b-row>
           <b-col>
             <b-form-group label="Fecha de vacunación:" class="label" label-size="sm">
-              <b-form-datepicker
+              <b-form-input
+                type= "date"
                 v-model="input.fecha_vacuna"
                 :disabled="accion == 'Mostrar'"
                 size="sm"
                 class="mb-2 input"
-                placeholder="Seleccione fecha"
+                id="datepicker-dateformat2"
+                locale="es-ES"
+                placeholder="Ingrese ó seleccione fecha de vacunación"
                 :date-format-options="{
                   year: 'numeric',
                   month: 'numeric',
@@ -86,7 +89,7 @@
                 }"
                 trim
               >
-              </b-form-datepicker>
+              </b-form-input>
             </b-form-group>
           </b-col>
           <b-col>

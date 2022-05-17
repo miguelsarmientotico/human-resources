@@ -167,24 +167,21 @@
                 class="label"
                 invalid-feedback="Debe seleccionar la fecha de nacimiento"  
                 >
-                  <b-form-datepicker
-                    id="example-datepicker"
+                  <b-form-input
                     v-model="legajoForm.fecha_nacimiento"
-                    :disabled="accion == 'Mostrar'"
+                    type="date"
                     class="input"
-                    locale="es-ES"
-                    placeholder="Seleccione fecha"
+                    :disabled="accion == 'Mostrar'"
+                    placeholder="Ingrese ó seleccione fecha de nacimiento"
+                    autocomplete="off"
+                    id="datepicker-dateformat2"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
+                    locale="es-ES"
                     trim
                   >
-                  <template v-slot:first>
-                        <option :value="null" disabled>Fije fecha de nacimiento</option>
-                  </template>
-                  </b-form-datepicker>
+                  </b-form-input>
                 </b-form-group>
-
               </b-col>
-
             </b-row>
             <b-row>
               <b-col>

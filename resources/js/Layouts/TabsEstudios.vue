@@ -58,16 +58,19 @@
                 class="label"
                 invalid-feedback="Fije la fecha de obtencion"  
                 >
-                  <b-form-datepicker
-                    v-model="estudioForm.fecha_obtencion"
+                  <b-form-input
                     size="sm"
+                    type="date"
+                    v-model="estudioForm.fecha_obtencion"
                     class="mb-2 input"
                     :disabled="accion == 'Mostrar'"
-                    placeholder="Seleccione fecha"
+                    placeholder="Ingrese ó seleccione fecha de obtención del Grado y/o Titulo"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     trim
+                    id="datepicker-dateformat2"
+                    locale="es-ES"
                     >
-                    </b-form-datepicker>
+                    </b-form-input>
                 </b-form-group>
               </b-col>
               <b-col>
@@ -89,7 +92,7 @@
                     </template>
                   </b-form-select> -->
                   <v-select
-                      size="lg"
+                      size="sm"
                       v-model="estudioForm.institucion_id"
                       :options="optionsInstitucion"
                       class="input"

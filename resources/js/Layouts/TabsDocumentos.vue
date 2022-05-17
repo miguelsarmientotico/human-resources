@@ -48,21 +48,23 @@
             </b-form-group>
           </b-col>
           <b-col>
-            <b-form-group label-size="sm" id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"
+            <b-form-group id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"
             :state="validar_fechaV"
             class="label"
             invalid-feedback="Indique la fecha de vencimiento"
             >
-              <b-form-datepicker
+              <b-form-input
+                type="date"
                 v-model="documentoForm.fecha_vencimiento"
-                size="sm"
                 :disabled="accion == 'Mostrar'"
-                placeholder="Seleccione fecha"
+                placeholder="Ingrese ó seleccione fecha de vencimiento"
                 :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                 class="input"
+                id="datepicker-dateformat2"
+                locale="es-ES"
                 trim
                 >
-                </b-form-datepicker>
+                </b-form-input>
             </b-form-group>
           </b-col>
         </b-row>
