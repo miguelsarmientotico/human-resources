@@ -63,6 +63,8 @@ use App\Http\Controllers\EventoController;
 use App\Http\Controllers\TipoTrabajadorController;
 use App\Http\Controllers\CondicionTrabajadorController;
 use App\Http\Controllers\CategoriaTrabajadorController;
+use App\Http\Controllers\ValidacioneController;
+use App\Http\Controllers\EstadoValidacioneController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -363,6 +365,12 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/categoria_trabajadores/{categoria_trabajadore}/restaurar', [CategoriaTrabajadorController::class, 'restore'])->name('categoria_trabajadores.restore');
   Route::resource('categoria_trabajadores', CategoriaTrabajadorController::class);
+
+  Route::post('/validaciones/{validacione}/restaurar', [ValidacioneController::class, 'restore'])->name('validaciones.restore');
+  Route::resource('validaciones', ValidacioneController::class);
+
+  Route::post('/estado_validaciones/{estado_validacione}/restaurar', [EstadoValidacioneController::class, 'restore'])->name('estado_validaciones.restore');
+  Route::resource('estado_validaciones', EstadoValidacioneController::class);
 
   //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
     //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');

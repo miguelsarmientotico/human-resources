@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Validacione;
+use Inertia\Inertia;
+use Illuminate\Support\Facades\Hash;
+
+class ValidacioneController extends Controller
+{
+  public function index(Request $request)
+  {
+    $validaciones = Validacione::select('*')->get();
+    if(!$request->has('page')){
+      return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones'));
+    }
+
+    $query = Validacione::where('id', 'like', '%' . $request->filter . '%')
+      ->orderBy('id', 'ASC');
+
+    $sortby = $request->sortby;
+
+    if ($sortby && !empty($sortby)) {                        
+      $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+      $query = $query->orderBy($sortby, $sortdirection);
+    }
+    else {
+      $query = $query->withTrashed();
+    }      
+
+    return $query->paginate($request->size);
+  }  
+
+  public function show(Validacione $validacione){
+    //dd($validacione);
+    $validaciones = Validacione::select('*')->get();
+    return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione','validaciones'));
+  }
+
+  public function create()
+  {
+    $validacione = null;
+    $validaciones = Validacione::select('*')->get();
+    return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione', 'validaciones'));
+  }
+
+  public function store(Request $request)
+  {
+
+    $input = $request->validate([
+      'nombre' => 'required',
+      'acronimo' => 'required',
+      'short' => 'required',
+    ]);
+
+    $validacione = new Validacione;
+    $validacione->nombre = $request->nombre;
+    $validacione->parent_id = $request->parent_id;
+    $validacione->acronimo = $request->acronimo;
+    $validacione->short = $request->short;
+
+    if ($validacione->save()) {
+      $result = ['successMessage' => 'Validacione creada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear el Validacione'];
+    }
+
+    return redirect()->route('escalafon.validaciones.index')->with($result);
+  }
+
+  public function update(Request $request, Validacione $validacione)
+  {
+    $input = $request->validate([
+      'nombre' => 'required',
+      'acronimo' => 'required',
+      'short' => 'required',
+    ]);
+
+    $validacione->nombre = $request->nombre;
+    $validacione->parent_id = $request->parent_id;
+    $validacione->acronimo = $request->acronimo;
+    $validacione->short = $request->short;
+
+    if ($validacione->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
+    return redirect()->route('escalafon.validaciones.index')->with($result);
+  }
+
+  public function destroy(Validacione $validacione){
+    if ($validacione->delete()) {
+      $result = ['successMessage' => 'Validacione eliminada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo eliminar el Validacione'];
+    }
+
+    return redirect()->back()->with($result);
+  }
+
+  public function restore($id) 
+  {                   
+    try {
+      $validacione = Validacione::withTrashed()->findOrFail($id);
+      $validacione->restore();
+      $result = ['successMessage' => 'Validacione restaurada con éxito'];
+    }
+    catch(\Exception $e) {
+      $result = ['errorMessage' => 'No se pudo restaurar el Validacione'];
+      \Log::warning('Validacione@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+    }        
+
+    return redirect()->back()->with($result);
+  }
+}

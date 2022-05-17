@@ -144,7 +144,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.condicion_trabajadores.index",
-  props:['dependencias'],
+  props:['condicion_trabajadores'],
   components: {
     AdminLayout,
   },
@@ -188,6 +188,9 @@ export default {
       sortDirection: "asc",
       filter: null,
     };
+  },
+  created(){
+    console.log(this.condicion_trabajadores);
   },
   methods: {
 

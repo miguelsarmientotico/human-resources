@@ -170,6 +170,21 @@ export default {
           icon: "uil-books",
         },
         {
+          name: "validaciones",
+          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+          children: [
+            {
+              name: "Validaciones",
+              path: route("escalafon.validaciones.index"),
+            },
+            {
+              name: "Pendientes",
+              path: route("escalafon.validaciones.index"),
+            },
+          ],
+          icon: "uil-user-square",
+        },
+        {
           name: "configuración",
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
           children: [
@@ -252,6 +267,14 @@ export default {
             {
               name: "Instituciones",
               path: route("escalafon.instituciones.index"),
+            },
+            {
+              name: "Validaciones",
+              path: route("escalafon.validaciones.index"),
+            },
+            {
+              name: "Estado de Validaciones",
+              path: route("escalafon.estado_validaciones.index"),
             },
           ],
           icon: "uil-cog",
