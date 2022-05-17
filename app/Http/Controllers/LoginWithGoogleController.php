@@ -7,6 +7,7 @@ use Laravel\Socialite\Facades\Socialite;
 use App\Models\Persona;
 use App\Models\ModelRoles;
 use App\Models\AccesoGoogle;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Exception;
 
