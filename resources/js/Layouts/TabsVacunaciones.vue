@@ -38,7 +38,11 @@
         </b-row>
         <b-row>
           <b-col>
-            <b-form-group label-size="sm" label="Tipo de Vacuna:" class="label">
+            <b-form-group 
+              :state="v_tipo_vacuna(i)"
+              label-size="sm" label="Tipo de Vacuna:" class="label"
+              invalid-feedback="Debe seleccionar el tipo de vacuna"
+              >
               <b-form-select
                 size="sm"
                 v-model="input.tipo_vacuna_id"
@@ -54,7 +58,11 @@
             </b-form-group>
           </b-col>
           <b-col>
-            <b-form-group label-size="sm" label="Número de Dosis:" class="label">
+            <b-form-group
+            :state="v_numero_dosis(i)"
+             label-size="sm" label="Número de Dosis:" class="label"
+             invalid-feedback="Debe seleccionar el número de la dosis"
+             >
               <b-form-select
                 size="sm"
                 v-model="input.numero_dosis"
@@ -72,7 +80,11 @@
         </b-row>
         <b-row>
           <b-col>
-            <b-form-group label="Fecha de vacunación:" class="label" label-size="sm">
+            <b-form-group 
+              :state="v_fecha(i)"
+              label="Fecha de vacunación:" class="label" label-size="sm"
+              invalid-feedback="Debe ingresar la fecha de vacunación"
+              >
               <b-form-input
                 type= "date"
                 v-model="input.fecha_vacuna"
@@ -93,10 +105,14 @@
             </b-form-group>
           </b-col>
           <b-col>
-            <b-form-group label="Fabricante - #Lote:" class="label" label-size="sm">
+            <b-form-group label="Fabricante - #Lote:" class="label" label-size="sm"
+            :state="v_fabricante_lote(i)"
+            invalid-feedback="Debe ingresar el fabricante - lote"
+            >
               <b-form-input
                 v-model="input.fabricante_lote"
                 size="sm"
+                :formatter="formatter"
                 :readonly="accion == 'Mostrar'"
                 class="input"
                 placeholder="Ingrese el fabricante y el número de lote"
@@ -110,10 +126,14 @@
         </b-row>
         <b-row>
           <b-col>
-            <b-form-group label="Lugar de vacunación:" class="label" label-size="sm">
+            <b-form-group label="Lugar de vacunación:" class="label" label-size="sm"
+              :state="v_lugar_vacuna(i)"
+              invalid-feedback="Debe ingresar el lugar de vacunacion"
+            >
               <b-form-input
                 size="sm"
                 v-model="input.lugar_direccion"
+                :formatter="formatter"
                 class="input"
                 :readonly="accion == 'Mostrar'"
                 placeholder="Ingrese el lugar de vacunación"
@@ -202,7 +222,7 @@
           <b-button
             squared
             v-if="accion == 'Crear'"
-            @click="registrar()"
+            @click="validar()"
             variant="success"
           >
             Registrar
@@ -217,7 +237,7 @@
           <b-button
             squared
             v-if="accion == 'Editar'"
-            @click="actualizar()"
+            @click="validar()"
             variant="success"
           >
             Actualizar
@@ -263,6 +283,12 @@ export default {
           tipo_documento_legajo_id: 6,
         },
       ],
+      state_registro: false,  
+      flag_tipo_vacuna: null,
+      flag_numero_dosis: null,
+      flag_fecha_vacuna: null,
+      flag_fabricante_lote: null,
+      flag_lugar_direccion: null,
     };
   },
   created() {
@@ -304,6 +330,48 @@ export default {
     //    this.actualizar();
   },
   methods: {
+    v_tipo_vacuna(idx){
+      this.flag_tipo_vacuna = (this.state_registro && this.vacunaForm[idx].tipo_vacuna_id == null) ?  false : true;
+      return (this.state_registro && this.vacunaForm[idx].tipo_vacuna_id == null) ?  false : true;
+    },
+    v_numero_dosis(idx){
+      this.flag_numero_dosis = (this.state_registro && this.vacunaForm[idx].numero_dosis == null) ?  false : true;
+      return (this.state_registro && this.vacunaForm[idx].numero_dosis == null) ?  false : true;
+    },
+    v_fecha(idx){
+      this.flag_fecha_vacuna = (this.state_registro && this.vacunaForm[idx].fecha_vacuna == null) ?  false : true;
+      return (this.state_registro && this.vacunaForm[idx].fecha_vacuna == null) ?  false : true;
+    },
+    v_fabricante_lote(idx){
+      this.flag_fabricante_lote = (this.vacunaForm[idx].fabricante_lote == null) ? false : this.vacunaForm[idx].fabricante_lote.length >= 3 && this.vacunaForm[idx].fabricante_lote.length <= 50;
+      if(this.state_registro)
+        return (this.vacunaForm[idx].fabricante_lote == null) ? false : this.vacunaForm[idx].fabricante_lote.length >= 3 && this.vacunaForm[idx].fabricante_lote.length <= 50;
+      return (this.vacunaForm[idx].fabricante_lote == null) ? null : this.vacunaForm[idx].fabricante_lote.length >= 3 && this.vacunaForm[idx].fabricante_lote.length <= 50;
+    },
+    v_lugar_vacuna(idx){
+      this.flag_lugar_direccion = (this.vacunaForm[idx].fabricante_lote == null) ? false : this.vacunaForm[idx].fabricante_lote.length >= 10 && this.vacunaForm[idx].fabricante_lote.length <= 50;
+      if(this.state_registro)
+        return (this.vacunaForm[idx].lugar_direccion == null) ? false : this.vacunaForm[idx].lugar_direccion.length >= 10 && this.vacunaForm[idx].lugar_direccion.length <= 50;
+      return (this.vacunaForm[idx].lugar_direccion == null) ? null : this.vacunaForm[idx].lugar_direccion.length >= 10 && this.vacunaForm[idx].lugar_direccion.length <= 50;
+    },
+    validar(){
+      this.state_registro = true;
+      if(
+        this.flag_tipo_vacuna == false || this.flag_tipo_vacuna == null ||
+        this.flag_numero_dosis == false || this.flag_numero_dosis == null ||
+        this.flag_fecha_vacuna == false || this.flag_fecha_vacuna == null ||
+        this.flag_fabricante_lote == false || this.flag_fabricante_lote == null ||
+        this.flag_lugar_direccion == false || this.flag_lugar_direccion == null 
+        )
+          return;
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
+    },
+    formatter (value) {
+      return String(value).substring(0,50).toUpperCase();
+    },
     add() {
       this.vacunaForm.push({
         id: null,

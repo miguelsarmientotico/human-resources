@@ -13,11 +13,14 @@
             <b-form-group label="Examen médico:" 
               style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
               label-size="sm"
+              :state="validar_examen_medico"
+              invalid-feedback="Debe ingresar el concepto"
             >
               <b-form-input
                     v-model="infoMedicaForm.descripcion_examen"
                     :readonly="accion == 'Mostrar'"
                     size="sm"
+                    :formatter="formatter"
                     autocomplete="off"
                     placeholder="Ingrese descripción y/o nombre del examen medico ha registrar"
                     class="input"
@@ -25,17 +28,19 @@
               ></b-form-input>
             </b-form-group>
           </b-col>          
-          <b-col>
+          <b-col cols="4">
             <b-form-group label="Fecha examén:" 
               style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
               label-size="sm"
+              :state="validar_fecha"
+              invalid-feedback="Debe fijar la fecha del exámen"
             >
               <b-form-datepicker
                     v-model="infoMedicaForm.fecha_examen"
                     :disabled="accion == 'Mostrar'"
                     size="sm"
                     class="mb-2 input"
-                    placeholder="Fije fecha que realizó el examen medico"
+                    placeholder="Fijar fecha exámen"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     trim
               >
@@ -48,6 +53,8 @@
             <b-form-group label="Fecha inicial descanso medico:" 
               style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
               label-size="sm"
+              :state="validar_fecha_inicio"
+              invalid-feedback="Debe fijar la fecha inicio del descanso"
             >
               <b-form-datepicker
                 v-model="infoMedicaForm.fecha_inicio_descanso"
@@ -65,11 +72,14 @@
             <b-form-group label="Fecha final descanso medico:" 
               style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
               label-size="sm"
+              :state="validar_fecha_fin"
+              invalid-feedback="Debe fijar la fecha fin del descanso"
             >
               <b-form-datepicker
                 v-model="infoMedicaForm.fecha_fin_descanso"
                 :disabled="accion == 'Mostrar'"
                 size="sm"
+                :min="min_final"
                 class="mb-2 input"
                 placeholder="Fije fecha fin"
                 :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
@@ -86,7 +96,7 @@
               <b-form-input
                     v-model="infoMedicaForm.horas_descanso"
                     size="sm"
-                    :readonly="accion == 'Mostrar'"
+                    :readonly="true"
                     autocomplete="off"
                     placeholder="Ingrese las horas del descanso medico"
                     class="input"
@@ -154,7 +164,7 @@
         <b-row class="text-center">
           <b-col>
                 <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
-                <b-button squared v-if="accion == 'Crear'" @click="registrar()" variant="success"
+                <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
                 >
                   Registrar
                 </b-button>
@@ -164,7 +174,7 @@
                   variant="warning"
                   >Editar</b-button
                 >              
-                <b-button squared v-if="accion == 'Editar'" @click="actualizar()" variant="success">
+                <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
                   Actualizar
                 </b-button>
           </b-col>
@@ -180,6 +190,9 @@ export default {
       info_datos_medicos: Array,
     },
     data() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const minDate = new Date(today);
       return {
           accion: "",
           has_file: false,
@@ -195,12 +208,14 @@ export default {
             fecha_fin_descanso: null,
             horas_descanso: null,
             tipo_documento_legajo_id: 7,
-          }
+          },
+          min_inicial: minDate,
+          min_final: null,
+          state_registro: false,
       }
     },
     created(){
-      // console.log("this.info_datos_medicos", this.persona_id);
-      console.log("this.info_datos_medicos", this.info_datos_medicos);
+      // console.log("this.info_datos_medicos", this.persona_id);      
       if(!this.info_datos_medicos || this.info_datos_medicos.length == 0){
         this.accion = "Crear";
       } else {
@@ -218,7 +233,59 @@ export default {
         this.has_file = this.info_datos_medicos[0].documento_legajo_id ? true : false;
       }
     },
+    computed: {
+      validar_examen_medico(){
+        if(this.state_registro)
+          return (this.infoMedicaForm.descripcion_examen == null) ? false : this.infoMedicaForm.descripcion_examen.length >= 5 && this.infoMedicaForm.descripcion_examen.length <= 50;
+        return (this.infoMedicaForm.descripcion_examen == null) ? null : this.infoMedicaForm.descripcion_examen.length >= 5 && this.infoMedicaForm.descripcion_examen.length <= 50;
+      },
+      validar_fecha(){
+        return (this.state_registro && this.infoMedicaForm.fecha_examen == null) ?  false : true;
+      },
+      validar_fecha_inicio(){
+        return (this.state_registro && this.infoMedicaForm.fecha_inicio_descanso == null) ?  false : true;
+      },
+      validar_fecha_fin(){
+        return (this.state_registro && this.infoMedicaForm.fecha_fin_descanso == null) ?  false : true;
+      }
+    },
+    watch: {
+      "infoMedicaForm.fecha_fin_descanso" (val){
+        let inicial = new Date(`${this.infoMedicaForm.fecha_inicio_descanso}`);
+        let final = new Date(`${this.infoMedicaForm.fecha_fin_descanso}`);
+        // inicial = this.infoMedicaForm.fecha_inicio_descanso;
+        // final = this.infoMedicaForm.fecha_fin_descanso;
+        if(val != null){
+          this.infoMedicaForm.horas_descanso = Math.abs(inicial - final) / 36e5;
+        }
+      },
+      "infoMedicaForm.fecha_inicio_descanso" (val){
+        if(val != null){
+          this.min_final = new Date(`${this.infoMedicaForm.fecha_inicio_descanso}`);
+          this.min_final.setDate(this.min_final.getDate() + 2);
+        }        
+      }
+    },
     methods:{
+      validar(){
+        this.state_registro = true;
+        if(
+          this.validar_examen_medico == false || this.validar_examen_medico == null ||
+          this.validar_fecha == false || this.validar_fecha == null ||
+          this.validar_fecha_inicio == false || this.validar_fecha_inicio == null ||
+          this.validar_fecha_fin == false || this.validar_fecha_fin == null
+        )
+        return;
+
+        if(this.accion == "Crear")
+          this.registrar();
+        else if(this.accion == "Editar")
+          this.actualizar();
+
+      },
+      formatter (value) {
+        return String(value).substring(0,50).toUpperCase();
+      },
       limpiar(){
         
       },
