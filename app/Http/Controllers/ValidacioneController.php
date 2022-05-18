@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Validacione;
+use App\Models\TipoValidacione;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -41,24 +42,20 @@ class ValidacioneController extends Controller
   public function create()
   {
     $validacione = null;
-    $validaciones = Validacione::select('*')->get();
-    return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione', 'validaciones'));
+    $tipo_validaciones = TipoValidacione::select('*')->get();
+    return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione', 'tipo_validaciones'));
   }
 
   public function store(Request $request)
   {
-
+    dd($request);
     $input = $request->validate([
-      'nombre' => 'required',
-      'acronimo' => 'required',
-      'short' => 'required',
     ]);
 
     $validacione = new Validacione;
-    $validacione->nombre = $request->nombre;
-    $validacione->parent_id = $request->parent_id;
-    $validacione->acronimo = $request->acronimo;
-    $validacione->short = $request->short;
+    //$validacione->persona_id = $request->pesona_id;
+    $validacione->persona_id = 1;
+    $validacione->estado_validacion_id = 1;
 
     if ($validacione->save()) {
       $result = ['successMessage' => 'Validacione creada con éxito'];

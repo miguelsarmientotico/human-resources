@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.validaciones.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Lista de Validaciones</inertia-link>
+            <inertia-link :href="route('escalafon.validaciones.index')">Lista de Validaciones</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Validacion</li>
         </ol>
@@ -29,30 +29,19 @@
           </b-form-group>
           <b-form-group id="input-group-2" label="Tipo de Validacion:" label-for="input-2">
             <b-form-select 
-              id="input-9" 
-              v-model="institucionForm.parent_id"
-              :disabled="accion == 'Mostrar'"
+              v-model="institucionForm.tipo_validaciones"
+              multiple 
+              :select-size="4"
             >
-              <template v-slot:first>
-                <option 
-                  :value="null" 
-                  :key="null" 
-                  selected 
-                >
-                  NINGUNO
-                </option>
-              </template>
               <option
-                v-for="dependencia in dependencias"
-                :key="dependencia.id"
-                :value="dependencia.id"
+                v-for="tipo_validacione in tipo_validaciones"
+                :key="tipo_validacione.id"
+                :value="tipo_validacione.id"
               >
-                {{ dependencia.nombre }}
+                {{ tipo_validacione.nombre }}
               </option>
             </b-form-select>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
+
           </b-form-group>
           <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
             Registrar
@@ -78,8 +67,8 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
-  name: "escalafon.dependencias.show",
-  props: ["dependencia","dependencias"],
+  name: "escalafon.validaciones.show",
+  props: ["validacione","tipo_validaciones"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -92,27 +81,30 @@ export default {
     //console.log(responseUbigeos);
     return {
       accion: "",
+      selected: [0],
+      options: [
+          { value: 'a', text: 'Datos Personales' },
+          { value: 'b', text: 'Documentos de Identidad' },
+          { value: 'c', text: 'Datos de Ubicacion' },
+          { value: 'e', text: 'Idiomas' },
+          { value: 'f', text: 'Discapacidades' },
+          { value: 'g', text: 'Estudios Realizados' }
+      ],
       institucionForm: {
-        parent_id: null,
+        persona_id: null,
       },
 
       // ejemplo para los selects
-      selected: null,
-      options: [
-          { value: null, text: 'Seleccione una opcion' }
-      ]
       // datapicker'
     };
   },
   created() {
-    if (!this.dependencia || !this.dependencia.id) {
+    console.log(this.tipo_validaciones);
+    if (!this.validacione || !this.validacione.id) {
       this.accion = "Crear";
     } else {
       this.institucionForm = {
-        nombre: this.dependencia.nombre,
-        parent_id: this.dependencia.parent_id,
-        acronimo: this.dependencia.acronimo,
-        short: this.dependencia.short,
+        persona_id: this.validacione.persona_id,
       };
 
       this.accion = "Mostrar";
@@ -126,15 +118,15 @@ export default {
       return value.toUpperCase();
     },
     registrar() {
-      this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
+      this.$inertia.post(route("escalafon.validaciones.store"), this.institucionForm);
     },
     actualizar() {
       // debugger;
       console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.validaciones.update", [this.validacione.id]), this.institucionForm);
     },
     cancelar() {
-      this.$inertia.get(route("escalafon.dependencias.index"));
+      this.$inertia.get(route("escalafon.validaciones.index"));
     }
   },
 };
