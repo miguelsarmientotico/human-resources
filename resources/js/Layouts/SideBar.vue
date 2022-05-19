@@ -167,10 +167,6 @@ export default {
               path: route("escalafon.personales.index"),
             },
             {
-              name: "Busqueda de Personas2",
-              path: route("escalafon.busqueda.index"),
-            },
-            {
               name: "Busqueda de Personas",
               path: route("escalafon.busqueda.index"),
             },
@@ -189,10 +185,10 @@ export default {
               name: "Pendientes",
               path: route("escalafon.validaciones.index"),
             },
-            //{
-            //name: "Temporal Datos personales",
-            //path: route("escalafon.temp_dato_personales.create"),
-            //},
+            {
+              name: "Temporal Datos personales",
+              path: route("escalafon.temp_dato_personales.create"),
+            },
           ],
           icon: "uil-user-square",
         },
@@ -350,7 +346,7 @@ export default {
           children: [
             {
               name: "Datos Personales",
-              //path: route("trabajador.datos-personales.index"),
+              path: route("trabajador.datos-personales.index"),
             },
           ],
           icon: "uil-user",

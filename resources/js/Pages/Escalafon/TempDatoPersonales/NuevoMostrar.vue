@@ -32,7 +32,9 @@
             </b-modal>
           </b-col>
           <b-col cols="auto" class="p-3">
-            <b-button variant="success">Salir</b-button>
+            <inertia-link :href="route('escalafon.validaciones.index')">
+              <b-button variant="success">Salir</b-button>
+            </inertia-link>
           </b-col>
         </b-row>
       </div>    
@@ -42,7 +44,7 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="p-2 text-white d-block bg-dark">Datos Personales del Trabajador</span>
+                <span class="p-2 text-white d-block bg-dark">Informacion del Familiar</span>
               </b-col>
             </b-row>
             <div class="card-header">
@@ -141,17 +143,6 @@
               </b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Correo Institucional:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Correo Institucional"
-                    placeholder="Correo Institucional"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>
-                <b-col>
                   <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
                     <b-form-input
                     id="input-1"
@@ -195,7 +186,28 @@
              </b-card>
             </div>
           </b-col>
-        </b-row>                    
+        </b-row>                                       
+    </div>
+    <div class="card">
+      <b-row>
+        <b-col>
+          <div class="card-header">
+            <b-row class="text-center">
+              <b-col>
+                <b-button variant="warning">Editar</b-button>
+              </b-col>
+              <b-col>
+                <b-button variant="success">Completo</b-button>
+              </b-col>
+              <b-col>
+                <b-button variant="danger">Incompleto</b-button>
+              </b-col>
+            </b-row>
+          </div>
+        </b-col>
+        <b-col>     
+        </b-col>
+      </b-row>
     </div>
   </admin-layout>
 </template>
