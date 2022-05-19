@@ -126,7 +126,7 @@
                   </b-card-text>
                 </b-tab>
 
-                <b-tab title="Datos Vacunación" title-item-class="mytab">
+                <b-tab :disabled="persona_id == null" title="Datos Vacunación" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
                       <b-alert variant="secondary" show>
@@ -142,7 +142,7 @@
                   </b-card-text>
                 </b-tab>
 
-                <b-tab title="Datos Medicos" title-item-class="mytab">
+                <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
                       <b-alert variant="secondary" show>
