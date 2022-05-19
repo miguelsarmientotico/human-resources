@@ -652,9 +652,20 @@
         :sort-direction="sortDirection"
         stacked="md"
         show-empty
+        filter-debounce:1000
         small
+        filter-debounce="espere"
+        empty-filtered-text="no se encontro nada"
+        empty-text="No hay registros para mostrar"
         @filtered="onFiltered"
+        
       >
+      <template #table-busy>
+        <div class="text-center text-danger my-2">
+          <b-spinner class="align-middle"></b-spinner>
+          <strong>Loading...</strong>
+        </div>
+      </template>
         <!-- <template #cell(name)="row">
           {{ row.value.first }} {{ row.value.last}} {{ row.value.nombres}}
         </template> -->
@@ -662,7 +673,13 @@
         <!-- <template #cell(index)="data">
           {{ data.index + 1 }}
         </template> -->
-
+        <!-- <template #cell(actions2)="row">
+            <div class="text-center text-danger my-2">
+              {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
+            <b-spinner class="align-middle"></b-spinner>
+            <strong>Loading...</strong>
+          </div>
+        </template> -->
         <template #cell(actions)="row">
           <!-- <b-button size="sm" v-if="modalidad.categoria != 7" @click="info(row.item, row.index, $event.target)" class="mr-1">
             Info modal
@@ -673,7 +690,19 @@
           <b-button size="sm" v-if="modalidad.categoria != 7" @click="row.toggleDetails">
             {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
           </b-button>
+           <!-- <div class="text-center text-danger my-2">
+            <b-spinner class="align-middle"></b-spinner>
+            <strong>Loading...</strong>
+          </div> -->
         </template>
+
+        <!-- <template  #cell(actions)="row">
+          <div class="text-center text-danger my-2">
+            <b-spinner class="align-middle"></b-spinner>
+            <strong>Loading...</strong>
+          </div>
+          
+        </template> -->
 
         <template #row-details="row">
           <b-card>
@@ -1075,6 +1104,7 @@ export default {
           { key: 'actions', label: 'Actions' }
         ],
           fieldsContadorNoResgitradosPersona: [
+          { key: 'id', label: 'id'},
           { key: 'correo', label: 'correo'},
           { key: 'dni', label: 'dni'},
         ],
@@ -1152,7 +1182,7 @@ export default {
         { value: 5, text: "Reporte Historial Medico" },
         { value: 6, text: "Reporte Contador Persona Edad" },
         { value: 7, text: "Reporte Contador Dependencia Edad" },
-        { value: 8, text: "Reporte Personas Activas No Registradas " },
+        { value: 8, text: "Reporte correos activos no asignados"},
         // { value: 4, text: "Reporte Gerencial" }
       ],
       escuelas:[
