@@ -44,28 +44,28 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="p-2 text-white d-block bg-dark">Informacion del Familiar</span>
+                <span class="p-2 text-white d-block bg-dark">Informacion de Datos Medicos y Clinicos</span>
               </b-col>
             </b-row>
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Nombres:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Examen Medico:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Nombres"
-                    placeholder="Nombres"
+                    type="Examen Medico"
+                    placeholder="Examen Medico"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>                 
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Apellido Paterno:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Fecha examen:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Apellido Paterno"
-                    placeholder="Apellido Paterno"
+                    type="Fecha examen"
+                    placeholder="Fecha examen"
                     required                    
                     >
                     </b-form-input>
@@ -74,86 +74,39 @@
               </b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Apellido Materno:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Fecha inicial descanso medico:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Apellido Materno"
-                    placeholder="Apellido Materno"
+                    type="Fije fecha inicio"
+                    placeholder="Fije fecha inicio"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Nacionalidad:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Fecha final descanso medico:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Nacionalidad"
-                    placeholder="Nacionalidad"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <div>
-                    <b-form-group label="Sexo:">
-                      <b-form-radio name="some-radios" value="M">Masculino</b-form-radio>
-                      <b-form-radio name="some-radios" value="F">Femenino</b-form-radio>
-                    </b-form-group>
-                  </div>
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Fecha nacimiento:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Fecha nacimiento"
-                    placeholder="Fecha nacimiento"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Estado Civil:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Estado Civil"
-                    placeholder="Estado Civil"
+                    type="Fije fecha fin"
+                    placeholder="Fije fecha fin"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Grupo Sanguineo:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Horas Descanso:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Grupo Sanguineo"
-                    placeholder="Grupo Sanguineo"
+                    type="Horas Descanso"
+                    placeholder="Ingresa las horas de descanso medico"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
                 </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Correo Personal"
-                    placeholder="Correo Personal"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
+              </b-row>                                   
             </div>
           </b-col>
           <b-col>

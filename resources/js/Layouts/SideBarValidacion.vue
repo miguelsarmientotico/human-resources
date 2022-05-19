@@ -104,7 +104,7 @@ export default {
           icon: "exclamation-circle-fill",
           variant: "danger",
           children: null,
-          path: route("escalafon.especific",1),
+          path: route("escalafon.especific",7),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
@@ -112,7 +112,7 @@ export default {
           icon: "exclamation-circle-fill",
           variant: "danger",
           children: null,
-          path: route("escalafon.especific",3),
+          path: route("escalafon.especific",8),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
@@ -120,7 +120,7 @@ export default {
           icon: "exclamation-circle-fill",
           variant: "danger",
           children: null,
-          path: route("escalafon.especific",3),
+          path: route("escalafon.especific",9),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
       ];
