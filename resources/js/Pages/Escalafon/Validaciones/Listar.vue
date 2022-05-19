@@ -99,9 +99,9 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.validaciones.show', row.item.id)"
+              :href="route('escalafon.temp_dato_personales.create', row.item.id)"
             >
-              <b-icon icon="eye"></b-icon>
+              Atender
             </inertia-link>
             <b-button
               v-if="!row.item.deleted_at"

@@ -186,8 +186,8 @@ export default {
               path: route("escalafon.validaciones.index"),
             },
             //{
-              //name: "Temporal Datos personales",
-              //path: route("escalafon.temp_dato_personales.create"),
+            //name: "Temporal Datos personales",
+            //path: route("escalafon.temp_dato_personales.create"),
             //},
           ],
           icon: "uil-user-square",
