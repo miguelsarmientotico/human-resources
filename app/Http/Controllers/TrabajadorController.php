@@ -23,9 +23,6 @@ class TrabajadorController extends Controller
     //
     public function index(Request $request)
     {
-        // if(!$request->has('page')){
-        //     return Inertia::render('Trabajador/ListarTrabajador');
-        // }
         return Inertia::render('Trabajador/ListarTrabajador');
     }
     public function show(){

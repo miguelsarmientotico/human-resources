@@ -180,7 +180,7 @@ import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 
 
 export default {
-  name: "trabajador.datos-personales.show",
+  name: "trabajador.datos-personales.index",
   props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros", "info_datos_medicos"],
   components:{
     AdminLayout,
