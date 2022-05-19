@@ -117,7 +117,7 @@ Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 //Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
 
 Route::name('trabajador.')->prefix('trabajador')->group(function () {
-  Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.show');
+  Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.index');
 });
 
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
