@@ -42,7 +42,7 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="p-2 text-white d-block bg-dark">Datos Personales del Trabajador</span>
+                <span class="d-block p-2 bg-dark text-white">Informacion del Familiar</span>
               </b-col>
             </b-row>
             <div class="card-header">
@@ -195,7 +195,28 @@
              </b-card>
             </div>
           </b-col>
-        </b-row>                    
+        </b-row>                                       
+    </div>
+    <div class="card">
+      <b-row>
+        <b-col>
+          <div class="card-header">
+            <b-row class="text-center">
+              <b-col>
+                <b-button variant="warning">Editar</b-button>
+              </b-col>
+              <b-col>
+                <b-button variant="success">Completo</b-button>
+              </b-col>
+              <b-col>
+                <b-button variant="danger">Incompleto</b-button>
+              </b-col>
+            </b-row>
+          </div>
+        </b-col>
+        <b-col>     
+        </b-col>
+      </b-row>
     </div>
   </admin-layout>
 </template>
