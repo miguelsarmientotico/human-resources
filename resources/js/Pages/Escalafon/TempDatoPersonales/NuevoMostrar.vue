@@ -99,8 +99,8 @@
                   <b-form-group id="input-group-1" label="Lugar de Vacunacion:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Fabricante - #Lote"
-                    placeholder="Fabricante - #Lote"
+                    type="Lugar de Vacunacion"
+                    placeholder="Ingrese el lugar de Vacunacion"
                     required                    
                     >
                     </b-form-input>
