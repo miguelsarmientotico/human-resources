@@ -42,127 +42,45 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Datos Personales del Trabajador</span>
+                <span class="d-block p-2 bg-dark text-white">Datos del Documento de Identidad</span>
               </b-col>
             </b-row>
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Nombres:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Tipo Documento:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Nombres"
-                    placeholder="Nombres"
+                    type="Tipo Documento"
+                    placeholder="Tipo Documento"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>                 
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Apellido Paterno:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Apellido Paterno"
-                    placeholder="Apellido Paterno"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Apellido Materno:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Apellido Materno"
-                    placeholder="Apellido Materno"
+                    type="Numero Documento"
+                    placeholder="Numero Documento"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Nacionalidad:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Nacionalidad"
-                    placeholder="Nacionalidad"
+                    type="Fecha de Vencimiento"
+                    placeholder="Fecha de Vencimiento"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <div>
-                    <b-form-group label="Sexo:">
-                      <b-form-radio name="some-radios" value="M">Masculino</b-form-radio>
-                      <b-form-radio name="some-radios" value="F">Femenino</b-form-radio>
-                    </b-form-group>
-                  </div>
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Fecha nacimiento:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Fecha nacimiento"
-                    placeholder="Fecha nacimiento"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Estado Civil:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Estado Civil"
-                    placeholder="Estado Civil"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Grupo Sanguineo:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Grupo Sanguineo"
-                    placeholder="Grupo Sanguineo"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Correo Institucional:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Correo Institucional"
-                    placeholder="Correo Institucional"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Correo Personal"
-                    placeholder="Correo Personal"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
+                </b-col>                              
+              </b-row>                                                                     
             </div>
           </b-col>
           <b-col>
@@ -196,6 +114,27 @@
             </div>
           </b-col>
         </b-row>                    
+    </div>
+    <div class="card">
+      <b-row>
+        <b-col>
+          <div class="card-header">
+            <b-row class="text-center">
+              <b-col>
+                <b-button variant="warning">Editar</b-button>
+              </b-col>
+              <b-col>
+                <b-button variant="success">Completo</b-button>
+              </b-col>
+              <b-col>
+                <b-button variant="danger">Incompleto</b-button>
+              </b-col>
+            </b-row>
+          </div>
+        </b-col>
+        <b-col>       
+        </b-col>
+      </b-row>
     </div>
   </admin-layout>
 </template>
