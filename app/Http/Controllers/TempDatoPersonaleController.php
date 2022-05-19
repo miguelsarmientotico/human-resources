@@ -136,6 +136,15 @@ class TempDatoPersonaleController extends Controller
   case 6:
     return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar 6');
     break;
+  case 7:
+    return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar 7');
+    break;
+  case 8:
+    return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar 8');
+    break;
+  case 9:
+    return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar 9');
+    break;
   default:
     return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar');
 }

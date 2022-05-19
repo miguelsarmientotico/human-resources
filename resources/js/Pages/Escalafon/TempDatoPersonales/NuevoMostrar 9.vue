@@ -32,7 +32,9 @@
             </b-modal>
           </b-col>
           <b-col cols="auto" class="p-3">
-            <b-button variant="success">Salir</b-button>
+            <inertia-link :href="route('escalafon.validaciones.index')">
+              <b-button variant="success">Salir</b-button>
+            </inertia-link>
           </b-col>
         </b-row>
       </div>    
