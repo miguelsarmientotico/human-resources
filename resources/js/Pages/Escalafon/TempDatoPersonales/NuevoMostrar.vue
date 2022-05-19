@@ -141,17 +141,6 @@
               </b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Correo Institucional:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Correo Institucional"
-                    placeholder="Correo Institucional"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>
-                <b-col>
                   <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
                     <b-form-input
                     id="input-1"
