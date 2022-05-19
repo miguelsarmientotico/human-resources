@@ -64,6 +64,7 @@ use App\Http\Controllers\CondicionTrabajadorController;
 use App\Http\Controllers\CategoriaTrabajadorController;
 use App\Http\Controllers\ValidacioneController;
 use App\Http\Controllers\EstadoValidacioneController;
+use App\Http\Controllers\UsersValidacionesAtencioneController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -362,6 +363,8 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/estado_validaciones/{estado_validacione}/restaurar', [EstadoValidacioneController::class, 'restore'])->name('estado_validaciones.restore');
   Route::resource('estado_validaciones', EstadoValidacioneController::class);
+
+  Route::post('/users_validaciones_atenciones_store', [UsersValidacionesAtencioneController::class, 'uservalidacionatendionstore'])->name('uservalidacionatendionstore');
 
   //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
     //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
