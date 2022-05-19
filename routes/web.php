@@ -56,7 +56,7 @@ use App\Http\Controllers\PDFController;
 use App\Http\Controllers\BusquedaController;
 use App\Http\Controllers\ReporteControllerGeneral;
 use App\Http\Controllers\ReporteController;
-
+use App\Http\Controllers\TrabajadorController;
 use App\Http\Controllers\TipoEventoController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\TipoTrabajadorController;
@@ -117,7 +117,7 @@ Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 //Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
 
 Route::name('trabajador.')->prefix('trabajador')->group(function () {
-  Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.show');
+  Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.index');
 });
 
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
