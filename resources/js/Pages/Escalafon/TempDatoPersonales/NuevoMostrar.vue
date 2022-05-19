@@ -42,82 +42,45 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Direccion de Nacimiento</span>
+                <span class="d-block p-2 bg-dark text-white">Datos del Idioma</span>
               </b-col>
             </b-row>
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Pais:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Pais"
-                    placeholder="Pais"
+                    type="Idioma"
+                    placeholder="Idioma"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>                 
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Departamento:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Departamento"
-                    placeholder="Departamento"
+                    type="Nivel Conversacion"
+                    placeholder="Nivel Conversacion"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
-                </b-col>                                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Provincia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Provincia"
-                    placeholder="Provincia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Distrito:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Distrito"
-                    placeholder="Distrito"
+                    type="Nivel Escritura"
+                    placeholder="Nivel Escritura"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
                 </b-col>                                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Direccion:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Direccion"
-                    placeholder="Direccion"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Referencia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Referencia"
-                    placeholder="Referencia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                                             
-              </b-row>                                                                                 
+              </b-row>                                                                                                          
             </div>
           </b-col>
           <b-col>
@@ -150,177 +113,58 @@
              </b-card>
             </div>
           </b-col>
-        </b-row>       
+        </b-row>                                       
+    </div>
+    <div class="card">
+      <b-row>
+        <b-col>
+          <div class="card-header">
+            <b-row class="text-center">
+              <b-col>
+                <b-button variant="warning">Editar</b-button>
+              </b-col>
+              <b-col>
+                <b-button variant="success">Completo</b-button>
+              </b-col>
+              <b-col>
+                <b-button variant="danger">Incompleto</b-button>
+              </b-col>
+            </b-row>
+          </div>
+        </b-col>
+        <b-col>       
+        </b-col>
+      </b-row>
+    </div>
+    <div class="card">    
         <b-row>
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Direccion del Domicilio Actual</span>
+                <span class="d-block p-2 bg-dark text-white">Datos de la Discapacidad</span>
               </b-col>
             </b-row>
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Pais:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Pais"
-                    placeholder="Pais"
+                    type="Discapacidad"
+                    placeholder="Discapacidad"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>                 
                 </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Departamento:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Departamento"
-                    placeholder="Departamento"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
+                <b-col>                 
                 </b-col>                                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Provincia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Provincia"
-                    placeholder="Provincia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Distrito:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Distrito"
-                    placeholder="Distrito"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Direccion:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Direccion"
-                    placeholder="Direccion"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Referencia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Referencia"
-                    placeholder="Referencia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                                             
-              </b-row>                                                                                 
+              </b-row>                                                                                                          
             </div>
           </b-col>
-          <b-col>
-          </b-col>        
-        </b-row>
-        <b-row>
-          <b-col>
-            <b-row class="text-center">
-              <b-col>
-                <span class="d-block p-2 bg-dark text-white">Direccion que registra en su DNI</span>
-              </b-col>
-            </b-row>
-            <div class="card-header">
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Pais:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Pais"
-                    placeholder="Pais"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Departamento:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Departamento"
-                    placeholder="Departamento"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Provincia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Provincia"
-                    placeholder="Provincia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Distrito:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Distrito"
-                    placeholder="Distrito"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Direccion:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Direccion"
-                    placeholder="Direccion"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Referencia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Referencia"
-                    placeholder="Referencia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                                             
-              </b-row>                                                                                 
-            </div>
+          <b-col>         
           </b-col>
-          <b-col>
-          </b-col>        
-        </b-row>                    
+        </b-row>                                       
     </div>
     <div class="card">
       <b-row>
