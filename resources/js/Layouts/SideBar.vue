@@ -113,16 +113,20 @@
   </div>
 </template>
 <script>
+const variablestatica ="hola";
 export default {
   data() {
     return {
       app_url: this.$root.app_url,
       show_menus: [false, false, false, false, false],
       show_sidebar: true,
+      variablestatica:variablestatica,
     };
   },
   computed: {
+    
     path() {
+      console.log("Anterior" ,this.variablestatica);
       return window.location.pathname.split("/")[4];
     },
     menu() {
@@ -428,7 +432,7 @@ export default {
              },*/
     mostrarMenu(orden) {
       this.$set(this.show_menus, orden, !this.show_menus[orden]);
-
+      this.variablestatica = orden;
       for (let index = 0; index < this.show_menus.length; index++) {
         if (index == orden) {
           continue;
