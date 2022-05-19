@@ -19,13 +19,24 @@
 #php artisan make:model TempDatoFamiliare -mfsc
 #php artisan make:model TempDatoVacunacione -mfsc
 #php artisan make:model TempDatoMedico -mfsc
-php artisan make:model TempPersona -mfsc
-php artisan make:model TempInfoMedico -mfsc
-php artisan make:model TempInfoIdioma -mfsc
-php artisan make:model TempDocumentoIdentidade -mfsc
-php artisan make:model TempInfoDireccione -mfsc
-php artisan make:model TempPersonaFamiliare -mfsc
-php artisan make:model TempInfoFamiliare -mfsc
-php artisan make:model TempInfoDiscapacidade -mfsc
-php artisan make:model TempInfoVacuna -mfsc
-php artisan make:model TempInfoEstudio -mfsc
+#php artisan make:model TempPersona -mfsc
+#php artisan make:model TempInfoMedico -mfsc
+#php artisan make:model TempInfoIdioma -mfsc
+#php artisan make:model TempDocumentoIdentidade -mfsc
+#php artisan make:model TempInfoDireccione -mfsc
+#php artisan make:model TempPersonaFamiliare -mfsc
+#php artisan make:model TempInfoFamiliare -mfsc
+#php artisan make:model TempInfoDiscapacidade -mfsc
+#php artisan make:model TempInfoVacuna -mfsc
+#php artisan make:model TempInfoEstudio -mfsc
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_personas_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_medicos_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_idiomas_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_documento_identidades_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_direcciones_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_persona_familiares_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_familiares_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_discapacidades_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_vacunas_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_estudios_table
+php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_numeros_table
