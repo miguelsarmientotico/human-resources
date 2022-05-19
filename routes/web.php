@@ -56,7 +56,7 @@ use App\Http\Controllers\PDFController;
 use App\Http\Controllers\BusquedaController;
 use App\Http\Controllers\ReporteControllerGeneral;
 use App\Http\Controllers\ReporteController;
-
+use App\Http\Controllers\TrabajadorController;
 use App\Http\Controllers\TipoEventoController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\TipoTrabajadorController;

@@ -346,7 +346,7 @@ export default {
           children: [
             {
               name: "Datos Personales",
-              //path: route("trabajador.datos-personales.index"),
+              path: route("trabajador.datos-personales.index"),
             },
           ],
           icon: "uil-user",
