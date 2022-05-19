@@ -167,10 +167,6 @@ export default {
               path: route("escalafon.personales.index"),
             },
             {
-              name: "Busqueda de Personas2",
-              path: route("escalafon.busqueda.index"),
-            },
-            {
               name: "Busqueda de Personas",
               path: route("escalafon.busqueda.index"),
             },
