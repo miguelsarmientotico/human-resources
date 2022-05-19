@@ -18,9 +18,9 @@ class Validacione extends Model
     ];
 
     public function persona(){
-        return $this->belongsTo(Dependencia::class, 'persona_id', 'id');
+        return $this->belongsTo(Persona::class, 'persona_id', 'id');
     }
     public function estado_validacion(){
-        return $this->belongsTo(Dependencia::class, 'estado_validacion_id', 'id');
+        return $this->belongsTo(EstadoValidacione::class, 'estado_validacion_id', 'id');
     }
 }

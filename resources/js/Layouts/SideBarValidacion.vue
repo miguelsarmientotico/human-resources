@@ -29,8 +29,12 @@
           </li>
         </ul>
         <div class="ml-4 metismenu list-unstyled" id="side-menu">
-          <b-button variant="danger">Faltante</b-button>
-          <b-button variant="success">Finalizar</b-button>
+          <inertia-link :href="route('escalafon.validaciones.index')">
+            <b-button variant="danger">Faltante</b-button>
+          </inertia-link>
+          <inertia-link :href="route('escalafon.validaciones.index')">
+            <b-button variant="success">Finalizar</b-button>
+          </inertia-link>
         </div>
       </div>
     </div>
@@ -60,7 +64,7 @@ export default {
           icon: "exclamation-circle-fill",
           variant: "danger",
           children: null,
-          path: route("escalafon.especific",1),
+          path: route("escalafon.especific",2),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
@@ -68,7 +72,7 @@ export default {
           icon: "exclamation-circle-fill",
           variant: "danger",
           children: null,
-          path: route("escalafon.especific",2),
+          path: route("escalafon.especific",3),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
@@ -76,19 +80,11 @@ export default {
           icon: "exclamation-circle-fill",
           variant: "danger",
           children: null,
-          path: route("escalafon.especific",3),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-        {
-          name: "Idiomas",
-          icon: "exclamation-circle-fill",
-          variant: "danger",
-          children: null,
           path: route("escalafon.especific",4),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
-          name: "Discapacidades",
+          name: "Idiomas/Discapacidad",
           icon: "exclamation-circle-fill",
           variant: "danger",
           children: null,
@@ -108,7 +104,7 @@ export default {
           icon: "exclamation-circle-fill",
           variant: "danger",
           children: null,
-          path: route("escalafon.especific",3),
+          path: route("escalafon.especific",1),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
