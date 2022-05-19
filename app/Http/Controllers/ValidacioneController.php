@@ -48,12 +48,11 @@ class ValidacioneController extends Controller
 
   public function store(Request $request)
   {
-    dd($request);
     $input = $request->validate([
     ]);
-
     $validacione = new Validacione;
     //$validacione->persona_id = $request->pesona_id;
+    
     $validacione->persona_id = 1;
     $validacione->estado_validacion_id = 1;
 

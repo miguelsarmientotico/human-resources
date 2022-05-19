@@ -726,7 +726,7 @@ public function listarVacunaPersona(Request $request){
              // \Log::info($personal);
              $listaTemp=collect([]);
              $personal= new Persona();
-             $temporal = TemporalPersona::select('dni','correo')->get();
+             $temporal = TemporalPersona::select('id','dni','correo')->get();
          
              try{
                  foreach ($temporal as $key => $detalle) {
@@ -777,7 +777,7 @@ public function listarVacunaPersona(Request $request){
                      }
                  }else{
              
-                     $n = (object) array('dni'=>trim($detalle->dni),
+                     $n = (object) array('id'=>trim($detalle->id),'dni'=>trim($detalle->dni),
                                       'correo'=>trim($detalle->correo));
                     
                      $listaTemp->push($n);

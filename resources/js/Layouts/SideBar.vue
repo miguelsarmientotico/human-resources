@@ -113,16 +113,20 @@
   </div>
 </template>
 <script>
+const variablestatica ="hola";
 export default {
   data() {
     return {
       app_url: this.$root.app_url,
       show_menus: [false, false, false, false, false],
       show_sidebar: true,
+      variablestatica:variablestatica,
     };
   },
   computed: {
+    
     path() {
+      console.log("Anterior" ,this.variablestatica);
       return window.location.pathname.split("/")[4];
     },
     menu() {
@@ -163,6 +167,10 @@ export default {
               path: route("escalafon.personales.index"),
             },
             {
+              name: "Busqueda de Personas2",
+              path: route("escalafon.busqueda.index"),
+            },
+            {
               name: "Busqueda de Personas",
               path: route("escalafon.busqueda.index"),
             },
@@ -181,6 +189,10 @@ export default {
               name: "Pendientes",
               path: route("escalafon.validaciones.index"),
             },
+            //{
+              //name: "Temporal Datos personales",
+              //path: route("escalafon.temp_dato_personales.create"),
+            //},
           ],
           icon: "uil-user-square",
         },
@@ -268,14 +280,6 @@ export default {
               name: "Instituciones",
               path: route("escalafon.instituciones.index"),
             },
-            {
-              name: "Validaciones",
-              path: route("escalafon.validaciones.index"),
-            },
-            {
-              name: "Estado de Validaciones",
-              path: route("escalafon.estado_validaciones.index"),
-            },
           ],
           icon: "uil-cog",
 
@@ -346,7 +350,7 @@ export default {
           children: [
             {
               name: "Datos Personales",
-              path: route("trabajador.datos-personales.index"),
+              //path: route("trabajador.datos-personales.index"),
             },
           ],
           icon: "uil-user",
@@ -428,7 +432,7 @@ export default {
              },*/
     mostrarMenu(orden) {
       this.$set(this.show_menus, orden, !this.show_menus[orden]);
-
+      this.variablestatica = orden;
       for (let index = 0; index < this.show_menus.length; index++) {
         if (index == orden) {
           continue;
