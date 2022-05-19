@@ -116,6 +116,10 @@ Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
 //Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
 
+Route::name('trabajador.')->prefix('trabajador')->group(function () {
+  Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.show');
+});
+
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
   /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
   Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
@@ -374,7 +378,7 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
     //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
     //Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
   //});
-//
+
   //Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
   //Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
 
@@ -454,8 +458,12 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::get('/reportes-general/listar-contador-dependencia-persona', [ReporteControllerGeneral::class, 'listarContadorDependenciaPersona'])->name('reportes.listarContadorDependenciaPersonas');
 
   Route::get('/reportes-general/listar-dependencia-personas', [ReporteControllerGeneral::class, 'listarDependenciaPersonas'])->name('reportes.listarDependenciaPersonas');
-  
 
+  Route::get('/reportes-general/listar-noregistrados-personas', [ReporteControllerGeneral::class, 'getReporteListarNoRegistrados'])->name('reportes.listarNoRegistradosPersonas');
+  
+  Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
+
+  
 });
 
 // Route::get('/reportes-general/generalPersona/export', [ReporteControllerGeneral::class, 'exportGeneralPersona'])->name('reportes.exportGeneralPersona');

@@ -652,20 +652,13 @@
         :sort-direction="sortDirection"
         stacked="md"
         show-empty
-        filter-debounce:1000
         small
-        filter-debounce="espere"
         empty-filtered-text="no se encontro nada"
         empty-text="No hay registros para mostrar"
         @filtered="onFiltered"
         
       >
-      <template #table-busy>
-        <div class="text-center text-danger my-2">
-          <b-spinner class="align-middle"></b-spinner>
-          <strong>Loading...</strong>
-        </div>
-      </template>
+
         <!-- <template #cell(name)="row">
           {{ row.value.first }} {{ row.value.last}} {{ row.value.nombres}}
         </template> -->
