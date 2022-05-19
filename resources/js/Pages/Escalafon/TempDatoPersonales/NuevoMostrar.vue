@@ -42,28 +42,28 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Informacion del Familiar</span>
+                <span class="d-block p-2 bg-dark text-white">Informacion de Datos Medicos y Clinicos</span>
               </b-col>
             </b-row>
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Tipo de Vacuna:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Examen Medico:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Tipo de Vacuna"
-                    placeholder="Tipo de Vacuna"
+                    type="Examen Medico"
+                    placeholder="Examen Medico"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>                 
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Numero de Dosis:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Fecha examen:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Numero de Dosis"
-                    placeholder="Numero de Dosis"
+                    type="Fecha examen"
+                    placeholder="Fecha examen"
                     required                    
                     >
                     </b-form-input>
@@ -72,43 +72,39 @@
               </b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Fecha de Vacunacion:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Fecha inicial descanso medico:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Fecha de Vacunacion"
-                    placeholder="Fecha de Vacunacion"
+                    type="Fije fecha inicio"
+                    placeholder="Fije fecha inicio"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Fabricante - #Lote:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Fecha final descanso medico:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Fabricante - #Lote"
-                    placeholder="Fabricante - #Lote"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Lugar de Vacunacion:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Lugar de Vacunacion"
-                    placeholder="Ingrese el lugar de Vacunacion"
+                    type="Fije fecha fin"
+                    placeholder="Fije fecha fin"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
                 </b-col>
-                <b-col>               
+                <b-col>
+                  <b-form-group id="input-group-1" label="Horas Descanso:" label-for="input-2">
+                    <b-form-input
+                    id="input-1"
+                    type="Horas Descanso"
+                    placeholder="Ingresa las horas de descanso medico"
+                    required                    
+                    >
+                    </b-form-input>
+                  </b-form-group>
                 </b-col>                             
-              </b-row>                           
+              </b-row>                                   
             </div>
           </b-col>
           <b-col>
