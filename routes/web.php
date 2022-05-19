@@ -8,7 +8,6 @@ use App\Http\Controllers\LegajoController;
 use App\Http\Controllers\UnavaibleController;
 use App\Http\Controllers\LinkController;
 use App\Http\Controllers\SupervisionController;
-use App\Http\Controllers\TrabajadorController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\UsuariosRolesController;
@@ -65,6 +64,7 @@ use App\Http\Controllers\CondicionTrabajadorController;
 use App\Http\Controllers\CategoriaTrabajadorController;
 use App\Http\Controllers\ValidacioneController;
 use App\Http\Controllers\EstadoValidacioneController;
+use App\Http\Controllers\TempDatoPersonaleController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -103,14 +103,6 @@ Route::name('admin.')->prefix('admin')->group(function () {
 Route::name('admin.')->prefix('admin')->group(function () {
   Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
 });
-
-Route::name('trabajador.')->prefix('trabajador')->group(function () {
-  Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.index');
-});
-// Route::name('trabajador.')->prefix('trabajador')->group(function () {
-//   Route::resource('trabajador', TrabajadorController::class);
-// });
-
 // Route::get('/reportes', [ReporteControllerGeneral::class, 'showReportes'])->name('reportes');
 Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
 Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
@@ -126,9 +118,7 @@ Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 Route::name('escalafon.')->prefix('escalafon')->group(function () {
   /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
   Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
-  Route::resource('personales', PersonalController::class)->parameters([
-    'personales' => 'personal'
-]);
+  Route::resource('personales', PersonalController::class)->parameters(['personales' => 'personal']);
 
   //CONSULTA PERSONA DETALLE
   Route::get('consulta-persona/{persona}', [PersonalController::class, 'getPersonaDetalle'])->name('consulta-persona');
@@ -372,6 +362,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/estado_validaciones/{estado_validacione}/restaurar', [EstadoValidacioneController::class, 'restore'])->name('estado_validaciones.restore');
   Route::resource('estado_validaciones', EstadoValidacioneController::class);
 
+  Route::post('/temp_dato_personales/{temp_dato_personales}/restaurar', [TempDatoPersonaleController::class, 'restore'])->name('temp_dato_personales.restore');
+  Route::resource('temp_dato_personales', TempDatoPersonaleController::class);
+
   //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
     //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
     //Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
@@ -456,12 +449,6 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::get('/reportes-general/listar-contador-dependencia-persona', [ReporteControllerGeneral::class, 'listarContadorDependenciaPersona'])->name('reportes.listarContadorDependenciaPersonas');
 
   Route::get('/reportes-general/listar-dependencia-personas', [ReporteControllerGeneral::class, 'listarDependenciaPersonas'])->name('reportes.listarDependenciaPersonas');
-
-  Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
-
-  Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
-
-  Route::get('/reportes-general/listar-noregistrados-personas', [ReporteControllerGeneral::class, 'getReporteListarNoRegistrados'])->name('reportes.listarNoRegistradosPersonas');
   
 
 });
