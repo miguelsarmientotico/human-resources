@@ -42,44 +42,67 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Datos del Idioma</span>
+                <span class="d-block p-2 bg-dark text-white">Datos del Estudio</span>
               </b-col>
             </b-row>
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Grado Academico:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Idioma"
-                    placeholder="Idioma"
+                    type="Grado Academico"
+                    placeholder="Grado Academico"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>                 
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Descripcion Grado:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Nivel Conversacion"
-                    placeholder="Nivel Conversacion"
+                    type="Descripcion Grado"
+                    placeholder="Descripcion Grado"
+                    required                    
+                    >
+                    </b-form-input>
+                  </b-form-group>
+                </b-col>                                             
+              </b-row>
+              <b-row>
+                <b-col>
+                  <b-form-group id="input-group-1" label="Fecha de Obtencion:" label-for="input-2">
+                    <b-form-input
+                    id="input-1"
+                    type="Fecha de Obtencion"
+                    placeholder="Fecha de Obtencion"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Institucion:" label-for="input-2">
                     <b-form-input
                     id="input-1"
-                    type="Nivel Escritura"
-                    placeholder="Nivel Escritura"
+                    type="Institucion"
+                    placeholder="Institucion"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
-                </b-col>                                             
+                </b-col>
+              </b-row> 
+              <b-row>
+                <b-col>
+                  <b-form-group label="Validado por Sunedu" v-slot="{ ariaDescribedby }">
+                  <b-form-radio :aria-describedby="ariaDescribedby" name="A" value="A">Si</b-form-radio>
+                  <b-form-radio :aria-describedby="ariaDescribedby" name="B" value="B">No</b-form-radio>
+                </b-form-group>
+                </b-col>
+                <b-col>                
+                </b-col>
               </b-row>                                                                                                          
             </div>
           </b-col>
@@ -132,58 +155,7 @@
             </b-row>
           </div>
         </b-col>
-        <b-col>       
-        </b-col>
-      </b-row>
-    </div>
-    <div class="card">    
-        <b-row>
-          <b-col>
-            <b-row class="text-center">
-              <b-col>
-                <span class="d-block p-2 bg-dark text-white">Datos de la Discapacidad</span>
-              </b-col>
-            </b-row>
-            <div class="card-header">
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Discapacidad"
-                    placeholder="Discapacidad"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>                 
-                </b-col>                                             
-              </b-row>                                                                                                          
-            </div>
-          </b-col>
-          <b-col>         
-          </b-col>
-        </b-row>                                       
-    </div>
-    <div class="card">
-      <b-row>
-        <b-col>
-          <div class="card-header">
-            <b-row class="text-center">
-              <b-col>
-                <b-button variant="warning">Editar</b-button>
-              </b-col>
-              <b-col>
-                <b-button variant="success">Completo</b-button>
-              </b-col>
-              <b-col>
-                <b-button variant="danger">Incompleto</b-button>
-              </b-col>
-            </b-row>
-          </div>
-        </b-col>
-        <b-col>       
+        <b-col>     
         </b-col>
       </b-row>
     </div>
