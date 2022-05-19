@@ -115,4 +115,20 @@ class TempDatoPersonaleController extends Controller
 
     return redirect()->back()->with($result);
   }
+  public function especific($id)
+  {
+    switch ($id) {
+  case 1:
+    return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar');
+    break;
+  case 2:
+    return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar');
+    break;
+  case 3:
+    return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar');
+    break;
+  default:
+    return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar');
+}
+  }
 }
