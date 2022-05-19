@@ -10,7 +10,7 @@
 #php artisan make:model Validacione -mfsc
 #php artisan make:model TempDatoPersonale -mfsc
 #php artisan make:model EstadoValidacione -mfsc
-php artisan make:model TipoValidacione -mfsc
+#php artisan make:model TipoValidacione -mfsc
 #php artisan make:model TempDocumentoIdentidade -mfsc
 #php artisan make:model TempDatoUbicacione -mfsc
 #php artisan make:model TempIdioma -mfsc
@@ -19,3 +19,13 @@ php artisan make:model TipoValidacione -mfsc
 #php artisan make:model TempDatoFamiliare -mfsc
 #php artisan make:model TempDatoVacunacione -mfsc
 #php artisan make:model TempDatoMedico -mfsc
+php artisan make:model TempPersona -mfsc
+php artisan make:model TempInfoMedico -mfsc
+php artisan make:model TempInfoIdioma -mfsc
+php artisan make:model TempDocumentoIdentidade -mfsc
+php artisan make:model TempInfoDireccione -mfsc
+php artisan make:model TempPersonaFamiliare -mfsc
+php artisan make:model TempInfoFamiliare -mfsc
+php artisan make:model TempInfoDiscapacidade -mfsc
+php artisan make:model TempInfoVacuna -mfsc
+php artisan make:model TempInfoEstudio -mfsc
