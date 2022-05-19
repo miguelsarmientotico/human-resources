@@ -2,15 +2,24 @@
 
 namespace App\Exports;
 
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithStyles;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithCustomStartCell;
+use Maatwebsite\Excel\Concerns\WithEvents;
+use Maatwebsite\Excel\Events\AfterSheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
+use Maatwebsite\Excel\Concerns\WithDrawings;
 
-class RrhhGeneralPersona implements WithStyles ,FromCollection, WithHeadings
+class RrhhGeneralPersona implements WithStyles ,FromCollection, WithHeadings,
+                                    ShouldAutoSize,WithEvents,WithDrawings,
+                                    WithCustomStartCell
 {
     /**
     * @return \Illuminate\Support\Collection
@@ -78,6 +87,56 @@ class RrhhGeneralPersona implements WithStyles ,FromCollection, WithHeadings
                 "Grupo Sanguineo"
             ]
         ];
+    }
+    public function drawings()
+    {
+        $drawing = new Drawing();
+        $drawing->setName('Logo');
+        $drawing->setDescription('This is my logo');
+        $drawing->setPath(public_path('/recursoshumanos_dorado_negro_recorte.png'));
+        $drawing->setHeight(90);
+        $drawing->setCoordinates('B3');
+
+        return $drawing;
+    }
+    public function registerEvents(): array
+    {
+        return [
+            AfterSheet::class=>function(AfterSheet $event){
+                $event->sheet->getStyle('A8:K8')->applyFromArray([
+                    'font'=>[
+                        'bold'=>true,
+                        'color' => array('rgb' => 'FFFFFF'),
+                        'size'  => 13,
+                        
+                    ],
+                    'alignment' => [
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                    ],
+                    'allborders' => [
+                            'outline' => [
+                                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THICK,
+                                'color' => ['argb' => 'FFFF0000'],
+                            ],
+                        ],
+                        'fill' => [
+                            'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                            'rotation' => 90,
+                            'startColor' => [
+                                'argb' => 'FF8B0000',
+                            ],
+                            'endColor' => [
+                                'argb' => 'FFFFFFFF',
+                            ],
+                        ],
+                        
+                ]);
+            }
+        ];
+    }
+    public function startCell(): string
+    {
+        return 'A7';
     }
     
     public function styles(Worksheet $sheet)

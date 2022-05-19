@@ -332,7 +332,7 @@ class ReporteController extends Controller
             'inscripciones_area_dataset' => $inscripciones_area_dataset,
             'inscripciones_area_labels' => $inscripciones_area_labels,
         ]); */
-
+        // \Log::info(auth()->user()->email);
         return Inertia::render('Admin/Dashboard', [
             'personas_sexo_dataset' => $personas_sexo_dataset,
             'personas_sexo_labels' => $personas_sexo_labels,

@@ -14,6 +14,7 @@
           >
         </template>
       </b-form-select>
+      <!-- <b-button squared variant="success" @click="btnpersona('masculino')">Generar correos</b-button> -->
 <br>
     <b-container fluid>
     <!-- User Interface controls -->
@@ -631,7 +632,7 @@
       </b-col>   
       <b-col  lg="6" class="my-1">
            <b-button  v-if="modalidad.categoria == 0|| modalidad.categoria == 1 || modalidad.categoria == 2 || 
-           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5 || modalidad.categoria == 6 || modalidad.categoria == 7" class="btn-success" @click="filterTable()">Buscar</b-button>
+           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5 || modalidad.categoria == 6 || modalidad.categoria == 7 || modalidad.categoria == 8" class="btn-success" @click="filterTable()">Buscar</b-button>
       </b-col>
     </b-row>
     <b-container fluid>
@@ -651,9 +652,20 @@
         :sort-direction="sortDirection"
         stacked="md"
         show-empty
+        filter-debounce:1000
         small
+        filter-debounce="espere"
+        empty-filtered-text="no se encontro nada"
+        empty-text="No hay registros para mostrar"
         @filtered="onFiltered"
+        
       >
+      <template #table-busy>
+        <div class="text-center text-danger my-2">
+          <b-spinner class="align-middle"></b-spinner>
+          <strong>Loading...</strong>
+        </div>
+      </template>
         <!-- <template #cell(name)="row">
           {{ row.value.first }} {{ row.value.last}} {{ row.value.nombres}}
         </template> -->
@@ -661,7 +673,13 @@
         <!-- <template #cell(index)="data">
           {{ data.index + 1 }}
         </template> -->
-
+        <!-- <template #cell(actions2)="row">
+            <div class="text-center text-danger my-2">
+              {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
+            <b-spinner class="align-middle"></b-spinner>
+            <strong>Loading...</strong>
+          </div>
+        </template> -->
         <template #cell(actions)="row">
           <!-- <b-button size="sm" v-if="modalidad.categoria != 7" @click="info(row.item, row.index, $event.target)" class="mr-1">
             Info modal
@@ -672,7 +690,19 @@
           <b-button size="sm" v-if="modalidad.categoria != 7" @click="row.toggleDetails">
             {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
           </b-button>
+           <!-- <div class="text-center text-danger my-2">
+            <b-spinner class="align-middle"></b-spinner>
+            <strong>Loading...</strong>
+          </div> -->
         </template>
+
+        <!-- <template  #cell(actions)="row">
+          <div class="text-center text-danger my-2">
+            <b-spinner class="align-middle"></b-spinner>
+            <strong>Loading...</strong>
+          </div>
+          
+        </template> -->
 
         <template #row-details="row">
           <b-card>
@@ -1073,6 +1103,11 @@ export default {
           { key: 'numero', label: 'Número'},
           { key: 'actions', label: 'Actions' }
         ],
+          fieldsContadorNoResgitradosPersona: [
+          { key: 'id', label: 'id'},
+          { key: 'correo', label: 'correo'},
+          { key: 'dni', label: 'dni'},
+        ],
 
         fieldsTotal :[],
         totalRows: 1,
@@ -1147,6 +1182,7 @@ export default {
         { value: 5, text: "Reporte Historial Medico" },
         { value: 6, text: "Reporte Contador Persona Edad" },
         { value: 7, text: "Reporte Contador Dependencia Edad" },
+        { value: 8, text: "Reporte correos activos no asignados"},
         // { value: 4, text: "Reporte Gerencial" }
       ],
       escuelas:[
@@ -1266,7 +1302,7 @@ export default {
        console.log("categoria :", this.modalidad.proceso_id);
   },
   created() {
-    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna,this.fieldsContadorPersona,this.fieldsContadorDependenciaPersona],
+    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna,this.fieldsContadorPersona,this.fieldsContadorDependenciaPersona ,this.fieldsContadorNoResgitradosPersona],
     this.items = [];
     this.grados.unshift({value:'NA',text:'NA'});
     this.institucion.unshift({value:'NA',text:'NA'});
@@ -1586,6 +1622,52 @@ export default {
               });
              this.initredBarChart(this.personas_contador_dataset ,this.personas_contador_dataset2);
               console.log(this.items);
+              // console.log("Masculino" ,this.contador_dependencia_masculino_dataset);
+              // console.log("Femenino" ,this.contador_dependencia_femenino_dataset);
+              // console.log("Labels" ,this.contador_dependencia_labels);
+              this.totalRows = this.items.length
+              break;
+          }
+           case 8 : {
+              //  debugger;
+              let params =
+              "?signo="+
+              this.filter2.signo+
+              "&valor="+
+              this.filter2.valor+
+              "&tipo_dependencia="+
+              this.filterContadorPersonaDependencia.dependencia.value+
+              "&tipo_dependencia_ubicacion="+
+              this.filterContadorPersonaDependencia.ubicacion.value+
+              "&tipo_trabajador="+
+              this.filterContadorPersonaDependencia.tipo_trabajador.value+
+              "&condicion_trabajador="+
+              this.filterContadorPersonaDependencia.condicion_trabajador.value+
+              "&categoria_trabajador="+
+              this.filterContadorPersonaDependencia.categoria_trabajador.value
+              const response = await axios.get(
+              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-noregistrados-personas${params}`
+            )
+            
+              this.items = response.data;
+            //   this.personas_contador_dataset=[];
+            //   this.personas_contador_dataset2=[];
+            //   this.personas_contador_labels=[];
+            //   this.items.forEach(element => {
+                   
+            //         if(element.sexo =='Masculino'){
+            //           this.$m=element.nombre;
+            //           this.personas_contador_dataset.push(element.numero);
+            //         }else if(element.sexo =='Femenino'){
+            //           this.$f1=element.nombre;
+            //           this.personas_contador_dataset2.push(element.numero);
+            //         } 
+            //         if(this.$m ==this.$f1){
+            //           this.personas_contador_labels.push(element.nombre);
+            //         }
+            //   });
+            //  this.initredBarChart(this.personas_contador_dataset ,this.personas_contador_dataset2);
+            //   console.log(this.items);
               // console.log("Masculino" ,this.contador_dependencia_masculino_dataset);
               // console.log("Femenino" ,this.contador_dependencia_femenino_dataset);
               // console.log("Labels" ,this.contador_dependencia_labels);
