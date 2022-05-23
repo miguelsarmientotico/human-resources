@@ -171,8 +171,8 @@ class PersonalController extends Controller
             $persona->nacionalidad = $form_legajo->nacionalidad;
             $persona->sexo = $form_legajo->sexo;
             $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
-            $persona->correo_institucional = $form_legajo->correo_institucional;
-            $persona->correo_principal = $form_legajo->correo_principal;
+            $persona->correo_institucional = strtolower($form_legajo->correo_institucional);
+            $persona->correo_principal = strtolower($form_legajo->correo_principal);
             $persona->estado_civil = $form_legajo->estado_civil;
             $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
             $year = now()->year;
@@ -216,8 +216,8 @@ class PersonalController extends Controller
             $personal->nacionalidad = $request->nacionalidad;
             $personal->sexo = $request->sexo;
             $personal->fecha_nacimiento = $request->fecha_nacimiento;
-            $personal->correo_institucional = $request->correo_institucional;
-            $personal->correo_principal = $request->correo_principal;
+            $personal->correo_institucional = strtolower($request->correo_institucional);
+            $personal->correo_principal = strtolower($request->correo_principal);
             $personal->estado_civil = $request->estado_civil;
             $personal->grupo_sanguineo = $request->grupo_sanguineo;
             \Log::info( $personal);
@@ -420,8 +420,10 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = new InfoDireccion;
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = "No Disponible";
+            $info_direccion_nacimiento->referencia = "No Disponible";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_nacimiento->save();
@@ -472,8 +474,10 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = InfoDireccion::where('persona_id', $persona->id)->where('tipo', "N")->first();
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = "No Disponible";
+            $info_direccion_nacimiento->referencia = "No Disponible";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_nacimiento->update();
@@ -1163,7 +1167,7 @@ class PersonalController extends Controller
 
         $this->validate($request, [
             "form_nacimiento.ubigeo_id" => 'required',
-            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.direccion" => 'max:250',
             "form_nacimiento.referencia" => 'required|max:250',
         ]);
         try {
@@ -1185,8 +1189,9 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = new InfoDireccion;
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->referencia = "No Disponible";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->save();
@@ -1299,7 +1304,7 @@ class PersonalController extends Controller
 
         $this->validate($request, [
             "form_nacimiento.ubigeo_id" => 'required',
-            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.direccion" => 'max:250',
             "form_nacimiento.referencia" => 'required|max:250',
         ]);
         try {
@@ -1320,8 +1325,9 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->referencia = "No Disponible";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->update();

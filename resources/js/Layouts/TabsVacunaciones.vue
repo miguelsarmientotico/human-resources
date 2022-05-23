@@ -26,8 +26,11 @@
               >Ingrese datos de vacunación</label
             >
           </b-col>
-          <b-col class="text-right">
+          <b-col 
+            v-if="info_vacunas != undefined"
+            class="text-right">
             <b-button
+              v-if="i >= info_vacunas.length"
               style="background-color: white; border-color: white"
               @click="remove(i)"
               size="sm"
@@ -147,14 +150,19 @@
         </b-row>
         <hr />
       </div>
-      <b-button
-        :disabled="accion == 'Mostrar'"
-        size="sm"
-        variant="success"
-        @click="add"
-        class="text-center"
-        >(+) Añadir dosis
-      </b-button>
+      <div class="pb-3">
+        <b-button
+          pill
+          :disabled="accion == 'Mostrar'"
+          size="sm"
+          variant="success"
+          @click="add"
+          class="text-center"
+          >
+          <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
+          Añadir Dosis&nbsp;&nbsp;&nbsp;
+        </b-button>
+      </div>
       <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
         <b-card-body class="text-center tw-justify-items-center">
           <div

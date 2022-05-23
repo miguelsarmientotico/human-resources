@@ -92,7 +92,7 @@
                 </b-form-group>
               </b-col>
             </b-row>
-            <b-row>
+            <!-- <b-row>
               <b-col>
                 <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
                   :state="validar_direccionN"
@@ -127,7 +127,7 @@
                     ></b-form-input>
                 </b-form-group>
               </b-col>
-            </b-row>
+            </b-row> -->
     </b-card>
     </b-container>
     <b-container fluid>

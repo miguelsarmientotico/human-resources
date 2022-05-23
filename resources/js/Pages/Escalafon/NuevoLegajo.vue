@@ -135,7 +135,7 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
-              <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
+              <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
@@ -147,7 +147,7 @@
                     </b-alert>
                   </b-container>
                 </b-card-text>
-              </b-tab>
+              </b-tab> -->
             </b-tabs>
           </b-card>
           <!-- NO BORRAR DATOS DE BUSQUEDA POR DOCUMENTO DNI -->
