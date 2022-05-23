@@ -88,8 +88,11 @@
           empty-text="No hay legajos para mostrar"
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
-          <template v-slot:cell(parent_id)="data">
-              {{getElementTable(data.item.parent_id)}}
+          <template v-slot:cell(persona)="data">
+              {{data.item.persona.nombres}} {{data.item.persona.apellido_paterno}} {{data.item.persona.apellido_materno}}
+          </template>
+          <template v-slot:cell(estado_validacion)="data">
+              {{data.item.estado_validacion.nombre}} 
           </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
@@ -157,18 +160,8 @@ export default {
           sortable: true,
           class: "text-center",
         },
-        {
-          key: "persona_id",
-          label: "Persona",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "estado_validacion_id",
-          label: "Estado de Validacion",
-          class: "text-center",
-          sortable: true,
-        },
+        { key: "persona", label: "Persona", class: "text-center", sortable: true },
+        { key: "estado_validacion", label: "Estado de Validacion", class: "text-center", sortable: true },
         { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
@@ -182,6 +175,9 @@ export default {
       sortDirection: "asc",
       filter: null,
     };
+  },
+  created() {
+    console.log("validaciones",this.validaciones);
   },
   methods: {
 

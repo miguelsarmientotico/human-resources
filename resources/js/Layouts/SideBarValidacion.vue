@@ -17,97 +17,25 @@
     <div data-simplebar class="sidebar-menu-scroll">
       <div id="sidebar-menu">
         <ul class="metismenu list-unstyled" id="side-menu">
-          <li class="menu-title">Menu</li>
-
-          <li v-for="(tab, index) in menu" :key="tab.name">
+          <li v-for="(tab) in menu" :key="tab.name">
             <inertia-link
               :href="tab.path"
               :class="{ 'mm-active': path == tab.name }"
               v-if="!tab.children"
             >
-              <i :class="tab.icon" style="color:white;"></i>
               <span style="color:white;">{{ tab.name | capitalize }}</span>
+              <b-icon :icon="tab.icon" :variant="tab.variant"></b-icon>
             </inertia-link>
-            <!-- <template v-else> -->
-            <template v-else-if="tab.show">
-              <a
-                href="javascript: void(0);"
-                class="has-arrow waves-effect"
-                style="color:white;"
-                @click="mostrarMenu(index)"
-                :class="{ 'mm-active': false }"
-              >
-                <i :class="tab.icon" style="color:white;"></i>
-                <span style="color:white;">{{ tab.name | capitalize }}</span>
-              </a>
-              <ul
-                class="sub-menu"
-                aria-expanded="false"
-                v-show="show_menus[index]"
-              >
-                <li
-                  v-for="subtab in tab.children"
-                  :key="subtab.name"
-                  :class="{ 'mm-active': path == subtab.name }"
-                >
-                  <inertia-link
-                    :href="subtab.path"
-                    style="color:white;"
-                    :class="{ active: path == subtab.name }"
-                  >
-                    {{ subtab.name | capitalize }}
-                  </inertia-link>
-                </li>
-              </ul>
-            </template>
           </li>
-
-          <!-- <li :class="{ 'mm-active': path == 'dashboard' }">
-            <inertia-link
-              :class="{ active: path == 'dashboard' }"
-              :href="route('admin.dashboard')"
-              v-if="$permissions.can([{ name: 'Listar Dashboard' }])"
-            >
-              <i class="uil-home-alt" style="color:white;"></i>
-              <span style="color:white;">Dashboard</span>
-            </inertia-link>
-          </li> -->
-          <!--
-          <li
-          >
-            <a
-              href="javascript: void(0);"
-              class="has-arrow waves-effect"
-              @click="mostrarMenu(0)"
-              :class="{
-                'mm-active':
-                path == 'usuarios' 
-              }"
-            >
-              <i class="uil-window-section"></i>
-              <span>Administracion</span>
-            </a>
-            <ul class="sub-menu" aria-expanded="false" v-show="show_menus[0]">
-              <li :class="{ 'mm-active': path == 'usuarios' }">
-                <inertia-link
-                  :href="route('admin.usuarios')"
-                  :class="{ active: path == 'usuarios' }"
-                >
-                  Usuarios
-                </inertia-link>
-              </li>
-            </ul>
-          </li>
-          <li :class="{ 'mm-active': path == 'legajos' }">
-            <inertia-link
-              :class="{ active: path == 'legajos' }"
-              :href="route('escalafon.legajos')"
-            >
-              <i class="uil-home-alt" style="color:white;"></i>
-              <span style="color:white;">Escalafón</span>
-            </inertia-link>
-          </li>-->
         </ul>
+        <div class="ml-4 metismenu list-unstyled" id="side-menu">
+          <inertia-link :href="route('escalafon.validaciones.index')">
+            <b-button variant="danger">Faltante</b-button>
+          </inertia-link>
+          <inertia-link :href="route('escalafon.validaciones.index')">
+            <b-button variant="success">Finalizar</b-button>
+          </inertia-link>
+        </div>
       </div>
     </div>
   </div>
@@ -133,65 +61,66 @@ export default {
       let menu = [
         {
           name: "Datos Personales",
-          icon: "uil-cog",
+          icon: "exclamation-circle-fill",
+          variant: "danger",
           children: null,
-          path: route("escalafon.grados.index"),
+          path: route("escalafon.especific",2),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
           name: "Documentos Identidad",
-          icon: "uil-cog",
+          icon: "exclamation-circle-fill",
+          variant: "danger",
           children: null,
-          path: route("escalafon.grados.index"),
+          path: route("escalafon.especific",3),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
           name: "Datos Ubicacion",
-          icon: "uil-cog",
+          icon: "exclamation-circle-fill",
+          variant: "danger",
           children: null,
-          path: route("escalafon.grados.index"),
+          path: route("escalafon.especific",4),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
-          name: "Idiomas",
-          icon: "uil-cog",
+          name: "Idiomas/Discapacidad",
+          icon: "exclamation-circle-fill",
+          variant: "danger",
           children: null,
-          path: route("escalafon.grados.index"),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-        {
-          name: "Discapacidades",
-          icon: "uil-cog",
-          children: null,
-          path: route("escalafon.grados.index"),
+          path: route("escalafon.especific",5),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
           name: "Estudios Realizados",
-          icon: "uil-cog",
+          icon: "exclamation-circle-fill",
+          variant: "danger",
           children: null,
-          path: route("escalafon.grados.index"),
+          path: route("escalafon.especific",6),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
           name: "Datos Familiares",
-          icon: "uil-cog",
+          icon: "exclamation-circle-fill",
+          variant: "danger",
           children: null,
-          path: route("escalafon.grados.index"),
+          path: route("escalafon.especific",7),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
           name: "Datos Vacunaciones",
-          icon: "uil-cog",
+          icon: "exclamation-circle-fill",
+          variant: "danger",
           children: null,
-          path: route("escalafon.grados.index"),
+          path: route("escalafon.especific",8),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
         {
           name: "Datos Medicos",
-          icon: "uil-cog",
+          icon: "exclamation-circle-fill",
+          variant: "danger",
           children: null,
-          path: route("escalafon.grados.index"),
+          path: route("escalafon.especific",9),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
         },
       ];

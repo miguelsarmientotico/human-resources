@@ -32,7 +32,9 @@
             </b-modal>
           </b-col>
           <b-col cols="auto" class="p-3">
-            <b-button variant="success">Salir</b-button>
+            <inertia-link :href="route('escalafon.validaciones.index')">
+              <b-button variant="success">Salir</b-button>
+            </inertia-link>
           </b-col>
         </b-row>
       </div>    
@@ -42,7 +44,7 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Informacion de Datos Medicos y Clinicos</span>
+                <span class="p-2 text-white d-block bg-dark">Informacion de Datos Medicos y Clinicos</span>
               </b-col>
             </b-row>
             <div class="card-header">
