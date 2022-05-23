@@ -160,7 +160,7 @@ class PersonalController extends Controller
         $newData = $request->all();
         $form_legajo = json_decode($newData['legajoForm']);
         $form_numero = json_decode($newData['numeroForm']);
-        // dd($form_legajo);
+        // dd($form_numero);
         try {
             \DB::beginTransaction();
 
@@ -181,16 +181,16 @@ class PersonalController extends Controller
 
             $persona->path = $persona->path . $persona->id;
             $persona->update();
-
-            foreach($form_numero as $data){            
-                $registro_numero = new InfoNumeros;
-                $registro_numero->persona_id = $persona->id;
-                $registro_numero->numero = $data->numero;
-                $registro_numero->descripcion = $data->descripcion;
-                $registro_numero->estado = $data->estado;
-                $registro_numero->save();
+            if($form_numero[0]->numero != null && $form_numero[0]->descripcion != null && $form_numero[0]->estado != null){
+                foreach($form_numero as $data){            
+                    $registro_numero = new InfoNumeros;
+                    $registro_numero->persona_id = $persona->id;
+                    $registro_numero->numero = $data->numero;
+                    $registro_numero->descripcion = $data->descripcion;
+                    $registro_numero->estado = $data->estado;
+                    $registro_numero->save();
+                }
             }
-
             \DB::commit();
             $msg = "Personal registrado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);

@@ -239,7 +239,7 @@
                     :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese correo insitucional"
                     autocomplete="off"
-                    :formatter="formatter"
+                    :formatter="formatter_minus"
                     required
                     trim
                     ></b-form-input>
@@ -257,7 +257,7 @@
                     v-model="legajoForm.correo_principal"
                     :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese correo personal"
-                    :formatter="formatter"
+                    :formatter="formatter_minus"
                     autocomplete="off"
                     required
                     trim
@@ -494,8 +494,8 @@ export default {
         nacionalidad: this.personal.nacionalidad,
         sexo: this.personal.sexo,
         fecha_nacimiento: this.personal.fecha_nacimiento,
-        correo_institucional: this.personal.correo_institucional.toUpperCase(),
-        correo_principal: this.personal.correo_principal.toUpperCase(),
+        correo_institucional: this.personal.correo_institucional,
+        correo_principal: this.personal.correo_principal,
         // telefono: this.personal.telefono,
         // celular: this.personal.celular,
         estado_civil: this.personal.estado_civil,
@@ -546,13 +546,13 @@ export default {
       return (this.legajoForm.apellido_materno == null) ? null : this.legajoForm.apellido_materno.length > 1 && this.legajoForm.apellido_materno.length <= 50;
     },
     validar_correoI() {
-      const email_pattern = /^[A-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?\.)?(UNSA.EDU.PE)$/;
+      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)?(unsa.edu.pe)$/;
       if(this.state_registro)
         return (this.legajoForm.correo_institucional == null) ? false : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
       return (this.legajoForm.correo_institucional == null) ? null : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
     },
     validar_correoP() {
-      const email_pattern = /^[A-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?\.)+[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?$/;
+      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
       if(this.state_registro)
         return (this.legajoForm.correo_principal == null) ? false : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
       return (this.legajoForm.correo_principal == null) ? null : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
@@ -656,6 +656,9 @@ export default {
     // },
     formatter (value) {
       return String(value).substring(0,50).toUpperCase();
+    },
+    formatter_minus (value) {
+      return String(value).substring(0,50).toLowerCase();
     },
     
     async loadPaises() {
