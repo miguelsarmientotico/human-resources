@@ -371,6 +371,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
   Route::post('/temp_dato_personales/{temp_dato_personales}/restaurar', [TempDatoPersonaleController::class, 'restore'])->name('temp_dato_personales.restore');
   Route::resource('temp_dato_personales', TempDatoPersonaleController::class);
 
+
+  Route::get('/especificos/{especific}', [TempDatoPersonaleController::class, 'especific'])->name('especific');
+
   //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
     //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
     //Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');

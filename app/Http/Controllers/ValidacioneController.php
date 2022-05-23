@@ -12,12 +12,12 @@ class ValidacioneController extends Controller
 {
   public function index(Request $request)
   {
-    $validaciones = Validacione::select('*')->get();
+    $validaciones = Validacione::with("persona","estado_validacion")->select('*')->get();
     if(!$request->has('page')){
       return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones'));
     }
 
-    $query = Validacione::where('id', 'like', '%' . $request->filter . '%')
+    $query = Validacione::with("persona","estado_validacion")->where('id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
