@@ -936,7 +936,7 @@
       <div class="d-block text-center">
         <h3 class="text-info">16 y 17 de Octubre del 2021</h3>
         <h3 class="text-danger">13:00 a 15:00 hrs (Hora ingreso local)</h3>
-        <h4>Descargue su carnet <a :href="`${app_url}/login`">aquí</a> para más detalles</h4>
+        <h4>Descargue su carnet <a :href="`${app_url}/acceso-admin`">aquí</a> para más detalles</h4>
       </div>
       <b-button class="mt-3" variant="outline-info" block @click="hideModal">Aceptar</b-button>
     </b-modal>

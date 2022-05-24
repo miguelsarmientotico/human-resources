@@ -20,5 +20,13 @@ class TempDatoPersonale extends Model
         'nombres',
         'apellido_paterno',
         'apellido_materno',
+        'nacionalidad',
+        'sexo',
+        'fecha_nacimiento',
+        'correo_institucional',
+        'correo_principal',
+        'estado_civil',
+        'grupo_sanguineo',
+        'path'
     ];
 }

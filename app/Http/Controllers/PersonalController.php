@@ -21,6 +21,10 @@ use App\Models\InfoVacuna;
 use App\Models\InfoNumeros;
 use App\Models\InfoMedica;
 use App\Models\TipoVacuna;
+use App\Models\ModelRoles;
+use App\Models\TempDatoPersonale;
+use App\Models\TempInfoNumero;
+
 use App\Models\TemporalPersona;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -160,36 +164,83 @@ class PersonalController extends Controller
         $newData = $request->all();
         $form_legajo = json_decode($newData['legajoForm']);
         $form_numero = json_decode($newData['numeroForm']);
-        // dd($form_legajo);
+        $rol = ModelRoles::select('model_has_roles.role_id')
+        ->where('model_id',auth()->user()->id)->get();
+        $filterTrabajador = $rol->where('role_id', 5);
+        // \Log::info('mi rol ='.$rol->search());
         try {
             \DB::beginTransaction();
-
-            $persona = new Persona;
-            $persona->nombres = $form_legajo->nombres;
-            $persona->apellido_paterno = $form_legajo->apellido_paterno;
-            $persona->apellido_materno = $form_legajo->apellido_materno;
-            $persona->nacionalidad = $form_legajo->nacionalidad;
-            $persona->sexo = $form_legajo->sexo;
-            $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
-            $persona->correo_institucional = $form_legajo->correo_institucional;
-            $persona->correo_principal = $form_legajo->correo_principal;
-            $persona->estado_civil = $form_legajo->estado_civil;
-            $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
-            $year = now()->year;
-            $persona->path = $year.'/';
-            $persona->save();
-
-            $persona->path = $persona->path . $persona->id;
-            $persona->update();
-
-            foreach($form_numero as $data){            
-                $registro_numero = new InfoNumeros;
-                $registro_numero->persona_id = $persona->id;
-                $registro_numero->numero = $data->numero;
-                $registro_numero->descripcion = $data->descripcion;
-                $registro_numero->estado = $data->estado;
-                $registro_numero->save();
+            if($filterTrabajador[0]->rold_id!=5){
+                
+                $persona = new Persona;
+                $persona->nombres = $form_legajo->nombres;
+                $persona->apellido_paterno = $form_legajo->apellido_paterno;
+                $persona->apellido_materno = $form_legajo->apellido_materno;
+                $persona->nacionalidad = $form_legajo->nacionalidad;
+                $persona->sexo = $form_legajo->sexo;
+                $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
+                $persona->correo_institucional = $form_legajo->correo_institucional;
+                $persona->correo_principal = $form_legajo->correo_principal;
+                $persona->estado_civil = $form_legajo->estado_civil;
+                $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
+                $year = now()->year;
+                $persona->path = $year.'/';
+                $persona->save();
+    
+                $persona->path = $persona->path . $persona->id;
+                $persona->update();
+    
+                foreach($form_numero as $data){            
+                    $registro_numero = new InfoNumeros;
+                    $registro_numero->persona_id = $persona->id;
+                    $registro_numero->numero = $data->numero;
+                    $registro_numero->descripcion = $data->descripcion;
+                    $registro_numero->estado = $data->estado;
+                    $registro_numero->save();
+                }
+            }else{
+                \Log::info("Ingrese en el personal dato");
+                $persona = new TempDatoPersonale();
+                $persona->observaciones = 'no presenta observacion';                
+                $persona->estado= true;
+                $persona->nombres = $form_legajo->nombres;
+                $persona->apellido_paterno = $form_legajo->apellido_paterno;
+                $persona->apellido_materno = $form_legajo->apellido_materno;
+                $persona->info_validacion_id=1; 
+                $persona->nacionalidad = $form_legajo->nacionalidad;
+                if($form_legajo->sexo=='Masculino'){
+                    $persona->sexo = 'M';
+                }
+                if($form_legajo->sexo=='Femenino'){
+                    $persona->sexo = 'F';
+                }
+                $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
+                $persona->correo_institucional = $form_legajo->correo_institucional;
+                $persona->correo_principal = $form_legajo->correo_principal;
+                if($form_legajo->estado_civil=='Soltero'){
+                    $persona->estado_civil = 'S';
+                }
+                if($form_legajo->estado_civil=='Casado'){
+                    $persona->estado_civil = 'C';
+                }
+                $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
+                $year = now()->year;
+                $persona->path = $year.'/';
+                $persona->save();
+    
+                $persona->path = $persona->path . $persona->id;
+                $persona->update();
+    
+                foreach($form_numero as $data){            
+                    $registro_numero = new TempInfoNumero;
+                    $registro_numero->persona_id = $persona->id;
+                    $registro_numero->numero = $data->numero;
+                    $registro_numero->descripcion = $data->descripcion;
+                    $registro_numero->estado = $data->estado;
+                    $registro_numero->save();
+                }
             }
+           
 
             \DB::commit();
             $msg = "Personal registrado exitosamente!";
@@ -203,10 +254,20 @@ class PersonalController extends Controller
         }
     }
 
+
+
     public function update(Request $request, Persona $personal)
     {
 
-
+        $rol = ModelRoles::select('model_has_roles.role_id')
+        ->where('model_id',auth()->user()->id)->get();
+        // dd($form_legajo);
+        \Log::info('mi rol ='.$rol);
+        \Log::info('mi rol ='.$rol[0]->role_id);
+        $filtered = $rol->where('role_id', 5);
+        \Log::info("esto llego ".$filtered); 
+        // $filtered = $collection->where('price', 100);
+        // \Log::info('mi rol buscado ='.$rol->search(2));
         try {
             \DB::beginTransaction();
             
