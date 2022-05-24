@@ -239,6 +239,7 @@
                     :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese correo insitucional"
                     autocomplete="off"
+                    :formatter="formatter"
                     required
                     trim
                     ></b-form-input>
@@ -256,6 +257,7 @@
                     v-model="legajoForm.correo_principal"
                     :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese correo personal"
+                    :formatter="formatter"
                     autocomplete="off"
                     required
                     trim
@@ -315,8 +317,8 @@
                     <label for="duration" style="font-size: 13px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
                     variant="secondary"><b>Número de celular y/o teléfono de contacto #{{i+1}}</b></label>
                   </b-col>
-                  <b-col class="text-right">
-                    <b-button style="background-color:white; border-color:white" @click="remove(i)" size="sm">
+                  <b-col class="text-right" v-if="info_numeros != undefined">
+                    <b-button v-if="i >= info_numeros.length" style="background-color:white; border-color:white" @click="remove(i)" size="sm">
                       <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
                     </b-button>
                 </b-col>
@@ -377,14 +379,19 @@
                 </b-col>
               </b-row>
             </div> 
-            <b-button 
-              :disabled="accion == 'Mostrar'" 
-              size="sm" 
-              variant="success" 
-              @click="add" 
-              class="text-center"
-              >(+) Añadir Número
-              </b-button>
+            <div class="pb-3">
+                <b-button 
+                  pill
+                  :disabled="accion == 'Mostrar'" 
+                  size="sm" 
+                  variant="success" 
+                  @click="add" 
+                  class="text-center"
+                  >
+                  <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
+                   Añadir Número&nbsp;&nbsp;&nbsp;
+                </b-button>
+            </div>
             <b-row class="text-center">
               <b-col>
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -475,7 +482,7 @@ export default {
     };
   },
   created() {
-    console.log("personal", this.personal);
+    console.log("info_numeros", this.info_numeros);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
       this.flag_buscar_dni = true;
@@ -487,14 +494,14 @@ export default {
         nacionalidad: this.personal.nacionalidad,
         sexo: this.personal.sexo,
         fecha_nacimiento: this.personal.fecha_nacimiento,
-        correo_institucional: this.personal.correo_institucional,
-        correo_principal: this.personal.correo_principal,
+        correo_institucional: this.personal.correo_institucional.toUpperCase(),
+        correo_principal: this.personal.correo_principal.toUpperCase(),
         // telefono: this.personal.telefono,
         // celular: this.personal.celular,
         estado_civil: this.personal.estado_civil,
         grupo_sanguineo: this.personal.grupo_sanguineo.trim(),
       };
-      console.log("numeros", this.personal);
+      // console.log("numeros", this.personal);
       if(this.info_numeros.length >= 1){
         for(let i=0; i<this.info_numeros.length; i++){
           if(i == 0){
@@ -539,13 +546,13 @@ export default {
       return (this.legajoForm.apellido_materno == null) ? null : this.legajoForm.apellido_materno.length > 1 && this.legajoForm.apellido_materno.length <= 50;
     },
     validar_correoI() {
-      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)?(unsa.edu.pe)$/;
+      const email_pattern = /^[A-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?\.)?(UNSA.EDU.PE)$/;
       if(this.state_registro)
         return (this.legajoForm.correo_institucional == null) ? false : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
       return (this.legajoForm.correo_institucional == null) ? null : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
     },
     validar_correoP() {
-      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+      const email_pattern = /^[A-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?\.)+[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?$/;
       if(this.state_registro)
         return (this.legajoForm.correo_principal == null) ? false : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
       return (this.legajoForm.correo_principal == null) ? null : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;

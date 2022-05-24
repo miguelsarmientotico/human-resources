@@ -142,11 +142,10 @@
                   </b-card-text>
                 </b-tab>
 
-                <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
+                <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
                       <b-alert variant="secondary" show>
-                        <!-- <h1>EL TAB PARA LOS DATOS MEDICOS</h1> -->
                         <tabs-datos-medicos
                           :persona_id="persona_id"
                           :info_datos_medicos="info_datos_medicos"
@@ -155,7 +154,7 @@
                       </b-alert>
                     </b-container>
                   </b-card-text>
-                </b-tab>                
+                </b-tab>                 -->
 
               </b-tabs>
               </b-card>

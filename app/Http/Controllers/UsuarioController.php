@@ -26,7 +26,9 @@ class UsuarioController extends Controller
         //$query = User::where('users.firstname', 'like', '%' . $request->filter . '%');
 
         //$query = Operador::join('users', 'users.id', '=', 'operadores.id')
-        $query = User::where('name', 'ilike', '%' . $request->filter . '%');
+        $query = User::where('name', 'ilike', '%' . $request->filter . '%')
+        ->orWhere('email', 'ilike', '%' . $request->filter . '%')
+        ->orderby('id','asc');
 
         $sortby = $request->sortby;
 
