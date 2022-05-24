@@ -6,23 +6,26 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class TempInfoEstudio extends Model
+class TempDocumentoIdentidad extends Model
 {
     use HasFactory,SoftDeletes;
-    protected $table = 'temp_info_estudios';
+    protected $table = 'temp_documento_identidades';
     public $timestamps = true;
 
     protected $fillable = [
         'info_validacion_id',
         'observaciones',
         'estado',
-        'grado_id',
+        'id',
+        'tipo_documento_id',
+        'numero_documento',
+        'servicio_militar',
+        'arma_militar',
+        'clase_militar',
+        'grado_militar',
         'persona_id',
-        'escuela_grado',
-        'institucion_id',
-        'fecha_obtencion',
-        'validado_sunedu',
-        'documento_legajo_id',
+        'fecha_vencimiento' ,
+        'es_principal',
+        'categoria_licencia',
     ];
-
 }
