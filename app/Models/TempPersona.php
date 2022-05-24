@@ -4,8 +4,28 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TempPersona extends Model
 {
-    use HasFactory;
+    use HasFactory,SoftDeletes;
+    protected $table = 'temp_personas';
+    public $timestamps = true;
+
+    protected $fillable = [
+        'info_validacion_id',
+        'observaciones',
+        'estado',
+        'nombres',
+        'apellido_paterno',
+        'apellido_materno',
+        'nacionalidad',
+        'fecha_nacimiento',
+        'correo_institucional',
+        'correo_principal',
+        'grupo_sanguineo',
+        'path',
+        'sexo',
+        'estado_civil',
+    ];
 }
