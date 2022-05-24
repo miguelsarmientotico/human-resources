@@ -16,7 +16,7 @@
           </b-col>
         </b-row>
         <b-row>
-          <b-col cols="auto" class="mr-auto p-3">
+          <b-col cols="auto" class="p-3 mr-auto">
             <b-button variant="warning" v-b-modal.modal-observacion>
               Observacion <b-icon icon="plus-circle"></b-icon>
               </b-button>
@@ -32,7 +32,9 @@
             </b-modal>
           </b-col>
           <b-col cols="auto" class="p-3">
-            <b-button variant="success">Salir</b-button>
+            <inertia-link :href="route('escalafon.validaciones.index')">
+              <b-button variant="success">Salir</b-button>
+            </inertia-link>
           </b-col>
         </b-row>
       </div>    
@@ -42,7 +44,7 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Direccion de Nacimiento</span>
+                <span class="p-2 text-white d-block bg-dark">Direccion de Nacimiento</span>
               </b-col>
             </b-row>
             <div class="card-header">
@@ -123,7 +125,7 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Visor de Informacion</span>
+                <span class="p-2 text-white d-block bg-dark">Visor de Informacion</span>
               </b-col>
             </b-row>
             <div class="card-header" role="tablist">
@@ -155,7 +157,7 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Direccion del Domicilio Actual</span>
+                <span class="p-2 text-white d-block bg-dark">Direccion del Domicilio Actual</span>
               </b-col>
             </b-row>
             <div class="card-header">
@@ -240,7 +242,7 @@
           <b-col>
             <b-row class="text-center">
               <b-col>
-                <span class="d-block p-2 bg-dark text-white">Direccion que registra en su DNI</span>
+                <span class="p-2 text-white d-block bg-dark">Direccion que registra en su DNI</span>
               </b-col>
             </b-row>
             <div class="card-header">
@@ -347,7 +349,7 @@
 </template>
 
 <script>
-import AdminLayout from "@/Layouts/AdminLayout";
+import AdminLayout from "@/Layouts/ValidacionLayout";
 import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 

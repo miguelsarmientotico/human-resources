@@ -66,6 +66,16 @@ use App\Http\Controllers\ValidacioneController;
 use App\Http\Controllers\EstadoValidacioneController;
 use App\Http\Controllers\UsersValidacionesAtencioneController;
 use App\Http\Controllers\TempDatoPersonaleController;
+use App\Http\Controllers\TipoValidacioneController;
+use App\Http\Controllers\TempInfoDiscapacidadeController;
+use App\Http\Controllers\TempInfoEstudioController;
+use App\Http\Controllers\TempInfoFamiliareController;
+use App\Http\Controllers\TempInfoNumeroController;
+use App\Http\Controllers\TempInfoVacunaController;
+use App\Http\Controllers\TempPersonaController;
+use App\Http\Controllers\TempDocumentoIdentidadeController;
+use App\Http\Controllers\TempInfoIdiomaController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -373,14 +383,48 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
     Route::post('/estado_validaciones/{estado_validacione}/restaurar', [EstadoValidacioneController::class, 'restore'])->name('estado_validaciones.restore');
     Route::resource('estado_validaciones', EstadoValidacioneController::class);
 
-    Route::post('/users_validaciones_atenciones_store', [UsersValidacionesAtencioneController::class, 'uservalidacionatendionstore'])->name('uservalidacionatendionstore');
-    Route::post('/temp_dato_personales/{temp_dato_personales}/restaurar', [TempDatoPersonaleController::class, 'restore'])->name('temp_dato_personales.restore');
-    Route::resource('temp_dato_personales', TempDatoPersonaleController::class);
+  Route::post('/tipo_validaciones/{tipo_validacione}/restaurar', [TipoValidacioneController::class, 'restore'])->name('tipo_validaciones.restore');
+  Route::resource('tipo_validaciones', TipoValidacioneController::class);
 
-    //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
-      //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
-      //Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
-    //});
+  Route::post('/users_validaciones_atenciones_store', [UsersValidacionesAtencioneController::class, 'uservalidacionatendionstore'])->name('uservalidacionatendionstore');
+  Route::post('/temp_dato_personales/{temp_dato_personales}/restaurar', [TempDatoPersonaleController::class, 'restore'])->name('temp_dato_personales.restore');
+  Route::resource('temp_dato_personales', TempDatoPersonaleController::class);
+
+
+  Route::get('/especificos/{especific}', [TempDatoPersonaleController::class, 'especific'])->name('especific');
+
+  Route::post('/temp_info_direcciones/{temp_info_direcciones}/restaurar', [TempInfoDireccioneController::class, 'restore'])->name('temp_info_direcciones.restore');
+  Route::resource('temp_info_direcciones', TempInfoDireccioneController::class);
+
+  Route::post('/temp_info_discapacidades/{temp_info_discapacidades}/restaurar', [TempInfoDiscapacidadeController::class, 'restore'])->name('temp_info_discapacidades.restore');
+  Route::resource('temp_info_discapacidades', TempInfoDiscapacidadeController::class);
+
+  Route::post('/temp_info_estudios/{temp_info_estudios}/restaurar', [TempInfoEstudioController::class, 'restore'])->name('temp_info_estudios.restore');
+  Route::resource('temp_info_estudios', TempInfoEstudioController::class);
+
+  Route::post('/temp_info_familiares/{temp_info_familiares}/restaurar', [TempInfoFamiliareController::class, 'restore'])->name('temp_info_familiares.restore');
+  Route::resource('temp_info_familiares', empInfoFamiliareController::class);
+
+  Route::post('/temp_info_numeros/{temp_info_numeros}/restaurar', [TempInfoNumeroController::class, 'restore'])->name('temp_info_numeros.restore');
+  Route::resource('temp_info_numeros', TempInfoNumeroController::class);
+
+  Route::post('/temp_info_vacunas/{temp_info_vacunas}/restaurar', [TempInfoVacunaController::class, 'restore'])->name('temp_info_vacunas.restore');
+  Route::resource('temp_info_vacunas', TempInfoVacunaController::class);
+
+  Route::post('/temp_personas/{temp_personas}/restaurar', [TempPersonaController::class, 'restore'])->name('temp_personas.restore');
+  Route::resource('temp_personas', TempPersonaController::class);
+
+  Route::post('/temp_documento_identidades/{temp_documento_identidades}/restaurar', [TempDocumentoIdentidadeController::class, 'restore'])->name('temp_documento_identidades.restore');
+  Route::resource('temp_documento_identidades', TempDocumentoIdentidadeController::class);
+
+  Route::post('/temp_info_idiomas/{temp_info_idiomas}/restaurar', [TempInfoIdiomaController::class, 'restore'])->name('temp_info_idiomas.restore');
+  Route::resource('temp_info_idiomas', TempInfoIdiomaController::class);
+
+
+  //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
+    //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
+    //Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
+  //});
 
     //Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
     //Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);

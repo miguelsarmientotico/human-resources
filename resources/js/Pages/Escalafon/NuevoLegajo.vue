@@ -17,8 +17,9 @@
           <b-card no-body>
             <b-tabs pills card vertical>
               
-              <b-tab :active="step == 1" title="Datos Personales" title-item-class="mytab">
-              <b-card-text>
+              <!-- <b-tab :active="step == 1" title="Datos Personales/Documento Identidad" title-item-class="mytab"> -->
+              <b-tab title="Datos Personales/Documento Identidad" title-item-class="mytab">
+                <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                     <tabs-datos-personales
@@ -31,10 +32,7 @@
                     </b-alert>
                   </b-container>
                 </b-card-text>
-              </b-tab>
-
-              <b-tab :active="step == 2" :disabled="persona_id == null" title="Documentos de Identidad" title-item-class="mytab">
-                <b-card-text>
+                <b-card-text v-if="persona_id != null">
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <tabs-doc-identidades
@@ -48,6 +46,21 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
+              <!-- <b-tab :active="step == 2" :disabled="persona_id == null" title="Documentos de Identidad" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-doc-identidades
+                       :info_documento_principal="info_documento_principal"
+                       :info_documento_secundarios="info_documento_secundarios"
+                       :persona_id="persona_id"
+                       :key="documento_key"
+                      >
+                      </tabs-doc-identidades>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab> -->
 
               <b-tab :disabled="persona_id == null" title="Datos Ubicaciones" title-item-class="mytab">
                 <b-card-text>
@@ -135,7 +148,7 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
-              <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
+              <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
@@ -147,7 +160,7 @@
                     </b-alert>
                   </b-container>
                 </b-card-text>
-              </b-tab>
+              </b-tab> -->
             </b-tabs>
           </b-card>
           <!-- NO BORRAR DATOS DE BUSQUEDA POR DOCUMENTO DNI -->

@@ -22,10 +22,8 @@ use App\Models\InfoNumeros;
 use App\Models\InfoMedica;
 use App\Models\TipoVacuna;
 use App\Models\ModelRoles;
-use App\Models\TempDatoPersonale;
+use App\Models\TempPersona;
 use App\Models\TempInfoNumero;
-
-use App\Models\TemporalPersona;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 class PersonalController extends Controller
@@ -35,7 +33,7 @@ class PersonalController extends Controller
         if(!$request->has('page')){
             return Inertia::render('Escalafon/ListarLegajo');
         }
-
+        \Log::info("entre porfin");
         $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%')
             ->leftJoin('documento_identidades', function ($join) {
                 $join->on('documento_identidades.persona_id', 'personas.id')
@@ -63,6 +61,8 @@ class PersonalController extends Controller
     }
 
     public function show(Persona $personal){
+        \Log::info("entre porfin");
+        
         $info_documentos = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
             ->select('documento_identidades.*', 'td.descripcion')
             ->where('documento_identidades.persona_id', $personal->id)
@@ -167,29 +167,27 @@ class PersonalController extends Controller
         $rol = ModelRoles::select('model_has_roles.role_id')
         ->where('model_id',auth()->user()->id)->get();
         $filterTrabajador = $rol->where('role_id', 5);
-        // \Log::info('mi rol ='.$rol->search());
         try {
             \DB::beginTransaction();
             if($filterTrabajador[0]->rold_id!=5){
-                
-                $persona = new Persona;
-                $persona->nombres = $form_legajo->nombres;
-                $persona->apellido_paterno = $form_legajo->apellido_paterno;
-                $persona->apellido_materno = $form_legajo->apellido_materno;
-                $persona->nacionalidad = $form_legajo->nacionalidad;
-                $persona->sexo = $form_legajo->sexo;
-                $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
-                $persona->correo_institucional = $form_legajo->correo_institucional;
-                $persona->correo_principal = $form_legajo->correo_principal;
-                $persona->estado_civil = $form_legajo->estado_civil;
-                $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
-                $year = now()->year;
-                $persona->path = $year.'/';
-                $persona->save();
-    
-                $persona->path = $persona->path . $persona->id;
-                $persona->update();
-    
+            $persona = new Persona;
+            $persona->nombres = $form_legajo->nombres;
+            $persona->apellido_paterno = $form_legajo->apellido_paterno;
+            $persona->apellido_materno = $form_legajo->apellido_materno;
+            $persona->nacionalidad = $form_legajo->nacionalidad;
+            $persona->sexo = $form_legajo->sexo;
+            $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
+            $persona->correo_institucional = strtolower($form_legajo->correo_institucional);
+            $persona->correo_principal = strtolower($form_legajo->correo_principal);
+            $persona->estado_civil = $form_legajo->estado_civil;
+            $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
+            $year = now()->year;
+            $persona->path = $year.'/';
+            $persona->save();
+
+            $persona->path = $persona->path . $persona->id;
+            $persona->update();
+            if($form_numero[0]->numero != null && $form_numero[0]->descripcion != null && $form_numero[0]->estado != null){
                 foreach($form_numero as $data){            
                     $registro_numero = new InfoNumeros;
                     $registro_numero->persona_id = $persona->id;
@@ -198,50 +196,51 @@ class PersonalController extends Controller
                     $registro_numero->estado = $data->estado;
                     $registro_numero->save();
                 }
-            }else{
-                \Log::info("Ingrese en el personal dato");
-                $persona = new TempDatoPersonale();
-                $persona->observaciones = 'no presenta observacion';                
-                $persona->estado= true;
-                $persona->nombres = $form_legajo->nombres;
-                $persona->apellido_paterno = $form_legajo->apellido_paterno;
-                $persona->apellido_materno = $form_legajo->apellido_materno;
-                $persona->info_validacion_id=1; 
-                $persona->nacionalidad = $form_legajo->nacionalidad;
-                if($form_legajo->sexo=='Masculino'){
-                    $persona->sexo = 'M';
-                }
-                if($form_legajo->sexo=='Femenino'){
-                    $persona->sexo = 'F';
-                }
-                $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
-                $persona->correo_institucional = $form_legajo->correo_institucional;
-                $persona->correo_principal = $form_legajo->correo_principal;
-                if($form_legajo->estado_civil=='Soltero'){
-                    $persona->estado_civil = 'S';
-                }
-                if($form_legajo->estado_civil=='Casado'){
-                    $persona->estado_civil = 'C';
-                }
-                $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
-                $year = now()->year;
-                $persona->path = $year.'/';
-                $persona->save();
-    
-                $persona->path = $persona->path . $persona->id;
-                $persona->update();
-    
-                foreach($form_numero as $data){            
-                    $registro_numero = new TempInfoNumero;
-                    $registro_numero->persona_id = $persona->id;
-                    $registro_numero->numero = $data->numero;
-                    $registro_numero->descripcion = $data->descripcion;
-                    $registro_numero->estado = $data->estado;
-                    $registro_numero->save();
-                }
             }
-           
+        }else{
 
+            \Log::info("Ingrese en el personal dato");
+            $persona = new TempPersona();
+            $persona->observaciones = 'no presenta observacion';                
+            $persona->estado= true;
+            $persona->nombres = $form_legajo->nombres;
+            $persona->apellido_paterno = $form_legajo->apellido_paterno;
+            $persona->apellido_materno = $form_legajo->apellido_materno;
+            $persona->info_validacion_id=1; 
+            $persona->nacionalidad = $form_legajo->nacionalidad;
+            if($form_legajo->sexo=='Masculino'){
+                $persona->sexo = 'M';
+            }
+            if($form_legajo->sexo=='Femenino'){
+                $persona->sexo = 'F';
+            }
+            $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
+            $persona->correo_institucional = $form_legajo->correo_institucional;
+            $persona->correo_principal = $form_legajo->correo_principal;
+            if($form_legajo->estado_civil=='Soltero'){
+                $persona->estado_civil = 'S';
+            }
+            if($form_legajo->estado_civil=='Casado'){
+                $persona->estado_civil = 'C';
+            }
+            $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
+            $year = now()->year;
+            $persona->path = $year.'/';
+            $persona->save();
+
+            $persona->path = $persona->path . $persona->id;
+            $persona->update();
+
+            foreach($form_numero as $data){            
+                $registro_numero = new TempInfoNumero;
+                $registro_numero->persona_id = $persona->id;
+                $registro_numero->numero = $data->numero;
+                $registro_numero->descripcion = $data->descripcion;
+                $registro_numero->estado = $data->estado;
+                $registro_numero->save();
+            }
+
+        }
             \DB::commit();
             $msg = "Personal registrado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
@@ -254,20 +253,10 @@ class PersonalController extends Controller
         }
     }
 
-
-
     public function update(Request $request, Persona $personal)
     {
 
-        $rol = ModelRoles::select('model_has_roles.role_id')
-        ->where('model_id',auth()->user()->id)->get();
-        // dd($form_legajo);
-        \Log::info('mi rol ='.$rol);
-        \Log::info('mi rol ='.$rol[0]->role_id);
-        $filtered = $rol->where('role_id', 5);
-        \Log::info("esto llego ".$filtered); 
-        // $filtered = $collection->where('price', 100);
-        // \Log::info('mi rol buscado ='.$rol->search(2));
+
         try {
             \DB::beginTransaction();
             
@@ -277,8 +266,8 @@ class PersonalController extends Controller
             $personal->nacionalidad = $request->nacionalidad;
             $personal->sexo = $request->sexo;
             $personal->fecha_nacimiento = $request->fecha_nacimiento;
-            $personal->correo_institucional = $request->correo_institucional;
-            $personal->correo_principal = $request->correo_principal;
+            $personal->correo_institucional = strtolower($request->correo_institucional);
+            $personal->correo_principal = strtolower($request->correo_principal);
             $personal->estado_civil = $request->estado_civil;
             $personal->grupo_sanguineo = $request->grupo_sanguineo;
             \Log::info( $personal);
@@ -481,8 +470,10 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = new InfoDireccion;
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = "No Disponible";
+            $info_direccion_nacimiento->referencia = "No Disponible";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_nacimiento->save();
@@ -533,8 +524,10 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = InfoDireccion::where('persona_id', $persona->id)->where('tipo', "N")->first();
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = "No Disponible";
+            $info_direccion_nacimiento->referencia = "No Disponible";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_nacimiento->update();
@@ -1224,7 +1217,7 @@ class PersonalController extends Controller
 
         $this->validate($request, [
             "form_nacimiento.ubigeo_id" => 'required',
-            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.direccion" => 'max:250',
             "form_nacimiento.referencia" => 'required|max:250',
         ]);
         try {
@@ -1246,8 +1239,9 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = new InfoDireccion;
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->referencia = "No Disponible";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->save();
@@ -1360,7 +1354,7 @@ class PersonalController extends Controller
 
         $this->validate($request, [
             "form_nacimiento.ubigeo_id" => 'required',
-            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.direccion" => 'max:250',
             "form_nacimiento.referencia" => 'required|max:250',
         ]);
         try {
@@ -1381,8 +1375,9 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->referencia = "No Disponible";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->update();

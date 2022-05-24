@@ -10,6 +10,38 @@
     >
         <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Datos Personales del {{ tipo }}</h5>
+            <b-row v-if="this.flag_buscar_dni == true">
+              <b-col>
+                <b-alert show variant="dark">
+                  <b-container fluid style="margin-bottom: -1rem">
+                    <b-row>
+                      <b-col cols="11">
+                        <b-form-group
+                        class="label"
+                        >
+                          <b-form-input
+                            required
+                            v-model="num_dni"
+                            placeholder="Ingrese número de documento nacional de identidad (D.N.I)"
+                            @keypress="isNumber"
+                            maxlength="8"
+                            autocomplete="off"
+                            size="sm"
+                          ></b-form-input>
+                        </b-form-group>
+                      </b-col>
+                      <b-col cols="1" class="text-right">
+                          <b-button size="sm" style="background-color:#64001D !important;" @click="getNameFromApisPeru(num_dni)" 
+                            ><b-icon icon="search"
+                          ><span>BUSCAR</span></b-icon>
+                          </b-button>
+                      </b-col>
+                    </b-row>
+                  </b-container>
+                </b-alert>
+              </b-col>
+            </b-row>
+            <hr v-if="this.flag_buscar_dni == true">
             <b-row>
               <b-col>
                 <b-form-group id="input-group-7" label="Nombres:" label-for="input-7"
@@ -101,7 +133,7 @@
                     <b-form-radio
                       v-model="familiarForm.sexo"
                       :disabled="accion == 'Mostrar'"
-                      value="M"
+                      value="Masculino"
                       trim
                       style="color: #3b3342;"
                       ><span style="font-weight: 100 !important;
@@ -111,7 +143,7 @@
                     <b-form-radio
                       v-model="familiarForm.sexo"
                       :disabled="accion == 'Mostrar'"
-                      value="F"
+                      value="Femenino"
                       style="color: #3b3342;
                        font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
                       "
@@ -308,7 +340,7 @@
               </b-col>
             </b-row>
             <b-row>
-              <b-col v-if="form.paisN == 'PERU'">
+              <b-col v-if="form.paisN == 'PERU'"  cols="4">
                 <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
                 :state="validar_distritoN"
                  class="label"
@@ -327,15 +359,13 @@
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
-                :state="validar_direccionN"     
-                class="label"         
-                invalid-feedback="Indique dirección">
+                <b-form-group id="input-group-25" label="Observación / Dirección:" label-for="input-25"
+                class="label">
                     <b-form-input
                     id="input-25"
                     v-model="form_nacimiento.direccion"
                     :readonly="accion == 'Mostrar'"
-                    placeholder="Ingrese dirección"
+                    placeholder="Ingrese observación y/o dirección"
                     autocomplete="off"
                     class="input"
                     :formatter="formatter"
@@ -343,7 +373,7 @@
                     ></b-form-input>
                 </b-form-group>
               </b-col>
-              <b-col>
+              <!-- <b-col>
                 <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
                 :state="validar_referenciaN"
                 class="label"  
@@ -360,7 +390,7 @@
                     trim
                     ></b-form-input>
                 </b-form-group>
-              </b-col>
+              </b-col> -->
             </b-row>
 
             <b-row>
@@ -397,6 +427,9 @@ export default {
   },
   data() {
     return {
+      flag_buscar_dni: false,
+      status_encontrado: false,
+      num_dni:null,
       familia_id: null,
       accion: "",
       familiarForm: {
@@ -456,6 +489,7 @@ export default {
     console.log("grupo_sanguineo:", this.info_familiar);
     if(!this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
+      this.flag_buscar_dni = true;
     } else {
       this.familiarForm = {
         nombres: this.info_familiar.nombres,
@@ -480,7 +514,7 @@ export default {
       this.form.paisN = this.info_familiar.pais;
       this.form.departamentoN = this.info_familiar.departamento;
       this.form.provinciaN = this.info_familiar.provincia;
-      
+      this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
     this.tipo = this.tipo_familiar == 1 ? "Cónyugue" : "Hijo/hija";
@@ -548,16 +582,16 @@ export default {
     validar_distritoN(){
       return (this.state_registro && this.form_nacimiento.ubigeo_id == null) ?  false : true;
     },
-    validar_direccionN(){
-      if(this.state_registro)
-        return (this.form_nacimiento.direccion == null) ? false : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
-      return (this.form_nacimiento.direccion == null) ? null : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
-    },
-    validar_referenciaN(){
-      if(this.state_registro)
-        return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
-      return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
-    },
+    // validar_direccionN(){
+    //   if(this.state_registro)
+    //     return (this.form_nacimiento.direccion == null) ? false : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
+    //   return (this.form_nacimiento.direccion == null) ? null : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
+    // },
+    // validar_referenciaN(){
+    //   if(this.state_registro)
+    //     return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+    //   return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+    // },
     validar_grupoS(){
       return (this.state_registro && this.familiarForm.grupo_sanguineo == null) ?  false : true;
     },
@@ -615,8 +649,8 @@ export default {
           return;
       }
 
-      if(this.validar_direccionN == false || this.validar_referenciaN == false)
-          return;
+      // if(this.validar_direccionN == false || this.validar_referenciaN == false)
+      //     return;
 
       if(this.accion == "Crear")
         this.registrar();
@@ -637,6 +671,45 @@ export default {
     // },
     formatter (value) {
       return String(value).substring(0,50).toUpperCase();
+    },
+
+    async getNameFromApisPeru(dni) {
+      await axios
+        .get(
+          `https://apiperu.dev/api/dni/${dni}?api_token=cead8aaca89d237f5f2c0dc3c844b0df13146051e15fbb2fc883fcc79069290f`
+        )
+        .then((response) => {
+          //console.log("response: ");
+          //console.log(response);
+          if (response.data) {
+            if (!response.data.success) {
+              this.status_encontrado = false;
+            } else {
+              this.status_encontrado = true;
+              console.log("ENCONTRADO:", response.data);
+              this.$nextTick(() => {
+                this.familiarForm.nombres = response.data.data.nombres;              
+                this.familiarForm.apellido_paterno = response.data.data.apellido_paterno;
+                this.familiarForm.apellido_materno = response.data.data.apellido_materno;
+                this.familiarForm.nacionalidad = "PERU";
+                // if(response.data.data.sexo == "MASCULINO") this.legajoForm.sexo = "Masculino";
+                response.data.data.sexo == "MASCULINO" ? this.familiarForm.sexo = "Masculino" : this.familiarForm.sexo = "Femenino"
+                this.familiarForm.fecha_nacimiento = `${response.data.data.fecha_nacimiento}`;
+              });
+            }
+            /*console.log("getNameFromApisPeru");
+            console.log("this.status_encontrado: ");
+            console.log(this.status_encontrado);*/
+            
+          }
+        })
+        .catch((error) => {
+          this.status_encontrado = false;
+          /*console.log(error);
+          console.log("getNameFromApisPeru");
+          console.log("this.status_encontrado: ");
+          console.log(this.status_encontrado);*/
+        });
     },
     async loadPaises() {
       await axios

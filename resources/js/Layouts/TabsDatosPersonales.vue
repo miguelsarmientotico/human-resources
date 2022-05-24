@@ -239,6 +239,7 @@
                     :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese correo insitucional"
                     autocomplete="off"
+                    :formatter="formatter_minus"
                     required
                     trim
                     ></b-form-input>
@@ -256,6 +257,7 @@
                     v-model="legajoForm.correo_principal"
                     :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese correo personal"
+                    :formatter="formatter_minus"
                     autocomplete="off"
                     required
                     trim
@@ -315,8 +317,8 @@
                     <label for="duration" style="font-size: 13px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
                     variant="secondary"><b>Número de celular y/o teléfono de contacto #{{i+1}}</b></label>
                   </b-col>
-                  <b-col class="text-right">
-                    <b-button style="background-color:white; border-color:white" @click="remove(i)" size="sm">
+                  <b-col class="text-right" v-if="info_numeros != undefined">
+                    <b-button v-if="i >= info_numeros.length" style="background-color:white; border-color:white" @click="remove(i)" size="sm">
                       <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
                     </b-button>
                 </b-col>
@@ -377,14 +379,19 @@
                 </b-col>
               </b-row>
             </div> 
-            <b-button 
-              :disabled="accion == 'Mostrar'" 
-              size="sm" 
-              variant="success" 
-              @click="add" 
-              class="text-center"
-              >(+) Añadir Número
-              </b-button>
+            <div class="pb-3">
+                <b-button 
+                  pill
+                  :disabled="accion == 'Mostrar'" 
+                  size="sm" 
+                  variant="success" 
+                  @click="add" 
+                  class="text-center"
+                  >
+                  <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
+                   Añadir Número&nbsp;&nbsp;&nbsp;
+                </b-button>
+            </div>
             <b-row class="text-center">
               <b-col>
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -475,7 +482,7 @@ export default {
     };
   },
   created() {
-    console.log("personal", this.personal);
+    console.log("info_numeros", this.info_numeros);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
       this.flag_buscar_dni = true;
@@ -494,7 +501,7 @@ export default {
         estado_civil: this.personal.estado_civil,
         grupo_sanguineo: this.personal.grupo_sanguineo.trim(),
       };
-      console.log("numeros", this.personal);
+      // console.log("numeros", this.personal);
       if(this.info_numeros.length >= 1){
         for(let i=0; i<this.info_numeros.length; i++){
           if(i == 0){
@@ -649,6 +656,9 @@ export default {
     // },
     formatter (value) {
       return String(value).substring(0,50).toUpperCase();
+    },
+    formatter_minus (value) {
+      return String(value).substring(0,50).toLowerCase();
     },
     
     async loadPaises() {

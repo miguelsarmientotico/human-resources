@@ -12,12 +12,12 @@ class ValidacioneController extends Controller
 {
   public function index(Request $request)
   {
-    $validaciones = Validacione::select('*')->get();
+    $validaciones = Validacione::with("persona","estado_validacion")->select('*')->get();
     if(!$request->has('page')){
       return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones'));
     }
 
-    $query = Validacione::where('id', 'like', '%' . $request->filter . '%')
+    $query = Validacione::with("persona","estado_validacion")->where('id', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -111,4 +111,24 @@ class ValidacioneController extends Controller
 
     return redirect()->back()->with($result);
   }
+
+  public function ValidacionPersonaStore(Persona $persona)
+  {
+    $input = $request->validate([
+    ]);
+    $validacione = new Validacione;
+    //$validacione->persona_id = $request->pesona_id;
+    
+    $validacione->persona_id = $persona->id;
+    $validacione->estado_validacion_id = 1;
+
+    if ($validacione->save()) {
+      $result = ['successMessage' => 'Validacione creada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear el Validacione'];
+    }
+
+    //return redirect()->route('escalafon.validaciones.index')->with($result);
+  }
+
 }

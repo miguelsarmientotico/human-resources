@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Support\Facades\DB;
 use App\Models\Persona;
 use App\Models\CargoLaboral;
 use App\Models\User;
@@ -44,8 +44,8 @@ class ReporteController extends Controller
         //     ->get();  
         
         //Cantidad de personas por sexo
-        $personas_sexo=\DB::table('personas')
-        ->select(\DB::raw("(CASE WHEN sexo = 'Masculino' THEN 'Masculino' WHEN sexo = 'Femenino' THEN 'Femenino' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
+        $personas_sexo=DB::table('personas')
+        ->select(DB::raw("(CASE WHEN sexo = 'Masculino' THEN 'Masculino' WHEN sexo = 'Femenino' THEN 'Femenino' ELSE 'No indica' END) as labels"), DB::raw("COUNT(*) as datasets" ))
         ->groupBy('sexo')
         ->get();
 
@@ -53,8 +53,9 @@ class ReporteController extends Controller
         $personas_sexo_labels = $personas_sexo->pluck('labels')->all();
 
         //Cantidad de Personas por Estado Civil
-        $personas_estado_civil=\DB::table('personas')
-        ->select(\DB::raw("(CASE WHEN estado_civil = 'Casado' THEN 'Casado' WHEN estado_civil = 'Soltero' THEN 'Soltero' WHEN estado_civil = 'Viudo' THEN 'Viudo' WHEN estado_civil = 'Divorciado' THEN 'Divorciado' WHEN estado_civil = 'Conviviente' THEN 'Conviviente' ELSE 'No indica' END) as labels"), \DB::raw("COUNT(*) as datasets" ))
+        $personas_estado_civil=DB::table('personas')
+        ->select(DB::raw("(CASE WHEN estado_civil = 'Casado' THEN 'Casado' WHEN estado_civil = 'Soltero' THEN 'Soltero' WHEN estado_civil = 'Viudo' THEN 'Viudo' WHEN estado_civil = 'Divorciado' THEN 'Divorciado' WHEN estado_civil = 'Conviviente' THEN 'Conviviente' ELSE 'No indica' END) as labels"), 
+        DB::raw("COUNT(*) as datasets" ))
         ->groupBy('estado_civil')
         ->get();
 
@@ -93,8 +94,8 @@ class ReporteController extends Controller
         ->join('rol_informacion_documento_legajos', 'rol_informacion_documento_legajos.persona_id', '=', 'personas.id')
         ->join('informacion_roles', 'informacion_roles.rol_informacion_documento_legajo_id', '=', 'rol_informacion_documento_legajos.id')
         ->get();*/
-        $personas_categoria_edad=\DB::table('personas')
-        ->select(\DB::raw("(date(now())-fecha_nacimiento)/365 as labels"),\DB::raw("count(*) as datasets"))
+        $personas_categoria_edad=DB::table('personas')
+        ->select(DB::raw("(date(now())-fecha_nacimiento)/365 as labels"),DB::raw("count(*) as datasets"))
         ->groupBy('labels')
         ->orderBy('labels','ASC')
         ->get();
@@ -267,10 +268,10 @@ class ReporteController extends Controller
         $c=collect();
         for ($i = 0; $i < 100; $i=$i+10){
     
-            $query=\DB::table('personas')
-            ->select("sexo",\DB::raw("count((date(now())-fecha_nacimiento)/365) as numero"))
-            ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), ">=" ,$i)
-            ->where(\DB::raw("(date(now())-fecha_nacimiento)/365"), "<" ,$i+10)
+            $query=DB::table('personas')
+            ->select("sexo",DB::raw("count((date(now())-fecha_nacimiento)/365) as numero"))
+            ->where(DB::raw("(date(now())-fecha_nacimiento)/365"), ">=" ,$i)
+            ->where(DB::raw("(date(now())-fecha_nacimiento)/365"), "<" ,$i+10)
             ->groupBy('sexo')
             ->get();
             $inicio =$i;
@@ -369,9 +370,9 @@ class ReporteController extends Controller
             //     ->where('pf.activo_insc', '=', true)
             //     ->get();
 
-            $modalidades_activas = ProcesoFase::with('proceso','fase')
+            /*$modalidades_activas = ProcesoFase::with('proceso','fase')
                 ->where('activo_insc', '=', true)
-                ->get();
+                ->get();*/
 
             $is_supervisor = auth()->user()->roles->where('name', 'Supervisor')->count() > 0;
 
