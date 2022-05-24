@@ -15,8 +15,8 @@ class UpdateSexoEstadoCivilToTempPersonasTable extends Migration
     {
 
       Schema::table('temp_personas', function (Blueprint $table) {
-        $table->enum('sexo', ['Masculino', 'Femenino'])->comment('Sexo de la persona');
-        $table->enum('estado_civil', ['Soltero', 'Casado', 'Divorciado', 'Conviviente', 'Viudo'])->comment('Estado Civil de la persona');
+        $table->enum('sexo', ['Masculino', 'Femenino'])->nullable()->comment('Sexo de la persona');
+        $table->enum('estado_civil', ['Soltero', 'Casado', 'Divorciado', 'Conviviente', 'Viudo'])->nullable()->comment('Estado Civil de la persona');
       });
     }
 
