@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\ModelRoles;
 use App\Models\AccesoGoogle;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ValidacioneController;
 use Exception;
 
 class LoginWithGoogleController extends Controller
@@ -26,6 +27,7 @@ class LoginWithGoogleController extends Controller
             // $user = Socialite::driver('google')->user(); 
             $google_user = Socialite::driver('google')->stateless()->user();
             $finduser = User::where('email', $google_user->email)->first();
+            //dd($finduser);
             // \Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
@@ -35,6 +37,9 @@ class LoginWithGoogleController extends Controller
                 }
 
                 Auth::login($finduser);
+
+                $automatizacion = new AutomatizacionController;
+                $automatizacion->AutomaticAditionValidation($finduser);
                 return redirect()->intended('admin/dashboard');
             }else{
                
@@ -42,6 +47,7 @@ class LoginWithGoogleController extends Controller
                     $finduser = Persona::where('correo_institucional', $google_user->email)->first();
                     \Log::info($finduser);
                     \Log::info("--------------");
+                    $finduser = Persona::where('correo_institucional', $google_user->email)->first();
                     if($finduser){
                         $list_roles=collect([]);
                         $list_roles->push(5);
@@ -89,4 +95,5 @@ class LoginWithGoogleController extends Controller
             \Log::warning('LoginWithGoogleController@handleGoogleCallback, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
         }
     }   
+
 }

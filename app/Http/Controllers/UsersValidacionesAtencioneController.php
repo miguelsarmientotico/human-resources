@@ -116,23 +116,17 @@ class UsersValidacionesAtencioneController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function uservalidacionatendionstore(Request $request)
+  public function uservalidacionatencionstore(User $user,Validacion $validacion)
   {
-    $input = $request->validate([
-    ]);
 
-    $dependencia = new UsersValidacionesAtencione;
-    $dependencia->nombre = $request->nombre;
-    $dependencia->parent_id = $request->parent_id;
-    $dependencia->acronimo = $request->acronimo;
-    $dependencia->short = $request->short;
+    $uservalidacionatencion = new UsersValidacionesAtencione;
+    $uservalidacionatencion->user_id = $user->id;
+    $uservalidacionatencion->validacion_id = $validacion->id;
 
-    if ($dependencia->save()) {
+    if ($uservalidacionatencion->save()) {
       $result = ['successMessage' => 'UsersValidacionesAtencione creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el UsersValidacionesAtencione'];
     }
-
-    return redirect()->route('escalafon.dependencias.index')->with($result);
   }
 }
