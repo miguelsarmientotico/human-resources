@@ -11,9 +11,8 @@ class EstadoValidacioneController extends Controller
 {
   public function index(Request $request)
   {
-    $estado_validaciones = EstadoValidacione::select('id', 'nombre')->get();
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/EstadoValidaciones/Listar', compact('estado_validaciones'));
+      return Inertia::render('Escalafon/EstadoValidaciones/Listar');
     }
 
     $query = EstadoValidacione::where('nombre', 'like', '%' . $request->filter . '%')
@@ -33,16 +32,13 @@ class EstadoValidacioneController extends Controller
   }  
 
   public function show(EstadoValidacione $estado_validacione){
-    //dd($validacione);
-    $estado_validaciones = EstadoValidacione::select('id', 'nombre')->get();
-    return Inertia::render('Escalafon/EstadoValidaciones/NuevoMostrar', compact('estado_validacione','estado_validaciones'));
+    return Inertia::render('Escalafon/EstadoValidaciones/NuevoMostrar', compact('estado_validacione'));
   }
 
   public function create()
   {
     $estado_validacione = null;
-    $estado_validaciones = EstadoValidacione::select('id', 'nombre')->get();
-    return Inertia::render('Escalafon/EstadoValidaciones/NuevoMostrar', compact('estado_validacione', 'estado_validaciones'));
+    return Inertia::render('Escalafon/EstadoValidaciones/NuevoMostrar', compact('estado_validacione'));
   }
 
   public function store(Request $request)
