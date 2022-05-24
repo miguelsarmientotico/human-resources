@@ -11,9 +11,11 @@ class TipoValidacioneController extends Controller
 {
   public function index(Request $request)
   {
+    $tipo_validaciones = TipoValidacione::select('*')->get();
     if(!$request->has('page')){
-      return Inertia::render('Escalafon/TipoValidaciones/Listar');
+      return Inertia::render('Escalafon/TipoValidaciones/Listar', compact('tipo_validaciones'));
     }
+    dd($request);
 
     $query = TipoValidacione::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
@@ -27,6 +29,7 @@ class TipoValidacioneController extends Controller
     else {
       $query = $query->withTrashed();
     }      
+    dd($query);
 
     return $query->paginate($request->size);
   }  
@@ -46,15 +49,12 @@ class TipoValidacioneController extends Controller
 
     $input = $request->validate([
       'nombre' => 'required',
-      'acronimo' => 'required',
-      'short' => 'required',
+      'url' => 'required',
     ]);
 
     $tipo_validacione = new TipoValidacione;
     $tipo_validacione->nombre = $request->nombre;
-    $tipo_validacione->parent_id = $request->parent_id;
-    $tipo_validacione->acronimo = $request->acronimo;
-    $tipo_validacione->short = $request->short;
+    $tipo_validacione->url = $request->url;
 
     if ($tipo_validacione->save()) {
       $result = ['successMessage' => 'TipoValidacione creada con éxito'];

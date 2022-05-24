@@ -38,8 +38,6 @@ class LoginWithGoogleController extends Controller
 
                 Auth::login($finduser);
 
-                $automatizacion = new AutomatizacionController;
-                $automatizacion->AutomaticAditionValidation($finduser);
                 return redirect()->intended('admin/dashboard');
             }else{
                
@@ -60,6 +58,10 @@ class LoginWithGoogleController extends Controller
                         
                         if($usuario->save()){
                             $finduser = User::where('email', $google_user->email)->first();
+
+                            $automatizacion = new AutomatizacionController;
+                            $automatizacion->AutomaticAditionValidation($finduser);
+                            
                             Auth::login($finduser);
                             return redirect()->intended('admin/dashboard');
                         }

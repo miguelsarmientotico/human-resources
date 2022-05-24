@@ -4,17 +4,17 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_validaciones.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_validaciones.index')">Lista de Tipo de Validaciones</inertia-link>
           </li>
         </ol>
       </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
           class="float-right btn btn-success"
-          :href="route('escalafon.dependencias.create')"
+          :href="route('escalafon.tipo_validaciones.create')"
         >
           Nuevo
         </inertia-link>
@@ -76,7 +76,7 @@
           small
           responsive
           stacked="md"
-          :items="myProvider"
+          :items="tipo_validaciones"
           :fields="fields"
           :current-page="currentPage"
           :per-page="perPage"
@@ -99,7 +99,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.dependencias.show', row.item.id)"
+              :href="route('escalafon.tipo_validaciones.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
@@ -143,8 +143,8 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
-  name: "escalafon.dependencias.index",
-  props:['dependencias'],
+  name: "escalafon.tipo_validaciones.index",
+  props:['tipo_validaciones'],
   components: {
     AdminLayout,
   },
@@ -164,20 +164,8 @@ export default {
           sortable: true,
         },
         {
-          key: "parent_id",
-          label: "Dependencia",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "acronimo",
-          label: "Acronimo",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "short",
-          label: "Short",
+          key: "url",
+          label: "Url",
           class: "text-center",
           sortable: true,
         },
@@ -195,10 +183,13 @@ export default {
       filter: null,
     };
   },
+  created(){
+    console.log(this.tipo_validaciones);
+  },
   methods: {
 
     getElementTable(parent_id) {
-      const item = this.dependencias.find(element => element.id === parent_id);
+      const item = this.tipo_validaciones.find(element => element.id === parent_id);
       return typeof(item) === 'undefined' ? "": item.nombre;
     },
     refreshTable() {
@@ -216,11 +207,12 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/dependencias${params}`);
+      const promise = axios.get(`escalafon/tipo_validaciones${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;
         this.totalRows = response.data.total;
+        console.log(response);
         return legajos || [];
       });
     },
@@ -235,7 +227,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.dependencias.destroy", [item.id])).then(()=>{
+            this.$inertia.delete(route("escalafon.tipo_validaciones.destroy", [item.id])).then(()=>{
               this.refreshTable();
             });
           }
@@ -252,7 +244,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.dependencias.restore", [item.id])).then(()=> {
+            this.$inertia.post(route("escalafon.tipo_validaciones.restore", [item.id])).then(()=> {
               this.refreshTable();
             });
           }

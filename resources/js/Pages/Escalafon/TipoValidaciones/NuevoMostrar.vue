@@ -4,12 +4,12 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_validaciones.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_validaciones.index')">Lista de Tipo de Validaciones</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
+          <li class="breadcrumb-item active">{{ accion }} Tipo de Validacion</li>
         </ol>
       </div>
       <div class="card-body">
@@ -21,61 +21,19 @@
               placeholder="Descripcion"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="Acronimo:" label-for="input-2">
+          <b-form-group id="input-group-2" label="Enlace:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="institucionForm.acronimo"
+              v-model="institucionForm.url"
               placeholder="Acronimo"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
             ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Short:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="institucionForm.short"
-              placeholder="Short"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Dependencia:" label-for="input-2">
-            <b-form-select 
-              id="input-9" 
-              v-model="institucionForm.parent_id"
-              :disabled="accion == 'Mostrar'"
-            >
-              <template v-slot:first>
-                <option 
-                  :value="null" 
-                  :key="null" 
-                  selected 
-                >
-                  NINGUNO
-                </option>
-              </template>
-              <option
-                v-for="dependencia in dependencias"
-                :key="dependencia.id"
-                :value="dependencia.id"
-              >
-                {{ dependencia.nombre }}
-              </option>
-            </b-form-select>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
             </div>
@@ -104,8 +62,8 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
-  name: "escalafon.dependencias.show",
-  props: ["dependencia","dependencias"],
+  name: "escalafon.tipo_validaciones.show",
+  props: ["tipo_validacione"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -119,7 +77,6 @@ export default {
     return {
       accion: "",
       institucionForm: {
-        parent_id: null,
       },
 
       // ejemplo para los selects
@@ -131,14 +88,12 @@ export default {
     };
   },
   created() {
-    if (!this.dependencia || !this.dependencia.id) {
+    if (!this.tipo_validacione || !this.tipo_validacione.id) {
       this.accion = "Crear";
     } else {
       this.institucionForm = {
-        nombre: this.dependencia.nombre,
-        parent_id: this.dependencia.parent_id,
-        acronimo: this.dependencia.acronimo,
-        short: this.dependencia.short,
+        nombre: this.tipo_validacione.nombre,
+        url: this.tipo_validacione.url,
       };
 
       this.accion = "Mostrar";
@@ -152,15 +107,15 @@ export default {
       return value.toUpperCase();
     },
     registrar() {
-      this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
+      this.$inertia.post(route("escalafon.tipo_validaciones.store"), this.institucionForm);
     },
     actualizar() {
       // debugger;
       console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.tipo_validaciones.update", [this.tipo_validaciones.id]), this.institucionForm);
     },
     cancelar() {
-      this.$inertia.get(route("escalafon.dependencias.index"));
+      this.$inertia.get(route("escalafon.tipo_validaciones.index"));
     }
   },
 };

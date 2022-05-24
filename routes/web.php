@@ -66,6 +66,7 @@ use App\Http\Controllers\ValidacioneController;
 use App\Http\Controllers\EstadoValidacioneController;
 use App\Http\Controllers\UsersValidacionesAtencioneController;
 use App\Http\Controllers\TempDatoPersonaleController;
+use App\Http\Controllers\TipoValidacioneController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -366,6 +367,9 @@ Route::name('escalafon.')->prefix('escalafon')->group(function () {
 
   Route::post('/estado_validaciones/{estado_validacione}/restaurar', [EstadoValidacioneController::class, 'restore'])->name('estado_validaciones.restore');
   Route::resource('estado_validaciones', EstadoValidacioneController::class);
+
+  Route::post('/tipo_validaciones/{tipo_validacione}/restaurar', [TipoValidacioneController::class, 'restore'])->name('tipo_validaciones.restore');
+  Route::resource('tipo_validaciones', TipoValidacioneController::class);
 
   Route::post('/users_validaciones_atenciones_store', [UsersValidacionesAtencioneController::class, 'uservalidacionatendionstore'])->name('uservalidacionatendionstore');
   Route::post('/temp_dato_personales/{temp_dato_personales}/restaurar', [TempDatoPersonaleController::class, 'restore'])->name('temp_dato_personales.restore');

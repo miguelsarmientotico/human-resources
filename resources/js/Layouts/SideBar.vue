@@ -276,6 +276,10 @@ export default {
               name: "Instituciones",
               path: route("escalafon.instituciones.index"),
             },
+            {
+              name: "Tipo de Validacion",
+              path: route("escalafon.tipo_validaciones.index"),
+            },
           ],
           icon: "uil-cog",
 
