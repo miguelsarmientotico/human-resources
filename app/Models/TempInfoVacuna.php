@@ -13,12 +13,11 @@ class TempInfoVacuna extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'info_validacion',
+        'info_validacion_id',
         'observaciones',
         'estado',
         'tipo_vacuna_id',
         'persona_id',
-        'documento_legajo_id',
         'fecha_vacuna',
         'numero_dosis',
         'fabricante_lote',

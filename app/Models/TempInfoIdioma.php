@@ -17,11 +17,10 @@ class TempInfoIdioma extends Model
         'observaciones',
         'estado',
         'idioma_id',
-        'documento_legajo_id',
-        'persona_id',
         'es_principal',
         'nivel_conversacion',
         'nivel_escritura',
+        'persona_id',
+        'documento_legajo_id'
     ];
-
 }
