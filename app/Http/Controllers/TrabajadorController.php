@@ -13,7 +13,7 @@ use App\Models\InfoVacuna;
 use App\Models\Familia;
 use App\Models\InfoMedica;
 use App\Models\InfoDiscapacidad;
-use App\Models\InfoValidacione;
+use App\Models\InfoValidacion;
 use App\Http\Controllers\LoginWithGoogleController;
 use App\Models\TempPersona;
 use Inertia\Inertia;
@@ -30,19 +30,18 @@ class TrabajadorController extends Controller
         // $valor = new LoginWithGoogleController;
         // $valor::$roles;
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
-        $id_persona= InfoValidacione::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
+        $id_persona= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
         ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->select('tipo_validaciones.nombre', 'info_validaciones.id')
         ->where('validaciones.persona_id',  $finduser->id)
         ->get();
-        $info_validacion= InfoValidacione::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
+        $info_validacion= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
             ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
             ->select('tipo_validaciones.nombre', 'info_validaciones.id')
             ->where('validaciones.persona_id', $id_persona)
             ->get();
 
         \Log::info($info_validacion);
-        \Log::info($valor::$roles);
 
         $correo_personal = auth()->user()->email;
 
