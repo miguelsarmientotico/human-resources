@@ -6,20 +6,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class TempInfoDireccione extends Model
+class TempInfoFamiliar extends Model
 {
     use HasFactory,SoftDeletes;
-    protected $table = 'temp_info_direcciones';
+    protected $table = 'temp_info_familiares';
     public $timestamps = true;
 
     protected $fillable = [
         'info_validacion_id',
         'observaciones',
         'estado',
-        'ubigeo_id',
-        'direccion',
-        'referencia',
-        'tipo',
-        'persona_id',
+        'titular_persona_id',
+        'familiar_persona_id',
+        'tipo_familiar_id',
     ];
 }
