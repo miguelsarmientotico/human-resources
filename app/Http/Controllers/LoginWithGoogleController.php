@@ -31,6 +31,8 @@ class LoginWithGoogleController extends Controller
             // \Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
+
+
                 if(!$finduser->google_id){
                     $finduser->google_id = $google_user->id;
                     $finduser->save();
@@ -60,8 +62,9 @@ class LoginWithGoogleController extends Controller
                             $finduser = User::where('email', $google_user->email)->first();
 
                             $automatizacion = new AutomatizacionController;
-                            $automatizacion->AutomaticAditionValidation($finduser);
-                            
+                            $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+                            auth()->user()->info_validaciones = $info_validaciones;
+                            \Log::info(auth()->user()->info_validaciones);
                             Auth::login($finduser);
                             return redirect()->intended('admin/dashboard');
                         }
