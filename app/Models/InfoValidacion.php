@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class InfoValidacione extends Model
+class InfoValidacion extends Model
 {
     use HasFactory,SoftDeletes;
     protected $table = 'info_validaciones';

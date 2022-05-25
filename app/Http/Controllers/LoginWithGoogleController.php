@@ -47,7 +47,6 @@ class LoginWithGoogleController extends Controller
                     $finduser = Persona::where('correo_institucional', $google_user->email)->first();
                     \Log::info($finduser);
                     \Log::info("--------------");
-                    $finduser = Persona::where('correo_institucional', $google_user->email)->first();
                     if($finduser){
                         $list_roles=collect([]);
                         $list_roles->push(5);
@@ -63,8 +62,6 @@ class LoginWithGoogleController extends Controller
 
                             $automatizacion = new AutomatizacionController;
                             $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
-                            auth()->user()->info_validaciones = $info_validaciones;
-                            \Log::info(auth()->user()->info_validaciones);
                             Auth::login($finduser);
                             return redirect()->intended('admin/dashboard');
                         }
