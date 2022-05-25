@@ -13,12 +13,12 @@ use App\Models\InfoVacuna;
 use App\Models\Familia;
 use App\Models\InfoMedica;
 use App\Models\InfoDiscapacidad;
-
-
-
+use App\Models\InfoValidacione;
+use App\Http\Controllers\LoginWithGoogleController;
+use App\Models\TempPersona;
 use Inertia\Inertia;
 
-class TrabajadorController extends Controller
+class TrabajadorController extends Controller 
 {
     //
     public function index(Request $request)
@@ -26,11 +26,38 @@ class TrabajadorController extends Controller
         return Inertia::render('Trabajador/ListarTrabajador');
     }
     public function show(){
+        // \Log::info(LoginWithGoogleController::$roles);
+        // $valor = new LoginWithGoogleController;
+        // $valor::$roles;
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $id_persona= InfoValidacione::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
+        ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->select('tipo_validaciones.nombre', 'info_validaciones.id')
+        ->where('validaciones.persona_id',  $finduser->id)
+        ->get();
+        $info_validacion= InfoValidacione::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
+            ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+            ->select('tipo_validaciones.nombre', 'info_validaciones.id')
+            ->where('validaciones.persona_id', $id_persona)
+            ->get();
+
+        \Log::info($info_validacion);
+        \Log::info($valor::$roles);
 
         $correo_personal = auth()->user()->email;
+
         $personal = Persona::select('id','nombres','apellido_paterno','apellido_materno','nacionalidad','sexo','correo_institucional','correo_principal','estado_civil','grupo_sanguineo','fecha_nacimiento')
         ->where('personas.correo_institucional', $correo_personal)
         ->first();
+
+        // $temp_persona = new TempPersona();
+        // $temp_persona->id_validacion = $info_validacion[2]->id;
+        // $temp_persona->nombres = $personal->nombres;
+        // $temp_persona->apellido_materno = $personal->apellido_materno;
+        // $temp_persona->apellido_paterno =$personal->apellido_paterno;
+        // $temp_persona->sexo = $personal->sexo;
+
+
 
         // \Log::info(auth()->user()->email);
 

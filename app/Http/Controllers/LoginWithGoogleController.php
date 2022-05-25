@@ -14,6 +14,7 @@ use Exception;
 
 class LoginWithGoogleController extends Controller
 {
+    public static $roles;
     public function redirectToGoogle()
     {        
         return Socialite::driver('google')->with(['hd' => 'unsa.edu.pe'])->redirect();
@@ -32,21 +33,20 @@ class LoginWithGoogleController extends Controller
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
 
-
+                
                 if(!$finduser->google_id){
                     $finduser->google_id = $google_user->id;
                     $finduser->save();
                 }
-
+                // auth()->user()->info_validaciones = 12;
+                
                 Auth::login($finduser);
-
+                // \Log::info(auth()->user()->id);
                 return redirect()->intended('admin/dashboard');
             }else{
                
                 try {
                     $finduser = Persona::where('correo_institucional', $google_user->email)->first();
-                    \Log::info($finduser);
-                    \Log::info("--------------");
                     if($finduser){
                         $list_roles=collect([]);
                         $list_roles->push(5);
@@ -54,6 +54,7 @@ class LoginWithGoogleController extends Controller
                         $usuario->name = $google_user->name;
                         $usuario->password = "12345678";
                         $usuario->email =$google_user->email;
+                       
                         //$usuario->password = bcrypt($request->password);
                         $usuario->syncRoles($list_roles);
                         
@@ -62,7 +63,11 @@ class LoginWithGoogleController extends Controller
 
                             $automatizacion = new AutomatizacionController;
                             $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+                            $query2 =collect();
+                                \Log::info($info_validaciones);
                             Auth::login($finduser);
+                            // auth()->user()->info_validaciones = $info_validaciones;
+                            // \Log::info(auth()->user()->info_validaciones);
                             return redirect()->intended('admin/dashboard');
                         }
                     }else{

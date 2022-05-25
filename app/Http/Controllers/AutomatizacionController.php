@@ -39,16 +39,17 @@ class AutomatizacionController extends Controller
   }
 
   public function AutomaticAditionInfoValidaciones(Validacione $validacione, $elements){
-    $info_validaciones = array();
+    $info_validaciones=collect([]);
     //dd($info_validaciones);
     foreach($elements as $element) {
       $tipo_validacione = TipoValidacione::where('nombre', $element)->first();
       if($tipo_validacione){
         $info_validacion_id= $this->CreateInfoValidacion($validacione, $tipo_validacione);
-        $temp_info_validacion = new \stdClass;
-        $temp_info_validacion->nombre = $tipo_validacione->nombre;
-        $temp_info_validacion->info_validacion_id = $info_validacion_id;
-        array_push($info_validaciones, $temp_info_validacion);
+        $temp_info_validacion = (object) array(
+          'nombre'=>$tipo_validacione->nombre,
+          'info_validacion_id'=>$info_validacion_id
+        );
+        $info_validaciones->push($temp_info_validacion);
       }
     }
     return $info_validaciones;
