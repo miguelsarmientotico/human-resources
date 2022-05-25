@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Persona;
-use App\Models\Validacione;
-use App\Models\InfoValidacione;
-use App\Models\TipoValidacione;
-use App\Models\UsersValidacionesAtencione;
+use App\Models\Validacion;
+use App\Models\InfoValidacion;
+use App\Models\TipoValidacion;
+use App\Models\UsersValidacionesAtencion;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -38,11 +38,11 @@ class AutomatizacionController extends Controller
 
   }
 
-  public function AutomaticAditionInfoValidaciones(Validacione $validacione, $elements){
+  public function AutomaticAditionInfoValidaciones(Validacion $validacione, $elements){
     $info_validaciones=collect([]);
     //dd($info_validaciones);
     foreach($elements as $element) {
-      $tipo_validacione = TipoValidacione::where('nombre', $element)->first();
+      $tipo_validacione = TipoValidacion::where('nombre', $element)->first();
       if($tipo_validacione){
         $info_validacion_id= $this->CreateInfoValidacion($validacione, $tipo_validacione);
         $temp_info_validacion = (object) array(
@@ -56,7 +56,7 @@ class AutomatizacionController extends Controller
   }
 
   public function CreateValidacion(Persona $persona){
-    $validacione = new Validacione;
+    $validacione = new Validacion;
     $validacione->persona_id = $persona->id;
     $validacione->estado_validacion_id = 1;
     if ($validacione->save()) {
@@ -67,8 +67,8 @@ class AutomatizacionController extends Controller
     return $validacione;
   }
 
-  public function CreateUserValidacionAtencion(User $user, Validacione $validacione){
-    $atencion = new UsersValidacionesAtencione;
+  public function CreateUserValidacionAtencion(User $user, Validacion $validacione){
+    $atencion = new UsersValidacionesAtencion;
     $atencion->user_id = $user->id;
     $atencion->validacion_id = $validacione->id;
     if ($atencion->save()) {
@@ -80,9 +80,9 @@ class AutomatizacionController extends Controller
 
   }
 
-  public function CreateInfoValidacion(Validacione $validacione, TipoValidacione $tipo_validacione){
+  public function CreateInfoValidacion(Validacion $validacione, TipoValidacion $tipo_validacione){
 
-    $info_validacione = new InfoValidacione;
+    $info_validacione = new InfoValidacion;
     $info_validacione->tipo_validacion_id = $tipo_validacione->id;
     $info_validacione->validacion_id = $validacione->id;
     if ($info_validacione->save()) {
