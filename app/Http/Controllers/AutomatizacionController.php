@@ -49,7 +49,7 @@ class AutomatizacionController extends Controller
           'nombre'=>$tipo_validacione->nombre,
           'info_validacion_id'=>$info_validacion_id
         );
-        $tipo_validaciones->push($temp_info_validacion);
+        $info_validaciones->push($temp_info_validacion);
       }
     }
     return $info_validaciones;
