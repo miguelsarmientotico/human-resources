@@ -13,12 +13,7 @@
             <b-row v-if="this.flag_buscar_dni == true">
               <b-col>
                 <b-alert show variant="dark">
-                  <b-container fluid>
-                    <b-row>
-                      <b-col class="text-left">
-                        <h3 class="text-left" style="color: #64001D; font-size: 16px;"><b>Búsqueda de Personal UNSA</b></h3>
-                      </b-col>
-                    </b-row>
+                  <b-container fluid style="margin-bottom: -1rem">
                     <b-row>
                       <b-col cols="11">
                         <b-form-group

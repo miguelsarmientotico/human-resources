@@ -109,8 +109,7 @@ class DependenciaController extends Controller
       $result = ['successMessage' => 'Dependencia restaurada con éxito'];
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];
-      \Log::warning('DependenciaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];           
     }        
 
     return redirect()->back()->with($result);
