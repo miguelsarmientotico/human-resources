@@ -1462,7 +1462,7 @@ export default {
             "&valor="+
             this.filter2.valor
             const response = await axios.get(
-            `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-general-persona${params}`
+            `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-general-persona${params}`
            )
              this.items = response.data;
              this.totalRows = this.items.length
@@ -1481,7 +1481,7 @@ export default {
             "&fecha_obtencion="+
             this.filterGrados.fecha_obtencion
             const response = await axios.get(
-            `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-grado-persona${params}`
+            `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-grado-persona${params}`
            )
              this.items = response.data;
              this.totalRows = this.items.length
@@ -1498,7 +1498,7 @@ export default {
               "&es_principal="+
               this.filterIdioma.es_principal
               const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-idioma-persona${params}`
+              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-idioma-persona${params}`
             )
               this.items = response.data;
               this.totalRows = this.items.length
@@ -1516,7 +1516,7 @@ export default {
               "&fabricante_vacuna="+
               this.filterVacuna.fabricante_vacuna
               const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-vacuna-persona${params}`
+              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-vacuna-persona${params}`
             )
            
               this.items = response.data;
@@ -1537,7 +1537,7 @@ export default {
               "&fecha_fin_descanso="+
               this.filterHistorialMedico.fecha_fin_descanso
               const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-historial-medico-persona${params}`
+              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-historial-medico-persona${params}`
             )
            
               this.items = response.data;
@@ -1555,7 +1555,7 @@ export default {
               "&valor_amplitud="+
               this.filterContadorPersona.valor_amplitud
               const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-contador-persona${params}`
+              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-contador-persona${params}`
             )
            
               this.items = response.data;
@@ -1593,7 +1593,7 @@ export default {
               "&categoria_trabajador="+
               this.filterContadorPersonaDependencia.categoria_trabajador.value
               const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-contador-dependencia-persona${params}`
+              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-contador-dependencia-persona${params}`
             )
             
               this.items = response.data;
@@ -1639,7 +1639,7 @@ export default {
               "&categoria_trabajador="+
               this.filterContadorPersonaDependencia.categoria_trabajador.value
               const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-noregistrados-personas${params}`
+              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-noregistrados-personas${params}`
             )
             
               this.items = response.data;
@@ -1697,7 +1697,7 @@ export default {
               "&sexo="+
               item.sexo
               const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-dependencia-personas${params}`
+              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-dependencia-personas${params}`
             )
             this.items2 = response.data;
             this.lista_personas=[];
@@ -1789,7 +1789,7 @@ export default {
           this.filter2.estado_civil+
           "&tipo_grupo_sanguineo="+
           this.filter2.grupo_sanguineo
-          window.open(`https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/generalPersona/export${params}`, "_blank");
+          window.open(`https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/generalPersona/export${params}`, "_blank");
           break;
         }
         case 2 :{
@@ -1800,7 +1800,7 @@ export default {
             this.filterGrados.institucion.value+
             "&tipo_institucion="+
             this.filterGrados.tipo_instituciones.value
-            window.open(`https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/generalGrados/export${params}`, "_blank");
+            window.open(`https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/generalGrados/export${params}`, "_blank");
             break;
         }
         case 6 :{
@@ -1811,7 +1811,7 @@ export default {
               this.filterContadorPersona.valor_minimo+
               "&valor_amplitud="+
               this.filterContadorPersona.valor_amplitud
-            window.open(`https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/general-contador-personas/export${params}`, "_blank");
+            window.open(`https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/general-contador-personas/export${params}`, "_blank");
             break;
         }
          default:
