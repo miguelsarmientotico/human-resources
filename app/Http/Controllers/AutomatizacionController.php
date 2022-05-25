@@ -31,17 +31,27 @@ class AutomatizacionController extends Controller
       "datos_familiares",
       "datos_vacunaciones",
     );
-    $this->AutomaticAditionInfoValidaciones($validacione, $temporales);
+    $info_validaciones = $this->AutomaticAditionInfoValidaciones($validacione, $temporales);
+    return $info_validaciones;
+    //auth()->user()->info_validaciones = $info_validaciones;
+    //\Log::info(auth()->user()->info_validaciones);
 
   }
 
   public function AutomaticAditionInfoValidaciones(Validacione $validacione, $elements){
+    $info_validaciones = array();
+    //dd($info_validaciones);
     foreach($elements as $element) {
       $tipo_validacione = TipoValidacione::where('nombre', $element)->first();
       if($tipo_validacione){
-        $this->CreateInfoValidacion($validacione, $tipo_validacione);
+        $info_validacion_id= $this->CreateInfoValidacion($validacione, $tipo_validacione);
+        $temp_info_validacion = new \stdClass;
+        $temp_info_validacion->nombre = $tipo_validacione->nombre;
+        $temp_info_validacion->info_validacion_id = $info_validacion_id;
+        array_push($info_validaciones, $temp_info_validacion);
       }
     }
+    return $info_validaciones;
   }
 
   public function CreateValidacion(Persona $persona){
@@ -79,6 +89,7 @@ class AutomatizacionController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear la Info Validacione'];
     }
+    return $info_validacione->id;
     \Log::warning($result);
   }
 
