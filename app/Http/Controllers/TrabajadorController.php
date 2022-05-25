@@ -30,24 +30,48 @@ class TrabajadorController extends Controller
         // $valor = new LoginWithGoogleController;
         // $valor::$roles;
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        \Log::info($finduser);
+
         $id_persona= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
         ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->select('tipo_validaciones.nombre', 'info_validaciones.id')
         ->where('validaciones.persona_id',  $finduser->id)
         ->get();
-        $info_validacion= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
-            ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-            ->select('tipo_validaciones.nombre', 'info_validaciones.id')
-            ->where('validaciones.persona_id', $id_persona)
-            ->get();
 
-        \Log::info($info_validacion);
+        \Log::info($id_persona);
+
+        // $info_validacion= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
+        //     ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        //     ->select('tipo_validaciones.nombre', 'info_validaciones.id')
+        //     ->where('validaciones.persona_id', $id_persona)
+        //     ->get();
+
+        // \Log::info($info_validacion);
 
         $correo_personal = auth()->user()->email;
 
         $personal = Persona::select('id','nombres','apellido_paterno','apellido_materno','nacionalidad','sexo','correo_institucional','correo_principal','estado_civil','grupo_sanguineo','fecha_nacimiento')
         ->where('personas.correo_institucional', $correo_personal)
         ->first();
+
+        $temp_personas =  new TempPersona();
+        $temp_personas->info_validacion_id = $id_persona[0]->id;
+        $temp_personas->observaciones = "undefined";
+        $temp_personas->estado = "ND";
+        $temp_personas->nombres = $finduser->nombres;
+        $temp_personas->apellido_paterno = $finduser->apellido_paterno;
+        $temp_personas->apellido_materno = $finduser->apellido_materno;
+        $temp_personas->nacionalidad = $finduser->nacionalidad;
+        $temp_personas->fecha_nacimiento = $finduser->fecha_nacimiento;
+        $temp_personas->correo_institucional = $finduser->correo_institucional;
+        $temp_personas->correo_principal = $finduser->correo_principal;
+        $temp_personas->grupo_sanguineo = trim($finduser->grupo_sanguineo);
+        $temp_personas->path = $finduser->path;
+        $temp_personas->sexo = $finduser->sexo;
+        $temp_personas->estado_civil = $finduser->estado_civil;
+        $temp_personas->save();
+
+        \Log::info($temp_personas);
 
         // $temp_persona = new TempPersona();
         // $temp_persona->id_validacion = $info_validacion[2]->id;
