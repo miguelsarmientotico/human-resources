@@ -44,7 +44,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'email_verified_at', 
         'password',
         'remember_token', 
-        'google_id'
+        'google_id',
+        'info_validaciones'
     ];
 
     /**
