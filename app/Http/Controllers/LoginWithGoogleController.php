@@ -63,8 +63,9 @@ class LoginWithGoogleController extends Controller
 
                             $automatizacion = new AutomatizacionController;
                             $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
-                            auth()->user()->info_validaciones = $info_validaciones;
-                            \Log::info(auth()->user()->info_validaciones);
+                            // auth()->user()->info_validaciones = $info_validaciones;
+                            // \Log::info(auth()->user()->info_validaciones);
+                            \Log::info($info_validaciones);
                             Auth::login($finduser);
                             return redirect()->intended('admin/dashboard');
                         }

@@ -26,7 +26,7 @@ class TrabajadorController extends Controller
         return Inertia::render('Trabajador/ListarTrabajador');
     }
     public function show(){
-
+        \Log::info(auth()->user()->info_validaciones);
         $correo_personal = auth()->user()->email;
         $personal = Persona::select('id','nombres','apellido_paterno','apellido_materno','nacionalidad','sexo','correo_institucional','correo_principal','estado_civil','grupo_sanguineo','fecha_nacimiento')
         ->where('personas.correo_institucional', $correo_personal)
