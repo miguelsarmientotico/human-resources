@@ -13,11 +13,13 @@ use App\Models\TipoValidacion;
 use App\Models\InfoDiscapacidad;
 use App\Models\Estudio;
 use App\Models\Familia;
+use App\Models\InfoVacuna;
 use App\Models\TempInfoDireccion;
 use App\Models\TempDocumentoIdentidad;
 use App\Models\TempInfoDiscapacidad;
 use App\Models\TempEstudio;
 use App\Models\TempFamiliar;
+use App\Models\TempInfoVacuna;
 use App\Models\DocumentoIdentidad;
 use App\Models\UsersValidacionesAtencion;
 use Inertia\Inertia;
@@ -138,16 +140,32 @@ class TemporalesController extends Controller
             $temp_familia->info_validacion_id = $info_validacion_id;
             $temp_familia->observaciones="undefined";
             $temp_familia->estado = "ND";
-            // $temp_familia->grado_id = $estudios->grado_id;
-            // $temp_familia->persona_id = $estudios->persona_id;
-            // $temp_familia->escuela_grado = $estudios->escuela_grado;
-            // $temp_familia->institucion_id = $estudios->institucion_id;
-            // $temp_familia->fecha_obtencion = $estudios->fecha_obtencion;
-            // $temp_familia->validado_sunedu = $estudios->validado_sunedu;
-            // $temp_familia->documento_legajo_id = $estudios->documento_legajo_id;
+            $temp_familia->titular_persona_id = $familia->titular_persona_id;
+            $temp_familia->familiar_persona_id = $familia->familiar_persona_id;
+            $temp_familia->tipo_familiar_id = $familia->tipo_familiar_id;
             $temp_familia->save();
         }
     }
   }
+   
+  public function CreateTempVacunaciones(Persona $finduser, $info_validacion_id){
+    $list_vacuna = InfoVacuna::where('persona_id',$finduser->id)->get();
+    if($list_vacuna){
+        foreach ($list_vacuna as $key => $vacuna){
+            $temp_vacuna = new TempInfoVacuna();
+            $temp_vacuna->info_validacion_id = $info_validacion_id;
+            $temp_vacuna->observaciones="undefined";
+            $temp_vacuna->estado = "ND";
+            $temp_vacuna->tipo_vacuna_id = $vacuna->tipo_vacuna_id;
+            $temp_vacuna->persona_id = $vacuna->persona_id;
+            $temp_vacuna->fecha_vacuna = $vacuna->fecha_vacuna;
+            $temp_vacuna->numero_dosis = $vacuna->numero_dosis;
+            $temp_vacuna->fabricante_lote = $vacuna->fabricante_lote;
+            $temp_vacuna->lugar_direccion = $vacuna->lugar_direccion;
+            $temp_vacuna->save();
+        }
+    }
+  }
+  
 
 }
