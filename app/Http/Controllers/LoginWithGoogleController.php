@@ -59,16 +59,25 @@ class LoginWithGoogleController extends Controller
                         $usuario->syncRoles($list_roles);
                         
                         if($usuario->save()){
-                            $finduser = User::where('email', $google_user->email)->first();
+                            $finduser2 = User::where('email', $google_user->email)->first();
 
                             $automatizacion = new AutomatizacionController;
-                            $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
-
+                            $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser2);
+                            // {"nombre":"datos_personales","info_validacion_id":319},
+                            // {"nombre":"documentos_identidad","info_validacion_id":320},
+                            // {"nombre":"datos_ubicacion","info_validacion_id":321},
+                            // {"nombre":"idiomas_discapacidades","info_validacion_id":322},
+                            // {"nombre":"estudios_realizados","info_validacion_id":323},
+                            // {"nombre":"datos_familiares","info_validacion_id":324},
+                            // {"nombre":"datos_vacunaciones","info_validacion_id":325}] 
                             $temporalController = new TemporalesController;
-                            $info_validaciones2 = $temporalController->TemporalPersona($google_user->email);
+                            $temporalController->CrearTempPersona($finduser,$info_validaciones[0]->info_validacion_id);
+                            $temporalController->CrearTempDocumentoIdentidad($finduser,$info_validaciones[1]->info_validacion_id);
+                            $temporalController->CrearTempUbicacion($finduser,$info_validaciones[2]->info_validacion_id);
+
                             $query2 =collect();
                             \Log::info($info_validaciones);
-                            Auth::login($finduser);
+                            Auth::login($finduser2);
                             // auth()->user()->info_validaciones = $info_validaciones;
                             // \Log::info(auth()->user()->info_validaciones);
                             return redirect()->intended('admin/dashboard');
