@@ -63,8 +63,11 @@ class LoginWithGoogleController extends Controller
 
                             $automatizacion = new AutomatizacionController;
                             $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+
+                            $temporalController = new TemporalesController;
+                            $info_validaciones2 = $temporalController->TemporalPersona($google_user->email);
                             $query2 =collect();
-                                \Log::info($info_validaciones);
+                            \Log::info($info_validaciones);
                             Auth::login($finduser);
                             // auth()->user()->info_validaciones = $info_validaciones;
                             // \Log::info(auth()->user()->info_validaciones);

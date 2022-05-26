@@ -54,24 +54,24 @@ class TrabajadorController extends Controller
         ->where('personas.correo_institucional', $correo_personal)
         ->first();
 
-        $temp_personas =  new TempPersona();
-        $temp_personas->info_validacion_id = $id_persona[0]->id;
-        $temp_personas->observaciones = "undefined";
-        $temp_personas->estado = "ND";
-        $temp_personas->nombres = $finduser->nombres;
-        $temp_personas->apellido_paterno = $finduser->apellido_paterno;
-        $temp_personas->apellido_materno = $finduser->apellido_materno;
-        $temp_personas->nacionalidad = $finduser->nacionalidad;
-        $temp_personas->fecha_nacimiento = $finduser->fecha_nacimiento;
-        $temp_personas->correo_institucional = $finduser->correo_institucional;
-        $temp_personas->correo_principal = $finduser->correo_principal;
-        $temp_personas->grupo_sanguineo = trim($finduser->grupo_sanguineo);
-        $temp_personas->path = $finduser->path;
-        $temp_personas->sexo = $finduser->sexo;
-        $temp_personas->estado_civil = $finduser->estado_civil;
-        $temp_personas->save();
+        // $temp_personas =  new TempPersona();
+        // $temp_personas->info_validacion_id = $id_persona[0]->id;
+        // $temp_personas->observaciones = "undefined";
+        // $temp_personas->estado = "ND";
+        // $temp_personas->nombres = $finduser->nombres;
+        // $temp_personas->apellido_paterno = $finduser->apellido_paterno;
+        // $temp_personas->apellido_materno = $finduser->apellido_materno;
+        // $temp_personas->nacionalidad = $finduser->nacionalidad;
+        // $temp_personas->fecha_nacimiento = $finduser->fecha_nacimiento;
+        // $temp_personas->correo_institucional = $finduser->correo_institucional;
+        // $temp_personas->correo_principal = $finduser->correo_principal;
+        // $temp_personas->grupo_sanguineo = trim($finduser->grupo_sanguineo);
+        // $temp_personas->path = $finduser->path;
+        // $temp_personas->sexo = $finduser->sexo;
+        // $temp_personas->estado_civil = $finduser->estado_civil;
+        // $temp_personas->save();
 
-        \Log::info($temp_personas);
+        // \Log::info($temp_personas);
 
         // $temp_persona = new TempPersona();
         // $temp_persona->id_validacion = $info_validacion[2]->id;
