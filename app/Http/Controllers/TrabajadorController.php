@@ -6,6 +6,16 @@ use App\Models\Persona;
 use App\Models\InfoNumeros;
 use Illuminate\Http\Request;
 use App\Models\DocumentoIdentidad;
+use App\Models\TempDocumentoIdentidad;
+use App\Models\TempInfoDireccion;
+use App\Models\TempInfoIdioma;
+use App\Models\TempEstudio;
+use App\Models\TempInfoVacuna;
+use App\Models\TempInfoNumero;
+use App\Models\TempFamiliar;
+use App\Models\TempInfoMedico;
+use App\Models\TempInfoDiscapacidad;
+
 use App\Models\InfoDireccion;
 use App\Models\InfoIdioma;
 use App\Models\Estudio;
@@ -50,8 +60,22 @@ class TrabajadorController extends Controller
 
         $correo_personal = auth()->user()->email;
 
-        $personal = Persona::select('id','nombres','apellido_paterno','apellido_materno','nacionalidad','sexo','correo_institucional','correo_principal','estado_civil','grupo_sanguineo','fecha_nacimiento')
-        ->where('personas.correo_institucional', $correo_personal)
+        $personal = TempPersona::select(
+            'info_validacion_id',
+            'observaciones',
+            'estado',
+            'nombres',
+            'apellido_paterno',
+            'apellido_materno',
+            'nacionalidad',
+            'fecha_nacimiento',
+            'correo_institucional',
+            'correo_principal',
+            'grupo_sanguineo',
+            'path',
+            'sexo',
+            'estado_civil')
+        ->where('temp_personas.correo_institucional', $correo_personal)
         ->first();
 
         // $temp_personas =  new TempPersona();
@@ -84,15 +108,15 @@ class TrabajadorController extends Controller
 
         // \Log::info(auth()->user()->email);
 
-        $info_documentos = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
-            ->select('documento_identidades.*', 'td.descripcion')
-            ->where('documento_identidades.persona_id', $personal->id)
-            ->orderBy('documento_identidades.id', 'ASC')
+        $info_documentos = TempDocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'temp_documento_identidades.tipo_documento_id')
+            ->select('temp_documento_identidades.*', 'td.descripcion')
+            ->where('temp_documento_identidades.persona_id', $personal->id)
+            ->orderBy('temp_documento_identidades.id', 'ASC')
             ->get();
 
-        $ubicaciones = InfoDireccion::join('ubigeos as u', 'u.id', 'info_direcciones.ubigeo_id')
-            ->select('info_direcciones.*', 'u.*')
-            ->where('info_direcciones.persona_id', $personal->id)
+        $ubicaciones = TempInfoDireccion::join('ubigeos as u', 'u.id', 'temp_info_direcciones.ubigeo_id')
+            ->select('temp_info_direcciones.*', 'u.*')
+            ->where('temp_info_direcciones.persona_id', $personal->id)
             ->get();
 
         foreach($ubicaciones as $u)
@@ -107,42 +131,42 @@ class TrabajadorController extends Controller
             }
         }
 
-        $info_idiomas = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
-            ->select('info_idiomas.*', 'i.descripcion')
-            ->where('info_idiomas.persona_id', $personal->id)
-            ->orderBy('info_idiomas.id', 'ASC')
+        $info_idiomas = TempInfoIdioma::join('idiomas as i', 'i.id', 'temp_info_idiomas.idioma_id')
+            ->select('temp_info_idiomas.*', 'i.descripcion')
+            ->where('temp_info_idiomas.persona_id', $personal->id)
+            ->orderBy('temp_info_idiomas.id', 'ASC')
             ->get();
 
-        $info_estudios = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')
-            ->join('instituciones as i', 'i.id', 'estudios.institucion_id')
-            ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
-            ->where('estudios.persona_id', $personal->id)
-            ->orderBy('estudios.id', 'ASC')
+        $info_estudios = TempEstudio::join('grados as g', 'g.id', 'temp_info_estudios.grado_id')
+            ->join('instituciones as i', 'i.id', 'temp_info_estudios.institucion_id')
+            ->select('temp_info_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+            ->where('temp_info_estudios.persona_id', $personal->id)
+            ->orderBy('temp_info_estudios.id', 'ASC')
             ->get();
 
-        $info_vacunas = InfoVacuna::join('tipo_vacunas as tv', 'tv.id', 'info_vacunas.tipo_vacuna_id')
-            ->select('info_vacunas.*', 'tv.descripcion')
-            ->where('info_vacunas.persona_id', $personal->id)
-            ->orderBy('info_vacunas.id', 'ASC')
+        $info_vacunas = TempInfoVacuna::join('tipo_vacunas as tv', 'tv.id', 'temp_info_vacunas.tipo_vacuna_id')
+            ->select('temp_info_vacunas.*', 'tv.descripcion')
+            ->where('temp_info_vacunas.persona_id', $personal->id)
+            ->orderBy('temp_info_vacunas.id', 'ASC')
             ->get();
 
-        $info_numeros = InfoNumeros::select('info_numeros.*')
-            ->where('info_numeros.persona_id', $personal->id)
-            ->orderBy('info_numeros.id', 'ASC')
+        $info_numeros = TempInfoNumero::select('temp_info_numeros.*')
+            ->where('temp_info_numeros.persona_id', $personal->id)
+            ->orderBy('temp_info_numeros.id', 'ASC')
             ->get();
 
-        $info_datos_medicos = InfoMedica::select('info_medica.*')
-            ->where('info_medica.persona_id', $personal->id)
-            ->orderBy('info_medica.id', 'ASC')
+        $info_datos_medicos = TempInfoMedico::select('temp_info_medicos.*')
+            ->where('temp_info_medicos.persona_id', $personal->id)
+            ->orderBy('temp_info_medicos.id', 'ASC')
             ->get();
 
-        $info_familiares = Familia::join('personas as p', 'p.id', 'familiares.familiar_persona_id')
-            ->select('familiares.*', 'p.*')
-            ->where('familiares.titular_persona_id', $personal->id)
-            ->orderBy('familiares.id', 'ASC')
+        $info_familiares = TempFamiliar::join('personas as p', 'p.id', 'temp_familiares.familiar_persona_id')
+            ->select('temp_familiares.*', 'p.*')
+            ->where('temp_familiares.titular_persona_id', $personal->id)
+            ->orderBy('temp_familiares.id', 'ASC')
             ->get();
 
-        $direccion_familiares = InfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
+        $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
     
         foreach( $direccion_familiares as $i => $df ) {
             $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
@@ -158,10 +182,10 @@ class TrabajadorController extends Controller
             }
         }
 
-        $info_discapacidades = InfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'info_discapacidades.tipo_discapacidad_id')
-            ->select('info_discapacidades.*', 'td.descripcion')
-            ->where('info_discapacidades.persona_id', $personal->id)
-            ->orderBy('info_discapacidades.id', 'ASC')
+        $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
+            ->select('temp_info_discapacidades.*', 'td.descripcion')
+            ->where('temp_info_discapacidades.persona_id', $personal->id)
+            ->orderBy('temp_info_discapacidades.id', 'ASC')
             ->get();
             
         // \Log::info($personal);

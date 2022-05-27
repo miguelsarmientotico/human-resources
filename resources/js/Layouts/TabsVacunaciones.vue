@@ -364,14 +364,14 @@ export default {
     },
     validar(){
       this.state_registro = true;
-      if(
-        this.flag_tipo_vacuna == false || this.flag_tipo_vacuna == null ||
-        this.flag_numero_dosis == false || this.flag_numero_dosis == null ||
-        this.flag_fecha_vacuna == false || this.flag_fecha_vacuna == null ||
-        this.flag_fabricante_lote == false || this.flag_fabricante_lote == null ||
-        this.flag_lugar_direccion == false || this.flag_lugar_direccion == null 
-        )
-          return;
+      // if(
+      //   this.flag_tipo_vacuna == false || this.flag_tipo_vacuna == null ||
+      //   this.flag_numero_dosis == false || this.flag_numero_dosis == null ||
+      //   this.flag_fecha_vacuna == false || this.flag_fecha_vacuna == null ||
+      //   this.flag_fabricante_lote == false || this.flag_fabricante_lote == null ||
+      //   this.flag_lugar_direccion == false || this.flag_lugar_direccion == null 
+      //   )
+      //     return;
       if(this.accion == "Crear")
         this.registrar();
       else if(this.accion == "Editar")
