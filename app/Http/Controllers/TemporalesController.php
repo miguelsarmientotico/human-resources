@@ -72,7 +72,7 @@ class TemporalesController extends Controller
             $temp_documento->fecha_vencimiento = $documento_persona->fecha_vencimiento;
             $temp_documento->es_principal = $documento_persona->es_principal;
             $temp_documento->categoria_licencia= $documento_persona->categoria_licencia;
-            $temp_documento->save();
+            // $temp_documento->save();
             if($temp_documento->save())
               \Log::info("Documento Creado");
           }
@@ -81,7 +81,8 @@ class TemporalesController extends Controller
 
   public function CrearTempUbicacion(Persona $finduser,$info_validacion_id){
     $list_ubicacion= InfoDireccion::where('persona_id',$finduser->id)->get();
-    if($list_ubicacion){
+    \Log::info($list_ubicacion);
+    if($list_ubicacion->count()!=0){
         foreach ($list_ubicacion as $key => $ubicacion){
             $temp_direccion = new TempInfoDireccion();
             $temp_direccion->info_validacion_id = $info_validacion_id;
@@ -92,16 +93,18 @@ class TemporalesController extends Controller
             $temp_direccion->referencia = $ubicacion->referencia;
             $temp_direccion->tipo = $ubicacion->tipo;
             $temp_direccion->persona_id = $ubicacion->persona_id;
-            $temp_direccion->save();
+            // $temp_direccion->save();
             if($temp_direccion->save())
               \Log::info("Ubicacion Creada");
           }
+    }else{
+      \Log::info("No hay Ubicación");
     }
   }
 
   public function CreateTempDiscapacidadesIdiomas(Persona $finduser, $info_validacion_id){
     $list_idioma= InfoIdioma::where('persona_id',$finduser->id)->get();
-    if($list_idioma){
+    if($list_idioma->count()!=0){
         foreach ($list_idioma as $key => $idioma){
             $temp_idioma = new TempInfoIdioma();
             $temp_idioma->info_validacion_id = $info_validacion_id;
@@ -113,14 +116,14 @@ class TemporalesController extends Controller
             $temp_idioma->nivel_escritura = $idioma->nivel_escritura;
             $temp_idioma->persona_id = $idioma->persona_id;
             $temp_idioma->documento_legajo_id = $idioma->documento_legajo_id;
-            $temp_idioma->save();
+            // $temp_idioma->save();
             if($temp_idioma->save())
               \Log::info("Idioma Creado");
         }
     }
 
     $list_discapacidades= InfoDiscapacidad::where('persona_id',$finduser->id)->get();
-    if($list_discapacidades){
+    if($list_discapacidades->count()!=0){
         foreach ($list_discapacidades as $key => $discapacidade){
             $temp_discapacidade = new TempInfoDiscapacidad();
             $temp_discapacidade->info_validacion_id = $info_validacion_id;
@@ -139,7 +142,7 @@ class TemporalesController extends Controller
 
   public function CreateTempEstudios(Persona $finduser, $info_validacion_id){
     $list_estudios= Estudio::where('persona_id',$finduser->id)->get();
-    if($list_estudios){
+    if($list_estudios->count()!=0){
         foreach ($list_estudios as $key => $estudios){
             $temp_estudios = new TempEstudio();
             $temp_estudios->info_validacion_id = $info_validacion_id;
@@ -152,7 +155,7 @@ class TemporalesController extends Controller
             $temp_estudios->fecha_obtencion = $estudios->fecha_obtencion;
             $temp_estudios->validado_sunedu = $estudios->validado_sunedu;
             $temp_estudios->documento_legajo_id = $estudios->documento_legajo_id;
-            $temp_estudios->save();
+            // $temp_estudios->save();
             if($temp_estudios->save())
               \Log::info("Estudio Creado");
         }
@@ -162,7 +165,7 @@ class TemporalesController extends Controller
   
   public function CreateTempFamiliares(Persona $finduser, $info_validacion_id){
     $list_familia = Familia::where('persona_id',$finduser->id)->get();
-    if($list_familia){
+    if($list_familia->count()!=0){
         foreach ($list_familia as $key => $familia){
             $temp_familia = new TempFamiliar();
             $temp_familia->info_validacion_id = $info_validacion_id;
@@ -172,7 +175,7 @@ class TemporalesController extends Controller
             $temp_familia->familiar_persona_id = $familia->familiar_persona_id;
             $temp_familia->tipo_familiar_id = $familia->tipo_familiar_id;
             $temp_familia->save();
-            if($temp_estudios->save())
+            if($temp_familia->save())
               \Log::info("Familiar Creado");
         }
     }
@@ -180,7 +183,7 @@ class TemporalesController extends Controller
    
   public function CreateTempVacunaciones(Persona $finduser, $info_validacion_id){
     $list_vacuna = InfoVacuna::where('persona_id',$finduser->id)->get();
-    if($list_vacuna){
+    if($list_vacuna->count()!=0){
         foreach ($list_vacuna as $key => $vacuna){
             $temp_vacuna = new TempInfoVacuna();
             $temp_vacuna->info_validacion_id = $info_validacion_id;
