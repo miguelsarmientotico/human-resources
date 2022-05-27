@@ -13,12 +13,14 @@ use App\Models\TipoValidacion;
 use App\Models\InfoDiscapacidad;
 use App\Models\Estudio;
 use App\Models\Familia;
+use App\Models\InfoIdioma;
 use App\Models\InfoVacuna;
 use App\Models\TempInfoDireccion;
 use App\Models\TempDocumentoIdentidad;
 use App\Models\TempInfoDiscapacidad;
 use App\Models\TempEstudio;
 use App\Models\TempFamiliar;
+use App\Models\TempInfoIdioma;
 use App\Models\TempInfoVacuna;
 use App\Models\DocumentoIdentidad;
 use App\Models\UsersValidacionesAtencion;
@@ -94,7 +96,24 @@ class TemporalesController extends Controller
  
   }
 
-  public function CreateTempDiscapacidades(Persona $finduser, $info_validacion_id){
+  public function CreateTempDiscapacidadesIdiomas(Persona $finduser, $info_validacion_id){
+    $list_idioma= InfoIdioma::where('persona_id',$finduser->id)->get();
+    if($list_idioma){
+        foreach ($list_idioma as $key => $idioma){
+            $temp_idioma = new TempInfoIdioma();
+            $temp_idioma->info_validacion_id = $info_validacion_id;
+            $temp_idioma->observaciones="undefined";
+            $temp_idioma->estado = "ND";
+            $temp_idioma->idioma_id = $idioma->idioma_id;
+            $temp_idioma->es_principal = $idioma->es_principal;
+            $temp_idioma->nivel_conversacion = $idioma->nivel_conversacion;
+            $temp_idioma->nivel_escritura = $idioma->nivel_escritura;
+            $temp_idioma->persona_id = $idioma->persona_id;
+            $temp_idioma->documento_legajo_id = $idioma->documento_legajo_id;
+            $temp_idioma->save();
+        }
+    }
+
     $list_discapacidades= InfoDiscapacidad::where('persona_id',$finduser->id)->get();
     if($list_discapacidades){
         foreach ($list_discapacidades as $key => $discapacidade){
