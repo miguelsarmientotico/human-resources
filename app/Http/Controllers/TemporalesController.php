@@ -167,6 +167,7 @@ class TemporalesController extends Controller
   public function CreateTempFamiliares(Persona $finduser, $info_validacion_id){
     $list_familiar = Familia::where('titular_persona_id',$finduser->id)->first();
     $list_ubicacion= InfoDireccion::where('persona_id',$finduser->id)->first();
+
     \Log::info("finduser");
     \Log::info($finduser);
     \Log::info("info_validacion_id");
@@ -176,14 +177,6 @@ class TemporalesController extends Controller
     \Log::info("list_ubicacion");
     \Log::info($list_ubicacion);
 
-    try{
-    \DB::beginTransaction();
-
-
-    } catch (\Exception $e) {
-      \DB::rollBack();
-      \Log::warning('registrarTempFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-    }
 
     // try{
     //   \DB::beginTransaction();
