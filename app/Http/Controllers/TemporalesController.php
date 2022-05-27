@@ -47,7 +47,8 @@ class TemporalesController extends Controller
         $temp_personas->path = $finduser->path;
         $temp_personas->sexo = $finduser->sexo;
         $temp_personas->estado_civil = $finduser->estado_civil;
-        $temp_personas->save();
+        if($temp_personas->save())
+          \Log::info("Persona Creada");
     }
     return  $finduser;
   }
@@ -72,9 +73,10 @@ class TemporalesController extends Controller
             $temp_documento->es_principal = $documento_persona->es_principal;
             $temp_documento->categoria_licencia= $documento_persona->categoria_licencia;
             $temp_documento->save();
-        }
+            if($temp_documento->save())
+              \Log::info("Documento Creado");
+          }
     }
-    
   }
 
   public function CrearTempUbicacion(Persona $finduser,$info_validacion_id){
@@ -91,9 +93,10 @@ class TemporalesController extends Controller
             $temp_direccion->tipo = $ubicacion->tipo;
             $temp_direccion->persona_id = $ubicacion->persona_id;
             $temp_direccion->save();
-        }
+            if($temp_direccion->save())
+              \Log::info("Ubicacion Creada");
+          }
     }
- 
   }
 
   public function CreateTempDiscapacidadesIdiomas(Persona $finduser, $info_validacion_id){
@@ -111,6 +114,8 @@ class TemporalesController extends Controller
             $temp_idioma->persona_id = $idioma->persona_id;
             $temp_idioma->documento_legajo_id = $idioma->documento_legajo_id;
             $temp_idioma->save();
+            if($temp_idioma->save())
+              \Log::info("Idioma Creado");
         }
     }
 
@@ -125,6 +130,8 @@ class TemporalesController extends Controller
             $temp_discapacidade->documento_legajo_id = $discapacidade->documento_legajo_id;
             $temp_discapacidade->persona_id = $discapacidade->persona_id;
             $temp_discapacidade->save();
+            if($temp_discapacidade->save())
+              \Log::info("Discapacidad Creada");
         }
     }
 
@@ -146,6 +153,8 @@ class TemporalesController extends Controller
             $temp_estudios->validado_sunedu = $estudios->validado_sunedu;
             $temp_estudios->documento_legajo_id = $estudios->documento_legajo_id;
             $temp_estudios->save();
+            if($temp_estudios->save())
+              \Log::info("Estudio Creado");
         }
     }
   }
@@ -163,6 +172,8 @@ class TemporalesController extends Controller
             $temp_familia->familiar_persona_id = $familia->familiar_persona_id;
             $temp_familia->tipo_familiar_id = $familia->tipo_familiar_id;
             $temp_familia->save();
+            if($temp_estudios->save())
+              \Log::info("Familiar Creado");
         }
     }
   }
@@ -182,6 +193,8 @@ class TemporalesController extends Controller
             $temp_vacuna->fabricante_lote = $vacuna->fabricante_lote;
             $temp_vacuna->lugar_direccion = $vacuna->lugar_direccion;
             $temp_vacuna->save();
+            if($temp_vacuna->save())
+              \Log::info("Vacuna Creada");
         }
     }
   }
