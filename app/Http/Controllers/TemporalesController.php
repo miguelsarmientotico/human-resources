@@ -10,6 +10,7 @@ use App\Models\InfoDireccion;
 use App\Models\TempPersona;
 use App\Models\InfoValidacion;
 use App\Models\TipoValidacion;
+use App\Models\TempPersonaFamilia;
 use App\Models\InfoDiscapacidad;
 use App\Models\Estudio;
 use App\Models\Familia;
@@ -19,7 +20,7 @@ use App\Models\TempInfoDireccion;
 use App\Models\TempDocumentoIdentidad;
 use App\Models\TempInfoDiscapacidad;
 use App\Models\TempEstudio;
-use App\Models\TempFamiliar;
+use App\Models\TempInfoFamiliar;
 use App\Models\TempInfoIdioma;
 use App\Models\TempInfoVacuna;
 use App\Models\DocumentoIdentidad;
@@ -164,21 +165,64 @@ class TemporalesController extends Controller
 
   
   public function CreateTempFamiliares(Persona $finduser, $info_validacion_id){
-    $list_familia = Familia::where('persona_id',$finduser->id)->get();
-    if($list_familia->count()!=0){
-        foreach ($list_familia as $key => $familia){
-            $temp_familia = new TempFamiliar();
-            $temp_familia->info_validacion_id = $info_validacion_id;
-            $temp_familia->observaciones="undefined";
-            $temp_familia->estado = "ND";
-            $temp_familia->titular_persona_id = $familia->titular_persona_id;
-            $temp_familia->familiar_persona_id = $familia->familiar_persona_id;
-            $temp_familia->tipo_familiar_id = $familia->tipo_familiar_id;
-            $temp_familia->save();
-            if($temp_familia->save())
-              \Log::info("Familiar Creado");
-        }
+    $list_familiar = Familia::where('titular_persona_id',$finduser->id)->first();
+    $list_ubicacion= InfoDireccion::where('persona_id',$finduser->id)->first();
+    \Log::info("finduser");
+    \Log::info($finduser);
+    \Log::info("info_validacion_id");
+    \Log::info($info_validacion_id);
+    \Log::info("datos_familia");
+    \Log::info($list_familiar);
+    \Log::info("list_ubicacion");
+    \Log::info($list_ubicacion);
+
+    try{
+    \DB::beginTransaction();
+
+
+    } catch (\Exception $e) {
+      \DB::rollBack();
+      \Log::warning('registrarTempFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
     }
+
+    // try{
+    //   \DB::beginTransaction();
+
+    //     $datos_familia = Familia::where('titular_persona_id',$finduser->id)->first();
+    //     $temp_info_familia = new TempInfoFamiliar();
+    //     $temp_info_familia->info_validacion_id = $info_validacion_id;
+    //     $temp_info_familia->observaciones="undefined";
+    //     $temp_info_familia->estado = "ND";
+    //     $temp_info_familia->titular_persona_id = $datos_familia->titular_persona_id;
+    //     $temp_info_familia->familiar_persona_id = $datos_familia->familiar_persona_id;
+    //     $temp_info_familia->tipo_familiar_id = $datos_familia->tipo_familiar_id;
+    //     $temp_info_familia->save();
+
+    //     $persona_familia = TempPersonaFamilia::where('id',$finduser->id)->get();
+    //     if($persona_familia->count()!=0){
+    //         foreach ($persona_familia as $key => $familia){
+    //           $temp_personas = new TempPersonaFamilia();
+    //           $temp_personas->nombres = $familia->nombres;
+    //           $temp_personas->apellido_paterno = $familia->apellido_paterno;
+    //           $temp_personas->apellido_materno = $familia->apellido_materno;
+    //           $temp_personas->nacionalidad = $familia->nacionalidad;
+    //           $temp_personas->fecha_nacimiento = $familia->fecha_nacimiento;
+    //           $temp_personas->correo_institucional = $familia->correo_institucional;
+    //           $temp_personas->correo_principal = $familia->correo_principal;
+    //           $temp_personas->grupo_sanguineo = trim($familia->grupo_sanguineo);
+    //           $temp_personas->path = $familia->path;
+    //           $temp_personas->sexo = 'S';
+    //           $temp_personas->estado_civil = 'D';
+    //           $temp_personas->save();
+    //         }
+    //     }
+    //   \DB::commit();
+    //   \Log::info("Registro de TempFamiliares exitosa!");
+    // } catch (\Exception $e) {
+    //   \DB::rollBack();
+    //   \Log::warning('registrarTempFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+    // }
+
   }
    
   public function CreateTempVacunaciones(Persona $finduser, $info_validacion_id){
@@ -195,7 +239,7 @@ class TemporalesController extends Controller
             $temp_vacuna->numero_dosis = $vacuna->numero_dosis;
             $temp_vacuna->fabricante_lote = $vacuna->fabricante_lote;
             $temp_vacuna->lugar_direccion = $vacuna->lugar_direccion;
-            $temp_vacuna->save();
+            // $temp_vacuna->save();
             if($temp_vacuna->save())
               \Log::info("Vacuna Creada");
         }
