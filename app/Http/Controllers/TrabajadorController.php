@@ -39,8 +39,13 @@ class TrabajadorController extends Controller
         // \Log::info(LoginWithGoogleController::$roles);
         // $valor = new LoginWithGoogleController;
         // $valor::$roles;
+
+        
+
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
-        \Log::info($finduser);
+        
+        // \Log::info($listNumero);
+        // \Log::info($finduser);
 
         $id_persona= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
         ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
@@ -48,7 +53,7 @@ class TrabajadorController extends Controller
         ->where('validaciones.persona_id',  $finduser->id)
         ->get();
 
-        \Log::info($id_persona);
+        // \Log::info($id_persona);
 
         // $info_validacion= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
         //     ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
@@ -61,6 +66,7 @@ class TrabajadorController extends Controller
         $correo_personal = auth()->user()->email;
 
         $personal = TempPersona::select(
+            'id',
             'info_validacion_id',
             'observaciones',
             'estado',
@@ -160,27 +166,28 @@ class TrabajadorController extends Controller
             ->orderBy('temp_info_medicos.id', 'ASC')
             ->get();
 
-        $info_familiares = TempFamiliar::join('personas as p', 'p.id', 'temp_familiares.familiar_persona_id')
-            ->select('temp_familiares.*', 'p.*')
-            ->where('temp_familiares.titular_persona_id', $personal->id)
-            ->orderBy('temp_familiares.id', 'ASC')
-            ->get();
+        $info_familiares = "";
+        // $info_familiares = TempFamiliar::join('personas as p', 'p.id', 'temp_familiares.familiar_persona_id')
+        //     ->select('temp_familiares.*', 'p.*')
+        //     ->where('temp_familiares.titular_persona_id', $personal->id)
+        //     ->orderBy('temp_familiares.id', 'ASC')
+        //     ->get();
 
-        $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
+        // $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
     
-        foreach( $direccion_familiares as $i => $df ) {
-            $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
-            $info_familiares[$i]->direccion = $df->direccion;
-            $info_familiares[$i]->referencia =$df->referencia;
-            if($df->ubigeo_info->parent_id != null){
-                $info_familiares[$i]->distrito = $df->ubigeo_info->id;
-                $info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
-                $info_familiares[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
-                $info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
-            } else {
-                $info_familiares[$i]->pais = $df->ubigeo_info->description;
-            }
-        }
+        // foreach( $direccion_familiares as $i => $df ) {
+        //     $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
+        //     $info_familiares[$i]->direccion = $df->direccion;
+        //     $info_familiares[$i]->referencia =$df->referencia;
+        //     if($df->ubigeo_info->parent_id != null){
+        //         $info_familiares[$i]->distrito = $df->ubigeo_info->id;
+        //         $info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
+        //         $info_familiares[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+        //         $info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+        //     } else {
+        //         $info_familiares[$i]->pais = $df->ubigeo_info->description;
+        //     }
+        // }
 
         $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
             ->select('temp_info_discapacidades.*', 'td.descripcion')
@@ -188,7 +195,7 @@ class TrabajadorController extends Controller
             ->orderBy('temp_info_discapacidades.id', 'ASC')
             ->get();
             
-        // \Log::info($personal);
+        \Log::info($personal);
 
         return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos'));
     }

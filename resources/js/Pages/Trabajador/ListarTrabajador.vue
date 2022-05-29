@@ -222,6 +222,8 @@ export default {
   },
   created(){
     // console.log("correo_personal", this.correo_personal);
+    // console.log("La persona es " + this.personal.nombres);
+
     if(this.info_documentos.length){
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
