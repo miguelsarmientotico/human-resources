@@ -290,6 +290,7 @@ class TemporalesController extends Controller
     // }
 
   }
+  
    
   public function CreateTempVacunaciones(Persona $finduser, $info_validacion_id){
     $list_vacuna = InfoVacuna::where('persona_id',$finduser->id)->get();
@@ -305,12 +306,8 @@ class TemporalesController extends Controller
             $temp_vacuna->numero_dosis = $vacuna->numero_dosis;
             $temp_vacuna->fabricante_lote = $vacuna->fabricante_lote;
             $temp_vacuna->lugar_direccion = $vacuna->lugar_direccion;
-            // $temp_vacuna->save();
-            if($temp_vacuna->save())
-              \Log::info("Vacuna Creada");
+            $temp_vacuna->save();
         }
     }
   }
-  
-
 }
