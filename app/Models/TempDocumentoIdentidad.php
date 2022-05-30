@@ -27,5 +27,6 @@ class TempDocumentoIdentidad extends Model
         'fecha_vencimiento' ,
         'es_principal',
         'categoria_licencia',
+        'temp_persona_id',
     ];
 }

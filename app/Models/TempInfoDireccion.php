@@ -21,5 +21,6 @@ class TempInfoDireccion extends Model
         'referencia',
         'tipo',
         'persona_id',
+        'temp_persona_id',
     ];
 }

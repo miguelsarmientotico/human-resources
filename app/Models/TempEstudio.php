@@ -23,6 +23,7 @@ class TempEstudio extends Model
         'fecha_obtencion',
         'validado_sunedu',
         'documento_legajo_id',
+        'temp_persona_id',
     ];
 
 }

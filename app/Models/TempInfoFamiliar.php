@@ -19,5 +19,6 @@ class TempInfoFamiliar extends Model
         'titular_persona_id',
         'familiar_persona_id',
         'tipo_familiar_id',
+        '$temp_persona_id',
     ];
 }

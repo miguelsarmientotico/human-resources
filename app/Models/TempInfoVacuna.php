@@ -22,5 +22,6 @@ class TempInfoVacuna extends Model
         'numero_dosis',
         'fabricante_lote',
         'lugar_direccion',
+        'temp_persona_id',
     ];
 }

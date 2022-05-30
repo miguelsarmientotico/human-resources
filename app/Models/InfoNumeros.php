@@ -17,5 +17,6 @@ class InfoNumeros extends Model
         'numero',
         'descripcion',
         'estado',
+        'temp_persona_id',
     ];
 }
