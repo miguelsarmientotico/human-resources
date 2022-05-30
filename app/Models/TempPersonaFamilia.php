@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TempPersonaFamilia extends Model
 {
-    use HasFactory;
+    use HasFactory,SoftDeletes;
     protected $table = 'temp_persona_familiares';
     public $timestamps = true;
 

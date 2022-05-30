@@ -36,7 +36,6 @@ use function Psy\debug;
 class TemporalesController extends Controller
 {
   public function CrearTempPersona(Persona $finduser,$info_validacion_id){
-    // $finduser = Persona::where('correo_institucional',$correo_institucional)->first();
     if($finduser){
         $temp_personas =  new TempPersona();
         $temp_personas->info_validacion_id =  $info_validacion_id;
@@ -79,7 +78,6 @@ class TemporalesController extends Controller
   }
 
   public function CrearTempDocumentoIdentidad(Persona $finduser,$info_validacion_id){
-    // $finduser = Persona::where('correo_institucional',$correo_institucional)->first();
     $list_documento= DocumentoIdentidad::where('persona_id',$finduser->id)->get();
     if($list_documento){
         foreach ($list_documento as $key => $documento_persona){
@@ -195,99 +193,50 @@ class TemporalesController extends Controller
       foreach ($list_familiar as $key => $familia){
         $persona_familia = Persona::where('id',$familia->familiar_persona_id)->first();
         $temp_persona_familia = new TempPersonaFamilia();
-        // $temp_persona_familia->id = $persona_familia->id;
         $temp_persona_familia->nombres  = $persona_familia->nombres;
         $temp_persona_familia->apellido_paterno = $persona_familia->apellido_paterno;
         $temp_persona_familia->apellido_materno = $persona_familia->apellido_materno;
         $temp_persona_familia->nacionalidad = $persona_familia->nacionalidad;
         $temp_persona_familia->sexo = $persona_familia->sexo;
         $temp_persona_familia->fecha_nacimiento = $persona_familia->fecha_nacimiento;
-        $temp_persona_familia->correo_institucional = $persona_familia->correo_institucional;
+        $temp_persona_familia->correo_institucional = null;
         $temp_persona_familia->correo_principal = $persona_familia->correo_principal;
         $temp_persona_familia->estado_civil = $persona_familia->estado_civil;
         $temp_persona_familia->grupo_sanguineo = $persona_familia->grupo_sanguineo;
-        $temp_persona_familia->path = $persona_familia->path;
-        if($temp_persona_familia->save()){
-          $temp_persona_fam_id = TempPersonaFamilia::where('nombres',$persona_familia->nombres)
-          ->where('apellido_paterno',$persona_familia->apellido_paterno)
-          ->where('apellido_materno',$persona_familia->apellido_materno)
-          ->where('fecha_nacimiento',$persona_familia->fecha_nacimiento)
-          ->first();
+        $temp_persona_familia->path = null;
+       \Log::info("Persona Familia Creada");
+        $temp_persona_familia->save();
+        if($temp_persona_familia->id!=null){
+      
           $persona_familiar_ubicacion = InfoDireccion::where('persona_id',$persona_familia->id)->first();
+          \Log::info($persona_familiar_ubicacion);
           if($persona_familiar_ubicacion){
             $temp_persona_familiar_direccion = new TempDireccionFamiliar();
             $temp_persona_familiar_direccion->ubigeo_id = $persona_familiar_ubicacion->ubigeo_id;
             $temp_persona_familiar_direccion->direccion = $persona_familiar_ubicacion->direccion;
             $temp_persona_familiar_direccion->referencia = $persona_familiar_ubicacion->referencia;
             $temp_persona_familiar_direccion->tipo = $persona_familiar_ubicacion->tipo;
-            $temp_persona_familiar_direccion->temp_persona_familiar_id = $temp_persona_fam_id->id; 
-          }
+            $temp_persona_familiar_direccion->temp_persona_familiar_id = $temp_persona_familia->id; 
+            $temp_persona_familiar_direccion->save();
+            \Log::info("Direccion familiar Creada");
 
-          $temp_info_familia = new TempInfoFamiliar();
-          $temp_info_familia->info_validacion = $info_validacion_id;
-          $temp_info_familia->observacion = "undefined";
-          $temp_info_familia->estado = "ND";
-          $temp_info_familia->titular_persona_id = $finduser->id;
-          $temp_info_familia->familiar_persona_id = $familia->familiar_persona_id;
-          $temp_info_familia->tipo_familiar_id = $familia->tipo_familiar_id;
-          if($temp_info_familia->save()){
-            \Log::info("Familiar creado exitosamente");
+            $temp_info_familia = new TempInfoFamiliar();
+            $temp_info_familia->info_validacion_id = $info_validacion_id;
+            $temp_info_familia->observaciones = "undefined";
+            $temp_info_familia->estado = "ND";
+            $temp_info_familia->titular_persona_id = $finduser->id;
+            $temp_info_familia->familiar_persona_id = $temp_persona_familia->id;
+            $temp_info_familia->tipo_familiar_id = $familia->tipo_familiar_id;
+            if($temp_info_familia->save()){
+              \Log::info("Familiar creado exitosamente");
+            }
           }
+       
 
         }
 
        }
     }
-  
-
-
-    // \Log::info("finduser");
-    // \Log::info($finduser);
-    // \Log::info("info_validacion_id");
-    // \Log::info($info_validacion_id);
-    // \Log::info("datos_familia");
-    // \Log::info($list_familiar);
-    // \Log::info("list_ubicacion");
-    // \Log::info($list_ubicacion);
-
-
-    // try{
-    //   \DB::beginTransaction();
-
-    //     $datos_familia = Familia::where('titular_persona_id',$finduser->id)->first();
-    //     $temp_info_familia = new TempInfoFamiliar();
-    //     $temp_info_familia->info_validacion_id = $info_validacion_id;
-    //     $temp_info_familia->observaciones="undefined";
-    //     $temp_info_familia->estado = "ND";
-    //     $temp_info_familia->titular_persona_id = $datos_familia->titular_persona_id;
-    //     $temp_info_familia->familiar_persona_id = $datos_familia->familiar_persona_id;
-    //     $temp_info_familia->tipo_familiar_id = $datos_familia->tipo_familiar_id;
-    //     $temp_info_familia->save();
-
-    //     $persona_familia = TempPersonaFamilia::where('id',$finduser->id)->get();
-    //     if($persona_familia->count()!=0){
-    //         foreach ($persona_familia as $key => $familia){
-    //           $temp_personas = new TempPersonaFamilia();
-    //           $temp_personas->nombres = $familia->nombres;
-    //           $temp_personas->apellido_paterno = $familia->apellido_paterno;
-    //           $temp_personas->apellido_materno = $familia->apellido_materno;
-    //           $temp_personas->nacionalidad = $familia->nacionalidad;
-    //           $temp_personas->fecha_nacimiento = $familia->fecha_nacimiento;
-    //           $temp_personas->correo_institucional = $familia->correo_institucional;
-    //           $temp_personas->correo_principal = $familia->correo_principal;
-    //           $temp_personas->grupo_sanguineo = trim($familia->grupo_sanguineo);
-    //           $temp_personas->path = $familia->path;
-    //           $temp_personas->sexo = 'S';
-    //           $temp_personas->estado_civil = 'D';
-    //           $temp_personas->save();
-    //         }
-    //     }
-    //   \DB::commit();
-    //   \Log::info("Registro de TempFamiliares exitosa!");
-    // } catch (\Exception $e) {
-    //   \DB::rollBack();
-    //   \Log::warning('registrarTempFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-    // }
 
   }
   

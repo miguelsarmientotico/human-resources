@@ -73,7 +73,6 @@ class LoginWithGoogleController extends Controller
                             $temporalController = new TemporalesController;
                             $temporalController->CrearTempPersona($finduser,$info_validaciones[0]->info_validacion_id);
                             $temporalController->CrearTempNumeros($finduser,$info_validaciones[0]->info_validacion_id);
-
                             $temporalController->CrearTempDocumentoIdentidad($finduser,$info_validaciones[1]->info_validacion_id);
                             $temporalController->CrearTempUbicacion($finduser,$info_validaciones[2]->info_validacion_id);
                             $temporalController->CreateTempDiscapacidadesIdiomas($finduser,$info_validaciones[3]->info_validacion_id);
@@ -82,7 +81,7 @@ class LoginWithGoogleController extends Controller
                             $temporalController->CreateTempVacunaciones($finduser,$info_validaciones[6]->info_validacion_id);
 
                             $query2 =collect();
-                            \Log::info($info_validaciones);
+                            // \Log::info($info_validaciones);
                             Auth::login($finduser2);
                             // auth()->user()->info_validaciones = $info_validaciones;
                             // \Log::info(auth()->user()->info_validaciones);
