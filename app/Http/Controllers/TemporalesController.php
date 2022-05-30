@@ -306,7 +306,10 @@ class TemporalesController extends Controller
             $temp_vacuna->numero_dosis = $vacuna->numero_dosis;
             $temp_vacuna->fabricante_lote = $vacuna->fabricante_lote;
             $temp_vacuna->lugar_direccion = $vacuna->lugar_direccion;
-            $temp_vacuna->save();
+            // $temp_vacuna->save();
+            if($temp_vacuna->save()){
+              \Log::info("Vacuna creado exitosamente");
+            }
         }
     }
   }
