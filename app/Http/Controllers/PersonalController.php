@@ -739,7 +739,7 @@ class PersonalController extends Controller
                 $infoVacuna->numero_dosis = $data->numero_dosis;
                 $infoVacuna->fabricante_lote = $data->fabricante_lote;
                 $infoVacuna->lugar_direccion = $data->lugar_direccion;
-                $infoVacuna->documento_legajo_id = $documento_legajo->id;
+                $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
                 $infoVacuna->save();
             }
             \DB::commit();
@@ -1276,7 +1276,7 @@ class PersonalController extends Controller
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
                     $infoVacuna->lugar_direccion = $data->lugar_direccion;
-                    // $infoVacuna->documento_legajo_id = $documento_legajo->id;
+                    $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
                     $infoVacuna->update();
                 }
                 if($data->id == null){
@@ -1287,7 +1287,7 @@ class PersonalController extends Controller
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
                     $infoVacuna->lugar_direccion = $data->lugar_direccion;
-                    // $infoVacuna->documento_legajo_id = $documento_legajo->id;
+                    $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
                     $infoVacuna->save();
                 }
             }
