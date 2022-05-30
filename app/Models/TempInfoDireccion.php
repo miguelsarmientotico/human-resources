@@ -23,4 +23,7 @@ class TempInfoDireccion extends Model
         'persona_id',
         'temp_persona_id',
     ];
+    public function ubigeo_info(){
+        return $this->belongsTo(Ubigeo::class, 'ubigeo_id', 'id');
+    }
 }

@@ -221,7 +221,7 @@ export default {
     };
   },
   created(){
-    // console.log("correo_personal", this.correo_personal);
+    console.log("info_numeros", this.info_numeros);
     // console.log("La persona es " + this.personal.nombres);
 
     if(this.info_documentos.length){
