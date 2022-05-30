@@ -71,14 +71,15 @@ class LoginWithGoogleController extends Controller
                             // {"nombre":"datos_familiares","info_validacion_id":324},
                             // {"nombre":"datos_vacunaciones","info_validacion_id":325}] 
                             $temporalController = new TemporalesController;
-                            $temporalController->CrearTempPersona($finduser,$info_validaciones[0]->info_validacion_id);
-                            $temporalController->CrearTempNumeros($finduser,$info_validaciones[0]->info_validacion_id);
-                            $temporalController->CrearTempDocumentoIdentidad($finduser,$info_validaciones[1]->info_validacion_id);
-                            $temporalController->CrearTempUbicacion($finduser,$info_validaciones[2]->info_validacion_id);
-                            $temporalController->CreateTempDiscapacidadesIdiomas($finduser,$info_validaciones[3]->info_validacion_id);
-                            $temporalController->CreateTempEstudios($finduser,$info_validaciones[4]->info_validacion_id);
-                            // $temporalController->CreateTempFamiliares($finduser,$info_validaciones[5]->info_validacion_id);
-                            $temporalController->CreateTempVacunaciones($finduser,$info_validaciones[6]->info_validacion_id);
+                            $temp_persona_id = $temporalController->CrearTempPersona($finduser,$info_validaciones[0]->info_validacion_id);
+                            \Log::info($temp_persona_id);
+                            $temporalController->CrearTempNumeros($finduser,$info_validaciones[0]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CrearTempDocumentoIdentidad($finduser,$info_validaciones[1]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CrearTempUbicacion($finduser,$info_validaciones[2]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CreateTempDiscapacidadesIdiomas($finduser,$info_validaciones[3]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CreateTempEstudios($finduser,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CreateTempFamiliares($finduser,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CreateTempVacunaciones($finduser,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
 
                             $query2 =collect();
                             // \Log::info($info_validaciones);
