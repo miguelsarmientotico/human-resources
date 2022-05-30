@@ -27,6 +27,8 @@ class CreateTempPersonaFamiliaresTable extends Migration
             $table->enum('estado_civil', ['S', 'C', 'V', 'D'])->nullable()->comment("Estado civil de la persona: Soltero, Casado, Viudo, Divorciado");
             $table->char('grupo_sanguineo', 4)->nullable()->comment("Grupo sanguineo de la persona");
             $table->string('path', 255)->nullable()->comment('ruta de almacenamiento de archivos');
+            $table->timestamps();
+            $table->softDeletes();    
         });
     }
 

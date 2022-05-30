@@ -21,6 +21,8 @@ class TempInfoIdioma extends Model
         'nivel_conversacion',
         'nivel_escritura',
         'persona_id',
-        'documento_legajo_id'
+        'documento_legajo_id',
+        'temp_persona_id',
+        
     ];
 }

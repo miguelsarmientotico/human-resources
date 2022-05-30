@@ -33,7 +33,6 @@ class PersonalController extends Controller
         if(!$request->has('page')){
             return Inertia::render('Escalafon/ListarLegajo');
         }
-        \Log::info("entre porfin");
         $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%')
             ->leftJoin('documento_identidades', function ($join) {
                 $join->on('documento_identidades.persona_id', 'personas.id')
@@ -61,7 +60,6 @@ class PersonalController extends Controller
     }
 
     public function show(Persona $personal){
-        \Log::info("entre porfin");
         
         $info_documentos = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
             ->select('documento_identidades.*', 'td.descripcion')
@@ -164,12 +162,10 @@ class PersonalController extends Controller
         $newData = $request->all();
         $form_legajo = json_decode($newData['legajoForm']);
         $form_numero = json_decode($newData['numeroForm']);
-        $rol = ModelRoles::select('model_has_roles.role_id')
-        ->where('model_id',auth()->user()->id)->get();
-        $filterTrabajador = $rol->where('role_id', 5);
+        // dd($form_legajo);
         try {
             \DB::beginTransaction();
-            if($filterTrabajador[0]->rold_id!=5){
+
             $persona = new Persona;
             $persona->nombres = $form_legajo->nombres;
             $persona->apellido_paterno = $form_legajo->apellido_paterno;
@@ -177,8 +173,8 @@ class PersonalController extends Controller
             $persona->nacionalidad = $form_legajo->nacionalidad;
             $persona->sexo = $form_legajo->sexo;
             $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
-            $persona->correo_institucional = strtolower($form_legajo->correo_institucional);
-            $persona->correo_principal = strtolower($form_legajo->correo_principal);
+            $persona->correo_institucional = $form_legajo->correo_institucional;
+            $persona->correo_principal = $form_legajo->correo_principal;
             $persona->estado_civil = $form_legajo->estado_civil;
             $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
             $year = now()->year;
@@ -187,7 +183,8 @@ class PersonalController extends Controller
 
             $persona->path = $persona->path . $persona->id;
             $persona->update();
-            if($form_numero[0]->numero != null && $form_numero[0]->descripcion != null && $form_numero[0]->estado != null){
+
+            if($form_numero[0]->id == null){
                 foreach($form_numero as $data){            
                     $registro_numero = new InfoNumeros;
                     $registro_numero->persona_id = $persona->id;
@@ -197,50 +194,6 @@ class PersonalController extends Controller
                     $registro_numero->save();
                 }
             }
-        }else{
-
-            \Log::info("Ingrese en el personal dato");
-            $persona = new TempPersona();
-            $persona->observaciones = 'no presenta observacion';                
-            $persona->estado= true;
-            $persona->nombres = $form_legajo->nombres;
-            $persona->apellido_paterno = $form_legajo->apellido_paterno;
-            $persona->apellido_materno = $form_legajo->apellido_materno;
-            $persona->info_validacion_id=1; 
-            $persona->nacionalidad = $form_legajo->nacionalidad;
-            if($form_legajo->sexo=='Masculino'){
-                $persona->sexo = 'M';
-            }
-            if($form_legajo->sexo=='Femenino'){
-                $persona->sexo = 'F';
-            }
-            $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
-            $persona->correo_institucional = $form_legajo->correo_institucional;
-            $persona->correo_principal = $form_legajo->correo_principal;
-            if($form_legajo->estado_civil=='Soltero'){
-                $persona->estado_civil = 'S';
-            }
-            if($form_legajo->estado_civil=='Casado'){
-                $persona->estado_civil = 'C';
-            }
-            $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
-            $year = now()->year;
-            $persona->path = $year.'/';
-            $persona->save();
-
-            $persona->path = $persona->path . $persona->id;
-            $persona->update();
-
-            foreach($form_numero as $data){            
-                $registro_numero = new TempInfoNumero;
-                $registro_numero->persona_id = $persona->id;
-                $registro_numero->numero = $data->numero;
-                $registro_numero->descripcion = $data->descripcion;
-                $registro_numero->estado = $data->estado;
-                $registro_numero->save();
-            }
-
-        }
             \DB::commit();
             $msg = "Personal registrado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
@@ -455,8 +408,8 @@ class PersonalController extends Controller
     {
         $this->validate($request, [
             "form_nacimiento.ubigeo_id" => 'required',
-            "form_nacimiento.direccion" => 'required|max:250',
-            "form_nacimiento.referencia" => 'required|max:250',
+            "form_nacimiento.direccion" => 'max:250',
+            "form_nacimiento.referencia" => 'max:250',
             "form_direccion.ubigeo_id" => 'required',
             "form_direccion.direccion" => 'required|max:250',
             "form_direccion.referencia" => 'required|max:250',
@@ -509,8 +462,8 @@ class PersonalController extends Controller
     {
         $this->validate($request, [
             "form_nacimiento.ubigeo_id" => 'required',
-            "form_nacimiento.direccion" => 'required|max:250',
-            "form_nacimiento.referencia" => 'required|max:250',
+            "form_nacimiento.direccion" => 'max:250',
+            "form_nacimiento.referencia" => 'max:250',
             "form_direccion.ubigeo_id" => 'required',
             "form_direccion.direccion" => 'required|max:250',
             "form_direccion.referencia" => 'required|max:250',
@@ -786,7 +739,7 @@ class PersonalController extends Controller
                 $infoVacuna->numero_dosis = $data->numero_dosis;
                 $infoVacuna->fabricante_lote = $data->fabricante_lote;
                 $infoVacuna->lugar_direccion = $data->lugar_direccion;
-                $infoVacuna->documento_legajo_id = $documento_legajo->id;
+                $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
                 $infoVacuna->save();
             }
             \DB::commit();
@@ -1217,8 +1170,8 @@ class PersonalController extends Controller
 
         $this->validate($request, [
             "form_nacimiento.ubigeo_id" => 'required',
-            "form_nacimiento.direccion" => 'max:250',
-            "form_nacimiento.referencia" => 'required|max:250',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'max:250',
         ]);
         try {
             \DB::beginTransaction();
@@ -1323,7 +1276,7 @@ class PersonalController extends Controller
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
                     $infoVacuna->lugar_direccion = $data->lugar_direccion;
-                    // $infoVacuna->documento_legajo_id = $documento_legajo->id;
+                    $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
                     $infoVacuna->update();
                 }
                 if($data->id == null){
@@ -1334,7 +1287,7 @@ class PersonalController extends Controller
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
                     $infoVacuna->lugar_direccion = $data->lugar_direccion;
-                    // $infoVacuna->documento_legajo_id = $documento_legajo->id;
+                    $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
                     $infoVacuna->save();
                 }
             }

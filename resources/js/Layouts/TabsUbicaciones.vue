@@ -460,8 +460,8 @@ export default {
       accion: "",
       form_nacimiento: {
         ubigeo_id: null,
-        direccion: null,
-        referencia: null,
+        direccion: "No Disponible",
+        referencia: "No Disponible",
         tipo: 'N',
         persona_id: this.persona_id,
       },

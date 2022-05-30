@@ -59,16 +59,31 @@ class LoginWithGoogleController extends Controller
                         $usuario->syncRoles($list_roles);
                         
                         if($usuario->save()){
-                            $finduser = User::where('email', $google_user->email)->first();
+                            $finduser2 = User::where('email', $google_user->email)->first();
 
                             $automatizacion = new AutomatizacionController;
-                            $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
-
+                            $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser2);
+                            // {"nombre":"datos_personales","info_validacion_id":319},
+                            // {"nombre":"documentos_identidad","info_validacion_id":320},
+                            // {"nombre":"datos_ubicacion","info_validacion_id":321},
+                            // {"nombre":"idiomas_discapacidades","info_validacion_id":322},
+                            // {"nombre":"estudios_realizados","info_validacion_id":323},
+                            // {"nombre":"datos_familiares","info_validacion_id":324},
+                            // {"nombre":"datos_vacunaciones","info_validacion_id":325}] 
                             $temporalController = new TemporalesController;
-                            $info_validaciones2 = $temporalController->TemporalPersona($google_user->email);
+                            $temp_persona_id = $temporalController->CrearTempPersona($finduser,$info_validaciones[0]->info_validacion_id);
+                            \Log::info($temp_persona_id);
+                            $temporalController->CrearTempNumeros($finduser,$info_validaciones[0]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CrearTempDocumentoIdentidad($finduser,$info_validaciones[1]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CrearTempUbicacion($finduser,$info_validaciones[2]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CreateTempDiscapacidadesIdiomas($finduser,$info_validaciones[3]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CreateTempEstudios($finduser,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CreateTempFamiliares($finduser,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CreateTempVacunaciones($finduser,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
+
                             $query2 =collect();
-                            \Log::info($info_validaciones);
-                            Auth::login($finduser);
+                            // \Log::info($info_validaciones);
+                            Auth::login($finduser2);
                             // auth()->user()->info_validaciones = $info_validaciones;
                             // \Log::info(auth()->user()->info_validaciones);
                             return redirect()->intended('admin/dashboard');

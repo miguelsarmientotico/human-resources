@@ -20,5 +20,6 @@ class TempInfoNumero extends Model
         'numero',
         'descripcion',
         'estado_numero',
+        'temp_persona_id',
     ];
 }

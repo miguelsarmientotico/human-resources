@@ -135,7 +135,7 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
   Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.index');
 });
 
-Route::middleware(['auth:sanctum', 'verified'])->group(function () {
+// Route::middleware(['auth:sanctum', 'verified'])->group(function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
@@ -512,7 +512,7 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function () {
 
     
   });
-});
+// });
 
 
 // Route::get('/reportes-general/generalPersona/export', [ReporteControllerGeneral::class, 'exportGeneralPersona'])->name('reportes.exportGeneralPersona');

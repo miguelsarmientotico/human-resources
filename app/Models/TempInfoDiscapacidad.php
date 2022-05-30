@@ -19,5 +19,6 @@ class TempInfoDiscapacidad extends Model
         'tipo_discapacidad_id',
         'documento_legajo_id',
         'persona_id',
+        'temp_persona_id',
     ];
 }
