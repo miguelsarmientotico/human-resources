@@ -19,7 +19,8 @@ use App\Models\TipoDocumentoLegajo;
 use App\Models\DocumentoLegajo;
 use App\Models\TipoDocumento;
 use App\Models\Archivo;
-
+use App\Models\Idioma;
+use App\Models\TipoDiscapacidad;
 use App\Models\InfoDireccion;
 use App\Models\InfoIdioma;
 use App\Models\Estudio;
@@ -438,6 +439,156 @@ class TrabajadorController extends Controller
             \DB::rollBack();
             \Log::warning('actualizarTempDocumento, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo actualizar el Documento de identidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+
+    public function actualizarIdioma(Request $request, TempInfoIdioma $registro_idioma)
+    {
+        $this->validate($request, [
+            'idiomaForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['idiomaForm']);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $idioma = Idioma::find($form->idioma_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+        
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+
+            $registro_idioma->idioma_id = $form->idioma_id;
+            $registro_idioma->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_idioma->es_principal = $form->es_principal;
+            $registro_idioma->nivel_conversacion = $form->nivel_conversacion;
+            $registro_idioma->nivel_escritura = $form->nivel_escritura;
+            $registro_idioma->persona_id = $person->id;
+            $registro_idioma->temp_persona_id = $temp_person->id;
+
+            $registro_idioma->update();
+
+            \DB::commit();
+            $msg = "TempIdioma actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarTempIdioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el TempIdioma.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+
+    public function actualizarDiscapacidad(Request $request, TempInfoDiscapacidad $registro_discapacidad)
+    {
+        $this->validate($request, [
+            'discapacidadForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['discapacidadForm']);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+            
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);   
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+
+            $registro_discapacidad->tipo_discapacidad_id = $form->tipo_discapacidad_id;
+            $registro_discapacidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_discapacidad->persona_id = $person->id;
+            $registro_discapacidad->temp_persona_id = $temp_person->id;
+            $registro_discapacidad->update();
+
+            \DB::commit();
+            $msg = "TempDiscapacidad actualizada exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarTempDiscapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar la TempDiscapacidad.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }

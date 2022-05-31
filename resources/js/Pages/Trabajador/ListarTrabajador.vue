@@ -74,6 +74,7 @@
                         <tabs-datos-principales-idioma
                           :info_idioma_principal="info_idioma_principal"
                           :info_idioma_secundarios="info_idioma_secundarios"
+                          :rol="rol"
                           :persona_id="persona_id"
                           :key="idioma_key"
                         >
@@ -87,6 +88,7 @@
                     <tabs-datos-principales-discapacidad
                       :info_discapacidades="info_discapacidades"
                       :persona_id="persona_id"
+                      :rol="rol"
                       :key="discapacidad_key"
                     >
                     </tabs-datos-principales-discapacidad>
