@@ -476,7 +476,7 @@ export default {
           { value: 'B+', text: 'B+' },
           { value: 'AB-', text: 'AB-' },
           { value: 'AB+', text: 'AB+' },
-          { value: 'N', text: 'N/D'}
+          { value: 'N/D', text: 'N/D'}
       ],
       state_registro: false,
       idx: 0,
@@ -512,7 +512,7 @@ export default {
               numero: this.info_numeros[i].numero.trim(),  
               persona_id: this.personal.id,  
               descripcion: this.info_numeros[i].descripcion,  
-              estado: this.info_numeros[i].estado,  
+              estado: this.info_numeros[i].estado_numero,  
             };
           }
           else{
@@ -521,7 +521,7 @@ export default {
               numero: this.info_numeros[i].numero,  
               persona_id: this.personal.id,  
               descripcion: this.info_numeros[i].descripcion,  
-              estado: this.info_numeros[i].estado,  
+              estado: this.info_numeros[i].estado_numero,  
             });
           }
         }

@@ -72,6 +72,7 @@ class TrabajadorController extends Controller
             'sexo',
             'estado_civil')
         ->where('temp_personas.correo_institucional', $correo_personal)
+        ->orderBy('temp_personas.id', 'ASC')
         ->first();
 
         \Log::info("datos_personal");
