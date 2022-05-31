@@ -138,6 +138,7 @@
                         <tabs-vacunaciones
                           :persona_id="persona_id"
                           :info_vacunas="info_vacunas"
+                          :rol="rol"
                           :key="vacuna_key"
                         >
                         </tabs-vacunaciones>
