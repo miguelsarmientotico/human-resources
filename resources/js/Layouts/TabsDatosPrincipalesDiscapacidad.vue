@@ -61,6 +61,7 @@ export default {
     };
   },
   created() {
+    console.log("info_discapacidades", this.info_discapacidades);
     for (let i = 1; i < this.info_discapacidades.length; i++){
       this.tabs.push(this.tabCounter++);
       this.titles[i] = this.info_discapacidades[i].descripcion;

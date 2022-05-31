@@ -163,9 +163,15 @@ class TrabajadorController extends Controller
         //     ->orderBy('temp_info_discapacidades.id', 'ASC')
         //     ->get();
 
-            $info_discapacidades = TempInfoDiscapacidad::select('temp_info_discapacidades.*')->where('temp_info_discapacidades.persona_id', $finduser->id)
+        $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
+            ->select('temp_info_discapacidades.*', 'td.descripcion')
+            ->where('temp_info_discapacidades.persona_id', $finduser->id)
             ->orderBy('temp_info_discapacidades.id', 'ASC')
             ->get();
+
+            // $info_discapacidades = TempInfoDiscapacidad::select('temp_info_discapacidades.*')->where('temp_info_discapacidades.persona_id', $finduser->id)
+            // ->orderBy('temp_info_discapacidades.id', 'ASC')
+            // ->get();
             
         // \Log::info($personal);
 
