@@ -261,6 +261,7 @@ export default {
     persona_id: Number,
     principal: Boolean,
     info_documento: Object,
+    rol: Number,
   },
   data() {
     return {
@@ -426,6 +427,7 @@ export default {
       const json = JSON.stringify(this.documentoForm);
       formData.append("documentoForm", json);
 
+      if(this.rol != 5){
       axios
         .post(route("escalafon.actualizar_documento", id_documento), formData, config)
         .then((response) => {
@@ -437,6 +439,20 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
+      }else{
+        // CODIGO PARA TRABAJADOR CONTROLLER
+      axios
+        .post(route("trabajador.actualizar_documento", id_documento), formData, config)
+        .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+      }
     },
      show_mensaje(mensaje, status) {
       const h = this.$createElement;

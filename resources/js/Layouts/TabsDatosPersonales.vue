@@ -747,7 +747,7 @@ export default {
           console.log("Error: " + error);
         });
       }else{
-           axios
+        axios
         .put(route("trabajador.personales.update", id_persona), this.legajoForm)
         .then(response => {
           this.accion = "Mostrar";

@@ -7,6 +7,7 @@
           <tabs-documentos
             :info_documento="info_documento_principal"
             :persona_id="persona_id"
+            :rol="rol"
             :principal="true"
             @child-tabIndex="changeTabIndex"
           ></tabs-documentos>
@@ -26,6 +27,7 @@
           <tabs-documentos
             :info_documento="info_documento_secundarios[i]"
             :persona_id="persona_id"
+            :rol="rol"
             :principal="false"
             @child-tabIndex="changeTabIndex"
           ></tabs-documentos>
@@ -53,6 +55,7 @@ export default {
     persona_id: Number,
     info_documento_principal: Object,
     info_documento_secundarios: Array,
+    rol: Number,
   },
   data() {
     return {

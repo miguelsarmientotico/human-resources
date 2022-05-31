@@ -15,6 +15,10 @@ use App\Models\TempInfoNumero;
 use App\Models\TempFamiliar;
 use App\Models\TempInfoMedico;
 use App\Models\TempInfoDiscapacidad;
+use App\Models\TipoDocumentoLegajo;
+use App\Models\DocumentoLegajo;
+use App\Models\TipoDocumento;
+use App\Models\Archivo;
 
 use App\Models\InfoDireccion;
 use App\Models\InfoIdioma;
@@ -346,6 +350,88 @@ class TrabajadorController extends Controller
             \DB::rollBack();
             \Log::warning('actualizarNumeros, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo actualizar el numero.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+
+    public function actualizarDocumento(Request $request, TempDocumentoIdentidad $documento_identidad)
+    {
+        $this->validate($request, [
+            'documentoForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['documentoForm']);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $tipo_documento = TipoDocumento::find($form->tipo_documento_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+
+                $archivo = new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+
+            $documento_identidad->tipo_documento_id = $form->tipo_documento_id;
+            $documento_identidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $documento_identidad->numero_documento = $form->numero_documento;
+            $documento_identidad->persona_id = $person->id;
+            $documento_identidad->fecha_vencimiento = $form->fecha_vencimiento;
+            $documento_identidad->es_principal = $form->es_principal;
+            $documento_identidad->servicio_militar = $form ? $form->servicio_militar : null;
+            $documento_identidad->arma_militar = $form ? $form->arma_militar : null;
+            $documento_identidad->clase_militar = $form ? $form->clase_militar : null;
+            $documento_identidad->grado_militar = $form ? $form->grado_militar : null;
+            $documento_identidad->categoria_licencia = $form ? $form->categoria_licencia : null;
+            $documento_identidad->temp_persona_id = $temp_person->id;
+            // dd($documento_identidad->toArray());
+            $documento_identidad->update();
+
+            \DB::commit();
+            $msg = "TempDocumento de identidad actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarTempDocumento, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el Documento de identidad.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }

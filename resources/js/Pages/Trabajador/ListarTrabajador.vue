@@ -41,6 +41,7 @@
                           :info_documento_principal="info_documento_principal"
                           :info_documento_secundarios="info_documento_secundarios"
                           :persona_id="persona_id"
+                          :rol="rol"
                           :key="documento_key"                        
                         >
                         </tabs-doc-identidades>
