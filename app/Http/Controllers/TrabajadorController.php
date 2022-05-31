@@ -27,6 +27,8 @@ use App\Models\InfoValidacion;
 use App\Http\Controllers\LoginWithGoogleController;
 use App\Models\TempPersona;
 use App\Models\TempInfoFamiliar;
+use App\Models\TipoValidacion;
+use App\Models\User;
 use Inertia\Inertia;
 
 class TrabajadorController extends Controller 
@@ -144,7 +146,7 @@ class TrabajadorController extends Controller
             }
         }
 
-        $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
+        $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td ', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
             ->select('temp_info_discapacidades.*', 'td.descripcion')
             ->where('temp_info_discapacidades.persona_id', $finduser->id)
             ->orderBy('temp_info_discapacidades.id', 'ASC')
@@ -152,21 +154,182 @@ class TrabajadorController extends Controller
             
         // \Log::info($personal);
 
+        $personal = ($personal != null) ? $personal : null;
+        $info_documentos = ($info_documentos->count()!=0) ? $info_documentos : [];
+        $ubicaciones = ($ubicaciones->count()!=0) ? $ubicaciones : [];
+        $info_idiomas = ($info_idiomas->count()!=0) ? $info_idiomas : [];
+        $info_estudios = ($info_estudios->count()!=0) ? $info_estudios : [];
+        $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
+        $info_discapacidades = ($info_discapacidades->count()!=0) ? $info_discapacidades : [];
+
         return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos'));
     }
 
-    public function create()
+    public function store(Request $request)
     {
-        $personal = null;
-        $info_documentos = [];
-        $ubicaciones = [];
-        $info_idiomas = [];
-        $info_estudios = [];
-        $info_familiares = [];
-        $info_discapacidades = [];
-        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades'));
+        $this->validate($request, [
+            'legajoForm' => 'required',
+            'numeroForm' => 'required',            
+        ]);
+        $newData = $request->all();
+        $form_legajo = json_decode($newData['legajoForm']);
+        $form_numero = json_decode($newData['numeroForm']);
+        // dd($form_legajo);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+
+
+        try {
+            \DB::beginTransaction();
+
+            $persona = new TempPersona;
+
+            $persona->info_validacion_id = $info_validaciones[0]->info_validacion_id;
+            $persona->observaciones = 'undefined';
+            $persona->estado = 'ND';
+
+            $persona->nombres = $form_legajo->nombres;
+            $persona->apellido_paterno = $form_legajo->apellido_paterno;
+            $persona->apellido_materno = $form_legajo->apellido_materno;
+            $persona->nacionalidad = $form_legajo->nacionalidad;
+            $persona->sexo = $form_legajo->sexo;
+            $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
+            $persona->correo_institucional = $form_legajo->correo_institucional;
+            $persona->correo_principal = $form_legajo->correo_principal;
+            $persona->estado_civil = $form_legajo->estado_civil;
+            $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
+            $year = now()->year;
+            $persona->path = $year.'/';
+            $persona->save();
+
+            $persona->path = $persona->path . $persona->id;
+            $persona->update();
+
+            if($form_numero[0]->id == null){
+                foreach($form_numero as $data){            
+                    $registro_numero = new TempInfoNumero;
+                    $registro_numero->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
+                    $registro_numero->observaciones = "undefined";
+                    $registro_numero->estado = "ND";
+
+                    $registro_numero->persona_id = $person->id;
+                    $registro_numero->numero = $data->numero;
+                    $registro_numero->descripcion = $data->descripcion;
+                    $registro_numero->estado_numero = $data->estado;
+
+                    $registro_numero->temp_persona_id = $persona->id;
+
+                    $registro_numero->save();
+                }
+            }
+            \DB::commit();
+            $msg = "TempPersonal registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
+
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('TempPersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $msg = "No se pudo registrar el Personal.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'persona_id' => null]);
+        }
     }
 
-    
+    public function update(Request $request, TempPersona $personal)
+    {
+
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        // $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            // $personal->info_validacion_id = $info_validaciones[0]->info_validacion_id;
+            // $personal->observaciones = 'undefined';
+            // $personal->estado = 'ND';
+            
+            $personal->nombres = $request->nombres;
+            $personal->apellido_paterno = $request->apellido_paterno;
+            $personal->apellido_materno = $request->apellido_materno;
+            $personal->nacionalidad = $request->nacionalidad;
+            $personal->sexo = $request->sexo;
+            $personal->fecha_nacimiento = $request->fecha_nacimiento;
+            $personal->correo_institucional = strtolower($request->correo_institucional);
+            $personal->correo_principal = strtolower($request->correo_principal);
+            $personal->estado_civil = $request->estado_civil;
+            $personal->grupo_sanguineo = $request->grupo_sanguineo;
+            \Log::info( $personal);
+            $personal->update();
+
+            \DB::commit();
+            $msg = "TempPersonal actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('TempPersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $msg = "No se pudo actualizar el Personal.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function actualizarNumero(Request $request){
+        $this->validate($request, [
+            'numeroForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['numeroForm']);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+
+
+        try{
+            \DB::beginTransaction();
+            // dd($form);
+            foreach($form as $data){ 
+                if($data->id != null){
+                    $registro_numero = TempInfoNumero::find($data->id);           
+                    // $registro_numero = new InfoNumeros;
+                    $registro_numero->persona_id = $data->persona_id;
+                    $registro_numero->numero = $data->numero;
+                    $registro_numero->descripcion = $data->descripcion;
+                    $registro_numero->estado_numero = $data->estado;
+                    $registro_numero->update();
+                }
+                if($data->id == null){
+                    // dd($data);
+                    $registro_numero->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
+                    $registro_numero->observaciones = "undefined";
+                    $registro_numero->estado = "ND";
+
+                    $registro_numero = new TempInfoNumero;
+                    $registro_numero->persona_id = $person->id;
+                    $registro_numero->numero = $data->numero;
+                    $registro_numero->descripcion = $data->descripcion;
+                    $registro_numero->estado_numero = $data->estado;
+                    $registro_numero->save();
+                }
+                // dd($request->id);
+                // if($form->id == null){
+                // }else{
+                // }
+            }
+            
+            \DB::commit();
+            $msg = "Numeros actualizados exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarNumeros, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el numero.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
     
 }
