@@ -37,32 +37,13 @@ class TrabajadorController extends Controller
         return Inertia::render('Trabajador/ListarTrabajador');
     }
     public function show(){
-        // \Log::info(LoginWithGoogleController::$roles);
-        // $valor = new LoginWithGoogleController;
-        // $valor::$roles;
-
-        
 
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
-        
-        // \Log::info($listNumero);
-        // \Log::info($finduser);
-
         $id_persona= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
         ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->select('tipo_validaciones.nombre', 'info_validaciones.id')
         ->where('validaciones.persona_id',  $finduser->id)
         ->get();
-
-        // \Log::info($id_persona);
-
-        // $info_validacion= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
-        //     ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        //     ->select('tipo_validaciones.nombre', 'info_validaciones.id')
-        //     ->where('validaciones.persona_id', $id_persona)
-        //     ->get();
-
-        // \Log::info($info_validacion);
 
         $correo_personal = auth()->user()->email;
 
@@ -92,37 +73,6 @@ class TrabajadorController extends Controller
             ->where('temp_info_numeros.persona_id', $finduser->id)
             ->orderBy('temp_info_numeros.id', 'ASC')
             ->get();
-        
-        // $temp_personas =  new TempPersona();
-        // $temp_personas->info_validacion_id = $id_persona[0]->id;
-        // $temp_personas->observaciones = "undefined";
-        // $temp_personas->estado = "ND";
-        // $temp_personas->nombres = $finduser->nombres;
-        // $temp_personas->apellido_paterno = $finduser->apellido_paterno;
-        // $temp_personas->apellido_materno = $finduser->apellido_materno;
-        // $temp_personas->nacionalidad = $finduser->nacionalidad;
-        // $temp_personas->fecha_nacimiento = $finduser->fecha_nacimiento;
-        // $temp_personas->correo_institucional = $finduser->correo_institucional;
-        // $temp_personas->correo_principal = $finduser->correo_principal;
-        // $temp_personas->grupo_sanguineo = trim($finduser->grupo_sanguineo);
-        // $temp_personas->path = $finduser->path;
-        // $temp_personas->sexo = $finduser->sexo;
-        // $temp_personas->estado_civil = $finduser->estado_civil;
-        // $temp_personas->save();
-
-        // \Log::info($temp_personas);
-
-        // $temp_persona = new TempPersona();
-        // $temp_persona->id_validacion = $info_validacion[2]->id;
-        // $temp_persona->nombres = $personal->nombres;
-        // $temp_persona->apellido_materno = $personal->apellido_materno;
-        // $temp_persona->apellido_paterno =$personal->apellido_paterno;
-        // $temp_persona->sexo = $personal->sexo;
-
-
-
-        // \Log::info(auth()->user()->email);
-
         $info_documentos = TempDocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'temp_documento_identidades.tipo_documento_id')
             ->select('temp_documento_identidades.*', 'td.descripcion')
             ->where('temp_documento_identidades.persona_id', $finduser->id)
@@ -204,4 +154,19 @@ class TrabajadorController extends Controller
 
         return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos'));
     }
+
+    public function create()
+    {
+        $personal = null;
+        $info_documentos = [];
+        $ubicaciones = [];
+        $info_idiomas = [];
+        $info_estudios = [];
+        $info_familiares = [];
+        $info_discapacidades = [];
+        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades'));
+    }
+
+    
+    
 }
