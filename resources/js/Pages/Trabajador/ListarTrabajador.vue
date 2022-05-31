@@ -22,6 +22,7 @@
                         <tabs-datos-personales
                           :personal="personal"
                           :info_numeros="info_numeros"
+                          :rol="rol"
                           @persona_id="persona_id=$event"
                           @sgte="sgte=$event"
                         >
@@ -180,7 +181,7 @@ import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 
 export default {
   name: "trabajador.datos-personales.index",
-  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros", "info_datos_medicos"],
+  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros", "info_datos_medicos","rol"],
   components:{
     AdminLayout,
     TabsFamilia,
@@ -222,6 +223,7 @@ export default {
   },
   created(){
     console.log("info_numeros", this.info_numeros);
+    console.log("mi rol", this.rol);
     // console.log("La persona es " + this.personal.nombres);
 
     if(this.info_documentos.length){

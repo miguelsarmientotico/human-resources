@@ -133,6 +133,11 @@ Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
 Route::name('trabajador.')->prefix('trabajador')->group(function () {
   Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.index');
+  Route::resource('personales', TrabajadorController::class)->parameters(['personales' => 'personal']);
+
+   // ACTUALIZAR TELEFONO -> PERSONA  
+   Route::post('/actualizar-numero', [TrabajadorController::class, 'actualizarNumero'])->name('actualizar_numero');
+
 });
 
 // Route::middleware(['auth:sanctum', 'verified'])->group(function () {

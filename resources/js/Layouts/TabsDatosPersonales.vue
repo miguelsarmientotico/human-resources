@@ -422,6 +422,7 @@ export default {
   props: {
     personal: Object,
     info_numeros: Array,
+    rol: Number,
   },
   data() {
     return {
@@ -483,6 +484,7 @@ export default {
   },
   created() {
     console.log("info_numeros", this.info_numeros);
+    console.log("mi rol2" , this.rol);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
       this.flag_buscar_dni = true;
@@ -733,7 +735,8 @@ export default {
     },
     actualizar() {
       let id_persona =  this.persona_id == null ? this.personal.id : this.persona_id;
-      axios
+      if(this.rol!=5){
+         axios
         .put(route("escalafon.personales.update", id_persona), this.legajoForm)
         .then(response => {
           this.accion = "Mostrar";
@@ -743,12 +746,25 @@ export default {
         .catch((error) => {
           console.log("Error: " + error);
         });
+      }else{
+           axios
+        .put(route("trabajador.personales.update", id_persona), this.legajoForm)
+        .then(response => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+          this.actualizar_numero();
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
+      }
+     
     },
     actualizar_numero(){
       let formData = new FormData();
       const json = JSON.stringify(this.numeroForm);
       formData.append("numeroForm", json);
-
+      if(this.rol!=5){
       axios
         .post(route("escalafon.actualizar_numero"), formData)
         .then((response) => {
@@ -760,6 +776,21 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
+      }else{
+         axios
+        .post(route("trabajador.actualizar_numero"), formData)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+          // location.reload();
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+      }
+
+
     },
     limpiar() {
       this.legajoForm.nombres = null;

@@ -27,6 +27,7 @@ use App\Models\InfoValidacion;
 use App\Http\Controllers\LoginWithGoogleController;
 use App\Models\TempPersona;
 use App\Models\TempInfoFamiliar;
+use App\Models\ModelRoles;
 use App\Models\TipoValidacion;
 use App\Models\User;
 use Inertia\Inertia;
@@ -40,7 +41,12 @@ class TrabajadorController extends Controller
     }
     public function show(){
 
+        
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $finduser2 = user::where('email',auth()->user()->email)->first();
+        $user_rol= ModelRoles::where('model_id',$finduser2->id)->first();
+        // \Log::info( "mi rol" .$user_rol);
+        $rol =$user_rol->role_id;
         $id_persona= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
         ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->select('tipo_validaciones.nombre', 'info_validaciones.id')
@@ -146,9 +152,13 @@ class TrabajadorController extends Controller
             }
         }
 
-        $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td ', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
-            ->select('temp_info_discapacidades.*', 'td.descripcion')
-            ->where('temp_info_discapacidades.persona_id', $finduser->id)
+        // $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td ', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
+        //     ->select('temp_info_discapacidades.*', 'td.descripcion')
+        //     ->where('temp_info_discapacidades.persona_id', $finduser->id)
+        //     ->orderBy('temp_info_discapacidades.id', 'ASC')
+        //     ->get();
+
+            $info_discapacidades = TempInfoDiscapacidad::select('temp_info_discapacidades.*')->where('temp_info_discapacidades.persona_id', $finduser->id)
             ->orderBy('temp_info_discapacidades.id', 'ASC')
             ->get();
             
@@ -162,7 +172,7 @@ class TrabajadorController extends Controller
         $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
         $info_discapacidades = ($info_discapacidades->count()!=0) ? $info_discapacidades : [];
 
-        return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos'));
+        return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol'));
     }
 
     public function store(Request $request)
@@ -277,6 +287,8 @@ class TrabajadorController extends Controller
     }
 
     public function actualizarNumero(Request $request){
+
+        // \Log::info($request);
         $this->validate($request, [
             'numeroForm' => 'required',
         ]);
@@ -287,16 +299,20 @@ class TrabajadorController extends Controller
         $automatizacion = new AutomatizacionController;
         $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
-
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
 
         try{
             \DB::beginTransaction();
             // dd($form);
+            \Log::info($form);
             foreach($form as $data){ 
+                
                 if($data->id != null){
-                    $registro_numero = TempInfoNumero::find($data->id);           
+                    $registro_numero = TempInfoNumero::find($data->id);
+                    
+                    // \Log::info($registro_numero);           
                     // $registro_numero = new InfoNumeros;
-                    $registro_numero->persona_id = $data->persona_id;
+                    // $registro_numero->persona_id = $person->id;
                     $registro_numero->numero = $data->numero;
                     $registro_numero->descripcion = $data->descripcion;
                     $registro_numero->estado_numero = $data->estado;
@@ -304,15 +320,16 @@ class TrabajadorController extends Controller
                 }
                 if($data->id == null){
                     // dd($data);
+                 
+                    $registro_numero = new TempInfoNumero;
                     $registro_numero->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
                     $registro_numero->observaciones = "undefined";
                     $registro_numero->estado = "ND";
-
-                    $registro_numero = new TempInfoNumero;
                     $registro_numero->persona_id = $person->id;
                     $registro_numero->numero = $data->numero;
                     $registro_numero->descripcion = $data->descripcion;
                     $registro_numero->estado_numero = $data->estado;
+                    $registro_numero->temp_persona_id = $temp_person->id;
                     $registro_numero->save();
                 }
                 // dd($request->id);
