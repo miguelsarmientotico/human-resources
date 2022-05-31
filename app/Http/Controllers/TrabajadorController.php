@@ -26,6 +26,7 @@ use App\Models\InfoDiscapacidad;
 use App\Models\InfoValidacion;
 use App\Http\Controllers\LoginWithGoogleController;
 use App\Models\TempPersona;
+use App\Models\TempInfoFamiliar;
 use Inertia\Inertia;
 
 class TrabajadorController extends Controller 
@@ -170,28 +171,28 @@ class TrabajadorController extends Controller
             ->orderBy('temp_info_medicos.id', 'ASC')
             ->get();
 
-        $info_familiares = "";
-        // $info_familiares = TempFamiliar::join('personas as p', 'p.id', 'temp_familiares.familiar_persona_id')
-        //     ->select('temp_familiares.*', 'p.*')
-        //     ->where('temp_familiares.titular_persona_id', $finduser->id)
-        //     ->orderBy('temp_familiares.id', 'ASC')
-        //     ->get();
+        // $info_familiares = "";
+        $info_familiares = TempInfoFamiliar::join('personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
+            ->select('temp_info_familiares.*', 'p.*')
+            ->where('temp_info_familiares.titular_persona_id', $finduser->id)
+            ->orderBy('temp_info_familiares.id', 'ASC')
+            ->get();
 
-        // $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
+        $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
     
-        // foreach( $direccion_familiares as $i => $df ) {
-        //     $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
-        //     $info_familiares[$i]->direccion = $df->direccion;
-        //     $info_familiares[$i]->referencia =$df->referencia;
-        //     if($df->ubigeo_info->parent_id != null){
-        //         $info_familiares[$i]->distrito = $df->ubigeo_info->id;
-        //         $info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
-        //         $info_familiares[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
-        //         $info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
-        //     } else {
-        //         $info_familiares[$i]->pais = $df->ubigeo_info->description;
-        //     }
-        // }
+        foreach( $direccion_familiares as $i => $df ) {
+            $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
+            $info_familiares[$i]->direccion = $df->direccion;
+            $info_familiares[$i]->referencia =$df->referencia;
+            if($df->ubigeo_info->parent_id != null){
+                $info_familiares[$i]->distrito = $df->ubigeo_info->id;
+                $info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
+                $info_familiares[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+                $info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+            } else {
+                $info_familiares[$i]->pais = $df->ubigeo_info->description;
+            }
+        }
 
         $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
             ->select('temp_info_discapacidades.*', 'td.descripcion')
