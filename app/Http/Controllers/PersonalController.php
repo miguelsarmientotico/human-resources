@@ -138,6 +138,13 @@ class PersonalController extends Controller
             ->orderBy('info_discapacidades.id', 'ASC')
             ->get();
 
+        $personal1 = ($personal==null?null:$personal);
+        $personal1 = ($personal==null?null:$personal);
+        $personal1 = ($personal==null?null:$personal);
+        $personal1 = ($personal==null?null:$personal);
+        $personal1 = ($personal==null?null:$personal);
+        $personal1 = ($personal==null?null:$personal);
+
         return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos'));
     }
 
