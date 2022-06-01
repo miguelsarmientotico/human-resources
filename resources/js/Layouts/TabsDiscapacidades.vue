@@ -112,6 +112,7 @@ export default {
   props: {
      persona_id: Number,
      info_discapacidad: Object,
+     rol: Number,
   },
   data() {
     return {
@@ -207,7 +208,8 @@ export default {
       const json = JSON.stringify(this.discapacidadForm);
       formData.append("discapacidadForm", json);
 
-      axios
+      if(this.rol != 5){
+        axios
         .post(route("escalafon.actualizar_discapacidad", id_discapacidad), formData, config)
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
@@ -218,6 +220,21 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
+      }else{
+        axios
+        .post(route("trabajador.actualizar_discapacidad", id_discapacidad), formData, config)
+        .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+      }
+
+
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;

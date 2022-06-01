@@ -6,6 +6,7 @@
           <tabs-discapacidades 
             :info_discapacidad="info_discapacidad_1"
             :persona_id="persona_id"
+            :rol="rol"
             @child-tabIndex="changeTabIndex">
           </tabs-discapacidades>
         </b-tab>
@@ -24,6 +25,7 @@
           <tabs-discapacidades 
             :info_discapacidad="info_discapacidad_data[i]"
             :persona_id="persona_id"
+            :rol="rol"
             @child-tabIndex="changeTabIndex"
           ></tabs-discapacidades>
         </b-tab>
@@ -47,6 +49,7 @@ export default {
   props: {
      persona_id: Number,
      info_discapacidades: Array,
+     rol: Number,
   },
   components: {
     TabsDiscapacidades,
@@ -61,6 +64,7 @@ export default {
     };
   },
   created() {
+    console.log("info_discapacidades", this.info_discapacidades);
     for (let i = 1; i < this.info_discapacidades.length; i++){
       this.tabs.push(this.tabCounter++);
       this.titles[i] = this.info_discapacidades[i].descripcion;

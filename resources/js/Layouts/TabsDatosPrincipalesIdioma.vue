@@ -7,6 +7,7 @@
             :info_idioma="info_idioma_principal"
             :persona_id="persona_id"
             :principal="true" 
+            :rol="rol"
             @child-tabIndex="changeTabIndex">
           </tabs-idiomas>
         </b-tab>
@@ -25,6 +26,7 @@
             :info_idioma="info_idioma_secundarios[i]"
             :persona_id="persona_id"
             :principal="false" 
+            :rol="rol"
             @child-tabIndex="changeTabIndex"
           ></tabs-idiomas>
         </b-tab>
@@ -52,6 +54,7 @@ export default {
      persona_id: Number,
      info_idioma_principal: Object,
      info_idioma_secundarios: Array,
+     rol: Number,
   },
   data() {
     return {
