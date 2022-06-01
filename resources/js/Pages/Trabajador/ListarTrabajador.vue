@@ -123,6 +123,7 @@
                         <tabs-familiares
                           :info_conyugue="info_conyugue"
                           :info_hijos="info_hijos"
+                          :rol="rol"
                           :persona_id="persona_id"
                           :key="familia_key"
                         >

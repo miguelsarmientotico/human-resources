@@ -196,10 +196,6 @@ export default {
           name: "configuración",
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
           children: [
-            //{
-            //name: "Roles de Usuario",
-            //path: route("escalafon.rol_usuarios.index"),
-            //},
             {
               name: "Tipo de Grados",
               path: route("escalafon.grados.index"),
@@ -284,55 +280,6 @@ export default {
           icon: "uil-cog",
 
         },
-        /*{
-          name: "infomacion complementaria",
-          show: this.$permissions.can([{ name: 'Listar InformacionComplementaria' }]),
-          children: [
-            //{
-            //name: "Documentos Legajos",
-            //path: route("escalafon.documento_legajos.index"),
-            //},
-            //{
-            //name: "Cargos Laborales",
-            //path: route("escalafon.cargo_laborales.index"),
-            //},
-              //{
-              //name: "Rol Informacion Documento Legajos",
-              //path: route("escalafon.rol_informacion_documento_legajos.index"),
-              //},
-              //{
-              //name: "Documentos de Identidad",
-              //path: route("escalafon.documento_identidades.index"),
-              //},
-              //{
-              //name: "Info de Idiomas",
-              //path: route("escalafon.info_idiomas.index"),
-              //},
-              //{
-              //name: "Estudios",
-              //path: route("escalafon.estudios.index"),
-              //},
-            {
-              name: "Instituciones",
-              path: route("escalafon.instituciones.index"),
-            },
-          ],
-          icon: "uil-home-alt",
-
-        },*/
-       /* {
-          name: "operador",
-          show: this.$permissions.can([{ name: 'Listar Reportes' }]),
-          children: [
-            {
-              name: "Reporte",
-               //path: route("escalafon.reportes"),
-              path: "#",
-            },
-          ],
-          icon: "uil-phone-alt",
-
-        },*/
         {
           name: "Reportes",
           show: this.$permissions.can([{ name: 'Listar Reportes' }]),

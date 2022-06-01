@@ -180,7 +180,8 @@ export default {
       const json = JSON.stringify(this.discapacidadForm);
       formData.append("discapacidadForm", json);
 
-      axios
+      if(this.rol != 5){
+        axios
         .post("escalafon/registrar-discapacidad", formData, config)
         .then((response) => {
           if(response.data.status){
@@ -194,6 +195,22 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
+      }else{
+        axios
+        .post("trabajador/registrar-discapacidad", formData, config)
+        .then((response) => {
+          if(response.data.status){
+            this.discapacidad_id = response.data.discapacidad_id;
+            if(this.files.file_doc != null) this.has_file = true;
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+      }
     },
     actualizar() {
       let id_discapacidad =  this.discapacidad_id == null ? this.info_discapacidad.id : this.discapacidad_id;
