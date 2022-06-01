@@ -942,6 +942,80 @@ class TrabajadorController extends Controller
         }
     }
 
+    public function registrarVacunas(Request $request)
+    {
+        $this->validate($request, [
+            'vacunaForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['vacunaForm']);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+        
+        try{
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasFile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form[0]->tipo_documento_legajo_id);
+                $vacuna = TipoVacuna::find($form[0]->tipo_vacuna_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $vacuna->descripcion, $form[0]->persona_id);
+                $persona = Persona::find($form[0]->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            foreach($form as $data){
+                $infoVacuna = new TempInfoVacuna();
+
+                $infoVacuna->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+                $infoVacuna->observaciones="undefined";
+                $infoVacuna->estado = "ND";
+
+                $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
+                $infoVacuna->persona_id = $person->id;
+                $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
+                $infoVacuna->numero_dosis = $data->numero_dosis;
+                $infoVacuna->fabricante_lote = $data->fabricante_lote;
+                $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+                $infoVacuna->temp_persona_id = $temp_person->id;
+                $infoVacuna->save();
+            }
+            \DB::commit();
+            $msg = "Registro de vacunación exitosa!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarVacuna, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar la vacuna.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
 
     public function actualizarVacuna(Request $request){
         $this->validate($request, [

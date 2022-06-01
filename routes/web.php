@@ -177,7 +177,9 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
    Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
     // ACTUALIZANDO VACUNAS
    Route::post('/actualizar-vacuna', [TrabajadorController::class, 'actualizarVacuna'])->name('actualizar_vacuna');
-
+    // AGREGANDO VACUNAS
+    Route::post('/registrar-vacunas', [TrabajadorController::class, 'registrarVacunas'])->name('registrar_vacunas');
+    
 });
 
 // Route::middleware(['auth:sanctum', 'verified'])->group(function () {
