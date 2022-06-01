@@ -43,91 +43,52 @@
 <script>
 const variablestatica ="hola";
 export default {
+  props: ["info_validaciones"],
   data() {
     return {
       app_url: this.$root.app_url,
       show_menus: [false, false, false, false, false],
       show_sidebar: true,
       variablestatica:variablestatica,
+      validaciones: this.info_validaciones
     };
   },
   computed: {
-    
     path() {
       console.log("Anterior" ,this.variablestatica);
       return window.location.pathname.split("/")[4];
     },
     menu() {
-      let menu = [
-        {
-          name: "Datos Personales",
+
+      let menu = [];
+      console.log("info validaciones",this.info_validaciones)
+      this.info_validaciones.map((element)=>{
+        menu.push({
+          name: element.tipo_validacion.nombre,
           icon: "exclamation-circle-fill",
           variant: "danger",
           children: null,
-          path: route("escalafon.especific",2),
+          path: route(element.tipo_validacion.url,element.id),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-        {
-          name: "Documentos Identidad",
-          icon: "exclamation-circle-fill",
-          variant: "danger",
-          children: null,
-          path: route("escalafon.especific",3),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-        {
-          name: "Datos Ubicacion",
-          icon: "exclamation-circle-fill",
-          variant: "danger",
-          children: null,
-          path: route("escalafon.especific",4),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-        {
-          name: "Idiomas/Discapacidad",
-          icon: "exclamation-circle-fill",
-          variant: "danger",
-          children: null,
-          path: route("escalafon.especific",5),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-        {
-          name: "Estudios Realizados",
-          icon: "exclamation-circle-fill",
-          variant: "danger",
-          children: null,
-          path: route("escalafon.especific",6),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-        {
-          name: "Datos Familiares",
-          icon: "exclamation-circle-fill",
-          variant: "danger",
-          children: null,
-          path: route("escalafon.especific",7),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-        {
-          name: "Datos Vacunaciones",
-          icon: "exclamation-circle-fill",
-          variant: "danger",
-          children: null,
-          path: route("escalafon.especific",8),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-        {
-          name: "Datos Medicos",
-          icon: "exclamation-circle-fill",
-          variant: "danger",
-          children: null,
-          path: route("escalafon.especific",9),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
-        },
-      ];
+        });
+      });
+      console.log("menu",menu);
       return menu;
     },
   },
   created() {
+
+    console.log("sidebarValidacion",this.info_validaciones);
+    //this.info_validaciones.map((element)=>{
+    //this.menu.push({
+    //name: element.nombre,
+    //icon: "exclamation-circle-fill",
+    //variant: "danger",
+    //children: null,
+    //path: route(element.url,2),
+    //show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
+    //});
+    //});
     let mantenimiento_tabs = [
       "usuarios",
       "roles",

@@ -34,7 +34,6 @@ class ValidacioneController extends Controller
   }  
 
   public function show(Validacione $validacione){
-    //dd($validacione);
     $validaciones = Validacione::select('*')->get();
     return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione','validaciones'));
   }
@@ -129,6 +128,29 @@ class ValidacioneController extends Controller
     }
 
     //return redirect()->route('escalafon.validaciones.index')->with($result);
+  }
+
+  public function InfoValidacionesView(Validacione $validacione)
+  {
+    $input = $request->validate([
+    ]);
+    $validacione = new Validacione;
+    //$validacione->persona_id = $request->pesona_id;
+    
+    $validacione->persona_id = $persona->id;
+    $validacione->estado_validacion_id = 1;
+
+    if ($validacione->save()) {
+      $result = ['successMessage' => 'Validacione creada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear el Validacione'];
+    }
+
+    //return redirect()->route('escalafon.validaciones.index')->with($result);
+  }
+
+  public function getDirection(){
+
   }
 
 }

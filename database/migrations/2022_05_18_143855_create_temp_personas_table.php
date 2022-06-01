@@ -18,7 +18,6 @@ class CreateTempPersonasTable extends Migration
       $table->unsignedTinyInteger('info_validacion_id')->comment('Identificador de la Info Validacion');
       $table->string('observaciones', 50)->comment("Nacionalidad de la persona");
       $table->string('estado', 2)->comment("Nacionalidad de la persona");
-
       $table->string('nombres', 50)->comment("Nombre de la persona");
       $table->string('apellido_paterno', 50)->comment("Apellido paterno de la persona");
       $table->string('apellido_materno', 50)->comment("Apellido materno de la persona");
@@ -32,7 +31,6 @@ class CreateTempPersonasTable extends Migration
       $table->string('path', 255)->nullable()->comment('ruta de almacenamiento de archivos');
       $table->timestamps();
       $table->softDeletes();
-
       $table->foreign('info_validacion_id')->references('id')->on('info_validaciones')->onUpdate('cascade');
     });
   }

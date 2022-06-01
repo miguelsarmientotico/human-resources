@@ -69,14 +69,11 @@ class TipoValidacioneController extends Controller
   {
     $input = $request->validate([
       'nombre' => 'required',
-      'acronimo' => 'required',
-      'short' => 'required',
+      'url' => 'required',
     ]);
 
     $tipo_validacione->nombre = $request->nombre;
-    $tipo_validacione->parent_id = $request->parent_id;
-    $tipo_validacione->acronimo = $request->acronimo;
-    $tipo_validacione->short = $request->short;
+    $tipo_validacione->url = $request->url;
 
     if ($tipo_validacione->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
