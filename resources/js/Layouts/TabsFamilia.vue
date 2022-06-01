@@ -423,6 +423,7 @@ export default {
   props: {
     persona_id: Number,
     tipo_familiar: Number,
+    rol: Number,
     info_familiar: Object,
   },
   data() {
@@ -759,7 +760,8 @@ export default {
         form_familiar: this.familiarForm,
         tipo_familiar: this.tipo_familiar,
       };
-      axios
+      if(this.rol!=5){
+        axios
         .post("escalafon/registrar-familiar", formulario)
         .then(response => {
           if(response.data.status){
@@ -771,6 +773,20 @@ export default {
         .catch((error) => {
           console.log("Error: " + error);
         });
+      }else{
+       axios
+        .post("trabajador/registrar-familiar", formulario)
+        .then(response => {
+          if(response.data.status){
+            this.familia_id = response.data.familia_id;
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
+      }
     },
     actualizar() {
       let id_familia =  this.familia_id == null ? this.info_familiar.id : this.familia_id;
@@ -779,7 +795,8 @@ export default {
         form_familiar: this.familiarForm,
         tipo_familiar: this.tipo_familiar,
       };
-      axios
+      if(this.rol!=5){
+       axios
         .post(route("escalafon.actualizar_familiar", id_familia), formulario)
         .then(response => {
           this.accion = "Mostrar";
@@ -788,6 +805,17 @@ export default {
         .catch((error) => {
           console.log("Error: " + error);
         });
+      } else {
+       axios
+        .post(route("trabajador.actualizar_familiar", id_familia), formulario)
+        .then(response => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
+      }
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
