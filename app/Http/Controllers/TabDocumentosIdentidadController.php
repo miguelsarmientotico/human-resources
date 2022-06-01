@@ -21,6 +21,7 @@ class TabDocumentosIdentidadController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
+
     return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('info_validaciones'));
   }
 
