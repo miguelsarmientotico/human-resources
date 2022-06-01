@@ -862,12 +862,42 @@ class TrabajadorController extends Controller
                 }
             }
 
+            foreach($form as $data){
+                if($data->id != null){
+                    $infoVacuna = TempInfoVacuna::find($data->id);
+                    $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
+                    // $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
+                    $infoVacuna->numero_dosis = $data->numero_dosis;
+                    $infoVacuna->fabricante_lote = $data->fabricante_lote;
+                    $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                    $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+                    $infoVacuna->update();
+                }
+                if($data->id == null){
+                    $infoVacuna = new TempInfoVacuna;
+                    $infoVacuna->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
+                    $infoVacuna->observaciones = "undefined";
+                    $infoVacuna->estado = "ND";
+
+                    $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
+                    $infoVacuna->persona_id = $person->id;
+                    $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
+                    $infoVacuna->numero_dosis = $data->numero_dosis;
+                    $infoVacuna->fabricante_lote = $data->fabricante_lote;
+                    $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                    $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+                    $infoVacuna->temp_persona_id = $temp_person->id;
+                    $infoVacuna->save();
+                }
+            }
+
             \DB::commit();
-            $msg = "Vacuna actualizada exitosamente!";
+            $msg = "TempVacuna actualizada exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
-            \Log::warning('actualizarVacunas, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            \Log::warning('actualizarTempVacunas, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo actualizar la vacuna.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
