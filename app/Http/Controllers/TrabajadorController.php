@@ -138,7 +138,7 @@ class TrabajadorController extends Controller
             ->get();
 
         // $info_familiares = "";
-        $info_familiares = TempInfoFamiliar::join('personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
+        $info_familiares = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
             ->select('temp_info_familiares.*', 'p.*')
             ->where('temp_info_familiares.titular_persona_id', $finduser->id)
             ->orderBy('temp_info_familiares.id', 'ASC')
@@ -1263,6 +1263,60 @@ class TrabajadorController extends Controller
             \DB::rollBack();
             \Log::warning('actualizarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo actualizar el Estudio.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function actualizarFamiliar(Request $request, TempPersona $familiar){
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'max:250',
+            "form_nacimiento.referencia" => 'required|max:250',
+        ]);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            // dd($request->toArray());
+
+            $familiar->nombres = $request->form_familiar["nombres"];
+            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
+            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
+            $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
+            $familiar->sexo = $request->form_familiar["sexo"];
+            $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
+            $familiar->correo_principal = $request->form_familiar["correo_principal"];
+            // $familiar->telefono = $request->form_familiar["telefono"];
+            // $familiar->celular = $request->form_familiar["celular"];
+            $familiar->estado_civil = $request->form_familiar["estado_civil"];
+            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->update();
+            
+            // dd($familiar->toArray());
+
+            $info_direccion_nacimiento = TempInfoDireccion::where('persona_id', $familiar->id)->first();
+            
+            // dd($info_direccion_nacimiento);
+
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $familiar->id;
+            $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
+            $info_direccion_nacimiento->update();
+
+            \DB::commit();
+            $msg = "Familiar actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el familiar.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }

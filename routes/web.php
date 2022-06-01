@@ -160,6 +160,8 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
     Route::get('consulta-ubicaciones/{persona}', [TrabajadorController::class, 'getUbicacionesDetalle'])->name('consulta-ubicaciones');
     // AGREGANDO IDIOMAS CON ARCHIVOS
     Route::post('/registrar-idioma', [TrabajadorController::class, 'registrarIdioma'])->name('registrar_idioma');
+    // AGREGANDO VACUNAS
+    Route::post('/registrar-vacunas', [TrabajadorController::class, 'registrarVacunas'])->name('registrar_vacunas');
     // AGREGANDO DISCAPACIDADES CON ARCHIVOS
     Route::post('/registrar-discapacidad', [TrabajadorController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
     // CONSULTA ESTUDIOS PERSONA
@@ -177,10 +179,10 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
    Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
     // ACTUALIZANDO VACUNAS
    Route::post('/actualizar-vacuna', [TrabajadorController::class, 'actualizarVacuna'])->name('actualizar_vacuna');
-    // AGREGANDO VACUNAS
-    Route::post('/registrar-vacunas', [TrabajadorController::class, 'registrarVacunas'])->name('registrar_vacunas');
-    
-});
+   // ACTUALIZANDO FAMILIAR
+   Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
+
+  });
 
 // Route::middleware(['auth:sanctum', 'verified'])->group(function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
