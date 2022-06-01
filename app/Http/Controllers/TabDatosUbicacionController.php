@@ -4,28 +4,35 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Validacione;
+use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
 class TabDatosUbicacionController extends Controller
 {
-  public function createTabDatosUbicacion
+  public function createTab
 (){
     return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione','validaciones'));
   }
 
-  public function showTabDatosUbicacion
-(){
-    return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione','validaciones'));
+  public function showTab(InfoValidacion $info_validacion){
+
+    $info_validaciones= InfoValidacion::select('*')
+      ->where('validacion_id', $info_validacion->validacion_id)
+      ->with('tipo_validacion')
+      ->orderBy('id', 'ASC')
+      ->get();
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosUbicacion/index', compact('info_validaciones'));
   }
 
-  public function updateTabDatosUbicacion
-(){
+  public function update(){
   }
 
-  public function deleteTabDatosUbicacion
-(){
+  public function store(){
+  }
+
+  public function deleteTab(){
   }
 
 }

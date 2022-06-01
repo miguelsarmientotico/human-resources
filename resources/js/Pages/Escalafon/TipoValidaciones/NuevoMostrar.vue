@@ -110,9 +110,8 @@ export default {
       this.$inertia.post(route("escalafon.tipo_validaciones.store"), this.institucionForm);
     },
     actualizar() {
-      // debugger;
       console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.tipo_validaciones.update", [this.tipo_validaciones.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.tipo_validaciones.update", [this.tipo_validacione.id]), this.institucionForm);
     },
     cancelar() {
       this.$inertia.get(route("escalafon.tipo_validaciones.index"));

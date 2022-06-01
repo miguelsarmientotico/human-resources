@@ -102,7 +102,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.temp_dato_personales.create', row.item.id)"
+              :href="route('escalafon.tabs_validaciones.show_tabs', row.item.id)"
             >
               Atender
             </inertia-link>

@@ -77,6 +77,18 @@ use App\Http\Controllers\TempDocumentoIdentidadeController;
 use App\Http\Controllers\TempInfoIdiomaController;
 
 /*
+ * Tab de Validaciones Controllers
+ */
+use App\Http\Controllers\TabsController;
+use App\Http\Controllers\TabDatosFamiliaresController;
+use App\Http\Controllers\TabDatosPersonalesController;
+use App\Http\Controllers\TabDatosUbicacionController;
+use App\Http\Controllers\TabDatosVacunacionesController;
+use App\Http\Controllers\TabDocumentosIdentidadController;
+use App\Http\Controllers\TabEstudiosRealizadosController;
+use App\Http\Controllers\TabIdiomasDiscapacidadesController;
+
+/*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
@@ -419,6 +431,19 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
 
   Route::post('/temp_info_idiomas/{temp_info_idiomas}/restaurar', [TempInfoIdiomaController::class, 'restore'])->name('temp_info_idiomas.restore');
   Route::resource('temp_info_idiomas', TempInfoIdiomaController::class);
+
+  /*
+   * Tabs de Validaciones
+   */
+  Route::get('/tabs_validaciones/{validacion}', [TabsController::class, 'show_tabs'])->name('tabs_validaciones.show_tabs');
+  Route::get('/tab_datos_ubicaciones/{info_validacion}', [TabDatosUbicacionController::class, 'showTab'])->name('tab_datos_ubicacione.show_tab');
+  Route::get('/tab_datos_familiares/{info_validacion}', [TabDatosFamiliaresController::class, 'showTab'])->name('tab_datos_familiares.show_tab');
+  Route::get('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'showTab'])->name('tab_datos_personales.show_tab');
+  Route::get('/tab_datos_vacunaciones/{info_validacion}', [TabDatosVacunacionesController::class, 'showTab'])->name('tab_datos_vacunaciones.show_tab');
+  Route::get('/tab_estudios_realizados/{info_validacion}', [TabEstudiosRealizadosController::class, 'showTab'])->name('tab_estudios_realizados.show_tab');
+  Route::get('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'showTab'])->name('tab_documentos_identidades.show_tab');
+  Route::get('/tab_idiomas_discapacidades/{info_validacion}', [TabIdiomasDiscapacidadesController::class, 'showTab'])->name('tab_idiomas_discapacidades.show_tab');
+
 
 
   //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){

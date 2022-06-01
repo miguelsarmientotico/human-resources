@@ -4,24 +4,37 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Validacione;
+use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
 class TabDatosFamiliaresController extends Controller
 {
-  public function createTabDatosFamiliares(){
+  public function createTab
+(){
     return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione','validaciones'));
   }
 
-  public function showTabDatosFamiliares(){
-    return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione','validaciones'));
+  public function showTab(InfoValidacion $info_validacion){
+
+    $info_validaciones= InfoValidacion::select('*')
+      ->where('validacion_id', $info_validacion->validacion_id)
+      ->with('tipo_validacion')
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    //temp datos familiares -> info validacion
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('info_validaciones'));
   }
 
-  public function updateTabDatosFamiliares(){
+  public function update(){
   }
 
-  public function deleteTabDatosFamiliares(){
+  public function store(){
+  }
+
+  public function deleteTab(){
   }
 
 }
