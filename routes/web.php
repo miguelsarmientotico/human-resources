@@ -103,6 +103,10 @@ Route::get('/', function () {
   return redirect('/acceso-admin');
 });
 
+Route::get('/login', function () {
+  return redirect('/acceso-admin');
+});
+
 Route::get('/acceso-admin', function () {
   return Inertia::render('Auth/LoginAdmin');
 })->name('admin.login');
@@ -121,9 +125,7 @@ Route::name('admin.')->prefix('admin')->group(function () {
 
 
 });
-// Route::middleware(['auth:sanctum', 'verified'])->get('admin/dashboard', function () {
-//   return Inertia::render('Auth/LoginAdmin');
-// })->name('login');
+
 Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
   return Inertia::render('Dashboard');
 })->name('dashboard');

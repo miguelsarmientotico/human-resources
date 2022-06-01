@@ -23,8 +23,7 @@ class LogoutResponse implements LogoutResponseContract
         }
 
         if($contains){
-            return redirect()->route('login');
-            // return redirect('/Auth/LoginAdmin');
+            return redirect()->route('admin.login');
         } else {
             return redirect('/');
         }

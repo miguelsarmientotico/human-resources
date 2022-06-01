@@ -251,13 +251,13 @@ class TrabajadorController extends Controller
                 }
             }
             \DB::commit();
-            $msg = "TempPersonal registrado exitosamente!";
+            $msg = "Datos personales registrados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
 
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('TempPersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
-            $msg = "No se pudo registrar el Personal.";
+            $msg = "No se pudo registrar los Datos Personales.";
             return response()->json(['status' => false, 'mensaje' => $msg, 'persona_id' => null]);
         }
     }
@@ -290,12 +290,12 @@ class TrabajadorController extends Controller
             $personal->update();
 
             \DB::commit();
-            $msg = "TempPersonal actualizado exitosamente!";
+            $msg = "Datos Personales actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('TempPersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
-            $msg = "No se pudo actualizar el Personal.";
+            $msg = "No se pudo actualizar los Datos Personales";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
@@ -513,7 +513,7 @@ class TrabajadorController extends Controller
             $documento_identidad->update();
 
             \DB::commit();
-            $msg = "TempDocumento de identidad actualizado exitosamente!";
+            $msg = "Documento de identidad actualizado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
@@ -585,12 +585,12 @@ class TrabajadorController extends Controller
             $info_direccion_dni->save();
 
             \DB::commit();
-            $msg = "Direcciones Temporales registradas exitosamente!";
+            $msg = "Direcciones registradas exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg, 'direcciones_id' => [$info_direccion_nacimiento->id, $info_direccion_actual->id, $info_direccion_dni->id]]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarDirecciones, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $msg = "No se pudo registrar las direcciones Temporales.";
+            $msg = "No se pudo registrar las direcciones.";
             return response()->json(['status' => false, 'mensaje' => $msg, 'direcciones_id' => [null, null, null]]);
         }
     }
@@ -644,12 +644,12 @@ class TrabajadorController extends Controller
             $info_direccion_dni->update();
 
             \DB::commit();
-            $msg = "Direcciones Temporales actualizadas exitosamente!";
+            $msg = "Direcciones actualizadas exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('actualizarDirecciones, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $msg = "No se pudo actualizar las direcciones temporales.";
+            $msg = "No se pudo actualizar las direcciones.";
         }
     }
 
@@ -719,12 +719,12 @@ class TrabajadorController extends Controller
             $registro_idioma->update();
 
             \DB::commit();
-            $msg = "TempIdioma actualizado exitosamente!";
+            $msg = "Idiomas actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('actualizarTempIdioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $msg = "No se pudo actualizar el TempIdioma.";
+            $msg = "No se pudo actualizar el Idioma.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
@@ -790,12 +790,12 @@ class TrabajadorController extends Controller
             $registro_discapacidad->update();
 
             \DB::commit();
-            $msg = "TempDiscapacidad actualizada exitosamente!";
+            $msg = "Discapacidades actualizadas exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('actualizarTempDiscapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $msg = "No se pudo actualizar la TempDiscapacidad.";
+            $msg = "No se pudo actualizar la Discapacidad.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
@@ -893,7 +893,7 @@ class TrabajadorController extends Controller
             }
 
             \DB::commit();
-            $msg = "TempVacuna actualizada exitosamente!";
+            $msg = "Vacunas actualizadas exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
         } catch (\Exception $e) {
             \DB::rollBack();

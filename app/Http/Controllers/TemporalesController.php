@@ -190,7 +190,7 @@ class TemporalesController extends Controller
             if($temp_estudios->save())
               \Log::info("Estudio Creado");
         }
-    }s
+    }
   }
 
   
