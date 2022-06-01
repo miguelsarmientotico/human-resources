@@ -653,6 +653,79 @@ class TrabajadorController extends Controller
         }
     }
 
+    public function registrarIdioma(Request $request)
+    {
+        $this->validate($request, [
+            'idiomaForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['idiomaForm']);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $idioma = Idioma::find($form->idioma_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $registro_idioma = new TempInfoIdioma;
+
+            $registro_idioma->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $registro_idioma->observaciones="undefined";
+            $registro_idioma->estado = "ND";
+
+            $registro_idioma->idioma_id = $form->idioma_id;
+            $registro_idioma->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_idioma->es_principal = $form->es_principal;
+            $registro_idioma->nivel_conversacion = $form->nivel_conversacion;
+            $registro_idioma->nivel_escritura = $form->nivel_escritura;
+            $registro_idioma->persona_id = $person->id;
+            $registro_idioma->temp_persona_id = $temp_person->id;
+            $registro_idioma->save();
+
+            \DB::commit();
+            $msg = "Idioma registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'idioma_id' => $registro_idioma->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarIdioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar el Idioma.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'idioma_id' => null]);
+        }
+    }
+
     public function actualizarIdioma(Request $request, TempInfoIdioma $registro_idioma)
     {
         $this->validate($request, [

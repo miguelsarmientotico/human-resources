@@ -158,6 +158,10 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
    Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
    // CONSULTA UBICACIONES PERSONA
     Route::get('consulta-ubicaciones/{persona}', [TrabajadorController::class, 'getUbicacionesDetalle'])->name('consulta-ubicaciones');
+    // AGREGANDO IDIOMAS CON ARCHIVOS
+    Route::post('/registrar-idioma', [TrabajadorController::class, 'registrarIdioma'])->name('registrar_idioma');
+    // AGREGANDO DISCAPACIDADES CON ARCHIVOS
+    Route::post('/registrar-discapacidad', [TrabajadorController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
     // CONSULTA ESTUDIOS PERSONA
     Route::get('consulta-estudios/{persona}', [PersonalController::class, 'getEstudios'])->name('consulta-estudios');
     // AGREGANDO DIRECCIONES  
