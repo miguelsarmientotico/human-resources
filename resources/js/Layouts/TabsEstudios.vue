@@ -383,9 +383,9 @@ export default {
       const json = JSON.stringify(this.estudioForm);
       formData.append("estudioForm", json);
 
-      if(this.rol!=0){
+      if(this.rol!=5){
          axios
-        .post(route("trabajador.actualizar_estudio", id_estudio), formData, config)
+        .post(route("escalafon.actualizar_estudio", id_estudio), formData, config)
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";

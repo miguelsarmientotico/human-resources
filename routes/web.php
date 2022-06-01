@@ -147,7 +147,6 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
     // CONSULTA ESTUDIOS PERSONA
     Route::get('consulta-estudios/{persona}', [PersonalController::class, 'getEstudios'])->name('consulta-estudios');
     // AGREGANDO DIRECCIONES  
-
    Route::post('/registrar-direcciones', [TrabajadorController::class, 'registrarDirecciones'])->name('registrar_direcciones');
     Route::post('/actualizar-direccion/{persona}', [TrabajadorController::class, 'actualizarDireccion'])->name('actualizar_direccion');
     // AGREGANDO ESTUDIO CON ARCHIVOS

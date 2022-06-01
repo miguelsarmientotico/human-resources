@@ -6,6 +6,7 @@
           <tabs-estudios 
             :info_estudio="info_estudio_1"
             :persona_id="persona_id"
+            :rol="rol"
             @child-tabIndex="changeTabIndex">
           </tabs-estudios>
         </b-tab>
@@ -24,6 +25,7 @@
           <tabs-estudios 
             :info_estudio="info_estudio_data[i]"
             :persona_id="persona_id"
+            :rol="rol"
             @child-tabIndex="changeTabIndex"
           ></tabs-estudios>
         </b-tab>
@@ -50,6 +52,7 @@ export default {
   props: {
     persona_id: Number,
     info_estudios: Array,
+    rol: Number,
   },
   data() {
     return {
