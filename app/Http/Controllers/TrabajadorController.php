@@ -362,6 +362,84 @@ class TrabajadorController extends Controller
         }
     }
 
+    public function registrarDocumento(Request $request)
+    {
+        $this->validate($request, [
+            'documentoForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['documentoForm']);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $tipo_documento = TipoDocumento::find($form->tipo_documento_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $documento_identidad = new TempDocumentoIdentidad;
+
+            $documento_identidad->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
+            $documento_identidad->observaciones = "undefined";
+            $documento_identidad->estado = "ND";
+
+            $documento_identidad->tipo_documento_id = $form->tipo_documento_id;
+            $documento_identidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $documento_identidad->numero_documento = $form->numero_documento;
+            $documento_identidad->persona_id = $person->id;
+            $documento_identidad->fecha_vencimiento = $form->fecha_vencimiento;
+            $documento_identidad->es_principal = $form->es_principal;
+            $documento_identidad->servicio_militar = $form ? $form->servicio_militar : null;
+            $documento_identidad->arma_militar = $form ? $form->arma_militar : null;
+            $documento_identidad->clase_militar = $form ? $form->clase_militar : null;
+            $documento_identidad->grado_militar = $form ? $form->grado_militar : null;
+            $documento_identidad->categoria_licencia = $form ? $form->categoria_licencia : null;
+            $documento_identidad->temp_persona_id = $temp_person->id;
+            $documento_identidad->save();
+
+            \DB::commit();
+            $msg = "Documento de identidad registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'documento_id' => $documento_identidad->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarDocumento, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar el Documento de identidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'documento_id' => null]);
+        }
+    }
 
     public function actualizarDocumento(Request $request, TempDocumentoIdentidad $documento_identidad)
     {

@@ -399,7 +399,8 @@ export default {
       const json = JSON.stringify(this.documentoForm);
       formData.append("documentoForm", json);
 
-      axios
+      if(this.rol != 5){
+        axios
         .post("escalafon/registrar-documento", formData, config)
         .then((response) => {
           if(response.data.status){
@@ -413,6 +414,23 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
+      }
+      else {
+        axios
+        .post("trabajador/registrar-documento", formData, config)
+        .then((response) => {
+          if(response.data.status){
+            this.documento_id = response.data.documento_id;
+            if(this.files.file_doc != null) this.has_file = true;
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+      }
     },
     actualizar() {
       let id_documento =  this.documento_id == null ? this.info_documento.id : this.documento_id;

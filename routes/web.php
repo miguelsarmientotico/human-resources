@@ -137,6 +137,7 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
 
    // ACTUALIZAR TELEFONO -> PERSONA  
    Route::post('/actualizar-numero', [TrabajadorController::class, 'actualizarNumero'])->name('actualizar_numero');
+   Route::post('/registrar-documento', [TrabajadorController::class, 'registrarDocumento'])->name('registrar_documento');
    Route::post('/actualizar-documento/{documento_identidad}', [TrabajadorController::class, 'actualizarDocumento'])->name('actualizar_documento');
    Route::post('/actualizar-idioma/{registro_idioma}', [TrabajadorController::class, 'actualizarIdioma'])->name('actualizar_idioma');
    Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
