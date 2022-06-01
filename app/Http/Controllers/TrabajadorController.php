@@ -802,6 +802,75 @@ class TrabajadorController extends Controller
         }
     }
 
+    public function registrarDiscapacidad(Request $request)
+    {
+        $this->validate($request, [
+            'discapacidadForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['discapacidadForm']);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+            
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $registro_discapacidad = new TempInfoDiscapacidad;
+
+            $registro_discapacidad->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $registro_discapacidad->observaciones="undefined";
+            $registro_discapacidad->estado = "ND";
+            
+            $registro_discapacidad->tipo_discapacidad_id = $form->tipo_discapacidad_id;
+            $registro_discapacidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_discapacidad->persona_id = $person->id;
+            $registro_discapacidad->temp_persona_id = $temp_person->id;
+            $registro_discapacidad->save();
+
+            \DB::commit();
+            $msg = "Discapacidad registrada exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'discapacidad_id' => $registro_discapacidad->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarDiscapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar la discapacidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'discapacidad_id' => null]);
+        }
+    }
 
     public function actualizarDiscapacidad(Request $request, TempInfoDiscapacidad $registro_discapacidad)
     {
