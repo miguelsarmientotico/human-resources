@@ -1321,6 +1321,73 @@ class TrabajadorController extends Controller
         }
     }
 
+    
+    public function registrarFamiliar(Request $request){
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'max:250',
+        ]);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+        try {
+            \DB::beginTransaction();
+
+            $familiar = new TempPersona;
+            $familiar->info_validacion_id =  $info_validaciones[5]->info_validacion_id;
+            $familiar->observaciones = "undefined";
+            $familiar->estado = "ND";
+            $familiar->nombres = $request->form_familiar["nombres"];
+            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
+            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
+            $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
+            $familiar->sexo = $request->form_familiar["sexo"];
+            $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
+            $familiar->correo_principal = $request->form_familiar["correo_principal"];
+            $familiar->estado_civil = $request->form_familiar["estado_civil"];
+            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->save();
+
+            $info_direccion_nacimiento = new TempInfoDireccion;
+            $info_direccion_nacimiento->info_validacion_id = $info_validaciones[5]->info_validacion_id;
+            $info_direccion_nacimiento->observaciones ="undefined";
+            $info_direccion_nacimiento->estado ="ND";
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $familiar->id;
+            $info_direccion_nacimiento->temp_persona_id = $temp_person->id; 
+            $info_direccion_nacimiento->save();
+
+            $tipo_familiar = new TempInfoFamiliar;
+            $tipo_familiar->info_validacion_id = $info_validaciones[5]->info_validacion_id;
+            $tipo_familiar->observaciones = "undefined";
+            $tipo_familiar->estado = "ND";
+            $tipo_familiar->titular_persona_id = $person->id;
+            $tipo_familiar->familiar_persona_id = $familiar->id;
+            $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
+            $tipo_familiar->save();
+
+            \DB::commit();
+            $msg = "Familiar registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'familia_id' => $familiar->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar el familiar.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'familia_id' => null]);
+        }
+    }
+
+
     public function getNombreArchivo($documento_legajo, $descripcion, $num_doc){
         return strtolower($this->eliminar_acentos($documento_legajo.'_'.$descripcion.'_'.$num_doc.'_'.now()->format('Y-M-D_H:m:s').'.pdf'));
     }

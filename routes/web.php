@@ -165,7 +165,9 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
     // AGREGANDO DISCAPACIDADES CON ARCHIVOS
     Route::post('/registrar-discapacidad', [TrabajadorController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
     // CONSULTA ESTUDIOS PERSONA
-    Route::get('consulta-estudios/{persona}', [PersonalController::class, 'getEstudios'])->name('consulta-estudios');
+    Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
+     // CONSULTA FAMILIARES PERSONA
+     Route::get('consulta-familiar/{persona}', [TrabajadorController::class, 'getFamiliar'])->name('consulta-familiar');
     // AGREGANDO DIRECCIONES  
    Route::post('/registrar-direcciones', [TrabajadorController::class, 'registrarDirecciones'])->name('registrar_direcciones');
     Route::post('/actualizar-direccion/{persona}', [TrabajadorController::class, 'actualizarDireccion'])->name('actualizar_direccion');
@@ -181,6 +183,8 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
    Route::post('/actualizar-vacuna', [TrabajadorController::class, 'actualizarVacuna'])->name('actualizar_vacuna');
    // ACTUALIZANDO FAMILIAR
    Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
+    // AGREGANDO FAMILIARES
+   Route::post('/registrar-familiar', [TrabajadorController::class, 'registrarFamiliar'])->name('registrar_familiar');
 
   });
 
