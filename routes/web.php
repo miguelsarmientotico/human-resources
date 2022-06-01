@@ -115,13 +115,18 @@ Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->n
 Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
 Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
+Route::group(['middleware' => ['role:Superadmin','role:Trabajador']], function () {
+  Route::name('escalafon.')->prefix('escalafon')->group(function () {
+    Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
+  });
+  
+});
 
 Route::group(['middleware' => ['role:Trabajador']], function () {
   Route::name('admin.')->prefix('admin')->group(function () {
     Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
   });
-
-    Route::name('trabajador.')->prefix('trabajador')->group(function () {
+  Route::name('trabajador.')->prefix('trabajador')->group(function () {
     Route::get('/datos-personales', [TrabajadorController::class, 'show'])->name('datos-personales.index');
     Route::resource('personales', TrabajadorController::class)->parameters(['personales' => 'personal']);
 
@@ -131,8 +136,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-documento/{documento_identidad}', [TrabajadorController::class, 'actualizarDocumento'])->name('actualizar_documento');
 
     // CONSULTA ESTUDIOS PERSONA
-   Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
-   // CONSULTA UBICACIONES PERSONA
+    Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
+    // CONSULTA UBICACIONES PERSONA
     Route::get('consulta-ubicaciones/{persona}', [TrabajadorController::class, 'getUbicacionesDetalle'])->name('consulta-ubicaciones');
     // AGREGANDO IDIOMAS CON ARCHIVOS
     Route::post('/registrar-idioma', [TrabajadorController::class, 'registrarIdioma'])->name('registrar_idioma');
@@ -142,32 +147,29 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/registrar-discapacidad', [TrabajadorController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
     // CONSULTA ESTUDIOS PERSONA
     Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
-     // CONSULTA FAMILIARES PERSONA
-     Route::get('consulta-familiar/{persona}', [TrabajadorController::class, 'getFamiliar'])->name('consulta-familiar');
+    // CONSULTA FAMILIARES PERSONA
+    Route::get('consulta-familiar/{persona}', [TrabajadorController::class, 'getFamiliar'])->name('consulta-familiar');
     // AGREGANDO DIRECCIONES  
-   Route::post('/registrar-direcciones', [TrabajadorController::class, 'registrarDirecciones'])->name('registrar_direcciones');
+    Route::post('/registrar-direcciones', [TrabajadorController::class, 'registrarDirecciones'])->name('registrar_direcciones');
     Route::post('/actualizar-direccion/{persona}', [TrabajadorController::class, 'actualizarDireccion'])->name('actualizar_direccion');
     // AGREGANDO ESTUDIO CON ARCHIVOS
     Route::post('/registrar-estudio', [TrabajadorController::class, 'registrarEstudio'])->name('registrar_estudio');
     // ACTUALIZANDO ESTUDIO CON ARCHIVOS
-   Route::post('/actualizar-estudio/{registro_estudio}', [TrabajadorController::class, 'actualizarEstudio'])->name('actualizar_estudio');
+    Route::post('/actualizar-estudio/{registro_estudio}', [TrabajadorController::class, 'actualizarEstudio'])->name('actualizar_estudio');
     // ACTUALIZANDO IDIOMAS
-   Route::post('/actualizar-idioma/{registro_idioma}', [TrabajadorController::class, 'actualizarIdioma'])->name('actualizar_idioma');
+    Route::post('/actualizar-idioma/{registro_idioma}', [TrabajadorController::class, 'actualizarIdioma'])->name('actualizar_idioma');
     // ACTUALIZANDO DISCAPACIDADES
-   Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
+    Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
     // ACTUALIZANDO VACUNAS
-   Route::post('/actualizar-vacuna', [TrabajadorController::class, 'actualizarVacuna'])->name('actualizar_vacuna');
-   // ACTUALIZANDO FAMILIAR
-   Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
+    Route::post('/actualizar-vacuna', [TrabajadorController::class, 'actualizarVacuna'])->name('actualizar_vacuna');
+    // ACTUALIZANDO FAMILIAR
+    Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
     // AGREGANDO FAMILIARES
-   Route::post('/registrar-familiar', [TrabajadorController::class, 'registrarFamiliar'])->name('registrar_familiar');
+    Route::post('/registrar-familiar', [TrabajadorController::class, 'registrarFamiliar'])->name('registrar_familiar');
   });
 });
-Route::group(['middleware' => ['role:Escalafon']], function () {
-  Route::name('admin.')->prefix('admin')->group(function () {
-    Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
-  });
 
+Route::group(['middleware' => ['role:Escalafon']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
@@ -522,15 +524,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
   });
 });
-Route::group(['middleware' => ['role:Superadmin']], function () {
-  Route::name('admin.')->prefix('admin')->group(function () {
-    Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
-  });
-  Route::name('escalafon.')->prefix('escalafon')->group(function () {
-    Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
-  });
 
-});
   
 
   

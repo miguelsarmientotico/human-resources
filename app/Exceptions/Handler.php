@@ -66,8 +66,8 @@ class Handler extends ExceptionHandler
             }
         });
 
-        /*$this->renderable(function (\Spatie\Permission\Exceptions\UnauthorizedException $e, $request) {
+        $this->renderable(function (\Spatie\Permission\Exceptions\UnauthorizedException $e, $request) {
             return redirect('/');
-        });*/
+        });
     }
 }
