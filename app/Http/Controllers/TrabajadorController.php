@@ -413,7 +413,7 @@ class TrabajadorController extends Controller
 
             $documento_identidad = new TempDocumentoIdentidad;
 
-            $documento_identidad->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
+            $documento_identidad->info_validacion_id =  $info_validaciones[1]->info_validacion_id;
             $documento_identidad->observaciones = "undefined";
             $documento_identidad->estado = "ND";
 
@@ -702,7 +702,7 @@ class TrabajadorController extends Controller
 
             $registro_idioma = new TempInfoIdioma;
 
-            $registro_idioma->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $registro_idioma->info_validacion_id = $info_validaciones[3]->info_validacion_id;
             $registro_idioma->observaciones="undefined";
             $registro_idioma->estado = "ND";
 
@@ -851,7 +851,7 @@ class TrabajadorController extends Controller
 
             $registro_discapacidad = new TempInfoDiscapacidad;
 
-            $registro_discapacidad->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $registro_discapacidad->info_validacion_id = $info_validaciones[3]->info_validacion_id;
             $registro_discapacidad->observaciones="undefined";
             $registro_discapacidad->estado = "ND";
             
@@ -992,7 +992,7 @@ class TrabajadorController extends Controller
             foreach($form as $data){
                 $infoVacuna = new TempInfoVacuna();
 
-                $infoVacuna->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+                $infoVacuna->info_validacion_id = $info_validaciones[6]->info_validacion_id;
                 $infoVacuna->observaciones="undefined";
                 $infoVacuna->estado = "ND";
 
