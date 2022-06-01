@@ -54,6 +54,7 @@ class TipoValidacioneController extends Controller
 
     $tipo_validacione = new TipoValidacione;
     $tipo_validacione->nombre = $request->nombre;
+    $tipo_validacione->descripcion = $request->descripcion;
     $tipo_validacione->url = $request->url;
 
     if ($tipo_validacione->save()) {
@@ -73,6 +74,7 @@ class TipoValidacioneController extends Controller
     ]);
 
     $tipo_validacione->nombre = $request->nombre;
+    $tipo_validacione->descripcion = $request->descripcion;
     $tipo_validacione->url = $request->url;
 
     if ($tipo_validacione->update()) {
