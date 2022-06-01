@@ -19,7 +19,7 @@ use App\Models\TipoDocumentoLegajo;
 use App\Models\DocumentoLegajo;
 use App\Models\TipoDocumento;
 use App\Models\Archivo;
-
+use App\Models\Grado;
 use App\Models\InfoDireccion;
 use App\Models\InfoIdioma;
 use App\Models\Estudio;
@@ -434,6 +434,337 @@ class TrabajadorController extends Controller
             $msg = "No se pudo actualizar el Documento de identidad.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
+    }
+
+    public function registrarDirecciones(Request $request)
+    {
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'max:250',
+            "form_nacimiento.referencia" => 'max:250',
+            "form_direccion.ubigeo_id" => 'required',
+            "form_direccion.direccion" => 'required|max:250',
+            "form_direccion.referencia" => 'required|max:250',
+            "form_dni.ubigeo_id" => 'required',
+            "form_dni.direccion" => 'required|max:250',
+            "form_dni.referencia" => 'required|max:250',
+        ]);
+
+        try {
+            \DB::beginTransaction();
+
+            $info_direccion_nacimiento = new TempInfoDireccion;
+            $info_direccion_nacimiento->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $info_direccion_nacimiento->observaciones="undefined";
+            $info_direccion_nacimiento->estado = "ND";
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = "No Disponible";
+            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $person->id;
+            $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
+            $info_direccion_nacimiento->save();
+
+            $info_direccion_actual = new TempInfoDireccion;
+            $info_direccion_actual->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $info_direccion_actual->observaciones="undefined";
+            $info_direccion_actual->estado = "ND";
+            $info_direccion_actual->ubigeo_id = $request->form_direccion["ubigeo_id"];
+            $info_direccion_actual->direccion = $request->form_direccion["direccion"];
+            $info_direccion_actual->referencia = $request->form_direccion["referencia"];
+            $info_direccion_actual->tipo = $request->form_direccion["tipo"];
+            $info_direccion_actual->persona_id = $person->id;
+            $info_direccion_actual->temp_persona_id = $temp_person->id;
+            $info_direccion_actual->save();
+
+            $info_direccion_dni = new TempInfoDireccion;
+            $info_direccion_dni->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $info_direccion_dni->observaciones="undefined";
+            $info_direccion_dni->estado = "ND";
+            $info_direccion_dni->ubigeo_id = $request->form_dni["ubigeo_id"];
+            $info_direccion_dni->direccion = $request->form_dni["direccion"];
+            $info_direccion_dni->referencia = $request->form_dni["referencia"];
+            $info_direccion_dni->tipo = $request->form_dni["tipo"];
+            $info_direccion_dni->persona_id = $person->id;
+            $info_direccion_dni->temp_persona_id = $temp_person->id;
+            $info_direccion_dni->save();
+
+            \DB::commit();
+            $msg = "Direcciones Temporales registradas exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'direcciones_id' => [$info_direccion_nacimiento->id, $info_direccion_actual->id, $info_direccion_dni->id]]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarDirecciones, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar las direcciones Temporales.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'direcciones_id' => [null, null, null]]);
+        }
+    }
+
+    public function actualizarDireccion(Request $request, Persona $persona)
+    {
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'max:250',
+            "form_nacimiento.referencia" => 'max:250',
+            "form_direccion.ubigeo_id" => 'required',
+            "form_direccion.direccion" => 'required|max:250',
+            "form_direccion.referencia" => 'required|max:250',
+            "form_dni.ubigeo_id" => 'required',
+            "form_dni.direccion" => 'required|max:250',
+            "form_dni.referencia" => 'required|max:250',
+        ]);
+
+        try {
+            \DB::beginTransaction();
+            
+            $info_direccion_nacimiento = TempInfoDireccion::where('persona_id', $person->id)->where('tipo', "N")->first();
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->direccion = "No Disponible";
+            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            // $info_direccion_nacimiento->persona_id = $person->id;
+            // $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
+            $info_direccion_nacimiento->update();
+
+            $info_direccion_actual = TempInfoDireccion::where('persona_id', $person->id)->where('tipo', "U")->first();
+            $info_direccion_actual->ubigeo_id = $request->form_direccion["ubigeo_id"];
+            $info_direccion_actual->direccion = $request->form_direccion["direccion"];
+            $info_direccion_actual->referencia = $request->form_direccion["referencia"];
+            $info_direccion_actual->tipo = $request->form_direccion["tipo"];
+            // $info_direccion_actual->persona_id = $person->id;
+            // $info_direccion_actual->temp_persona_id = $temp_person->id;
+            $info_direccion_actual->update();
+
+            $info_direccion_dni = TempInfoDireccion::where('persona_id', $person->id)->where('tipo', "D")->first();
+            $info_direccion_dni->ubigeo_id = $request->form_dni["ubigeo_id"];
+            $info_direccion_dni->direccion = $request->form_dni["direccion"];
+            $info_direccion_dni->referencia = $request->form_dni["referencia"];
+            $info_direccion_dni->tipo = $request->form_dni["tipo"];
+            // $info_direccion_dni->persona_id = $person->id;
+            // $info_direccion_dni->temp_persona_id = $temp_person->id;
+            $info_direccion_dni->update();
+
+            \DB::commit();
+            $msg = "Direcciones Temporales actualizadas exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarDirecciones, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar las direcciones temporales.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function registrarEstudio(Request $request)
+    {
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+        $this->validate($request, [
+            'estudioForm' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['estudioForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);  
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $grado = Grado::find($form->grado_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
+                $persona = Persona::find($person->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $registro_estudio = new TempEstudio;
+            // $registro_estudio->info_validacion_id = $info_validaciones[4]->info_validacion_id;
+            // $registro_estudio->observaciones="undefined";
+            // $registro_estudio->estado = "ND";
+            $registro_estudio->grado_id = $form->grado_id;
+            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->escuela_grado = $form->descripcion_grado;
+            $registro_estudio->institucion_id = $form->institucion_id;
+            $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
+            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->persona_id = $person->id;
+            $registro_estudio->temp_persona_id = $temp_person->id;
+            $registro_estudio->save();
+
+            \DB::commit();
+            $msg = "Estudio Temporal registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar el Estudio Temporal.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
+        }
+    }
+
+    public function actualizarEstudio(Request $request, TempEstudio $registro_estudio)
+    {
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+        $this->validate($request, [
+            'estudioForm' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['estudioForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]); 
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $grado = Grado::find($form->grado_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
+                $persona = TempPersona::find($person->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                
+                $archivo= new Archivo();
+                $archivo->path = $person->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+            // $registro_estudio->info_validacion_id = $info_validacion_id;
+            // $registro_estudio->observaciones="undefined";
+            // $registro_estudio->estado = "ND";
+            $registro_estudio->grado_id = $form->grado_id;
+            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->escuela_grado = $form->descripcion_grado;
+            $registro_estudio->institucion_id = $form->institucion_id;
+            $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
+            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->persona_id = $person->id;
+            $registro_estudio->update();
+
+            \DB::commit();
+            $msg = "Estudio temporales actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el Estudio.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+
+    public function getNombreArchivo($documento_legajo, $descripcion, $num_doc){
+        return strtolower($this->eliminar_acentos($documento_legajo.'_'.$descripcion.'_'.$num_doc.'_'.now()->format('Y-M-D_H:m:s').'.pdf'));
+    }
+
+    function eliminar_acentos($cadena){
+        //Reemplazamos la A y a
+		$cadena = str_replace(
+            array('Á', 'À', 'Â', 'Ä', 'á', 'à', 'ä', 'â', 'ª'),
+            array('A', 'A', 'A', 'A', 'a', 'a', 'a', 'a', 'a'),
+            $cadena
+            );
+     
+            //Reemplazamos la E y e
+            $cadena = str_replace(
+            array('É', 'È', 'Ê', 'Ë', 'é', 'è', 'ë', 'ê'),
+            array('E', 'E', 'E', 'E', 'e', 'e', 'e', 'e'),
+            $cadena );
+     
+            //Reemplazamos la I y i
+            $cadena = str_replace(
+            array('Í', 'Ì', 'Ï', 'Î', 'í', 'ì', 'ï', 'î'),
+            array('I', 'I', 'I', 'I', 'i', 'i', 'i', 'i'),
+            $cadena );
+     
+            //Reemplazamos la O y o
+            $cadena = str_replace(
+            array('Ó', 'Ò', 'Ö', 'Ô', 'ó', 'ò', 'ö', 'ô'),
+            array('O', 'O', 'O', 'O', 'o', 'o', 'o', 'o'),
+            $cadena );
+     
+            //Reemplazamos la U y u
+            $cadena = str_replace(
+            array('Ú', 'Ù', 'Û', 'Ü', 'ú', 'ù', 'ü', 'û'),
+            array('U', 'U', 'U', 'U', 'u', 'u', 'u', 'u'),
+            $cadena );
+     
+            //Reemplazamos la N, n, C y c
+            $cadena = str_replace(
+            array('Ñ', 'ñ', 'Ç', 'ç'),
+            array('N', 'n', 'C', 'c'),
+            $cadena
+            );
+            
+            return $cadena;
     }
     
 }

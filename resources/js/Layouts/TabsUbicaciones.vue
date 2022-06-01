@@ -453,6 +453,7 @@ export default {
   props: {
      persona_id: Number,
      ubicaciones: Array,
+     rol: Number,
   },
   data() {
     return {
@@ -835,7 +836,9 @@ export default {
         form_direccion: this.form_direccion,
         form_dni: this.form_dni,
       };
-      axios
+
+      if(this.rol!=5){
+           axios
         .post("escalafon/registrar-direcciones", formulario)
         .then(response => {
           if(response.data.status){
@@ -847,6 +850,23 @@ export default {
         .catch((error) => {
           console.log("Error: " + error);
         });
+      }else{
+    axios
+        .post("trabajador/registrar-direcciones", formulario)
+        .then(response => {
+          if(response.data.status){
+            //this.direcciones_id = response.data.direcciones_id;
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
+
+      }
+   
+
     },
     actualizar() {
       const formulario = {
@@ -857,8 +877,9 @@ export default {
         //id_ubicacion: this.direcciones_id[1],
         //id_dni: this.direcciones_id[2],
       };
-      axios
-        .post(route("escalafon.actualizar_direccion", this.persona_id), formulario)
+    if(this.rol!=5){
+        axios
+        .post(route("trabajador.actualizar_direccion", this.persona_id), formulario)
         .then((response) => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
@@ -867,6 +888,21 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
       });
+    }else{
+   axios
+        .post(route("trabajador.actualizar_direccion", this.persona_id), formulario)
+        .then((response) => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+      });
+
+    }
+    
+
 
     },
     show_mensaje(mensaje, status) {

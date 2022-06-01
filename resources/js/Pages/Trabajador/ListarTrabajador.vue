@@ -58,6 +58,7 @@
                         <tabs-ubicaciones
                           :ubicaciones="ubicaciones"
                           :persona_id="persona_id"
+                          :rol="rol"
                           :key="ubicacion_key"
                         >
                         </tabs-ubicaciones>
@@ -103,6 +104,7 @@
                         <tabs-estudios-realizado
                           :info_estudios="info_estudios"
                           :persona_id="persona_id"
+                          :rol="rol"
                           :key="estudio_key"
                         >
                         </tabs-estudios-realizado>

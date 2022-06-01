@@ -138,6 +138,29 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
    // ACTUALIZAR TELEFONO -> PERSONA  
    Route::post('/actualizar-numero', [TrabajadorController::class, 'actualizarNumero'])->name('actualizar_numero');
    Route::post('/actualizar-documento/{documento_identidad}', [TrabajadorController::class, 'actualizarDocumento'])->name('actualizar_documento');
+   
+   // CONSULTA ESTUDIOS PERSONA
+   Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
+
+   // CONSULTA UBICACIONES PERSONA
+    Route::get('consulta-ubicaciones/{persona}', [TrabajadorController::class, 'getUbicacionesDetalle'])->name('consulta-ubicaciones');
+    
+    // CONSULTA ESTUDIOS PERSONA
+    Route::get('consulta-estudios/{persona}', [PersonalController::class, 'getEstudios'])->name('consulta-estudios');
+
+
+    // AGREGANDO DIRECCIONES  
+    Route::post('/registrar-direcciones', [TrabajadorController::class, 'registrarDirecciones'])->name('registrar_direcciones');
+
+    Route::post('/actualizar-direccion/{persona}', [TrabajadorController::class, 'actualizarDireccion'])->name('actualizar_direccion');
+
+    // AGREGANDO ESTUDIO CON ARCHIVOS
+    Route::post('/registrar-estudio', [TrabajadorController::class, 'registrarEstudio'])->name('registrar_estudio');
+
+    // ACTUALIZANDO ESTUDIO CON ARCHIVOS
+    Route::post('/actualizar-estudio/{registro_estudio}', [TrabajadorController::class, 'actualizarEstudio'])->name('actualizar_estudio');
+
+   
 
 });
 

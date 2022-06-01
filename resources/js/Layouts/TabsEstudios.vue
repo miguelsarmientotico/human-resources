@@ -221,6 +221,7 @@ export default {
   props: {
     persona_id: Number,
     info_estudio: Object,
+    rol: Number,
   },
   data() {
     return {
@@ -336,8 +337,8 @@ export default {
       formData.append("documento", this.files.file_doc);
       const json = JSON.stringify(this.estudioForm);
       formData.append("estudioForm", json);
-
-      axios
+      if(this.rol!=5){
+           axios
         .post("escalafon/registrar-estudio", formData, config)
         .then((response) => {
           if(response.data.status){
@@ -351,6 +352,23 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
+      }else{
+            axios
+        .post("trabajador/registrar-estudio", formData, config)
+        .then((response) => {
+          if(response.data.status){
+            this.estudio_id = response.data.estudio_id;
+            if(this.files.file_doc != null) this.has_file = true;
+            this.accion = "Mostrar";  
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+      }
+   
     },
     actualizar() {
       let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
@@ -365,8 +383,9 @@ export default {
       const json = JSON.stringify(this.estudioForm);
       formData.append("estudioForm", json);
 
-      axios
-        .post(route("escalafon.actualizar_estudio", id_estudio), formData, config)
+      if(this.rol!=0){
+         axios
+        .post(route("trabajador.actualizar_estudio", id_estudio), formData, config)
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
@@ -376,6 +395,20 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
+      }else{
+         axios
+        .post(route("trabajador.actualizar_estudio", id_estudio), formData, config)
+        .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+      }
+     
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
