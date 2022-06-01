@@ -26,6 +26,18 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
+          <b-form-group id="input-group-2" label="Descripcion:" label-for="input-2">
+            <b-form-input
+              id="input-2"
+              v-model="institucionForm.descripcion"
+              placeholder="Descripcion"
+              autocomplete="off"
+              :readonly="accion == 'Mostrar'"
+            ></b-form-input>
+            <div v-if="$page.props.errors.descripcion" class="text-danger">
+              {{ $page.props.errors.descripcion }}
+            </div>
+          </b-form-group>
           <b-form-group id="input-group-2" label="Enlace:" label-for="input-2">
             <b-form-input
               id="input-2"
@@ -93,6 +105,7 @@ export default {
     } else {
       this.institucionForm = {
         nombre: this.tipo_validacione.nombre,
+        descripcion: this.tipo_validacione.descripcion,
         url: this.tipo_validacione.url,
       };
 
