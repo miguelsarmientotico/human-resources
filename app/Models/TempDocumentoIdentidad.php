@@ -29,4 +29,17 @@ class TempDocumentoIdentidad extends Model
         'categoria_licencia',
         'temp_persona_id',
     ];
+
+    public function tipo_documento(){
+        return $this->belongsTo(TipoDocumento::class, 'tipo_documento_id', 'id');
+    }
+
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
+    }
+
+    public function persona(){
+        return $this->belongsTo(Persona::class, 'persona_id', 'id');
+    }
 }

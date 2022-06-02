@@ -392,7 +392,7 @@ class TrabajadorController extends Controller
 
                 $file = $request->file('documento');
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->persona_id);
-                $persona = Persona::find($form->persona_id);
+                $persona = TempPersona::find($temp_person->id);
                 $file->move(\Storage::path($persona->path), $name);
 
                 $archivo= new Archivo();
@@ -830,7 +830,7 @@ class TrabajadorController extends Controller
 
                 $file = $request->file('documento');
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
-                $persona = Persona::find($form->persona_id);
+                $persona = Persona::find($temp_person->id);
                 $file->move(\Storage::path($persona->path), $name);
 
                 $archivo= new Archivo();
@@ -1387,9 +1387,68 @@ class TrabajadorController extends Controller
         }
     }
 
+    public function verDocumento_DocumentoIdentidad($id)
+    {
+        try {
+            $documento_identidad = TempDocumentoIdentidad::find($id);
+            \Log::info("aaa".$documento_identidad);
+            $archivo =  $documento_identidad->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verDocumento_DocumentoIdentidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
 
     public function getNombreArchivo($documento_legajo, $descripcion, $num_doc){
         return strtolower($this->eliminar_acentos($documento_legajo.'_'.$descripcion.'_'.$num_doc.'_'.now()->format('Y-M-D_H:m:s').'.pdf'));
+    }
+    function eliminar_acentos($cadena){
+        //Reemplazamos la A y a
+		$cadena = str_replace(
+            array('Á', 'À', 'Â', 'Ä', 'á', 'à', 'ä', 'â', 'ª'),
+            array('A', 'A', 'A', 'A', 'a', 'a', 'a', 'a', 'a'),
+            $cadena
+            );
+     
+            //Reemplazamos la E y e
+            $cadena = str_replace(
+            array('É', 'È', 'Ê', 'Ë', 'é', 'è', 'ë', 'ê'),
+            array('E', 'E', 'E', 'E', 'e', 'e', 'e', 'e'),
+            $cadena );
+     
+            //Reemplazamos la I y i
+            $cadena = str_replace(
+            array('Í', 'Ì', 'Ï', 'Î', 'í', 'ì', 'ï', 'î'),
+            array('I', 'I', 'I', 'I', 'i', 'i', 'i', 'i'),
+            $cadena );
+     
+            //Reemplazamos la O y o
+            $cadena = str_replace(
+            array('Ó', 'Ò', 'Ö', 'Ô', 'ó', 'ò', 'ö', 'ô'),
+            array('O', 'O', 'O', 'O', 'o', 'o', 'o', 'o'),
+            $cadena );
+     
+            //Reemplazamos la U y u
+            $cadena = str_replace(
+            array('Ú', 'Ù', 'Û', 'Ü', 'ú', 'ù', 'ü', 'û'),
+            array('U', 'U', 'U', 'U', 'u', 'u', 'u', 'u'),
+            $cadena );
+     
+            //Reemplazamos la N, n, C y c
+            $cadena = str_replace(
+            array('Ñ', 'ñ', 'Ç', 'ç'),
+            array('N', 'n', 'C', 'c'),
+            $cadena
+            );
+            
+            return $cadena;
     }
 }
 

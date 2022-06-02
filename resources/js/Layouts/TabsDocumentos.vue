@@ -510,9 +510,14 @@ export default {
     },
     showDocument() {
       let id_documento =  this.documento_id == null ? this.info_documento.id : this.documento_id;
-      window.open(process.env.MIX_APP_URL + `api/documentos/show/${id_documento}`,
-          "_blanck"
-      );
+      // console.log("aaaa ",id_documento);
+      if(this.rol!=5){
+         window.open(process.env.MIX_APP_URL + `api/documentos/show/${id_documento}`,
+          "_blanck");
+      }else{
+         window.open(process.env.MIX_APP_URL + `api/documentos_trabajador/show/${id_documento}`,
+          "_blanck");
+      }
     },
   },
 };
