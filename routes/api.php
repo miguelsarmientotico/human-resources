@@ -104,10 +104,10 @@ Route::name('estudios_trabajador.')->prefix('estudios_trabajador')->group(functi
 });
 
 Route::name('vacunas.')->prefix('vacunas')->group(function () {
-    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Vacuna'])->name('show');
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Vacuna'])->name('show');
 });
 Route::name('vacunas_trabajador.')->prefix('vacunas_trabajador')->group(function () {
-    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Vacuna'])->name('show');
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Vacuna'])->name('show');
 });
 
 Route::name('info_medica.')->prefix('info_medica')->group(function () {

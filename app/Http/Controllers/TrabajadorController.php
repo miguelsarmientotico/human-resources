@@ -1216,7 +1216,7 @@ class TrabajadorController extends Controller
 
                 $file = $request->file('documento');
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
-                $persona = Persona::find($perso->id);
+                $persona = Persona::find($person->id);
                 $file->move(\Storage::path($persona->path), $name);
 
                 $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
@@ -1463,9 +1463,11 @@ class TrabajadorController extends Controller
     public function verInfo_Vacuna($id){
         try{
             $persona = TempPersona::find($id);
-
+            \Log::info("mi persona es " .$persona);
             $info_vacuna = TempInfoVacuna::where('persona_id', $persona->id)->first();
+            \Log::info("info_vacuna".$info_vacuna);
             $archivo =  $info_vacuna->documento_legajo->archivo;
+            \Log::info("archivos".$archivo);
 
             $path = \Storage::path($archivo->path);
             $content = file_get_contents($path, true);
