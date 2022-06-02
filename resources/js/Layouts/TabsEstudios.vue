@@ -457,9 +457,15 @@ export default {
     },
     showDocument() {
       let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
-      window.open(process.env.MIX_APP_URL + `api/estudios/show/${id_estudio}`,
+      if(this.rol!=5){
+         window.open(process.env.MIX_APP_URL + `api/estudios/show/${id_estudio}`,
           "_blanck"
       );
+      }else{
+         window.open(process.env.MIX_APP_URL + `api/estudios_trabajador/show/${id_estudio}`,
+          "_blanck"
+      );
+      }
     },
   },
 };

@@ -343,9 +343,16 @@ export default {
     },
     showDocument() {
       let id_idioma =  this.idioma_id == null ? this.info_idioma.id : this.idioma_id;
-      window.open(process.env.MIX_APP_URL + `api/idiomas/show/${id_idioma}`,
+      if(this.rol!=5){
+         window.open(process.env.MIX_APP_URL + `api/idiomas/show/${id_idioma}`,
           "_blanck"
       );
+      }else{
+          window.open(process.env.MIX_APP_URL + `api/idiomas_trabajador/show/${id_idioma}`,
+          "_blanck"
+      );
+      }
+     
     },
   },
 };
