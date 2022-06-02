@@ -990,6 +990,7 @@ class TrabajadorController extends Controller
             }
 
             foreach($form as $data){
+                // dd($form);
                 $infoVacuna = new TempInfoVacuna();
 
                 $infoVacuna->info_validacion_id = $info_validaciones[6]->info_validacion_id;
@@ -997,7 +998,7 @@ class TrabajadorController extends Controller
                 $infoVacuna->estado = "ND";
 
                 $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                $infoVacuna->persona_id = $person->id;
+                $infoVacuna->persona_id = $data->persona_id;
                 $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                 $infoVacuna->numero_dosis = $data->numero_dosis;
                 $infoVacuna->fabricante_lote = $data->fabricante_lote;
@@ -1082,7 +1083,7 @@ class TrabajadorController extends Controller
                 if($data->id != null){
                     $infoVacuna = TempInfoVacuna::find($data->id);
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                    // $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->persona_id = $data->persona_id;
                     $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
@@ -1097,7 +1098,7 @@ class TrabajadorController extends Controller
                     $infoVacuna->estado = "ND";
 
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                    $infoVacuna->persona_id = $person->id;
+                    $infoVacuna->persona_id = $data->persona_id;
                     $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
