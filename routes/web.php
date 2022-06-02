@@ -119,6 +119,10 @@ Route::group(['middleware' => ['role:Superadmin','role:Trabajador']], function (
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
   });
+
+  Route::name('admin.')->prefix('admin')->group(function () {
+    Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
+  });
   
 });
 
