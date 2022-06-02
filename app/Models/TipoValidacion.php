@@ -16,6 +16,7 @@ class TipoValidacion extends Model
     protected $fillable = [
         'id',
         'nombre',
+        'descripcion',
         'url',
     ];
 }
