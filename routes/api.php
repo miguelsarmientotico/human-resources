@@ -24,6 +24,7 @@ use App\Http\Controllers\InstitucionController;
 use App\Http\Controllers\UbigeoController;
 use App\Http\Controllers\PersonalController;
 use App\Http\Controllers\TipoVacunaController;
+use App\Http\Controllers\TrabajadorController;
 
 /*
 |--------------------------------------------------------------------------
@@ -76,6 +77,9 @@ Route::name('ubig_tipos.')->prefix('ubig_tipos')->group(function () {
 
 Route::name('documentos.')->prefix('documentos')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verDocumento_DocumentoIdentidad'])->name('show');
+});
+Route::name('documentos_trabajador.')->prefix('documentos_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verDocumento_DocumentoIdentidad'])->name('show');
 });
 
 Route::name('idiomas.')->prefix('idiomas')->group(function () {
