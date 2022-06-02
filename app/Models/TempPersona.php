@@ -29,4 +29,8 @@ class TempPersona extends Model
         'sexo',
         'estado_civil',
     ];
+
+    public function info_validacion(){
+        return $this->belongsTo(InfoValidacion::class, 'info_validacion_id', 'id');
+    }
 }

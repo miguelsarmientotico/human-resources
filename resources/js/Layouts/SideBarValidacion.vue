@@ -29,11 +29,11 @@
           </li>
         </ul>
         <div class="ml-4 metismenu list-unstyled" id="side-menu">
-          <inertia-link :href="route('escalafon.validaciones.index')">
-            <b-button variant="danger">Faltante</b-button>
+          <inertia-link :href="route('escalafon.validaciones.index')" :disabled="!estadoFinalizar">
+            <b-button variant="danger" :disabled="!estadoFinalizar">Faltante</b-button>
           </inertia-link>
-          <inertia-link :href="route('escalafon.validaciones.index')">
-            <b-button variant="success">Finalizar</b-button>
+          <inertia-link :href="route('escalafon.validaciones.index')" :disabled="estadoFinalizar">
+            <b-button variant="success" :disabled="estadoFinalizar">Finalizar</b-button>
           </inertia-link>
         </div>
       </div>
@@ -65,8 +65,8 @@ export default {
       this.info_validaciones.map((element)=>{
         menu.push({
           name: element.tipo_validacion.nombre,
-          icon: "exclamation-circle-fill",
-          variant: "danger",
+          icon: element.estado_id===1?"check-circle-fill":"exclamation-circle-fill",
+          variant: element.estado_id===1?"success":"danger",
           children: null,
           path: route(element.tipo_validacion.url,element.id),
           show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
@@ -109,6 +109,9 @@ export default {
     this.show_menus[2] = mantenimiento_tabs.includes(this.path);
   },
   methods: {
+    estadoFinalizar(){
+      return this.info_validaciones.reduce((a, b)=>{return a.estado_id===1 && b.estado_id===1;});
+    },
     /*showMenuEspecific(elements){
       elements.map((valor)=>{
       if(valor===elements[elements.length-1]){
