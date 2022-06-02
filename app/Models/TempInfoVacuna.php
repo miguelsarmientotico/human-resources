@@ -24,4 +24,9 @@ class TempInfoVacuna extends Model
         'lugar_direccion',
         'temp_persona_id',
     ];
+
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
+    }
 }

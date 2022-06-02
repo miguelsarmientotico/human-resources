@@ -25,5 +25,16 @@ class TempEstudio extends Model
         'documento_legajo_id',
         'temp_persona_id',
     ];
+    public function grado(){
+        return $this->belongsTo(Grado::class, 'grado_id', 'id');
+    }
+    
+    public function institucion(){
+        return $this->belongsTo(Institucion::class, 'institucion_id', 'id');
+    }
 
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
+    }
 }
