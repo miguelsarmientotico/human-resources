@@ -67,6 +67,7 @@ class TabDatosPersonalesController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-  }
+    return redirect()->back()->with($result);
+}
 
 }
