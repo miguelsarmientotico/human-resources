@@ -25,6 +25,8 @@ class TabDocumentosIdentidadController extends Controller
 
     
 
+    
+
     \Log::info("estoy".$info_validaciones);
 
 
