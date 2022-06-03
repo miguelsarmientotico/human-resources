@@ -468,6 +468,11 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
   Route::get('/tab_datos_ubicaciones/{info_validacion}', [TabDatosUbicacionController::class, 'showTab'])->name('tab_datos_ubicacione.show_tab');
   Route::get('/tab_datos_familiares/{info_validacion}', [TabDatosFamiliaresController::class, 'showTab'])->name('tab_datos_familiares.show_tab');
   Route::get('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'showTab'])->name('tab_datos_personales.show_tab');
+
+  Route::put('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'update'])->name('tab_datos_personales.update');
+  Route::put('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'cambiar_estado'])->name('tab_datos_personales.cambiar_estado');
+
+
   Route::get('/tab_datos_vacunaciones/{info_validacion}', [TabDatosVacunacionesController::class, 'showTab'])->name('tab_datos_vacunaciones.show_tab');
   Route::get('/tab_estudios_realizados/{info_validacion}', [TabEstudiosRealizadosController::class, 'showTab'])->name('tab_estudios_realizados.show_tab');
   Route::get('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'showTab'])->name('tab_documentos_identidades.show_tab');

@@ -44,13 +44,29 @@ class TabDatosPersonalesController extends Controller
     ));
   }
 
-  public function update(){
+  public function update(InfoValidacion $info_validacion, Request $request){
+    dd($request);
   }
 
   public function store(){
   }
 
-  public function deleteTab(){
+  public function delete(){
+  }
+
+  public function cambiar_estado(InfoValidacion $info_validacion, Request $request){
+    if($request){
+      $info_validacion->estado_id = 1;
+    }
+    else{
+      $info_validacion->estado_id = 2;
+    }
+    if ($info_validacion->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
   }
 
 }

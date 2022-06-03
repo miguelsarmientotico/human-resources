@@ -275,14 +275,24 @@
         <b-col>
           <div class="card-header">
             <b-row class="text-center">
+
+              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+                Registrar
+              </b-button>
+              <b-button
+                v-else-if="accion == 'Mostrar'"
+                @click="accion = 'Editar'"
+                variant="warning"
+              >Editar Datos</b-button
+            >
+              <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                Actualizar
+              </b-button>
               <b-col>
-                <b-button variant="warning">Editar</b-button>
+                <b-button variant="success" @click="completo">Completo</b-button>
               </b-col>
               <b-col>
-                <b-button variant="success">Completo</b-button>
-              </b-col>
-              <b-col>
-                <b-button variant="danger">Incompleto</b-button>
+                <b-button variant="danger" @click="incompleto">Incompleto</b-button>
               </b-col>
             </b-row>
           </div>
@@ -302,7 +312,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validaciones","temp_persona","temp_info_numeros"],
+  props: ["info_validacion","info_validaciones","temp_persona","temp_info_numeros"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -365,7 +375,14 @@ export default {
     actualizar() {
       // debugger;
       console.log("this.legajoForm:", this.tempPersonaForm);
-      this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.tempPersonaForm);
+      this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), true);
+      //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
+    },
+    completo() {
+      this.$inertia.put(route("escalafon.tab_datos_personales.cambiar_estado", [this.info_validacion.id]), true);
+    },
+    incompleto() {
+      this.$inertia.put(route("escalafon.tab_datos_personales.cambiar_estado", [this.info_validacion.id]), false);
     },
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
