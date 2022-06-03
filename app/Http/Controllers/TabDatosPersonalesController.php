@@ -37,7 +37,6 @@ class TabDatosPersonalesController extends Controller
       ->get();
 
     return Inertia::render('Escalafon/TabsValidaciones/TabDatosPersonales/index', compact(
-      'info_validacion',
       'info_validaciones',
       'temp_persona',
       'temp_info_numeros'
