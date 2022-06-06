@@ -111,6 +111,11 @@ Route::get('/acceso-admin', function () {
   return Inertia::render('Auth/LoginAdmin');
 })->name('admin.login');
 
+Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
+Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
+
+Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
+
 Route::name('admin.')->prefix('admin')->group(function () {
   Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
   /*Route::get('/usuarios', [UsuariosController::class, 'index'])->name('usuarios');
@@ -122,8 +127,6 @@ Route::name('admin.')->prefix('admin')->group(function () {
   Route::resource('permisos', PermisosController::class);
   Route::post('/usuariosroles/{usuariosroles}/restaurar', [UsuariosRolesController::class, 'restore'])->name('usuariosroles.restore');
   Route::resource('usuariosroles', UsuariosRolesController::class);*/
-
-
 });
 
 Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
@@ -134,13 +137,10 @@ Route::name('admin.')->prefix('admin')->group(function () {
   Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
 });
 // Route::get('/reportes', [ReporteControllerGeneral::class, 'showReportes'])->name('reportes');
-Route::get('/google', [LoginWithGoogleController::class, 'redirectToGoogle'])->name('google');;
-Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
+
 
 //Route::get('/testing_send_email', [EmailController::class, 'SendTestEmail'])->name('SendTestEmail');
 // Route::get('/usuarios/get_email',  [UsuarioController::class, 'get_user_email'])->name('usuarios.get_email');
-
-Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
 Route::group(['middleware' => ['role:Superadmin','role:Trabajador']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
@@ -162,9 +162,9 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::get('/datos-personales', [TrabajadorController::class, 'show'])->name('datos-personales.index');
     Route::resource('personales', TrabajadorController::class)->parameters(['personales' => 'personal']);
 
-//Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
+  //Route::post('import/ingresantes-data', [ImportExcelController::class, 'importIngresantes'])->name('import_ingresantes');
 
-Route::name('trabajador.')->prefix('trabajador')->group(function () {
+  Route::name('trabajador.')->prefix('trabajador')->group(function () {
   Route::get('/datos-personales', [TrabajadorController::class, 'show'])->withoutMiddleware(['trabajadores'])->name('datos-personales.index');
   Route::resource('personales', TrabajadorController::class)->parameters(['personales' => 'personal']);
 
@@ -195,7 +195,8 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
 
 });
 
-// Route::middleware(['auth:sanctum', 'verified'])->group(function () {
+Route::group(['middleware' => ['role:Escalafon']], function () {
+  // Route::middleware(['auth:sanctum', 'verified'])->group(function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
@@ -443,75 +444,75 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
     Route::post('/estado_validaciones/{estado_validacione}/restaurar', [EstadoValidacioneController::class, 'restore'])->name('estado_validaciones.restore');
     Route::resource('estado_validaciones', EstadoValidacioneController::class);
 
-  Route::post('/tipo_validaciones/{tipo_validacione}/restaurar', [TipoValidacioneController::class, 'restore'])->name('tipo_validaciones.restore');
-  Route::resource('tipo_validaciones', TipoValidacioneController::class);
+    Route::post('/tipo_validaciones/{tipo_validacione}/restaurar', [TipoValidacioneController::class, 'restore'])->name('tipo_validaciones.restore');
+    Route::resource('tipo_validaciones', TipoValidacioneController::class);
 
-  Route::post('/users_validaciones_atenciones_store', [UsersValidacionesAtencioneController::class, 'uservalidacionatendionstore'])->name('uservalidacionatendionstore');
-  Route::post('/temp_dato_personales/{temp_dato_personales}/restaurar', [TempDatoPersonaleController::class, 'restore'])->name('temp_dato_personales.restore');
-  Route::resource('temp_dato_personales', TempDatoPersonaleController::class);
-
-
-  Route::get('/especificos/{especific}', [TempDatoPersonaleController::class, 'especific'])->name('especific');
-
-  Route::post('/temp_info_direcciones/{temp_info_direcciones}/restaurar', [TempInfoDireccioneController::class, 'restore'])->name('temp_info_direcciones.restore');
-  Route::resource('temp_info_direcciones', TempInfoDireccioneController::class);
-
-  Route::post('/temp_info_discapacidades/{temp_info_discapacidades}/restaurar', [TempInfoDiscapacidadeController::class, 'restore'])->name('temp_info_discapacidades.restore');
-  Route::resource('temp_info_discapacidades', TempInfoDiscapacidadeController::class);
-
-  Route::post('/temp_info_estudios/{temp_info_estudios}/restaurar', [TempInfoEstudioController::class, 'restore'])->name('temp_info_estudios.restore');
-  Route::resource('temp_info_estudios', TempInfoEstudioController::class);
-
-  Route::post('/temp_info_familiares/{temp_info_familiares}/restaurar', [TempInfoFamiliareController::class, 'restore'])->name('temp_info_familiares.restore');
-  Route::resource('temp_info_familiares', empInfoFamiliareController::class);
-
-  Route::post('/temp_info_numeros/{temp_info_numeros}/restaurar', [TempInfoNumeroController::class, 'restore'])->name('temp_info_numeros.restore');
-  Route::resource('temp_info_numeros', TempInfoNumeroController::class);
-
-  Route::post('/temp_info_vacunas/{temp_info_vacunas}/restaurar', [TempInfoVacunaController::class, 'restore'])->name('temp_info_vacunas.restore');
-  Route::resource('temp_info_vacunas', TempInfoVacunaController::class);
-
-  Route::post('/temp_personas/{temp_personas}/restaurar', [TempPersonaController::class, 'restore'])->name('temp_personas.restore');
-  Route::resource('temp_personas', TempPersonaController::class);
-
-  Route::post('/temp_documento_identidades/{temp_documento_identidades}/restaurar', [TempDocumentoIdentidadeController::class, 'restore'])->name('temp_documento_identidades.restore');
-  Route::resource('temp_documento_identidades', TempDocumentoIdentidadeController::class);
-
-  Route::post('/temp_info_idiomas/{temp_info_idiomas}/restaurar', [TempInfoIdiomaController::class, 'restore'])->name('temp_info_idiomas.restore');
-  Route::resource('temp_info_idiomas', TempInfoIdiomaController::class);
-
-  /*
-   * Tabs de Validaciones
-   */
-  Route::get('/tabs_validaciones/{validacion}', [TabsController::class, 'show_tabs'])->name('tabs_validaciones.show_tabs');
-  Route::get('/tab_datos_ubicaciones/{info_validacion}', [TabDatosUbicacionController::class, 'showTab'])->name('tab_datos_ubicacione.show_tab');
-  Route::get('/tab_datos_familiares/{info_validacion}', [TabDatosFamiliaresController::class, 'showTab'])->name('tab_datos_familiares.show_tab');
-  Route::get('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'showTab'])->name('tab_datos_personales.show_tab');
-
-  Route::put('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'update'])->name('tab_datos_personales.update');
-
-  Route::put('/estados/{info_validacion}', [TabDatosPersonalesController::class, 'cambiar_estado'])->name('estados.cambiar_estado');
+    Route::post('/users_validaciones_atenciones_store', [UsersValidacionesAtencioneController::class, 'uservalidacionatendionstore'])->name('uservalidacionatendionstore');
+    Route::post('/temp_dato_personales/{temp_dato_personales}/restaurar', [TempDatoPersonaleController::class, 'restore'])->name('temp_dato_personales.restore');
+    Route::resource('temp_dato_personales', TempDatoPersonaleController::class);
 
 
-  Route::get('/tab_datos_vacunaciones/{info_validacion}', [TabDatosVacunacionesController::class, 'showTab'])->name('tab_datos_vacunaciones.show_tab');
-  Route::get('/tab_estudios_realizados/{info_validacion}', [TabEstudiosRealizadosController::class, 'showTab'])->name('tab_estudios_realizados.show_tab');
-  // Tabs - Validación Documento Identidad 
-  Route::get('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'showTab'])->name('tab_documentos_identidades.show_tab');
-  Route::put('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'update'])->name('tab_documentos_identidades.update');
-  Route::post('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'actualizarDocumento'])->name('actualizar_documento_validacion');
+    Route::get('/especificos/{especific}', [TempDatoPersonaleController::class, 'especific'])->name('especific');
+
+    Route::post('/temp_info_direcciones/{temp_info_direcciones}/restaurar', [TempInfoDireccioneController::class, 'restore'])->name('temp_info_direcciones.restore');
+    Route::resource('temp_info_direcciones', TempInfoDireccioneController::class);
+
+    Route::post('/temp_info_discapacidades/{temp_info_discapacidades}/restaurar', [TempInfoDiscapacidadeController::class, 'restore'])->name('temp_info_discapacidades.restore');
+    Route::resource('temp_info_discapacidades', TempInfoDiscapacidadeController::class);
+
+    Route::post('/temp_info_estudios/{temp_info_estudios}/restaurar', [TempInfoEstudioController::class, 'restore'])->name('temp_info_estudios.restore');
+    Route::resource('temp_info_estudios', TempInfoEstudioController::class);
+
+    Route::post('/temp_info_familiares/{temp_info_familiares}/restaurar', [TempInfoFamiliareController::class, 'restore'])->name('temp_info_familiares.restore');
+    Route::resource('temp_info_familiares', empInfoFamiliareController::class);
+
+    Route::post('/temp_info_numeros/{temp_info_numeros}/restaurar', [TempInfoNumeroController::class, 'restore'])->name('temp_info_numeros.restore');
+    Route::resource('temp_info_numeros', TempInfoNumeroController::class);
+
+    Route::post('/temp_info_vacunas/{temp_info_vacunas}/restaurar', [TempInfoVacunaController::class, 'restore'])->name('temp_info_vacunas.restore');
+    Route::resource('temp_info_vacunas', TempInfoVacunaController::class);
+
+    Route::post('/temp_personas/{temp_personas}/restaurar', [TempPersonaController::class, 'restore'])->name('temp_personas.restore');
+    Route::resource('temp_personas', TempPersonaController::class);
+
+    Route::post('/temp_documento_identidades/{temp_documento_identidades}/restaurar', [TempDocumentoIdentidadeController::class, 'restore'])->name('temp_documento_identidades.restore');
+    Route::resource('temp_documento_identidades', TempDocumentoIdentidadeController::class);
+
+    Route::post('/temp_info_idiomas/{temp_info_idiomas}/restaurar', [TempInfoIdiomaController::class, 'restore'])->name('temp_info_idiomas.restore');
+    Route::resource('temp_info_idiomas', TempInfoIdiomaController::class);
+
+    /*
+    * Tabs de Validaciones
+    */
+    Route::get('/tabs_validaciones/{validacion}', [TabsController::class, 'show_tabs'])->name('tabs_validaciones.show_tabs');
+    Route::get('/tab_datos_ubicaciones/{info_validacion}', [TabDatosUbicacionController::class, 'showTab'])->name('tab_datos_ubicacione.show_tab');
+    Route::get('/tab_datos_familiares/{info_validacion}', [TabDatosFamiliaresController::class, 'showTab'])->name('tab_datos_familiares.show_tab');
+    Route::get('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'showTab'])->name('tab_datos_personales.show_tab');
+
+    Route::put('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'update'])->name('tab_datos_personales.update');
+
+    Route::put('/estados/{info_validacion}', [TabDatosPersonalesController::class, 'cambiar_estado'])->name('estados.cambiar_estado');
+
+
+    Route::get('/tab_datos_vacunaciones/{info_validacion}', [TabDatosVacunacionesController::class, 'showTab'])->name('tab_datos_vacunaciones.show_tab');
+    Route::get('/tab_estudios_realizados/{info_validacion}', [TabEstudiosRealizadosController::class, 'showTab'])->name('tab_estudios_realizados.show_tab');
+    // Tabs - Validación Documento Identidad 
+    Route::get('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'showTab'])->name('tab_documentos_identidades.show_tab');
+    Route::put('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'update'])->name('tab_documentos_identidades.update');
+    Route::post('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'actualizarDocumento'])->name('actualizar_documento_validacion');
   
 
 
 
 
-  Route::get('/tab_idiomas_discapacidades/{info_validacion}', [TabIdiomasDiscapacidadesController::class, 'showTab'])->name('tab_idiomas_discapacidades.show_tab');
+    Route::get('/tab_idiomas_discapacidades/{info_validacion}', [TabIdiomasDiscapacidadesController::class, 'showTab'])->name('tab_idiomas_discapacidades.show_tab');
 
 
 
-  //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
-    //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
-    //Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
-  //});
+    //Route::name('rol_informacion_documento_legajos.')->prefix('rol_informacion_documento_legajos')->group(function(){
+      //Route::get('personas/{persona}', [RolInformacionDocumentoLegajoController::class, 'personas'])->name('personas');
+      //Route::post('preinscribir', [PreInscripcionController::class, 'preinscribir'])->name('preinscribir');
+    //});
 
     //Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
     //Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
@@ -596,20 +597,7 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
     Route::get('/reportes-general/listar-noregistrados-personas', [ReporteControllerGeneral::class, 'getReporteListarNoRegistrados'])->name('reportes.listarNoRegistradosPersonas');
     
     Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
-
-    
+    Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
+    Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
   });
-// });
-
-
-// Route::get('/reportes-general/generalPersona/export', [ReporteControllerGeneral::class, 'exportGeneralPersona'])->name('reportes.exportGeneralPersona');
-/*Route::name('reportes.')->prefix('reportes')->group(function () {
-  Route::post('inscritos', [ReporteController::class, 'getReporteInscritos'])->name('inscritos');
-  Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
-  Route::post('personas', [ReporteController::class, 'getReportePersonas'])->name('personas');
-  Route::get('viewgenerales', [ReporteController::class, 'getReporteViewGenerales'])->name('viewgenerales');
-});*/
-
-Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
-Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
-
+});
