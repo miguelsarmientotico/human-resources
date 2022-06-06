@@ -85,19 +85,34 @@ Route::name('documentos_trabajador.')->prefix('documentos_trabajador')->group(fu
 Route::name('idiomas.')->prefix('idiomas')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verInfo_Idioma'])->name('show');
 });
+Route::name('idiomas_trabajador.')->prefix('idiomas_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Idioma'])->name('show');
+});
 
 Route::name('discapacidades.')->prefix('discapacidades')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verInfo_Discapacidad'])->name('show');
+});
+Route::name('discapacidades_trabajador.')->prefix('discapacidades_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Discapacidad'])->name('show');
 });
 
 Route::name('estudios.')->prefix('estudios')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verInfo_Estudio'])->name('show');
 });
+Route::name('estudios_trabajador.')->prefix('estudios_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Estudio'])->name('show');
+});
 
 Route::name('vacunas.')->prefix('vacunas')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verInfo_Vacuna'])->name('show');
 });
+Route::name('vacunas_trabajador.')->prefix('vacunas_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Vacuna'])->name('show');
+});
 
 Route::name('info_medica.')->prefix('info_medica')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Medica'])->name('show');
+});
+Route::name('info_medica_trabajador.')->prefix('info_medica_trabajador')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verInfo_Medica'])->name('show');
 });

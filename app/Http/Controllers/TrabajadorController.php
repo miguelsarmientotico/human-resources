@@ -990,6 +990,7 @@ class TrabajadorController extends Controller
             }
 
             foreach($form as $data){
+                // dd($form);
                 $infoVacuna = new TempInfoVacuna();
 
                 $infoVacuna->info_validacion_id = $info_validaciones[6]->info_validacion_id;
@@ -997,7 +998,7 @@ class TrabajadorController extends Controller
                 $infoVacuna->estado = "ND";
 
                 $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                $infoVacuna->persona_id = $person->id;
+                $infoVacuna->persona_id = $data->persona_id;
                 $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                 $infoVacuna->numero_dosis = $data->numero_dosis;
                 $infoVacuna->fabricante_lote = $data->fabricante_lote;
@@ -1082,7 +1083,7 @@ class TrabajadorController extends Controller
                 if($data->id != null){
                     $infoVacuna = TempInfoVacuna::find($data->id);
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                    // $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->persona_id = $data->persona_id;
                     $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
@@ -1097,7 +1098,7 @@ class TrabajadorController extends Controller
                     $infoVacuna->estado = "ND";
 
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                    $infoVacuna->persona_id = $person->id;
+                    $infoVacuna->persona_id = $data->persona_id;
                     $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
@@ -1216,7 +1217,7 @@ class TrabajadorController extends Controller
 
                 $file = $request->file('documento');
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
-                $persona = Persona::find($perso->id);
+                $persona = Persona::find($person->id);
                 $file->move(\Storage::path($persona->path), $name);
 
                 $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
@@ -1401,6 +1402,82 @@ class TrabajadorController extends Controller
             ]);
         } catch (\Exception $e) {
             \Log::warning('verDocumento_DocumentoIdentidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Idioma($id)
+    {
+        try {
+            $info_idioma = TempInfoIdioma::find($id);
+            $archivo =  $info_idioma->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('ververInfo_Idioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Discapacidad($id)
+    {
+        try {
+            $info_discapacidad = TempInfoDiscapacidad::find($id);
+            $archivo =  $info_discapacidad->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Discapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Estudio($id)
+    {
+        try {
+            $estudio = TempEstudio::find($id);
+            $archivo =  $estudio->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Vacuna($id){
+        try{
+            $persona = TempPersona::find($id);
+            \Log::info("mi persona es " .$persona);
+            $info_vacuna = TempInfoVacuna::where('persona_id', $persona->id)->first();
+            \Log::info("info_vacuna".$info_vacuna);
+            $archivo =  $info_vacuna->documento_legajo->archivo;
+            \Log::info("archivos".$archivo);
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        }
+        catch (\Exception $e) {
+            \Log::warning('verInfo_Vacuna, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "Ocurrió un error al descargar el documento";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
