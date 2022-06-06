@@ -50,7 +50,7 @@
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Pais:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Pais:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Pais"
@@ -58,10 +58,27 @@
                     required                    
                     >
                     </b-form-input>
-                  </b-form-group>                 
+                  </b-form-group>                  -->
+                <b-form-group id="input-group-21" label="País:" label-for="input-21"
+                style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
+                >
+                  <v-select
+                    v-model="form.paisN"
+                    :options="optionPais"
+                    label="text"
+                    value="value"
+                    :reduce="(pais) => pais.value"
+                    placeholder="Búsqueda por nombre de país"
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0 input"
+                    size="lg"
+                    style="border-radius:8px;"
+                    trim
+                  />
+                </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Departamento:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Departamento:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Departamento"
@@ -69,7 +86,25 @@
                     required                    
                     >
                     </b-form-input>
-                  </b-form-group>
+                  </b-form-group> -->
+                <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
+                class="label"
+                invalid-feedback="Indique departamento">
+                    <v-select
+                      v-model="form.departamentoN"
+                      :options="optionDepartamentoN"
+                      label="text"
+                      value="value"
+                      :reduce="(departamento) => departamento.value"
+                      placeholder="Búsqueda por nombre de departamento"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                </b-form-group>
+
                 </b-col>                                             
               </b-row>
               <b-row>
@@ -355,43 +390,227 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validaciones"],
+  props: ["info_validaciones","temp_direccion_N","temp_direccion_U","temp_direccion_D","ubicaciones"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
     FormCargoLaboral,
   },
   data() {
-    //const responseTipoInstituciones = await axios.get(`escalafon/tipo_instituciones`);
-    //const responseUbigeos = await axios.get(`escalafon/ubigeos`);
-    //console.log(responseTipoInstituciones);
-    //console.log(responseUbigeos);
     return {
       accion: "",
       institucionForm: {
         parent_id: null,
       },
+
       // ejemplo para los selects
       selected: null,
       options: [
           { value: null, text: 'Seleccione una opcion' }
-      ]
+      ],
       // datapicker'
+      optionPais:[],
+      form_nacimiento: {
+        ubigeo_id: null,
+        direccion: "No Disponible",
+        referencia: "No Disponible",
+        tipo: 'N',
+        persona_id: this.persona_id,
+      },
+
+      form_direccion: {
+        ubigeo_id: null,
+        direccion: null,
+        referencia: null,
+        tipo: 'U',
+        persona_id: this.persona_id,
+      },
+
+      form_dni: {
+        ubigeo_id: null,
+        direccion: null,
+        referencia: null,
+        tipo: 'D',
+        persona_id: this.persona_id,
+      },
+      form: {
+        paisN: "PERU",
+        departamentoN: null,
+        provinciaN: null,
+
+        paisDA: "PERU",
+        departamentoDA: null,
+        provinciaDA: null,
+
+        paisDNI: "PERU",
+        departamentoDNI: null,
+        provinciaDNI: null,
+      },
+      optionPais:[],
+
+      optionDepartamentoN:[],
+      optionDepartamentoDA:[],
+      optionDepartamentoDNI:[],
+
+      optionProvinciaN:[],
+      optionProvinciaDA:[],
+      optionProvinciaDNI:[],
+
+      optionDistritoN: [],
+      optionDistritoDA: [],
+      optionDistritoDNI: [],
+      state_registro: false,
     };
+    
   },
   created() {
-    if (!this.dependencia || !this.dependencia.id) {
-      this.accion = "Crear";
-    } else {
-      this.institucionForm = {
-        nombre: this.dependencia.nombre,
-        parent_id: this.dependencia.parent_id,
-        acronimo: this.dependencia.acronimo,
-        short: this.dependencia.short,
-      };
+    // if (!this.dependencia || !this.dependencia.id) {
+    //   this.accion = "Crear";
+    // } else {
+    //   this.institucionForm = {
+    //     nombre: this.dependencia.nombre,
+    //     parent_id: this.dependencia.parent_id,
+    //     acronimo: this.dependencia.acronimo,
+    //     short: this.dependencia.short,
+    //   };
 
-      this.accion = "Mostrar";
-    }
+    //   this.accion = "Mostrar";
+    // }
+    console.log(this.ubicaciones);
+    for (let u of this.ubicaciones) {
+      console.log(u.tipo);
+        switch (u.tipo) {
+          case "N":
+            this.form_nacimiento = {
+              ubigeo_id: u.ubigeo_id,
+              direccion: u.direccion,
+              referencia: u.referencia,
+              tipo: 'N',
+              persona_id: this.persona_id,
+            }
+            this.form.paisN = u.pais;
+            console.log("paiss " +u.pais);
+            this.form.departamentoN = u.departamento;
+            this.form.provinciaN = u.provincia;
+            
+            break;
+          case "U": 
+            this.form_direccion = {
+              ubigeo_id: u.ubigeo_id,
+              direccion: u.direccion,
+              referencia: u.referencia,
+              tipo: 'U',
+              persona_id: this.persona_id,
+            }
+            this.form.paisDA = u.pais;
+            this.form.departamentoDA = u.departamento;
+            this.form.provinciaDA = u.provincia;
+            break;
+          case "D":
+            this.form_dni = {
+              ubigeo_id: u.ubigeo_id,
+              direccion: u.direccion,
+              referencia: u.referencia,
+              tipo: 'D',
+              persona_id: this.persona_id,
+            }
+            this.form.paisDNI = u.pais;
+            this.form.departamentoDNI = u.departamento;
+            this.form.provinciaDNI = u.provincia;
+            break;
+        }
+      }
+    this.loadPaises();
+    this.loadDepartamentos();
+  },
+  watch: {
+    "form.departamentoN" (val) {
+      if (val != null) {
+        this.loadProvinciasN(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form.provinciaN = null;
+          this.form_nacimiento.ubigeo_id = null;
+        }
+      }
+    },
+    "form.departamentoDA" (val) {
+      if (val != null) {
+        this.loadProvinciasDA(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form.provinciaDA = null;
+          this.form_direccion.ubigeo_id = null;
+        }
+      }
+    },
+    "form.departamentoDNI" (val) {
+      if (val != null) {
+        this.loadProvinciasDNI(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form.provinciaDNI = null;
+          this.form_dni.ubigeo_id = null;
+        }
+      }
+    },
+    "form.provinciaN" (val) {
+      if (val != null) {
+        this.loadDistritosN(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form_nacimiento.ubigeo_id = null;
+        }
+      }
+    },
+    "form.provinciaDA" (val) {
+      if (val != null) {
+        this.loadDistritosDA(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form_direccion.ubigeo_id = null;
+        }
+      }
+    },
+    "form.provinciaDNI" (val) {
+      if (val != null) {
+        this.loadDistritosDNI(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form_dni.ubigeo_id = null;
+        }
+      }
+    },
+    "form.paisN" (val) {
+      if (this.form.paisN != "PERU") {
+        if(this.optionPais.length){
+          var found = this.optionPais.find((element) => element.value == this.form.paisN);
+          this.form_nacimiento.ubigeo_id = found.id;
+        }
+      } else {
+        this.form.departamentoN = null;
+        this.form.provinciaN = null;
+        this.form_nacimiento.ubigeo_id = null;
+      }
+    },
+    "form.paisDA" (val) {
+      if (this.form.paisDA != "PERU") {
+        if(this.optionPais.length){
+          var found = this.optionPais.find((element) => element.value == this.form.paisDA);
+          this.form_direccion.ubigeo_id = found.id;
+        }
+      } else {
+        this.form.departamentoDA = null;
+        this.form.provinciaDA = null;
+        this.form_direccion.ubigeo_id = null;
+      }
+    },
+    "form.paisDNI" (val) {
+      if (this.form.paisDNI != "PERU") {
+        if(this.optionPais.length){
+          var found = this.optionPais.find((element) => element.value == this.form.paisDNI);
+          this.form_dni.ubigeo_id = found.id;
+        }
+      } else {
+        this.form.departamentoDNI = null;
+        this.form.provinciaDNI = null;
+        this.form_dni.ubigeo_id = null;
+      }
+    },
   },
   methods: {
     formatter (value) {
@@ -410,6 +629,88 @@ export default {
     },
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
+    },
+    async loadPaises() {
+      await axios
+        .get(`api/ubigeos/paises`)
+        .then(response => {
+          this.optionPais = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+        async loadDepartamentos() {
+      await axios
+        .get(`api/ubigeos/departamentos`)
+        .then(response => {
+          this.optionDepartamentoN = response.data;
+          this.optionDepartamentoDA = response.data;
+          this.optionDepartamentoDNI = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadProvinciasN(departamento_id) {
+      await axios
+        .get(`api/ubigeos/${departamento_id}/provincias`)
+        .then(response => {
+          this.optionProvinciaN = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadProvinciasDA(departamento_id) {
+      await axios
+        .get(`api/ubigeos/${departamento_id}/provincias`)
+        .then(response => {
+          this.optionProvinciaDA = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadProvinciasDNI(departamento_id) {
+      await axios
+        .get(`api/ubigeos/${departamento_id}/provincias`)
+        .then(response => {
+          this.optionProvinciaDNI = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadDistritosN(provincia_id) {
+      await axios
+        .get(`api/ubigeos/${provincia_id}/distritos`)
+        .then(response => {
+          this.optionDistritoN = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadDistritosDA(provincia_id) {
+      await axios
+        .get(`api/ubigeos/${provincia_id}/distritos`)
+        .then(response => {
+          this.optionDistritoDA = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadDistritosDNI(provincia_id) {
+      await axios
+        .get(`api/ubigeos/${provincia_id}/distritos`)
+        .then(response => {
+          this.optionDistritoDNI = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
     },   
   },
 };
