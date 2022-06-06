@@ -14,10 +14,17 @@
             <b-button variant="warning" v-b-modal.modal-observacion>
               Observacion <b-icon icon="plus-circle"></b-icon>
               </b-button>
-            <b-modal id="modal-observacion" size="xl" centered title="Observaciones">
+              <b-modal 
+                id="modal-observacion" 
+                size="xl" 
+                centered 
+                title="Observaciones"
+                @ok="cambiar_observacion"
+              >
               <p class="my-4">
                 <b-form-textarea
                   id="textarea"
+                  v-model="tempObservacion.observacion"
                   placeholder="Descripcion de la Obsernacion..."
                   rows="3"
                   max-rows="6"
@@ -251,7 +258,48 @@
                </b-card-header>
               <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                 <b-card-body>
-                  <b-card-text>Informacion Antigua del Usuario</b-card-text>
+                  <b-card-text>
+                    Nombres:
+                    &emsp;
+                    {{validacion.persona.nombres}}
+                    <br>
+                    Apellido Paterno:
+                    &emsp;
+                    {{validacion.persona.apellido_paterno}}
+                    <br>
+                    Apellido Materno:
+                    &emsp;
+                    {{validacion.persona.apellido_materno}}
+                    <br>
+                    Nacionalidad:
+                    &emsp;
+                    {{validacion.persona.nacionalidad}}
+                    <br>
+                    Sexo:
+                    &emsp;
+                    {{validacion.persona.sexo}}
+                    <br>
+                    Fecha de Nacimiento:
+                    &emsp;
+                    {{validacion.persona.fecha_nacimiento}}
+                    <br>
+                    Correo Institucional:
+                    &emsp;
+                    {{validacion.persona.correo_institucional}}
+                    <br>
+                    Correo Principal:
+                    &emsp;
+                    {{validacion.persona.correo_principal}}
+                    <br>
+                    Estado Civil:
+                    &emsp;
+                    {{validacion.persona.estado_civil}}
+                    <br>
+                    Grupo Sanguineo:
+                    &emsp;
+                    {{validacion.persona.grupo_sanguineo}}
+                    <br>
+                  </b-card-text>
                 </b-card-body>
               </b-collapse>
              </b-card>
@@ -312,7 +360,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion","info_validaciones","temp_persona","temp_info_numeros"],
+  props: ["validacion", "info_validacion","info_validaciones","temp_persona","temp_info_numeros"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -325,6 +373,9 @@ export default {
     //console.log(responseUbigeos);
     return {
       accion: "",
+      tempObservacion: {
+        observacion: ""
+      },
       tempPersonaForm: {
       },
       tempInfoNumeros: [],
@@ -357,6 +408,7 @@ export default {
         sexo: this.temp_persona.sexo,
         estado_civil: this.temp_persona.estado_civil
       };
+      this.tempObservacion.observacion = this.info_validacion.observacion;
       this.tempInfoNumeros = this.temp_info_numeros;
       console.log("personas", this.tempPersonaForm);
       this.accion = "Mostrar";
@@ -376,7 +428,12 @@ export default {
       // debugger;
       console.log("this.legajoForm:", this.tempPersonaForm);
       this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
+      this.accion = 'Mostrar';
       //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
+    },
+    cambiar_observacion() {
+      console.log("observacionessss");
+      this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
     },
     completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);
