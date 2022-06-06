@@ -130,7 +130,7 @@ class TrabajadorController extends Controller
             ->where('temp_info_vacunas.persona_id', $finduser->id)
             ->orderBy('temp_info_vacunas.id', 'ASC')
             ->get();
-
+        // dd($info_vacunas->toArray());
 
         $info_datos_medicos = TempInfoMedico::select('temp_info_medicos.*')
             ->where('temp_info_medicos.persona_id', $finduser->id)
@@ -185,6 +185,7 @@ class TrabajadorController extends Controller
         $info_estudios = ($info_estudios->count()!=0) ? $info_estudios : [];
         $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
         $info_discapacidades = ($info_discapacidades->count()!=0) ? $info_discapacidades : [];
+        $info_vacunas = ($info_vacunas->count()!=0) ? $info_vacunas : [];
 
         return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol'));
     }
@@ -998,7 +999,7 @@ class TrabajadorController extends Controller
                 $infoVacuna->estado = "ND";
 
                 $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                $infoVacuna->persona_id = $data->persona_id;
+                $infoVacuna->persona_id = $person->id;
                 $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                 $infoVacuna->numero_dosis = $data->numero_dosis;
                 $infoVacuna->fabricante_lote = $data->fabricante_lote;
@@ -1083,7 +1084,7 @@ class TrabajadorController extends Controller
                 if($data->id != null){
                     $infoVacuna = TempInfoVacuna::find($data->id);
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                    $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->persona_id = $person->id;
                     $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
@@ -1098,7 +1099,7 @@ class TrabajadorController extends Controller
                     $infoVacuna->estado = "ND";
 
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                    $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->persona_id = $person->id;
                     $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
