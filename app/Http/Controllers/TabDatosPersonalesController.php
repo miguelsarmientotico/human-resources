@@ -7,6 +7,7 @@ use App\Models\Validacione;
 use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
 use App\Models\TempPersona;
+use App\Models\Persona;
 use App\Models\TempInfoNumero;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
@@ -31,6 +32,8 @@ class TabDatosPersonalesController extends Controller
       ->where('info_validacion_id', $info_validacion->id)
       ->first();
 
+    //$persona = Persona
+
     $temp_info_numeros = TempInfoNumero::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->orderBy('id','ASC')
@@ -45,7 +48,7 @@ class TabDatosPersonalesController extends Controller
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){
-    dd($request);
+    return redirect()->back()->with($result);
   }
 
   public function store(){
@@ -55,7 +58,7 @@ class TabDatosPersonalesController extends Controller
   }
 
   public function cambiar_estado(InfoValidacion $info_validacion, Request $request){
-    if($request){
+    if($request===1){
       $info_validacion->estado_id = 1;
     }
     else{
@@ -67,6 +70,23 @@ class TabDatosPersonalesController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
+    return redirect()->back()->with($result);
+  }
+
+  public function putObservacion(InfoValidacion $info_validacion, Request $request){
+    if($request===1){
+      $info_validacion->estado_id = 1;
+    }
+    else{
+      $info_validacion->estado_id = 2;
+    }
+    if ($info_validacion->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
+    return redirect()->back()->with($result);
   }
 
 }

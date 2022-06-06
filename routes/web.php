@@ -489,7 +489,8 @@ Route::name('trabajador.')->prefix('trabajador')->group(function () {
   Route::get('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'showTab'])->name('tab_datos_personales.show_tab');
 
   Route::put('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'update'])->name('tab_datos_personales.update');
-  Route::put('/tab_datos_personales/{info_validacion}', [TabDatosPersonalesController::class, 'cambiar_estado'])->name('tab_datos_personales.cambiar_estado');
+
+  Route::put('/estados/{info_validacion}', [TabDatosPersonalesController::class, 'cambiar_estado'])->name('estados.cambiar_estado');
 
 
   Route::get('/tab_datos_vacunaciones/{info_validacion}', [TabDatosVacunacionesController::class, 'showTab'])->name('tab_datos_vacunaciones.show_tab');
