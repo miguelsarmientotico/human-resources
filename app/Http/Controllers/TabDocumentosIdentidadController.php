@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\Validacione;
 use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
+use App\Models\TempDocumentoIdentidad;
+use App\Models\DocumentoIdentidad;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -23,12 +25,48 @@ class TabDocumentosIdentidadController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('info_validaciones'));
+    $info_tempDocumentoIdentidad= TempDocumentoIdentidad::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    $id_persona = Validacione::select('*')
+      ->where('id', $info_validaciones[0]->validacion_id)
+      ->orderBy('id', 'ASC')
+      ->first();
+    $documentoIdentidad = DocumentoIdentidad::select('*')
+      ->where('persona_id',  $id_persona->persona_id)
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    \Log::info("info_".$info_validaciones[0]->validacion_id);
+    \Log::info("mi Documento_".$documentoIdentidad);
+    // \Log::info("validaciones".$info_tempDocumentoIdentidad);
+
+
+    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('info_validacion','info_validaciones','info_tempDocumentoIdentidad','documentoIdentidad'));
   }
 
-  public function update(){
-  }
+  public function update(InfoValidacion $info_validacion, Request $request){
+    \Log::info("1".$info_validacion);
 
+
+    \Log::info("2_".$request);
+    $newData = $request->all();
+    $form = json_decode($newData['vacunaForm']);
+    \Log::info("2_2".$form );
+  }
+  public function actualizarDocumento(InfoValidacion $info_validacion, Request $request )
+  {
+    \Log::info("1_".$info_validacion);
+    \Log::info("2_".$request);
+    // foreach ($request as $key => $detalle) {
+    //   \Log::info("aaa".$detalle);
+    // }
+    // $newData = $request->all();
+    // $form = json_decode($newData['documento']);
+    // \Log::info("2_".$form);
+  }
   public function store(){
   }
 

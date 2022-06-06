@@ -514,9 +514,11 @@ export default {
     };
   },
   created() {
+    
     if(!this.ubicaciones.length){
       this.accion = "Crear";
     } else {
+      console.log("kakak "+this.ubicaciones);
       for (let u of this.ubicaciones) {
         switch (u.tipo) {
           case "N":

@@ -1410,8 +1410,7 @@ export default {
             this.filter2.signo+
             "&valor="+
             this.filter2.valor
-            const response = await axios.get(
-            `https://desarrollo.unsa.edu.pe/rrhh/robert/rrhh/public/escalafon/reportes-general/listar-nodefinidos-personas${params}`
+            const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-nodefinidos-personas${params}`
            )
 
             this.items = response.data;
@@ -1450,6 +1449,7 @@ export default {
            };
 
           case 1 :  {
+            console.log("link "+process.env.MIX_APP_URL+`escalafon/reportes-general/listar-general-persona`);
             let params =
             "?tipo_sexo=" +
             this.filter2.sexo +
@@ -1461,9 +1461,7 @@ export default {
             this.filter2.signo+
             "&valor="+
             this.filter2.valor
-            const response = await axios.get(
-            `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-general-persona${params}`
-           )
+            const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-general-persona${params}`)
              this.items = response.data;
              this.totalRows = this.items.length
              break;
@@ -1480,9 +1478,7 @@ export default {
             this.filterGrados.tipo_instituciones.value+
             "&fecha_obtencion="+
             this.filterGrados.fecha_obtencion
-            const response = await axios.get(
-            `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-grado-persona${params}`
-           )
+            const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-grado-persona${params}`)
              this.items = response.data;
              this.totalRows = this.items.length
              break;
@@ -1497,8 +1493,7 @@ export default {
               this.filterIdioma.idioma.value+
               "&es_principal="+
               this.filterIdioma.es_principal
-              const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-idioma-persona${params}`
+              const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-idioma-persona${params}`
             )
               this.items = response.data;
               this.totalRows = this.items.length
@@ -1515,8 +1510,7 @@ export default {
               this.filterVacuna.tipo_vacuna+
               "&fabricante_vacuna="+
               this.filterVacuna.fabricante_vacuna
-              const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-vacuna-persona${params}`
+              const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-vacuna-persona${params}`
             )
            
               this.items = response.data;
@@ -1536,9 +1530,7 @@ export default {
               this.filterHistorialMedico.fecha_inicio_descanso+
               "&fecha_fin_descanso="+
               this.filterHistorialMedico.fecha_fin_descanso
-              const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-historial-medico-persona${params}`
-            )
+              const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-historial-medico-persona${params}`)
            
               this.items = response.data;
               this.totalRows = this.items.length
@@ -1554,9 +1546,7 @@ export default {
               this.filterContadorPersona.valor_minimo+
               "&valor_amplitud="+
               this.filterContadorPersona.valor_amplitud
-              const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-contador-persona${params}`
-            )
+              const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-contador-persona${params}`)
            
               this.items = response.data;
               console.log(this.items);
@@ -1592,8 +1582,7 @@ export default {
               this.filterContadorPersonaDependencia.condicion_trabajador.value+
               "&categoria_trabajador="+
               this.filterContadorPersonaDependencia.categoria_trabajador.value
-              const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-contador-dependencia-persona${params}`
+              const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-contador-dependencia-persona${params}`
             )
             
               this.items = response.data;
@@ -1638,8 +1627,7 @@ export default {
               this.filterContadorPersonaDependencia.condicion_trabajador.value+
               "&categoria_trabajador="+
               this.filterContadorPersonaDependencia.categoria_trabajador.value
-              const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-noregistrados-personas${params}`
+              const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-noregistrados-personas${params}`
             )
             
               this.items = response.data;
@@ -1696,8 +1684,7 @@ export default {
               item.descripcion+
               "&sexo="+
               item.sexo
-              const response = await axios.get(
-              `https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/listar-dependencia-personas${params}`
+              const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-dependencia-personas${params}`
             )
             this.items2 = response.data;
             this.lista_personas=[];
@@ -1789,7 +1776,7 @@ export default {
           this.filter2.estado_civil+
           "&tipo_grupo_sanguineo="+
           this.filter2.grupo_sanguineo
-          window.open(`https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/generalPersona/export${params}`, "_blank");
+          window.open(process.env.MIX_APP_URL+`escalafon/reportes-general/generalPersona/export${params}`, "_blank");
           break;
         }
         case 2 :{
@@ -1800,7 +1787,7 @@ export default {
             this.filterGrados.institucion.value+
             "&tipo_institucion="+
             this.filterGrados.tipo_instituciones.value
-            window.open(`https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/generalGrados/export${params}`, "_blank");
+            window.open(process.env.MIX_APP_URL+`escalafon/reportes-general/generalGrados/export${params}`, "_blank");
             break;
         }
         case 6 :{
@@ -1811,7 +1798,7 @@ export default {
               this.filterContadorPersona.valor_minimo+
               "&valor_amplitud="+
               this.filterContadorPersona.valor_amplitud
-            window.open(`https://desarrollo.unsa.edu.pe/rrhh/beta/rrhh/public/escalafon/reportes-general/general-contador-personas/export${params}`, "_blank");
+            window.open(process.env.MIX_APP_URL+`escalafon/reportes-general/general-contador-personas/export${params}`, "_blank");
             break;
         }
          default:

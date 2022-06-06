@@ -237,8 +237,7 @@ export default {
       const json = JSON.stringify(this.idiomaForm);
       formData.append("idiomaForm", json);
 
-      if(this.rol != 5){
-       axios
+      axios
         .post("escalafon/registrar-idioma", formData, config)
         .then((response) => {
           if(response.data.status){
@@ -252,22 +251,6 @@ export default {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
-      } else {
-       axios
-        .post("trabajador/registrar-idioma", formData, config)
-        .then((response) => {
-          if(response.data.status){
-            this.idioma_id = response.data.idioma_id;
-            if(this.files.file_doc != null) this.has_file = true;
-            this.accion = "Mostrar";
-            this.show_mensaje(response.data.mensaje, response.data.status);
-          }
-        })
-        .catch((error) => {
-          this.$forceUpdate();
-          console.log("Error: " + error);
-        });
-      }
     },
     actualizar() {
       let id_idioma =  this.idioma_id == null ? this.info_idioma.id : this.idioma_id;

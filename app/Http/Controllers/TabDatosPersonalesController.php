@@ -37,19 +37,36 @@ class TabDatosPersonalesController extends Controller
       ->get();
 
     return Inertia::render('Escalafon/TabsValidaciones/TabDatosPersonales/index', compact(
+      'info_validacion',
       'info_validaciones',
       'temp_persona',
       'temp_info_numeros'
     ));
   }
 
-  public function update(){
+  public function update(InfoValidacion $info_validacion, Request $request){
+    dd($request);
   }
 
   public function store(){
   }
 
-  public function deleteTab(){
+  public function delete(){
+  }
+
+  public function cambiar_estado(InfoValidacion $info_validacion, Request $request){
+    if($request){
+      $info_validacion->estado_id = 1;
+    }
+    else{
+      $info_validacion->estado_id = 2;
+    }
+    if ($info_validacion->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
   }
 
 }

@@ -41,7 +41,7 @@ class LoginWithGoogleController extends Controller
                 // auth()->user()->info_validaciones = 12;
                 
                 Auth::login($finduser);
-                \Log::info($finduser);
+                // \Log::info(auth()->user()->id);
                 return redirect()->intended('admin/dashboard');
             }else{
                
