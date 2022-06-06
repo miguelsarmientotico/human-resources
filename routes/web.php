@@ -130,6 +130,7 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
   Route::name('admin.')->prefix('admin')->group(function () {
     Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
   });
+  
   Route::name('trabajador.')->prefix('trabajador')->group(function () {
     Route::get('/datos-personales', [TrabajadorController::class, 'show'])->name('datos-personales.index');
     Route::resource('personales', TrabajadorController::class)->parameters(['personales' => 'personal']);
