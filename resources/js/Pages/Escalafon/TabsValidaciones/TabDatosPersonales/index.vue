@@ -375,14 +375,14 @@ export default {
     actualizar() {
       // debugger;
       console.log("this.legajoForm:", this.tempPersonaForm);
-      this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), true);
+      this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
       //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
     },
     completo() {
-      this.$inertia.put(route("escalafon.tab_datos_personales.cambiar_estado", [this.info_validacion.id]), true);
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);
     },
     incompleto() {
-      this.$inertia.put(route("escalafon.tab_datos_personales.cambiar_estado", [this.info_validacion.id]), false);
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
