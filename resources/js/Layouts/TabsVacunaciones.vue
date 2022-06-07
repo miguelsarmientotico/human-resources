@@ -416,7 +416,8 @@ export default {
       const json = JSON.stringify(this.vacunaForm);
       formData.append("vacunaForm", json);
 
-      axios
+      if(this.rol != 5){
+        axios
         .post("escalafon/registrar-vacunas", formData, config)
         .then((response) => {
           if (response.data.status) {
@@ -429,6 +430,21 @@ export default {
         .catch((error) => {
           console.log("Error:" + error);
         });
+      }else{        
+        axios
+        .post("trabajador/registrar-vacunas", formData, config)
+        .then((response) => {
+          if (response.data.status) {
+            this.vacuna_id = response.data.persona_id;
+            if (this.files.file_doc != null) this.has_file = true;
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          console.log("Error:" + error);
+        });
+      }
     },
     actualizar() {
       const config = {
