@@ -47,50 +47,73 @@
                 <span class="p-2 text-white d-block bg-dark">Informacion del Vacuna</span>
               </b-col>
             </b-row>
-            <div class="card-header">
-              <b-row>
+            <div class="card-header" v-for="(original, i) in infoVacuna" :key="i">
+              <b-row
+              >
                 <b-col>
-                  <b-form-group id="input-group-1" label="Tipo de Vacuna:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Tipo de Vacuna"
-                    placeholder="Tipo de Vacuna"
-                    required                    
+                  <b-form-group label="Tipo de Vacuna:" class="label" label-size="sm">
+                    <b-form-select
+                    size="sm"
+                    v-model="original.tipo_vacuna_id"   
+                    :options="optionVacuna"                  
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0 input"
+                    trim              
                     >
-                    </b-form-input>
+                    </b-form-select>
                   </b-form-group>                 
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Numero de Dosis:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Numero de Dosis"
-                    placeholder="Numero de Dosis"
-                    required                    
+                  <b-form-group
+                    label-size="sm" label="Número de Dosis:" class="label"
                     >
-                    </b-form-input>
-                  </b-form-group>
+                      <b-form-select
+                        size="sm"
+                        v-model="original.numero_dosis"
+                        class="input mt-0"
+                        :options="optionNDosis"
+                        trim
+                        :disabled="accion == 'Mostrar'"
+                      >
+                      </b-form-select>
+                    </b-form-group>
                 </b-col>                             
               </b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Fecha de Vacunacion:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Fecha de Vacunacion:" label-for="input-2"
+                  label-size="sm"
+                  >
                     <b-form-input
-                    id="input-1"
-                    type="Fecha de Vacunacion"
+                    v-model="original.fecha_vacuna"
+                    type= "date"
                     placeholder="Fecha de Vacunacion"
+                    :readonly="accion == 'Mostrar'"
+                    size="sm"
+                    class="mb-2 input"
+                    locale="es-ES"
+                    :date-format-options="{
+                      year: 'numeric',
+                      month: 'numeric',
+                      day: 'numeric',
+                    }"
                     required                    
                     >
                     </b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Fabricante - #Lote:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Fabricante - #Lote:" label-for="input-2"
+                    label-size="sm"
+                  >
                     <b-form-input
-                    id="input-1"
-                    type="Fabricante - #Lote"
+                    size="sm"
+                    v-model="original.fabricante_lote"
                     placeholder="Fabricante - #Lote"
-                    required                    
+                    :readonly="accion == 'Mostrar'"
+                    required   
+                    class="input"          
+                    trim       
                     >
                     </b-form-input>
                   </b-form-group>
@@ -98,18 +121,21 @@
               </b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Lugar de Vacunacion:" label-for="input-2">
+                  <b-form-group id="input-group-1" label="Lugar de Vacunacion:" label-for="input-2"
+                  label-size="sm"
+                  >
                     <b-form-input
-                    id="input-1"
-                    type="Lugar de Vacunacion"
+                    v-model="original.lugar_direccion"
+                    :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese el lugar de Vacunacion"
-                    required                    
+                    size="sm"
+                    class="input"
+                    required     
+                    trim               
                     >
                     </b-form-input>
                   </b-form-group>
-                </b-col>
-                <b-col>               
-                </b-col>                             
+                </b-col>                          
               </b-row>                           
             </div>
           </b-col>
@@ -176,7 +202,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validaciones"],
+  props: ["info_validacion","info_validaciones","info_tempInfoVacunacion","infoVacuna"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -192,7 +218,13 @@ export default {
       institucionForm: {
         parent_id: null,
       },
+      optionVacuna:[],
       // ejemplo para los selects
+      optionNDosis: [
+        { value: "1  ", text: "Primera" },
+        { value: "2", text: "Segunda" },
+        { value: "3", text: "Tercera" },
+      ],
       selected: null,
       options: [
           { value: null, text: 'Seleccione una opcion' }
@@ -201,6 +233,11 @@ export default {
     };
   },
   created() {
+    console.log("info_validacion", this.info_validacion);
+    console.log("info_validaciones", this.info_validaciones);
+    console.log("info_tempInfoVacunacion", this.info_tempInfoVacunacion);
+    console.log("infoVacuna", this.infoVacuna);
+    
     if (!this.dependencia || !this.dependencia.id) {
       this.accion = "Crear";
     } else {
@@ -213,6 +250,7 @@ export default {
 
       this.accion = "Mostrar";
     }
+    this.buscarTipoVacuna();
   },
   methods: {
     formatter (value) {
@@ -232,6 +270,16 @@ export default {
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
     },   
+    async buscarTipoVacuna() {
+      await axios
+        .get(`api/vacu_tipos/tipo-vacunas`)
+        .then((response) => {
+          this.optionVacuna = response.data;
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    },
   },
 };
 </script>
