@@ -157,16 +157,27 @@
               </b-collapse>
              </b-card>
 
-             <b-card no-body class="mb-1">
+            <b-card no-body class="mb-1">
                <b-card-header header-tag="header" class="p-1" role="tab">
                  <b-button block v-b-toggle.accordion-2 variant="info">Documento 1</b-button>
                </b-card-header>
               <b-collapse id="accordion-2" visible accordion="my-accordion" role="tabpanel">
                 <b-card-body>
-                  <b-card-text>Informacion de PDF</b-card-text>
+                  <b-card-text>
+                    <div  v-if="stateDoc === true">
+                        <iframe v-bind:src="urlDoc" width="100%" height="800px"
+                        title="website" style="border: 10px solid black;">
+                        </iframe>
+                    </div>
+                    <div v-else>
+                        No existe Documento
+                    </div>
+                 
+                  </b-card-text>
                 </b-card-body>
               </b-collapse>
              </b-card>
+
             </div>
           </b-col>
         </b-row>                                       
@@ -214,6 +225,8 @@ export default {
     //console.log(responseTipoInstituciones);
     //console.log(responseUbigeos);
     return {
+      stateDoc:false,
+      urlDoc:"",
       accion: "",
       institucionForm: {
         parent_id: null,
@@ -237,6 +250,7 @@ export default {
     console.log("info_validaciones", this.info_validaciones);
     console.log("info_tempInfoVacunacion", this.info_tempInfoVacunacion);
     console.log("infoVacuna", this.infoVacuna);
+    this.showDocument();
     
     if (!this.dependencia || !this.dependencia.id) {
       this.accion = "Crear";
@@ -279,6 +293,16 @@ export default {
         .catch((error) => {
           console.log(error);
         });
+    },
+    showDocument() {
+      // console.log();
+      let id_documento =  this.infoVacuna[0].persona_id;
+      if(id_documento!=null || id_documento!=''){
+        this.stateDoc=true;
+        this.urlDoc= process.env.MIX_APP_URL + `api/vacunas_trabajador/show/${id_documento}`;
+      }else{
+        this.stateDoc=false;
+      }
     },
   },
 };

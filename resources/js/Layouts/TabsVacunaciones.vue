@@ -518,7 +518,7 @@ export default {
       );
       }else{
            window.open(
-        process.env.MIX_APP_URL + `api/vacunas_trabajador/show/${this.persona_id}`,
+        process.env.MIX_APP_URL + `api/vacunas_trabajador/show/${this.info_vacunas[0].persona_id}`,
         "_blanck"
       );
       }
