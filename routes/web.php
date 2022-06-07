@@ -152,12 +152,21 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-numero', [TrabajadorController::class, 'actualizarNumero'])->name('actualizar_numero');
     Route::post('/registrar-documento', [TrabajadorController::class, 'registrarDocumento'])->name('registrar_documento');
     Route::post('/actualizar-documento/{documento_identidad}', [TrabajadorController::class, 'actualizarDocumento'])->name('actualizar_documento');
+
     // CONSULTA ESTUDIOS PERSONA
     Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
     // CONSULTA UBICACIONES PERSONA
     Route::get('consulta-ubicaciones/{persona}', [TrabajadorController::class, 'getUbicacionesDetalle'])->name('consulta-ubicaciones');
+    // AGREGANDO IDIOMAS CON ARCHIVOS
+    Route::post('/registrar-idioma', [TrabajadorController::class, 'registrarIdioma'])->name('registrar_idioma');
+    // AGREGANDO VACUNAS
+    Route::post('/registrar-vacunas', [TrabajadorController::class, 'registrarVacunas'])->name('registrar_vacunas');
+    // AGREGANDO DISCAPACIDADES CON ARCHIVOS
+    Route::post('/registrar-discapacidad', [TrabajadorController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
     // CONSULTA ESTUDIOS PERSONA
-    Route::get('consulta-estudios/{persona}', [PersonalController::class, 'getEstudios'])->name('consulta-estudios');
+    Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
+    // CONSULTA FAMILIARES PERSONA
+    Route::get('consulta-familiar/{persona}', [TrabajadorController::class, 'getFamiliar'])->name('consulta-familiar');
     // AGREGANDO DIRECCIONES  
     Route::post('/registrar-direcciones', [TrabajadorController::class, 'registrarDirecciones'])->name('registrar_direcciones');
     Route::post('/actualizar-direccion/{persona}', [TrabajadorController::class, 'actualizarDireccion'])->name('actualizar_direccion');
@@ -171,6 +180,10 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
     // ACTUALIZANDO VACUNAS
     Route::post('/actualizar-vacuna', [TrabajadorController::class, 'actualizarVacuna'])->name('actualizar_vacuna');
+    // ACTUALIZANDO FAMILIAR
+    Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
+    // AGREGANDO FAMILIARES
+    Route::post('/registrar-familiar', [TrabajadorController::class, 'registrarFamiliar'])->name('registrar_familiar');
   });
 });
 
