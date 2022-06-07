@@ -268,9 +268,16 @@ export default {
     },
     showDocument() {
       let id_discapacidad =  this.discapacidad_id == null ? this.info_discapacidad.id : this.discapacidad_id;
-      window.open(process.env.MIX_APP_URL + `api/discapacidades/show/${id_discapacidad}`,
+      if(this.rol!=5){
+        window.open(process.env.MIX_APP_URL + `api/discapacidades/show/${id_discapacidad}`,
           "_blanck"
       );
+      }else{
+        window.open(process.env.MIX_APP_URL + `api/discapacidades_trabajador/show/${id_discapacidad}`,
+          "_blanck"
+      );
+      }
+      
     },
   },
 };

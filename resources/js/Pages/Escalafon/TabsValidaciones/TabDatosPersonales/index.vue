@@ -415,7 +415,7 @@ export default {
     }
   },
   methods: {
-    formatter (value) {
+    formatter (value) {f
       if(parseInt(value)){
         return "";
       }

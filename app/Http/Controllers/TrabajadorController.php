@@ -130,7 +130,7 @@ class TrabajadorController extends Controller
             ->where('temp_info_vacunas.persona_id', $finduser->id)
             ->orderBy('temp_info_vacunas.id', 'ASC')
             ->get();
-
+        // dd($info_vacunas->toArray());
 
         $info_datos_medicos = TempInfoMedico::select('temp_info_medicos.*')
             ->where('temp_info_medicos.persona_id', $finduser->id)
@@ -185,6 +185,7 @@ class TrabajadorController extends Controller
         $info_estudios = ($info_estudios->count()!=0) ? $info_estudios : [];
         $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
         $info_discapacidades = ($info_discapacidades->count()!=0) ? $info_discapacidades : [];
+        $info_vacunas = ($info_vacunas->count()!=0) ? $info_vacunas : [];
 
         return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol'));
     }
@@ -392,7 +393,7 @@ class TrabajadorController extends Controller
 
                 $file = $request->file('documento');
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->persona_id);
-                $persona = Persona::find($form->persona_id);
+                $persona = TempPersona::find($temp_person->id);
                 $file->move(\Storage::path($persona->path), $name);
 
                 $archivo= new Archivo();
@@ -729,6 +730,75 @@ class TrabajadorController extends Controller
         }
     }
 
+    public function registrarDiscapacidad(Request $request)
+    {
+        $this->validate($request, [
+            'discapacidadForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['discapacidadForm']);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+            
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
+                $persona = Persona::find($temp_person->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $registro_discapacidad = new TempInfoDiscapacidad;
+
+            $registro_discapacidad->info_validacion_id = $info_validaciones[3]->info_validacion_id;
+            $registro_discapacidad->observaciones="undefined";
+            $registro_discapacidad->estado = "ND";
+            
+            $registro_discapacidad->tipo_discapacidad_id = $form->tipo_discapacidad_id;
+            $registro_discapacidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_discapacidad->persona_id = $person->id;
+            $registro_discapacidad->temp_persona_id = $temp_person->id;
+            $registro_discapacidad->save();
+
+            \DB::commit();
+            $msg = "Discapacidad registrada exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'discapacidad_id' => $registro_discapacidad->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarDiscapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar la discapacidad.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'discapacidad_id' => null]);
+        }
+    }
 
     public function actualizarDiscapacidad(Request $request, TempInfoDiscapacidad $registro_discapacidad)
     {
@@ -800,6 +870,81 @@ class TrabajadorController extends Controller
         }
     }
 
+    public function registrarVacunas(Request $request)
+    {
+        $this->validate($request, [
+            'vacunaForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['vacunaForm']);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+        
+        try{
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasFile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form[0]->tipo_documento_legajo_id);
+                $vacuna = TipoVacuna::find($form[0]->tipo_vacuna_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $vacuna->descripcion, $form[0]->persona_id);
+                $persona = Persona::find($form[0]->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            foreach($form as $data){
+                // dd($form);
+                $infoVacuna = new TempInfoVacuna();
+
+                $infoVacuna->info_validacion_id = $info_validaciones[6]->info_validacion_id;
+                $infoVacuna->observaciones="undefined";
+                $infoVacuna->estado = "ND";
+
+                $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
+                $infoVacuna->persona_id = $person->id;
+                $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
+                $infoVacuna->numero_dosis = $data->numero_dosis;
+                $infoVacuna->fabricante_lote = $data->fabricante_lote;
+                $infoVacuna->lugar_direccion = $data->lugar_direccion;
+                $infoVacuna->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+                $infoVacuna->temp_persona_id = $temp_person->id;
+                $infoVacuna->save();
+            }
+            \DB::commit();
+            $msg = "Registro de vacunación exitosa!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarVacuna, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar la vacuna.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
 
     public function actualizarVacuna(Request $request){
         $this->validate($request, [
@@ -866,7 +1011,7 @@ class TrabajadorController extends Controller
                 if($data->id != null){
                     $infoVacuna = TempInfoVacuna::find($data->id);
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
-                    // $infoVacuna->persona_id = $data->persona_id;
+                    $infoVacuna->persona_id = $person->id;
                     $infoVacuna->fecha_vacuna = $data->fecha_vacuna;
                     $infoVacuna->numero_dosis = $data->numero_dosis;
                     $infoVacuna->fabricante_lote = $data->fabricante_lote;
@@ -1000,7 +1145,7 @@ class TrabajadorController extends Controller
 
                 $file = $request->file('documento');
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
-                $persona = Persona::find($perso->id);
+                $persona = Persona::find($person->id);
                 $file->move(\Storage::path($persona->path), $name);
 
                 $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
@@ -1051,8 +1196,264 @@ class TrabajadorController extends Controller
         }
     }
 
+    public function actualizarFamiliar(Request $request, TempPersona $familiar){
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'max:250',
+            "form_nacimiento.referencia" => 'required|max:250',
+        ]);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+        try {
+            \DB::beginTransaction();
+            // dd($request->toArray());
+
+            $familiar->nombres = $request->form_familiar["nombres"];
+            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
+            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
+            $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
+            $familiar->sexo = $request->form_familiar["sexo"];
+            $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
+            $familiar->correo_principal = $request->form_familiar["correo_principal"];
+            // $familiar->telefono = $request->form_familiar["telefono"];
+            // $familiar->celular = $request->form_familiar["celular"];
+            $familiar->estado_civil = $request->form_familiar["estado_civil"];
+            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->update();
+            
+            // dd($familiar->toArray());
+
+            $info_direccion_nacimiento = TempInfoDireccion::where('persona_id', $familiar->id)->first();
+            
+            // dd($info_direccion_nacimiento);
+
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $familiar->id;
+            $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
+            $info_direccion_nacimiento->update();
+
+            \DB::commit();
+            $msg = "Familiar actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el familiar.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    
+    public function registrarFamiliar(Request $request){
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'max:250',
+        ]);
+
+        $finduser = User::where('email', auth()->user()->email)->first();
+        $automatizacion = new AutomatizacionController;
+        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+        try {
+            \DB::beginTransaction();
+
+            $familiar = new TempPersona;
+            $familiar->info_validacion_id =  $info_validaciones[5]->info_validacion_id;
+            $familiar->observaciones = "undefined";
+            $familiar->estado = "ND";
+            $familiar->nombres = $request->form_familiar["nombres"];
+            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
+            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
+            $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
+            $familiar->sexo = $request->form_familiar["sexo"];
+            $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
+            $familiar->correo_principal = $request->form_familiar["correo_principal"];
+            $familiar->estado_civil = $request->form_familiar["estado_civil"];
+            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->save();
+
+            $info_direccion_nacimiento = new TempInfoDireccion;
+            $info_direccion_nacimiento->info_validacion_id = $info_validaciones[5]->info_validacion_id;
+            $info_direccion_nacimiento->observaciones ="undefined";
+            $info_direccion_nacimiento->estado ="ND";
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
+            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $familiar->id;
+            $info_direccion_nacimiento->temp_persona_id = $temp_person->id; 
+            $info_direccion_nacimiento->save();
+
+            $tipo_familiar = new TempInfoFamiliar;
+            $tipo_familiar->info_validacion_id = $info_validaciones[5]->info_validacion_id;
+            $tipo_familiar->observaciones = "undefined";
+            $tipo_familiar->estado = "ND";
+            $tipo_familiar->titular_persona_id = $person->id;
+            $tipo_familiar->familiar_persona_id = $familiar->id;
+            $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
+            $tipo_familiar->save();
+
+            \DB::commit();
+            $msg = "Familiar registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'familia_id' => $familiar->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar el familiar.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'familia_id' => null]);
+        }
+    }
+
+    public function verDocumento_DocumentoIdentidad($id)
+    {
+        try {
+            $documento_identidad = TempDocumentoIdentidad::find($id);
+            \Log::info("aaa".$documento_identidad);
+            $archivo =  $documento_identidad->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verDocumento_DocumentoIdentidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Idioma($id)
+    {
+        try {
+            $info_idioma = TempInfoIdioma::find($id);
+            $archivo =  $info_idioma->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('ververInfo_Idioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Discapacidad($id)
+    {
+        try {
+            $info_discapacidad = TempInfoDiscapacidad::find($id);
+            $archivo =  $info_discapacidad->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Discapacidad, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Estudio($id)
+    {
+        try {
+            $estudio = TempEstudio::find($id);
+            $archivo =  $estudio->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Vacuna($id){
+        try{
+            $persona = TempPersona::find($id);
+            \Log::info("mi persona es " .$persona);
+            $info_vacuna = TempInfoVacuna::where('persona_id', $persona->id)->first();
+            \Log::info("info_vacuna".$info_vacuna);
+            $archivo =  $info_vacuna->documento_legajo->archivo;
+            \Log::info("archivos".$archivo);
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        }
+        catch (\Exception $e) {
+            \Log::warning('verInfo_Vacuna, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
     public function getNombreArchivo($documento_legajo, $descripcion, $num_doc){
         return strtolower($this->eliminar_acentos($documento_legajo.'_'.$descripcion.'_'.$num_doc.'_'.now()->format('Y-M-D_H:m:s').'.pdf'));
+    }
+    function eliminar_acentos($cadena){
+        //Reemplazamos la A y a
+		$cadena = str_replace(
+            array('Á', 'À', 'Â', 'Ä', 'á', 'à', 'ä', 'â', 'ª'),
+            array('A', 'A', 'A', 'A', 'a', 'a', 'a', 'a', 'a'),
+            $cadena
+            );
+     
+            //Reemplazamos la E y e
+            $cadena = str_replace(
+            array('É', 'È', 'Ê', 'Ë', 'é', 'è', 'ë', 'ê'),
+            array('E', 'E', 'E', 'E', 'e', 'e', 'e', 'e'),
+            $cadena );
+     
+            //Reemplazamos la I y i
+            $cadena = str_replace(
+            array('Í', 'Ì', 'Ï', 'Î', 'í', 'ì', 'ï', 'î'),
+            array('I', 'I', 'I', 'I', 'i', 'i', 'i', 'i'),
+            $cadena );
+     
+            //Reemplazamos la O y o
+            $cadena = str_replace(
+            array('Ó', 'Ò', 'Ö', 'Ô', 'ó', 'ò', 'ö', 'ô'),
+            array('O', 'O', 'O', 'O', 'o', 'o', 'o', 'o'),
+            $cadena );
+     
+            //Reemplazamos la U y u
+            $cadena = str_replace(
+            array('Ú', 'Ù', 'Û', 'Ü', 'ú', 'ù', 'ü', 'û'),
+            array('U', 'U', 'U', 'U', 'u', 'u', 'u', 'u'),
+            $cadena );
+     
+            //Reemplazamos la N, n, C y c
+            $cadena = str_replace(
+            array('Ñ', 'ñ', 'Ç', 'ç'),
+            array('N', 'n', 'C', 'c'),
+            $cadena
+            );
+            
+            return $cadena;
     }
 }
 

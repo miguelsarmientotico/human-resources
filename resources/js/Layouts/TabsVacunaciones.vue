@@ -495,10 +495,18 @@ export default {
       });
     },
     showDocument() {
-      window.open(
+      if(this.rol!=5){
+         window.open(
         process.env.MIX_APP_URL + `api/vacunas/show/${this.persona_id}`,
         "_blanck"
       );
+      }else{
+           window.open(
+        process.env.MIX_APP_URL + `api/vacunas_trabajador/show/${this.persona_id}`,
+        "_blanck"
+      );
+      }
+     
     },
   },
 };

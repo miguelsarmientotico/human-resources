@@ -462,10 +462,11 @@ export default {
       optionProvinciaN:[],
       optionDistritoN: [],
       optionEstadoCivil: [
-          { value: 'S', text: 'SOLTERO' },
-          { value: 'C', text: 'CASADO' },
-          { value: 'V', text: 'VIUDO' },
-          { value: 'D', text: 'DIVORCIADO' },
+          { value: 'Soltero', text: 'SOLTERO' },
+          { value: 'Casado', text: 'CASADO' },
+          { value: 'Viudo', text: 'VIUDO' },
+          { value: 'Divorciado', text: 'DIVORCIADO' },
+          { value: 'N/D', text: 'N/D'},
       ],
       tipo: null,
       state_registro: false,
@@ -501,7 +502,7 @@ export default {
         correo_principal: this.info_familiar.correo_principal,
         // telefono: this.info_familiar.telefono,
         // celular: this.info_familiar.celular,
-        estado_civil: this.info_familiar.estado_civil,
+        estado_civil: this.info_familiar.estado_civil.trim(),
         grupo_sanguineo: this.info_familiar.grupo_sanguineo.trim(),
       };
       this.form_nacimiento = {
