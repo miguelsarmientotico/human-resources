@@ -23,6 +23,6 @@ class DocumentoLegajo extends Model
 
     public function archivo()
     {
-        return $this->belongsTo(Archivo::class);
+        return $this->belongsTo(Archivo::class, 'archivo_id', 'id');
     }
 }
