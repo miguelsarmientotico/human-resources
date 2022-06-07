@@ -35,6 +35,7 @@ use App\Http\Controllers\LoginWithGoogleController;
 use App\Models\TempPersona;
 use App\Models\TempInfoFamiliar;
 use App\Models\ModelRoles;
+use App\Models\Validacione;
 use App\Models\TipoValidacion;
 use App\Models\User;
 use Inertia\Inertia;
@@ -48,7 +49,25 @@ class TrabajadorController extends Controller
     }
     public function show(){
 
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',2)->first();
+
+        \Log::info($info_validacion);
+        \Log::info($info_validacion->id);
         
+        // $persona_id = Persona::where('correo_institucional', auth()->user()->email)->first();
+        // $pers_valid= Validacione::where('persona_id',$persona_id->id)->first();
+
+       
+        // select info_validaciones.* from personas 
+        // inner join validaciones on validaciones.persona_id = personas.id
+        // inner join info_validaciones on info_validaciones.validacion_id = validaciones.id
+        // where personas.correo_institucional = 'rarcea@unsa.edu.pe'
+       
+
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
         $finduser2 = user::where('email',auth()->user()->email)->first();
         $user_rol= ModelRoles::where('model_id',$finduser2->id)->first();
@@ -177,6 +196,7 @@ class TrabajadorController extends Controller
             // ->get();
             
         // \Log::info($personal);
+        
 
         $personal = ($personal != null) ? $personal : null;
         $info_documentos = ($info_documentos->count()!=0) ? $info_documentos : [];
@@ -200,10 +220,19 @@ class TrabajadorController extends Controller
         $form_legajo = json_decode($newData['legajoForm']);
         $form_numero = json_decode($newData['numeroForm']);
         // dd($form_legajo);
+        // $persona_id = Persona::where('correo_institucional', auth()->user()->email)->first();
+        // $pers_valid= InfoValidacion::where('persona_id',$persona_id->id)->first();
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
 
-        $finduser = User::where('email', auth()->user()->email)->first();
-        $automatizacion = new AutomatizacionController;
-        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',2)->first();
+
+        \Log::info("info validacion = ".$info_validacion);
 
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
 
@@ -213,7 +242,7 @@ class TrabajadorController extends Controller
 
             $persona = new TempPersona;
 
-            $persona->info_validacion_id = $info_validaciones[0]->info_validacion_id;
+            $persona->info_validacion_id = $info_validacion->id;
             $persona->observaciones = 'undefined';
             $persona->estado = 'ND';
 
@@ -237,7 +266,7 @@ class TrabajadorController extends Controller
             if($form_numero[0]->id == null){
                 foreach($form_numero as $data){            
                     $registro_numero = new TempInfoNumero;
-                    $registro_numero->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
+                    $registro_numero->info_validacion_id =  $info_validacion->id;
                     $registro_numero->observaciones = "undefined";
                     $registro_numero->estado = "ND";
 
@@ -310,9 +339,15 @@ class TrabajadorController extends Controller
         $newData = $request->all();
         $form = json_decode($newData['numeroForm']);
 
-        $finduser = User::where('email', auth()->user()->email)->first();
-        $automatizacion = new AutomatizacionController;
-        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',2)->first();
+
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
 
@@ -337,7 +372,7 @@ class TrabajadorController extends Controller
                     // dd($data);
                  
                     $registro_numero = new TempInfoNumero;
-                    $registro_numero->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
+                    $registro_numero->info_validacion_id =  $info_validacion->id;
                     $registro_numero->observaciones = "undefined";
                     $registro_numero->estado = "ND";
                     $registro_numero->persona_id = $person->id;
@@ -372,9 +407,15 @@ class TrabajadorController extends Controller
         $newData = $request->all();
         $form = json_decode($newData['documentoForm']);
 
-        $finduser = User::where('email', auth()->user()->email)->first();
-        $automatizacion = new AutomatizacionController;
-        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',3)->first();
 
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
@@ -414,7 +455,7 @@ class TrabajadorController extends Controller
 
             $documento_identidad = new TempDocumentoIdentidad;
 
-            $documento_identidad->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
+            $documento_identidad->info_validacion_id =  $info_validacion->id;
             $documento_identidad->observaciones = "undefined";
             $documento_identidad->estado = "ND";
 
@@ -526,9 +567,15 @@ class TrabajadorController extends Controller
 
     public function registrarDirecciones(Request $request)
     {
-        $finduser = User::where('email', auth()->user()->email)->first();
-        $automatizacion = new AutomatizacionController;
-        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',4)->first();
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
 
@@ -548,7 +595,7 @@ class TrabajadorController extends Controller
             \DB::beginTransaction();
 
             $info_direccion_nacimiento = new TempInfoDireccion;
-            $info_direccion_nacimiento->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $info_direccion_nacimiento->info_validacion_id = $info_validacion->id;
             $info_direccion_nacimiento->observaciones="undefined";
             $info_direccion_nacimiento->estado = "ND";
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
@@ -562,7 +609,7 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->save();
 
             $info_direccion_actual = new TempInfoDireccion;
-            $info_direccion_actual->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $info_direccion_actual->info_validacion_id = $info_validacion->id;
             $info_direccion_actual->observaciones="undefined";
             $info_direccion_actual->estado = "ND";
             $info_direccion_actual->ubigeo_id = $request->form_direccion["ubigeo_id"];
@@ -574,7 +621,7 @@ class TrabajadorController extends Controller
             $info_direccion_actual->save();
 
             $info_direccion_dni = new TempInfoDireccion;
-            $info_direccion_dni->info_validacion_id = $info_validaciones[2]->info_validacion_id;
+            $info_direccion_dni->info_validacion_id = $info_validacion->id;
             $info_direccion_dni->observaciones="undefined";
             $info_direccion_dni->estado = "ND";
             $info_direccion_dni->ubigeo_id = $request->form_dni["ubigeo_id"];
@@ -738,9 +785,14 @@ class TrabajadorController extends Controller
         $newData = $request->all();
         $form = json_decode($newData['discapacidadForm']);
 
-        $finduser = User::where('email', auth()->user()->email)->first();
-        $automatizacion = new AutomatizacionController;
-        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',5)->first();
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
 
@@ -779,7 +831,7 @@ class TrabajadorController extends Controller
 
             $registro_discapacidad = new TempInfoDiscapacidad;
 
-            $registro_discapacidad->info_validacion_id = $info_validaciones[3]->info_validacion_id;
+            $registro_discapacidad->info_validacion_id = $info_validacion->id;
             $registro_discapacidad->observaciones="undefined";
             $registro_discapacidad->estado = "ND";
             
@@ -878,9 +930,14 @@ class TrabajadorController extends Controller
         $newData = $request->all();
         $form = json_decode($newData['vacunaForm']);
 
-        $finduser = User::where('email', auth()->user()->email)->first();
-        $automatizacion = new AutomatizacionController;
-        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',8)->first();
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
         
@@ -921,7 +978,7 @@ class TrabajadorController extends Controller
                 // dd($form);
                 $infoVacuna = new TempInfoVacuna();
 
-                $infoVacuna->info_validacion_id = $info_validaciones[6]->info_validacion_id;
+                $infoVacuna->info_validacion_id = $info_validacion->id;
                 $infoVacuna->observaciones="undefined";
                 $infoVacuna->estado = "ND";
 
@@ -952,11 +1009,15 @@ class TrabajadorController extends Controller
         ]);
         $newData = $request->all();
         $form = json_decode($newData['vacunaForm']);
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',8)->first();
 
-
-        $finduser = User::where('email', auth()->user()->email)->first();
-        $automatizacion = new AutomatizacionController;
-        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
 
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
@@ -1021,7 +1082,7 @@ class TrabajadorController extends Controller
                 }
                 if($data->id == null){
                     $infoVacuna = new TempInfoVacuna;
-                    $infoVacuna->info_validacion_id =  $info_validaciones[0]->info_validacion_id;
+                    $infoVacuna->info_validacion_id =  $info_validacion->id;
                     $infoVacuna->observaciones = "undefined";
                     $infoVacuna->estado = "ND";
 
@@ -1057,9 +1118,15 @@ class TrabajadorController extends Controller
        
         $newData = $request->all();
         $form = json_decode($newData['estudioForm']);
-        $finduser = User::where('email', auth()->user()->email)->first();
-        $automatizacion = new AutomatizacionController;
-        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',6)->first();
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
 
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
@@ -1097,7 +1164,7 @@ class TrabajadorController extends Controller
             }
 
             $registro_estudio = new TempEstudio;
-            $registro_estudio->info_validacion_id = $info_validaciones[4]->info_validacion_id;
+            $registro_estudio->info_validacion_id = $info_validacion->id;
             $registro_estudio->observaciones="undefined";
             $registro_estudio->estado = "ND";
             $registro_estudio->grado_id = $form->grado_id;
@@ -1258,10 +1325,14 @@ class TrabajadorController extends Controller
             "form_nacimiento.direccion" => 'required|max:250',
             "form_nacimiento.referencia" => 'max:250',
         ]);
-
-        $finduser = User::where('email', auth()->user()->email)->first();
-        $automatizacion = new AutomatizacionController;
-        $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',7)->first();
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
 
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
@@ -1269,7 +1340,7 @@ class TrabajadorController extends Controller
             \DB::beginTransaction();
 
             $familiar = new TempPersona;
-            $familiar->info_validacion_id =  $info_validaciones[5]->info_validacion_id;
+            $familiar->info_validacion_id =   $info_validacion->id;
             $familiar->observaciones = "undefined";
             $familiar->estado = "ND";
             $familiar->nombres = $request->form_familiar["nombres"];
@@ -1284,7 +1355,7 @@ class TrabajadorController extends Controller
             $familiar->save();
 
             $info_direccion_nacimiento = new TempInfoDireccion;
-            $info_direccion_nacimiento->info_validacion_id = $info_validaciones[5]->info_validacion_id;
+            $info_direccion_nacimiento->info_validacion_id =  $info_validacion->id;
             $info_direccion_nacimiento->observaciones ="undefined";
             $info_direccion_nacimiento->estado ="ND";
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
@@ -1297,7 +1368,7 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->save();
 
             $tipo_familiar = new TempInfoFamiliar;
-            $tipo_familiar->info_validacion_id = $info_validaciones[5]->info_validacion_id;
+            $tipo_familiar->info_validacion_id = $info_validacion->id;
             $tipo_familiar->observaciones = "undefined";
             $tipo_familiar->estado = "ND";
             $tipo_familiar->titular_persona_id = $person->id;
