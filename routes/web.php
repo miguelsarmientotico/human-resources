@@ -443,6 +443,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::post('/temp_info_idiomas/{temp_info_idiomas}/restaurar', [TempInfoIdiomaController::class, 'restore'])->name('temp_info_idiomas.restore');
     Route::resource('temp_info_idiomas', TempInfoIdiomaController::class);
+    Route::put('/observaciones/{info_validacion}', [TabDatosPersonalesController::class, 'cambiar_observacion'])->name('observaciones.cambiar_observacion');
+
 
     /*
     * Tabs de Validaciones
