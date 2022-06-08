@@ -77,61 +77,70 @@
                   />
                 </b-form-group>
                 </b-col>
-                <b-col>
-                  <!-- <b-form-group id="input-group-1" label="Departamento:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Departamento"
-                    placeholder="Departamento"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group> -->
-                <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
-                class="label"
-                invalid-feedback="Indique departamento">
-                    <v-select
-                      v-model="form.departamentoN"
-                      :options="optionDepartamentoN"
-                      label="text"
-                      value="value"
-                      :reduce="(departamento) => departamento.value"
-                      placeholder="Búsqueda por nombre de departamento"
-                      :disabled="accion == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
-                </b-form-group>
-
-                </b-col>                                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Provincia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Provincia"
-                    placeholder="Provincia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Distrito:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Distrito"
-                    placeholder="Distrito"
-                    required                    
-                    >
-                    </b-form-input>
+                <b-col v-if="form.paisN == 'PERU'">
+                  <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
+                  :state="validar_departamentoN"
+                  class="label"
+                  invalid-feedback="Indique departamento">
+                      <v-select
+                        v-model="form.departamentoN"
+                        :options="optionDepartamentoN"
+                        label="text"
+                        value="value"
+                        :reduce="(departamento) => departamento.value"
+                        placeholder="Búsqueda por nombre de departamento"
+                        :disabled="accion == 'Mostrar'"
+                        class="mt-0 input"
+                        size="lg"
+                        style="border-radius:8px;"
+                        trim
+                      />
                   </b-form-group>
                 </b-col>                                             
               </b-row>
               <b-row>
+                <b-col v-if="form.paisN == 'PERU'">
+                  <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
+                  :state="validar_provinciaN"
+                  class="label"
+                  invalid-feedback="Indique provincia">
+                      <v-select
+                        v-model="form.provinciaN"
+                        :options="optionProvinciaN"
+                        label="text"
+                        value="value"
+                        :reduce="(provincia) => provincia.value"
+                        placeholder="Búsqueda por nombre de provincia"
+                        :disabled="accion == 'Mostrar'"
+                        class="mt-0 input"
+                        size="lg"
+                        style="border-radius:8px; $text-field-padding: 8px 0 8px !default;"
+                        trim
+                      />
+                  </b-form-group>
+              </b-col>
+                 <b-col v-if="form.paisN == 'PERU'">
+                  <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
+                  :state="validar_distritoN"
+                  class="label"
+                  invalid-feedback="Indique distrito">
+                      <v-select
+                        v-model="form_nacimiento.ubigeo_id"
+                        :options="optionDistritoN"
+                        label= "text"
+                        value="value"
+                        :reduce="(distrito) => distrito.value"
+                        placeholder="Búsqueda por nombre de distrito"
+                        :disabled="accion == 'Mostrar'"
+                        class="mt-0 input"
+                        size="lg"
+                        style="border-radius:8px;"
+                        trim
+                      />
+                  </b-form-group>
+              </b-col>                                           
+              </b-row>
+              <!-- <b-row>
                 <b-col>
                   <b-form-group id="input-group-1" label="Direccion:" label-for="input-2">
                     <b-form-input
@@ -154,7 +163,7 @@
                     </b-form-input>
                   </b-form-group>
                 </b-col>                                             
-              </b-row>                                                                                 
+              </b-row>                                                                                  -->
             </div>
           </b-col>
           <b-col>
@@ -198,74 +207,120 @@
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Pais:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Pais"
-                    placeholder="Pais"
-                    required                    
+                  <b-form-group id="input-group-21" label="País:" label-for="input-21"
+                    style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
                     >
-                    </b-form-input>
-                  </b-form-group>                 
+                      <v-select
+                        v-model="form.paisDA"
+                        :options="optionPais"
+                        label="text"
+                        value="value"
+                        :reduce="(pais) => pais.value"
+                        placeholder="Búsqueda por nombre de país"
+                        :disabled="accion == 'Mostrar'"
+                        class="mt-0 input"
+                        style="border-radius:8px;"
+                        trim
+                      />
+                  </b-form-group>              
                 </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Departamento:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Departamento"
-                    placeholder="Departamento"
-                    required                    
-                    >
-                    </b-form-input>
+                <b-col v-if="form.paisDA == 'PERU'" >
+                   <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
+                    :state="validar_departamentoDA"
+                    class="label"
+                    invalid-feedback="Indique departamento">
+                      <v-select
+                        v-model="form.departamentoDA"
+                        :options="optionDepartamentoDA"
+                        label="text"
+                        value="value"
+                        :reduce="(departamento) => departamento.value"
+                        placeholder="Búsqueda por nombre de departamento"
+                        :disabled="accion == 'Mostrar'"
+                        class="mt-0 input"
+                        size="sm"
+                        style="border-radius:8px;"
+                        trim
+                      />
                   </b-form-group>
                 </b-col>                                             
               </b-row>
+             <b-row>
+              <b-col v-if="form.paisDA == 'PERU'">
+                <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
+                  :state="validar_provinciaDA"
+                  class="label"
+                  invalid-feedback="Indique provincia">
+                    <v-select
+                      v-model="form.provinciaDA"
+                      :options="optionProvinciaDA"
+                      label="text"
+                      value="value"
+                      :reduce="(provincia) => provincia.value"
+                      placeholder="Búsqueda por nombre de provincia"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="sm"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                </b-form-group>
+              </b-col>
+              <b-col v-if="form.paisDA == 'PERU'">
+                <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
+                  :state="validar_distritoDA"
+                  class="label"
+                  invalid-feedback="Indique distrito">
+                    <v-select
+                      v-model="form_direccion.ubigeo_id"
+                      :options="optionDistritoDA"
+                      label="text"
+                      value="value"
+                      :reduce="(distrito) => distrito.value"
+                      placeholder="Búsqueda por nombre de distrito"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="sm"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                </b-form-group>
+              </b-col>
+            1</b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Provincia:" label-for="input-2">
+                 <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
+                  :state="validar_direccionDA"
+                  class="label"
+                  invalid-feedback="Indique dirección">
                     <b-form-input
-                    id="input-1"
-                    type="Provincia"
-                    placeholder="Provincia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
+                    id="input-25"
+                    v-model="form_direccion.direccion"
+                    placeholder="Ingrese dirección"
+                    :formatter="formatter"
+                    :readonly="accion == 'Mostrar'" 
+                    autocomplete="off"
+                    class="input"
+                    trim
+                    ></b-form-input>
+                </b-form-group>               
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Distrito:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Distrito"
-                    placeholder="Distrito"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Direccion:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Direccion"
-                    placeholder="Direccion"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Referencia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Referencia"
-                    placeholder="Referencia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
+                    <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
+                      :state="validar_referenciaDA"
+                      class="label"
+                      invalid-feedback="Indique referencia">
+                        <b-form-input
+                        id="input-26"
+                        v-model="form_direccion.referencia"
+                        placeholder="Ingrese referencia"
+                        autocomplete="off"
+                        :formatter="formatter"
+                        :readonly="accion == 'Mostrar'"
+                        class="input"
+                        trim
+                        ></b-form-input>
+                    </b-form-group>
                 </b-col>                                             
               </b-row>                                                                                 
             </div>
@@ -283,75 +338,154 @@
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Pais:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Pais"
-                    placeholder="Pais"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
+              <b-form-group id="input-group-21" label="País:" label-for="input-21"
+                  style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
+                  >
+                  <v-select
+                    v-model="form.paisDNI"
+                    :options="optionPais"
+                    label="text"
+                    value="value"
+                    :reduce="(pais) => pais.value"
+                    placeholder="Búsqueda por nombre de país"
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0 input"
+                    style="border-radius:8px;"
+                    trim
+                  />
+          </b-form-group>             
                 </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Departamento:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Departamento"
-                    placeholder="Departamento"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>
+                <b-col v-if="form.paisDNI == 'PERU'">
+                   <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
+                      :state="validar_departamentoDNI"
+                      class="label"
+                      invalid-feedback="Indique departamento">
+                        <!-- <b-form-select 
+                          v-model="form.departamentoDNI" 
+                          :options="optionDepartamentoDNI"
+                          :disabled="accion == 'Mostrar'" 
+                          class="mt-0 input"
+                          trim
+                          >
+                          <template v-slot:first>
+                            <option :value="null" disabled>Seleccione departamento</option>
+                          </template>
+                        </b-form-select> -->
+                        <v-select
+                          v-model="form.departamentoDNI"
+                          :options="optionDepartamentoDNI"
+                          label="text"
+                          value="value"
+                          :reduce="(departamento) => departamento.value"
+                          placeholder="Búsqueda por nombre de departamento"
+                          :disabled="accion == 'Mostrar'"
+                          class="mt-0 input"
+                          size="sm"
+                          style="border-radius:8px;"
+                          trim
+                        />
+                    </b-form-group>
                 </b-col>                                             
               </b-row>
               <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Provincia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Provincia"
-                    placeholder="Provincia"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Distrito:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Distrito"
-                    placeholder="Distrito"
-                    required                    
-                    >
-                    </b-form-input>
+                 <b-col v-if="form.paisDNI == 'PERU'">
+                  <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
+                    :state="validar_provinciaDNI"
+                    class="label"
+                    invalid-feedback="Indique provincia">
+                      <!-- <b-form-select 
+                        v-model="form.provinciaDNI" 
+                        :options="optionProvinciaDNI"
+                        :disabled="accion == 'Mostrar'" 
+                        class="mt-0 input"
+                        trim
+                        >
+                        <template v-slot:first>
+                          <option :value="null" disabled>Seleccione provincia</option>
+                        </template>
+                      </b-form-select> -->
+                      <v-select
+                        v-model="form.provinciaDNI"
+                        :options="optionProvinciaDNI"
+                        label="text"
+                        value="value"
+                        :reduce="(provincia) => provincia.value"
+                        placeholder="Búsqueda por nombre de provincia"
+                        :disabled="accion == 'Mostrar'"
+                        class="mt-0 input"
+                        size="sm"
+                        style="border-radius:8px;"
+                        trim
+                      />
                   </b-form-group>
-                </b-col>                                             
+                </b-col>
+                      <b-col v-if="form.paisDNI == 'PERU'">
+                        <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
+                          :state="validar_distritoDNI"
+                          class="label"
+                          invalid-feedback="Indique distrito">
+                            <!-- <b-form-select 
+                              v-model="form_dni.ubigeo_id" 
+                              :options="optionDistritoDNI"
+                              :disabled="accion == 'Mostrar'" 
+                              class="mt-0 input"
+                              trim
+                              >
+                              <template v-slot:first>
+                                <option :value="null" disabled>Seleccione distrito</option>
+                              </template>
+                            </b-form-select> -->
+                            <v-select
+                              v-model="form_dni.ubigeo_id"
+                              :options="optionDistritoDNI"
+                              label="text"
+                              value="value"
+                              :reduce="(distrito) => distrito.value"
+                              placeholder="Búsqueda por nombre de distrito"
+                              :disabled="accion == 'Mostrar'"
+                              class="mt-0 input"
+                              size="sm"
+                              style="border-radius:8px;"
+                              trim
+                            />
+                        </b-form-group>
+                    </b-col>                                            
               </b-row>
               <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Direccion:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Direccion"
-                    placeholder="Direccion"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Referencia:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Referencia"
-                    placeholder="Referencia"
-                    required                    
-                    >
-                    </b-form-input>
+                  <b-col>
+                    <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
+                      :state="validar_direccionDNI"
+                      class="label"
+                      invalid-feedback="Indique dirección">
+                        <b-form-input
+                        id="input-25"
+                        v-model="form_dni.direccion"
+                        placeholder="Ingrese dirección"
+                        :readonly="accion == 'Mostrar'" 
+                        :formatter="formatter"
+                        class="input"
+                        autocomplete="off"
+                        trim
+                        ></b-form-input>
+                    </b-form-group>
+                  </b-col>
+               <b-col>
+                  <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
+                    :state="validar_referenciaDNI"
+                    class="label"
+                    invalid-feedback="Indique referencia">
+                      <b-form-input
+                      id="input-26"
+                      v-model="form_dni.referencia"
+                      placeholder="Ingrese referencia"
+                      class="input"
+                      :readonly="accion == 'Mostrar'" 
+                      autocomplete="off"
+                      trim
+                      :formatter="formatter"
+                      ></b-form-input>
                   </b-form-group>
-                </b-col>                                             
+                </b-col>                                            
               </b-row>                                                                                 
             </div>
           </b-col>
@@ -611,13 +745,103 @@ export default {
         this.form_dni.ubigeo_id = null;
       }
     },
+  }, 
+  computed: {
+    // NACIMIENTOS
+    validar_departamentoN(){
+      return (this.state_registro && this.form.departamentoN == null) ?  false : true;
+    },
+    validar_provinciaN(){
+      return (this.state_registro && this.form.provinciaN == null) ?  false : true;
+    },
+    validar_distritoN(){
+      return (this.state_registro && this.form_nacimiento.ubigeo_id == null) ?  false : true;
+    },
+    validar_direccionN(){
+      if(this.state_registro)
+        return (this.form_nacimiento.direccion == null) ? false : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
+      return (this.form_nacimiento.direccion == null) ? null : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
+    },
+    validar_referenciaN(){
+      if(this.state_registro)
+        return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+      return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+    },
+
+    // DIRECCION ACTUAL
+    validar_departamentoDA(){
+      return (this.state_registro && this.form.departamentoDA == null) ?  false : true;
+    },
+    validar_provinciaDA(){
+      return (this.state_registro && this.form.provinciaDA == null) ?  false : true;
+    },
+    validar_distritoDA(){
+      return (this.state_registro && this.form_direccion.ubigeo_id == null) ?  false : true;
+    },
+    validar_direccionDA(){
+      if(this.state_registro)
+        return (this.form_direccion.direccion == null) ? false : this.form_direccion.direccion.length > 0 && this.form_direccion.direccion.length < 251;
+      return (this.form_direccion.direccion == null) ? null : this.form_direccion.direccion.length > 0 && this.form_direccion.direccion.length < 251;
+    },
+    validar_referenciaDA(){
+      if(this.state_registro)
+        return (this.form_direccion.referencia == null) ? false : this.form_direccion.referencia.length > 0 && this.form_direccion.referencia.length < 251;
+      return (this.form_direccion.referencia == null) ? null : this.form_direccion.referencia.length > 0 && this.form_direccion.referencia.length < 251;
+    },
+
+    // DNI
+    validar_departamentoDNI(){
+      return (this.state_registro && this.form.departamentoDNI == null) ?  false : true;
+    },
+    validar_provinciaDNI(){
+      return (this.state_registro && this.form.provinciaDNI == null) ?  false : true;
+    },
+    validar_distritoDNI(){
+      return (this.state_registro && this.form_dni.ubigeo_id == null) ?  false : true;
+    },
+    validar_direccionDNI(){
+      if(this.state_registro)
+        return (this.form_dni.direccion == null) ? false : this.form_dni.direccion.length > 0 && this.form_dni.direccion.length < 251;
+      return (this.form_dni.direccion == null) ? null : this.form_dni.direccion.length > 0 && this.form_dni.direccion.length < 251;
+    },
+    validar_referenciaDNI(){
+      if(this.state_registro)
+        return (this.form_dni.referencia == null) ? false : this.form_dni.referencia.length > 0 && this.form_dni.referencia.length < 251;
+      return (this.form_dni.referencia == null) ? null : this.form_dni.referencia.length > 0 && this.form_dni.referencia.length < 251;
+    },
   },
   methods: {
-    formatter (value) {
-      if(parseInt(value)){
-        return "";
+
+    validar(){
+      this.state_registro = true;
+
+      if(this.form.paisN == 'PERU'){
+        if(this.validar_departamentoN == false || this.validar_provinciaN == false || this.validar_distritoN == false)
+          return;
       }
-      return value.toUpperCase();
+
+      if(this.form.paisDA == 'PERU'){
+        if(this.validar_departamentoDA == false || this.validar_provinciaDA == false || this.validar_distritoDA == false)
+          return;
+      }
+
+      if(this.form.paisDNI == 'PERU'){
+        if(this.validar_departamentoDNI == false || this.validar_provinciaDNI == false || this.validar_distritoDNI == false)
+          return;
+      }
+
+      if(this.validar_direccionN == false || this.validar_referenciaN == false ||
+        this.validar_direccionDA == false || this.validar_referenciaDA == false ||
+        this.validar_direccionDNI == false || this.validar_referenciaDNI == false)
+          return;
+
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
+    },
+    formatter (value) {
+      return String(value).substring(0,250).toUpperCase();
     },
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
@@ -640,7 +864,7 @@ export default {
           console.log(error);
         });
     },
-        async loadDepartamentos() {
+      async loadDepartamentos() {
       await axios
         .get(`api/ubigeos/departamentos`)
         .then(response => {

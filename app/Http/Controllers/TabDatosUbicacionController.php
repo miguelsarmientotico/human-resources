@@ -51,6 +51,17 @@ class TabDatosUbicacionController extends Controller
       ->select('temp_info_direcciones.*', 'u.*')
       ->where('info_validacion_id', $info_validacion->id)
       ->get();
+    foreach($ubicaciones as $u)
+    {
+            if($u->ubigeo_info->parent_id != null){
+                $u->distrito = $u->ubigeo_info->id;
+                $u->provincia = $u->ubigeo_info->ubigeo_parent->id;
+                $u->departamento = $u->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+                $u->pais = $u->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+            } else {
+                $u->pais = $u->ubigeo_info->description;
+            }
+    }
     \Log::info("N".$temp_direccion_N);
     \Log::info("U".$temp_direccion_U);
     \Log::info("D".$temp_direccion_D);

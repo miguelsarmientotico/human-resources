@@ -520,6 +520,7 @@ export default {
     } else {
       console.log("kakak "+this.ubicaciones);
       for (let u of this.ubicaciones) {
+        console.log(u);
         switch (u.tipo) {
           case "N":
             this.form_nacimiento = {
