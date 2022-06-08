@@ -1541,7 +1541,9 @@ class TrabajadorController extends Controller
         try{
             $persona = TempPersona::find($id);
             \Log::info("mi persona es " .$persona);
-            $info_vacuna = TempInfoVacuna::where('persona_id', $persona->id)->first();
+
+            // dd($id);
+            $info_vacuna = TempInfoVacuna::where('persona_id', $id)->first();
             \Log::info("info_vacuna".$info_vacuna);
             $archivo =  $info_vacuna->documento_legajo->archivo;
             \Log::info("archivos".$archivo);
