@@ -177,7 +177,7 @@
               </b-col>
             </b-row>
             <b-row>
-              <b-col>
+              <!-- <b-col>
                 <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17"
                   :state="validar_EstadoC"
                   class="label"
@@ -196,24 +196,8 @@
                     </b-form-select>
                 </b-form-group>
                 
-              </b-col>
-              <b-col>
-                <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14"
-                :state="validar_correoP"
-                class="label"
-                invalid-feedback="Debe ingresar un correo personal válido"  
-                >
-                    <b-form-input
-                    id="input-14"
-                    v-model="familiarForm.correo_principal"
-                    :readonly="accion == 'Mostrar'"
-                    placeholder="Ingrese correo personal"
-                    autocomplete="off"
-                    trim
-                    class="input"
-                    ></b-form-input>
-                </b-form-group>
-              </b-col>
+              </b-col> -->
+              
             </b-row>
            
             <!--<b-row>
@@ -279,11 +263,27 @@
                     </b-form-select>
                 </b-form-group>
               </b-col>
-              <b-col></b-col>
+              <b-col>
+                <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14"
+                :state="validar_correoP"
+                class="label"
+                invalid-feedback="Debe ingresar un correo personal válido"  
+                >
+                    <b-form-input
+                    id="input-14"
+                    v-model="familiarForm.correo_principal"
+                    :readonly="accion == 'Mostrar'"
+                    placeholder="Ingrese correo personal"
+                    autocomplete="off"
+                    trim
+                    class="input"
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
             </b-row>
             <hr>
             <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 1.75rem;"
-         variant="secondary">Dirección de Nacimiento del {{ tipo }}</h5>
+         variant="secondary">Lugar de Nacimiento del {{ tipo }}</h5>
             <b-row>
               <b-col>
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
@@ -359,7 +359,7 @@
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group id="input-group-25" label="Observación / Dirección:" label-for="input-25"
+                <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
                 class="label">
                     <b-form-input
                     id="input-25"
@@ -373,7 +373,7 @@
                     ></b-form-input>
                 </b-form-group>
               </b-col>
-              <!-- <b-col>
+              <b-col>
                 <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
                 :state="validar_referenciaN"
                 class="label"  
@@ -390,7 +390,7 @@
                     trim
                     ></b-form-input>
                 </b-form-group>
-              </b-col> -->
+              </b-col>
             </b-row>
 
             <b-row>
@@ -424,6 +424,7 @@ export default {
     persona_id: Number,
     tipo_familiar: Number,
     info_familiar: Object,
+    rol: Number,
   },
   data() {
     return {
@@ -441,9 +442,9 @@ export default {
         fecha_nacimiento: null,
         correo_principal: null,
         grupo_sanguineo: null,
-        // telefono: null,
-        // celular: null,
-        estado_civil: null,
+        telefono: null,
+        celular: null,
+        estado_civil: "No Disponible",
       },
       form_nacimiento: {
         ubigeo_id: null,
@@ -518,7 +519,7 @@ export default {
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
-    this.tipo = this.tipo_familiar == 1 ? "Cónyugue" : "Hijo/hija";
+    this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/hija";
     this.loadPaises();
     this.loadDepartamentos();
   },
@@ -569,11 +570,11 @@ export default {
         return (this.familiarForm.fecha_nacimiento == null) ? false : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
       return (this.familiarForm.fecha_nacimiento == null) ? null : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
     },
-    validar_EstadoC(){
-      if(this.state_registro)
-        return (this.familiarForm.estado_civil == null) ? false : this.familiarForm.estado_civil.length > 0 && this.familiarForm.estado_civil.length < 251;
-      return (this.familiarForm.estado_civil == null) ? null : this.familiarForm.estado_civil.length > 0 && this.familiarForm.estado_civil.length < 251;
-    },
+    // validar_EstadoC(){
+    //   if(this.state_registro)
+    //     return (this.familiarForm.estado_civil == null) ? false : this.familiarForm.estado_civil.length > 0 && this.familiarForm.estado_civil.length < 251;
+    //   return (this.familiarForm.estado_civil == null) ? null : this.familiarForm.estado_civil.length > 0 && this.familiarForm.estado_civil.length < 251;
+    // },
     validar_departamentoN(){
       return (this.state_registro && this.form.departamentoN == null) ?  false : true;
     },
@@ -641,8 +642,9 @@ export default {
         this.validar_sexo == null || this.validar_sexo == false ||
         this.validar_nacionalidad == false ||
         this.validar_grupoS == false || this.validar_grupoS == null ||
-        this.validar_fechaN == null || this.validar_fechaN == false ||
-        this.validar_EstadoC == null || this.validar_EstadoC == false)
+        this.validar_fechaN == null || this.validar_fechaN == false 
+        // this.validar_EstadoC == null || this.validar_EstadoC == false
+        )
           return;
 
       if(this.form.paisN == 'PERU'){
@@ -760,18 +762,34 @@ export default {
         form_familiar: this.familiarForm,
         tipo_familiar: this.tipo_familiar,
       };
-      axios
-        .post("escalafon/registrar-familiar", formulario)
-        .then(response => {
-          if(response.data.status){
-            this.familia_id = response.data.familia_id;
-            this.accion = "Mostrar";
-            this.show_mensaje(response.data.mensaje, response.data.status);
-          }
-        })
-        .catch((error) => {
-          console.log("Error: " + error);
-        });
+      if(this.rol != 5){
+          axios
+          .post("escalafon/registrar-familiar", formulario)
+          .then(response => {
+            if(response.data.status){
+              this.familia_id = response.data.familia_id;
+              this.accion = "Mostrar";
+              this.show_mensaje(response.data.mensaje, response.data.status);
+            }
+          })
+          .catch((error) => {
+            console.log("Error: " + error);
+          });            
+      }else {
+          axios
+          .post("trabajador/registrar-familiar", formulario)
+          .then(response => {
+            if(response.data.status){
+              this.familia_id = response.data.familia_id;
+              this.accion = "Mostrar";
+              this.show_mensaje(response.data.mensaje, response.data.status);
+            }
+          })
+          .catch((error) => {
+            console.log("Error: " + error);
+          }); 
+      }
+
     },
     actualizar() {
       let id_familia =  this.familia_id == null ? this.info_familiar.id : this.familia_id;
@@ -780,6 +798,7 @@ export default {
         form_familiar: this.familiarForm,
         tipo_familiar: this.tipo_familiar,
       };
+    if(this.rol != 5){
       axios
         .post(route("escalafon.actualizar_familiar", id_familia), formulario)
         .then(response => {
@@ -789,6 +808,18 @@ export default {
         .catch((error) => {
           console.log("Error: " + error);
         });
+    }else{
+      axios
+        .post(route("trabajador.actualizar_familiar", id_familia), formulario)
+        .then(response => {
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
+    }
+      
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;

@@ -119,7 +119,7 @@
                 </b-card-text>  
               </b-tab>
 
-              <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
+              <b-tab title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>

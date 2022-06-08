@@ -124,6 +124,7 @@
                           :info_conyugue="info_conyugue"
                           :info_hijos="info_hijos"
                           :persona_id="persona_id"
+                          :rol="rol"
                           :key="familia_key"
                         >
                         </tabs-familiares>

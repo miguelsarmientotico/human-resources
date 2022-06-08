@@ -4,7 +4,7 @@
       <b-card
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
-        :header="`Datos del Idioma ${tipo}`"
+        :header="`Datos de la ${tipo}`"
         header-bg-variant="secondary"
         header-text-variant="white"
       >
@@ -38,7 +38,7 @@
                 <b-form-select 
                     v-model="idiomaForm.nivel_conversacion" 
                     :options="optionsNivelIdioma" 
-                    :disabled="accion == 'Mostrar'"
+                    :disabled="accion == 'Mostrar' || principal == true"
                     class="mt-0 input"
                     trim
                     >
@@ -57,7 +57,7 @@
                 <b-form-select 
                     v-model="idiomaForm.nivel_escritura" 
                     :options="optionsNivelIdioma" 
-                    :disabled="accion == 'Mostrar'"
+                    :disabled="accion == 'Mostrar' || principal == true"
                     class="mt-0 input"
                     trim
                     >
@@ -68,56 +68,60 @@
                 </b-form-group>
             </b-col>
           </b-row>
-          <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
-            <b-card-body class="text-center tw-justify-items-center">
-              <div
-                  class="border border-secondary rounded text-secondary m-3 p-3"
-                  style="border-width: 3px !important"
-                >
-                <div v-if="has_file"
-                  class="m-0 text-light rounded container" style="text-align: center !important;">
-                  <b-button
-                    style="background-color:#311b92; width: 300px;"
-                    size="sm"
-                    @click="showDocument()"
-                    title="Ver documento"
+          <div v-if="principal == false">
+            <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
+              <b-card-body class="text-center tw-justify-items-center">
+                <div
+                    class="border border-secondary rounded text-secondary m-3 p-3"
+                    style="border-width: 3px !important"
                   >
-                    <span style="font-size:14px;">Ver Documento</span>
-                    <i class="fa fa-eye" style="color:white !important;"></i>
-                  </b-button>
-                </div>
-                  <div class="w-8 border-r px-1">
-                    <div class="container">
-                      <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
-                        Ningún archivo seleccionado
-                      </div>
-                      <div v-else class="m-2">
-                        <b>Archivo cargado:</b> {{ files.file_doc.name }}
-                      </div>
-                      <div
-                          class="text-center text-light rounded container"
-                          :style="accion == 'Crear' || accion == 'Editar' ? 
-                          'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
-                        >
-                          <label>
-                            <span
-                              v-if="files.status_doc == null || files.status_doc == false"
-                              >Click para subir archivo
-                            </span>
-                            <span v-else>Click para cambiar archivo</span>
-                            <input
-                              @change="verNombreArchivo($event)"
-                              type="file"
-                              class="sr-only"
-                              :disabled="accion == 'Mostrar'"
-                            />
-                          </label>
+                  <div v-if="has_file"
+                    class="m-0 text-light rounded container" style="text-align: center !important;">
+                    <b-button
+                      style="background-color:#311b92; width: 300px;"
+                      size="sm"
+                      @click="showDocument()"
+                      title="Ver documento"
+                    >
+                      <span style="font-size:14px;">Ver Documento</span>
+                      <i class="fa fa-eye" style="color:white !important;"></i>
+                    </b-button>
+                  </div>
+                    <div class="w-8 border-r px-1">
+                      <div class="container">
+                        <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
+                          Ningún archivo seleccionado
                         </div>
+                        <div v-else class="m-2">
+                          <b>Archivo cargado:</b> {{ files.file_doc.name }}
+                        </div>
+                        <div
+                            class="text-center text-light rounded container"
+                            :style="accion == 'Crear' || accion == 'Editar' ? 
+                            'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
+                          >
+                            <label>
+                              <span
+                                v-if="files.status_doc == null || files.status_doc == false"
+                                >Click para subir archivo
+                              </span>
+                              <span v-else>Click para cambiar archivo</span>
+                              <input
+                                @change="verNombreArchivo($event)"
+                                type="file"
+                                class="sr-only"
+                                :disabled="accion == 'Mostrar'"
+                              />
+                            </label>
+                          </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-            </b-card-body>
-          </b-row>
+                  <b-alert show variant="danger" class="text-left border rounded y m-3 p-3" style="font-size: 14px; font-family: 'Poppins',
+                   'Arial', 'Helvetica Neue', sans-serif;">*Mensaje para confirmar validacion del documento</b-alert>
+              </b-card-body>
+            </b-row>
+          </div>
           <b-row>
             <b-col class="text-center">
               <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
@@ -158,8 +162,8 @@ export default {
       tipo_idiomas: [],
       idiomaForm:{
           idioma_id: null,
-          nivel_conversacion: null,
-          nivel_escritura: null,
+          nivel_conversacion: (this.principal== true) ? 'AVANZADO' : null,
+          nivel_escritura: (this.principal== true) ? 'AVANZADO' : null,
           tipo_documento_legajo_id: 2,
           persona_id: this.persona_id,
           es_principal: this.principal,
@@ -194,7 +198,7 @@ export default {
       this.has_file = this.info_idioma.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
     }
-    this.tipo = this.principal ? "Principal" : "Adicional";
+    this.tipo = this.principal ? "Lengua Materna" : "Adicional";
     this.buscarIdioTipo();
   },
   computed: {

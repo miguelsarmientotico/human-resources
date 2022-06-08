@@ -204,7 +204,7 @@ class TemporalesController extends Controller
         $temp_persona_familia->info_validacion_id =  $info_validacion_id;
         $temp_persona_familia->observaciones = "undefined";
         $temp_persona_familia->estado = "ND";
-        $temp_persona_familia->nombres  = $info_validacion_id;
+        $temp_persona_familia->nombres  = $persona_familia->nombres;
         $temp_persona_familia->apellido_paterno = $persona_familia->apellido_paterno;
         $temp_persona_familia->apellido_materno = $persona_familia->apellido_materno;
         $temp_persona_familia->nacionalidad = $persona_familia->nacionalidad;

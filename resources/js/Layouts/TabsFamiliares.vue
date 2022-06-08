@@ -7,6 +7,7 @@
           <tabs-familia
             :info_familiar="info_conyugue"
             :tipo_familiar="1"
+            :rol="rol"
             :persona_id="persona_id"
             @child-tabIndex="changeTabIndex">
           </tabs-familia>
@@ -26,6 +27,7 @@
           <tabs-familia 
             :info_familiar="info_hijos[i]"
             :tipo_familiar="2"
+            :rol="rol"
             :persona_id="persona_id"
             @child-tabIndex="changeTabIndex"
           ></tabs-familia>
@@ -54,6 +56,7 @@ export default {
     persona_id: Number,
     info_conyugue: Object,
     info_hijos: Array,
+    rol: Number,
   },
   data() {
     return {

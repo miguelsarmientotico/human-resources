@@ -180,10 +180,10 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
     // ACTUALIZANDO VACUNAS
     Route::post('/actualizar-vacuna', [TrabajadorController::class, 'actualizarVacuna'])->name('actualizar_vacuna');
-    // ACTUALIZANDO FAMILIAR
-    Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
     // AGREGANDO FAMILIARES
     Route::post('/registrar-familiar', [TrabajadorController::class, 'registrarFamiliar'])->name('registrar_familiar');
+    // ACTUALIZANDO FAMILIAR
+    Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
   });
 });
 
