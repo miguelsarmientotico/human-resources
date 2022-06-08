@@ -457,6 +457,7 @@ export default {
           { value: 'Casado', text: 'CASADO' },
           { value: 'Viudo', text: 'VIUDO' },
           { value: 'Divorciado', text: 'DIVORCIADO' },
+          { value: 'Conviviente', text: 'CONVIVIENTE' },
           { value: 'N/D', text: 'N/D'},
       ],
       optionEstadoTelefono: [
@@ -506,23 +507,44 @@ export default {
       // console.log("numeros", this.personal);
       if(this.info_numeros.length >= 1){
         for(let i=0; i<this.info_numeros.length; i++){
-          if(i == 0){
-            this.numeroForm[0] = {
-              id: this.info_numeros[i].id,  
-              numero: this.info_numeros[i].numero.trim(),  
-              persona_id: this.personal.id,  
-              descripcion: this.info_numeros[i].descripcion,  
-              estado: this.info_numeros[i].estado_numero,  
-            };
-          }
-          else{
-            this.numeroForm.push({
-              id: this.info_numeros[i].id,  
-              numero: this.info_numeros[i].numero,  
-              persona_id: this.personal.id,  
-              descripcion: this.info_numeros[i].descripcion,  
-              estado: this.info_numeros[i].estado_numero,  
-            });
+          if(this.rol!=5){
+            if(i == 0){
+              this.numeroForm[0] = {
+                id: this.info_numeros[i].id,  
+                numero: this.info_numeros[i].numero.trim(),  
+                persona_id: this.personal.id,  
+                descripcion: this.info_numeros[i].descripcion,  
+                estado: this.info_numeros[i].estado,  
+              };
+            }
+            else{
+              this.numeroForm.push({
+                id: this.info_numeros[i].id,  
+                numero: this.info_numeros[i].numero,  
+                persona_id: this.personal.id,  
+                descripcion: this.info_numeros[i].descripcion,  
+                estado: this.info_numeros[i].estado,  
+              });
+            }
+          }else{
+            if(i == 0){
+              this.numeroForm[0] = {
+                id: this.info_numeros[i].id,  
+                numero: this.info_numeros[i].numero.trim(),  
+                persona_id: this.personal.id,  
+                descripcion: this.info_numeros[i].descripcion,  
+                estado: this.info_numeros[i].estado_numero,  
+              };
+            }
+            else{
+              this.numeroForm.push({
+                id: this.info_numeros[i].id,  
+                numero: this.info_numeros[i].numero,  
+                persona_id: this.personal.id,  
+                descripcion: this.info_numeros[i].descripcion,  
+                estado: this.info_numeros[i].estado_numero,  
+              });
+            }
           }
         }
       }
@@ -718,6 +740,7 @@ export default {
       
       formData.append("legajoForm", json1);
       formData.append("numeroForm", json2);
+      if(this.rol!=5){
       axios
         .post(route("escalafon.personales.store"), formData)
         .then(response => {
@@ -732,6 +755,22 @@ export default {
         .catch((error) => {
           console.log("Error: " + error);
         });
+      }else{
+      axios
+        .post(route("trabajador.personales.store"), formData)
+        .then(response => {
+          if(response.data.status){
+            this.persona_id = response.data.persona_id;
+            this.accion = "Mostrar";
+            this.$emit('persona_id', this.persona_id);
+            this.$emit('sgte', true);
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          console.log("Error: " + error);
+        });
+      }
     },
     actualizar() {
       let id_persona =  this.persona_id == null ? this.personal.id : this.persona_id;
