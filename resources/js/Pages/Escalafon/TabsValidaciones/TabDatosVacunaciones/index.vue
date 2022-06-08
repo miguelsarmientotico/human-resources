@@ -300,6 +300,7 @@ export default {
       if(id_documento!=null || id_documento!=''){
         this.stateDoc=true;
         this.urlDoc= process.env.MIX_APP_URL + `api/vacunas_trabajador/show/${id_documento}`;
+        console.log(this.urlDoc);
       }else{
         this.stateDoc=false;
       }
