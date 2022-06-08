@@ -32,7 +32,7 @@
           <inertia-link :href="route('escalafon.validaciones.index')" :disabled="!estadoFinalizar">
             <b-button variant="danger" :disabled="!estadoFinalizar">Faltante</b-button>
           </inertia-link>
-          <inertia-link :href="route('escalafon.validaciones.index')" :disabled="estadoFinalizar">
+          <inertia-link :href="route('escalafon.validaciones.finalizar')" :disabled="estadoFinalizar">
             <b-button variant="success" :disabled="estadoFinalizar">Finalizar</b-button>
           </inertia-link>
         </div>

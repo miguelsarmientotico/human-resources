@@ -25,11 +25,6 @@ class TempInfoIdioma extends Model
         'temp_persona_id',
         
     ];
-<<<<<<< HEAD
-
-    public function documento_legajo(){
-        return $this->belongsTo(DocumentoLegajo::class, 'documento_legajo_id', 'id');
-=======
     public function idioma(){
         return $this->belongsTo(Idioma::class, 'idioma_id', 'id');
     }
@@ -37,6 +32,5 @@ class TempInfoIdioma extends Model
     public function documento_legajo()
     {
         return $this->belongsTo(DocumentoLegajo::class);
->>>>>>> a51805fde34f8e0a9f9d3f6f494195f757420281
     }
 }

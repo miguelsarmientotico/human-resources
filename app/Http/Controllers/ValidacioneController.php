@@ -153,4 +153,13 @@ class ValidacioneController extends Controller
 
   }
 
+
+  public function finalizar(Validacione $validacione){
+
+    $info_validaciones= InfoValidacion::select('*')
+      ->where('validacion_id', $info_validacion->validacion_id)
+      ->with('tipo_validacion')
+      ->orderBy('id', 'ASC')
+      ->get();
+  }
 }

@@ -391,6 +391,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::post('/validaciones/{validacione}/restaurar', [ValidacioneController::class, 'restore'])->name('validaciones.restore');
     Route::resource('validaciones', ValidacioneController::class);
+    Route::get('/validaciones_finalizar/{validacione}', [ValidacioneController::class, 'finalizar'])->name('validaciones.finalizar');
 
     Route::post('/estado_validaciones/{estado_validacione}/restaurar', [EstadoValidacioneController::class, 'restore'])->name('estado_validaciones.restore');
     Route::resource('estado_validaciones', EstadoValidacioneController::class);
