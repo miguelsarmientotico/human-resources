@@ -157,7 +157,7 @@ class TrabajadorController extends Controller
             ->get();
 
         // $info_familiares = "";
-        $info_familiares = TempInfoFamiliar::join('personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
+        $info_familiares = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
             ->select('temp_info_familiares.*', 'p.*')
             ->where('temp_info_familiares.titular_persona_id', $finduser->id)
             ->orderBy('temp_info_familiares.id', 'ASC')
@@ -1363,22 +1363,21 @@ class TrabajadorController extends Controller
             $familiar->correo_principal = $request->form_familiar["correo_principal"];
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->f->form_familiar["estado_civil"];
-            $familiar->grupo_sanguineo = $request["celular"];
-            $familiar->estado_civil = $request->form_familiar["grupo_sanguineo"];
+            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->estado_civil = $request->form_familiar["estado_civil"];
+
             $familiar->update();
             
-            // dd($familiar->toArray());
+            
 
             $info_direccion_nacimiento = TempInfoDireccion::where('persona_id', $familiar->id)->first();
-            
-            // dd($info_direccion_nacimiento);
+            // dd($info_direccion_nacimiento->toArray());
+
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            // $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->referencia = "No Disponible";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
-            $info_direccion_nacimiento->persona_id = $person->id;
+            $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
             $info_direccion_nacimiento->update();
 
@@ -1416,7 +1415,7 @@ class TrabajadorController extends Controller
             \DB::beginTransaction();
 
             $familiar = new TempPersona;
-            $familiar->info_validacion_id =   $info_validacion->id;
+            $familiar->info_validacion_id = $info_validacion->id;
             $familiar->observaciones = "undefined";
             $familiar->estado = "ND";
             $familiar->nombres = $request->form_familiar["nombres"];
@@ -1435,12 +1434,13 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->observaciones ="undefined";
             $info_direccion_nacimiento->estado ="ND";
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
-            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->temp_persona_id = $temp_person->id; 
+
             $info_direccion_nacimiento->save();
 
             $tipo_familiar = new TempInfoFamiliar;

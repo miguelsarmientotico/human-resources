@@ -275,6 +275,7 @@
                     :readonly="accion == 'Mostrar'"
                     placeholder="Ingrese correo personal"
                     autocomplete="off"
+                    :formatter="formatter_minus"
                     trim
                     class="input"
                     ></b-form-input>
@@ -472,18 +473,18 @@ export default {
       tipo: null,
       state_registro: false,
       optionGrupoSanguineo: [
-          { value: 'A', text: 'A' },
-          { value: 'B', text: 'B' },
-          { value: 'AB', text: 'AB' },
-          { value: 'O', text: 'O' },
-          { value: 'O-', text: 'O-' },
-          { value: 'O+', text: 'O+' },
-          { value: 'A-', text: 'A-' },
-          { value: 'A+', text: 'A+' },
-          { value: 'B-', text: 'B-' },
-          { value: 'B+', text: 'B+' },
-          { value: 'AB-', text: 'AB-' },
-          { value: 'AB+', text: 'AB+' },
+          // { value: 'A', text: 'A' },
+          // { value: 'B', text: 'B' },
+          // { value: 'AB', text: 'AB' },
+          // { value: 'O', text: 'O' },
+          { value: 'O-  ', text: 'O-  ' },
+          { value: 'O+  ', text: 'O+  ' },
+          { value: 'A-  ', text: 'A-  ' },
+          { value: 'A+  ', text: 'A+  ' },
+          { value: 'B-  ', text: 'B-  ' },
+          { value: 'B+  ', text: 'B+  ' },
+          { value: 'AB- ', text: 'AB- ' },
+          { value: 'AB+ ', text: 'AB+ ' },
       ],
     };
   },
@@ -503,8 +504,8 @@ export default {
         correo_principal: this.info_familiar.correo_principal,
         // telefono: this.info_familiar.telefono,
         // celular: this.info_familiar.celular,
-        estado_civil: this.info_familiar.estado_civil.trim(),
-        grupo_sanguineo: this.info_familiar.grupo_sanguineo.trim(),
+        estado_civil: this.info_familiar.estado_civil,
+        grupo_sanguineo: this.info_familiar.grupo_sanguineo,
       };
       this.form_nacimiento = {
         ubigeo_id: this.info_familiar.ubigeo_id,
@@ -584,16 +585,16 @@ export default {
     validar_distritoN(){
       return (this.state_registro && this.form_nacimiento.ubigeo_id == null) ?  false : true;
     },
-    // validar_direccionN(){
-    //   if(this.state_registro)
-    //     return (this.form_nacimiento.direccion == null) ? false : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
-    //   return (this.form_nacimiento.direccion == null) ? null : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
-    // },
-    // validar_referenciaN(){
-    //   if(this.state_registro)
-    //     return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
-    //   return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
-    // },
+    validar_direccionN(){
+      if(this.state_registro)
+        return (this.form_nacimiento.direccion == null) ? false : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
+      return (this.form_nacimiento.direccion == null) ? null : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
+    },
+    validar_referenciaN(){
+      if(this.state_registro)
+        return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+      return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+    },
     validar_grupoS(){
       return (this.state_registro && this.familiarForm.grupo_sanguineo == null) ?  false : true;
     },
@@ -652,8 +653,8 @@ export default {
           return;
       }
 
-      // if(this.validar_direccionN == false || this.validar_referenciaN == false)
-      //     return;
+      if(this.validar_direccionN == false || this.validar_referenciaN == false)
+          return;
 
       if(this.accion == "Crear")
         this.registrar();
@@ -674,6 +675,9 @@ export default {
     // },
     formatter (value) {
       return String(value).substring(0,50).toUpperCase();
+    },
+    formatter_minus (value) {
+      return String(value).substring(0,50).toLowerCase();
     },
 
     async getNameFromApisPeru(dni) {
