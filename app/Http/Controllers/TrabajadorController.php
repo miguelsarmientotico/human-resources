@@ -166,9 +166,18 @@ class TrabajadorController extends Controller
         $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
     
         foreach( $direccion_familiares as $i => $df ) {
+            $numero_familiares = TempInfoNumero::where('persona_id', $df->persona_id)->first();
             $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
             $info_familiares[$i]->direccion = $df->direccion;
             $info_familiares[$i]->referencia =$df->referencia;
+            // dd($numero_familiares->toArray());
+            if($numero_familiares->id != null){
+                $info_familiares[$i]->numero_id = $numero_familiares->id;
+                $info_familiares[$i]->numero = $numero_familiares->numero;
+                $info_familiares[$i]->descripcion = $numero_familiares->descripcion;
+                $info_familiares[$i]->estado = $numero_familiares->estado_numero;
+            }
+
             if($df->ubigeo_info->parent_id != null){
                 $info_familiares[$i]->distrito = $df->ubigeo_info->id;
                 $info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;

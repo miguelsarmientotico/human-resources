@@ -596,14 +596,24 @@ export default {
         tipo: 'N',
         persona_id: this.persona_id,
       }
-      if(this.rol!=5){
-        this.numeroForm[0] = {
-          id: this.info_familiar.numero_id,  
-          numero: this.info_familiar.numero.trim(),  
-          persona_id: this.info_familiar.id,  
-          descripcion: this.info_familiar.descripcion,  
-          estado: this.info_familiar.estado,  
-        };
+      if(this.info_familiar.id!=null){
+        if(this.rol!=5){
+          this.numeroForm[0] = {
+            id: this.info_familiar.numero_id,  
+            numero: this.info_familiar.numero.trim(),  
+            persona_id: this.info_familiar.id,  
+            descripcion: this.info_familiar.descripcion,  
+            estado: this.info_familiar.estado,  
+          };
+        }else{
+          this.numeroForm[0] = {
+            id: this.info_familiar.numero_id,  
+            numero: this.info_familiar.numero.trim(),  
+            persona_id: this.info_familiar.id,  
+            descripcion: this.info_familiar.descripcion,  
+            estado: this.info_familiar.estado,  
+          };
+        }      
       }
       this.form.paisN = this.info_familiar.pais;
       this.form.departamentoN = this.info_familiar.departamento;
