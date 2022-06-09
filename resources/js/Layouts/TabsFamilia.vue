@@ -394,6 +394,76 @@
               </b-col>
             </b-row>
 
+            <!-- AQUI VA EL FORMULARIO DE LOS TELEFONOS -->
+            <div v-for="(input, i) in numeroForm" :key="i">
+              <hr>
+              <b-row>
+                  <b-col class="text-left">
+                    <label for="duration" style="font-size: 13px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+                    variant="secondary"><b>Número de celular y/o teléfono de contacto del familiar</b></label>
+                  </b-col>
+                  <!-- <b-col class="text-right" v-if="info_numeros != undefined">
+                    <b-button v-if="i >= info_numeros.length" style="background-color:white; border-color:white" @click="remove(i)" size="sm">
+                      <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
+                    </b-button>
+                </b-col> -->
+              </b-row>
+              <b-row>
+                <b-col cols="3">
+                  <b-form-group label="Número:"
+                  class="label"
+                  :state="v_telefono(i)"
+                  invalid-feedback="Debe ingresar un número de teléfono válido"
+                  >
+                      <b-form-input
+                      v-model="input.numero"
+                      class="input"
+                      placeholder="Ingrese numero teléfono y/o celular"
+                      :readonly="accion == 'Mostrar'"
+                      :formatter="formatter"
+                      type="text"
+                      required
+                      trim
+                      ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col cols="6">
+                  <b-form-group label="Descripción:" 
+                  class="label"
+                  :state="v_descricion(i)"
+                  invalid-feedback="Debe ingresar descripcion del telefono"
+                  >
+                    <b-form-input
+                    v-model="input.descripcion"
+                    :formatter="formatter"
+                    :readonly="accion == 'Mostrar'"
+                    class="input"
+                    placeholder="Ingrese descripción del telefóno y/o celular"
+                    autocomplete="off"
+                    trim
+                    ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col cols="3">
+                    <b-form-group label="Estado:" class="label"
+                    :state="v_estado(i)"
+                    invalid-feedback="Debe seleccionar un estado"
+                    >
+                      <b-form-select
+                      v-model.trim="input.estado"
+                      class="input mt-0"
+                      :disabled="accion == 'Mostrar'"
+                      :options="optionEstadoTelefono"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione estado del número</option>
+                      </template>
+                      </b-form-select>
+                    </b-form-group>
+                </b-col>
+              </b-row>
+            </div>
             <b-row>
               <b-col class="text-center">
                 <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
@@ -454,6 +524,14 @@ export default {
         tipo: 'N',
         persona_id: this.persona_id,
       },
+      numeroForm: [
+        {
+          id: null,
+          numero: null,
+          descripcion: null,
+          estado: null,
+        },
+      ],
       form: {
         paisN: "PERU",
         departamentoN: null,
@@ -486,6 +564,10 @@ export default {
           { value: 'AB- ', text: 'AB- ' },
           { value: 'AB+ ', text: 'AB+ ' },
       ],
+      optionEstadoTelefono: [
+          { value: true, text: 'ACTIVO' },
+          { value: false, text: 'INACTIVO' },
+      ],
     };
   },
   created() {
@@ -514,9 +596,20 @@ export default {
         tipo: 'N',
         persona_id: this.persona_id,
       }
+      if(this.rol!=5){
+        this.numeroForm[0] = {
+          id: this.info_familiar.numero_id,  
+          numero: this.info_familiar.numero.trim(),  
+          persona_id: this.info_familiar.id,  
+          descripcion: this.info_familiar.descripcion,  
+          estado: this.info_familiar.estado,  
+        };
+      }
       this.form.paisN = this.info_familiar.pais;
       this.form.departamentoN = this.info_familiar.departamento;
       this.form.provinciaN = this.info_familiar.provincia;
+
+
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
@@ -631,6 +724,21 @@ export default {
     },
   },
   methods: {
+    v_telefono(idx){
+      if(this.state_registro)
+        return (this.numeroForm[idx].numero == null) ? false : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
+      return (this.numeroForm[idx].numero == null) ? null : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
+    },
+
+    v_descricion(idx){
+      if(this.state_registro)
+        return (this.numeroForm[idx].descripcion == null) ? false : this.numeroForm[idx].descripcion.length > 3 && this.numeroForm[idx].descripcion.length <= 50;
+      return (this.numeroForm[idx].descripcion == null) ? null : this.numeroForm[idx].descripcion.length > 3 && this.numeroForm[idx].descripcion.length <= 50;
+    },
+
+    v_estado(idx){
+      return (this.state_registro && this.numeroForm[idx].estado == null) ?  false : true;
+    },
     validar(){
       this.state_registro = true;
 

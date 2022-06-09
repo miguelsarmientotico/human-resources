@@ -316,6 +316,7 @@ export default {
     }
 
     if(this.info_familiares.length){
+      // console.log("info_familiares", this.info_familiares);
       this.info_conyugue = this.info_familiares[0];
       this.info_hijos = this.info_familiares.slice(0);
     }
