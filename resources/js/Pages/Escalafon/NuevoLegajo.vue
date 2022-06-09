@@ -119,7 +119,7 @@
                 </b-card-text>  
               </b-tab>
 
-              <b-tab title="Datos Familiares" title-item-class="mytab">
+              <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
@@ -144,6 +144,15 @@
                         :key="vacuna_key"
                       >
                       </tabs-vacunaciones>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+              <b-tab title="Contacto de Emergencia" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      EL TAB PARA EL CONTACTO DE EMERGENCIA
                     </b-alert>
                   </b-container>
                 </b-card-text>

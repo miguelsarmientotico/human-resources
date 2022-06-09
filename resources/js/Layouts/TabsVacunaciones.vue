@@ -166,7 +166,7 @@
       <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
         <b-card-body class="text-center tw-justify-items-center">
           <div
-            class="border border-secondary rounded text-secondary p-3"
+            class="border border-secondary rounded text-secondary m-3 p-3"
             style="border-width: 3px !important"
           >
             <div
@@ -216,6 +216,8 @@
               </div>
             </div>
           </div>
+          <b-alert show variant="danger" class="text-left border rounded y m-3 p-3" style="font-size: 14px; font-family: 'Poppins',
+                   'Arial', 'Helvetica Neue', sans-serif;">*Mensaje para confirmar validacion del documento</b-alert>
         </b-card-body>
       </b-row>
       <b-row class="text-center">
@@ -279,6 +281,7 @@ export default {
         { value: "1", text: "Primera" },
         { value: "2", text: "Segunda" },
         { value: "3", text: "Tercera" },
+        { value: "4", text: "Cuarta" },
       ],
       vacunaForm: [
         {
