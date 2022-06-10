@@ -600,7 +600,7 @@ export default {
         if(this.rol!=5){
           this.numeroForm[0] = {
             id: this.info_familiar.numero_id,  
-            numero: this.info_familiar.numero.trim(),  
+            numero: this.info_familiar.numero,  
             persona_id: this.info_familiar.id,  
             descripcion: this.info_familiar.descripcion,  
             estado: this.info_familiar.estado,  
@@ -608,7 +608,7 @@ export default {
         }else{
           this.numeroForm[0] = {
             id: this.info_familiar.numero_id,  
-            numero: this.info_familiar.numero.trim(),  
+            numero: this.info_familiar.numero,  
             persona_id: this.info_familiar.id,  
             descripcion: this.info_familiar.descripcion,  
             estado: this.info_familiar.estado,  
@@ -883,6 +883,7 @@ export default {
         form_nacimiento: this.form_nacimiento,
         form_familiar: this.familiarForm,
         tipo_familiar: this.tipo_familiar,
+        numeroForm: this.numeroForm[0],
       };
       if(this.rol != 5){
           axios
@@ -919,6 +920,7 @@ export default {
         form_nacimiento: this.form_nacimiento,
         form_familiar: this.familiarForm,
         tipo_familiar: this.tipo_familiar,
+        numeroForm: this.numeroForm[0],
       };
     if(this.rol != 5){
       axios

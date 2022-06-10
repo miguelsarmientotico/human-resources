@@ -120,7 +120,8 @@ class PersonalController extends Controller
         $direccion_familiares = InfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
 
         foreach( $direccion_familiares as $i => $df ) {
-            $numero_familiares = InfoNumeros::where('persona_id', $df->id)->first();
+            $numero_familiares = InfoNumeros::where('persona_id', $df->persona_id)->first();
+            // dd($direccion_familiares->toArray());
             $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
             $info_familiares[$i]->direccion = $df->direccion;
             $info_familiares[$i]->referencia =$df->referencia;
@@ -1188,9 +1189,11 @@ class PersonalController extends Controller
             "form_nacimiento.ubigeo_id" => 'required',
             "form_nacimiento.direccion" => 'required|max:250',
             "form_nacimiento.referencia" => 'max:250',
+            "numeroForm" => "required",
         ]);
         try {
             \DB::beginTransaction();
+            // dd($request->numeroForm[0]);
 
             $familiar = new Persona;
             $familiar->nombres = $request->form_familiar["nombres"];
@@ -1205,21 +1208,33 @@ class PersonalController extends Controller
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->save();
+            \Log::info("Familiar Creado".$familiar);
+            if($request->numeroForm["id"] == null){
+                $registro_numero = new InfoNumeros;
+                $registro_numero->persona_id = $familiar->id;
+                $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->save();
+                \Log::info("Familiar Telefono Creado".$registro_numero);
+            }
 
             $info_direccion_nacimiento = new InfoDireccion;
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
-            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->save();
+            \Log::info("Familiar Direccion Creado".$info_direccion_nacimiento);
 
             $tipo_familiar = new Familia;
             $tipo_familiar->titular_persona_id = $request->form_nacimiento["persona_id"];
             $tipo_familiar->familiar_persona_id = $familiar->id;
             $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
+            // dd($tipo_familiar->toArray());
             $tipo_familiar->save();
+            \Log::info("Relacion Familiar Creada".$tipo_familiar);
 
             \DB::commit();
             $msg = "Familiar registrado exitosamente!";
@@ -1342,11 +1357,30 @@ class PersonalController extends Controller
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->update();
 
+            if($request->numeroForm["id"] != null){
+                $registro_numero = InfoNumeros::find($request->numeroForm["id"]); 
+                $registro_numero->persona_id = $familiar->id;
+                $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->update();
+                \Log::info("Familiar Telefono Actualizado".$registro_numero);
+            }
+
+            if($request->numeroForm["id"] == null){
+                $registro_numero = new InfoNumeros;
+                $registro_numero->persona_id = $familiar->id;
+                $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->save();
+                \Log::info("Familiar Telefono Creado".$registro_numero);
+            }
+
             $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = ($request->form_nacimiento["direccion"] != '') ? $request->form_nacimiento["direccion"] : "No Disponible";
-            // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->update();
