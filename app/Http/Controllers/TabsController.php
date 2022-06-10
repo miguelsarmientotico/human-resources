@@ -19,4 +19,12 @@ class TabsController extends Controller
       ->get();
     return Inertia::render('Escalafon/TabsValidaciones/index', compact('info_validaciones'));
   }
+
+  public function finalizar(Validacion $validacion){
+    $info_validaciones= InfoValidacion::select('*')
+      ->where('validacion_id', $validacion->id)
+      ->with('tipo_validacion')
+      ->orderBy('id', 'ASC')
+      ->get();
+  }
 }

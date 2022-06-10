@@ -115,4 +115,15 @@ class TabDatosPersonalesController extends Controller
     return redirect()->back()->with($result);
   }
 
+
+  public function finalizar(InfoValidacion $info_validacion){
+    $temp_persona = TempPersona::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->first();
+
+    $temp_info_numeros = TempInfoNumero::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->orderBy('id','ASC')
+      ->get();
+  }
 }

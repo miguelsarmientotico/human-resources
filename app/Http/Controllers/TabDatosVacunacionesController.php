@@ -51,4 +51,7 @@ class TabDatosVacunacionesController extends Controller
   public function deleteTab(){
   }
 
+  public function finalizar(InfoValidacion $info_validacion){
+  }
+
 }
