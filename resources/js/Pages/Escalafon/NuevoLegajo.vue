@@ -148,6 +148,15 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
+              <b-tab title="Contacto de Emergencia" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      EL TAB PARA EL CONTACTO DE EMERGENCIA
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
               <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
@@ -307,6 +316,7 @@ export default {
     }
 
     if(this.info_familiares.length){
+      // console.log("info_familiares", this.info_familiares);
       this.info_conyugue = this.info_familiares[0];
       this.info_hijos = this.info_familiares.slice(0);
     }

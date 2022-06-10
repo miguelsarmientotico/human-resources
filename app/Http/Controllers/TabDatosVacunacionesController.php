@@ -30,7 +30,7 @@ class TabDatosVacunacionesController extends Controller
       ->get();
 
     $id_persona = Validacione::select('*')
-      ->where('id', $info_validaciones[0]->validacion_id)
+      ->where('id', $info_validaciones[6]->validacion_id)
       ->orderBy('id', 'ASC')
       ->first();
 

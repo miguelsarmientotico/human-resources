@@ -4,7 +4,7 @@
       <b-card
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
-        header="Dirección de nacimiento"
+        header="Lugar de nacimiento"
         header-bg-variant="secondary"
         header-text-variant="white"
       >
@@ -263,7 +263,7 @@
       <b-card
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
-        header="Dirección que registra en su DNI"
+        header="Dirección que registra en su Documento de Identidad"
         header-bg-variant="secondary"
         header-text-variant="white"
       >
