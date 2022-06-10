@@ -13,6 +13,7 @@ class TempInfoNumero extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'id',
         'info_validacion_id',
         'observaciones',
         'estado',

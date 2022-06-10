@@ -20,5 +20,16 @@ class TempInfoFamiliar extends Model
         'familiar_persona_id',
         'tipo_familiar_id',
         '$temp_persona_id',
+        'trabajador_unsa',
     ];
+
+    public function titular_persona(){
+        return $this->belongsTo(TempPersona::class, 'titular_persona_id', 'id');
+    }
+    public function familiar_persona(){
+        return $this->belongsTo(TempPersona::class, 'familiar_persona_id', 'id');
+    }
+    public function tipo_familia(){
+        return $this->belongsTo(TipoFamilia::class, 'tipo_familia_id', 'id');
+    }
 }

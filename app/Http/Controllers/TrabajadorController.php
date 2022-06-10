@@ -162,9 +162,8 @@ class TrabajadorController extends Controller
             ->where('temp_info_familiares.titular_persona_id', $finduser->id)
             ->orderBy('temp_info_familiares.id', 'ASC')
             ->get();
-
         $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
-    
+        // dd($direccion_familiares->toArray());
         foreach( $direccion_familiares as $i => $df ) {
             $numero_familiares = TempInfoNumero::where('persona_id', $df->persona_id)->first();
 
@@ -172,12 +171,13 @@ class TrabajadorController extends Controller
             $info_familiares[$i]->direccion = $df->direccion;
             $info_familiares[$i]->referencia =$df->referencia;
 
-            $info_familiares[$i]->numero_id = $numero_familiares->id;
-            $info_familiares[$i]->numero = $numero_familiares->numero;
-            $info_familiares[$i]->descripcion = $numero_familiares->descripcion;
-            $info_familiares[$i]->estado_numero = $numero_familiares->estado_numero;
+            if($numero_familiares != null){
+                $info_familiares[$i]->numero_id = $numero_familiares->id;
+                $info_familiares[$i]->numero = $numero_familiares->numero;
+                $info_familiares[$i]->descripcion = $numero_familiares->descripcion;
+                $info_familiares[$i]->estado_numero = $numero_familiares->estado_numero;
+            }
 
-            // dd($direccion_familiares->toArray());
 
             if($df->ubigeo_info->parent_id != null){
                 $info_familiares[$i]->distrito = $df->ubigeo_info->id;
@@ -1376,7 +1376,7 @@ class TrabajadorController extends Controller
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->update();
-
+            // dd($request->numeroForm);
             if($request->numeroForm["id"] != null){
                 $registro_numero = TempInfoNumero::find($request->numeroForm["id"]); 
                 $registro_numero->persona_id = $familiar->id;
@@ -1398,8 +1398,6 @@ class TrabajadorController extends Controller
             }
             
             $info_direccion_nacimiento = TempInfoDireccion::where('persona_id', $familiar->id)->first();
-            // dd($info_direccion_nacimiento->toArray());
-
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
@@ -1407,6 +1405,10 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
             $info_direccion_nacimiento->update();
+
+            $tipo_familiar = TempInfoFamiliar::where('familiar_persona_id', $familiar->id)->first();
+            $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
+            $tipo_familiar->update();
 
             \DB::commit();
             $msg = "Familiar actualizado exitosamente!";
@@ -1492,6 +1494,7 @@ class TrabajadorController extends Controller
             $tipo_familiar->titular_persona_id = $person->id;
             $tipo_familiar->familiar_persona_id = $familiar->id;
             $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
+            $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
             $tipo_familiar->save();
 
             \DB::commit();

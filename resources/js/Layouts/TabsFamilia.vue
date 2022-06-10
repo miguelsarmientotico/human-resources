@@ -264,7 +264,7 @@
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group id="input-group-14" label="Correo Personal:" label-for="input-14"
+                <b-form-group id="input-group-14" label="Correo Personal: (Opcional)" label-for="input-14"
                 :state="validar_correoP"
                 class="label"
                 invalid-feedback="Debe ingresar un correo personal válido"  
@@ -281,6 +281,37 @@
                     ></b-form-input>
                 </b-form-group>
               </b-col>
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group label="Es trabajador UNSA?" label-for="input-11"
+                  :state="validar_es_unsa"
+                  class="label"
+                  invalid-feedback="Debe confirmar la pregunta"        
+                >
+                    <b-form-radio
+                      v-model="familiarForm.es_unsa"
+                      :disabled="accion == 'Mostrar'"
+                      value="true"
+                      trim
+                      style="color: #3b3342;"
+                      ><span style="font-weight: 100 !important;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      ">Si</span>
+                    </b-form-radio>
+                    <b-form-radio
+                      v-model="familiarForm.es_unsa"
+                      :disabled="accion == 'Mostrar'"
+                      value="false"
+                      style="color: #3b3342;
+                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                      "
+                      trim
+                      ><span style="font-weight: 100 !important">No</span>
+                    </b-form-radio>
+                </b-form-group>
+              </b-col>
+              <b-col></b-col>
             </b-row>
             <hr>
             <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 1.75rem;"
@@ -516,6 +547,7 @@ export default {
         telefono: null,
         celular: null,
         estado_civil: "No Disponible",
+        es_unsa: null,
       },
       form_nacimiento: {
         ubigeo_id: null,
@@ -588,6 +620,7 @@ export default {
         // celular: this.info_familiar.celular,
         estado_civil: this.info_familiar.estado_civil,
         grupo_sanguineo: this.info_familiar.grupo_sanguineo,
+        es_unsa: this.info_familiar.trabajador_unsa,
       };
       this.form_nacimiento = {
         ubigeo_id: this.info_familiar.ubigeo_id,
@@ -665,6 +698,13 @@ export default {
       if(this.state_registro)
         return (this.familiarForm.sexo == null) ? false : this.familiarForm.sexo.length > 0 && this.familiarForm.sexo.length < 251;
       return (this.familiarForm.sexo == null) ? null : this.familiarForm.sexo.length > 0 && this.familiarForm.sexo.length < 251;
+    },
+    validar_es_unsa() {
+      // if(this.state_registro)
+      //   return (this.familiarForm.es_unsa == null) ? false : this.familiarForm.es_unsa.length > 0 && this.familiarForm.es_unsa.length < 251;
+      // return (this.familiarForm.es_unsa == null) ? null : this.familiarForm.es_unsa.length > 0 && this.familiarForm.es_unsa.length < 251;
+  
+      return (this.state_registro && this.familiarForm.es_unsa == null) ?  false : true;
     },
     validar_nacionalidad() {
       return (this.state_registro && this.familiarForm.nacionalidad == null) ?  false : true;
@@ -759,6 +799,7 @@ export default {
         // this.validar_celular == null || this.validar_celular == false ||
         // this.validar_telefono == null || this.validar_telefono == false ||
         this.validar_sexo == null || this.validar_sexo == false ||
+        this.validar_es_unsa == null || this.validar_es_unsa == false ||
         this.validar_nacionalidad == false ||
         this.validar_grupoS == false || this.validar_grupoS == null ||
         this.validar_fechaN == null || this.validar_fechaN == false 

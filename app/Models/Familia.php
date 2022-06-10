@@ -16,6 +16,7 @@ class Familia extends Model
         'titular_persona_id',
         'familiar_persona_id',
         'tipo_familiar_id',
+        'trabajador_unsa',
     ];
 
     public function titular_persona(){

@@ -126,10 +126,12 @@ class PersonalController extends Controller
             $info_familiares[$i]->direccion = $df->direccion;
             $info_familiares[$i]->referencia =$df->referencia;
 
-            $info_familiares[$i]->numero_id = $numero_familiares->id;
-            $info_familiares[$i]->numero = $numero_familiares->numero;
-            $info_familiares[$i]->descripcion = $numero_familiares->descripcion;
-            $info_familiares[$i]->estado = $numero_familiares->estado;
+            if($numero_familiares != null){
+                $info_familiares[$i]->numero_id = $numero_familiares->id;
+                $info_familiares[$i]->numero = $numero_familiares->numero;
+                $info_familiares[$i]->descripcion = $numero_familiares->descripcion;
+                $info_familiares[$i]->estado = $numero_familiares->estado;
+            }
 
             if($df->ubigeo_info->parent_id != null){
                 $info_familiares[$i]->distrito = $df->ubigeo_info->id;
@@ -1232,6 +1234,7 @@ class PersonalController extends Controller
             $tipo_familiar->titular_persona_id = $request->form_nacimiento["persona_id"];
             $tipo_familiar->familiar_persona_id = $familiar->id;
             $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
+            $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
             // dd($tipo_familiar->toArray());
             $tipo_familiar->save();
             \Log::info("Relacion Familiar Creada".$tipo_familiar);
@@ -1339,7 +1342,7 @@ class PersonalController extends Controller
         $this->validate($request, [
             "form_nacimiento.ubigeo_id" => 'required',
             "form_nacimiento.direccion" => 'max:250',
-            "form_nacimiento.referencia" => 'required|max:250',
+            "form_nacimiento.referencia" => 'max:250',
         ]);
         try {
             \DB::beginTransaction();
@@ -1384,6 +1387,10 @@ class PersonalController extends Controller
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->update();
+
+            $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
+            $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
+            $tipo_familiar->update();
 
             \DB::commit();
             $msg = "Familiar actualizado exitosamente!";
