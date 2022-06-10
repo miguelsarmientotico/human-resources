@@ -167,16 +167,17 @@ class TrabajadorController extends Controller
     
         foreach( $direccion_familiares as $i => $df ) {
             $numero_familiares = TempInfoNumero::where('persona_id', $df->persona_id)->first();
+
             $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
             $info_familiares[$i]->direccion = $df->direccion;
             $info_familiares[$i]->referencia =$df->referencia;
-            // dd($numero_familiares->toArray());
-            if($numero_familiares->id != null){
-                $info_familiares[$i]->numero_id = $numero_familiares->id;
-                $info_familiares[$i]->numero = $numero_familiares->numero;
-                $info_familiares[$i]->descripcion = $numero_familiares->descripcion;
-                $info_familiares[$i]->estado = $numero_familiares->estado_numero;
-            }
+
+            $info_familiares[$i]->numero_id = $numero_familiares->id;
+            $info_familiares[$i]->numero = $numero_familiares->numero;
+            $info_familiares[$i]->descripcion = $numero_familiares->descripcion;
+            $info_familiares[$i]->estado_numero = $numero_familiares->estado_numero;
+
+            // dd($direccion_familiares->toArray());
 
             if($df->ubigeo_info->parent_id != null){
                 $info_familiares[$i]->distrito = $df->ubigeo_info->id;
@@ -1374,11 +1375,28 @@ class TrabajadorController extends Controller
             // $familiar->celular = $request->f->form_familiar["estado_civil"];
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
-
             $familiar->update();
-            
-            
 
+            if($request->numeroForm["id"] != null){
+                $registro_numero = TempInfoNumero::find($request->numeroForm["id"]); 
+                $registro_numero->persona_id = $familiar->id;
+                $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado_numero = $request->numeroForm["estado"];
+                $registro_numero->update();
+                \Log::info("TEMPFamiliar Telefono actualizado".$registro_numero->estado);
+            }
+
+            if($request->numeroForm["id"] == null){
+                $registro_numero = new TempInfoNumero;
+                $registro_numero->persona_id = $familiar->id;
+                $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado_numero = $request->numeroForm["estado"];
+                $registro_numero->save();
+                \Log::info("TEMPFamiliar Telefono Creado".$registro_numero->estado);
+            }
+            
             $info_direccion_nacimiento = TempInfoDireccion::where('persona_id', $familiar->id)->first();
             // dd($info_direccion_nacimiento->toArray());
 
@@ -1408,6 +1426,7 @@ class TrabajadorController extends Controller
             "form_nacimiento.ubigeo_id" => 'required',
             "form_nacimiento.direccion" => 'required|max:250',
             "form_nacimiento.referencia" => 'max:250',
+            // "numeroForm" => "required",
         ]);
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
@@ -1437,6 +1456,20 @@ class TrabajadorController extends Controller
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->save();
+
+            if($request->numeroForm["id"] == null){
+                $registro_numero = new TempInfoNumero;
+                $registro_numero->info_validacion_id = $info_validacion->id;
+                $registro_numero->observaciones = "undefined";
+                $registro_numero->estado = "ND";
+
+                $registro_numero->persona_id = $familiar->id;
+                $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->save();
+                \Log::info("Familiar Telefono Creado".$registro_numero);
+            }
 
             $info_direccion_nacimiento = new TempInfoDireccion;
             $info_direccion_nacimiento->info_validacion_id =  $info_validacion->id;

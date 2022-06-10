@@ -611,7 +611,7 @@ export default {
             numero: this.info_familiar.numero,  
             persona_id: this.info_familiar.id,  
             descripcion: this.info_familiar.descripcion,  
-            estado: this.info_familiar.estado,  
+            estado: this.info_familiar.estado_numero,  
           };
         }      
       }

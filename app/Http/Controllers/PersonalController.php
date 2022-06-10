@@ -1189,7 +1189,7 @@ class PersonalController extends Controller
             "form_nacimiento.ubigeo_id" => 'required',
             "form_nacimiento.direccion" => 'required|max:250',
             "form_nacimiento.referencia" => 'max:250',
-            "numeroForm" => "required",
+            // "numeroForm" => "required",
         ]);
         try {
             \DB::beginTransaction();
