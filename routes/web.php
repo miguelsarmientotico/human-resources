@@ -163,8 +163,6 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/registrar-vacunas', [TrabajadorController::class, 'registrarVacunas'])->name('registrar_vacunas');
     // AGREGANDO DISCAPACIDADES CON ARCHIVOS
     Route::post('/registrar-discapacidad', [TrabajadorController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
-    // CONSULTA ESTUDIOS PERSONA
-    Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
     // CONSULTA FAMILIARES PERSONA
     Route::get('consulta-familiar/{persona}', [TrabajadorController::class, 'getFamiliar'])->name('consulta-familiar');
     // AGREGANDO DIRECCIONES  
