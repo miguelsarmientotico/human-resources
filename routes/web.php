@@ -182,6 +182,10 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/registrar-familiar', [TrabajadorController::class, 'registrarFamiliar'])->name('registrar_familiar');
     // ACTUALIZANDO FAMILIAR
     Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
+    // AGREGANDO CONTACTO EMERGENCIA
+    Route::post('/registrar-contacto-emergencia', [TrabajadorController::class, 'registrarContactoEmergencia'])->name('registrar_contacto_emergencia');
+    // ACTUALIZANDO CONTACTO EMERGENCIA
+    Route::post('/actualizar-contacto-emergencia/{familiar}', [TrabajadorController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');
   });
 });
 
@@ -223,6 +227,10 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/registrar-numeros', [PersonalController::class, 'registrarNumeros'])->name('registrar_numeros');
     // AGREGANDO DATOS MEDICOS
     Route::post('/registrar-datos-medicos', [PersonalController::class, 'registrarDatosMedicos'])->name('registrar_datos_medicos');
+    // AGREGANDO CONTACTO EMERGENCIA
+    Route::post('/registrar-contacto-emergencia', [PersonalController::class, 'registrarContactoEmergencia'])->name('registrar_contacto_emergencia');
+    // ACTUALIZANDO CONTACTO EMERGENCIA
+    Route::post('/actualizar-contacto-emergencia/{familiar}', [PersonalController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');    
     // ACTUALIZANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
     Route::post('/actualizar-documento/{documento_identidad}', [PersonalController::class, 'actualizarDocumento'])->name('actualizar_documento');
     // ACTUALIZANDO IDIOMAS CON ARCHIVOS
