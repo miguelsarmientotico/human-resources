@@ -270,7 +270,7 @@ export default {
       accion: "",
       tipo_documentos_filtro: [],
       tipo_documentos: [],
-      state2:false,
+      flag_update_label_documento:false,
       tipo_documento_temp: [],
       response2: [],
       documentoForm: {
@@ -427,8 +427,8 @@ export default {
           if(response.data.status){
             this.documento_id = response.data.documento_id;
             if(this.files.file_doc != null) this.has_file = true;
-            this.state2 = true;
-            this.$emit('state2', this.state2)
+            this.flag_update_label_documento = true;
+            this.$emit('flag_update_label_documento', this.flag_update_label_documento)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -471,8 +471,8 @@ export default {
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
-          this.state2 = true;
-          this.$emit('state2', this.state2)
+          this.flag_update_label_documento = true;
+          this.$emit('flag_update_label_documento', this.flag_update_label_documento)
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {

@@ -3,15 +3,15 @@
     <b-card no-body>
       <b-tabs card lazy>
 
-        <b-tab :title="info_documento_principal2 ? info_documento_principal2.descripcion : 'Documento Principal'">
+        <b-tab :title="info_documento_principal_temp ? info_documento_principal_temp.descripcion : 'Documento Principal'">
           <tabs-documentos
-            :state="changeState"
-            :info_documento="info_documento_principal2"
+            :state="actualizarLabelTab"
+            :info_documento="info_documento_principal_temp"
             :persona_id="persona_id"
             :rol="rol"
             :principal="true"
             @child-tabIndex="changeTabIndex"
-            @state2="state2=$event"
+            @flag_update_label_documento="flag_update_label_documento=$event"
           ></tabs-documentos>
         </b-tab>
 
@@ -19,7 +19,7 @@
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="i >= info_documento_secundarios2.length && tabs.length <= i"
+                v-if="i >= info_documento_secundarios_temp.length && tabs.length <= i"
                 size="sm"
                 variant="danger"
                 @click="closeTab(i)"
@@ -27,13 +27,13 @@
             </div>
           </div>
           <tabs-documentos
-            :state="changeState"
-            :info_documento="info_documento_secundarios2[i]"
+            :state="actualizarLabelTab"
+            :info_documento="info_documento_secundarios_temp[i]"
             :persona_id="persona_id"
             :rol="rol"
             :principal="false"
             @child-tabIndex="changeTabIndex"
-            @state2="state2=$event"
+            @flag_update_label_documento="flag_update_label_documento=$event"
             
           ></tabs-documentos>
         </b-tab>
@@ -65,40 +65,39 @@ export default {
   data() {
     return {
       tabs: [],
-      state2:false,
+      flag_update_label_documento:false,
       titles: new Array(this.info_documento_secundarios.length),
       tabCounter: 1,
-      info_documento_principal2:null,
-      info_documento_secundarios2:[],
+      info_documento_principal_temp:null,
+      info_documento_secundarios_temp:[],
 
     };
   },
   created() {
-    this.info_documento_principal2= this.info_documento_principal;
-    this.info_documento_secundarios2 = this.info_documento_secundarios;
-    for (let i = 1; i < this.info_documento_secundarios2.length; i++){
+    this.info_documento_principal_temp= this.info_documento_principal;
+    this.info_documento_secundarios_temp = this.info_documento_secundarios;
+    for (let i = 1; i < this.info_documento_secundarios_temp.length; i++){
       this.tabs.push(this.tabCounter++);
-      this.titles[i] = this.info_documento_secundarios2[i].descripcion;
+      this.titles[i] = this.info_documento_secundarios_temp[i].descripcion;
     }
   },
 
   computed: {
-    changeState () {
-        if(this.state2){
+    actualizarLabelTab() {
+        if(this.flag_update_label_documento){
           try{
             axios
                 .get(route("trabajador.actualizar_documentos_general"))
                 .then(element=> {
 
-                this.info_documento_principal2 = null;
-                this.info_documento_secundarios2.length=0;
+                this.info_documento_principal_temp = null;
+                this.info_documento_secundarios_temp.length=0;
         
                 this.titles.length = 0;
-                this.info_documento_principal2 = element.data[0];
-                this.info_documento_secundarios2 = element.data.slice(0);
-                for (let i = 1; i < this.info_documento_secundarios2.length; i++){
-                  // this.tabs.push(this.tabCounter++);
-                  this.titles[i] = this.info_documento_secundarios2[i].descripcion;
+                this.info_documento_principal_temp = element.data[0];
+                this.info_documento_secundarios_temp = element.data.slice(0);
+                for (let i = 1; i < this.info_documento_secundarios_temp.length; i++){
+                  this.titles[i] = this.info_documento_secundarios_temp[i].descripcion;
                 }
             })
             .catch(error => {
@@ -109,8 +108,8 @@ export default {
           }
        
         }
-       this.state2 = false;
-       return this.state2
+       this.flag_update_label_documento = false;
+       return this.flag_update_label_documento;
     },
   },
   methods: {
