@@ -166,6 +166,19 @@
                   </b-card-text>
                 </b-tab>
 
+                <b-tab title="Documentación/Anexos" title-item-class="mytab">
+                  <b-card-text>
+                    <b-container fluid>
+                      <b-alert variant="secondary" show>
+                        <!-- CARD PARA DOCUMENTOS ANEXADOS -->
+                        <tabs-documentacion-anexo>
+
+                        </tabs-documentacion-anexo>
+                      </b-alert>
+                    </b-container>
+                  </b-card-text>
+                </b-tab>
+
                 <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
                   <b-card-text>
                     <b-container fluid>
@@ -201,6 +214,7 @@ import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 import TabsVacunaciones from "@/Layouts/TabsVacunaciones";
 import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 import TabsContactoEmergencia from "@/Layouts/TabsContactoEmergencia";
+import TabsDocumentacionAnexo from "@/Layouts/TabsDocumentacionAnexo";
 
 
 export default {
@@ -219,6 +233,7 @@ export default {
     TabsVacunaciones,
     TabsDatosMedicos,
     TabsContactoEmergencia,
+    TabsDocumentacionAnexo,
   },
   data(){
     return {
