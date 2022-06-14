@@ -210,13 +210,20 @@
                     <div
                         class="text-center text-light rounded container"
                         :style="accion == 'Crear' || accion == 'Editar' ? 
-                        'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
+                        'background-color: #113b66; width: 700px' : 'background-color: #c4c0c1; width: 700px'"
                       >
                         <label>
-                          <span
+                          <div
                             v-if="files.status_doc == null || files.status_doc == false"
-                            >Click para subir archivo
-                          </span>
+                            >
+                            <span v-if="titleDocumento ==''">
+                              Click para subir archivo
+                            </span>
+                            <span v-else>
+                              Click para subir archivo de {{titleDocumento}}
+                            </span> 
+                          </div>
+                         
                           <span v-else>Click para cambiar archivo</span>
                           <input
                             @change="verNombreArchivo($event)"
@@ -268,6 +275,7 @@ export default {
     return {
       documento_id: null,
       accion: "",
+      titleDocumento:"",
       tipo_documentos_filtro: [],
       tipo_documentos: [],
       flag_update_label_documento:false,
@@ -557,26 +565,24 @@ export default {
           "_blanck");
       }
     },
+    async updateGeneralDocumento(num){
+      var respo;
+      await axios
+        .post(`api/docu_tipos/tipo-documentos_general_busqueda/${num}`)
+        .then(response => {
+          this.titleDocumento = response.data.text;
+        })
+        .catch(error => {
+          console.log(error);
+      });
+      console.log("aaaa "+respo.text);
+      //return respo.text;
+    },
     onChange:function(event){
 
-        console.log("Mi SELECCIÓN ES " + event);
-        //  myFish.splice(1,1)
-         this.tipo_documentos.splice(event,1); 
-         
-        // console.log(this.convenios_coordinador);
-        // for(var i = 0 ; i< this.convenios_coordinador.length;i++){
-        //     if(event == this.convenios_coordinador[i].value){
-        //         this.val = this.convenios_coordinador[i].resolucion;
-        //         this.fecha_total = "Fecha Inicio : " +  this.convenios_coordinador[i].fecha_inicio + " | " +
-        //                            "Fecha Fin : " +  this.convenios_coordinador[i].fecha_fin; 
-        //         if(this.fecha_server < this.convenios_coordinador[i].fecha_fin)
-        //             this.fecha_convenio = "Vigente";
-        //         else
-        //            this.fecha_convenio = "No esta Vigente";
-        //     }
-        // }
-        // console.log("Fecha de Servidor :" + this.fecha_server);
-        // console.log("Fecha de Convenio :" + this.fecha_convenio);
+        // console.log("Mi SELECCIÓN ES " + event);
+       this.updateGeneralDocumento(event);
+        //  this.tipo_documentos.splice(event,1); 
     },
   },
 };
