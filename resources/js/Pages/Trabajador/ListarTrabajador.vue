@@ -154,7 +154,13 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                      EL TAB PARA EL CONTACTO DE EMERGENCIA
+                      <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
+                      <tabs-contacto-emergencia
+                      :persona_id="persona_id"
+                      :rol="rol"
+                      :info_contacto="info_contacto"
+                      >
+                      </tabs-contacto-emergencia>
                     </b-alert>
                     </b-container>
                   </b-card-text>
@@ -194,6 +200,7 @@ import TabsDatosPersonales from "@/Layouts/TabsDatosPersonales";
 import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 import TabsVacunaciones from "@/Layouts/TabsVacunaciones";
 import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
+import TabsContactoEmergencia from "@/Layouts/TabsContactoEmergencia";
 
 
 export default {
@@ -211,6 +218,8 @@ export default {
     TabsUbicaciones,
     TabsVacunaciones,
     TabsDatosMedicos,
+    TabsContactoEmergencia,
+
   },
   data(){
     return {
@@ -227,6 +236,7 @@ export default {
       info_idioma_secundarios: [],
       info_conyugue: null,
       info_hijos: [],
+      info_contacto: null,
 
       //KEYS DE RENDERIZADO
       documento_key: 0,
@@ -256,6 +266,10 @@ export default {
     if(this.info_familiares.length){
       this.info_conyugue = this.info_familiares[0];
       this.info_hijos = this.info_familiares.slice(0);
+    }
+    for(let i of this.info_familiares){
+      if(i.tipo_familiar_id == 9)
+        this.info_contacto = i;
     }
   },
   beforeUpdate() {
