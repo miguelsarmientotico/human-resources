@@ -19,9 +19,10 @@
                 <b-form-select 
                   v-model="documentoForm.tipo_documento_id" 
                   :options="tipo_documentos"
+                  @change="onChange($event)"
                   :disabled="accion == 'Mostrar'"
                   class="mt-0 input"
-                  trim
+                  trim  
                   >
                   <template v-slot:first>
                     <option :value="null" disabled>Seleccione tipo documento</option>
@@ -267,7 +268,11 @@ export default {
     return {
       documento_id: null,
       accion: "",
+      tipo_documentos_filtro: [],
       tipo_documentos: [],
+      state2:false,
+      tipo_documento_temp: [],
+      response2: [],
       documentoForm: {
         tipo_documento_id: null,
         numero_documento: null,
@@ -422,6 +427,8 @@ export default {
           if(response.data.status){
             this.documento_id = response.data.documento_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.state2 = true;
+            this.$emit('state2', this.state2)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -464,6 +471,8 @@ export default {
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
+          this.state2 = true;
+          this.$emit('state2', this.state2)
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
@@ -499,6 +508,21 @@ export default {
         this.files.file_doc = null;
     },
     async buscarDocuTipo() {
+      console.log("documento Identidad " + this.documentoForm.tipo_documento_id);
+      if(this.documentoForm.tipo_documento_id!=null){
+      await axios
+        .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
+        .then(response => {
+          this.tipo_documentos_filtro = response.data;
+          // console.log("este es " + this.tipo_documentos_filtro);
+        })
+        .catch(error => {
+          console.log(error);
+        });
+      }
+       
+     
+    if(this.rol != 5){
       await axios
         .get(`api/docu_tipos/tipo-documentos`)
         .then(response => {
@@ -507,6 +531,20 @@ export default {
         .catch(error => {
           console.log(error);
         });
+    }else{
+      await axios
+        .post(`api/docu_tipos/tipo-documentos_temp/${this.persona_id}`)
+        .then(response2 => {
+           this.tipo_documentos= response2.data;
+           if(this.info_documento || this.info_documento.id){
+              this.tipo_documentos.push(this.tipo_documentos_filtro);
+           }
+        })
+         .catch(error => {
+          console.log(error);
+        });
+    }
+   
     },
     showDocument() {
       let id_documento =  this.documento_id == null ? this.info_documento.id : this.documento_id;
@@ -518,6 +556,27 @@ export default {
          window.open(process.env.MIX_APP_URL + `api/documentos_trabajador/show/${id_documento}`,
           "_blanck");
       }
+    },
+    onChange:function(event){
+
+        console.log("Mi SELECCIÓN ES " + event);
+        //  myFish.splice(1,1)
+         this.tipo_documentos.splice(event,1); 
+         
+        // console.log(this.convenios_coordinador);
+        // for(var i = 0 ; i< this.convenios_coordinador.length;i++){
+        //     if(event == this.convenios_coordinador[i].value){
+        //         this.val = this.convenios_coordinador[i].resolucion;
+        //         this.fecha_total = "Fecha Inicio : " +  this.convenios_coordinador[i].fecha_inicio + " | " +
+        //                            "Fecha Fin : " +  this.convenios_coordinador[i].fecha_fin; 
+        //         if(this.fecha_server < this.convenios_coordinador[i].fecha_fin)
+        //             this.fecha_convenio = "Vigente";
+        //         else
+        //            this.fecha_convenio = "No esta Vigente";
+        //     }
+        // }
+        // console.log("Fecha de Servidor :" + this.fecha_server);
+        // console.log("Fecha de Convenio :" + this.fecha_convenio);
     },
   },
 };

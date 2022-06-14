@@ -219,6 +219,17 @@ class TrabajadorController extends Controller
 
         return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol'));
     }
+    public function actualizarDocumentos()
+    {
+        \Log::info("Ingrese Profin x2");
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_documentos = TempDocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'temp_documento_identidades.tipo_documento_id')
+        ->select('temp_documento_identidades.*', 'td.descripcion')
+        ->where('temp_documento_identidades.persona_id', $finduser->id)
+        ->orderBy('temp_documento_identidades.id', 'ASC')
+        ->get();
+        return $info_documentos;
+    }
 
     public function store(Request $request)
     {

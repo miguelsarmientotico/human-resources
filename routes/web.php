@@ -182,10 +182,15 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/registrar-familiar', [TrabajadorController::class, 'registrarFamiliar'])->name('registrar_familiar');
     // ACTUALIZANDO FAMILIAR
     Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
+<<<<<<< HEAD
     // AGREGANDO CONTACTO EMERGENCIA
     Route::post('/registrar-contacto-emergencia', [TrabajadorController::class, 'registrarContactoEmergencia'])->name('registrar_contacto_emergencia');
     // ACTUALIZANDO CONTACTO EMERGENCIA
     Route::post('/actualizar-contacto-emergencia/{familiar}', [TrabajadorController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');
+=======
+    // ACTUALIZANDO DOCUMENTOS 
+    Route::get('/actualizar-documentos-general', [TrabajadorController::class, 'actualizarDocumentos'])->name('actualizar_documentos_general');
+>>>>>>> ffcb2c071bddc2674d7b1713942c7deb6417445c
   });
 });
 

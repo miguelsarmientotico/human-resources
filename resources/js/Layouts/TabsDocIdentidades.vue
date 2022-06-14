@@ -5,11 +5,13 @@
 
         <b-tab :title="info_documento_principal ? info_documento_principal.descripcion : 'Documento Principal'">
           <tabs-documentos
+            :state="changeState"
             :info_documento="info_documento_principal"
             :persona_id="persona_id"
             :rol="rol"
             :principal="true"
             @child-tabIndex="changeTabIndex"
+            @state2="state2=$event"
           ></tabs-documentos>
         </b-tab>
 
@@ -25,11 +27,14 @@
             </div>
           </div>
           <tabs-documentos
+            :state="changeState"
             :info_documento="info_documento_secundarios[i]"
             :persona_id="persona_id"
             :rol="rol"
             :principal="false"
             @child-tabIndex="changeTabIndex"
+            @state2="state2=$event"
+            
           ></tabs-documentos>
         </b-tab>
 
@@ -60,14 +65,68 @@ export default {
   data() {
     return {
       tabs: [],
+      state2:false,
       titles: new Array(this.info_documento_secundarios.length),
       tabCounter: 1,
+      // info_documento_principal: null,
+      // info_documento_secundarios: [],
     };
   },
   created() {
+
     for (let i = 1; i < this.info_documento_secundarios.length; i++){
       this.tabs.push(this.tabCounter++);
       this.titles[i] = this.info_documento_secundarios[i].descripcion;
+    }
+  },
+  // beforeUpdate() {
+  //   console.log(console.log("aaa88",this.state2));
+  // },
+  computed: {
+    changeState () {
+      // `this` apunta a la instancia vm
+        if(this.state2){
+                axios
+          .get(route("trabajador.actualizar_documentos_general"))
+          .then(element=> {
+              // this.info_documento_secundarios=[];
+              this.documentoSecundario = null;
+              this.documentoPrimario = null;
+              this.titles.length = 0;
+              this.info_documento_principal = element.data[0];
+              this.info_documento_secundarios = element.data.slice(0);
+              for (let i = 1; i < this.info_documento_secundarios.length; i++){
+                // this.tabs.push(this.tabCounter++);
+                this.titles[i] = this.info_documento_secundarios[i].descripcion;
+              }
+          })
+          .catch(error => {
+            console.log(error);
+          });
+        }
+      this.state2 = false;
+       console.log(console.log("aaa88",this.state2));
+       return this.state2
+    },
+    documentoPrimario: {
+      get() {
+        return this.info_documento_principal;
+      },
+      set(newValue) {
+        // Note: we are using destructuring assignment syntax here.
+        // console.log("aaa");
+        this.info_documento_principal = null;
+      }
+    },
+    documentoSecundario: {
+      get() {
+        return this.info_documento_secundarios;
+      },
+      set(newValue) {
+        // Note: we are using destructuring assignment syntax here.
+        console.log("aaa");
+        this.info_documento_secundarios.length = 0;
+      }
     }
   },
   methods: {
@@ -76,11 +135,15 @@ export default {
       this.tabCounter--;
     },
     newTab() {
+      // this.info_documento_principal = null;
+  
       this.tabs.push(this.tabCounter++);
     },
     changeTabIndex: function (value) {
+      console.log("aaa");
       this.$emit("child-tabIndex", value);
     },
-  },
+  }
+
 };
 </script>

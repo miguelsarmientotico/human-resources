@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\TipoDocumento;
+use App\Models\TempDocumentoIdentidad;
+use App\Models\TempPersona;
+use App\Models\Persona;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -11,10 +14,31 @@ class TipoDocumentoController extends Controller
 {
   public function buscarDocuTipo()
   {
-      $tipo_docs = TipoDocumento::select('id as value', 'descripcion as text')->get(); 
+      $tipo_docs = TipoDocumento::select('id as value', 'descripcion as text')->get();
+
       return $tipo_docs;
   }
-  
+  public function buscaGeneralDocuTipo(TipoDocumento $documento)
+  {
+      // if($documento->id!=null){
+        $tipo_docs = TipoDocumento::select('id as value', 'descripcion as text')
+      ->where('id',$documento->id)
+      ->first();
+      //}
+      
+      \Log::info("oli ".$tipo_docs);
+
+      return $tipo_docs;
+  }
+  public function buscarDocuTipoTemp(TempPersona $persona)
+  {
+      $temp_tipo_docs = TempDocumentoIdentidad::select('tipo_documento_id as value')
+      ->where('temp_persona_id',$persona->id)->get();
+      $tipo_docs = TipoDocumento::select('id as value', 'descripcion as text')
+      ->whereNotIn('id', $temp_tipo_docs)->get();
+      return $tipo_docs;
+  }
+
   public function index(Request $request)
   {
     if(!$request->has('page')){
@@ -26,16 +50,16 @@ class TipoDocumentoController extends Controller
 
     $sortby = $request->sortby;
 
-    if ($sortby && !empty($sortby)) {                        
+    if ($sortby && !empty($sortby)) {
       $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
       $query = $query->orderBy($sortby, $sortdirection);
     }
     else {
       $query = $query->withTrashed();
-    }      
+    }
 
     return $query->paginate($request->size);
-  }  
+  }
 
   public function show(TipoDocumento $tipo_documento){
     return Inertia::render('Escalafon/TipoDocumentos/NuevoMostrar', compact('tipo_documento'));
@@ -92,8 +116,8 @@ class TipoDocumentoController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function restore($id) 
-  {                   
+  public function restore($id)
+  {
     try {
       $tipo_documento = TipoDocumento::withTrashed()->findOrFail($id);
       $tipo_documento->restore();
@@ -101,8 +125,8 @@ class TipoDocumentoController extends Controller
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Documento'];
-      \Log::warning('TipoDocumentoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
-    }        
+      \Log::warning('TipoDocumentoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+    }
 
     return redirect()->back()->with($result);
   }

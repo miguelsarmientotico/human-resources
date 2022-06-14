@@ -51,6 +51,12 @@ Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
 Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
     Route::get('/tipo-documentos', [TipoDocumentoController::class, 'buscarDocuTipo']);
 });
+Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
+    Route::post('/tipo-documentos_temp/{persona}', [TipoDocumentoController::class, 'buscarDocuTipoTemp']);
+});
+Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
+    Route::post('/tipo-documentos_general_busqueda/{documento}', [TipoDocumentoController::class, 'buscaGeneralDocuTipo']);
+});
 // LLENAR EL SELECT DE TIPO DE VACUNAS
 Route::name('vacu_tipos.')->prefix('vacu_tipos')->group(function () {
     Route::get('/tipo-vacunas', [TipoVacunaController::class, 'buscarVacuTipo']);
