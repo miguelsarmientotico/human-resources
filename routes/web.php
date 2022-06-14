@@ -182,6 +182,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/registrar-familiar', [TrabajadorController::class, 'registrarFamiliar'])->name('registrar_familiar');
     // ACTUALIZANDO FAMILIAR
     Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
+    // ACTUALIZANDO DOCUMENTOS 
+    Route::get('/actualizar-documentos-general', [TrabajadorController::class, 'actualizarDocumentos'])->name('actualizar_documentos_general');
   });
 });
 
