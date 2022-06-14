@@ -3,10 +3,10 @@
     <b-card no-body>
       <b-tabs card lazy>
 
-        <b-tab :title="info_documento_principal ? info_documento_principal.descripcion : 'Documento Principal'">
+        <b-tab :title="info_documento_principal2 ? info_documento_principal2.descripcion : 'Documento Principal'">
           <tabs-documentos
             :state="changeState"
-            :info_documento="info_documento_principal"
+            :info_documento="info_documento_principal2"
             :persona_id="persona_id"
             :rol="rol"
             :principal="true"
@@ -19,7 +19,7 @@
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="i >= info_documento_secundarios.length && tabs.length <= i"
+                v-if="i >= info_documento_secundarios2.length && tabs.length <= i"
                 size="sm"
                 variant="danger"
                 @click="closeTab(i)"
@@ -28,7 +28,7 @@
           </div>
           <tabs-documentos
             :state="changeState"
-            :info_documento="info_documento_secundarios[i]"
+            :info_documento="info_documento_secundarios2[i]"
             :persona_id="persona_id"
             :rol="rol"
             :principal="false"
@@ -68,66 +68,50 @@ export default {
       state2:false,
       titles: new Array(this.info_documento_secundarios.length),
       tabCounter: 1,
-      // info_documento_principal: null,
-      // info_documento_secundarios: [],
+      info_documento_principal2:null,
+      info_documento_secundarios2:[],
+
     };
   },
   created() {
-
-    for (let i = 1; i < this.info_documento_secundarios.length; i++){
+    this.info_documento_principal2= this.info_documento_principal;
+    this.info_documento_secundarios2 = this.info_documento_secundarios;
+    for (let i = 1; i < this.info_documento_secundarios2.length; i++){
       this.tabs.push(this.tabCounter++);
-      this.titles[i] = this.info_documento_secundarios[i].descripcion;
+      this.titles[i] = this.info_documento_secundarios2[i].descripcion;
     }
   },
-  // beforeUpdate() {
-  //   console.log(console.log("aaa88",this.state2));
-  // },
+
   computed: {
     changeState () {
-      // `this` apunta a la instancia vm
         if(this.state2){
-                axios
-          .get(route("trabajador.actualizar_documentos_general"))
-          .then(element=> {
-              // this.info_documento_secundarios=[];
-              this.documentoSecundario = null;
-              this.documentoPrimario = null;
-              this.titles.length = 0;
-              this.info_documento_principal = element.data[0];
-              this.info_documento_secundarios = element.data.slice(0);
-              for (let i = 1; i < this.info_documento_secundarios.length; i++){
-                // this.tabs.push(this.tabCounter++);
-                this.titles[i] = this.info_documento_secundarios[i].descripcion;
-              }
-          })
-          .catch(error => {
-            console.log(error);
-          });
+          try{
+            axios
+                .get(route("trabajador.actualizar_documentos_general"))
+                .then(element=> {
+
+                this.info_documento_principal2 = null;
+                this.info_documento_secundarios2.length=0;
+        
+                this.titles.length = 0;
+                this.info_documento_principal2 = element.data[0];
+                this.info_documento_secundarios2 = element.data.slice(0);
+                for (let i = 1; i < this.info_documento_secundarios2.length; i++){
+                  // this.tabs.push(this.tabCounter++);
+                  this.titles[i] = this.info_documento_secundarios2[i].descripcion;
+                }
+            })
+            .catch(error => {
+              console.log(error);
+            });
+          }catch(error ) {
+              console.log(error);
+          }
+       
         }
-      this.state2 = false;
-       console.log(console.log("aaa88",this.state2));
+       this.state2 = false;
        return this.state2
     },
-    documentoPrimario: {
-      get() {
-        return this.info_documento_principal;
-      },
-      set(newValue) {
-        // Note: we are using destructuring assignment syntax here.
-        // console.log("aaa");
-        this.info_documento_principal = null;
-      }
-    },
-    documentoSecundario: {
-      get() {
-        return this.info_documento_secundarios;
-      },
-      set(newValue) {
-        // Note: we are using destructuring assignment syntax here.
-        console.log("aaa");
-        this.info_documento_secundarios.length = 0;
-      }
-    }
   },
   methods: {
     closeTab(x) {
@@ -135,8 +119,6 @@ export default {
       this.tabCounter--;
     },
     newTab() {
-      // this.info_documento_principal = null;
-  
       this.tabs.push(this.tabCounter++);
     },
     changeTabIndex: function (value) {
