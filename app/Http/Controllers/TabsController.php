@@ -20,11 +20,44 @@ class TabsController extends Controller
     return Inertia::render('Escalafon/TabsValidaciones/index', compact('info_validaciones'));
   }
 
-  public function finalizar(Validacion $validacion){
+  public function cambiar_estado(InfoValidacion $info_validacion, Request $request){
+    if($request->getContent()==='1'){
+      $info_validacion->estado_id = 1;
+    }
+    else{
+      $info_validacion->estado_id = 2;
+    }
+    if ($info_validacion->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
+    return redirect()->back()->with($result);
+  }
+
+  public function cambiar_observacion(InfoValidacion $info_validacion, Request $request){
+    $info_validacion->observacion = $request->observacion;
+    //dd($info_validacion);
+    if ($info_validacion->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
+    return redirect()->back()->with($result);
+  }
+
+  public function finalizar(InfoValidacion $info_validacion){
     $info_validaciones= InfoValidacion::select('*')
-      ->where('validacion_id', $validacion->id)
+      ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
+    foreach($info_validaciones as $info_validacion){
+      $name = $info_validacion->tipo_validacion->controlador;
+      app()->call("App\Http\Controllers\\$name@finalizar", [$info_validacion]);
+    }
   }
+
 }

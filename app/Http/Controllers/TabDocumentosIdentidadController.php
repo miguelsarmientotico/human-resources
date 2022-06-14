@@ -74,5 +74,9 @@ class TabDocumentosIdentidadController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    $temp_documento_identidades = TempDocumentoIdentidad::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->orderBy('id', 'ASC')
+      ->get();
   }
 }

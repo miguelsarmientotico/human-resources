@@ -79,5 +79,17 @@ class TabIdiomasDiscapacidadesController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    $temp_info_idiomas = TempInfoIdioma::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->with('documento_legajo.archivo')
+      ->orderBy('id','ASC')
+      ->get();
+
+    $temp_info_discapacidades = TempInfoDiscapacidad::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->orderBy('id','ASC')
+      ->get();
+
   }
+
 }

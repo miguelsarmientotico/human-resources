@@ -32,8 +32,8 @@
           <inertia-link :href="route('escalafon.validaciones.index')" :disabled="!estadoFinalizar">
             <b-button variant="danger" :disabled="!estadoFinalizar">Faltante</b-button>
           </inertia-link>
-          <inertia-link :href="route('escalafon.validaciones.finalizar')" :disabled="estadoFinalizar">
-            <b-button variant="success" :disabled="estadoFinalizar">Finalizar</b-button>
+          <inertia-link :href="route('escalafon.tabs_validaciones.finalizar',validacion)" >
+            <b-button variant="success" >Finalizar</b-button>
           </inertia-link>
         </div>
       </div>
@@ -50,7 +50,8 @@ export default {
       show_menus: [false, false, false, false, false],
       show_sidebar: true,
       variablestatica:variablestatica,
-      validaciones: this.info_validaciones
+      validaciones: this.info_validaciones,
+      validacion: this.info_validaciones[0]
     };
   },
   computed: {
