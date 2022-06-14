@@ -430,8 +430,8 @@
               <hr>
               <b-row>
                   <b-col class="text-left">
-                    <label for="duration" style="font-size: 13px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-                    variant="secondary"><b>Número de celular y/o teléfono de contacto del familiar</b></label>
+                    <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 0.5rem;"
+                     variant="secondary">Número de celular y/o teléfono del {{ tipo }}</label>
                   </b-col>
                   <!-- <b-col class="text-right" v-if="info_numeros != undefined">
                     <b-button v-if="i >= info_numeros.length" style="background-color:white; border-color:white" @click="remove(i)" size="sm">
@@ -656,7 +656,7 @@ export default {
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
-    this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/hija";
+    this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
     this.loadPaises();
     this.loadDepartamentos();
   },

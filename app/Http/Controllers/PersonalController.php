@@ -1250,6 +1250,71 @@ class PersonalController extends Controller
         }
     }
 
+    public function registrarContactoEmergencia(Request $request){
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'required|max:250',
+            "form_nacimiento.referencia" => 'max:250',
+            // "numeroForm" => "required",
+        ]);
+        try {
+            \DB::beginTransaction();
+            // dd($request->numeroForm[0]);
+
+            $familiar = new Persona;
+            $familiar->nombres = $request->form_familiar["nombres"];
+            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
+            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
+            $familiar->nacionalidad = "ND";
+            $familiar->sexo = "ND";
+            $familiar->fecha_nacimiento = null;
+            $familiar->correo_principal = "ND";
+            // $familiar->telefono = $request->form_familiar["telefono"];
+            // $familiar->celular = $request->form_familiar["celular"];
+            $familiar->estado_civil = "ND";
+            $familiar->grupo_sanguineo = "ND";
+            $familiar->save();
+            \Log::info("Contacto Creado".$familiar);
+            if($request->numeroForm["id"] == null){
+                $registro_numero = new InfoNumeros;
+                $registro_numero->persona_id = $familiar->id;
+                $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->save();
+                \Log::info("Contacto Telefono Creado".$registro_numero);
+            }
+
+            $info_direccion_nacimiento = new InfoDireccion;
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $familiar->id;
+            $info_direccion_nacimiento->save();
+            \Log::info("Contacto Direccion Creado".$info_direccion_nacimiento);
+
+            $tipo_familiar = new Familia;
+            $tipo_familiar->titular_persona_id = $request->form_nacimiento["persona_id"];
+            $tipo_familiar->familiar_persona_id = $familiar->id;
+            $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
+            // $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
+            // dd($tipo_familiar->toArray());
+            $tipo_familiar->save();
+            \Log::info("Relacion Contacto Creada".$tipo_familiar);
+
+            \DB::commit();
+            $msg = "Contacto registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'familia_id' => $familiar->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarContacto, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar el Contacto.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'familia_id' => null]);
+        }
+    }
+
     public function actualizarVacuna(Request $request){
         $this->validate($request, [
             "vacunaForm" => 'required'
@@ -1399,6 +1464,72 @@ class PersonalController extends Controller
             \DB::rollBack();
             \Log::warning('actualizarFamiliares, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo actualizar el familiar.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function actualizarContactoEmergencia(Request $request, Persona $familiar){
+
+        $this->validate($request, [
+            "form_nacimiento.ubigeo_id" => 'required',
+            "form_nacimiento.direccion" => 'max:250',
+            "form_nacimiento.referencia" => 'max:250',
+        ]);
+        try {
+            \DB::beginTransaction();
+
+            $familiar->nombres = $request->form_familiar["nombres"];
+            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
+            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
+            $familiar->nacionalidad = "ND";
+            $familiar->sexo = "ND";
+            $familiar->fecha_nacimiento = null;
+            $familiar->correo_principal = "ND";
+            // $familiar->telefono = $request->form_familiar["telefono"];
+            // $familiar->celular = $request->form_familiar["celular"];
+            $familiar->estado_civil = "ND";
+            $familiar->grupo_sanguineo = "ND";
+            $familiar->update();
+
+            if($request->numeroForm["id"] != null){
+                $registro_numero = InfoNumeros::find($request->numeroForm["id"]); 
+                $registro_numero->persona_id = $familiar->id;
+                $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->update();
+                \Log::info("Contacto Telefono Actualizado".$registro_numero);
+            }
+
+            if($request->numeroForm["id"] == null){
+                $registro_numero = new InfoNumeros;
+                $registro_numero->persona_id = $familiar->id;
+                $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->save();
+                \Log::info("Contacto Telefono Creado".$registro_numero);
+            }
+
+            $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
+            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
+            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
+            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
+            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->persona_id = $familiar->id;
+            $info_direccion_nacimiento->update();
+
+            $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
+            // $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
+            $tipo_familiar->update();
+
+            \DB::commit();
+            $msg = "Contacto actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarContacto, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el Contacto.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
