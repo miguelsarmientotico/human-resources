@@ -111,9 +111,9 @@ export default {
         this.accion="Crear";
       } 
       else {
-        this.infoDocAneCV ={
-          id: this.persona_id,
-        };
+        // this.infoDocAneCV ={
+        //   id: this.persona_id,
+        // };
       this.accion = "Mostrar";
       this.has_file = this.info_cv ? true : false;
       }
@@ -132,8 +132,8 @@ export default {
       };
       let formData = new FormData();
       formData.append("documento", this.files.file_doc);
-      const json = JSON.stringify(this.infoDocAneCV);
-      formData.append("infoDocAneCV", json);
+      // const json = JSON.stringify(this.infoDocAneCV);
+      formData.append("infoDocAneCV", this.persona_id);
 
 
       axios
@@ -167,10 +167,34 @@ export default {
         variant: status ? "success" : "danger",
       });
     },
-    actualizar(){},
-    showDocument() {
+    actualizar(){
       let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open(process.env.MIX_APP_URL + `api/cv/show/${id_archivo}`,
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      // const json = JSON.stringify(this.infoDocAneCV);
+      formData.append("infoDocAneCV", this.persona_id);
+
+      axios
+        .post(route("trabajador.actualizar_cv", id_archivo), formData, config)
+        .then((response) => {
+          if(this.files.file_doc != null) this.has_file = true;
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
+    showDocument() {
+      // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
+      window.open(process.env.MIX_APP_URL + `api/cv/show/${this.persona_id}`,
           "_blanck");
     },
     verNombreArchivo(event) {

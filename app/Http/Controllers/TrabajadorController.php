@@ -1706,7 +1706,7 @@ class TrabajadorController extends Controller
                 $file = $request->file('documento');
                 $persona = Persona::find($person->id);
                 // dd($form->toArray());
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $form->persona_id);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $form);
                 $file->move(\Storage::path($persona->path), $name);
 
                 $archivo= new Archivo();
@@ -1736,18 +1736,78 @@ class TrabajadorController extends Controller
     }
 
     public function actualizarCv(Request $request){
+        $this->validate($request, [
+            'infoDocAneCV' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['infoDocAneCV']);
+        // dd($form);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+
+        try{
+            \DB::beginTransaction();
+            $documento_legajo = null;
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(8);;
+                $file = $request->file('documento');
+                $persona = Persona::find($person->id);
+                // dd($form);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $form);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+                \DB::commit();
+                $msg = "CV actualizado exitosamente!";
+                return response()->json(['status' => true, 'mensaje' => $msg]);
+            };
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarCV, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar CV.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
     }
 
     
     public function verInfo_Cv($id)
     {
         try {
-            $info_cv = Archivo::find($id);
+            // dd($id);
+            $info_cv = Archivo::where('path','ilike','%curriculum vitae_%'.'%_'.$id.'_%')
+            ->select('archivos.*')
+            ->orderBy('archivos.id', 'DESC')
+            ->first();
             // dd($info_cv->toArray());
-
             // $archivo =  $info_cv->documento_legajo->archivo;
-
             $path = \Storage::path($info_cv->path);
+            // dd($path);
             $content = file_get_contents($path, true);
             return response($content)->withHeaders([
                 'Content-Type' => mime_content_type($path)
