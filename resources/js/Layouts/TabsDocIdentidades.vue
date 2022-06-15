@@ -81,7 +81,6 @@ export default {
       this.titles[i] = this.info_documento_secundarios_temp[i].descripcion;
     }
   },
-
   computed: {
     actualizarLabelTab() {
         if(this.flag_update_label_documento){

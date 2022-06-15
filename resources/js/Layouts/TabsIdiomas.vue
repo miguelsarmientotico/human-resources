@@ -160,6 +160,7 @@ export default {
       idioma_id: null,
       accion: "",
       tipo_idiomas: [],
+      flag_update_label_idioma:false,
       idiomaForm:{
           idioma_id: null,
           nivel_conversacion: (this.principal== true) ? 'AVANZADO' : null,
@@ -262,6 +263,8 @@ export default {
           if(response.data.status){
             this.idioma_id = response.data.idioma_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_update_label_idioma = true;
+             this.$emit('flag_update_label_idioma', this.flag_update_label_idioma)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -303,6 +306,8 @@ export default {
           .post(route("trabajador.actualizar_idioma", id_idioma), formData, config)
           .then((response) => {
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_update_label_idioma = true;
+            this.$emit('flag_update_label_idioma', this.flag_update_label_idioma)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           })

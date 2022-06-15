@@ -186,8 +186,17 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/registrar-contacto-emergencia', [TrabajadorController::class, 'registrarContactoEmergencia'])->name('registrar_contacto_emergencia');
     // ACTUALIZANDO CONTACTO EMERGENCIA
     Route::post('/actualizar-contacto-emergencia/{familiar}', [TrabajadorController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');
-    // ACTUALIZANDO DOCUMENTOS 
+    // ACTUALIZANDO DOCUMENTOS GENERAL
     Route::get('/actualizar-documentos-general', [TrabajadorController::class, 'actualizarDocumentos'])->name('actualizar_documentos_general');
+    // ACTUALIZANDO IDIOMAS GENERAL
+    Route::get('/actualizar-idiomas-general', [TrabajadorController::class, 'actualizarIdiomas'])->name('actualizar_idiomas_general');
+    // ACTUALIZANDO DISCAPACIDADES GENERAL
+    Route::get('/actualizar-discapacidades-general', [TrabajadorController::class, 'actualizarDiscapacidades'])->name('actualizar_discapacidades_general');
+     // ACTUALIZANDO ESTUDIOS GENERAL
+    Route::get('/actualizar-estudios-general', [TrabajadorController::class, 'actualizarEstudios'])->name('actualizar_estudios_general');
+     // ACTUALIZANDO FAMILIARES GENERAL
+    Route::get('/actualizar-familiares-general', [TrabajadorController::class, 'actualizarFamiliares'])->name('actualizar_familiares_general');
+    
   });
 });
 

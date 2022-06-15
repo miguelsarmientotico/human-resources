@@ -4,10 +4,13 @@
       <b-tabs card lazy>
         <b-tab :title="info_discapacidad_1 ? info_discapacidad_1.descripcion : 'Discapacidad 1'">
           <tabs-discapacidades 
+            :state="actualizarLabelTab"
             :info_discapacidad="info_discapacidad_1"
             :persona_id="persona_id"
             :rol="rol"
-            @child-tabIndex="changeTabIndex">
+            @child-tabIndex="changeTabIndex"
+            @flag_update_label_discapacidad="flag_update_label_discapacidad=$event"
+            >
           </tabs-discapacidades>
         </b-tab>
 
@@ -23,10 +26,12 @@
             </div>
           </div>
           <tabs-discapacidades 
+            :state="actualizarLabelTab"
             :info_discapacidad="info_discapacidad_data[i]"
             :persona_id="persona_id"
             :rol="rol"
             @child-tabIndex="changeTabIndex"
+            @flag_update_label_discapacidad="flag_update_label_discapacidad=$event"
           ></tabs-discapacidades>
         </b-tab>
 
@@ -57,22 +62,61 @@ export default {
   data() {
     return {
       tabs: [],
+      flag_update_label_discapacidad:false,
       tabCounter: 1,
       info_discapacidad_1: null,
       info_discapacidad_data: [],
+      info_discapacidad_temp:[],
       titles: new Array(this.info_discapacidades.length),
     };
   },
   created() {
-    console.log("info_discapacidades", this.info_discapacidades);
-    for (let i = 1; i < this.info_discapacidades.length; i++){
+    //console.log("info_discapacidades", this.info_discapacidades);
+    this.info_discapacidad_temp= this.info_discapacidades;
+    // this.info_discapacidad_secundarios_temp = this.info_documento_secundarios;
+    for (let i = 1; i < this.info_discapacidad_temp.length; i++){
       this.tabs.push(this.tabCounter++);
-      this.titles[i] = this.info_discapacidades[i].descripcion;
+      this.titles[i] = this.info_discapacidad_temp[i].descripcion;
     }
-    if(this.info_discapacidades.length){
-      this.info_discapacidad_1 = this.info_discapacidades[0];
-      this.info_discapacidad_data = this.info_discapacidades.slice(0);
+    if(this.info_discapacidad_temp.length){
+      this.info_discapacidad_1 = this.info_discapacidad_temp[0];
+      this.info_discapacidad_data = this.info_discapacidad_temp.slice(0);
     }
+  },
+  computed: {
+    actualizarLabelTab() {
+        if(this.flag_update_label_discapacidad){
+          try{
+            axios
+                .get(route("trabajador.actualizar_discapacidades_general"))
+                .then(element=> {
+                this.info_discapacidad_temp.length = 0;
+                this.info_discapacidad_1 = null;
+                this.info_discapacidad_data.length = 0;
+        
+                this.titles.length = 0;
+                // this.tabCounter = 1;
+                this.info_discapacidad_1= element.data[0];
+                this.info_discapacidad_data = element.data.slice(0);
+                for (let i = 1; i < this.info_discapacidad_data.length; i++){
+                    // this.tabs.push(this.tabCounter++);
+                    this.titles[i] = this.info_discapacidad_data[i].descripcion;
+                }
+                // for (let i = 1; i < this.info_documento_secundarios_temp.length; i++){
+                //   this.titles[i] = this.info_documento_secundarios_temp[i].descripcion;
+                // }
+            })
+            .catch(error => {
+              console.log(error);
+            });
+          }catch(error ) {
+              console.log(error);
+          }
+       
+        }
+       this.flag_update_label_discapacidad = false;
+       return this.flag_update_label_discapacidad;
+    },
   },
   methods: {
     closeTab(x) {

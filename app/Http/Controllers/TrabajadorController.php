@@ -230,6 +230,76 @@ class TrabajadorController extends Controller
         ->get();
         return $info_documentos;
     }
+    public function actualizarIdiomas()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_idiomas = TempInfoIdioma::join('idiomas as i', 'i.id', 'temp_info_idiomas.idioma_id')
+            ->select('temp_info_idiomas.*', 'i.descripcion')
+            ->where('temp_info_idiomas.persona_id', $finduser->id)
+            ->orderBy('temp_info_idiomas.id', 'ASC')
+            ->get();
+        return $info_idiomas;
+    }
+
+    public function actualizarDiscapacidades()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
+            ->select('temp_info_discapacidades.*', 'td.descripcion')
+            ->where('temp_info_discapacidades.persona_id', $finduser->id)
+            ->orderBy('temp_info_discapacidades.id', 'ASC')
+            ->get();
+        return $info_discapacidades;
+    }
+
+    public function actualizarEstudios()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_estudios = TempEstudio::join('grados as g', 'g.id', 'temp_info_estudios.grado_id')
+        ->join('instituciones as i', 'i.id', 'temp_info_estudios.institucion_id')
+        ->select('temp_info_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+        ->where('temp_info_estudios.persona_id', $finduser->id)
+        ->orderBy('temp_info_estudios.id', 'ASC')
+        ->get();
+        return $info_estudios;
+    }
+    
+    public function actualizarFamiliares()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_familiares = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
+        ->select('temp_info_familiares.*', 'p.*')
+        ->where('temp_info_familiares.titular_persona_id', $finduser->id)
+        ->orderBy('temp_info_familiares.id', 'ASC')
+        ->get();
+        $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
+    // dd($direccion_familiares->toArray());
+        foreach( $direccion_familiares as $i => $df ) {
+            $numero_familiares = TempInfoNumero::where('persona_id', $df->persona_id)->first();
+
+            $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
+            $info_familiares[$i]->direccion = $df->direccion;
+            $info_familiares[$i]->referencia =$df->referencia;
+
+            if($numero_familiares != null){
+                $info_familiares[$i]->numero_id = $numero_familiares->id;
+                $info_familiares[$i]->numero = $numero_familiares->numero;
+                $info_familiares[$i]->descripcion = $numero_familiares->descripcion;
+                $info_familiares[$i]->estado_numero = $numero_familiares->estado_numero;
+            }
+
+
+            if($df->ubigeo_info->parent_id != null){
+                $info_familiares[$i]->distrito = $df->ubigeo_info->id;
+                $info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
+                $info_familiares[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+                $info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+            } else {
+                $info_familiares[$i]->pais = $df->ubigeo_info->description;
+            }
+        }
+        return $info_familiares;
+    }
 
     public function store(Request $request)
     {

@@ -5,11 +5,14 @@
 
         <b-tab title="Cónyuge">
           <tabs-familia
-            :info_familiar="info_conyugue"
+            :state="actualizarLabelTab"
+            :info_familiar="info_conyugue_temp"
             :tipo_familiar="1"
             :rol="rol"
             :persona_id="persona_id"
-            @child-tabIndex="changeTabIndex">
+            @child-tabIndex="changeTabIndex"
+            @flag_update_label_familiar="flag_update_label_familiar=$event"
+            >
           </tabs-familia>
         </b-tab>
 
@@ -17,7 +20,7 @@
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if=" i >= info_hijos.length  && tabs.length <= i"
+                v-if=" i >= info_hijos_temp.length  && tabs.length <= i"
                 size="sm"
                 variant="danger"
                 @click="closeTab(i)"
@@ -25,11 +28,13 @@
             </div>
           </div>
           <tabs-familia 
-            :info_familiar="info_hijos[i]"
+            :state="actualizarLabelTab"
+            :info_familiar="info_hijos_temp[i]"
             :tipo_familiar="2"
             :rol="rol"
             :persona_id="persona_id"
             @child-tabIndex="changeTabIndex"
+            @flag_update_label_familiar="flag_update_label_familiar=$event"
           ></tabs-familia>
         </b-tab>
 
@@ -62,10 +67,50 @@ export default {
     return {
       tabs: [],
       tabCounter: 1,
+      flag_update_label_familiar:false,
+      info_conyugue_temp:null,
+      info_hijos_temp:[],
     };
   },
   created() {
-    for (let i = 0; i < this.info_hijos.length - 1; i++) this.tabs.push(this.tabCounter++);
+    this.info_conyugue_temp = this.info_conyugue;
+    this.info_hijos_temp = this.info_hijos;
+    for (let i = 0; i < this.info_hijos_temp.length - 1; i++) this.tabs.push(this.tabCounter++);
+  },
+  computed: {
+    actualizarLabelTab() {
+        console.log("Roo");
+        if(this.flag_update_label_familiar){
+          console.log("entre de nuevo x4");
+          try{
+            axios
+                .get(route("trabajador.actualizar_familiares_general"))
+                .then(element=> {
+                this.info_conyugue_temp = null;
+                this.info_hijos_temp.length = 0;
+                // this.titles.length = 0;
+               //this.tabCounter= 1,
+                this.tabs.length=0;
+                this.tabCounter = 1;
+                this.info_conyugue_temp= element.data[0];
+                this.info_hijos_temp = element.data.slice(0);
+                //  for(let i of element){
+                //     if(i.tipo_familiar_id == 9)
+                //       this.info_contacto = i;
+                //   }
+                for (let i = 0; i < this.info_hijos_temp.length - 1; i++) this.tabs.push(this.tabCounter++);
+            })
+            .catch(error => {
+              console.log(error);
+            });
+          }catch(error ) {
+              console.log(error);
+          }
+       
+        }
+       this.flag_update_label_familiar = false;
+       return this.flag_update_label_familiar;
+    },
   },
   methods: {
     closeTab(x) {

@@ -2,20 +2,23 @@
   <div>
     <b-card no-body>
       <b-tabs card lazy>
-        <b-tab :title="info_idioma_principal ? info_idioma_principal.descripcion : 'Idioma Principal'">
+        <b-tab :title="info_idiomas_principal_temp ? info_idiomas_principal_temp.descripcion : 'Idioma Principal'">
           <tabs-idiomas 
-            :info_idioma="info_idioma_principal"
+            :state="actualizarLabelTab"
+            :info_idioma="info_idiomas_principal_temp"
             :persona_id="persona_id"
             :principal="true" 
             :rol="rol"
-            @child-tabIndex="changeTabIndex">
+            @child-tabIndex="changeTabIndex"
+            @flag_update_label_idioma="flag_update_label_idioma=$event"
+            >
           </tabs-idiomas>
         </b-tab>
         <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Idioma ' + (i + 1)">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button
-                v-if="i >= info_idioma_secundarios.length && tabs.length <= i"
+                v-if="i >= info_idiomas_secundarios_temp.length && tabs.length <= i"
                 size="sm"
                 variant="danger"
                 @click="closeTab(i)"
@@ -23,11 +26,13 @@
             </div>
           </div>
           <tabs-idiomas 
-            :info_idioma="info_idioma_secundarios[i]"
+            :state="actualizarLabelTab"
+            :info_idioma="info_idiomas_secundarios_temp[i]"
             :persona_id="persona_id"
             :principal="false" 
             :rol="rol"
             @child-tabIndex="changeTabIndex"
+            @flag_update_label_idioma="flag_update_label_idioma=$event"
           ></tabs-idiomas>
         </b-tab>
 
@@ -59,15 +64,50 @@ export default {
   data() {
     return {
       tabs: [],
+      flag_update_label_idioma:false,
       titles: new Array(this.info_idioma_secundarios.length),
       tabCounter: 1,
+      info_idiomas_principal_temp:null,
+      info_idiomas_secundarios_temp:[],
     };
   },
   created() {
-    for (let i = 1; i < this.info_idioma_secundarios.length; i++){
+    this.info_idiomas_principal_temp = this.info_idioma_principal;
+    this.info_idiomas_secundarios_temp = this.info_idioma_secundarios;
+    for (let i = 1; i < this.info_idiomas_secundarios_temp.length; i++){
       this.tabs.push(this.tabCounter++);
-      this.titles[i] = this.info_idioma_secundarios[i].descripcion;
+      this.titles[i] = this.info_idiomas_secundarios_temp[i].descripcion;
     }
+  },
+  computed: {
+    actualizarLabelTab() {
+        if(this.flag_update_label_idioma){
+          try{
+            axios
+                .get(route("trabajador.actualizar_idiomas_general"))
+                .then(element=> {
+                console.log("estoy aqui "+element);
+                this.info_idiomas_principal_temp = null;
+                this.info_idiomas_secundarios_temp.length=0;
+        
+                this.titles.length = 0;
+                this.info_idiomas_principal_temp = element.data[0];
+                this.info_idiomas_secundarios_temp = element.data.slice(0);
+                for (let i = 1; i < this.info_idiomas_secundarios_temp.length; i++){
+                  this.titles[i] = this.info_idiomas_secundarios_temp[i].descripcion;
+                }
+            })
+            .catch(error => {
+              console.log(error);
+            });
+          }catch(error ) {
+              console.log(error);
+          }
+       
+        }
+       this.flag_update_label_idioma = false;
+       return this.flag_update_label_idioma;
+    },
   },
   methods: {
     closeTab(x) {

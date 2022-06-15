@@ -121,6 +121,7 @@ export default {
       discapacidad_id: null,
       accion: "",
       tipo_discapacidades: [],
+      flag_update_label_discapacidad:false,
       discapacidadForm:{
         tipo_discapacidad_id: null,
         tipo_documento_legajo_id: 3,
@@ -204,6 +205,8 @@ export default {
           if(response.data.status){
             this.discapacidad_id = response.data.discapacidad_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_update_label_discapacidad = true;
+            this.$emit('flag_update_label_discapacidad', this.flag_update_label_discapacidad)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -244,6 +247,8 @@ export default {
         .post(route("trabajador.actualizar_discapacidad", id_discapacidad), formData, config)
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
+            this.flag_update_label_discapacidad = true;
+            this.$emit('flag_update_label_discapacidad', this.flag_update_label_discapacidad)
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
         })

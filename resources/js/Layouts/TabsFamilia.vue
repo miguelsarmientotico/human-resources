@@ -533,6 +533,7 @@ export default {
       flag_buscar_dni: false,
       status_encontrado: false,
       num_dni:null,
+      flag_update_label_familiar:false,
       familia_id: null,
       accion: "",
       familiarForm: {
@@ -946,6 +947,8 @@ export default {
             if(response.data.status){
               this.familia_id = response.data.familia_id;
               this.accion = "Mostrar";
+              this.flag_update_label_familiar = true;
+              this.$emit('flag_update_label_familiar',this.flag_update_label_familiar);
               this.show_mensaje(response.data.mensaje, response.data.status);
             }
           })
@@ -978,6 +981,9 @@ export default {
         .post(route("trabajador.actualizar_familiar", id_familia), formulario)
         .then(response => {
           this.accion = "Mostrar";
+          this.flag_update_label_familiar = true;
+          this.$emit('flag_update_label_familiar',this.flag_update_label_familiar);
+          console.log("actualice " +this.flag_update_label_familiar);
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {

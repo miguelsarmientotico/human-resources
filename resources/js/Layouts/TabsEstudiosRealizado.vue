@@ -4,10 +4,13 @@
       <b-tabs card lazy>
         <b-tab :title="info_estudio_1 ? info_estudio_1.escuela_grado : 'Estudio 1'">
           <tabs-estudios 
+            :state="actualizarLabelTab"
             :info_estudio="info_estudio_1"
             :persona_id="persona_id"
             :rol="rol"
-            @child-tabIndex="changeTabIndex">
+            @child-tabIndex="changeTabIndex"
+            @flag_update_label_estudio="flag_update_label_estudio=$event"
+            >
           </tabs-estudios>
         </b-tab>
 
@@ -23,10 +26,12 @@
             </div>
           </div>
           <tabs-estudios 
+            :state="actualizarLabelTab"
             :info_estudio="info_estudio_data[i]"
             :persona_id="persona_id"
             :rol="rol"
             @child-tabIndex="changeTabIndex"
+            @flag_update_label_estudio="flag_update_label_estudio=$event"
           ></tabs-estudios>
         </b-tab>
 
@@ -57,22 +62,61 @@ export default {
   data() {
     return {
       tabs: [],
+      flag_update_label_estudio:false,
       tabCounter: 1,
       info_estudio_1: null,
       info_estudio_data: [],
+      info_estudio_temp:[],
       titles: new Array(this.info_estudios.length),
     };
   },
   created() {
-    for (let i = 1; i < this.info_estudios.length; i++) {
+
+    this.info_estudio_temp = this.info_estudios;
+    for (let i = 1; i < this.info_estudio_temp.length; i++) {
       this.tabs.push(this.tabCounter++);
-      this.titles[i] = this.info_estudios[i].escuela_grado;
+      this.titles[i] = this.info_estudio_temp[i].escuela_grado;
     }
 
-    if(this.info_estudios.length){
-      this.info_estudio_1 = this.info_estudios[0];
-      this.info_estudio_data = this.info_estudios.slice(0);
+    if(this.info_estudio_temp.length){
+      this.info_estudio_1 = this.info_estudio_temp[0];
+      this.info_estudio_data = this.info_estudio_temp.slice(0);
     }
+  },
+  computed: {
+    actualizarLabelTab() {
+        if(this.flag_update_label_estudio){
+          try{
+            axios
+                .get(route("trabajador.actualizar_estudios_general"))
+                .then(element=> {
+                this.info_estudio_temp.length = 0;
+                this.info_estudio_1 = null;
+                this.info_estudio_data.length = 0;
+        
+                this.titles.length = 0;
+                // this.tabCounter = 1;
+                this.info_estudio_1= element.data[0];
+                this.info_estudio_data = element.data.slice(0);
+                for (let i = 1; i < this.info_estudio_data.length; i++){
+                    // this.tabs.push(this.tabCounter++);
+                    this.titles[i] = this.info_estudio_data[i].escuela_grado;
+                }
+                // for (let i = 1; i < this.info_documento_secundarios_temp.length; i++){
+                //   this.titles[i] = this.info_documento_secundarios_temp[i].descripcion;
+                // }
+            })
+            .catch(error => {
+              console.log(error);
+            });
+          }catch(error ) {
+              console.log(error);
+          }
+       
+        }
+       this.flag_update_label_estudio = false;
+       return this.flag_update_label_estudio;
+    },
   },
   methods: {
     closeTab(x) {

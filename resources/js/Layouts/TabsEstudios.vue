@@ -229,6 +229,7 @@ export default {
       accion: "",
       grados: [],
       optionsInstitucion: [],
+      flag_update_label_estudio:false,
       estudioForm:{
           grado_id: null,
           descripcion_grado: null,
@@ -359,6 +360,8 @@ export default {
           if(response.data.status){
             this.estudio_id = response.data.estudio_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_update_label_estudio = true;
+            this.$emit('flag_update_label_estudio', this.flag_update_label_estudio)
             this.accion = "Mostrar";  
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -401,6 +404,8 @@ export default {
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
+          this.flag_update_label_estudio = true;
+          this.$emit('flag_update_label_estudio', this.flag_update_label_estudio)
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
