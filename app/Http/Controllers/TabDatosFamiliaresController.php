@@ -23,9 +23,13 @@ class TabDatosFamiliaresController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
+    $validacion= Validacione::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->with('persona')
+      ->first();
 
     //temp datos familiares -> info validacion
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('info_validaciones'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('validacion','info_validaciones', 'info_validacion'));
   }
 
   public function update(){

@@ -23,7 +23,11 @@ class TabEstudiosRealizadosController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudios/index', compact('info_validaciones'));
+    $validacion= Validacione::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->with('persona')
+      ->first();
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudios/index', compact('info_validaciones', 'info_validacion', 'validacion'));
   }
 
   public function update(){

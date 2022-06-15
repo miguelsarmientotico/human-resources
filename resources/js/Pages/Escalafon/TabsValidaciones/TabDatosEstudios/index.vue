@@ -19,11 +19,18 @@
           <b-col cols="auto" class="p-3 mr-auto">
             <b-button variant="warning" v-b-modal.modal-observacion>
               Observacion <b-icon icon="plus-circle"></b-icon>
-              </b-button>
-            <b-modal id="modal-observacion" size="xl" centered title="Observaciones">
+            </b-button>
+            <b-modal 
+              id="modal-observacion" 
+              size="xl" 
+              centered 
+              title="Observaciones"
+              @ok="cambiar_observacion"
+            >
               <p class="my-4">
                 <b-form-textarea
                   id="textarea"
+                  v-model="tempObservacion.observacion"
                   placeholder="Descripcion de la Obsernacion..."
                   rows="3"
                   max-rows="6"
@@ -149,10 +156,10 @@
                 <b-button variant="warning">Editar</b-button>
               </b-col>
               <b-col>
-                <b-button variant="success">Completo</b-button>
+                <b-button variant="success" @click="completo">Completo</b-button>
               </b-col>
               <b-col>
-                <b-button variant="danger">Incompleto</b-button>
+                <b-button variant="danger" @click="incompleto">Incompleto</b-button>
               </b-col>
             </b-row>
           </div>
@@ -171,7 +178,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validaciones"],
+  props: ["validacion","info_validaciones","info_validacion"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -184,6 +191,9 @@ export default {
     //console.log(responseUbigeos);
     return {
       accion: "",
+      tempObservacion: {
+        observacion: ""
+      },
       institucionForm: {
         parent_id: null,
       },
@@ -205,6 +215,7 @@ export default {
         acronimo: this.dependencia.acronimo,
         short: this.dependencia.short,
       };
+      this.tempObservacion.observacion = this.info_validacion.observacion;
 
       this.accion = "Mostrar";
     }
@@ -223,6 +234,19 @@ export default {
       // debugger;
       console.log("this.legajoForm:", this.institucionForm);
       this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
+    },
+    cancelar() {
+      this.$inertia.get(route("escalafon.dependencias.index"));
+    },   
+    cambiar_observacion() {
+      console.log("observacionessss");
+      this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+    },
+    completo() {
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);
+    },
+    incompleto() {
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
