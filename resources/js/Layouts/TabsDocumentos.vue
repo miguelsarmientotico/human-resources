@@ -575,7 +575,7 @@ export default {
         .catch(error => {
           console.log(error);
       });
-      console.log("aaaa "+respo.text);
+      // console.log("aaaa "+respo.text);
       //return respo.text;
     },
     onChange:function(event){

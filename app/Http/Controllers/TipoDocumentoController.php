@@ -26,7 +26,7 @@ class TipoDocumentoController extends Controller
       ->first();
       //}
       
-      \Log::info("oli ".$tipo_docs);
+      // \Log::info("oli ".$tipo_docs);
 
       return $tipo_docs;
   }
