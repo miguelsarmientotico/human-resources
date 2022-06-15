@@ -20,4 +20,9 @@ class Archivo extends Model
         'uploaded_at',
         'user_id',
     ];
+
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
+    }
 }

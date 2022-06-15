@@ -171,9 +171,28 @@
                     <b-container fluid>
                       <b-alert variant="secondary" show>
                         <!-- CARD PARA DOCUMENTOS ANEXADOS -->
-                        <tabs-documentacion-anexo>
+                        <tabs-documentacion-anexo-cv
+                          :persona_id="persona_id"
+                          :info_cv="info_cv"
+                        >
+                        </tabs-documentacion-anexo-cv>
 
-                        </tabs-documentacion-anexo>
+                      </b-alert>
+                    </b-container>
+                  </b-card-text>
+
+                  <b-card-text>
+                    <b-container fluid>
+                      <b-alert variant="secondary" show>
+                        TAB PARA LA FOTO
+                      </b-alert>
+                    </b-container>
+                  </b-card-text>
+
+                  <b-card-text>
+                    <b-container fluid>
+                      <b-alert variant="secondary" show>
+                        TAB PARA LA PARTIDA DE NACIMIENTO
                       </b-alert>
                     </b-container>
                   </b-card-text>
@@ -215,11 +234,12 @@ import TabsVacunaciones from "@/Layouts/TabsVacunaciones";
 import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 import TabsContactoEmergencia from "@/Layouts/TabsContactoEmergencia";
 import TabsDocumentacionAnexo from "@/Layouts/TabsDocumentacionAnexo";
+import TabsDocumentacionAnexoCv from "@/Layouts/TabsDocumentacionAnexoCv";
 
 
 export default {
   name: "trabajador.datos-personales.index",
-  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros", "info_datos_medicos","rol"],
+  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros", "info_datos_medicos","rol","info_cv"],
   components:{
     AdminLayout,
     TabsFamilia,
@@ -234,6 +254,7 @@ export default {
     TabsDatosMedicos,
     TabsContactoEmergencia,
     TabsDocumentacionAnexo,
+    TabsDocumentacionAnexoCv,
   },
   data(){
     return {
