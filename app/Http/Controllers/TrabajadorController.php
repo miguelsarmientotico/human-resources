@@ -206,7 +206,10 @@ class TrabajadorController extends Controller
             // ->get();
             
         // \Log::info($personal);
-        
+        $info_cv = Archivo::where('path','ilike','%'.$finduser->id.'/'.'curriculum vitae'.'%')
+            ->select('archivos.*')
+            ->first();
+        // dd($info_cv->toArray());
 
         $personal = ($personal != null) ? $personal : null;
         $info_documentos = ($info_documentos->count()!=0) ? $info_documentos : [];
@@ -216,8 +219,9 @@ class TrabajadorController extends Controller
         $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
         $info_discapacidades = ($info_discapacidades->count()!=0) ? $info_discapacidades : [];
         $info_vacunas = ($info_vacunas->count()!=0) ? $info_vacunas : [];
+        $info_cv = ($info_cv != null) ? $info_cv : null;
 
-        return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol'));
+        return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol','info_cv'));
     }
     public function actualizarDocumentos()
     {
@@ -1677,6 +1681,80 @@ class TrabajadorController extends Controller
             \DB::rollBack();
             \Log::warning('actualizarContacto, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo actualizar el Contacto.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+    public function registrarCv(Request $request){
+
+        $this->validate($request, [
+            'infoDocAneCV' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['infoDocAneCV']);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        try{
+            \DB::beginTransaction();
+            $documento_legajo = null;
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(8);;
+                $file = $request->file('documento');
+                $persona = Persona::find($person->id);
+                // dd($form->toArray());
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+            \DB::commit();
+            $msg = "CV registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'cv_id' => $documento_legajo->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarCv, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el CV.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function actualizarCv(Request $request){
+    }
+
+    
+    public function verInfo_Cv($id)
+    {
+        try {
+            $info_cv = Archivo::find($id);
+            // dd($info_cv->toArray());
+
+            // $archivo =  $info_cv->documento_legajo->archivo;
+
+            $path = \Storage::path($info_cv->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Cv, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }

@@ -165,7 +165,7 @@
          <b-card
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           border-variant="secondary"
-          :header="`Foto del Trabajador`"
+          :header="`Partida de Nacimiento del Trabajador`"
           header-bg-variant="secondary"
           header-text-variant="white"
         >

@@ -170,6 +170,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-direccion/{persona}', [TrabajadorController::class, 'actualizarDireccion'])->name('actualizar_direccion');
     // AGREGANDO ESTUDIO CON ARCHIVOS
     Route::post('/registrar-estudio', [TrabajadorController::class, 'registrarEstudio'])->name('registrar_estudio');
+    // AGREGANDO CV
+    Route::post('/registrar-cv', [TrabajadorController::class, 'registrarCv'])->name('registrar_cv');
     // ACTUALIZANDO ESTUDIO CON ARCHIVOS
     Route::post('/actualizar-estudio/{registro_estudio}', [TrabajadorController::class, 'actualizarEstudio'])->name('actualizar_estudio');
     // ACTUALIZANDO IDIOMAS
@@ -188,6 +190,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-contacto-emergencia/{familiar}', [TrabajadorController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');
     // ACTUALIZANDO DOCUMENTOS 
     Route::get('/actualizar-documentos-general', [TrabajadorController::class, 'actualizarDocumentos'])->name('actualizar_documentos_general');
+    // ACTUALIZANDO CV
+    Route::post('/actualizar-cv', [TrabajadorController::class, 'actualizarCv'])->name('actualizar_cv');
   });
 });
 
