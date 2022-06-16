@@ -8,7 +8,7 @@
           font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
         "
         border-variant="secondary"
-        :header="`Curriculum Vitae del Trabajador`"
+        :header="`Fotografia del Trabajador`"
         header-bg-variant="secondary"
         header-text-variant="white"
       >

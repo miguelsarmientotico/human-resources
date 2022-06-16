@@ -225,7 +225,11 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
-                      TAB PARA LA PARTIDA DE NACIMIENTO
+                      <!-- TAB PARA LA PARTIDA DE NACIMIENTO -->
+                      <tabs-documentacion-anexo-pn
+                        :persona_id="persona_id"
+                        :info_pn="info_pn"
+                      ></tabs-documentacion-anexo-pn>
                     </b-alert>
                   </b-container>
                 </b-card-text>
@@ -268,7 +272,7 @@ import TabsContactoEmergencia from "@/Layouts/TabsContactoEmergencia";
 import TabsDocumentacionAnexo from "@/Layouts/TabsDocumentacionAnexo";
 import TabsDocumentacionAnexoCv from "@/Layouts/TabsDocumentacionAnexoCv";
 import TabsDocumentacionAnexoFoto from "@/Layouts/TabsDocumentacionAnexoFoto";
-
+import TabsDocumentacionAnexoPn from "@/Layouts/TabsDocumentacionAnexoPn";
 export default {
   name: "trabajador.datos-personales.index",
   props: [
@@ -285,6 +289,7 @@ export default {
     "rol",
     "info_cv",
     "info_foto",
+    "info_pn",
   ],
   components: {
     AdminLayout,
@@ -302,6 +307,7 @@ export default {
     TabsDocumentacionAnexo,
     TabsDocumentacionAnexoCv,
     TabsDocumentacionAnexoFoto,
+    TabsDocumentacionAnexoPn,
   },
   data() {
     return {
