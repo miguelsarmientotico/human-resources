@@ -24,6 +24,10 @@ class TabDatosUbicacionController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
+    $validacion= Validacione::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->with('persona')
+      ->first();
 
     $temp_direccion_N= TempInfoDireccion::select('*')
       ->where('info_validacion_id', $info_validacion->id)
@@ -67,7 +71,7 @@ class TabDatosUbicacionController extends Controller
     \Log::info("D".$temp_direccion_D);
 
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosUbicacion/index', compact('info_validaciones','temp_direccion_N','temp_direccion_U','temp_direccion_D','ubicaciones'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosUbicacion/index', compact('validacion','info_validacion','info_validaciones','temp_direccion_N','temp_direccion_U','temp_direccion_D','ubicaciones'));
   }
 
   public function update(){
@@ -80,6 +84,11 @@ class TabDatosUbicacionController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    $temp_info_direccion= TempInfoDireccion::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->where('tipo','N')
+      ->orderBy('id', 'ASC')
+      ->get();
   }
 
 }

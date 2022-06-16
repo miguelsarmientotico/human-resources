@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Validacione;
 use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
+use App\Models\TempEstudio;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -23,7 +24,16 @@ class TabEstudiosRealizadosController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudios/index', compact('info_validaciones'));
+    $validacion= Validacione::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->with('persona')
+      ->first();
+
+    $temp_estudios = TempEstudio::select('*') 
+      ->where('info_validacion_id', $info_validacion->id)
+      ->with('grado','institucion')
+      ->get();
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudios/index', compact('info_validaciones', 'info_validacion', 'validacion', 'temp_estudios'));
   }
 
   public function update(){

@@ -1893,6 +1893,15 @@ class TrabajadorController extends Controller
     {
         try {
             $documento_identidad = TempDocumentoIdentidad::find($id);
+                \Log::warning($id);
+            if($documento_identidad->documento_legajo_id===null) {
+                \Log::warning('existe documento+identidad');
+                $path = \Storage::path('2022/test.pdf');
+                $content = file_get_contents($path, true);
+                return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+            }
             \Log::info("aaa".$documento_identidad);
             $archivo =  $documento_identidad->documento_legajo->archivo;
 

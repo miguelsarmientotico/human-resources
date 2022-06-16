@@ -52,6 +52,11 @@ class TabDatosVacunacionesController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    $temp_info_vacunacion = TempInfoVacuna::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->orderBy('id', 'ASC')
+      ->get();
+
   }
 
 }
