@@ -48,7 +48,7 @@
                 <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
               </b-col>
             </b-row>
-            <div class="card-header"  >
+            <div class="card-header">
               <b-row  
                 v-for="(input, i) in info_tempDocumentoIdentidad"
                 :key="i">
