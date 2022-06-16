@@ -11,9 +11,28 @@
           <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
         </ol>
       </div>
-      <div class="card-body">
+      <div class="card-body" v-if="this.loading_overlay == false">
         <div>
           <b-card no-body>
+            <div>
+              <!-- <div class="text-center mb-3 d-flex justify-content-center">
+                <b-spinner
+                  v-for="variant in variants"
+                  :variant="variant"
+                  :key="variant"
+                ></b-spinner>
+              </div> -->
+
+             <div class="text-center d-flex justify-content-center">
+                <span>La página esta cargando... </span>
+                <b-spinner
+                  v-for="variant in variants"
+                  :variant="variant"
+                  :key="variant"
+                  type="grow"
+                ></b-spinner>
+              </div>
+            </div>
             <b-tabs pills card vertical>
               <b-tab
                 :active="step == 1"
@@ -311,6 +330,16 @@ export default {
   },
   data() {
     return {
+      variants: [
+        // "primary",
+        // "secondary",
+        // "danger",
+        // "warning",
+        // "success",
+        // "info",
+        // "light",
+        "dark",
+      ],
       accion: "",
       persona_id: this.personal == null ? null : this.personal.id,
       sgte: false,
@@ -333,6 +362,8 @@ export default {
       estudio_key: 0,
       familia_key: 0,
       vacuna_key: 0,
+
+      loading_overlay: true,
     };
   },
   created() {
