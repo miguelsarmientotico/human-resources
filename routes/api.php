@@ -125,3 +125,6 @@ Route::name('info_medica_trabajador.')->prefix('info_medica_trabajador')->group(
 Route::name('cv.')->prefix('cv')->group(function () {
     Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Cv'])->name('show');
 });
+Route::name('foto.')->prefix('foto')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Foto'])->name('show');
+});

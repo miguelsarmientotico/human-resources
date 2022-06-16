@@ -10,7 +10,7 @@
           header-text-variant="white"
         >
          <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
-              <b-card-body class="text-center tw-justify-items-center">
+              <b-card-body class="text-center tw-justify-items-center mt-0 mb-0 ml3 mr3 pt-0 pb-0 pl3 pr3">
                 <div
                     class="border border-secondary rounded text-secondary m-3 p-3"
                     style="border-width: 3px !important"
@@ -111,9 +111,6 @@ export default {
         this.accion="Crear";
       } 
       else {
-        // this.infoDocAneCV ={
-        //   id: this.persona_id,
-        // };
       this.accion = "Mostrar";
       this.has_file = this.info_cv ? true : false;
       }
@@ -132,7 +129,6 @@ export default {
       };
       let formData = new FormData();
       formData.append("documento", this.files.file_doc);
-      // const json = JSON.stringify(this.infoDocAneCV);
       formData.append("infoDocAneCV", this.persona_id);
 
 
@@ -177,7 +173,6 @@ export default {
       
       let formData = new FormData();
       formData.append("documento", this.files.file_doc);
-      // const json = JSON.stringify(this.infoDocAneCV);
       formData.append("infoDocAneCV", this.persona_id);
 
       axios

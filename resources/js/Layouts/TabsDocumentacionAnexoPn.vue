@@ -1,0 +1,240 @@
+<template>
+  <div>
+    <!-- 123 -->
+    <b-container>
+      <b-card
+        style="
+          font-size: 16px;
+          font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+        "
+        border-variant="secondary"
+        :header="`Partida de Nacimiento del Trabajador`"
+        header-bg-variant="secondary"
+        header-text-variant="white"
+      >
+        <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
+          <b-card-body
+            class="text-center tw-justify-items-center mt-0 mb-0 ml3 mr3 pt-0 pb-0 pl3 pr3"
+          >
+            <div
+              class="border border-secondary rounded text-secondary m-3 p-3"
+              style="border-width: 3px !important"
+            >
+              <div
+                v-if="has_file"
+                class="m-0 text-light rounded container"
+                style="text-align: center !important"
+              >
+                <b-button
+                  style="background-color: #311b92; width: 300px"
+                  size="sm"
+                  @click="showDocument()"
+                  title="Ver documento"
+                >
+                  <span style="font-size: 14px">Ver Documento</span>
+                  <i class="fa fa-eye" style="color: white !important"></i>
+                </b-button>
+              </div>
+              <div class="w-8 border-r px-1">
+                <div class="container">
+                  <div
+                    class="m-2"
+                    v-if="files.status_doc == null || files.status_doc == false"
+                  >
+                    Ningún archivo seleccionado
+                  </div>
+                  <div v-else class="m-2">
+                    <b>Archivo cargado:</b> {{ files.file_doc.name }}
+                  </div>
+                  <div
+                    class="text-center text-light rounded container"
+                    :style="
+                      accion == 'Crear' || accion == 'Editar'
+                        ? 'background-color: #113b66; width: 300px'
+                        : 'background-color: #c4c0c1; width: 300px'
+                    "
+                  >
+                    <label>
+                      <span v-if="files.status_doc == null || files.status_doc == false"
+                        >Click para subir archivo
+                      </span>
+                      <span v-else>Click para cambiar archivo</span>
+                      <input
+                        @change="verNombreArchivo($event)"
+                        type="file"
+                        class="sr-only"
+                        :disabled="accion == 'Mostrar'"
+                      />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <b-alert
+              show
+              variant="danger"
+              class="text-left border rounded y m-3 p-3"
+              style="
+                font-size: 14px;
+                font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+              "
+              >*Mensaje para confirmar validacion del documento</b-alert
+            >
+          </b-card-body>
+        </b-row>
+        <b-row>
+          <b-col class="text-center">
+            <b-button
+              squared
+              v-if="accion == 'Crear' || accion == 'Editar'"
+              variant="danger"
+              @click="limpiar"
+              >Limpiar</b-button
+            >
+            <b-button
+              squared
+              v-if="accion == 'Crear'"
+              @click="registrar()"
+              variant="success"
+            >
+              Registrar
+            </b-button>
+            <b-button
+              squared
+              v-if="accion == 'Mostrar'"
+              @click="accion = 'Editar'"
+              variant="warning"
+              >Editar</b-button
+            >
+            <b-button
+              squared
+              v-if="accion == 'Editar'"
+              @click="actualizar()"
+              variant="success"
+            >
+              Actualizar
+            </b-button>
+          </b-col>
+        </b-row>
+      </b-card>
+    </b-container>
+  </div>
+</template>
+<script>
+export default {
+  name: "tabs-documentacion-anexo-pn",
+  props: {
+    persona_id: Number,
+    info_pn: Object,
+  },
+  data() {
+    return {
+      id_archivo: null,
+      accion: "",
+      has_file: false,
+      files: {
+        status_doc: null,
+        file_doc: null,
+      },
+      infoDocAnePn: {
+        persona_id: this.persona_id,
+      },
+    };
+  },
+  created() {
+    console.log("info_pn", this.info_pn);
+    if (!this.info_pn) {
+      this.accion = "Crear";
+    } else {
+      this.accion = "Mostrar";
+      this.has_file = this.info_pn ? true : false;
+    }
+  },
+  computed: {},
+  watch: {},
+  methods: {
+    registrar() {
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      formData.append("infoDocAnePn", this.persona_id);
+      axios
+        .post("trabajador/registrar-pn", formData, config)
+        .then((response) => {
+          if (response.data.status) {
+            // console.log("response.data", response.data);
+            this.id_archivo = response.data.cv_id;
+            if (this.files.file_doc != null) this.has_file = true;
+            this.accion = "Mostrar";
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          console.log("Error:" + error);
+        });
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
+    },
+    actualizar() {
+      let id_archivo = this.id_archivo == null ? this.info_pn.id : this.id_archivo;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+      formData.append("infoDocAnePn", this.persona_id);
+
+      axios
+        .post(route("trabajador.actualizar_pn", id_archivo), formData, config)
+        .then((response) => {
+          if (this.files.file_doc != null) this.has_file = true;
+          this.accion = "Mostrar";
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
+    },
+    showDocument() {
+      window.open(process.env.MIX_APP_URL + `api/pn/show/${this.persona_id}`, "_blanck");
+    },
+    verNombreArchivo(event) {
+      this.$forceUpdate();
+      this.files.file_doc = event.target.files[0];
+      this.files.status_doc = true;
+    },
+    limpiar() {},
+  },
+};
+</script>
+<style scoped>
+/* estilo label */
+.label {
+  color: #74788d;
+  font-size: 14px;
+  font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+}
+.input {
+  border: #74788d solid 1px;
+}
+</style>
