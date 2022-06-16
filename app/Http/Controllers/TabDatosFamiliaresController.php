@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Validacione;
 use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
+use App\Models\TempInfoFamiliar;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -27,9 +28,12 @@ class TabDatosFamiliaresController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
+    $temp_info_familiares = TempInfoFamiliar::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->get();
 
     //temp datos familiares -> info validacion
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('validacion','info_validaciones', 'info_validacion'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('validacion','info_validaciones', 'info_validacion', 'temp_info_familiares'));
   }
 
   public function update(){
