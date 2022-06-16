@@ -29,8 +29,9 @@ class TabEstudiosRealizadosController extends Controller
       ->with('persona')
       ->first();
 
-    $temp_estudios = TempEstudio::select(*) 
+    $temp_estudios = TempEstudio::select('*') 
       ->where('info_validacion_id', $info_validacion->id)
+      ->with('grado','institucion')
       ->get();
     return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudios/index', compact('info_validaciones', 'info_validacion', 'validacion', 'temp_estudios'));
   }

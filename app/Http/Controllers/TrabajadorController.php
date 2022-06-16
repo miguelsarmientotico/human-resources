@@ -1509,6 +1509,7 @@ class TrabajadorController extends Controller
     {
         try {
             $documento_identidad = TempDocumentoIdentidad::find($id);
+                \Log::warning($id);
             if($documento_identidad->documento_legajo_id===null) {
                 \Log::warning('existe documento+identidad');
                 $path = \Storage::path('2022/test.pdf');
