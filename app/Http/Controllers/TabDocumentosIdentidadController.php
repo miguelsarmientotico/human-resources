@@ -19,6 +19,7 @@ class TabDocumentosIdentidadController extends Controller
 
   public function showTab(InfoValidacion $info_validacion){
 
+    //2013
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
@@ -29,6 +30,7 @@ class TabDocumentosIdentidadController extends Controller
       ->where('info_validacion_id', $info_validacion->id)
       ->orderBy('id', 'ASC')
       ->get();
+      
 
     $id_persona = Validacione::select('*')
       ->where('id', $info_validaciones[0]->validacion_id)
