@@ -304,7 +304,7 @@ export default {
     };
   },
   created() {
-    console.log("info_vacunas", this.info_vacunas);
+    // console.log("info_vacunas", this.info_vacunas);
     this.buscarTipoVacuna();
     if (!this.info_vacunas || this.info_vacunas.length == 0) {
       this.accion = "Crear";

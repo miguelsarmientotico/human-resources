@@ -484,8 +484,8 @@ export default {
     };
   },
   created() {
-    console.log("info_numeros", this.info_numeros);
-    console.log("mi rol2" , this.rol);
+    // console.log("info_numeros", this.info_numeros);
+    // console.log("mi rol2" , this.rol);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
       this.flag_buscar_dni = true;
@@ -708,7 +708,7 @@ export default {
               this.status_encontrado = false;
             } else {
               this.status_encontrado = true;
-              console.log("ENCONTRADO:", response.data);
+              // console.log("ENCONTRADO:", response.data);
               this.$nextTick(() => {
                 this.legajoForm.nombres = response.data.data.nombres;              
                 this.legajoForm.apellido_paterno = response.data.data.apellido_paterno;

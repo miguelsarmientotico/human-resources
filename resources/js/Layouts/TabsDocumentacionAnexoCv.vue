@@ -106,7 +106,7 @@ export default {
       }
     },
     created(){
-      console.log("cv", this.info_cv)
+      // console.log("cv", this.info_cv)
       if(!this.info_cv){
         this.accion="Crear";
       } 

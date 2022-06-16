@@ -142,7 +142,7 @@ export default {
     };
   },
   created() {
-    console.log("info_pn", this.info_pn);
+    // console.log("info_pn", this.info_pn);
     if (!this.info_pn) {
       this.accion = "Crear";
     } else {

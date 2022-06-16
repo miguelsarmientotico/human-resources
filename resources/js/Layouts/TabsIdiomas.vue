@@ -184,7 +184,7 @@ export default {
     };
   },
   created() {
-    console.log("this.info_idioma", this.info_idioma);
+    // console.log("this.info_idioma", this.info_idioma);
     if(!this.info_idioma || !this.info_idioma.id){
       this.accion = "Crear";
     } else {

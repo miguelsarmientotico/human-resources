@@ -142,7 +142,7 @@ export default {
     };
   },
   created() {
-    console.log("info_foto", this.info_foto);
+    // console.log("info_foto", this.info_foto);
     if (!this.info_foto) {
       this.accion = "Crear";
     } else {

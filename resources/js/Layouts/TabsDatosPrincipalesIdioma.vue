@@ -86,7 +86,7 @@ export default {
             axios
                 .get(route("trabajador.actualizar_idiomas_general"))
                 .then(element=> {
-                console.log("estoy aqui "+element);
+                // console.log("estoy aqui "+element);
                 this.info_idiomas_principal_temp = null;
                 this.info_idiomas_secundarios_temp.length=0;
         

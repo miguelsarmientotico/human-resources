@@ -336,8 +336,8 @@ export default {
     };
   },
   created() {
-    console.log("info_numeros", this.info_numeros);
-    console.log("mi rol", this.rol);
+    // console.log("info_numeros", this.info_numeros);
+    // console.log("mi rol", this.rol);
     // console.log("La persona es " + this.personal.nombres);
 
     if (this.info_documentos.length) {

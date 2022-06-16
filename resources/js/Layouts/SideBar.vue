@@ -126,7 +126,7 @@ export default {
   computed: {
     
     path() {
-      console.log("Anterior" ,this.variablestatica);
+      // console.log("Anterior" ,this.variablestatica);
       return window.location.pathname.split("/")[4];
     },
     menu() {

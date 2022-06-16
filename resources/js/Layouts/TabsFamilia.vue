@@ -604,7 +604,7 @@ export default {
     };
   },
   created() {
-    console.log("grupo_sanguineo:", this.info_familiar);
+    // console.log("grupo_sanguineo:", this.info_familiar);
     if(!this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
       this.flag_buscar_dni = true;
@@ -853,7 +853,7 @@ export default {
               this.status_encontrado = false;
             } else {
               this.status_encontrado = true;
-              console.log("ENCONTRADO:", response.data);
+              // console.log("ENCONTRADO:", response.data);
               this.$nextTick(() => {
                 this.familiarForm.nombres = response.data.data.nombres;              
                 this.familiarForm.apellido_paterno = response.data.data.apellido_paterno;
@@ -983,7 +983,7 @@ export default {
           this.accion = "Mostrar";
           this.flag_update_label_familiar = true;
           this.$emit('flag_update_label_familiar',this.flag_update_label_familiar);
-          console.log("actualice " +this.flag_update_label_familiar);
+          // console.log("actualice " +this.flag_update_label_familiar);
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
