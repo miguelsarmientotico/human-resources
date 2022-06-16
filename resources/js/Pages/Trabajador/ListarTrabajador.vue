@@ -11,7 +11,7 @@
           <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
         </ol>
       </div>
-      <div class="card-body" v-if="this.loading_overlay == false">
+      <div class="card-body">
         <div>
           <b-card no-body>
             <div>
@@ -20,20 +20,21 @@
                   v-for="variant in variants"
                   :variant="variant"
                   :key="variant"
+                  type="grow"
                 ></b-spinner>
               </div> -->
 
-             <div class="text-center d-flex justify-content-center">
-                <span>La página esta cargando... </span>
+             <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+                <span style="font-size:1.5rem;">Recopilando información del pesonal, espere porfavor... &nbsp;&nbsp;&nbsp;</span>
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
                   :key="variant"
-                  type="grow"
+                  size="lg"
                 ></b-spinner>
               </div>
             </div>
-            <b-tabs pills card vertical>
+            <b-tabs  v-if="this.is_loading == true " pills card vertical>
               <b-tab
                 :active="step == 1"
                 title="Datos Personales"
@@ -363,7 +364,7 @@ export default {
       familia_key: 0,
       vacuna_key: 0,
 
-      loading_overlay: true,
+      is_loading: false,
     };
   },
   created() {
@@ -389,6 +390,7 @@ export default {
     for (let i of this.info_familiares) {
       if (i.tipo_familiar_id == 9) this.info_contacto = i;
     }
+    setTimeout(() => this.is_loading = true, 1000);
   },
   beforeUpdate() {
     if (this.sgte && this.persona_id != null) {

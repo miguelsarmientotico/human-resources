@@ -228,6 +228,7 @@ class TrabajadorController extends Controller
         $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
         $info_discapacidades = ($info_discapacidades->count()!=0) ? $info_discapacidades : [];
         $info_vacunas = ($info_vacunas->count()!=0) ? $info_vacunas : [];
+        $info_numeros = ($info_numeros->count()!=0) ? $info_numeros : [];
         $info_cv = ($info_cv != null) ? $info_cv : null;
         $info_foto = ($info_foto != null) ? $info_foto : null;
         $info_pn = ($info_pn != null) ? $info_pn : null;
