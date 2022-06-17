@@ -102,7 +102,7 @@
                 <b-card-body>
                   <b-card-text>
                   
-                        <iframe v-bind:src="showDocument(temp_documento_identidad.documento_legajo.archivo.path)" width="100%" height="800px"
+                        <iframe v-bind:src="showDocumentEspecific(temp_documento_identidad.documento_legajo)" width="100%" height="800px"
                         title="website" style="border: 10px solid black;">
                         </iframe>
                         <!-- <b-row class="text-center">
@@ -332,10 +332,12 @@ export default {
     incompleto() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
-    showDocumentEspecific(path) {
+    showDocumentEspecific(documento_legajo) {
       // console.log();
-      debugger;
-      return process.env.MIX_APP_URL + `api/documentos_general/show/${path}`;
+      if(documento_legajo===null){
+        return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
+      }
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
     },
     showDocument() {
       // console.log();
