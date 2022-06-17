@@ -98,10 +98,13 @@
                <b-card-header header-tag="header" class="p-1" role="tab">
                  <b-button block v-b-toggle="'accordion-' + index" variant="info">Informacion Almacenada del Trabajador</b-button>
                </b-card-header>
-              <b-collapse id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
+              <b-collapse :id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
                 <b-card-body>
                   <b-card-text>
                   
+                        <iframe v-bind:src="urlDoc" width="100%" height="800px"
+                        title="website" style="border: 10px solid black;">
+                        </iframe>
                         <!-- <b-row class="text-center">
                           <b-col>
                             <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
@@ -248,6 +251,7 @@ export default {
   created() {
     // this.documentoForm = this.info_tempDocumentoIdentidad;
     console.log("info validaciones", this.info_validaciones);
+    //debugger;
     console.log("info Documento Identidad", this.info_tempDocumentoIdentidad);
     this.showDocument();
     

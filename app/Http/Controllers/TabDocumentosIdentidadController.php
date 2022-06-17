@@ -45,6 +45,7 @@ class TabDocumentosIdentidadController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
+      //dd($info_tempDocumentoIdentidad);
     // \Log::info("validaciones".$info_tempDocumentoIdentidad);
 
 
