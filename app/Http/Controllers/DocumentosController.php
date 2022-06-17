@@ -11,7 +11,7 @@ class DocumentosController extends Controller
   {
     try {
         \Log::warning($path);
-      if($path===null) {
+      if($path==='null') {
         \Log::warning('existe documento+identidad');
         $path = \Storage::path('2022/test.pdf');
         \Log::warning($path);
