@@ -1,7 +1,13 @@
 <template>
   <div>
     <b-alert show variant="secondary">
-    <b-card
+    <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+      <b-spinner
+        variant="danger"
+        size="lg"
+      ></b-spinner>
+    </div>
+    <b-card v-if="this.is_loading == true "
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
         header="Información del Familiar"
@@ -601,6 +607,7 @@ export default {
           { value: true, text: 'ACTIVO' },
           { value: false, text: 'INACTIVO' },
       ],
+      is_loading: false,
     };
   },
   created() {
@@ -660,6 +667,7 @@ export default {
     this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
     this.loadPaises();
     this.loadDepartamentos();
+    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_nombre() {

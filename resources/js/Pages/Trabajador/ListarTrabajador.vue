@@ -14,7 +14,7 @@
       <div class="card-body">
         <div>
           <b-card no-body>
-            <div>
+            <!-- <div> -->
               <!-- <div class="text-center mb-3 d-flex justify-content-center">
                 <b-spinner
                   v-for="variant in variants"
@@ -24,8 +24,7 @@
                 ></b-spinner>
               </div> -->
 
-             <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
-                <span style="font-size:1.5rem;">Recopilando información del pesonal, espere porfavor... &nbsp;&nbsp;&nbsp;</span>
+             <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
@@ -33,8 +32,8 @@
                   size="lg"
                 ></b-spinner>
               </div>
-            </div>
-            <b-tabs  v-if="this.is_loading == true " pills card vertical>
+            </div> -->
+            <b-tabs pills card vertical>
               <b-tab
                 :active="step == 1"
                 title="Datos Personales"
@@ -335,11 +334,11 @@ export default {
         // "primary",
         // "secondary",
         // "danger",
-        // "warning",
+        "warning",
         // "success",
         // "info",
         // "light",
-        "dark",
+        // "dark",
       ],
       accion: "",
       persona_id: this.personal == null ? null : this.personal.id,
@@ -390,7 +389,7 @@ export default {
     for (let i of this.info_familiares) {
       if (i.tipo_familiar_id == 9) this.info_contacto = i;
     }
-    setTimeout(() => this.is_loading = true, 1000);
+    setTimeout(() => this.is_loading = true, 500);
   },
   beforeUpdate() {
     if (this.sgte && this.persona_id != null) {

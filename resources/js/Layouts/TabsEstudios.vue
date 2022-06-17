@@ -1,7 +1,13 @@
 <template>
   <div>
     <b-container>
-      <b-card
+      <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+        <b-spinner
+          variant="danger"
+          size="lg"
+        ></b-spinner>
+      </div>
+      <b-card v-if="this.is_loading == true "
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
         header="Datos del Estudio"
@@ -263,6 +269,7 @@ export default {
       ],
       state_registro: false,
       has_file: false,
+      is_loading: false,
     };
   },
   created() {
@@ -283,6 +290,7 @@ export default {
     }
     this.buscarTipoGrados();
     this.buscarInstTipo();
+    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_grado() {
