@@ -36,7 +36,6 @@ class TabDatosPersonalesController extends Controller
     $temp_persona = TempPersona::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->first();
-
     //$persona = Persona
 
     $temp_info_numeros = TempInfoNumero::select('*')
@@ -92,7 +91,10 @@ class TabDatosPersonalesController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('validacion.persona')
       ->first();
-$temp_persona = TempPersona::select('*')
+    $persona = Persona::select('*')
+      ->where('id', $validacion->persona_id)
+      ->first();
+    $temp_persona = TempPersona::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->first();
 

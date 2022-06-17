@@ -72,15 +72,29 @@ class TempPersonaController extends Controller
   public function update(Request $request, TempPersona $temp_persona)
   {
     $input = $request->validate([
-      'nombre' => 'required',
-      'acronimo' => 'required',
-      'short' => 'required',
+      'nombres' => 'required',
+      'apellido_paterno' => 'required',
+      'apellido_materno' => 'required',
+      'nacionalidad' => 'required',
+      'fecha_nacimiento' => 'required',
+      'correo_institucional' => 'required',
+      'correo_principal' => 'required',
+      'grupo_sanguineo' => 'required',
+      'path' => 'required',
+      'sexo' => 'required',
+      'estado_civil' => 'required',
     ]);
 
     $temp_persona->nombre = $request->nombre;
-    $temp_persona->parent_id = $request->parent_id;
-    $temp_persona->acronimo = $request->acronimo;
-    $temp_persona->short = $request->short;
+    $temp_persona->apellido_paterno = $request->apellido_paterno;
+    $temp_persona->apellido_materno = $request->apellido_materno;
+    $temp_persona->nacionalidad = $request->nacionalidad;
+    $temp_persona->fecha_nacimiento = $request->fecha_nacimiento;
+    $temp_persona->correo_institucional = $request->correo_institucional;
+    $temp_persona->correo_principal = $request->correo_principal;
+    $temp_persona->grupo_sanguineo = $request->grupo_sanguineo;
+    $temp_persona->sexo = $request->sexo;
+    $temp_persona->estado_civil = $request->estado_civil;
 
     if ($temp_persona->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];

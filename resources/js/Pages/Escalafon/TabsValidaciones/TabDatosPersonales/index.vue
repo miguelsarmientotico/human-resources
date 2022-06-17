@@ -74,8 +74,12 @@
               <b-col>
                 <div>
                   <b-form-group label="Sexo:">
-                    <b-form-radio name="some-radios" value="M">Masculino</b-form-radio>
-                    <b-form-radio name="some-radios" value="F">Femenino</b-form-radio>
+                    <b-form-select v-model.trim="tempPersonaForm.sexo" class="mt-0 input" :disabled="accion == 'Mostrar'"
+                      :options="optionSexo" trim>
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione estado del número</option>
+                      </template>
+                    </b-form-select>
                   </b-form-group>
                 </div>
               </b-col>
@@ -90,16 +94,23 @@
             <b-row>
               <b-col>
                 <b-form-group id="input-group-1" label="Estado Civil:" label-for="input-2">
-                  <b-form-input id="input-1" v-model="tempPersonaForm.estado_civil" placeholder="Descripcion"
-                    autocomplete="off" :readonly="accion == 'Mostrar'">
-                  </b-form-input>
+
+                  <b-form-select v-model.trim="tempPersonaForm.estado_civil" class="mt-0 input" :disabled="accion == 'Mostrar'"
+                    :options="optionEstadoCivil" trim>
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione estado del número</option>
+                    </template>
+                  </b-form-select>
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group id="input-group-1" label="Grupo Sanguineo:" label-for="input-2">
-                  <b-form-input id="input-1" v-model="tempPersonaForm.grupo_sanguineo" placeholder="Descripcion"
-                    autocomplete="off" :readonly="accion == 'Mostrar'">
-                  </b-form-input>
+                  <b-form-select v-model.trim="tempPersonaForm.grupo_sanguineo" class="mt-0 input" :disabled="accion == 'Mostrar'"
+                    :options="optionGrupoSanguineo" trim>
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione estado del número</option>
+                    </template>
+                  </b-form-select>
                 </b-form-group>
               </b-col>
             </b-row>
@@ -134,17 +145,17 @@
               <span class="p-2 text-white d-block bg-dark">Numeros de Telefono</span>
             </b-col>
           </b-row>
-          <div v-for="(input, i) in tempInfoNumeros" :key="i" class="p-4">
+          <div v-for="(input, index) in tempInfoNumeros" ref="tempInfoNumeros" :key="index" class="p-4">
             <hr>
             <b-row>
               <b-col class="text-left">
                 <label for="duration"
                   style="font-size: 13px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-                  variant="secondary"><b>Número de celular y/o teléfono de contacto #{{i+1}}</b></label>
+                  variant="secondary"><b>Número de celular y/o teléfono de contacto #{{index+1}}</b></label>
               </b-col>
               <b-col class="text-right" v-if="temp_info_numeros != undefined">
-                <b-button v-if="i >= temp_info_numeros.length" style="background-color:white; border-color:white"
-                  @click="remove(i)" size="sm">
+                <b-button v-if="index >= temp_info_numeros.length" style="background-color:white; border-color:white"
+                  @click="remove(index)" size="sm">
                   <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
                 </b-button>
               </b-col>
@@ -154,20 +165,20 @@
                 <b-form-group label="Número:" class="label"
                   invalid-feedback="Debe ingresar un número de teléfono válido">
                   <b-form-input v-model="input.numero" class="input" placeholder="Ingrese numero teléfono y/o celular"
-                    :readonly="accion == 'Mostrar'" :formatter="formatter" type="text" required trim></b-form-input>
+                    :readonly="accionTempPersona['index'] == 'Mostrar'" :formatter="formatter" type="text" required trim></b-form-input>
                 </b-form-group>
               </b-col>
               <b-col cols="6">
                 <b-form-group label="Descripción:" class="label"
                   invalid-feedback="Debe ingresar descripcion del telefono">
-                  <b-form-input v-model="input.descripcion" :formatter="formatter" :readonly="accion == 'Mostrar'"
+                  <b-form-input v-model="input.descripcion" :formatter="formatter" :readonly="accionTempPersona['index'] == 'Mostrar'"
                     class="input" placeholder="Ingrese descripción del telefóno y/o celular" autocomplete="off" trim>
                   </b-form-input>
                 </b-form-group>
               </b-col>
               <b-col cols="3">
                 <b-form-group label="Estado:" class="label" invalid-feedback="Debe seleccionar un estado">
-                  <b-form-select v-model.trim="input.estado" class="mt-0 input" :disabled="accion == 'Mostrar'"
+                  <b-form-select v-model.trim="input.estado_numero" class="mt-0 input" :disabled="accionTempPersona['index'] == 'Mostrar'"
                     :options="optionEstadoTelefono" trim>
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione estado del número</option>
@@ -177,11 +188,10 @@
               </b-col>
             </b-row>
             <b-row class="justify-content-center">
-              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
-                Actualizar
+              <b-button v-if="accionTempNumeros[index] == 'Mostrar'" @click="getAccionTempNumero(index, 'Editar')" variant="warning"> Editar Datos
               </b-button>
-              <b-button v-else-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning">
-                Editar Datos
+              <b-button v-else-if="getAccionTempNumeroBoolean(index, 'Editar')" @click="actualizarTempPersona" variant="success">
+                Actualizar
               </b-button>
             </b-row>
           </div>
@@ -299,9 +309,38 @@ export default {
       tempInfoNumeros: [],
       // ejemplo para los selects
       selected: null,
+      optionSexo: [
+          { value: 'Masculino', text: 'Masculino' },
+          { value: 'Femenino', text: 'Femenino' },
+      ],
+      optionGrupoSanguineo: [
+          { value: 'O+', text: 'O+' },
+          { value: 'O-', text: 'O-' },
+          { value: 'A+', text: 'A+' },
+          { value: 'A-', text: 'A-' },
+          { value: 'B+', text: 'B+' },
+          { value: 'B-', text: 'B-' },
+          { value: 'AB+', text: 'AB+' },
+          { value: 'AB-', text: 'AB-' },
+          { value: 'N/D', text: 'N/D' },
+      ],
+      optionEstadoCivil: [
+          { value: 'Soltero', text: 'Soltero' },
+          { value: 'Casado', text: 'Casado' },
+          { value: 'Divorciado', text: 'Divorciado' },
+          { value: 'Conviviente', text: 'Conviviente' },
+          { value: 'Viudo', text: 'Viudo' },
+      ],
+      optionEstadoTelefono: [
+          { value: null, text: 'Seleccione el Estado del Numero' },
+          { value: true, text: 'Activo' },
+          { value: false, text: 'Inactivo' },
+      ],
       options: [
           { value: null, text: 'Seleccione una opcion' }
-      ]
+      ],
+      accionTempPersona: '',
+      accionTempNumeros: [],
       // datapicker'
     };
   },
@@ -309,31 +348,33 @@ export default {
     console.log("info validaciones", this.info_validaciones);
     console.log("persona", this.temp_persona);
     console.log("numeros", this.temp_info_numeros);
+    console.log("temp numeros", this.accionTempNumeros);
     if (!this.temp_persona || !this.temp_persona.id) {
       this.accion = "Crear";
     } else {
-      this.tempPersonaForm = {
-        info_validacion_id: this.temp_persona.info_validacion_id,
-        nombres: this.temp_persona.nombres,
-        apellido_paterno: this.temp_persona.apellido_paterno,
-        apellido_materno: this.temp_persona.apellido_materno,
-        nacionalidad: this.temp_persona.nacionalidad,
-        fecha_nacimiento: this.temp_persona.fecha_nacimiento,
-        correo_institucional: this.temp_persona.correo_institucional,
-        correo_principal: this.temp_persona.correo_principal,
-        grupo_sanguineo: this.temp_persona.grupo_sanguineo,
-        path: this.temp_persona.path,
-        sexo: this.temp_persona.sexo,
-        estado_civil: this.temp_persona.estado_civil
-      };
+      this.tempPersonaForm = this.temp_persona;
       this.tempObservacion.observacion = this.info_validacion.observacion;
       this.tempInfoNumeros = this.temp_info_numeros;
       console.log("personas", this.tempPersonaForm);
       this.accion = "Mostrar";
+      this.temp_info_numeros.map(()=>{
+        this.accionTempNumeros.push("Mostrar");
+      });
     }
+    console.log("temp info numeors", this.accionTempNumeros);
   },
   methods: {
-    formatter (value) {f
+    getAccionTempNumeroBoolean(index, value){
+      console.log("indexxxx",index);
+      console.log(this.accionTempNumeros[index]===value);
+      return this.accionTempNumeros[index]===value;
+    },
+    getAccionTempNumero(index, value){
+      console.log("accion esssss ",index);
+      this.accionTempNumeros[index]=value;
+      //this.$refs.temp_info_numeros[index].querySelector('input').focus()
+    },
+    formatter (value) {
       if(parseInt(value)){
         return "";
       }
@@ -342,11 +383,17 @@ export default {
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.tempPersonaForm);
     },
-    actualizar() {
+    actualizarTempPersona() {
+       debugger;
+      this.$inertia.put(route("escalafon.temp_dato_personales.update", [this.temp_persona.id]), this.tempPersonaForm);
+      this.accion = 'MostrarTempPersona';
+      //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
+    },
+    actualizarTempNumero(index) {
       // debugger;
       console.log("this.legajoForm:", this.tempPersonaForm);
-      this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
-      this.accion = 'Mostrar';
+      this.$inertia.put(route("escalafon.temp_info_numeros.update", [this.temp_info_numeros[index].id]), this.tempInfoNumeros[index]);
+      this.accion = 'MostrarTempNumero'+index;
       //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
     },
     cambiar_observacion() {

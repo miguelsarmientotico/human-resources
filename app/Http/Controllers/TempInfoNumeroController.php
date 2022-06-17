@@ -72,15 +72,14 @@ class TempInfoNumeroController extends Controller
   public function update(Request $request, TempInfoNumero $temp_info_numero)
   {
     $input = $request->validate([
-      'nombre' => 'required',
-      'acronimo' => 'required',
-      'short' => 'required',
+      'numero' => 'required',
+      'descripcion' => 'required',
+      'estado_numero' => 'required',
     ]);
 
-    $temp_info_numero->nombre = $request->nombre;
-    $temp_info_numero->parent_id = $request->parent_id;
-    $temp_info_numero->acronimo = $request->acronimo;
-    $temp_info_numero->short = $request->short;
+    $temp_info_numero->numero = $request->numero;
+    $temp_info_numero->descripcion = $request->descripcion;
+    $temp_info_numero->estado_numero = $request->estado_numero;
 
     if ($temp_info_numero->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
