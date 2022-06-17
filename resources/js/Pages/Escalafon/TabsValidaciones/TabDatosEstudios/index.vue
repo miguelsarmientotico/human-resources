@@ -85,6 +85,13 @@
                       <b-col>
                       </b-col>
                     </b-row>
+                    <b-row>
+                      <b-button  @click="accion = 'Editar'" variant="warning">Editar Datos
+                      </b-button>
+                      <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                        Actualizar
+                      </b-button>
+                    </b-row>
                   </div>
                 </b-col>
                 <b-col>
@@ -112,9 +119,6 @@
         <b-col>
           <div class="card-header">
             <b-row class="text-center">
-              <b-col>
-                <b-button variant="warning">Editar</b-button>
-              </b-col>
               <b-col>
                 <b-button variant="success" @click="completo">Completo</b-button>
               </b-col>

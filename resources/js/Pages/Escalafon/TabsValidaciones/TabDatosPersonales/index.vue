@@ -14,20 +14,10 @@
             <b-button variant="warning" v-b-modal.modal-observacion>
               Observacion <b-icon icon="plus-circle"></b-icon>
             </b-button>
-              <b-modal 
-                id="modal-observacion" 
-                size="xl" 
-                centered 
-                title="Observaciones"
-                @ok="cambiar_observacion"
-              >
+            <b-modal id="modal-observacion" size="xl" centered title="Observaciones" @ok="cambiar_observacion">
               <p class="my-4">
-                <b-form-textarea
-                  id="textarea"
-                  placeholder="Descripcion de la Obsernacion..."
-                  rows="3"
-                  max-rows="6"
-                ></b-form-textarea>
+                <b-form-textarea id="textarea" placeholder="Descripcion de la Obsernacion..." rows="3" max-rows="6">
+                </b-form-textarea>
               </p>
             </b-modal>
           </b-col>
@@ -37,223 +27,177 @@
             </inertia-link>
           </b-col>
         </b-row>
-      </div>    
+      </div>
     </div>
-    <div class="card">    
-        <b-row>
-          <b-col>
-            <b-row class="text-center">
+    <div class="card">
+      <b-row>
+        <b-col>
+          <b-row class="text-center">
+            <b-col>
+              <span class="p-2 text-white d-block bg-dark">Datos Personales del Trabajador</span>
+            </b-col>
+          </b-row>
+          <div class="card-header">
+            <b-row>
               <b-col>
-                <span class="p-2 text-white d-block bg-dark">Datos Personales del Trabajador</span>
+                <b-form-group id="input-group-1" label="Nombres:" label-for="input-2">
+                  <b-form-input id="input-1" v-model="tempPersonaForm.nombres" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  </b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-1" label="Apellido Paterno:" label-for="input-2">
+                  <b-form-input id="input-1" v-model="tempPersonaForm.apellido_paterno" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  </b-form-input>
+                </b-form-group>
               </b-col>
             </b-row>
-            <div class="card-header">
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Nombres:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    v-model="tempPersonaForm.nombres"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    >
-                    </b-form-input>
-                  </b-form-group>                 
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Apellido Paterno:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    v-model="tempPersonaForm.apellido_paterno"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    >
-                    </b-form-input>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-1" label="Apellido Materno:" label-for="input-2">
+                  <b-form-input id="input-1" v-model="tempPersonaForm.apellido_materno" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  </b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-1" label="Nacionalidad:" label-for="input-2">
+                  <b-form-input id="input-1" v-model="tempPersonaForm.nacionalidad" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  </b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col>
+                <div>
+                  <b-form-group label="Sexo:">
+                    <b-form-radio name="some-radios" value="M">Masculino</b-form-radio>
+                    <b-form-radio name="some-radios" value="F">Femenino</b-form-radio>
                   </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Apellido Materno:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    v-model="tempPersonaForm.apellido_materno"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Nacionalidad:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    v-model="tempPersonaForm.nacionalidad"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <div>
-                    <b-form-group label="Sexo:">
-                      <b-form-radio name="some-radios" value="M">Masculino</b-form-radio>
-                      <b-form-radio name="some-radios" value="F">Femenino</b-form-radio>
-                    </b-form-group>
-                  </div>
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Fecha nacimiento:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    v-model="tempPersonaForm.fecha_nacimiento"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Estado Civil:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    v-model="tempPersonaForm.estado_civil"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Grupo Sanguineo:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    v-model="tempPersonaForm.grupo_sanguineo"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-              <b-row>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Correo Institucional:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    v-model="tempPersonaForm.correo_institucional"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>
-                <b-col>
-                  <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    v-model="tempPersonaForm.correo_principal"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    >
-                    </b-form-input>
-                  </b-form-group>
-                </b-col>                             
-              </b-row>
-            </div>
-            <div v-for="(input, i) in tempInfoNumeros" :key="i">
-              <hr>
-              <b-row>
-                  <b-col class="text-left">
-                    <label for="duration" style="font-size: 13px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-                    variant="secondary"><b>Número de celular y/o teléfono de contacto #{{i+1}}</b></label>
-                  </b-col>
-                  <b-col class="text-right" v-if="temp_info_numeros != undefined">
-                    <b-button v-if="i >= temp_info_numeros.length" style="background-color:white; border-color:white" @click="remove(i)" size="sm">
-                      <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                    </b-button>
-                </b-col>
-              </b-row>
-              <b-row>
-                <b-col cols="3">
-                  <b-form-group label="Número:"
-                  class="label"
-                  invalid-feedback="Debe ingresar un número de teléfono válido"
-                  >
-                      <b-form-input
-                      v-model="input.numero"
-                      class="input"
-                      placeholder="Ingrese numero teléfono y/o celular"
-                      :readonly="accion == 'Mostrar'"
-                      :formatter="formatter"
-                      type="text"
-                      required
-                      trim
-                      ></b-form-input>
-                  </b-form-group>
-                </b-col>
-                <b-col cols="6">
-                  <b-form-group label="Descripción:" 
-                  class="label"
-                  invalid-feedback="Debe ingresar descripcion del telefono"
-                  >
-                    <b-form-input
-                    v-model="input.descripcion"
-                    :formatter="formatter"
-                    :readonly="accion == 'Mostrar'"
-                    class="input"
-                    placeholder="Ingrese descripción del telefóno y/o celular"
-                    autocomplete="off"
-                    trim
-                    ></b-form-input>
-                  </b-form-group>
-                </b-col>
-                <b-col cols="3">
-                    <b-form-group label="Estado:" class="label"
-                    invalid-feedback="Debe seleccionar un estado"
-                    >
-                      <b-form-select
-                      v-model.trim="input.estado"
-                      class="mt-0 input"
-                      :disabled="accion == 'Mostrar'"
-                      :options="optionEstadoTelefono"
-                      trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione estado del número</option>
-                      </template>
-                      </b-form-select>
-                    </b-form-group>
-                </b-col>
-              </b-row>
-            </div> 
+                </div>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-1" label="Fecha nacimiento:" label-for="input-2">
+                  <b-form-input id="input-1" v-model="tempPersonaForm.fecha_nacimiento" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  </b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-1" label="Estado Civil:" label-for="input-2">
+                  <b-form-input id="input-1" v-model="tempPersonaForm.estado_civil" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  </b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-1" label="Grupo Sanguineo:" label-for="input-2">
+                  <b-form-input id="input-1" v-model="tempPersonaForm.grupo_sanguineo" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  </b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-1" label="Correo Institucional:" label-for="input-2">
+                  <b-form-input id="input-1" v-model="tempPersonaForm.correo_institucional" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  </b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
+                  <b-form-input id="input-1" v-model="tempPersonaForm.correo_principal" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  </b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row class="justify-content-center">
+              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                Actualizar
+              </b-button>
+              <b-button v-else-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning">
+                Editar Datos
+              </b-button>
+            </b-row>
+          </div>
 
-          </b-col>
-          <b-col>
-            <b-row class="text-center">
-              <b-col>
-                <span class="p-2 text-white d-block bg-dark">Visor de Informacion</span>
+          <b-row class="text-center">
+            <b-col>
+              <span class="p-2 text-white d-block bg-dark">Numeros de Telefono</span>
+            </b-col>
+          </b-row>
+          <div v-for="(input, i) in tempInfoNumeros" :key="i" class="p-4">
+            <hr>
+            <b-row>
+              <b-col class="text-left">
+                <label for="duration"
+                  style="font-size: 13px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+                  variant="secondary"><b>Número de celular y/o teléfono de contacto #{{i+1}}</b></label>
+              </b-col>
+              <b-col class="text-right" v-if="temp_info_numeros != undefined">
+                <b-button v-if="i >= temp_info_numeros.length" style="background-color:white; border-color:white"
+                  @click="remove(i)" size="sm">
+                  <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
+                </b-button>
               </b-col>
             </b-row>
-            <div class="card-header" role="tablist">
-             <b-card no-body class="mb-1">
-               <b-card-header header-tag="header" class="p-1" role="tab">
-                 <b-button block v-b-toggle.accordion-1 variant="info">Informacion Almacenada del Trabajador</b-button>
-               </b-card-header>
+            <b-row>
+              <b-col cols="3">
+                <b-form-group label="Número:" class="label"
+                  invalid-feedback="Debe ingresar un número de teléfono válido">
+                  <b-form-input v-model="input.numero" class="input" placeholder="Ingrese numero teléfono y/o celular"
+                    :readonly="accion == 'Mostrar'" :formatter="formatter" type="text" required trim></b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col cols="6">
+                <b-form-group label="Descripción:" class="label"
+                  invalid-feedback="Debe ingresar descripcion del telefono">
+                  <b-form-input v-model="input.descripcion" :formatter="formatter" :readonly="accion == 'Mostrar'"
+                    class="input" placeholder="Ingrese descripción del telefóno y/o celular" autocomplete="off" trim>
+                  </b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col cols="3">
+                <b-form-group label="Estado:" class="label" invalid-feedback="Debe seleccionar un estado">
+                  <b-form-select v-model.trim="input.estado" class="mt-0 input" :disabled="accion == 'Mostrar'"
+                    :options="optionEstadoTelefono" trim>
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione estado del número</option>
+                    </template>
+                  </b-form-select>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row class="justify-content-center">
+              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                Actualizar
+              </b-button>
+              <b-button v-else-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning">
+                Editar Datos
+              </b-button>
+            </b-row>
+          </div>
+
+        </b-col>
+        <b-col>
+          <b-row class="text-center">
+            <b-col>
+              <span class="p-2 text-white d-block bg-dark">Visor de Informacion</span>
+            </b-col>
+          </b-row>
+          <div class="card-header" role="tablist">
+            <b-card no-body class="mb-1">
+              <b-card-header header-tag="header" class="p-1" role="tab">
+                <b-button block v-b-toggle.accordion-1 variant="info">Informacion Almacenada del Trabajador</b-button>
+              </b-card-header>
               <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                 <b-card-body>
                   <b-card-text>
@@ -300,53 +244,29 @@
                   </b-card-text>
                 </b-card-body>
               </b-collapse>
-             </b-card>
-
-             <b-card no-body class="mb-1">
-               <b-card-header header-tag="header" class="p-1" role="tab">
-                 <b-button block v-b-toggle.accordion-2 variant="info">Documento 1</b-button>
-               </b-card-header>
-              <b-collapse id="accordion-2" visible accordion="my-accordion" role="tabpanel">
-                <b-card-body>
-                  <b-card-text>Informacion de PDF</b-card-text>
-                </b-card-body>
-              </b-collapse>
-             </b-card>
-            </div>
-          </b-col>
-        </b-row>                    
-
-    <div class="card">
-      <b-row>
-        <b-col>
-          <div class="card-header">
-            <b-row class="text-center">
-
-              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
-                Registrar
-              </b-button>
-              <b-button
-                v-else-if="accion == 'Mostrar'"
-                @click="accion = 'Editar'"
-                variant="warning"
-              >Editar Datos</b-button
-            >
-              <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
-                Actualizar
-              </b-button>
-              <b-col>
-                <b-button variant="success" @click="completo">Completo</b-button>
-              </b-col>
-              <b-col>
-                <b-button variant="danger" @click="incompleto">Incompleto</b-button>
-              </b-col>
-            </b-row>
+            </b-card>
           </div>
         </b-col>
-        <b-col>       
-        </b-col>
       </b-row>
-    </div>
+
+      <div class="card">
+        <b-row>
+          <b-col>
+            <div class="card-header">
+              <b-row class="text-center">
+                <b-col>
+                  <b-button variant="success" @click="completo">Completo</b-button>
+                </b-col>
+                <b-col>
+                  <b-button variant="danger" @click="incompleto">Incompleto</b-button>
+                </b-col>
+              </b-row>
+            </div>
+          </b-col>
+          <b-col>
+          </b-col>
+        </b-row>
+      </div>
     </div>
   </validacion-layout>
 </template>

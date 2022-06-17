@@ -16,12 +16,8 @@
             </b-button>
             <b-modal id="modal-observacion" size="xl" centered title="Observaciones">
               <p class="my-4">
-                <b-form-textarea
-                  id="textarea"
-                  placeholder="Descripcion de la Obsernacion..."
-                  rows="3"
-                  max-rows="6"
-                ></b-form-textarea>
+                <b-form-textarea id="textarea" placeholder="Descripcion de la Obsernacion..." rows="3" max-rows="6">
+                </b-form-textarea>
               </p>
             </b-modal>
           </b-col>
@@ -32,159 +28,77 @@
             </inertia-link>
           </b-col>
         </b-row>
-      </div>    
+      </div>
     </div>
-    <div class="card">    
+    <div class="card">
       <b-row>
         <b-col>
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
-            </b-col>
-          </b-row>
-          <div class="card-header">
-            <b-row  
-              v-for="(input, i) in info_tempDocumentoIdentidad"
-              :key="i">
-              <b-col>
-                <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
-                  <b-form-select 
-                    v-model="input.tipo_documento_id" 
-                    :options="tipo_documentos"
-                    :disabled="accion == 'Mostrar'"
-                    class="mt-0 input"
-                    trim
-                  >
-                  </b-form-select>              
-                </b-form-group>
-              </b-col>
-              <b-col>
-                <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
-                  <b-form-input
-                    v-model="input.numero_documento"
-                    id="input-1"
-                    type="Numero Documento"
-                    placeholder="Numero Documento"
-                    :readonly="accion == 'Mostrar'"
-                    required                    
-                  >
-                  </b-form-input>
-                </b-form-group>
-              </b-col>
-              <b-col>
-                <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
-                  <b-form-input
-                    v-model="input.fecha_vencimiento"
-                    id="input-1"
-                    type="Fecha de Vencimiento"
-                    placeholder="Fecha de Vencimiento"
-                    :readonly="accion == 'Mostrar'"
-                    required                    
-                  >
-                  </b-form-input>
-                </b-form-group>
-              </b-col>                              
-            </b-row>                                                                     
-          </div>
-        </b-col>
-        <b-col>
-          <b-row class="text-center">
-            <b-col>
-              <span class="p-2 text-white d-block bg-dark">Visor de Informacion</span>
+              <span class="p-2 text-white d-block bg-dark">Documentos de Identidad</span>
             </b-col>
           </b-row>
           <div class="card-header" role="tablist">
-            <b-card no-body class="mb-1" v-for="(temp_documento_identidad, index) in info_tempDocumentoIdentidad" :key="index">
+            <b-card no-body class="mb-1" v-for="(temp_documento_identidad, index) in info_tempDocumentoIdentidad"
+              :key="index">
               <b-card-header header-tag="header" class="p-1" role="tab">
                 <b-button block v-b-toggle="'accordion-' + index" variant="info">
-                  {{temp_documento_identidad.tipo_documento.descripcion}}
+                  {{ temp_documento_identidad.tipo_documento.descripcion }}
                 </b-button>
               </b-card-header>
               <b-collapse :id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
                 <b-card-body>
-                  <b-card-text>
-
-                    <!-- <b-row class="text-center">
-                      <b-col>
-                        <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
-                      </b-col>
-                    </b-row> -->
+                  <b-row>
                     <b-col>
-                      <b-row  
-                        v-for="(original, i) in documentoIdentidad"
-                        :key="i">
+                      <b-row v-for="(original, i) in documentoIdentidad" :key="i">
                         <b-col>
                           <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
-                            <b-form-select 
-                              v-model="original.tipo_documento_id" 
-                              :options="tipo_documentos"
-                              :disabled="true"
-                              class="mt-0 input"
-                              trim
-                            >
-                            </b-form-select>              
+                            <b-form-select v-model="original.tipo_documento_id" :options="tipo_documentos"
+                              :disabled="true" class="mt-0 input" trim>
+                            </b-form-select>
                           </b-form-group>
                         </b-col>
                         <b-col>
                           <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
-                            <b-form-input
-                              v-model="original.numero_documento"
-                              id="input-1"
-                              type="Numero Documento"
-                              placeholder="Numero Documento"
-                              :readonly="true"
-                              required                    
-                            >
+                            <b-form-input v-model="original.numero_documento" id="input-1" type="Numero Documento"
+                              placeholder="Numero Documento" :readonly="true" required>
                             </b-form-input>
                           </b-form-group>
                         </b-col>
                         <b-col>
                           <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
-                            <b-form-input
-                              v-model="original.fecha_vencimiento"
-                              id="input-1"
-                              type="Fecha de Vencimiento"
-                              placeholder="Fecha de Vencimiento"
-                              :readonly="true"
-                              required                    
-                            >
+                            <b-form-input v-model="original.fecha_vencimiento" id="input-1" type="Fecha de Vencimiento"
+                              placeholder="Fecha de Vencimiento" :readonly="true" required>
                             </b-form-input>
                           </b-form-group>
-                        </b-col>                              
-                      </b-row>                                                                     
+                        </b-col>
+                      </b-row>
+                      <b-row>
+                        <b-button v-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning">Editar Datos
+                        </b-button>
+                        <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                          Actualizar
+                        </b-button>
+                      </b-row>
                     </b-col>
-
                     <b-col>
-                    <iframe v-bind:src="showDocumentEspecific(temp_documento_identidad.documento_legajo)" width="100%" height="800px"
-                      title="website" style="border: 10px solid black;">
-                    </iframe>
-                  </b-col>
-
-                  </b-card-text>
+                      <iframe v-bind:src="showDocumentEspecific(temp_documento_identidad.documento_legajo)" width="100%"
+                        height="800px" title="website" style="border: 10px solid black;">
+                      </iframe>
+                    </b-col>
+                  </b-row>
                 </b-card-body>
               </b-collapse>
             </b-card>
           </div>
         </b-col>
-      </b-row>                    
+      </b-row>
     </div>
     <div class="card">
       <b-row>
         <b-col>
           <div class="card-header">
             <b-row class="text-center">
-              <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
-                Registrar
-              </b-button>
-              <b-button
-                v-else-if="accion == 'Mostrar'"
-                @click="accion = 'Editar'"
-                variant="warning"
-              >Editar Datos</b-button
-            >
-              <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
-                Actualizar
-              </b-button>
               <b-col>
                 <b-button variant="success" @click="completo">Completo</b-button>
               </b-col>
@@ -193,8 +107,6 @@
               </b-col>
             </b-row>
           </div>
-        </b-col>
-        <b-col>       
         </b-col>
       </b-row>
     </div>
@@ -208,7 +120,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion","info_validaciones","info_tempDocumentoIdentidad","documentoIdentidad"],
+  props: ["info_validacion", "info_validaciones", "info_tempDocumentoIdentidad", "documentoIdentidad"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -216,11 +128,11 @@ export default {
   },
   data() {
     return {
-      stateDoc:false,
-      urlDoc:"",
+      stateDoc: false,
+      urlDoc: "",
       accion: "",
       tipo_documentos: [],
-      documentoForm:[],
+      documentoForm: [],
       institucionForm: {
         parent_id: null,
       },
@@ -256,8 +168,8 @@ export default {
     this.buscarDocuTipo();
   },
   methods: {
-    formatter (value) {
-      if(parseInt(value)){
+    formatter(value) {
+      if (parseInt(value)) {
         return "";
       }
       return value.toUpperCase();
@@ -275,12 +187,12 @@ export default {
       let formData = new FormData();
       const json = JSON.stringify(this.info_tempDocumentoIdentidad);
       formData.append("vacunaForm", json);
-      console.log("info2",formData);
+      console.log("info2", formData);
       //  console.log("data",formData);
       // console.log("actualizar",this.info_tempDocumentoIdentidad);
 
       // console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.tab_documentos_identidades.update", [this.info_validacion.id]), formData,config);
+      this.$inertia.put(route("escalafon.tab_documentos_identidades.update", [this.info_validacion.id]), formData, config);
       // axios
       // .post(route("escalafon.actualizar_documento_validacion", this.info_validacion.id), formData, config)
       // .then((response) => {
@@ -295,7 +207,7 @@ export default {
     },
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
-    },  
+    },
     async buscarDocuTipo() {
       await axios
         .get(`api/docu_tipos/tipo-documentos`)
@@ -318,19 +230,19 @@ export default {
     },
     showDocumentEspecific(documento_legajo) {
       // console.log();
-      if(documento_legajo===null){
+      if (documento_legajo === null) {
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
       return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
     },
     showDocument() {
       // console.log();
-      let id_documento =  this.info_tempDocumentoIdentidad[0].id;
-      if(id_documento!=null || id_documento!=''){
-        this.stateDoc=true;
-        this.urlDoc= process.env.MIX_APP_URL + `api/documentos_trabajador/show/${id_documento}`;
-      }else{
-        this.stateDoc=false;
+      let id_documento = this.info_tempDocumentoIdentidad[0].id;
+      if (id_documento != null || id_documento != '') {
+        this.stateDoc = true;
+        this.urlDoc = process.env.MIX_APP_URL + `api/documentos_trabajador/show/${id_documento}`;
+      } else {
+        this.stateDoc = false;
       }
 
 
@@ -341,7 +253,6 @@ export default {
 };
 </script>
 <style scoped>
-
 ::v-deep .nav-pills .mytab .nav-link:not(.active) {
   background-color: #F6F6F6 !important;
 }
@@ -350,7 +261,7 @@ export default {
   background-color: #64001D !important;
 }
 
-.tab-content > .tab-pane {
+.tab-content>.tab-pane {
   border: 1px solid;
   border-left: 0px none;
   border-color: #F6F6F6;

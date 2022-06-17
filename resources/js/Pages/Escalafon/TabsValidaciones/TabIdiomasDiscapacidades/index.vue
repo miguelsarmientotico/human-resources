@@ -14,20 +14,10 @@
             <b-button variant="warning" v-b-modal.modal-observacion>
               Observacion <b-icon icon="plus-circle"></b-icon>
             </b-button>
-            <b-modal 
-              id="modal-observacion" 
-              size="xl" 
-              centered 
-              title="Observaciones"
-              @ok="cambiar_observacion"
-            >
+            <b-modal id="modal-observacion" size="xl" centered title="Observaciones" @ok="cambiar_observacion">
               <p class="my-4">
-                <b-form-textarea
-                  id="textarea"
-                  placeholder="Descripcion de la Obsernacion..."
-                  rows="3"
-                  max-rows="6"
-                ></b-form-textarea>
+                <b-form-textarea id="textarea" placeholder="Descripcion de la Obsernacion..." rows="3" max-rows="6">
+                </b-form-textarea>
               </p>
             </b-modal>
           </b-col>
@@ -37,9 +27,9 @@
             </inertia-link>
           </b-col>
         </b-row>
-      </div>    
+      </div>
     </div>
-    <div class="card">    
+    <div class="card">
       <div class="card-header" role="tablist">
         <b-card no-body class="mb-1" v-for="(temp_idioma, index) in temp_info_idiomas" :key="index">
           <b-card-header header-tag="header" class="p-1" role="tab">
@@ -74,14 +64,21 @@
                         </b-form-group>
                       </b-col>
                     </b-row>
+                    <b-row>
+                      <b-button  @click="accion = 'Editar'" variant="warning">Editar Datos
+                      </b-button>
+                      <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                        Actualizar
+                      </b-button>
+                    </b-row>
                   </div>
                 </b-col>
                 <b-col>
 
                   <b-card-text>
 
-                    <iframe v-bind:src="showDocumentEspecific(temp_idioma.documento_legajo)" width="100%"
-                      height="800px" title="website" style="border: 10px solid black;">
+                    <iframe v-bind:src="showDocumentEspecific(temp_idioma.documento_legajo)" width="100%" height="800px"
+                      title="website" style="border: 10px solid black;">
                     </iframe>
                     <!-- <b-row class="text-center"> <b-col>
                         <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
@@ -96,7 +93,7 @@
         </b-card>
       </div>
     </div>
-    <div class="card">    
+    <div class="card">
       <div class="card-header" role="tablist">
         <b-card no-body class="mb-1" v-for="(temp_discapacidad, index) in temp_info_discapacidades" :key="index">
           <b-card-header header-tag="header" class="p-1" role="tab">
