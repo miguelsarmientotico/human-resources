@@ -24,9 +24,15 @@ class TabDocumentosIdentidadController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
+
+    $validacion= Validacione::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->with('persona')
+      ->first();
     
     $info_tempDocumentoIdentidad= TempDocumentoIdentidad::select('*')
       ->where('info_validacion_id', $info_validacion->id)
+      ->with('documento_legajo.archivo','tipo_documento')
       ->orderBy('id', 'ASC')
       ->get();
       \Log::info("prueba info ".$info_tempDocumentoIdentidad);
@@ -42,7 +48,7 @@ class TabDocumentosIdentidadController extends Controller
     // \Log::info("validaciones".$info_tempDocumentoIdentidad);
 
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('info_validacion','info_validaciones','info_tempDocumentoIdentidad','documentoIdentidad'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documentoIdentidad'));
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){

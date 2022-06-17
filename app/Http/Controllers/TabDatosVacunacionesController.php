@@ -24,6 +24,12 @@ class TabDatosVacunacionesController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
+
+    $validacion= Validacione::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->with('persona')
+      ->first();
+
     $info_tempInfoVacunacion = TempInfoVacuna::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->orderBy('id', 'ASC')

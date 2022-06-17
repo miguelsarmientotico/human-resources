@@ -5,13 +5,7 @@
         <b-row>
           <b-col>
             <ol class="breadcrumb">
-              <li class="breadcrumb-item">
-                <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
-              </li>
-              <li class="breadcrumb-item">
-                <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
-              </li>
-              <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
+              <li class="breadcrumb-item active">{{ accion }} Documentos de Identidad</li>
             </ol>
           </b-col>
         </b-row>
@@ -100,11 +94,11 @@
               </b-col>
             </b-row>
             <div class="card-header" role="tablist">
-             <b-card no-body class="mb-1">
+             <b-card no-body class="mb-1" v-for="(temp_documento_identidad, index) in info_tempDocumentoIdentidad" :key="index">
                <b-card-header header-tag="header" class="p-1" role="tab">
-                 <b-button block v-b-toggle.accordion-1 variant="info">Informacion Almacenada del Trabajador</b-button>
+                 <b-button block v-b-toggle="'accordion-' + index" variant="info">Informacion Almacenada del Trabajador</b-button>
                </b-card-header>
-              <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
+              <b-collapse id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
                 <b-card-body>
                   <b-card-text>
                   
