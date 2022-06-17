@@ -318,6 +318,14 @@ export default {
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
     },   
+
+    showDocumentEspecific(documento_legajo) {
+      // console.log();
+      if(documento_legajo===null){
+        return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
+      }
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
+    },
     showDocument() {
       // console.log();
       let id_documento =  this.temp_estudios[0].id;
