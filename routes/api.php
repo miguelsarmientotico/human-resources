@@ -25,6 +25,7 @@ use App\Http\Controllers\UbigeoController;
 use App\Http\Controllers\PersonalController;
 use App\Http\Controllers\TipoVacunaController;
 use App\Http\Controllers\TrabajadorController;
+use App\Http\Controllers\DocumentosController;
 
 /*
 |--------------------------------------------------------------------------
@@ -127,4 +128,7 @@ Route::name('cv.')->prefix('cv')->group(function () {
 });
 Route::name('foto.')->prefix('foto')->group(function () {
     Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Foto'])->name('show');
+});
+Route::name('documentos_general.')->prefix('documentos_general')->group(function () {
+    Route::get('/show/{path}', [DocumentosController::class, 'verDocumento'])->name('show');
 });
