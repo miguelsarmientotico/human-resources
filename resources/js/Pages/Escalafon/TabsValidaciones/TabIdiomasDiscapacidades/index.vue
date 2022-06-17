@@ -43,7 +43,7 @@
       <div class="card-header" role="tablist">
         <b-card no-body class="mb-1" v-for="(temp_idioma, index) in temp_info_idiomas" :key="index">
           <b-card-header header-tag="header" class="p-1" role="tab">
-            <b-button block v-b-toggle="'accordion-idioma-' + index" variant="info">Informacion Almacenada del Trabajador
+            <b-button block v-b-toggle="'accordion-idioma-' + index" variant="info">{{temp_idioma.idioma.descripcion}}
             </b-button>
           </b-card-header>
           <b-collapse :id="'accordion-idioma-' + index" visible accordion="my-accordion" role="tabpanel">
@@ -100,7 +100,8 @@
       <div class="card-header" role="tablist">
         <b-card no-body class="mb-1" v-for="(temp_discapacidad, index) in temp_info_discapacidades" :key="index">
           <b-card-header header-tag="header" class="p-1" role="tab">
-            <b-button block v-b-toggle="'accordion-discapacidad-' + index" variant="info">Informacion Almacenada del Trabajador
+            <b-button block v-b-toggle="'accordion-discapacidad-' + index" variant="info">
+              {{temp_discapacidad.tipo_discapacidad.descripcion}}
             </b-button>
           </b-card-header>
           <b-collapse :id="'accordion-discapacidad-' + index" visible accordion="my-accordion" role="tabpanel">

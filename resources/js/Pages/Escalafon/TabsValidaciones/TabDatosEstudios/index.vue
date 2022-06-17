@@ -33,7 +33,7 @@
         <div class="card-header" role="tablist">
           <b-card no-body class="mb-1" v-for="(temp_estudio, index) in temp_estudios" :key="index">
             <b-card-header header-tag="header" class="p-1" role="tab">
-              <b-button block v-b-toggle="'accordion-' + index" variant="info">Informacion Almacenada del Trabajador
+              <b-button block v-b-toggle="'accordion-' + index" variant="info">{{temp_estudio.grado.descripcion}}
               </b-button>
             </b-card-header>
             <b-collapse :id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
