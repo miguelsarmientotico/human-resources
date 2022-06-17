@@ -14,13 +14,13 @@
             <b-button variant="warning" v-b-modal.modal-observacion>
               Observacion <b-icon icon="plus-circle"></b-icon>
             </b-button>
-              <b-modal 
-                id="modal-observacion" 
-                size="xl" 
-                centered 
-                title="Observaciones"
-                @ok="cambiar_observacion"
-              >
+            <b-modal 
+              id="modal-observacion" 
+              size="xl" 
+              centered 
+              title="Observaciones"
+              @ok="cambiar_observacion"
+            >
               <p class="my-4">
                 <b-form-textarea
                   id="textarea"
@@ -41,105 +41,103 @@
     </div>
     <div class="card">    
       <div class="card-header" role="tablist">
-        <b-card no-body class="mb-1">
+        <b-card no-body class="mb-1" v-for="(temp_estudio, index) in temp_info_idiomas" :key="index">
           <b-card-header header-tag="header" class="p-1" role="tab">
-            <b-button block v-b-toggle.accordion-1 variant="info">Idioma 1</b-button>
+            <b-button block v-b-toggle="'accordion-idioma-' + index" variant="info">Informacion Almacenada del Trabajador
+            </b-button>
           </b-card-header>
-          <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
+          <b-collapse :id="'accordion-idioma-' + index" visible accordion="my-accordion" role="tabpanel">
             <b-card-body>
               <b-row>
                 <b-col>
-                  <b-row class="text-center">
-                    <b-col>
-                      <span class="p-2 text-white d-block bg-dark">Datos del Idioma</span>
-                    </b-col>
-                  </b-row>
                   <div class="card-header">
                     <b-row>
                       <b-col>
                         <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
-                          <b-form-input
-                            id="input-1"
-                            type="Idioma"
-                            placeholder="Idioma"
-                            required                    
-                          >
+                          <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
+                            :value="temp_estudio.idioma.descripcion" required>
                           </b-form-input>
-                        </b-form-group>                 
+                        </b-form-group>
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
-                          <b-form-input
-                            id="input-1"
-                            type="Nivel Conversacion"
-                            placeholder="Nivel Conversacion"
-                            required                    
-                          >
+                          <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
+                            :value="temp_estudio.nivel_conversacion" required>
                           </b-form-input>
                         </b-form-group>
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
-                          <b-form-input
-                            id="input-1"
-                            type="Nivel Escritura"
-                            placeholder="Nivel Escritura"
-                            required                    
-                          >
+                          <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
+                            :value="temp_estudio.nivel_escritura" required>
                           </b-form-input>
                         </b-form-group>
-                      </b-col>                                             
-                    </b-row>                                                                                                          
-                    <b-col>
-                      <b-button variant="warning">Editar</b-button>
-                    </b-col>
+                      </b-col>
+                    </b-row>
                   </div>
                 </b-col>
                 <b-col>
-                  <b-row class="text-center">
-                    <b-col>
-                      <span class="p-2 text-white d-block bg-dark">Visor de Informacion</span>
-                    </b-col>
-                  </b-row>
-                  <div class="card-header" role="tablist">
-                    <b-card no-body class="mb-1">
-                      <b-card-header header-tag="header" class="p-1" role="tab">
-                        <b-button block v-b-toggle.accordion-1 variant="info">Informacion Almacenada del Trabajador</b-button>
-                      </b-card-header>
-                      <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
-                        <b-card-body>
-                          <b-card-text>Informacion Antigua del Usuario</b-card-text>
-                        </b-card-body>
-                      </b-collapse>
-                    </b-card>
 
-                    <b-card no-body class="mb-1">
-                      <b-card-header header-tag="header" class="p-1" role="tab">
-                        <b-button block v-b-toggle.accordion-2 variant="info">Documento 1</b-button>
-                      </b-card-header>
-                      <b-collapse id="accordion-2" visible accordion="my-accordion" role="tabpanel">
-                        <b-card-body>
-                          <b-card-text>Informacion de PDF</b-card-text>
-                        </b-card-body>
-                      </b-collapse>
-                    </b-card>
+                  <b-card-text>
+
+                    <iframe v-bind:src="showDocumentEspecific(temp_estudio.documento_legajo)" width="100%"
+                      height="800px" title="website" style="border: 10px solid black;">
+                    </iframe>
+                    <!-- <b-row class="text-center"> <b-col>
+                        <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
+                      </b-col>
+                    </b-row> -->
+
+                  </b-card-text>
+                </b-col>
+              </b-row>
+            </b-card-body>
+          </b-collapse>
+        </b-card>
+      </div>
+    </div>
+    <div class="card">    
+      <div class="card-header" role="tablist">
+        <b-card no-body class="mb-1" v-for="(temp_estudio, index) in temp_info_discapacidades" :key="index">
+          <b-card-header header-tag="header" class="p-1" role="tab">
+            <b-button block v-b-toggle="'accordion-discapacidad-' + index" variant="info">Informacion Almacenada del Trabajador
+            </b-button>
+          </b-card-header>
+          <b-collapse :id="'accordion-discapacidad-' + index" visible accordion="my-accordion" role="tabpanel">
+            <b-card-body>
+              <b-row>
+                <b-col>
+                  <div class="card-header">
+                    <b-row>
+                      <b-col>
+                        <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
+                          <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
+                            :value="temp_estudio.tipo_discapacidad.descripcion" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
                   </div>
                 </b-col>
-              </b-row>                    
+                <b-col>
+
+                  <b-card-text>
+
+                    <iframe v-bind:src="showDocumentEspecific(temp_estudio.documento_legajo)" width="100%"
+                      height="800px" title="website" style="border: 10px solid black;">
+                    </iframe>
+                    <!-- <b-row class="text-center"> <b-col>
+                        <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
+                      </b-col>
+                    </b-row> -->
+
+                  </b-card-text>
+                </b-col>
+              </b-row>
             </b-card-body>
           </b-collapse>
         </b-card>
 
-        <b-card no-body class="mb-1">
-          <b-card-header header-tag="header" class="p-1" role="tab">
-            <b-button block v-b-toggle.accordion-2 variant="info">Idioma 2</b-button>
-          </b-card-header>
-          <b-collapse id="accordion-2" visible accordion="my-accordion" role="tabpanel">
-            <b-card-body>
-              <b-card-text>Informacion de PDF</b-card-text>
-            </b-card-body>
-          </b-collapse>
-        </b-card>
       </div>
     </div>
     <div class="card">
@@ -164,7 +162,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion","info_validaciones","validacion", "temp_info_idioma", "temp_info_discapacidades"],
+  props: ["info_validacion","info_validaciones","validacion", "temp_info_idiomas", "temp_info_discapacidades"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -234,6 +232,13 @@ export default {
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
     },   
+    showDocumentEspecific(documento_legajo) {
+      // console.log();
+      if(documento_legajo===null){
+        return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
+      }
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
+    },
   },
 };
 </script>
