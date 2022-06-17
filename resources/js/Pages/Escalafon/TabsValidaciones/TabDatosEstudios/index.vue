@@ -5,13 +5,7 @@
         <b-row>
           <b-col>
             <ol class="breadcrumb">
-              <li class="breadcrumb-item">
-                <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
-              </li>
-              <li class="breadcrumb-item">
-                <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
-              </li>
-              <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
+              <li class="breadcrumb-item active">{{ accion }} Estudios Realizados</li>
             </ol>
           </b-col>
         </b-row>
@@ -48,6 +42,72 @@
     </div>
     <div class="card">    
         <b-row>
+            <div class="card-header" role="tablist">
+             <b-card no-body class="mb-1" v-for="(temp_documento_identidad, index) in temp_estudios" :key="index">
+               <b-card-header header-tag="header" class="p-1" role="tab">
+                 <b-button block v-b-toggle="'accordion-' + index" variant="info">Informacion Almacenada del Trabajador</b-button>
+               </b-card-header>
+              <b-collapse :id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
+                <b-card-body>
+                  <b-card-text>
+                  
+                        <iframe v-bind:src="showDocumentEspecific(temp_documento_identidad.documento_legajo)" width="100%" height="800px"
+                        title="website" style="border: 10px solid black;">
+                        </iframe>
+                        <!-- <b-row class="text-center"> <b-col>
+                            <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
+                          </b-col>
+                        </b-row> -->
+                        <b-col>
+                          <b-row  
+                            v-for="(original, i) in documentoIdentidad"
+                            :key="i">
+                            <b-col>
+                            <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
+                              <b-form-select 
+                                v-model="original.tipo_documento_id" 
+                                :options="tipo_documentos"
+                                :disabled="true"
+                                class="mt-0 input"
+                                trim
+                                >
+                              </b-form-select>              
+                            </b-form-group>
+                            </b-col>
+                            <b-col>
+                              <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
+                                <b-form-input
+                                v-model="original.numero_documento"
+                                id="input-1"
+                                type="Numero Documento"
+                                placeholder="Numero Documento"
+                                :readonly="true"
+                                required                    
+                                >
+                                </b-form-input>
+                              </b-form-group>
+                            </b-col>
+                            <b-col>
+                              <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
+                                <b-form-input
+                                v-model="original.fecha_vencimiento"
+                                id="input-1"
+                                type="Fecha de Vencimiento"
+                                placeholder="Fecha de Vencimiento"
+                                :readonly="true"
+                                required                    
+                                >
+                                </b-form-input>
+                              </b-form-group>
+                            </b-col>                              
+                          </b-row>                                                                     
+                       </b-col>
+                     
+                  </b-card-text>
+                </b-card-body>
+              </b-collapse>
+             </b-card>
+            </div>
           <b-col>
             <b-row class="text-center">
               <b-col>
