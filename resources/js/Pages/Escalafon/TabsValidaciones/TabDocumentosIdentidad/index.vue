@@ -48,7 +48,7 @@
                 <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
               </b-col>
             </b-row>
-            <div class="card-header"  >
+            <div class="card-header">
               <b-row  
                 v-for="(input, i) in info_tempDocumentoIdentidad"
                 :key="i">
@@ -324,11 +324,15 @@ export default {
           console.log(error);
         });
     },
+    cambiar_observacion() {
+      console.log("observacionessss");
+      this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+    },
     completo() {
-      this.$inertia.put(route("escalafon.tab_datos_personales.cambiar_estado", [this.info_validacion.id]), true);
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);
     },
     incompleto() {
-      this.$inertia.put(route("escalafon.tab_datos_personales.cambiar_estado", [this.info_validacion.id]), false);
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     showDocument() {
       // console.log();

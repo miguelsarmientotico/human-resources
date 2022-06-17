@@ -518,7 +518,7 @@ export default {
     if(!this.ubicaciones.length){
       this.accion = "Crear";
     } else {
-      console.log("kakak "+this.ubicaciones);
+      // console.log("kakak "+this.ubicaciones);
       for (let u of this.ubicaciones) {
         console.log(u);
         switch (u.tipo) {

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\TempEstudio;
 use Illuminate\Http\Request;
 use App\Models\TempInfoEstudio;
 use Inertia\Inertia;
@@ -11,12 +12,12 @@ class TempInfoEstudioController extends Controller
 {
   public function index(Request $request)
   {
-    $temp_info_estudios = TempInfoEstudio::select('id', 'nombre')->get();
+    $temp_info_estudios = TempEstudio::select('id', 'nombre')->get();
     if(!$request->has('page')){
       return Inertia::render('Escalafon/TempInfoEstudios/Listar', compact('temp_info_estudios'));
     }
 
-    $query = TempInfoEstudio::where('nombre', 'like', '%' . $request->filter . '%')
+    $query = TempEstudio::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,16 +33,16 @@ class TempInfoEstudioController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TempInfoEstudio $temp_info_estudio){
+  public function show(TempEstudio $temp_info_estudio){
     //dd($dependencia);
-    $temp_info_estudios = TempInfoEstudio::select('id', 'nombre')->get();
+    $temp_info_estudios = TempEstudio::select('id', 'nombre')->get();
     return Inertia::render('Escalafon/TempInfoEstudios/NuevoMostrar', compact('temp_info_estudio','temp_info_estudios'));
   }
 
   public function create()
   {
     $temp_info_estudio = null;
-    $temp_info_estudios = TempInfoEstudio::select('id', 'nombre')->get();
+    $temp_info_estudios = TempEstudio::select('id', 'nombre')->get();
     return Inertia::render('Escalafon/TempInfoEstudios/NuevoMostrar', compact('temp_info_estudio', 'temp_info_estudios'));
   }
 
@@ -54,7 +55,7 @@ class TempInfoEstudioController extends Controller
       'short' => 'required',
     ]);
 
-    $temp_info_estudio = new TempInfoEstudio;
+    $temp_info_estudio = new TempEstudio;
     $temp_info_estudio->nombre = $request->nombre;
     $temp_info_estudio->parent_id = $request->parent_id;
     $temp_info_estudio->acronimo = $request->acronimo;
@@ -69,7 +70,7 @@ class TempInfoEstudioController extends Controller
     return redirect()->route('escalafon.temp_info_estudios.index')->with($result);
   }
 
-  public function update(Request $request, TempInfoEstudio $temp_info_estudio)
+  public function update(Request $request, TempEstudio $temp_info_estudio)
   {
     $input = $request->validate([
       'nombre' => 'required',
@@ -91,7 +92,7 @@ class TempInfoEstudioController extends Controller
     return redirect()->route('escalafon.temp_info_estudios.index')->with($result);
   }
 
-  public function destroy(TempInfoEstudio $temp_info_estudio){
+  public function destroy(TempEstudio $temp_info_estudio){
     if ($temp_info_estudio->delete()) {
       $result = ['successMessage' => 'Dependencia eliminada con éxito'];
     } else {
@@ -104,7 +105,7 @@ class TempInfoEstudioController extends Controller
   public function restore($id) 
   {                   
     try {
-      $temp_info_estudio = TempInfoEstudio::withTrashed()->findOrFail($id);
+      $temp_info_estudio = TempEstudio::withTrashed()->findOrFail($id);
       $temp_info_estudio->restore();
       $result = ['successMessage' => 'Dependencia restaurada con éxito'];
     }

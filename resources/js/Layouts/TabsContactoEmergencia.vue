@@ -337,8 +337,8 @@ export default {
     }
   },
   created() {
-    console.log("info_contacto", this.persona_id);
-    console.log("info_contacto", this.info_contacto);
+    // console.log("info_contacto", this.persona_id);
+    // console.log("info_contacto", this.info_contacto);
     if(!this.info_contacto || !this.info_contacto.id){
       this.accion = "Crear";
     } else {

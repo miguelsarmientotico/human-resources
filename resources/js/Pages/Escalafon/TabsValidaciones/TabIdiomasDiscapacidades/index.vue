@@ -30,7 +30,6 @@
               <p class="my-4">
                 <b-form-textarea
                   id="textarea"
-                  v-model="tempObservacion.observacion"
                   placeholder="Descripcion de la Obsernacion..."
                   rows="3"
                   max-rows="6"
@@ -184,6 +183,9 @@ export default {
     //console.log(responseUbigeos);
     return {
       accion: "",
+      tempObservacion: {
+        observacion: ""
+      },
       institucionForm: {
         parent_id: null,
       },

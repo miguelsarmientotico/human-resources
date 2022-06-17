@@ -13,7 +13,7 @@
           <b-col cols="auto" class="p-3 mr-auto">
             <b-button variant="warning" v-b-modal.modal-observacion>
               Observacion <b-icon icon="plus-circle"></b-icon>
-              </b-button>
+            </b-button>
               <b-modal 
                 id="modal-observacion" 
                 size="xl" 
@@ -24,7 +24,6 @@
               <p class="my-4">
                 <b-form-textarea
                   id="textarea"
-                  v-model="tempObservacion.observacion"
                   placeholder="Descripcion de la Obsernacion..."
                   rows="3"
                   max-rows="6"
@@ -33,7 +32,6 @@
             </b-modal>
           </b-col>
           <b-col cols="auto" class="p-3">
-
             <inertia-link :href="route('escalafon.validaciones.index')">
               <b-button variant="success">Salir</b-button>
             </inertia-link>

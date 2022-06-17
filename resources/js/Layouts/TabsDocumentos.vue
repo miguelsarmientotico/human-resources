@@ -516,7 +516,7 @@ export default {
         this.files.file_doc = null;
     },
     async buscarDocuTipo() {
-      console.log("documento Identidad " + this.documentoForm.tipo_documento_id);
+      // console.log("documento Identidad " + this.documentoForm.tipo_documento_id);
       if(this.documentoForm.tipo_documento_id!=null){
       await axios
         .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)

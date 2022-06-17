@@ -79,9 +79,9 @@ export default {
   },
   computed: {
     actualizarLabelTab() {
-        console.log("Roo");
+        // console.log("Roo");
         if(this.flag_update_label_familiar){
-          console.log("entre de nuevo x4");
+          // console.log("entre de nuevo x4");
           try{
             axios
                 .get(route("trabajador.actualizar_familiares_general"))

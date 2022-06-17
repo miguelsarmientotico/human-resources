@@ -105,7 +105,7 @@ class TipoValidacioneController extends Controller
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el TipoValidacione'];
-      \Log::warning('TipoValidacione@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+            
     }        
 
     return redirect()->back()->with($result);
