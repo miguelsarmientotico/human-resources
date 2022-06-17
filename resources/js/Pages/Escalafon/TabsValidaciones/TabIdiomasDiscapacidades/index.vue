@@ -41,7 +41,7 @@
     </div>
     <div class="card">    
       <div class="card-header" role="tablist">
-        <b-card no-body class="mb-1" v-for="(temp_estudio, index) in temp_info_idiomas" :key="index">
+        <b-card no-body class="mb-1" v-for="(temp_idioma, index) in temp_info_idiomas" :key="index">
           <b-card-header header-tag="header" class="p-1" role="tab">
             <b-button block v-b-toggle="'accordion-idioma-' + index" variant="info">Informacion Almacenada del Trabajador
             </b-button>
@@ -55,21 +55,21 @@
                       <b-col>
                         <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
                           <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
-                            :value="temp_estudio.idioma.descripcion" required>
+                            :value="temp_idioma.idioma.descripcion" required>
                           </b-form-input>
                         </b-form-group>
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
                           <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
-                            :value="temp_estudio.nivel_conversacion" required>
+                            :value="temp_idioma.nivel_conversacion" required>
                           </b-form-input>
                         </b-form-group>
                       </b-col>
                       <b-col>
                         <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
                           <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
-                            :value="temp_estudio.nivel_escritura" required>
+                            :value="temp_idioma.nivel_escritura" required>
                           </b-form-input>
                         </b-form-group>
                       </b-col>
@@ -80,7 +80,7 @@
 
                   <b-card-text>
 
-                    <iframe v-bind:src="showDocumentEspecific(temp_estudio.documento_legajo)" width="100%"
+                    <iframe v-bind:src="showDocumentEspecific(temp_idioma.documento_legajo)" width="100%"
                       height="800px" title="website" style="border: 10px solid black;">
                     </iframe>
                     <!-- <b-row class="text-center"> <b-col>
@@ -98,7 +98,7 @@
     </div>
     <div class="card">    
       <div class="card-header" role="tablist">
-        <b-card no-body class="mb-1" v-for="(temp_estudio, index) in temp_info_discapacidades" :key="index">
+        <b-card no-body class="mb-1" v-for="(temp_discapacidad, index) in temp_info_discapacidades" :key="index">
           <b-card-header header-tag="header" class="p-1" role="tab">
             <b-button block v-b-toggle="'accordion-discapacidad-' + index" variant="info">Informacion Almacenada del Trabajador
             </b-button>
@@ -112,7 +112,7 @@
                       <b-col>
                         <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
                           <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
-                            :value="temp_estudio.tipo_discapacidad.descripcion" required>
+                            :value="temp_discapacidad.tipo_discapacidad.descripcion" required>
                           </b-form-input>
                         </b-form-group>
                       </b-col>
@@ -123,7 +123,7 @@
 
                   <b-card-text>
 
-                    <iframe v-bind:src="showDocumentEspecific(temp_estudio.documento_legajo)" width="100%"
+                    <iframe v-bind:src="showDocumentEspecific(temp_discapacidad.documento_legajo)" width="100%"
                       height="800px" title="website" style="border: 10px solid black;">
                     </iframe>
                     <!-- <b-row class="text-center"> <b-col>
@@ -190,6 +190,8 @@ export default {
     };
   },
   created() {
+    console.log("idiomas",this.temp_info_idiomas);
+    console.log("discapacidades",this.temp_info_discapacidades);
     if (!this.dependencia || !this.dependencia.id) {
       this.accion = "Crear";
     } else {

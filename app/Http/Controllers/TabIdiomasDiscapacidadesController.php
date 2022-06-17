@@ -32,12 +32,13 @@ class TabIdiomasDiscapacidadesController extends Controller
 
     $temp_info_idiomas = TempInfoIdioma::select('*')
       ->where('info_validacion_id', $info_validacion->id)
-      ->with('documento_legajo.archivo')
+      ->with('documento_legajo.archivo', 'idioma')
       ->orderBy('id','ASC')
       ->get();
 
     $temp_info_discapacidades = TempInfoDiscapacidad::select('*')
       ->where('info_validacion_id', $info_validacion->id)
+      ->with('documento_legajo.archivo', 'tipo_discapacidad')
       ->orderBy('id','ASC')
       ->get();
 
