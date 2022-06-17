@@ -2,7 +2,13 @@
   <div>
     <!-- el container 123 -->
     <b-alert show variant="secondary">
-      <b-card
+      <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+        <b-spinner
+          variant="danger"
+          size="lg"
+        ></b-spinner>
+      </div>
+      <b-card v-if="this.is_loading == true "
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           border-variant="secondary"
           header="Información del Contacto de Emergencia"
@@ -334,6 +340,7 @@ export default {
       ],
       state_registro: false,
       familia_id: null,
+      is_loading: false,
     }
   },
   created() {
@@ -381,6 +388,7 @@ export default {
     }
     this.loadPaises();
     this.loadDepartamentos();
+    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_nombre() {

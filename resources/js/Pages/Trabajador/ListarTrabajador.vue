@@ -11,28 +11,28 @@
           <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
         </ol>
       </div>
-      <div class="card-body" v-if="this.loading_overlay == false">
+      <div class="card-body">
         <div>
           <b-card no-body>
-            <div>
+            <!-- <div> -->
               <!-- <div class="text-center mb-3 d-flex justify-content-center">
-                <b-spinner
-                  v-for="variant in variants"
-                  :variant="variant"
-                  :key="variant"
-                ></b-spinner>
-              </div> -->
-
-             <div class="text-center d-flex justify-content-center">
-                <span>La página esta cargando... </span>
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
                   :key="variant"
                   type="grow"
                 ></b-spinner>
+              </div> -->
+
+             <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+                <b-spinner
+                  v-for="variant in variants"
+                  :variant="variant"
+                  :key="variant"
+                  size="lg"
+                ></b-spinner>
               </div>
-            </div>
+            </div> -->
             <b-tabs pills card vertical>
               <b-tab
                 :active="step == 1"
@@ -334,11 +334,11 @@ export default {
         // "primary",
         // "secondary",
         // "danger",
-        // "warning",
+        "warning",
         // "success",
         // "info",
         // "light",
-        "dark",
+        // "dark",
       ],
       accion: "",
       persona_id: this.personal == null ? null : this.personal.id,
@@ -363,7 +363,7 @@ export default {
       familia_key: 0,
       vacuna_key: 0,
 
-      loading_overlay: true,
+      is_loading: false,
     };
   },
   created() {
@@ -389,6 +389,7 @@ export default {
     for (let i of this.info_familiares) {
       if (i.tipo_familiar_id == 9) this.info_contacto = i;
     }
+    setTimeout(() => this.is_loading = true, 500);
   },
   beforeUpdate() {
     if (this.sgte && this.persona_id != null) {

@@ -2,7 +2,13 @@
     <div>
       <!-- 123 -->
       <b-container>
-        <b-card
+        <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+          <b-spinner
+            variant="danger"
+            size="lg"
+          ></b-spinner>
+        </div>
+        <b-card v-if="this.is_loading == true "
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           border-variant="secondary"
           :header="`Curriculum Vitae del Trabajador`"
@@ -102,7 +108,8 @@ export default {
         },
         infoDocAneCV:{
           persona_id: this.persona_id,
-        }
+        },
+        is_loading: false,
       }
     },
     created(){
@@ -114,7 +121,7 @@ export default {
       this.accion = "Mostrar";
       this.has_file = this.info_cv ? true : false;
       }
-
+      setTimeout(() => this.is_loading = true, 750);
     },
     computed: {
     },
