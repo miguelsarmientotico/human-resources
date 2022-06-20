@@ -394,6 +394,9 @@ export default {
       //this.$refs.temp_info_numeros[index].querySelector('input').focus()
     },
   },
+  watch: {
+
+  }.
   methods: {
     getAccionTempNumeroBoolean(index, value){
       return this.AccionNumeros[index] === value;
