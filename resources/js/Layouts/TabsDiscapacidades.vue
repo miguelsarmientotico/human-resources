@@ -178,7 +178,7 @@ export default {
   methods: {
     validar(){
       this.state_registro = true;   
-      if(this.validar_discapacidadT == false  || this.validar_declaracion_jurada == false)
+      if(this.validar_discapacidadT == false  || this.validar_declaracion_jurada == null)
         return;
       
       if(this.accion == "Crear")
