@@ -1,7 +1,13 @@
 <template>
   <div>
     <br />
-    <b-card
+    <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+      <b-spinner
+        variant="danger"
+        size="lg"
+      ></b-spinner>
+    </div>
+    <b-card v-if="this.is_loading == true "
       style="
         font-size: 16px;
         font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
@@ -301,10 +307,11 @@ export default {
       flag_fecha_vacuna: null,
       flag_fabricante_lote: null,
       flag_lugar_direccion: null,
+      is_loading: false,
     };
   },
   created() {
-    console.log("info_vacunas", this.info_vacunas);
+    // console.log("info_vacunas", this.info_vacunas);
     this.buscarTipoVacuna();
     if (!this.info_vacunas || this.info_vacunas.length == 0) {
       this.accion = "Crear";
@@ -338,6 +345,7 @@ export default {
       this.accion = "Mostrar";
       // console.log(this.info_vacunas[0]);
       this.has_file = this.info_vacunas[0].documento_legajo_id ? true : false;
+      setTimeout(() => this.is_loading = true, 750);
     }
     //    this.actualizar();
   },

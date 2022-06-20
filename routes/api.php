@@ -132,3 +132,6 @@ Route::name('foto.')->prefix('foto')->group(function () {
 Route::name('documentos_general.')->prefix('documentos_general')->group(function () {
     Route::get('/show/{path}', [DocumentosController::class, 'verDocumento'])->name('show');
 });
+Route::name('pn.')->prefix('pn')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Pn'])->name('show');
+});

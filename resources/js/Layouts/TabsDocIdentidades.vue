@@ -120,7 +120,7 @@ export default {
       this.tabs.push(this.tabCounter++);
     },
     changeTabIndex: function (value) {
-      console.log("aaa");
+      // console.log("aaa");
       this.$emit("child-tabIndex", value);
     },
   }

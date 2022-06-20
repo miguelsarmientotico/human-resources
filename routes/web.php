@@ -174,6 +174,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/registrar-cv', [TrabajadorController::class, 'registrarCv'])->name('registrar_cv');
     // AGREGANDO FOTO
     Route::post('/registrar-foto', [TrabajadorController::class, 'registrarFoto'])->name('registrar_foto');
+    // AGREGANDO PARTIDA NACIMIENTO
+    Route::post('/registrar-pn', [TrabajadorController::class, 'registrarPn'])->name('registrar_pn');
     // ACTUALIZANDO ESTUDIO CON ARCHIVOS
     Route::post('/actualizar-estudio/{registro_estudio}', [TrabajadorController::class, 'actualizarEstudio'])->name('actualizar_estudio');
     // ACTUALIZANDO IDIOMAS
@@ -205,6 +207,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-cv', [TrabajadorController::class, 'actualizarCv'])->name('actualizar_cv');
     // ACTUALIZANDO FOTO
     Route::post('/actualizar-foto', [TrabajadorController::class, 'actualizarFoto'])->name('actualizar_foto');
+    // ACTUALIZANDO PARTIDA NACIMIENTO
+    Route::post('/actualizar-pn', [TrabajadorController::class, 'actualizarPn'])->name('actualizar_pn');
   });
 });
 
