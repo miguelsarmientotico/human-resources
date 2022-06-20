@@ -525,17 +525,7 @@ export default {
     },
     async buscarDocuTipo() {
       // console.log("documento Identidad " + this.documentoForm.tipo_documento_id);
-      if(this.documentoForm.tipo_documento_id!=null){
-      await axios
-        .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
-        .then(response => {
-          this.tipo_documentos_filtro = response.data;
-          // console.log("este es " + this.tipo_documentos_filtro);
-        })
-        .catch(error => {
-          console.log(error);
-        });
-      }
+    
        
      
     if(this.rol != 5){
@@ -548,6 +538,17 @@ export default {
           console.log(error);
         });
     }else{
+      if(this.documentoForm.tipo_documento_id!=null){
+      await axios
+        .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
+        .then(response => {
+          this.tipo_documentos_filtro = response.data;
+          // console.log("este es " + this.tipo_documentos_filtro);
+        })
+        .catch(error => {
+          console.log(error);
+        });
+      }
       await axios
         .post(`api/docu_tipos/tipo-documentos_temp/${this.persona_id}`)
         .then(response2 => {

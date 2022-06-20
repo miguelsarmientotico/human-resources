@@ -66,6 +66,14 @@ Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
     Route::get('/tipo-idiomas', [IdiomaController::class, 'buscarIdioTipo']);
 });
 
+Route::name('idio_tipos')->prefix('idio_tipos')->group(function () {
+    Route::post('/tipo-idiomas_general_busqueda/{idioma}', [IdiomaController::class, 'buscarGeneralIdioTipo']);
+});
+
+Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
+    Route::post('/tipo-idioma_temp/{persona}', [IdiomaController::class, 'buscarIdiomaTipoTemp']);
+});
+
 Route::name('disc_tipos.')->prefix('disc_tipos')->group(function () {
     Route::get('/tipo-discapacidades', [TipoDiscapacidadController::class, 'buscarDiscTipo']);
 });
