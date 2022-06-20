@@ -86,8 +86,16 @@
                     </div>
                   </div>
                 </div>
-                <b-alert show variant="danger" class="text-left border rounded y m-3 p-3" style="font-size: 14px; font-family: 'Poppins',
-                   'Arial', 'Helvetica Neue', sans-serif;">*Mensaje para confirmar validacion del documento</b-alert>
+                <b-form-group
+                    :state="validar_declaracion_jurada"
+                    invalid-feedback="Debe Aceptar los Términos y Condiciones"               
+                >
+                  <b-alert show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
+                    <b-form-checkbox  v-model="discapacidadForm.desclaracion_jurada" size="sm" style="font-size: 14px; font-family: 'Poppins',
+                    'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
+                    "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
+                  </b-alert>
+                </b-form-group>
             </b-card-body>
           </b-row>
           <b-row>
@@ -132,6 +140,7 @@ export default {
         tipo_discapacidad_id: null,
         tipo_documento_legajo_id: 3,
         persona_id: this.persona_id,
+        desclaracion_jurada:null,
       },
       files: {
         status_doc: null,
@@ -162,11 +171,14 @@ export default {
     validar_discapacidadT() {
       return (this.state_registro && this.discapacidadForm.tipo_discapacidad_id == null) ?  false : true;
     },
+    validar_declaracion_jurada(){
+      return (this.state_registro && this.discapacidadForm.desclaracion_jurada == null) ?  false : true;
+    },
   },
   methods: {
     validar(){
       this.state_registro = true;   
-      if(this.validar_discapacidadT == false)
+      if(this.validar_discapacidadT == false  || this.validar_declaracion_jurada == false)
         return;
       
       if(this.accion == "Crear")
