@@ -1,7 +1,13 @@
 <template>
   <div>
     <b-container>
-      <b-card
+      <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+        <b-spinner
+          variant="danger"
+          size="lg"
+        ></b-spinner>
+      </div>
+      <b-card v-if="this.is_loading == true "
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
         :header="`Datos del Documento de Identidad ${tipo}`"
@@ -301,6 +307,7 @@ export default {
       tipo: null,
       has_file: false,
       state_registro: false,
+      is_loading: false,
     };
   },
 
@@ -326,6 +333,7 @@ export default {
     }
     this.tipo = this.principal ? "Principal" : "Adicional";
     this.buscarDocuTipo();
+    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_tipoD() {
@@ -516,18 +524,8 @@ export default {
         this.files.file_doc = null;
     },
     async buscarDocuTipo() {
-      console.log("documento Identidad " + this.documentoForm.tipo_documento_id);
-      if(this.documentoForm.tipo_documento_id!=null){
-      await axios
-        .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
-        .then(response => {
-          this.tipo_documentos_filtro = response.data;
-          // console.log("este es " + this.tipo_documentos_filtro);
-        })
-        .catch(error => {
-          console.log(error);
-        });
-      }
+      // console.log("documento Identidad " + this.documentoForm.tipo_documento_id);
+    
        
      
     if(this.rol != 5){
@@ -540,6 +538,17 @@ export default {
           console.log(error);
         });
     }else{
+      if(this.documentoForm.tipo_documento_id!=null){
+      await axios
+        .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
+        .then(response => {
+          this.tipo_documentos_filtro = response.data;
+          // console.log("este es " + this.tipo_documentos_filtro);
+        })
+        .catch(error => {
+          console.log(error);
+        });
+      }
       await axios
         .post(`api/docu_tipos/tipo-documentos_temp/${this.persona_id}`)
         .then(response2 => {

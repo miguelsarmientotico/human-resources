@@ -1,7 +1,13 @@
 <template>
   <div>
     <b-alert show variant="secondary">
-    <b-card
+    <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+      <b-spinner
+        variant="danger"
+        size="lg"
+      ></b-spinner>
+    </div>
+    <b-card v-if="this.is_loading == true "
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
         header="Información del Familiar"
@@ -601,10 +607,11 @@ export default {
           { value: true, text: 'ACTIVO' },
           { value: false, text: 'INACTIVO' },
       ],
+      is_loading: false,
     };
   },
   created() {
-    console.log("grupo_sanguineo:", this.info_familiar);
+    // console.log("grupo_sanguineo:", this.info_familiar);
     if(!this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
       this.flag_buscar_dni = true;
@@ -660,6 +667,7 @@ export default {
     this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
     this.loadPaises();
     this.loadDepartamentos();
+    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_nombre() {
@@ -853,7 +861,7 @@ export default {
               this.status_encontrado = false;
             } else {
               this.status_encontrado = true;
-              console.log("ENCONTRADO:", response.data);
+              // console.log("ENCONTRADO:", response.data);
               this.$nextTick(() => {
                 this.familiarForm.nombres = response.data.data.nombres;              
                 this.familiarForm.apellido_paterno = response.data.data.apellido_paterno;
@@ -983,7 +991,7 @@ export default {
           this.accion = "Mostrar";
           this.flag_update_label_familiar = true;
           this.$emit('flag_update_label_familiar',this.flag_update_label_familiar);
-          console.log("actualice " +this.flag_update_label_familiar);
+          // console.log("actualice " +this.flag_update_label_familiar);
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {

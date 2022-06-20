@@ -1,7 +1,13 @@
 <template>
   <div>
   <b-container>
-    <b-card
+    <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+      <b-spinner
+        variant="danger"
+        size="lg"
+      ></b-spinner>
+    </div>
+    <b-card v-if="this.is_loading == true "
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
         header="Datos Personales del Trabajador"
@@ -481,11 +487,12 @@ export default {
       ],
       state_registro: false,
       idx: 0,
+      is_loading: false,
     };
   },
   created() {
-    console.log("info_numeros", this.info_numeros);
-    console.log("mi rol2" , this.rol);
+    // console.log("info_numeros", this.info_numeros);
+    // console.log("mi rol2" , this.rol);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
       this.flag_buscar_dni = true;
@@ -552,6 +559,7 @@ export default {
       this.accion = "Mostrar";
     }
     this.loadPaises();
+    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_nombre() {
@@ -708,7 +716,7 @@ export default {
               this.status_encontrado = false;
             } else {
               this.status_encontrado = true;
-              console.log("ENCONTRADO:", response.data);
+              // console.log("ENCONTRADO:", response.data);
               this.$nextTick(() => {
                 this.legajoForm.nombres = response.data.data.nombres;              
                 this.legajoForm.apellido_paterno = response.data.data.apellido_paterno;

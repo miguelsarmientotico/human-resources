@@ -1,7 +1,13 @@
 <template>
   <div>
     <b-container >
-      <b-card
+      <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+        <b-spinner
+          variant="danger"
+          size="lg"
+        ></b-spinner>
+      </div>
+      <b-card v-if="this.is_loading == true "
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
         header="Lugar de nacimiento"
@@ -511,6 +517,7 @@ export default {
       optionDistritoDA: [],
       optionDistritoDNI: [],
       state_registro: false,
+      is_loading: false,
     };
   },
   created() {
@@ -518,7 +525,7 @@ export default {
     if(!this.ubicaciones.length){
       this.accion = "Crear";
     } else {
-      console.log("kakak "+this.ubicaciones);
+      // console.log("kakak "+this.ubicaciones);
       for (let u of this.ubicaciones) {
         console.log(u);
         switch (u.tipo) {
@@ -565,6 +572,7 @@ export default {
     }
     this.loadPaises();
     this.loadDepartamentos();
+    setTimeout(() => this.is_loading = true, 750);
   },
   watch: {
     "form.departamentoN" (val) {

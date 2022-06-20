@@ -3,16 +3,38 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\TempPersona;
+use App\Models\TempInfoIdioma;
 use App\Models\Idioma;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
 class IdiomaController extends Controller
 {
+
+  
   public function buscarIdioTipo()
   {
       $tipo_idio = Idioma::select('id as value', 'descripcion as text')->get(); 
       return $tipo_idio;
+  }
+  public function buscarGeneralIdioTipo(Idioma $idioma)
+  {
+    \Log::info("esto es nuevo ".$idioma);
+     $tipo_idio = Idioma::select('id as value', 'descripcion as text')
+    ->where('id',$idioma->id)
+    ->first();
+   
+      return $tipo_idio;
+  }
+
+  public function buscarIdiomaTipoTemp(TempPersona $persona)
+  {
+      $temp_tipo_idioma= TempInfoIdioma::select('idioma_id as value')
+      ->where('temp_persona_id',$persona->id)->get();
+      $tipo_idioma = Idioma::select('id as value', 'descripcion as text')
+      ->whereNotIn('id', $temp_tipo_idioma)->get();
+      return $tipo_idioma;
   }
     //
   public function index(Request $request)

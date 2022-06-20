@@ -14,6 +14,25 @@
       <div class="card-body">
         <div>
           <b-card no-body>
+            <!-- <div> -->
+              <!-- <div class="text-center mb-3 d-flex justify-content-center">
+                <b-spinner
+                  v-for="variant in variants"
+                  :variant="variant"
+                  :key="variant"
+                  type="grow"
+                ></b-spinner>
+              </div> -->
+
+             <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+                <b-spinner
+                  v-for="variant in variants"
+                  :variant="variant"
+                  :key="variant"
+                  size="lg"
+                ></b-spinner>
+              </div>
+            </div> -->
             <b-tabs pills card vertical>
               <b-tab
                 :active="step == 1"
@@ -311,6 +330,16 @@ export default {
   },
   data() {
     return {
+      variants: [
+        // "primary",
+        // "secondary",
+        // "danger",
+        "warning",
+        // "success",
+        // "info",
+        // "light",
+        // "dark",
+      ],
       accion: "",
       persona_id: this.personal == null ? null : this.personal.id,
       sgte: false,
@@ -333,11 +362,13 @@ export default {
       estudio_key: 0,
       familia_key: 0,
       vacuna_key: 0,
+
+      is_loading: false,
     };
   },
   created() {
-    console.log("info_numeros", this.info_numeros);
-    console.log("mi rol", this.rol);
+    // console.log("info_numeros", this.info_numeros);
+    // console.log("mi rol", this.rol);
     // console.log("La persona es " + this.personal.nombres);
 
     if (this.info_documentos.length) {
@@ -358,6 +389,7 @@ export default {
     for (let i of this.info_familiares) {
       if (i.tipo_familiar_id == 9) this.info_contacto = i;
     }
+    setTimeout(() => this.is_loading = true, 500);
   },
   beforeUpdate() {
     if (this.sgte && this.persona_id != null) {

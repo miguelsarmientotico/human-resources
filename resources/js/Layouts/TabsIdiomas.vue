@@ -1,7 +1,13 @@
 <template>
   <div>
     <b-container>
-      <b-card
+      <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+        <b-spinner
+          variant="danger"
+          size="lg"
+        ></b-spinner>
+      </div>
+      <b-card v-if="this.is_loading == true "
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
         :header="`Datos de la ${tipo}`"
@@ -160,6 +166,7 @@ export default {
       idioma_id: null,
       accion: "",
       tipo_idiomas: [],
+      tipo_idiomas_filtro: [],
       flag_update_label_idioma:false,
       idiomaForm:{
           idioma_id: null,
@@ -181,10 +188,11 @@ export default {
       tipo: null,
       state_registro: false,
       has_file: false,
+      is_loading: false,
     };
   },
   created() {
-    console.log("this.info_idioma", this.info_idioma);
+    // console.log("this.info_idioma", this.info_idioma);
     if(!this.info_idioma || !this.info_idioma.id){
       this.accion = "Crear";
     } else {
@@ -201,6 +209,7 @@ export default {
     }
     this.tipo = this.principal ? "Lengua Materna" : "Adicional";
     this.buscarIdioTipo();
+    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_idiomaT() {
@@ -341,14 +350,43 @@ export default {
     },
     async buscarIdioTipo() {
       let me = this;
-      await axios
-        .get(`api/idio_tipos/tipo-idiomas`)
-        .then(function (response) {
-          me.tipo_idiomas = response.data;
+    
+
+      if(this.rol != 5){
+        await axios
+          .get(`api/idio_tipos/tipo-idiomas`)
+          .then(function (response) {
+            me.tipo_idiomas = response.data;
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+      }else{
+        if(this.idiomaForm.idioma_id!=null){
+          // console.log("esto es " +this.idiomaForm.idioma_id);
+          await axios
+          .post(`api/idio_tipos/tipo-idiomas_general_busqueda/${this.idiomaForm.idioma_id}`)
+          .then(response => {
+            this.tipo_idiomas_filtro = response.data;
+            // console.log("este es " + this.tipo_documentos_filtro);
+          })
+          .catch(error => {
+            console.log(error);
+          });
+        }
+        await axios
+        .post(`api/idio_tipos/tipo-idioma_temp/${this.persona_id}`)
+        .then(response2 => {
+            this.tipo_idiomas = response2.data;
+            console.log("aaaaaaaaaaaaa");
+           if(this.info_idioma || this.info_idioma.id){
+            this.tipo_idiomas.push(this.tipo_idiomas_filtro);
+           }
         })
-        .catch(function (error) {
+         .catch(error => {
           console.log(error);
         });
+      }
     },
     showDocument() {
       let id_idioma =  this.idioma_id == null ? this.info_idioma.id : this.idioma_id;

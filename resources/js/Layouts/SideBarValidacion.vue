@@ -17,22 +17,28 @@
     <div data-simplebar class="sidebar-menu-scroll">
       <div id="sidebar-menu">
         <ul class="metismenu list-unstyled" id="side-menu">
-          <li v-for="(tab) in menu" :key="tab.name">
+          <li v-for="tab in menu" :key="tab.name">
             <inertia-link
               :href="tab.path"
               :class="{ 'mm-active': path == tab.name }"
               v-if="!tab.children"
             >
-              <span style="color:white;">{{ tab.name | capitalize }}</span>
+              <span style="color: white">{{ tab.name | capitalize }}</span>
               <b-icon :icon="tab.icon" :variant="tab.variant"></b-icon>
             </inertia-link>
           </li>
         </ul>
         <div class="ml-4 metismenu list-unstyled" id="side-menu">
-          <inertia-link :href="route('escalafon.validaciones.index')" :disabled="!estadoFinalizar">
+          <inertia-link
+            :href="route('escalafon.validaciones.index')"
+            :disabled="!estadoFinalizar"
+          >
             <b-button variant="danger" :disabled="!estadoFinalizar">Faltante</b-button>
           </inertia-link>
-          <inertia-link :href="route('escalafon.tabs_validaciones.finalizar',validacion)"  :disabled="!estadoFinalizar">
+          <inertia-link
+            :href="route('escalafon.tabs_validaciones.finalizar', validacion)"
+            :disabled="!estadoFinalizar"
+          >
             <b-button variant="success" :disabled="!estadoFinalizar">Finalizar</b-button>
           </inertia-link>
         </div>
@@ -41,7 +47,7 @@
   </div>
 </template>
 <script>
-const variablestatica ="hola";
+const variablestatica = "hola";
 export default {
   props: ["info_validaciones"],
   data() {
@@ -49,37 +55,35 @@ export default {
       app_url: this.$root.app_url,
       show_menus: [false, false, false, false, false],
       show_sidebar: true,
-      variablestatica:variablestatica,
+      variablestatica: variablestatica,
       validaciones: this.info_validaciones,
-      validacion: this.info_validaciones[0]
+      validacion: this.info_validaciones[0],
     };
   },
   computed: {
     path() {
-      console.log("Anterior" ,this.variablestatica);
+      // console.log("Anterior" ,this.variablestatica);
       return window.location.pathname.split("/")[4];
     },
     menu() {
-
       let menu = [];
-      console.log("info validaciones",this.info_validaciones)
-      this.info_validaciones.map((element)=>{
+      console.log("info validaciones", this.info_validaciones);
+      this.info_validaciones.map((element) => {
         menu.push({
           name: element.tipo_validacion.nombre,
-          icon: element.estado_id===1?"check-circle-fill":"exclamation-circle-fill",
-          variant: element.estado_id===1?"success":"danger",
+          icon: element.estado_id === 1 ? "check-circle-fill" : "exclamation-circle-fill",
+          variant: element.estado_id === 1 ? "success" : "danger",
           children: null,
-          path: route(element.tipo_validacion.url,element.id),
-          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
+          path: route(element.tipo_validacion.url, element.id),
+          show: this.$permissions.can([{ name: "Listar Configuracion" }]),
         });
       });
-      console.log("menu",menu);
+      console.log("menu", menu);
       return menu;
     },
   },
   created() {
-
-    console.log("sidebarValidacion",this.info_validaciones);
+    console.log("sidebarValidacion", this.info_validaciones);
     //this.info_validaciones.map((element)=>{
     //this.menu.push({
     //name: element.nombre,
@@ -110,8 +114,10 @@ export default {
     this.show_menus[2] = mantenimiento_tabs.includes(this.path);
   },
   methods: {
-    estadoFinalizar(){
-      return this.info_validaciones.reduce((a, b)=>{return a.estado_id===1 && b.estado_id===1;});
+    estadoFinalizar() {
+      return this.info_validaciones.reduce((a, b) => {
+        return a.estado_id === 1 && b.estado_id === 1;
+      });
     },
     /*showMenuEspecific(elements){
       elements.map((valor)=>{
@@ -152,14 +158,13 @@ export default {
 <style>
 .vertical-menu {
   overflow-y: auto;
-  background-color:#64001D;
+  background-color: #64001d;
 }
 .vertical-collpsed .vertical-menu {
   overflow-y: unset !important;
-  background-color:#64001D;
+  background-color: #64001d;
 }
-.navbar-brand-box{
-  background-color:#64001D;
+.navbar-brand-box {
+  background-color: #64001d;
 }
-
 </style>
