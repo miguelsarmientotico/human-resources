@@ -188,9 +188,10 @@
               </b-col>
             </b-row>
             <b-row class="justify-content-center">
-              <b-button v-if="accionTempNumeros[index] == 'Mostrar'" @click="getAccionTempNumero(index, 'Editar')" variant="warning"> Editar Datos
+              <b-button v-if="getAccionTempNumeroBoolean(index, 'Mostrar')" v-on:click="getAccionTempNumero(index, 'Editar')" variant="warning"> 
+                Editar Numeros
               </b-button>
-              <b-button v-else-if="getAccionTempNumeroBoolean(index, 'Editar')" @click="actualizarTempPersona" variant="success">
+              <b-button v-if="getAccionTempNumeroBoolean(index, 'Editar')"  variant="success">
                 Actualizar
               </b-button>
             </b-row>
@@ -363,16 +364,39 @@ export default {
     }
     console.log("temp info numeors", this.accionTempNumeros);
   },
+  computed: {
+
+    TempAccionNumeros (){
+      let numeros = [];
+      this.temp_info_numeros.map(()=>{
+        numeros.push("");
+      });
+    },
+    AccionNumeros: {
+      get(){
+        return this.accionTempNumeros;
+      },
+      set(value){
+        this.accionTempNumeros = value;
+      }
+    },
+    getAccionTempNumero(){
+      return (index, value) => {
+        try{
+          this.accionTempNumeros[index] = value;
+          console.log(this.accionTempNumeros);
+          this.AccionNumeros = this.accionTempNumeros;
+        }
+        catch(e){
+          console.log("error",e);
+        }
+      }
+      //this.$refs.temp_info_numeros[index].querySelector('input').focus()
+    },
+  },
   methods: {
     getAccionTempNumeroBoolean(index, value){
-      console.log("indexxxx",index);
-      console.log(this.accionTempNumeros[index]===value);
-      return this.accionTempNumeros[index]===value;
-    },
-    getAccionTempNumero(index, value){
-      console.log("accion esssss ",index);
-      this.accionTempNumeros[index]=value;
-      //this.$refs.temp_info_numeros[index].querySelector('input').focus()
+      return this.AccionNumeros[index] === value;
     },
     formatter (value) {
       if(parseInt(value)){
