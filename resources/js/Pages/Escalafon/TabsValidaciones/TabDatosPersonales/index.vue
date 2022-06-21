@@ -145,6 +145,7 @@
               <span class="p-2 text-white d-block bg-dark">Numeros de Telefono</span>
             </b-col>
           </b-row>
+          
           <div v-for="(input, index) in tempInfoNumeros" ref="tempInfoNumeros" :key="index" class="p-4">
             <hr>
             <b-row>
@@ -188,10 +189,10 @@
               </b-col>
             </b-row>
             <b-row class="justify-content-center">
-              <b-button v-if="getAccionTempNumeroBoolean(index, 'Mostrar')" v-on:click="getAccionTempNumero(index, 'Editar')" variant="warning"> 
+              <b-button v-if="accionTempNumeros[index]=='Mostrar'" v-on:click="accionTempNumeros[index]='Editar'" variant="warning"> 
                 Editar Numeros
               </b-button>
-              <b-button v-if="getAccionTempNumeroBoolean(index, 'Editar')"  variant="success">
+              <b-button v-if="accionTempNumeros[index]=='Editar'"  variant="success">
                 Actualizar
               </b-button>
             </b-row>
@@ -394,9 +395,6 @@ export default {
       //this.$refs.temp_info_numeros[index].querySelector('input').focus()
     },
   },
-  watch: {
-
-  }.
   methods: {
     getAccionTempNumeroBoolean(index, value){
       return this.AccionNumeros[index] === value;
