@@ -261,6 +261,17 @@
                 </b-col>
               </b-row>
             </div>
+        <b-form-group
+          :state="validar_declaracion_jurada"
+          invalid-feedback="Debe Aceptar los Términos y Condiciones"
+          class="text-center"               
+          >
+          <b-alert show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
+            <b-form-checkbox  v-model="familiarForm.desclaracion_jurada" size="sm" style="font-size: 14px; font-family: 'Poppins',
+            'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
+            "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
+          </b-alert>
+        </b-form-group>
         <b-row>
           <b-col class="text-center">
             <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
@@ -309,6 +320,7 @@ export default {
         celular: null,
         estado_civil: "No Disponible",
         es_unsa: null,
+        desclaracion_jurada:null,
       },
       form: {
         paisN: "PERU",
@@ -388,7 +400,7 @@ export default {
     }
     this.loadPaises();
     this.loadDepartamentos();
-    setTimeout(() => this.is_loading = true, 750);
+    this.is_loading = true;
   },
   computed: {
     validar_nombre() {
@@ -424,6 +436,9 @@ export default {
       if(this.state_registro)
         return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
       return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+    },
+    validar_declaracion_jurada(){
+      return (this.state_registro && this.familiarForm.desclaracion_jurada == null) ?  false : true;
     },
   },
   watch: {
@@ -463,6 +478,7 @@ export default {
 
     if( this.validar_nombre == null || this.validar_nombre == false ||
       this.validar_apellidoP == null || this.validar_apellidoP == false ||
+      this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
       this.validar_apellidoM == null || this.validar_apellidoM == false )
       return;
 

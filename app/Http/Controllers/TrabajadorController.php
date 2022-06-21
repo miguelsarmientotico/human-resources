@@ -2025,11 +2025,11 @@ class TrabajadorController extends Controller
                 $documento_legajo->save();
             }
             \DB::commit();
-            $msg = "PN registrado exitosamente!";
+            $msg = "Partida de Nacimiento registrado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg, 'pn_id' => $documento_legajo->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
-            \Log::warning('registrarPN, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            \Log::warning('registrarPartidaNacimiento, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo actualizar el PN.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }

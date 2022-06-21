@@ -344,6 +344,7 @@
                       :formatter="formatter"
                       type="text"
                       required
+                      autocomplete="off"
                       trim
                       ></b-form-input>
                   </b-form-group>
@@ -398,6 +399,17 @@
                    Añadir Número&nbsp;&nbsp;&nbsp;
                 </b-button>
             </div>
+            <b-form-group
+              :state="validar_declaracion_jurada"
+              invalid-feedback="Debe Aceptar los Términos y Condiciones"
+              class="text-center"               
+              >
+              <b-alert show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
+                <b-form-checkbox  v-model="legajoForm.desclaracion_jurada" size="sm" style="font-size: 14px; font-family: 'Poppins',
+                'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
+                "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
+              </b-alert>
+            </b-form-group>
             <b-row class="text-center">
               <b-col>
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -448,6 +460,7 @@ export default {
         correo_principal: null,
         estado_civil: null,
         grupo_sanguineo: null,
+        desclaracion_jurada:null,
       },
       numeroForm: [
         {
@@ -559,7 +572,6 @@ export default {
       this.accion = "Mostrar";
     }
     this.loadPaises();
-    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_nombre() {
@@ -616,6 +628,9 @@ export default {
     validar_grupoS(){
       return (this.state_registro && this.legajoForm.grupo_sanguineo == null) ?  false : true;
     },
+    validar_declaracion_jurada(){
+      return (this.state_registro && this.legajoForm.desclaracion_jurada == null) ?  false : true;
+    },
   },
   methods: {
     v_telefono(idx){
@@ -657,6 +672,7 @@ export default {
          this.validar_apellidoM == false || this.validar_apellidoM == null || 
          this.validar_correoI == false || this.validar_correoI == null ||
          this.validar_correoP == false || this.validar_correoP == null || 
+         this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
         //  this.validar_celular == false || this.validar_celular == null ||
         //  this.validar_telefono == false || this.validar_telefono == null || 
         //  this.v_telefono() == false || this.v_telefono() == null ||
@@ -698,6 +714,7 @@ export default {
         .get(`api/ubigeos/paises`)
         .then(response => {
           this.optionPais = response.data;
+          this.is_loading = true;
         })
         .catch(error => {
           console.log(error);
