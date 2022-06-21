@@ -344,7 +344,6 @@ export default {
     }
     this.tipo = this.principal ? "Principal" : "Adicional";
     this.buscarDocuTipo();
-    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_tipoD() {
@@ -538,37 +537,36 @@ export default {
         this.files.file_doc = null;
     },
     async buscarDocuTipo() {
-      // console.log("documento Identidad " + this.documentoForm.tipo_documento_id);
-    
-       
-     
     if(this.rol != 5){
       await axios
         .get(`api/docu_tipos/tipo-documentos`)
         .then(response => {
           this.tipo_documentos = response.data;
+          this.is_loading = true;
         })
         .catch(error => {
           console.log(error);
         });
     }else{
       if(this.documentoForm.tipo_documento_id!=null){
-      await axios
-        .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
-        .then(response => {
-          this.tipo_documentos_filtro = response.data;
-          // console.log("este es " + this.tipo_documentos_filtro);
-        })
-        .catch(error => {
-          console.log(error);
-        });
+        await axios
+          .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
+          .then(response => {
+            this.tipo_documentos_filtro = response.data;
+            this.is_loading = true;
+          })
+          .catch(error => {
+            console.log(error);
+          });
       }
       await axios
         .post(`api/docu_tipos/tipo-documentos_temp/${this.persona_id}`)
         .then(response2 => {
            this.tipo_documentos= response2.data;
+           this.is_loading = true;
            if(this.info_documento || this.info_documento.id){
               this.tipo_documentos.push(this.tipo_documentos_filtro);
+              this.is_loading = true;
            }
         })
          .catch(error => {

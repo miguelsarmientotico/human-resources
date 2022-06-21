@@ -301,7 +301,6 @@ export default {
     }
     this.buscarTipoGrados();
     this.buscarInstTipo();
-    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_grado() {
@@ -477,6 +476,7 @@ export default {
         .get(`api/inst_tipos/tipo-instituciones`)
         .then(function (response) {
           me.optionsInstitucion = response.data;
+          me.is_loading = true;
         })
         .catch(function (error) {
           console.log(error);

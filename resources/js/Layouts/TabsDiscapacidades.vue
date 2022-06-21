@@ -7,7 +7,7 @@
           size="lg"
         ></b-spinner>
       </div>
-      <b-card v-if="this.is_loading == true "
+      <b-card v-if="this.is_loading == true"
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
         header="Datos de Discapacidad"
@@ -165,7 +165,6 @@ export default {
       this.has_file = this.info_discapacidad.documento_legajo_id ? true : false;
     }
     this.buscarTipoDiscapacidad();
-    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_discapacidadT() {
@@ -178,7 +177,7 @@ export default {
   methods: {
     validar(){
       this.state_registro = true;   
-      if(this.validar_discapacidadT == false  || this.validar_declaracion_jurada == null)
+      if(this.validar_discapacidadT == false  || this.validar_declaracion_jurada == false)
         return;
       
       if(this.accion == "Crear")
@@ -305,6 +304,7 @@ export default {
         .get(`api/disc_tipos/tipo-discapacidades`)
         .then(function (response) {
           me.tipo_discapacidades = response.data;
+          me.is_loading = true;
         })
         .catch(function (error) {
           console.log(error);

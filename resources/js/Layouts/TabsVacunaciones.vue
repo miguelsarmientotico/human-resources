@@ -354,7 +354,6 @@ export default {
       this.accion = "Mostrar";
       // console.log(this.info_vacunas[0]);
       this.has_file = this.info_vacunas[0].documento_legajo_id ? true : false;
-      setTimeout(() => this.is_loading = true, 750);
     }
     //    this.actualizar();
   },
@@ -518,6 +517,7 @@ export default {
         .get(`api/vacu_tipos/tipo-vacunas`)
         .then((response) => {
           this.optionVacuna = response.data;
+          this.is_loading = true;
         })
         .catch((error) => {
           console.log(error);

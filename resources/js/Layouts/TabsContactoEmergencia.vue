@@ -400,7 +400,7 @@ export default {
     }
     this.loadPaises();
     this.loadDepartamentos();
-    setTimeout(() => this.is_loading = true, 750);
+    this.is_loading = true;
   },
   computed: {
     validar_nombre() {

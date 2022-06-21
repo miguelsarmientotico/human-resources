@@ -218,7 +218,6 @@ export default {
     }
     this.tipo = this.principal ? "Lengua Materna" : "Adicional";
     this.buscarIdioTipo();
-    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_idiomaT() {
@@ -362,25 +361,23 @@ export default {
     },
     async buscarIdioTipo() {
       let me = this;
-    
-
       if(this.rol != 5){
         await axios
           .get(`api/idio_tipos/tipo-idiomas`)
           .then(function (response) {
             me.tipo_idiomas = response.data;
+            this.is_loading = true;
           })
           .catch(function (error) {
             console.log(error);
           });
       }else{
         if(this.idiomaForm.idioma_id!=null){
-          // console.log("esto es " +this.idiomaForm.idioma_id);
           await axios
           .post(`api/idio_tipos/tipo-idiomas_general_busqueda/${this.idiomaForm.idioma_id}`)
           .then(response => {
             this.tipo_idiomas_filtro = response.data;
-            // console.log("este es " + this.tipo_documentos_filtro);
+            this.is_loading = true;
           })
           .catch(error => {
             console.log(error);
@@ -390,9 +387,10 @@ export default {
         .post(`api/idio_tipos/tipo-idioma_temp/${this.persona_id}`)
         .then(response2 => {
             this.tipo_idiomas = response2.data;
-            console.log("aaaaaaaaaaaaa");
+            this.is_loading = true;
            if(this.info_idioma || this.info_idioma.id){
-            this.tipo_idiomas.push(this.tipo_idiomas_filtro);
+              this.tipo_idiomas.push(this.tipo_idiomas_filtro);
+              this.is_loading = true;
            }
         })
          .catch(error => {

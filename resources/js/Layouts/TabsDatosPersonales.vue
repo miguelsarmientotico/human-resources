@@ -572,7 +572,6 @@ export default {
       this.accion = "Mostrar";
     }
     this.loadPaises();
-    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_nombre() {
@@ -715,6 +714,7 @@ export default {
         .get(`api/ubigeos/paises`)
         .then(response => {
           this.optionPais = response.data;
+          this.is_loading = true;
         })
         .catch(error => {
           console.log(error);
