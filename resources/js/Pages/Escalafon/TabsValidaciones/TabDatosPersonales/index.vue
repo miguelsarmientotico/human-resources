@@ -146,7 +146,7 @@
             </b-col>
           </b-row>
           
-          <div v-for="(input, index) in tempInfoNumeros" ref="tempInfoNumeros" :key="index" class="p-4">
+          <div v-for="(input, index) in tempInfoNumeros" ref="temp_InfoNumeros" :key="index" class="p-4">
             <hr>
             <b-row>
               <b-col class="text-left">
@@ -189,7 +189,7 @@
               </b-col>
             </b-row>
             <b-row class="justify-content-center">
-              <b-button v-if="accionTempNumeros[index]=='Mostrar'" v-on:click="accionTempNumeros[index]='Editar'" variant="warning"> 
+              <b-button v-if="accionTempNumeros[index]=='Mostrar'" v-on:click="cambiarEstado(index,'Editar')" variant="warning"> 
                 Editar Numeros
               </b-button>
               <b-button v-if="accionTempNumeros[index]=='Editar'"  variant="success">
@@ -396,6 +396,9 @@ export default {
     },
   },
   methods: {
+    refreshTable() {
+      this.$refs.temp_InfoNumeros.refresh();
+    },
     getAccionTempNumeroBoolean(index, value){
       return this.AccionNumeros[index] === value;
     },
@@ -405,11 +408,17 @@ export default {
       }
       return value.toUpperCase();
     },
+    cambiarEstado(index,value){
+      // debugger;
+      this.accionTempNumeros[index] = value;
+      this.tempInfoNumeros = this.temp_info_numeros;
+      this.$forceUpdate();
+      // this.refreshTable();
+    },
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.tempPersonaForm);
     },
     actualizarTempPersona() {
-       debugger;
       this.$inertia.put(route("escalafon.temp_dato_personales.update", [this.temp_persona.id]), this.tempPersonaForm);
       this.accion = 'MostrarTempPersona';
       //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
