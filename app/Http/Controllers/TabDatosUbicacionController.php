@@ -86,7 +86,6 @@ class TabDatosUbicacionController extends Controller
   public function finalizar(InfoValidacion $info_validacion){
     $temp_info_direccion= TempInfoDireccion::select('*')
       ->where('info_validacion_id', $info_validacion->id)
-      ->where('tipo','N')
       ->orderBy('id', 'ASC')
       ->get();
   }

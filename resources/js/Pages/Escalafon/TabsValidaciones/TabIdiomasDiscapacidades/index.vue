@@ -41,6 +41,31 @@
               <b-row>
                 <b-col>
                   <div class="card-header">
+                    <p>Informacion Anterior</p>
+                    <b-row>
+                      <b-col>
+                        <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
+                          <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
+                            :value="temp_idioma.idioma.descripcion" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
+                          <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
+                            :value="temp_idioma.nivel_conversacion" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-col>
+                      <b-col>
+                        <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
+                          <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
+                            :value="temp_idioma.nivel_escritura" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-col>
+                    </b-row>
+                    <p>Informacion Nueva</p>
                     <b-row>
                       <b-col>
                         <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">

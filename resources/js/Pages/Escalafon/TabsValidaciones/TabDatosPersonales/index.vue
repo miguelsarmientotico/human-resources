@@ -419,7 +419,6 @@ export default {
       this.$inertia.post(route("escalafon.dependencias.store"), this.tempPersonaForm);
     },
     actualizarTempPersona() {
-       debugger;
       this.$inertia.put(route("escalafon.temp_dato_personales.update", [this.temp_persona.id]), this.tempPersonaForm);
       this.accion = 'MostrarTempPersona';
       //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
