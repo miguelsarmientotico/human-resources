@@ -58,7 +58,7 @@
             <div class="card-header">
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Nombres:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Nombres:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Nombres"
@@ -66,10 +66,27 @@
                     required                    
                     >
                     </b-form-input>
-                  </b-form-group>                 
+                  </b-form-group>    -->
+                  <b-form-group id="input-group-7" label="Nombres:" label-for="input-7"
+                    :state="validar_nombre"
+                    class="label"
+                    invalid-feedback="Debe ingresar el nombre"
+                  >
+                      <b-form-input
+                      id="input-7"
+                      class="input"
+                      v-model="familiarForm.nombres"
+                      placeholder="Ingrese nombre"
+                      autocomplete="off"
+                      :readonly="accion == 'Mostrar'"
+                      @keypress="isText($event)"
+                      :formatter="formatter"
+                      trim
+                      ></b-form-input>
+                  </b-form-group>              
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Apellido Paterno:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Apellido Paterno:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Apellido Paterno"
@@ -77,12 +94,29 @@
                     required                    
                     >
                     </b-form-input>
+                  </b-form-group> -->
+                  <b-form-group id="input-group-8" label="Apellido Paterno:" label-for="input-8"
+                  :state="validar_apellidoP"
+                  class="label"
+                  invalid-feedback="Debe ingresar el apellido paterno"                
+                  >
+                      <b-form-input
+                      id="input-8"
+                      class="input"
+                      v-model="familiarForm.apellido_paterno"
+                      placeholder="Ingrese apellido paterno"
+                      :readonly="accion == 'Mostrar'"
+                      @keypress="isText($event)"
+                      :formatter="formatter"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
                   </b-form-group>
                 </b-col>                             
               </b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Apellido Materno:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Apellido Materno:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Apellido Materno"
@@ -90,10 +124,27 @@
                     required                    
                     >
                     </b-form-input>
+                  </b-form-group> -->
+                  <b-form-group id="input-group-9" label="Apellido Materno:" label-for="input-9"
+                  :state="validar_apellidoM"
+                  class="label"
+                  invalid-feedback="Debe ingresar el apellido materno"        
+                  >
+                      <b-form-input
+                      id="input-9"
+                      v-model="familiarForm.apellido_materno"
+                      :formatter="formatter"
+                      class="input"
+                      placeholder="Ingrese apellido materno"
+                      :readonly="accion == 'Mostrar'"
+                      @keypress="isText($event)"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Nacionalidad:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Nacionalidad:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Nacionalidad"
@@ -101,20 +152,64 @@
                     required                    
                     >
                     </b-form-input>
+                  </b-form-group> -->
+                  <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10"
+                  :state="validar_nacionalidad"
+                  style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
+                  invalid-feedback="Debe seleccionar el pais"        
+                  >
+                    <v-select 
+                    v-model="familiarForm.nacionalidad"
+                    :options="optionPais"
+                    label="text"
+                    value="value"
+                    style="border-radius:8px;"
+                    :reduce="(pais) => pais.value"
+                    placeholder="Búsqueda por nombre de país"
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0 input"
+                    trim
+                  />
                   </b-form-group>
                 </b-col>                             
               </b-row>
               <b-row>
                 <b-col>
-                  <div>
+                  <!-- <div>
                     <b-form-group label="Sexo:">
                       <b-form-radio name="some-radios" value="M">Masculino</b-form-radio>
                       <b-form-radio name="some-radios" value="F">Femenino</b-form-radio>
                     </b-form-group>
-                  </div>
+                  </div> -->
+                  <b-form-group id="input-group-11" label="Sexo:" label-for="input-11"
+                  :state="validar_sexo"
+                  class="label"
+                  invalid-feedback="Debe seleccionar el sexo"        
+                  >
+                      <b-form-radio
+                        v-model="familiarForm.sexo"
+                        :disabled="accion == 'Mostrar'"
+                        value="Masculino"
+                        trim
+                        style="color: #3b3342;"
+                        ><span style="font-weight: 100 !important;
+                        font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                        ">Masculino</span>
+                      </b-form-radio>
+                      <b-form-radio
+                        v-model="familiarForm.sexo"
+                        :disabled="accion == 'Mostrar'"
+                        value="Femenino"
+                        style="color: #3b3342;
+                        font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                        "
+                        trim
+                        ><span style="font-weight: 100 !important">Femenino</span>
+                      </b-form-radio>
+                  </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Fecha nacimiento:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Fecha nacimiento:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Fecha nacimiento"
@@ -122,12 +217,33 @@
                     required                    
                     >
                     </b-form-input>
-                  </b-form-group>
+                  </b-form-group> -->
+                  <b-form-group id="input-group-14" label="Fecha nacimiento:" label-for="input-2"
+                  :state="validar_fechaN"
+                  class="label"
+                  invalid-feedback="Debe seleccionar la fecha de nacimiento">
+                    <b-form-input
+                      type="date"
+                      id="example-datepicker"
+                      v-model="familiarForm.fecha_nacimiento"
+                      :disabled="accion == 'Mostrar'"
+                      locale="es-ES"
+                      autocomplete="off"
+                      class="input"
+                      placeholder="Seleccione fecha"
+                      :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
+                      trim
+                    >
+                    <template v-slot:first>
+                          <option :value="null" disabled>Fije fecha de nacimiento</option>
+                    </template>
+                    </b-form-input> 
+                  </b-form-group>  
                 </b-col>                             
               </b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Estado Civil:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Estado Civil:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Estado Civil"
@@ -135,10 +251,27 @@
                     required                    
                     >
                     </b-form-input>
+                  </b-form-group> -->
+                  <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18"
+                  :state="validar_grupoS"
+                  class="label"
+                  invalid-feedback="Debe seleccionar el grupo sanguineo del trabajador"  
+                  >
+                      <b-form-select
+                        v-model="familiarForm.grupo_sanguineo"
+                        :disabled="accion == 'Mostrar'"
+                        :options="optionGrupoSanguineo"
+                        class="input mt-0"
+                        trim
+                        >
+                        <template v-slot:first>
+                          <option :value="null" disabled>Seleccione grupo sanguineo</option>
+                        </template>
+                      </b-form-select>
                   </b-form-group>
                 </b-col>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Grupo Sanguineo:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Grupo Sanguineo:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Grupo Sanguineo"
@@ -146,12 +279,28 @@
                     required                    
                     >
                     </b-form-input>
+                  </b-form-group> -->
+                  <b-form-group id="input-group-14" label="Correo Personal: (Opcional)" label-for="input-14"
+                  :state="validar_correoP"
+                  class="label"
+                  invalid-feedback="Debe ingresar un correo personal válido"  
+                  >
+                      <b-form-input
+                      id="input-14"
+                      v-model="familiarForm.correo_principal"
+                      :readonly="accion == 'Mostrar'"
+                      placeholder="Ingrese correo personal"
+                      autocomplete="off"
+                      :formatter="formatter_minus"
+                      trim
+                      class="input"
+                      ></b-form-input>
                   </b-form-group>
                 </b-col>                             
               </b-row>
               <b-row>
                 <b-col>
-                  <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
+                  <!-- <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
                     <b-form-input
                     id="input-1"
                     type="Correo Personal"
@@ -159,9 +308,148 @@
                     required                    
                     >
                     </b-form-input>
+                  </b-form-group> -->
+                  <b-form-group label="Es trabajador UNSA?" label-for="input-11"
+                    :state="validar_es_unsa"
+                    class="label"
+                    invalid-feedback="Debe confirmar la pregunta"        
+                  >
+                      <b-form-radio
+                        v-model="familiarForm.es_unsa"
+                        :disabled="accion == 'Mostrar'"
+                        value="true"
+                        trim
+                        style="color: #3b3342;"
+                        ><span style="font-weight: 100 !important;
+                        font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                        ">Si</span>
+                      </b-form-radio>
+                      <b-form-radio
+                        v-model="familiarForm.es_unsa"
+                        :disabled="accion == 'Mostrar'"
+                        value="false"
+                        style="color: #3b3342;
+                        font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                        "
+                        trim
+                        ><span style="font-weight: 100 !important">No</span>
+                      </b-form-radio>
                   </b-form-group>
-                </b-col>                             
+                </b-col>                       
               </b-row>
+              <hr>
+                <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 1.75rem;"
+            variant="secondary">Lugar de Nacimiento del Familiar</h5>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-21" label="País:" label-for="input-21">
+                  <v-select
+                    v-model="form.paisN"
+                    :options="optionPais"
+                    label="text"
+                    value="value"
+                    :reduce="(pais) => pais.value"
+                    placeholder="Búsqueda por nombre de país"
+                    :disabled="accion == 'Mostrar'"
+                    class="mt-0 input"
+                    style="border-radius:8px;"
+                    trim
+                  />
+                </b-form-group>
+              </b-col>
+              <b-col v-if="form.paisN == 'PERU'">
+                <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"
+                :state="validar_departamentoN"
+                class="label"
+                invalid-feedback="Indique departamento">
+                    <b-form-select 
+                      v-model="form.departamentoN" 
+                      :options="optionDepartamentoN"
+                      :disabled="accion == 'Mostrar'"
+                      class="input mt-0"
+                      aria-describedby="input-live-feedback"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione departamento</option>
+                      </template>
+                    </b-form-select>
+                </b-form-group>
+              </b-col>
+              <b-col v-if="form.paisN == 'PERU'">
+                <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
+                :state="validar_provinciaN"
+                class="label"
+                invalid-feedback="Indique provincia">
+                    <b-form-select 
+                      v-model="form.provinciaN" 
+                      :options="optionProvinciaN"
+                      :disabled="accion == 'Mostrar'"
+                      class="input mt-0"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione provincia</option>
+                      </template>
+                    </b-form-select>
+                </b-form-group>
+              </b-col>
+            </b-row>
+
+            <b-row>
+              <b-col v-if="form.paisN == 'PERU'"  cols="4">
+                <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
+                :state="validar_distritoN"
+                 class="label"
+                invalid-feedback="Indique distrito">
+                    <b-form-select 
+                      v-model="form_nacimiento.ubigeo_id" 
+                      :options="optionDistritoN"
+                      :disabled="accion == 'Mostrar'"
+                      class="input mt-0"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione distrito</option>
+                      </template>
+                    </b-form-select>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
+                class="label">
+                    <b-form-input
+                    id="input-25"
+                    v-model="form_nacimiento.direccion"
+                    :readonly="accion == 'Mostrar'"
+                    placeholder="Ingrese observación y/o dirección"
+                    autocomplete="off"
+                    class="input"
+                    :formatter="formatter"
+                    trim
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
+                :state="validar_referenciaN"
+                class="label"  
+                invalid-feedback="Indique referencia"
+                >
+                    <b-form-input
+                    id="input-26"
+                    class="input"
+                    v-model="form_nacimiento.referencia"
+                    :readonly="accion == 'Mostrar'"
+                    placeholder="Ingrese referencia"
+                    autocomplete="off"
+                    :formatter="formatter"
+                    trim
+                    ></b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+
             </div>
           </b-col>
           <b-col>
@@ -250,8 +538,66 @@ export default {
       selected: null,
       options: [
           { value: null, text: 'Seleccione una opcion' }
-      ]
+      ],
+      familiarForm: {
+        nombres: null,
+        apellido_paterno: null,
+        apellido_materno: null,
+        nacionalidad: null,
+        sexo: null,
+        fecha_nacimiento: null,
+        correo_principal: null,
+        grupo_sanguineo: null,
+        telefono: null,
+        celular: null,
+        estado_civil: "No Disponible",
+        es_unsa: null,
+        desclaracion_jurada:null,
+      },
+      state_registro: false,
       // datapicker'
+      optionPais:[],
+      optionDepartamentoN:[],
+      optionProvinciaN:[],
+      optionDistritoN: [],
+      optionGrupoSanguineo: [
+          // { value: 'A', text: 'A' },
+          // { value: 'B', text: 'B' },
+          // { value: 'AB', text: 'AB' },
+          // { value: 'O', text: 'O' },
+          { value: 'O-  ', text: 'O-  ' },
+          { value: 'O+  ', text: 'O+  ' },
+          { value: 'A-  ', text: 'A-  ' },
+          { value: 'A+  ', text: 'A+  ' },
+          { value: 'B-  ', text: 'B-  ' },
+          { value: 'B+  ', text: 'B+  ' },
+          { value: 'AB- ', text: 'AB- ' },
+          { value: 'AB+ ', text: 'AB+ ' },
+      ],
+      form_nacimiento: {
+        ubigeo_id: null,
+        direccion: null,
+        referencia: null,
+        tipo: 'N',
+        persona_id: this.persona_id,
+      },
+      numeroForm: [
+        {
+          id: null,
+          numero: null,
+          descripcion: null,
+          estado: null,
+        },
+      ],
+      form: {
+        paisN: "PERU",
+        departamentoN: null,
+        provinciaN: null,
+      },
+      optionEstadoTelefono: [
+          { value: true, text: 'ACTIVO' },
+          { value: false, text: 'INACTIVO' },
+      ],
     };
   },
   created() {
@@ -273,12 +619,110 @@ export default {
       this.accion = "Mostrar";
     }
   },
-  methods: {
-    formatter (value) {
-      if(parseInt(value)){
-        return "";
+  computed: {
+    validar_nombre() {
+      if(this.state_registro)
+        return (this.familiarForm.nombres == null) ? false : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length <= 50;
+      return (this.familiarForm.nombres == null) ? null : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length <= 50;
+    },
+    validar_apellidoP() {
+      if(this.state_registro)
+        return (this.familiarForm.apellido_paterno == null) ? false : this.familiarForm.apellido_paterno.length > 0 && this.familiarForm.apellido_paterno.length <= 50;
+      return (this.familiarForm.apellido_paterno == null) ? null : this.familiarForm.apellido_paterno.length > 0 && this.familiarForm.apellido_paterno.length <= 50;
+    },
+    validar_apellidoM() {
+      if(this.state_registro)
+        return (this.familiarForm.apellido_materno == null) ? false : this.familiarForm.apellido_materno.length > 0 && this.familiarForm.apellido_materno.length <= 50;
+      return (this.familiarForm.apellido_materno == null) ? null : this.familiarForm.apellido_materno.length > 0 && this.familiarForm.apellido_materno.length <= 50;
+    },
+    validar_correoP() {
+      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+      if(this.state_registro)
+        return (this.familiarForm.correo_principal == null) ? false : email_pattern.test(this.familiarForm.correo_principal) && this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
+      return (this.familiarForm.correo_principal == null) ? null : email_pattern.test(this.familiarForm.correo_principal) && this.familiarForm.correo_principal.length > 0 && this.familiarForm.correo_principal.length < 251;
+    },
+    validar_sexo() {
+      if(this.state_registro)
+        return (this.familiarForm.sexo == null) ? false : this.familiarForm.sexo.length > 0 && this.familiarForm.sexo.length < 251;
+      return (this.familiarForm.sexo == null) ? null : this.familiarForm.sexo.length > 0 && this.familiarForm.sexo.length < 251;
+    },
+    validar_es_unsa() {
+      return (this.state_registro && this.familiarForm.es_unsa == null) ?  false : true;
+    },
+    validar_nacionalidad() {
+      return (this.state_registro && this.familiarForm.nacionalidad == null) ?  false : true;
+    },
+    validar_fechaN(){
+      if(this.state_registro)
+        return (this.familiarForm.fecha_nacimiento == null) ? false : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
+      return (this.familiarForm.fecha_nacimiento == null) ? null : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
+    },
+    validar_declaracion_jurada(){
+      return (this.state_registro && this.familiarForm.desclaracion_jurada == null) ?  false : true;
+    },
+    validar_departamentoN(){
+      return (this.state_registro && this.form.departamentoN == null) ?  false : true;
+    },
+    validar_provinciaN(){
+      return (this.state_registro && this.form.provinciaN == null) ?  false : true;
+    },
+    validar_distritoN(){
+      return (this.state_registro && this.form_nacimiento.ubigeo_id == null) ?  false : true;
+    },
+    validar_direccionN(){
+      if(this.state_registro)
+        return (this.form_nacimiento.direccion == null) ? false : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
+      return (this.form_nacimiento.direccion == null) ? null : this.form_nacimiento.direccion.length > 0 && this.form_nacimiento.direccion.length < 251;
+    },
+    validar_referenciaN(){
+      if(this.state_registro)
+        return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+      return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
+    },
+    validar_grupoS(){
+      return (this.state_registro && this.familiarForm.grupo_sanguineo == null) ?  false : true;
+    },
+  },
+  watch: {
+    "form.departamentoN" (val) {
+      if (val != null) {
+        this.loadProvinciasN(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form.provinciaN = null;
+          this.form_nacimiento.ubigeo_id = null;
+        }
       }
-      return value.toUpperCase();
+    },
+    "form.provinciaN" (val) {
+      if (val != null) {
+        this.loadDistritosN(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form_nacimiento.ubigeo_id = null;
+        }
+      }
+    },
+    "form.paisN" (val) {
+      if (this.form.paisN != "PERU") {
+        if(this.optionPais.length){
+          var found = this.optionPais.find((element) => element.value == this.form.paisN);
+          this.form_nacimiento.ubigeo_id = found.id;
+        }
+      } else {
+        this.form.departamentoN = null;
+        this.form.provinciaN = null;
+        this.form_nacimiento.ubigeo_id = null;
+      }
+    },
+  },
+  methods: {
+    isText (event) {
+      if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
+    },
+    formatter (value) {
+      return String(value).substring(0,50).toUpperCase();
+    },
+    formatter_minus (value) {
+      return String(value).substring(0,50).toLowerCase();
     },
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
