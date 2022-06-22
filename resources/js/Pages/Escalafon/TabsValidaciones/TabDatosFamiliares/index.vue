@@ -227,7 +227,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validaciones","info_validacion", "validacion"],
+  props: ["info_validaciones","info_validacion", "temp_info_familiares", "info_familiares"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -255,6 +255,11 @@ export default {
     };
   },
   created() {
+    console.log("info_validaciones", this.info_validaciones);
+    console.log("info_validacion", this.info_validacion);
+    console.log("temp_info_familiares", this.temp_info_familiares);
+    console.log("info_familiares", this.info_familiares);
+    
     if (!this.dependencia || !this.dependencia.id) {
       this.accion = "Crear";
     } else {
