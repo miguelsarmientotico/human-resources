@@ -216,7 +216,7 @@
                     <div
                         class="text-center text-light rounded container"
                         :style="accion == 'Crear' || accion == 'Editar' ? 
-                        'background-color: #113b66; width: 700px' : 'background-color: #c4c0c1; width: 700px'"
+                        'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
                       >
                         <label>
                           <div
@@ -226,7 +226,7 @@
                               Click para subir archivo
                             </span>
                             <span v-else>
-                              Click para subir archivo de {{titleDocumento}}
+                              Click para subir archivo de: <br v-if="titleDocumento.length > 8"><b>{{titleDocumento}}</b>
                             </span> 
                           </div>
                          
