@@ -51,6 +51,29 @@
                   <b-row>
                     <b-col>
                       <b-row v-for="(original, i) in documentoIdentidad" :key="i">
+                        <p>Informacion Anterior</p>
+                        <b-col>
+                          <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
+                            <b-form-select v-model="original.tipo_documento_id" :options="tipo_documentos"
+                              :disabled="true" class="mt-0 input" trim>
+                            </b-form-select>
+                          </b-form-group>
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
+                            <b-form-input v-model="original.numero_documento" id="input-1" type="Numero Documento"
+                              placeholder="Numero Documento" :readonly="true" required>
+                            </b-form-input>
+                          </b-form-group>
+                        </b-col>
+                        <b-col>
+                          <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
+                            <b-form-input v-model="original.fecha_vencimiento" id="input-1" type="Fecha de Vencimiento"
+                              placeholder="Fecha de Vencimiento" :readonly="true" required>
+                            </b-form-input>
+                          </b-form-group>
+                        </b-col>
+                        <p>Informacion Nueva</p>
                         <b-col>
                           <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
                             <b-form-select v-model="original.tipo_documento_id" :options="tipo_documentos"
@@ -99,12 +122,12 @@
         <b-col>
           <div class="card-header">
             <b-row class="text-center">
-              <b-col>
-                <b-button variant="success" @click="completo">Completo</b-button>
-              </b-col>
-              <b-col>
-                <b-button variant="danger" @click="incompleto">Incompleto</b-button>
-              </b-col>
+              <b-button v-if="accionTempDocumentosIdentidad[index]=='Mostrar'" v-on:click="cambiarEstado(index,'Editar')" variant="warning"> 
+                Editar Numeros
+              </b-button>
+              <b-button v-if="accionTempDocumentosIdentidad[index]=='Editar'"  variant="success">
+                Actualizar
+              </b-button>
             </b-row>
           </div>
         </b-col>
@@ -128,6 +151,7 @@ export default {
   },
   data() {
     return {
+      tempInfoDocumentosIdentidad: [],
       stateDoc: false,
       urlDoc: "",
       accion: "",
@@ -140,11 +164,13 @@ export default {
       selected: null,
       options: [
         { value: null, text: 'Seleccione una opcion' }
-      ]
+      ],
+      accionTempDocumentosIdentidad:[]
       // datapicker'
     };
   },
   created() {
+
     // this.documentoForm = this.info_tempDocumentoIdentidad;
     console.log("info validaciones", this.info_validaciones);
     //debugger;
@@ -152,22 +178,33 @@ export default {
     //this.showDocument();
 
 
-    // if (this.info_tempDocumentoIdentidad) {
-    //   this.accion = "Crear";
-    // } else {
-    //   this.institucionForm = {
-    //     nombre: this.dependencia.nombre,
-    //     parent_id: this.dependencia.parent_id,
-    //     acronimo: this.dependencia.acronimo,
-    //     short: this.dependencia.short,
-    //   };
+     if (this.info_tempDocumentoIdentidad) {
+       this.accion = "Crear";
+     } else {
+       //this.institucionForm = {
+         //nombre: this.dependencia.nombre,
+         //parent_id: this.dependencia.parent_id,
+         //acronimo: this.dependencia.acronimo,
+         //short: this.dependencia.short,
+       //};
+       this.tempInfoDocumentosIdentidad = this.info_tempDocumentoIdentidad;
+      this.info_tempDocumentoIdentidad.map(()=>{
+        this.accionTempDocumentosIdentidad.push("Mostrar");
+      });
 
-    //   this.accion = "Mostrar";
-    // }
+       this.accion = "Mostrar";
+     }
     this.accion = "Mostrar";
     this.buscarDocuTipo();
   },
   methods: {
+    cambiarEstado(index,value){
+      // debugger;
+      this.accionTempDocumentosIdentidad[index] = value;
+      this.tempInfoDocumentosIdentidad = this.temp_info_numeros;
+      this.$forceUpdate();
+      // this.refreshTable();
+    },
     formatter(value) {
       if (parseInt(value)) {
         return "";
