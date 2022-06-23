@@ -783,16 +783,16 @@ export default {
     },
   },
   watch: {
-    // "listFamilias.0.departamentoN" (val) {
-    //   // console.log("departamento_ xzczxczxczxcx"+val);
-    //   if (val != null) {
-    //     this.loadProvinciasN(val);
-    //     // if(this.accion == 'Crear' || this.accion == 'Editar'){
-    //     //   this.temp_info_familiares.provincia = null;
-    //     //   this.temp_info_familiares.ubigeo_id = null;
-    //     // }
-    //   }
-    // },
+    "listFamilias.0.departamentoN" (val) {
+      // console.log("departamento_ xzczxczxczxcx"+val);
+      if (val != null) {
+        this.loadProvinciasN(val);
+        // if(this.accion == 'Crear' || this.accion == 'Editar'){
+        //   this.temp_info_familiares.provincia = null;
+        //   this.temp_info_familiares.ubigeo_id = null;
+        // }
+      }
+    },
      "listFamilias":{
       // console.log("departamento_ xzczxczxczxcx"+val);
         handler: function (val,oldVal) {
