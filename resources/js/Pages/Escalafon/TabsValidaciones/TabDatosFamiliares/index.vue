@@ -976,11 +976,12 @@ export default {
           // console.log("[DepartamentoN]", element.departamentoN);
           // console.log("[index]", index);
           this.loadProvinciasN(element.departamentoN);
+          if(this.loadProvinciasN(element.departamentoN) != null)
+            this.loadDistritosN(element.provinciaN);
           // if(this.accion == 'Editar'){
           //   this.listFamilias[index].provinciaN = null;
           //   this.listFamilias[index].ubigeo_id = null;
           // }
-          this.loadDistritosN(element.provinciaN);
           // if(this.accion == 'Editar'){
           //   this.listFamilias[index].ubigeo_id = null;
           // }
