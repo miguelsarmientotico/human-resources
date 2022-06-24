@@ -1,8 +1,7 @@
 <template>
   <div>
-
         <fieldset>
-                  <b-alert show variant="secondary">
+           <b-alert show variant="secondary">
             <template v-for="(familia) in familiar">
               <b-container :key="familia.id"
                 style="background-color: #F8F9FA;"
@@ -155,7 +154,7 @@ export default {
     };
   },
   created() {
-    console.log("persona_id", this.listFamilias);
+    console.log("listFamiliasTemp", this.listFamiliasTemp);
     this.familiar.push(this.listFamilias);
   //  this.getDataPersona();
   //  this.getDataDocumentos();
