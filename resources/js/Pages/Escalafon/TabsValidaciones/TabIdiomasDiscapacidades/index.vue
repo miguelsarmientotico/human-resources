@@ -47,21 +47,21 @@
                     <b-row class="mb-2">
                       <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
                         <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
-                          :value="temp_idioma.idioma.descripcion" required>
+                          :value="temp_idioma.idioma.descripcion" required disabled>
                         </b-form-input>
                       </b-form-group>
                     </b-row>
                     <b-row class="mb-2">
                       <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
                         <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
-                          :value="temp_idioma.nivel_conversacion" required>
+                          :value="temp_idioma.nivel_conversacion" required disabled>
                         </b-form-input>
                       </b-form-group>
                     </b-row>
                     <b-row class="mb-2">
                       <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
                         <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
-                          :value="temp_idioma.nivel_escritura" required>
+                          :value="temp_idioma.nivel_escritura" required disabled>
                         </b-form-input>
                       </b-form-group>
                     </b-row>
@@ -97,7 +97,9 @@
                         v-on:click="cambiarEstadoIdioma(index,'Editar')" variant="warning">
                         Editar
                       </b-button>
-                      <b-button v-if="accionTempIdiomas[index]=='Editar'" variant="success">
+                      <b-button v-if="accionTempIdiomas[index]=='Editar'" variant="success"
+                        @click="actualizarTempIdiomas(index)"
+                      >
                         Actualizar
                       </b-button>
                     </b-row>
@@ -164,7 +166,9 @@
                         v-on:click="cambiarEstadoDiscapacidad(index,'Editar')" variant="warning">
                         Editar
                       </b-button>
-                      <b-button v-if="accionTempDiscapacidades[index]=='Editar'" variant="success">
+                      <b-button v-if="accionTempDiscapacidades[index]=='Editar'" variant="success"
+                        @click="actualizarTempDiscapacidades(index)"
+                      >
                         Actualizar
                       </b-button>
                     </b-row>
@@ -317,6 +321,16 @@ export default {
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
       return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
+    },
+    actualizarTempIdiomas(index) {
+      this.$inertia.put(route("escalafon.temp_info_idiomas.update", [this.temp_info_idiomas[index].id]), this.tempInfoIdiomas[index]);
+      this.accionTempIdiomas[index] = 'Mostrar';
+      //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
+    },
+    actualizarTempDiscapacidades(index) {
+      this.$inertia.put(route("escalafon.temp_info_discapacidades.update", [this.temp_info_discapacidades[index].id]), this.tempInfoDiscapacidades[index]);
+      this.accionTempDiscapacidades[index] = 'Mostrar';
+      //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
     },
   },
 };

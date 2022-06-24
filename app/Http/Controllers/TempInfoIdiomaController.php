@@ -72,15 +72,12 @@ class TempInfoIdiomaController extends Controller
   public function update(Request $request, TempInfoIdioma $temp_info_idioma)
   {
     $input = $request->validate([
-      'nombre' => 'required',
-      'acronimo' => 'required',
-      'short' => 'required',
+      'nivel_conversacion' => 'required',
+      'nivel_escritura' => 'required',
     ]);
 
-    $temp_info_idioma->nombre = $request->nombre;
-    $temp_info_idioma->parent_id = $request->parent_id;
-    $temp_info_idioma->acronimo = $request->acronimo;
-    $temp_info_idioma->short = $request->short;
+    $temp_info_idioma->nivel_conversacion = $request->nivel_conversacion;
+    $temp_info_idioma->nivel_escritura = $request->nivel_escritura;
 
     if ($temp_info_idioma->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
@@ -88,7 +85,7 @@ class TempInfoIdiomaController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('escalafon.temp_info_idiomas.index')->with($result);
+    return redirect()->back()->with($result);
   }
 
   public function destroy(TempInfoIdioma $temp_info_idioma){

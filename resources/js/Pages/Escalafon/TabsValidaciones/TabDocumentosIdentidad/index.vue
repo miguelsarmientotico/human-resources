@@ -108,7 +108,9 @@
                           v-on:click="cambiarEstado(index,'Editar')" variant="warning">
                           Editar
                         </b-button>
-                        <b-button v-if="accionTempDocumentosIdentidad[index]=='Editar'" variant="success">
+                        <b-button v-if="accionTempDocumentosIdentidad[index]=='Editar'" variant="success"
+                          @click="actualizarTempDocumemtoIdentidad(index)"
+                        >
                           Actualizar
                         </b-button>
                       </b-row>
@@ -222,34 +224,6 @@ export default {
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
     },
-    actualizar() {
-      // debugger;
-      const config = {
-        headers: {
-          "content-type": "multipart/form-data"
-        },
-      };
-      let formData = new FormData();
-      const json = JSON.stringify(this.info_tempDocumentoIdentidad);
-      formData.append("vacunaForm", json);
-      console.log("info2", formData);
-      //  console.log("data",formData);
-      // console.log("actualizar",this.info_tempDocumentoIdentidad);
-
-      // console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.tab_documentos_identidades.update", [this.info_validacion.id]), formData, config);
-      // axios
-      // .post(route("escalafon.actualizar_documento_validacion", this.info_validacion.id), formData, config)
-      // .then((response) => {
-      //   if(this.files.file_doc != null) this.has_file = true;
-      //   this.accion = "Mostrar";
-      //   this.show_mensaje(response.data.mensaje, response.data.status);
-      // })
-      // .catch((error) => {
-      //   this.$forceUpdate();
-      //   console.log("Error: " + error);
-      // });
-    },
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
     },
@@ -293,6 +267,12 @@ export default {
 
       // window.open(process.env.MIX_APP_URL + `api/documentos_trabajador/show/${id_documento}`,
       //     "_blanck");
+    },
+    actualizarTempDocumemtoIdentidad(index) {
+      //debugger;
+      this.$inertia.put(route("escalafon.temp_documento_identidad.update", [this.info_tempDocumentoIdentidad[index].id]), this.tempInfoDocumentosIdentidad[index]);
+      this.accionTempDocumentosIdentidad[index] = 'Mostrar';
+      //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
     },
   },
 };

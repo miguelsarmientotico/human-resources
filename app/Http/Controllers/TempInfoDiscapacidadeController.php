@@ -72,15 +72,10 @@ class TempInfoDiscapacidadeController extends Controller
   public function update(Request $request, TempInfoDiscapacidade $temp_info_discapacidade)
   {
     $input = $request->validate([
-      'nombre' => 'required',
-      'acronimo' => 'required',
-      'short' => 'required',
+      'tipo_discapacidad_id' => 'required',
     ]);
 
-    $temp_info_discapacidade->nombre = $request->nombre;
-    $temp_info_discapacidade->parent_id = $request->parent_id;
-    $temp_info_discapacidade->acronimo = $request->acronimo;
-    $temp_info_discapacidade->short = $request->short;
+    $temp_info_discapacidade->tipo_discapacidad_id = $request->tipo_discapacidad_id;
 
     if ($temp_info_discapacidade->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
@@ -88,7 +83,7 @@ class TempInfoDiscapacidadeController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('escalafon.temp_info_discapacidades.index')->with($result);
+    return redirect()->back()->with($result);
   }
 
   public function destroy(TempInfoDiscapacidade $temp_info_discapacidade){

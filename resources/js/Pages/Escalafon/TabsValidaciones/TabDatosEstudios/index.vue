@@ -130,7 +130,9 @@
                         variant="warning">
                         Editar
                       </b-button>
-                      <b-button v-if="accionTempEstudios[index]=='Editar'" variant="success">
+                      <b-button v-if="accionTempEstudios[index]=='Editar'" variant="success"
+                        @click="actualizarDatosEstudios(index)"
+                      >
                         Actualizar
                       </b-button>
                     </b-row>
@@ -286,6 +288,12 @@ export default {
     
       // window.open(process.env.MIX_APP_URL + `api/documentos_trabajador/show/${id_documento}`,
       //     "_blanck");
+    },
+    actualizarDatosEstudios(index) {
+      //debugger;
+      this.$inertia.put(route("escalafon.temp_info_estudios.update", [this.temp_estudios[index].id]), this.tempInfoEstudios[index]);
+      this.accionTempEstudios[index] = 'Mostrar';
+      //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
     },
   },
 };

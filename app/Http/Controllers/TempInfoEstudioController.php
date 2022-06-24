@@ -73,23 +73,23 @@ class TempInfoEstudioController extends Controller
   public function update(Request $request, TempEstudio $temp_info_estudio)
   {
     $input = $request->validate([
-      'nombre' => 'required',
-      'acronimo' => 'required',
-      'short' => 'required',
+      'escuela_grado' => 'required',
+      'grado_id' => 'required',
+      'fecha_obtencion' => 'required',
+      'institucion_id' => 'required',
     ]);
 
-    $temp_info_estudio->nombre = $request->nombre;
-    $temp_info_estudio->parent_id = $request->parent_id;
-    $temp_info_estudio->acronimo = $request->acronimo;
-    $temp_info_estudio->short = $request->short;
+    $temp_info_estudio->escuela_grado = $request->escuela_grado;
+    $temp_info_estudio->grado_id = $request->grado_id;
+    $temp_info_estudio->fecha_obtencion = $request->fecha_obtencion;
+    $temp_info_estudio->institucion_id = $request->institucion_id;
 
     if ($temp_info_estudio->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
-
-    return redirect()->route('escalafon.temp_info_estudios.index')->with($result);
+    return redirect()->back()->with($result);
   }
 
   public function destroy(TempEstudio $temp_info_estudio){

@@ -72,15 +72,12 @@ class TempDocumentoIdentidadeController extends Controller
   public function update(Request $request, TempDocumentoIdentidade $temp_documento_identidade)
   {
     $input = $request->validate([
-      'nombre' => 'required',
-      'acronimo' => 'required',
-      'short' => 'required',
+      'numero_documento' => 'required',
+      'fecha_vencimiento' => 'required',
     ]);
 
-    $temp_documento_identidade->nombre = $request->nombre;
-    $temp_documento_identidade->parent_id = $request->parent_id;
-    $temp_documento_identidade->acronimo = $request->acronimo;
-    $temp_documento_identidade->short = $request->short;
+    $temp_documento_identidade->numero_documento = $request->numero_documento;
+    $temp_documento_identidade->fecha_vencimiento = $request->fecha_vencimiento;
 
     if ($temp_documento_identidade->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
@@ -88,7 +85,7 @@ class TempDocumentoIdentidadeController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('escalafon.temp_documento_identidades.index')->with($result);
+    return redirect()->back()->with($result);
   }
 
   public function destroy(TempDocumentoIdentidade $temp_documento_identidade){
