@@ -125,9 +125,9 @@
         <b-col>
           <div class="card-header">
             <b-row class="text-center">
-              <b-col>
+              <!-- <b-col>
                 <b-button variant="warning">Editar</b-button>
-              </b-col>
+              </b-col> -->
               <b-col>
                 <b-button variant="success" @click="completo">Completo</b-button>
               </b-col>

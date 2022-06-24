@@ -96,9 +96,17 @@ class TabDatosFamiliaresController extends Controller
         }
 
         if($df->ubigeo_info->parent_id != null){
-            $info_familiares[$i]->distrito = $df->ubigeo_info->id;
-            $info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
-            $info_familiares[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+
+            $distrito = Ubigeo::select('description')->where('id', $df->ubigeo_info->id)->first();
+            $info_familiares[$i]->distrito = $distrito->description;
+
+            $provincia= Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->id)->first();
+            $info_familiares[$i]->provincia = $provincia->description;
+
+            $departamento= Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id)->first();
+            $info_familiares[$i]->departamento = $departamento->description;
+
+
             $info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
         } else {
             $info_familiares[$i]->pais = $df->ubigeo_info->description;
