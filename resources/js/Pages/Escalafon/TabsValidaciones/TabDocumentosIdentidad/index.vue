@@ -50,56 +50,65 @@
                 <b-card-body>
                   <b-row>
                     <b-col>
-                      <b-row v-for="(original, i) in documentoIdentidad" :key="i">
-                        <p>Informacion Anterior</p>
-                        <b-col>
-                          <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
-                            <b-form-select v-model="original.tipo_documento_id" :options="tipo_documentos"
-                              :disabled="true" class="mt-0 input" trim>
-                            </b-form-select>
-                          </b-form-group>
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
-                            <b-form-input v-model="original.numero_documento" id="input-1" type="Numero Documento"
-                              placeholder="Numero Documento" :readonly="true" required>
-                            </b-form-input>
-                          </b-form-group>
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
-                            <b-form-input v-model="original.fecha_vencimiento" id="input-1" type="Fecha de Vencimiento"
-                              placeholder="Fecha de Vencimiento" :readonly="true" required>
-                            </b-form-input>
-                          </b-form-group>
-                        </b-col>
-                        <p>Informacion Nueva</p>
-                        <b-col>
-                          <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
-                            <b-form-select v-model="original.tipo_documento_id" :options="tipo_documentos"
-                              :disabled="true" class="mt-0 input" trim>
-                            </b-form-select>
-                          </b-form-group>
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
-                            <b-form-input v-model="original.numero_documento" id="input-1" type="Numero Documento"
-                              placeholder="Numero Documento" :readonly="true" required>
-                            </b-form-input>
-                          </b-form-group>
-                        </b-col>
-                        <b-col>
-                          <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
-                            <b-form-input v-model="original.fecha_vencimiento" id="input-1" type="Fecha de Vencimiento"
-                              placeholder="Fecha de Vencimiento" :readonly="true" required>
-                            </b-form-input>
-                          </b-form-group>
-                        </b-col>
-                      </b-row>
                       <b-row>
-                        <b-button v-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning">Editar Datos
+                        <h3 class="mx-auto mt-4">Informacion Anterior</h3>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
+                          <b-form-input v-model="temp_documento_identidad.tipo_documento.descripcion" id="input-1"
+                            type="Numero Documento" placeholder="Numero Documento" :readonly="true" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
+                          <b-form-input v-model="temp_documento_identidad.numero_documento" id="input-1"
+                            type="Numero Documento" placeholder="Numero Documento" :readonly="true" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
+                          <b-form-input v-model="temp_documento_identidad.fecha_vencimiento" id="input-1"
+                            type="Fecha de Vencimiento" placeholder="Fecha de Vencimiento" :readonly="true" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="border-top border-dark">
+                        <h3 class="mx-auto mt-4">Informacion Nueva</h3>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
+                          <b-form-select v-model="temp_documento_identidad.tipo_documento_id"
+                            :disabled="accionTempDocumentosIdentidad[index]=='Mostrar'" class="mt-0 input" trim>
+                            <option v-for="tipo_documento_identidad in tipo_documento_identidades" :key="tipo_documento_identidad.id" :value="tipo_documento_identidad.id">
+                              {{ tipo_documento_identidad.descripcion }}
+                            </option>
+                          </b-form-select>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
+                          <b-form-input v-model="temp_documento_identidad.numero_documento" id="input-1"
+                            type="Numero Documento" placeholder="Numero Documento"
+                            :readonly="accionTempDocumentosIdentidad[index]=='Mostrar'" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
+                          <b-form-input v-model="temp_documento_identidad.fecha_vencimiento" id="input-1" type="date"
+                            placeholder="Fecha de Vencimiento"
+                            :readonly="accionTempDocumentosIdentidad[index]=='Mostrar'" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="justify-content-center">
+                        <b-button v-if="accionTempDocumentosIdentidad[index]=='Mostrar'"
+                          v-on:click="cambiarEstado(index,'Editar')" variant="warning">
+                          Editar
                         </b-button>
-                        <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                        <b-button v-if="accionTempDocumentosIdentidad[index]=='Editar'" variant="success">
                           Actualizar
                         </b-button>
                       </b-row>
@@ -122,12 +131,12 @@
         <b-col>
           <div class="card-header">
             <b-row class="text-center">
-              <b-button v-if="accionTempDocumentosIdentidad[index]=='Mostrar'" v-on:click="cambiarEstado(index,'Editar')" variant="warning"> 
-                Editar Numeros
-              </b-button>
-              <b-button v-if="accionTempDocumentosIdentidad[index]=='Editar'"  variant="success">
-                Actualizar
-              </b-button>
+              <b-col>
+                <b-button variant="success" @click="completo">Completo</b-button>
+              </b-col>
+              <b-col>
+                <b-button variant="danger" @click="incompleto">Incompleto</b-button>
+              </b-col>
             </b-row>
           </div>
         </b-col>
@@ -143,7 +152,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion", "info_validaciones", "info_tempDocumentoIdentidad", "documentoIdentidad"],
+  props: ["info_validacion", "info_validaciones", "info_tempDocumentoIdentidad", "documentoIdentidad", "tipo_documento_identidades"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -170,15 +179,16 @@ export default {
     };
   },
   created() {
-
+    this.info_tempDocumentoIdentidad.map(() => {
+      this.accionTempDocumentosIdentidad.push("");
+    });
     // this.documentoForm = this.info_tempDocumentoIdentidad;
     console.log("info validaciones", this.info_validaciones);
     //debugger;
     console.log("info Documento Identidad", this.info_tempDocumentoIdentidad);
     //this.showDocument();
 
-
-     if (this.info_tempDocumentoIdentidad) {
+     if (!this.info_tempDocumentoIdentidad) {
        this.accion = "Crear";
      } else {
        //this.institucionForm = {
@@ -188,19 +198,17 @@ export default {
          //short: this.dependencia.short,
        //};
        this.tempInfoDocumentosIdentidad = this.info_tempDocumentoIdentidad;
-      this.info_tempDocumentoIdentidad.map(()=>{
-        this.accionTempDocumentosIdentidad.push("Mostrar");
-      });
-
-       this.accion = "Mostrar";
+      this.info_tempDocumentoIdentidad.map((element, index)=>{
+        this.accionTempDocumentosIdentidad[index] = "Mostrar";
+      })
      }
-    this.accion = "Mostrar";
-    this.buscarDocuTipo();
+    //this.buscarDocuTipo();
   },
   methods: {
     cambiarEstado(index,value){
       // debugger;
       this.accionTempDocumentosIdentidad[index] = value;
+      //debugger;
       this.tempInfoDocumentosIdentidad = this.temp_info_numeros;
       this.$forceUpdate();
       // this.refreshTable();

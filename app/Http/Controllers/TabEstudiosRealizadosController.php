@@ -7,6 +7,8 @@ use App\Models\Validacione;
 use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
 use App\Models\TempEstudio;
+use App\Models\Grado;
+use App\Models\Institucion;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -33,7 +35,16 @@ class TabEstudiosRealizadosController extends Controller
       ->where('info_validacion_id', $info_validacion->id)
       ->with('grado','institucion', 'documento_legajo.archivo')
       ->get();
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudios/index', compact('info_validaciones', 'info_validacion', 'validacion', 'temp_estudios'));
+
+    $grados = Grado::select('*')
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    $instituciones = Institucion::select('*')
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudios/index', compact('info_validaciones', 'info_validacion', 'validacion', 'temp_estudios', 'grados', 'instituciones'));
   }
 
   public function update(){
