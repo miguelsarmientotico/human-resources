@@ -238,7 +238,6 @@ export default {
     cambiarEstado(index,value){
       // debugger;
       this.accionTempEstudios[index] = value;
-      this.tempInfoEstudios = this.temp_estudios;
       this.$forceUpdate();
       // this.refreshTable();
     },

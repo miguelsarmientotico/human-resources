@@ -39,7 +39,7 @@
             </b-col>
           </b-row>
           <div class="card-header" role="tablist">
-            <b-card no-body class="mb-1" v-for="(temp_documento_identidad, index) in info_tempDocumentoIdentidad"
+            <b-card no-body class="mb-1" v-for="(temp_documento_identidad, index) in tempInfoDocumentosIdentidad"
               :key="index">
               <b-card-header header-tag="header" class="p-1" role="tab">
                 <b-button block v-b-toggle="'accordion-' + index" variant="info">
@@ -211,7 +211,7 @@ export default {
       // debugger;
       this.accionTempDocumentosIdentidad[index] = value;
       //debugger;
-      this.tempInfoDocumentosIdentidad = this.temp_info_numeros;
+      //this.tempInfoDocumentosIdentidad = this.temp_info_numeros;
       this.$forceUpdate();
       // this.refreshTable();
     },
@@ -270,7 +270,7 @@ export default {
     },
     actualizarTempDocumemtoIdentidad(index) {
       //debugger;
-      this.$inertia.put(route("escalafon.temp_documento_identidad.update", [this.info_tempDocumentoIdentidad[index].id]), this.tempInfoDocumentosIdentidad[index]);
+      this.$inertia.put(route("escalafon.temp_documento_identidades.update", [this.info_tempDocumentoIdentidad[index].id]), this.tempInfoDocumentosIdentidad[index]);
       this.accionTempDocumentosIdentidad[index] = 'Mostrar';
       //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
     },

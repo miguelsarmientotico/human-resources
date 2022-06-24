@@ -7,6 +7,7 @@ use App\Models\Validacione;
 use App\Models\InfoValidacion;
 use App\Models\TempInfoDireccion;
 use App\Models\TipoValidacione;
+use App\Models\Ubigeo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -45,33 +46,9 @@ class TabDatosUbicacionController extends Controller
       ->orderBy('id', 'ASC')
       ->first();
 
-    // $ubicaciones= TempInfoDireccion::select('*')
-    //   ->where('info_validacion_id', $info_validacion->id)
-    //   ->with('ubigeo_info')
-    //   ->orderBy('id', 'ASC')
-    //   ->get();
+    $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
 
-    $ubicaciones = TempInfoDireccion::join('ubigeos as u', 'u.id', 'temp_info_direcciones.ubigeo_id')
-      ->select('temp_info_direcciones.*', 'u.*')
-      ->where('info_validacion_id', $info_validacion->id)
-      ->get();
-    foreach($ubicaciones as $u)
-    {
-            if($u->ubigeo_info->parent_id != null){
-                $u->distrito = $u->ubigeo_info->id;
-                $u->provincia = $u->ubigeo_info->ubigeo_parent->id;
-                $u->departamento = $u->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
-                $u->pais = $u->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
-            } else {
-                $u->pais = $u->ubigeo_info->description;
-            }
-    }
-    \Log::info("N".$temp_direccion_N);
-    \Log::info("U".$temp_direccion_U);
-    \Log::info("D".$temp_direccion_D);
-
-
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosUbicacion/index', compact('validacion','info_validacion','info_validaciones','temp_direccion_N','temp_direccion_U','temp_direccion_D','ubicaciones'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosUbicacion/index', compact('validacion','info_validacion','info_validaciones','temp_direccion_N','temp_direccion_U','temp_direccion_D','ubigeos'));
   }
 
   public function update(){
