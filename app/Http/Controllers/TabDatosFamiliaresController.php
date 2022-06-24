@@ -13,6 +13,7 @@ use App\Models\TempInfoNumero;
 use App\Models\Familia;
 use App\Models\InfoDireccion;
 use App\Models\InfoNumeros;
+use App\Models\Ubigeo;
 use Illuminate\Support\Facades\Hash;
 
 class TabDatosFamiliaresController extends Controller
@@ -55,9 +56,17 @@ class TabDatosFamiliaresController extends Controller
 
 
       if($df->ubigeo_info->parent_id != null){
-          $temp_info_familiares[$i]->distrito = $df->ubigeo_info->id;
-          $temp_info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
-          $temp_info_familiares[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+
+        
+          $distrito = Ubigeo::select('description')->where('id', $df->ubigeo_info->id)->first();
+          $temp_info_familiares[$i]->distrito = $distrito->description;
+
+          $provincia= Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->id)->first();
+          $temp_info_familiares[$i]->provincia = $provincia->description;
+        
+          $departamento= Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id)->first();
+          $temp_info_familiares[$i]->departamento = $departamento->description;
+          // $temp_info_familiares[$i]->departamento = Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id)->first()->pluck('description')->first();
           $temp_info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
       } else {
           $temp_info_familiares[$i]->pais = $df->ubigeo_info->description;
@@ -97,10 +106,10 @@ class TabDatosFamiliaresController extends Controller
     }
 
 
-    \Log::info( "info_validaciones:" . $info_validaciones);
-    \Log::info( "validacion:" . $validacion);
-    \Log::info( "temp_info_familiares:" . $temp_info_familiares);
-    \Log::info( "info_familiares:" . $info_familiares);
+    // \Log::info( "info_validaciones:" . $info_validaciones);
+    // \Log::info( "validacion:" . $validacion);
+     \Log::info( "temp_info_familiares:" . $temp_info_familiares);
+    // \Log::info( "info_familiares:" . $info_familiares);
 
     //temp datos familiares -> info validacion
     return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('validacion','info_validaciones', 'info_validacion', 'temp_info_familiares', 'info_familiares'));

@@ -215,12 +215,9 @@ export default {
       // datapicker'
       optionPais: [],
       optionDepartamentoN: [],
-      optionProvinciaN:any,
+      optionProvinciaN: [],
       optionDistritoN: [],
       optionGrupoSanguineo: [
-        // [0] = [{1,2,3,4,4,5}]
-        // [1] = [{4,4,3,3,4,4,5}]
-
         // { value: 'A', text: 'A' },
         // { value: 'B', text: 'B' },
         // { value: 'AB', text: 'AB' },
@@ -339,7 +336,7 @@ export default {
             this.familiarForm.apellido_materno.length <= 50;
     },
     validar_correoP() {
-      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+      const email_pattern = /^[a-z0-9!#$%&'+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'+/=?^_`{|}~-]+)@(?:[a-z0-9](?:[a-z0-9-][a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
       if (this.state_registro)
         return this.familiarForm.correo_principal == null
           ? false
@@ -431,28 +428,22 @@ export default {
     //     // }
     //   }
     // },
-    listFamilias: {
-      // console.log("departamento_ xzczxczxczxcx"+val);
-      handler: function (val, oldVal) {
-        // console.log(JSON.stringify(val) + " - ");
-        // console.log("departamentoN", val[0].departamentoN + " - ");
-        val.forEach((element, index) => {
-          // console.log("[DepartamentoN]", element.departamentoN);
-          // console.log("[index]", index);
-            this.loadProvinciasN(element.departamentoN,index);
-          // if(this.loadProvinciasN(element.departamentoN,index) != null)
-            this.loadDistritosN(element.provinciaN,index);
-          // if(this.accion == 'Editar'){
-          //   this.listFamilias[index].provinciaN = null;
-          //   this.listFamilias[index].ubigeo_id = null;
-          // }
-          // if(this.accion == 'Editar'){
-          //   this.listFamilias[index].ubigeo_id = null;
-          // }
-        });
-      },
-      deep: true,
-    },
+
+    // listFamilias: {
+    
+    //   handler: function (val, oldVal) {
+    
+    //     val.forEach((element, index) => {
+   
+    //       this.loadProvinciasN(element.departamentoN);
+    //       if(this.loadProvinciasN(element.departamentoN) != null)
+    //         this.loadDistritosN(element.provinciaN);
+    
+    //     });
+    //   },
+    //   deep: true,
+    // },
+
 
     // "listFamilias.1.departamentoN" (val) {
     //   // console.log("departamento_ xzczxczxczxcx"+val);
@@ -510,26 +501,22 @@ export default {
           console.log(error);
         });
     },
-    async loadProvinciasN(departamento_id,index) {
-      // this.optionProvinciaN=[];
+    async loadProvinciasN(departamento_id) {
       await axios
         .get(`api/ubigeos/${departamento_id}/provincias`)
         .then((response) => {
-          this.optionProvinciaN[index].push(response.data);
-          // console.log( this.optionProvinciaN[0]);
+          this.optionProvinciaN.push(response.data);
           // this.listFamilias[index].provinciaN = response.data;
         })
         .catch((error) => {
           console.log(error);
         });
     },
-    async loadDistritosN(provincia_id,index) {
-      // this.optionDistritoN=[];
+    async loadDistritosN(provincia_id) {
       await axios
         .get(`api/ubigeos/${provincia_id}/distritos`)
         .then((response) => {
-          this.optionDistritoN[index].push(response.data);
-          console.log("esta es una opcion",this.optionDistritoN[index]);
+          this.optionDistritoN.push(response.data);
         })
         .catch((error) => {
           console.log(error);
