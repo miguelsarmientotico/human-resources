@@ -69,7 +69,7 @@
             >
               <b-card-header header-tag="header" class="p-1" role="tab">
                 <b-button block v-b-toggle="'accordion-' + index" variant="info">
-                  hijo {{ index + 1 }}
+                  FAMILIAR {{ index + 1 }}
                 </b-button>
               </b-card-header>
               <b-collapse
@@ -92,41 +92,29 @@
             </b-col>
           </b-row>
           <div class="card-header" role="tablist">
-            <b-card no-body class="mb-1">
+            <b-card
+              no-body
+              class="mb-1"
+              v-for="(listFamiliasTemp, index) in listFamiliasTemp"
+              :key="index"
+            >
               <b-card-header header-tag="header" class="p-1" role="tab">
-                <b-button block v-b-toggle.accordion-1 variant="info"
-                  >Informacion Almacenada del Trabajador</b-button
-                >
+                <b-button block v-b-toggle="'accordion-' + index" variant="info">
+                  FAMILIAR {{ index + 1 }}
+                </b-button>
               </b-card-header>
               <b-collapse
-                id="accordion-1"
+                :id="'accordion-' + index"
                 visible
                 accordion="my-accordion"
                 role="tabpanel"
               >
-                <b-card-body>
-                  <b-card-text>Información registrada por el Trabajador</b-card-text>
-                </b-card-body>
+              <div>
+                <data_form_familia :listFamilias="listFamiliasTemp"></data_form_familia>
+              </div>
               </b-collapse>
             </b-card>
 
-            <b-card no-body class="mb-1">
-              <b-card-header header-tag="header" class="p-1" role="tab">
-                <b-button block v-b-toggle.accordion-2 variant="info"
-                  >Documento 1</b-button
-                >
-              </b-card-header>
-              <b-collapse
-                id="accordion-2"
-                visible
-                accordion="my-accordion"
-                role="tabpanel"
-              >
-                <b-card-body>
-                  <b-card-text>Informacion de PDF</b-card-text>
-                </b-card-body>
-              </b-collapse>
-            </b-card>
           </div>
         </b-col>
       </b-row>
@@ -193,6 +181,7 @@ export default {
       selected: null,
       options: [{ value: null, text: "Seleccione una opcion" }],
       listFamilias: [],
+      listFamiliasTemp: [],
       familiarForm: {
         nombres: null,
         apellido_paterno: null,
@@ -291,7 +280,33 @@ export default {
       this.listFamilias.push(this.familiarForm);
     });
 
-    console.log("Liss", this.listFamilias);
+    this.info_familiares.forEach((element) => {
+      this.familiarForm = {
+        id: element.id,
+        nombres: element.nombres,
+        apellido_paterno: element.apellido_paterno,
+        apellido_materno: element.apellido_materno,
+        nacionalidad: element.nacionalidad,
+        sexo: element.sexo,
+        fecha_nacimiento: element.fecha_nacimiento,
+        correo_principal: element.correo_principal,
+        estado_civil: element.estado_civil,
+        grupo_sanguineo: element.grupo_sanguineo,
+        es_unsa: element.trabajador_unsa,
+        paisN: element.pais,
+        departamentoN: element.departamento,
+        provinciaN: element.provincia,
+        distritoN: element.distrito,
+        direccionN: element.direccion,
+        referenciaN: element.referencia,
+        tipo_familiar_id: element.tipo_familiar_id,
+        numero: element.numero,
+        estado: element.estado,
+        descripcion: element.descripcion,
+      };
+      this.listFamiliasTemp.push(this.familiarForm);
+    });
+
     this.tempObservacion.observacion = this.info_validacion.observacion;
     this.accion = "Mostrar";
 
