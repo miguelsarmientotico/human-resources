@@ -56,7 +56,7 @@
         <b-col>
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Informacion del Familiar</span>
+              <span class="p-2 text-white d-block bg-dark">Información registrada por el Trabajador</span>
             </b-col>
           </b-row>
 
@@ -78,556 +78,9 @@
                 accordion="my-accordion"
                 role="tabpanel"
               >
-                <b-card-body>
-                  <b-row>
-                    <b-col>
-                      <b-form-group
-                        id="input-group-7"
-                        label="Nombres:"
-                        label-for="input-7"
-                        :state="validar_nombre"
-                        class="label"
-                        invalid-feedback="Debe ingresar el nombre"
-                      >
-                        <b-form-input
-                          id="input-7"
-                          class="input"
-                          v-model="listFamilias.nombres"
-                          placeholder="Ingrese nombre"
-                          autocomplete="off"
-                          :readonly="accion == 'Mostrar'"
-                          @keypress="isText($event)"
-                          :formatter="formatter"
-                          trim
-                        ></b-form-input>
-                      </b-form-group>
-                    </b-col>
-                    <b-col>
-                      <!-- <b-form-group id="input-group-1" label="Apellido Paterno:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Apellido Paterno"
-                    placeholder="Apellido Paterno"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group> -->
-                      <b-form-group
-                        id="input-group-8"
-                        label="Apellido Paterno:"
-                        label-for="input-8"
-                        :state="validar_apellidoP"
-                        class="label"
-                        invalid-feedback="Debe ingresar el apellido paterno"
-                      >
-                        <b-form-input
-                          id="input-8"
-                          class="input"
-                          v-model="listFamilias.apellido_paterno"
-                          placeholder="Ingrese apellido paterno"
-                          :readonly="accion == 'Mostrar'"
-                          @keypress="isText($event)"
-                          :formatter="formatter"
-                          autocomplete="off"
-                          trim
-                        ></b-form-input>
-                      </b-form-group>
-                    </b-col>
-                  </b-row>
-                  <b-row>
-                    <b-col>
-                      <!-- <b-form-group id="input-group-1" label="Apellido Materno:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Apellido Materno"
-                    placeholder="Apellido Materno"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group> -->
-                      <b-form-group
-                        id="input-group-9"
-                        label="Apellido Materno:"
-                        label-for="input-9"
-                        :state="validar_apellidoM"
-                        class="label"
-                        invalid-feedback="Debe ingresar el apellido materno"
-                      >
-                        <b-form-input
-                          id="input-9"
-                          v-model="listFamilias.apellido_materno"
-                          :formatter="formatter"
-                          class="input"
-                          placeholder="Ingrese apellido materno"
-                          :readonly="accion == 'Mostrar'"
-                          @keypress="isText($event)"
-                          autocomplete="off"
-                          trim
-                        ></b-form-input>
-                      </b-form-group>
-                    </b-col>
-                    <b-col>
-                      <!-- <b-form-group id="input-group-1" label="Nacionalidad:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Nacionalidad"
-                    placeholder="Nacionalidad"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group> -->
-                      <b-form-group
-                        id="input-group-10"
-                        label="Nacionalidad:"
-                        label-for="input-10"
-                        :state="validar_nacionalidad"
-                        style="
-                          color: #74788d;
-                          font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
-                          font-size: 14px;
-                        "
-                        invalid-feedback="Debe seleccionar el pais"
-                      >
-                        <v-select
-                          v-model="listFamilias.nacionalidad"
-                          :options="optionPais[index]"
-                          label="text"
-                          value="value"
-                          style="border-radius: 8px"
-                          :reduce="(pais) => pais.value"
-                          placeholder="Búsqueda por nombre de país"
-                          :disabled="accion == 'Mostrar'"
-                          class="mt-0 input"
-                          trim
-                        />
-                      </b-form-group>
-                    </b-col>
-                  </b-row>
-                  <b-row>
-                    <b-col>
-                      <!-- <div>
-                    <b-form-group label="Sexo:">
-                      <b-form-radio name="some-radios" value="M">Masculino</b-form-radio>
-                      <b-form-radio name="some-radios" value="F">Femenino</b-form-radio>
-                    </b-form-group>
-                  </div> -->
-                      <b-form-group
-                        id="input-group-11"
-                        label="Sexo:"
-                        label-for="input-11"
-                        :state="validar_sexo"
-                        class="label"
-                        invalid-feedback="Debe seleccionar el sexo"
-                      >
-                        <b-form-radio
-                          v-model="listFamilias.sexo"
-                          :disabled="accion == 'Mostrar'"
-                          value="Masculino"
-                          trim
-                          style="color: #3b3342"
-                          ><span
-                            style="
-                              font-weight: 100 !important;
-                              font-family: 'Poppins', 'Arial', 'Helvetica Neue',
-                                sans-serif;
-                            "
-                            >Masculino</span
-                          >
-                        </b-form-radio>
-                        <b-form-radio
-                          v-model="listFamilias.sexo"
-                          :disabled="accion == 'Mostrar'"
-                          value="Femenino"
-                          style="
-                            color: #3b3342;
-                            font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
-                          "
-                          trim
-                          ><span style="font-weight: 100 !important">Femenino</span>
-                        </b-form-radio>
-                      </b-form-group>
-                    </b-col>
-                    <b-col>
-                      <!-- <b-form-group id="input-group-1" label="Fecha nacimiento:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Fecha nacimiento"
-                    placeholder="Fecha nacimiento"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group> -->
-                      <b-form-group
-                        id="input-group-14"
-                        label="Fecha nacimiento:"
-                        label-for="input-2"
-                        :state="validar_fechaN"
-                        class="label"
-                        invalid-feedback="Debe seleccionar la fecha de nacimiento"
-                      >
-                        <b-form-input
-                          type="date"
-                          id="example-datepicker"
-                          v-model="listFamilias.fecha_nacimiento"
-                          :disabled="accion == 'Mostrar'"
-                          locale="es-ES"
-                          autocomplete="off"
-                          class="input"
-                          placeholder="Seleccione fecha"
-                          :date-format-options="{
-                            year: 'numeric',
-                            month: 'numeric',
-                            day: 'numeric',
-                          }"
-                          trim
-                        >
-                          <template v-slot:first>
-                            <option :value="null" disabled>
-                              Fije fecha de nacimiento
-                            </option>
-                          </template>
-                        </b-form-input>
-                      </b-form-group>
-                    </b-col>
-                  </b-row>
-                  <b-row>
-                    <b-col>
-                      <!-- <b-form-group id="input-group-1" label="Estado Civil:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Estado Civil"
-                    placeholder="Estado Civil"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group> -->
-                      <b-form-group
-                        id="input-group-18"
-                        label="Grupo Sanguineo:"
-                        label-for="input-18"
-                        :state="validar_grupoS"
-                        class="label"
-                        invalid-feedback="Debe seleccionar el grupo sanguineo del trabajador"
-                      >
-                        <b-form-select
-                          v-model="listFamilias.grupo_sanguineo"
-                          :disabled="accion == 'Mostrar'"
-                          :options="optionGrupoSanguineo"
-                          class="input mt-0"
-                          trim
-                        >
-                          <template v-slot:first>
-                            <option :value="null" disabled>
-                              Seleccione grupo sanguineo
-                            </option>
-                          </template>
-                        </b-form-select>
-                      </b-form-group>
-                    </b-col>
-                    <b-col>
-                      <!-- <b-form-group id="input-group-1" label="Grupo Sanguineo:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Grupo Sanguineo"
-                    placeholder="Grupo Sanguineo"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group> -->
-                      <b-form-group
-                        id="input-group-14"
-                        label="Correo Personal: (Opcional)"
-                        label-for="input-14"
-                        :state="validar_correoP"
-                        class="label"
-                        invalid-feedback="Debe ingresar un correo personal válido"
-                      >
-                        <b-form-input
-                          id="input-14"
-                          v-model="listFamilias.correo_principal"
-                          :readonly="accion == 'Mostrar'"
-                          placeholder="Ingrese correo personal"
-                          autocomplete="off"
-                          :formatter="formatter_minus"
-                          trim
-                          class="input"
-                        ></b-form-input>
-                      </b-form-group>
-                    </b-col>
-                  </b-row>
-                  <b-row>
-                    <b-col>
-                      <!-- <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
-                    <b-form-input
-                    id="input-1"
-                    type="Correo Personal"
-                    placeholder="Correo Personal"
-                    required                    
-                    >
-                    </b-form-input>
-                  </b-form-group> -->
-                      <b-form-group
-                        label="Es trabajador UNSA?"
-                        label-for="input-11"
-                        :state="validar_es_unsa"
-                        class="label"
-                        invalid-feedback="Debe confirmar la pregunta"
-                      >
-                        <b-form-radio
-                          v-model="listFamilias.es_unsa"
-                          :disabled="accion == 'Mostrar'"
-                          value="true"
-                          trim
-                          style="color: #3b3342"
-                          ><span
-                            style="
-                              font-weight: 100 !important;
-                              font-family: 'Poppins', 'Arial', 'Helvetica Neue',
-                                sans-serif;
-                            "
-                            >Si</span
-                          >
-                        </b-form-radio>
-                        <b-form-radio
-                          v-model="listFamilias.es_unsa"
-                          :disabled="accion == 'Mostrar'"
-                          value="false"
-                          style="
-                            color: #3b3342;
-                            font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
-                          "
-                          trim
-                          ><span style="font-weight: 100 !important">No</span>
-                        </b-form-radio>
-                      </b-form-group>
-                    </b-col>
-                  </b-row>
-                  <hr />
-                  <h5
-                    style="
-                      font-size: 16px;
-                      font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
-                      margin-top: 1.75rem;
-                    "
-                    variant="secondary"
-                  >
-                    Lugar de Nacimiento del Familiar
-                  </h5>
-                  <b-row>
-                    <b-col>
-                      <b-form-group
-                        id="input-group-21"
-                        label="País:"
-                        label-for="input-21"
-                      >
-                        <v-select
-                          v-model="listFamilias.paisN"
-                          :options="optionPais[index]"
-                          label="text"
-                          value="value"
-                          :reduce="(pais) => pais.value"
-                          placeholder="Búsqueda por nombre de país"
-                          :disabled="accion == 'Mostrar'"
-                          class="mt-0 input"
-                          style="border-radius: 8px"
-                          trim
-                        />
-                      </b-form-group>
-                    </b-col>
-                    <b-col v-if="listFamilias.paisN == 'PERU'">
-                      <b-form-group
-                        id="input-group-22"
-                        label="Departamento:"
-                        label-for="input-22"
-                        :state="validar_departamentoN"
-                        class="label"
-                        invalid-feedback="Indique departamento"
-                      >
-                        <b-form-select
-                          v-model="listFamilias.departamentoN"
-                          :options="optionDepartamentoN"
-                          :disabled="accion == 'Mostrar'"
-                          class="input mt-0"
-                          aria-describedby="input-live-feedback"
-                          trim
-                        >
-                          <template v-slot:first>
-                            <option :value="null" disabled>
-                              Seleccione departamento
-                            </option>
-                          </template>
-                        </b-form-select>
-                      </b-form-group>
-                    </b-col>
-                    <b-col v-if="listFamilias.paisN == 'PERU'">
-                      <b-form-group
-                        id="input-group-23"
-                        label="Provincia:"
-                        label-for="input-23"
-                        :state="validar_provinciaN"
-                        class="label"
-                        invalid-feedback="Indique provincia"
-                      >
-                        <b-form-select
-                          v-model="listFamilias.provinciaN"
-                          :options="optionProvinciaN[index]"
-                          :disabled="accion == 'Mostrar'"
-                          class="input mt-0"
-                          trim
-                        >
-                          <template v-slot:first>
-                            <option :value="null" disabled>Seleccione provincia</option>
-                          </template>
-                        </b-form-select>
-                      </b-form-group>
-                    </b-col>
-                  </b-row>
-
-                  <b-row>
-                    <b-col v-if="listFamilias.paisN == 'PERU'" cols="4">
-                      <b-form-group
-                        id="input-group-24"
-                        label="Distrito:"
-                        label-for="input-24"
-                        :state="validar_distritoN"
-                        class="label"
-                        invalid-feedback="Indique distrito"
-                      >
-                        <b-form-select
-                          v-model="listFamilias.distritoN"
-                          :options="optionDistritoN[index]"
-                          :disabled="accion == 'Mostrar'"
-                          class="input mt-0"
-                          trim
-                        >
-                          <template v-slot:first>
-                            <option :value="null" disabled>Seleccione distrito</option>
-                          </template>
-                        </b-form-select>
-                      </b-form-group>
-                    </b-col>
-                    <b-col>
-                      <b-form-group
-                        id="input-group-25"
-                        label="Dirección:"
-                        label-for="input-25"
-                        class="label"
-                      >
-                        <b-form-input
-                          id="input-25"
-                          v-model="listFamilias.direccionN"
-                          :readonly="accion == 'Mostrar'"
-                          placeholder="Ingrese observación y/o dirección"
-                          autocomplete="off"
-                          class="input"
-                          :formatter="formatter"
-                          trim
-                        ></b-form-input>
-                      </b-form-group>
-                    </b-col>
-                    <b-col>
-                      <b-form-group
-                        id="input-group-26"
-                        label="Referencia:"
-                        label-for="input-26"
-                        :state="validar_referenciaN"
-                        class="label"
-                        invalid-feedback="Indique referencia"
-                      >
-                        <b-form-input
-                          id="input-26"
-                          class="input"
-                          v-model="listFamilias.referenciaN"
-                          :readonly="accion == 'Mostrar'"
-                          placeholder="Ingrese referencia"
-                          autocomplete="off"
-                          :formatter="formatter"
-                          trim
-                        ></b-form-input>
-                      </b-form-group>
-                    </b-col>
-                  </b-row>
-
-                  <!-- AQUI VA EL FORMULARIO DE LOS TELEFONOS -->
-                  <div v-for="(input, i) in numeroForm" :key="i">
-                    <hr />
-                    <b-row>
-                      <b-col class="text-left">
-                        <label
-                          for="duration"
-                          style="
-                            font-size: 16px;
-                            font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
-                            margin-top: 0.5rem;
-                          "
-                          variant="secondary"
-                          >Número de celular y/o teléfono del Familiar</label
-                        >
-                      </b-col>
-                    </b-row>
-                    <b-row>
-                      <b-col cols="3">
-                        <b-form-group
-                          label="Número:"
-                          class="label"
-                          :state="v_telefono(i)"
-                          invalid-feedback="Debe ingresar un número de teléfono válido"
-                        >
-                          <b-form-input
-                            v-model="input.numero"
-                            class="input"
-                            placeholder="Ingrese numero teléfono y/o celular"
-                            :readonly="accion == 'Mostrar'"
-                            :formatter="formatter"
-                            type="text"
-                            required
-                            trim
-                          ></b-form-input>
-                        </b-form-group>
-                      </b-col>
-                      <b-col cols="6">
-                        <b-form-group
-                          label="Descripción:"
-                          class="label"
-                          :state="v_descricion(i)"
-                          invalid-feedback="Debe ingresar descripcion del telefono"
-                        >
-                          <b-form-input
-                            v-model="input.descripcion"
-                            :formatter="formatter"
-                            :readonly="accion == 'Mostrar'"
-                            class="input"
-                            placeholder="Ingrese descripción del telefóno y/o celular"
-                            autocomplete="off"
-                            trim
-                          ></b-form-input>
-                        </b-form-group>
-                      </b-col>
-                      <b-col cols="3">
-                        <b-form-group
-                          label="Estado:"
-                          class="label"
-                          :state="v_estado(i)"
-                          invalid-feedback="Debe seleccionar un estado"
-                        >
-                          <b-form-select
-                            v-model.trim="input.estado"
-                            class="input mt-0"
-                            :disabled="accion == 'Mostrar'"
-                            :options="optionEstadoTelefono"
-                            trim
-                          >
-                            <template v-slot:first>
-                              <option :value="null" disabled>
-                                Seleccione estado del número
-                              </option>
-                            </template>
-                          </b-form-select>
-                        </b-form-group>
-                      </b-col>
-                    </b-row>
-                  </div>
-                </b-card-body>
+              <div>
+                <data_form_familia :listFamilias="listFamilias"></data_form_familia>
+              </div>
               </b-collapse>
             </b-card>
           </div>
@@ -635,7 +88,7 @@
         <b-col>
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Visor de Informacion</span>
+              <span class="p-2 text-white d-block bg-dark">Información registrada en Recursos Humanos</span>
             </b-col>
           </b-row>
           <div class="card-header" role="tablist">
@@ -652,7 +105,7 @@
                 role="tabpanel"
               >
                 <b-card-body>
-                  <b-card-text>Informacion Antigua del Usuario</b-card-text>
+                  <b-card-text>Información registrada por el Trabajador</b-card-text>
                 </b-card-body>
               </b-collapse>
             </b-card>
@@ -706,6 +159,7 @@
 import ValidacionLayout from "@/Layouts/ValidacionLayout";
 import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
+import data_form_familia from "@/Components/data-familia.vue";
 
 export default {
   name: "escalafon.dependencias.show",
@@ -714,11 +168,13 @@ export default {
     "info_validacion",
     "temp_info_familiares",
     "info_familiares",
+    "persona_id",
   ],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
     FormCargoLaboral,
+    data_form_familia,
   },
   data() {
     //const responseTipoInstituciones = await axios.get(`escalafon/tipo_instituciones`);
@@ -813,6 +269,7 @@ export default {
 
     this.temp_info_familiares.forEach((element) => {
       this.familiarForm = {
+        id: element.id,
         nombres: element.nombres,
         apellido_paterno: element.apellido_paterno,
         apellido_materno: element.apellido_materno,
@@ -829,6 +286,10 @@ export default {
         distritoN: element.distrito,
         direccionN: element.direccion,
         referenciaN: element.referencia,
+        tipo_familiar_id: element.tipo_familiar_id,
+        numero: element.numero,
+        estado: element.estado,
+        descripcion: element.descripcion,
       };
       this.listFamilias.push(this.familiarForm);
     });
