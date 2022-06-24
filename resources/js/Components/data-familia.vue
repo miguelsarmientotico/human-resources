@@ -2,21 +2,11 @@
   <div>
 
         <fieldset>
-          <!-- <legend style="background-color: #64001D; color: white">DATOS PERSONALES DEL FAMILIAR</legend> -->
                   <b-alert show variant="secondary">
             <template v-for="(familia) in familiar">
               <b-container :key="familia.id"
                 style="background-color: #F8F9FA;"
                 fluid>
-                <!-- <b-row  
-                  class="mb-0">
-              <b-col sm="3" class="text-sm-right" style="color: #64001D;">
-                    <b>Datos del:</b>
-                  </b-col>
-                  <b-col v-if="familia.sexo == 'Masculino' && familia.tipo_familiar_id == 2">HIJO</b-col>
-                  <b-col v-if="familia.sexo == 'Femenino' && familia.tipo_familiar_id == 2">HIJA</b-col>
-                  <b-col v-if="familia.tipo_familiar_id == 1">{{familia.descripcion}}</b-col>
-                </b-row> -->
               <legend style="background-color: #64001D; color: white">DATOS PERSONALES DEL FAMILIAR</legend>
                 <b-row class="mb-0">
                   <b-col sm="6" class="text-sm-right" style="color: #64001D;">
