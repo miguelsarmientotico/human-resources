@@ -85,7 +85,7 @@ class TempPersonaController extends Controller
       'estado_civil' => 'required',
     ]);
 
-    $temp_persona->nombre = $request->nombre;
+    $temp_persona->nombres = $request->nombres;
     $temp_persona->apellido_paterno = $request->apellido_paterno;
     $temp_persona->apellido_materno = $request->apellido_materno;
     $temp_persona->nacionalidad = $request->nacionalidad;
@@ -101,8 +101,7 @@ class TempPersonaController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
-
-    return redirect()->route('escalafon.temp_personas.index')->with($result);
+    return redirect()->back()->with($result);
   }
 
   public function destroy(TempPersona $temp_persona){

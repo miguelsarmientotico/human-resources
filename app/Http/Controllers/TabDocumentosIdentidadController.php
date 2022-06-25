@@ -8,6 +8,7 @@ use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
 use App\Models\TempDocumentoIdentidad;
 use App\Models\DocumentoIdentidad;
+use App\Models\TipoDocumento;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -45,8 +46,11 @@ class TabDocumentosIdentidadController extends Controller
       ->where('persona_id',  $id_persona->persona_id)
       ->orderBy('id', 'ASC')
       ->get();
+    $tipo_documento_identidades = TipoDocumento:: select('*') 
+      ->orderBy('id', 'ASC')
+      ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documentoIdentidad'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documentoIdentidad','tipo_documento_identidades'));
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){

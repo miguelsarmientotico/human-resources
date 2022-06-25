@@ -69,7 +69,7 @@ class TempInfoNumeroController extends Controller
     return redirect()->route('escalafon.temp_info_numeros.index')->with($result);
   }
 
-  public function update(Request $request, TempInfoNumero $temp_info_numero)
+  public function update( TempInfoNumero $temp_info_numero, Request $request)
   {
     $input = $request->validate([
       'numero' => 'required',
@@ -80,14 +80,13 @@ class TempInfoNumeroController extends Controller
     $temp_info_numero->numero = $request->numero;
     $temp_info_numero->descripcion = $request->descripcion;
     $temp_info_numero->estado_numero = $request->estado_numero;
-
     if ($temp_info_numero->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
-    return redirect()->route('escalafon.temp_info_numeros.index')->with($result);
+    return redirect()->back()->with($result);
   }
 
   public function destroy(TempInfoNumero $temp_info_numero){

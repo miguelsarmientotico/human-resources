@@ -42,14 +42,14 @@
               <b-col>
                 <b-form-group id="input-group-1" label="Nombres:" label-for="input-2">
                   <b-form-input id="input-1" v-model="tempPersonaForm.nombres" placeholder="Descripcion"
-                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                    autocomplete="off" :readonly="accionTempPersona == 'Mostrar'">
                   </b-form-input>
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group id="input-group-1" label="Apellido Paterno:" label-for="input-2">
                   <b-form-input id="input-1" v-model="tempPersonaForm.apellido_paterno" placeholder="Descripcion"
-                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                    autocomplete="off" :readonly="accionTempPersona == 'Mostrar'">
                   </b-form-input>
                 </b-form-group>
               </b-col>
@@ -58,14 +58,14 @@
               <b-col>
                 <b-form-group id="input-group-1" label="Apellido Materno:" label-for="input-2">
                   <b-form-input id="input-1" v-model="tempPersonaForm.apellido_materno" placeholder="Descripcion"
-                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                    autocomplete="off" :readonly="accionTempPersona == 'Mostrar'">
                   </b-form-input>
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group id="input-group-1" label="Nacionalidad:" label-for="input-2">
                   <b-form-input id="input-1" v-model="tempPersonaForm.nacionalidad" placeholder="Descripcion"
-                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                    autocomplete="off" :readonly="accionTempPersona == 'Mostrar'">
                   </b-form-input>
                 </b-form-group>
               </b-col>
@@ -74,8 +74,8 @@
               <b-col>
                 <div>
                   <b-form-group label="Sexo:">
-                    <b-form-select v-model.trim="tempPersonaForm.sexo" class="mt-0 input" :disabled="accion == 'Mostrar'"
-                      :options="optionSexo" trim>
+                    <b-form-select v-model.trim="tempPersonaForm.sexo" class="mt-0 input"
+                      :disabled="accionTempPersona == 'Mostrar'" :options="optionSexo" trim>
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione estado del número</option>
                       </template>
@@ -85,8 +85,8 @@
               </b-col>
               <b-col>
                 <b-form-group id="input-group-1" label="Fecha nacimiento:" label-for="input-2">
-                  <b-form-input id="input-1" v-model="tempPersonaForm.fecha_nacimiento" placeholder="Descripcion"
-                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                  <b-form-input id="input-1" type="date" v-model="tempPersonaForm.fecha_nacimiento" placeholder="Descripcion"
+                    autocomplete="off" :readonly="accionTempPersona == 'Mostrar'">
                   </b-form-input>
                 </b-form-group>
               </b-col>
@@ -95,8 +95,8 @@
               <b-col>
                 <b-form-group id="input-group-1" label="Estado Civil:" label-for="input-2">
 
-                  <b-form-select v-model.trim="tempPersonaForm.estado_civil" class="mt-0 input" :disabled="accion == 'Mostrar'"
-                    :options="optionEstadoCivil" trim>
+                  <b-form-select v-model.trim="tempPersonaForm.estado_civil" class="mt-0 input"
+                    :disabled="accionTempPersona == 'Mostrar'" :options="optionEstadoCivil" trim>
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione estado del número</option>
                     </template>
@@ -105,8 +105,8 @@
               </b-col>
               <b-col>
                 <b-form-group id="input-group-1" label="Grupo Sanguineo:" label-for="input-2">
-                  <b-form-select v-model.trim="tempPersonaForm.grupo_sanguineo" class="mt-0 input" :disabled="accion == 'Mostrar'"
-                    :options="optionGrupoSanguineo" trim>
+                  <b-form-select v-model.trim="tempPersonaForm.grupo_sanguineo" class="mt-0 input"
+                    :disabled="accionTempPersona == 'Mostrar'" :options="optionGrupoSanguineo" trim>
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione estado del número</option>
                     </template>
@@ -118,23 +118,23 @@
               <b-col>
                 <b-form-group id="input-group-1" label="Correo Institucional:" label-for="input-2">
                   <b-form-input id="input-1" v-model="tempPersonaForm.correo_institucional" placeholder="Descripcion"
-                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                    autocomplete="off" :readonly="accionTempPersona == 'Mostrar'">
                   </b-form-input>
                 </b-form-group>
               </b-col>
               <b-col>
                 <b-form-group id="input-group-1" label="Correo Personal:" label-for="input-2">
                   <b-form-input id="input-1" v-model="tempPersonaForm.correo_principal" placeholder="Descripcion"
-                    autocomplete="off" :readonly="accion == 'Mostrar'">
+                    autocomplete="off" :readonly="accionTempPersona == 'Mostrar'">
                   </b-form-input>
                 </b-form-group>
               </b-col>
             </b-row>
             <b-row class="justify-content-center">
-              <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+              <b-button v-if="accionTempPersona == 'Editar'" @click="actualizarTempPersona" variant="success">
                 Actualizar
               </b-button>
-              <b-button v-else-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning">
+              <b-button v-else-if="accionTempPersona == 'Mostrar'" @click="accionTempPersona = 'Editar'" variant="warning">
                 Editar Datos
               </b-button>
             </b-row>
@@ -145,7 +145,7 @@
               <span class="p-2 text-white d-block bg-dark">Numeros de Telefono</span>
             </b-col>
           </b-row>
-          
+
           <div v-for="(input, index) in tempInfoNumeros" ref="temp_InfoNumeros" :key="index" class="p-4">
             <hr>
             <b-row>
@@ -166,21 +166,23 @@
                 <b-form-group label="Número:" class="label"
                   invalid-feedback="Debe ingresar un número de teléfono válido">
                   <b-form-input v-model="input.numero" class="input" placeholder="Ingrese numero teléfono y/o celular"
-                    :readonly="accionTempPersona['index'] == 'Mostrar'" :formatter="formatter" type="text" required trim></b-form-input>
+                    :readonly="accionTempPersona['index'] == 'Mostrar'" :formatter="formatterNumber" type="text" required
+                    trim></b-form-input>
                 </b-form-group>
               </b-col>
               <b-col cols="6">
                 <b-form-group label="Descripción:" class="label"
                   invalid-feedback="Debe ingresar descripcion del telefono">
-                  <b-form-input v-model="input.descripcion" :formatter="formatter" :readonly="accionTempPersona['index'] == 'Mostrar'"
-                    class="input" placeholder="Ingrese descripción del telefóno y/o celular" autocomplete="off" trim>
+                  <b-form-input v-model="input.descripcion" :formatter="formatter"
+                    :readonly="accionTempPersona['index'] == 'Mostrar'" class="input"
+                    placeholder="Ingrese descripción del telefóno y/o celular" autocomplete="off" trim>
                   </b-form-input>
                 </b-form-group>
               </b-col>
               <b-col cols="3">
                 <b-form-group label="Estado:" class="label" invalid-feedback="Debe seleccionar un estado">
-                  <b-form-select v-model.trim="input.estado_numero" class="mt-0 input" :disabled="accionTempPersona['index'] == 'Mostrar'"
-                    :options="optionEstadoTelefono" trim>
+                  <b-form-select v-model.trim="input.estado_numero" class="mt-0 input"
+                    :disabled="accionTempPersona['index'] == 'Mostrar'" :options="optionEstadoTelefono" trim>
                     <template v-slot:first>
                       <option :value="null" disabled>Seleccione estado del número</option>
                     </template>
@@ -189,10 +191,11 @@
               </b-col>
             </b-row>
             <b-row class="justify-content-center">
-              <b-button v-if="accionTempNumeros[index]=='Mostrar'" v-on:click="cambiarEstado(index,'Editar')" variant="warning"> 
+              <b-button v-if="accionTempNumeros[index]=='Mostrar'" v-on:click="cambiarEstado(index,'Editar')"
+                variant="warning">
                 Editar Numeros
               </b-button>
-              <b-button v-if="accionTempNumeros[index]=='Editar'"  variant="success">
+              <b-button v-if="accionTempNumeros[index]=='Editar'" variant="success" @click="actualizarTempNumero(index)">
                 Actualizar
               </b-button>
             </b-row>
@@ -358,7 +361,7 @@ export default {
       this.tempObservacion.observacion = this.info_validacion.observacion;
       this.tempInfoNumeros = this.temp_info_numeros;
       console.log("personas", this.tempPersonaForm);
-      this.accion = "Mostrar";
+      this.accionTempPersona = "Mostrar";
       this.temp_info_numeros.map(()=>{
         this.accionTempNumeros.push("Mostrar");
       });
@@ -402,6 +405,12 @@ export default {
     getAccionTempNumeroBoolean(index, value){
       return this.AccionNumeros[index] === value;
     },
+    formatterNumber (value) {
+      if(!parseInt(value)){
+        return "";
+      }
+      return value.substring(0,15);
+    },
     formatter (value) {
       if(parseInt(value)){
         return "";
@@ -419,16 +428,16 @@ export default {
       this.$inertia.post(route("escalafon.dependencias.store"), this.tempPersonaForm);
     },
     actualizarTempPersona() {
-       debugger;
-      this.$inertia.put(route("escalafon.temp_dato_personales.update", [this.temp_persona.id]), this.tempPersonaForm);
-      this.accion = 'MostrarTempPersona';
+      //debugger;
+      this.$inertia.put(route("escalafon.temp_personas.update", [this.temp_persona.id]), this.tempPersonaForm);
+      this.accionTempPersona = 'Mostrar';
       //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
     },
     actualizarTempNumero(index) {
-      // debugger;
+      //debugger;
       console.log("this.legajoForm:", this.tempPersonaForm);
       this.$inertia.put(route("escalafon.temp_info_numeros.update", [this.temp_info_numeros[index].id]), this.tempInfoNumeros[index]);
-      this.accion = 'MostrarTempNumero'+index;
+      this.accionTempNumeros[index] = 'Mostrar';
       //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
     },
     cambiar_observacion() {

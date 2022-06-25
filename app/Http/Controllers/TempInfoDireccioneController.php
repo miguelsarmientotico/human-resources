@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Dependencia;
-use App\Models\TempInfoDireccione;
+use App\Models\TempInfoDireccion;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -12,12 +12,12 @@ class TempInfoDireccioneController extends Controller
 {
   public function index(Request $request)
   {
-    $temp_info_direccione = TempInfoDireccione::select('id', 'nombre')->get();
+    $temp_info_direccione = TempInfoDireccion::select('id', 'nombre')->get();
     if(!$request->has('page')){
       return Inertia::render('Escalafon/TempInfoDirecciones/Listar', compact('temp_info_direccione'));
     }
 
-    $query = TempInfoDireccione::where('nombre', 'like', '%' . $request->filter . '%')
+    $query = TempInfoDireccion::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -33,16 +33,16 @@ class TempInfoDireccioneController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(TempInfoDireccione $temp_info_direccione){
+  public function show(TempInfoDireccion $temp_info_direccione){
     //dd($dependencia);
-    $dependencias = TempInfoDireccione::select('id', 'nombre')->get();
+    $dependencias = TempInfoDireccion::select('id', 'nombre')->get();
     return Inertia::render('Escalafon/TempInfoDirecciones/NuevoMostrar', compact('temp_info_direccione','temp_info_direccione'));
   }
 
   public function create()
   {
     $temp_info_direccione = null;
-    $temp_info_direccione = TempInfoDireccione::select('id', 'nombre')->get();
+    $temp_info_direccione = TempInfoDireccion::select('id', 'nombre')->get();
     return Inertia::render('Escalafon/TempInfoDirecciones/NuevoMostrar', compact('temp_info_direccione', 'temp_info_direccione'));
   }
 
@@ -55,7 +55,7 @@ class TempInfoDireccioneController extends Controller
       'short' => 'required',
     ]);
 
-    $temp_info_direccione = new TempInfoDireccione;
+    $temp_info_direccione = new TempInfoDireccion;
     $temp_info_direccione->nombre = $request->nombre;
     $temp_info_direccione->parent_id = $request->parent_id;
     $temp_info_direccione->acronimo = $request->acronimo;
@@ -70,7 +70,7 @@ class TempInfoDireccioneController extends Controller
     return redirect()->route('escalafon.temp_info_direccione.index')->with($result);
   }
 
-  public function update(Request $request, TempInfoDireccione $temp_info_direccione)
+  public function update(Request $request, TempInfoDireccion $temp_info_direccione)
   {
     $input = $request->validate([
       'nombre' => 'required',
@@ -92,7 +92,7 @@ class TempInfoDireccioneController extends Controller
     return redirect()->route('escalafon.dependencias.index')->with($result);
   }
 
-  public function destroy(TempInfoDireccione $temp_info_direccione){
+  public function destroy(TempInfoDireccion $temp_info_direccione){
     if ($temp_info_direccione->delete()) {
       $result = ['successMessage' => 'Dependencia eliminada con éxito'];
     } else {
@@ -105,7 +105,7 @@ class TempInfoDireccioneController extends Controller
   public function restore($id) 
   {                   
     try {
-      $temp_info_direccione = TempInfoDireccione::withTrashed()->findOrFail($id);
+      $temp_info_direccione = TempInfoDireccion::withTrashed()->findOrFail($id);
       $temp_info_direccione->restore();
       $result = ['successMessage' => 'Dependencia restaurada con éxito'];
     }

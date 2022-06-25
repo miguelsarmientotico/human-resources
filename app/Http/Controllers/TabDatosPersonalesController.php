@@ -97,10 +97,54 @@ class TabDatosPersonalesController extends Controller
     $temp_persona = TempPersona::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->first();
+    $persona->nombres = $temp_persona->nombres;
+    $persona->apellido_paterno = $temp_persona->apellido_paterno;
+    $persona->apellido_materno = $temp_persona->apellido_materno;
+    $persona->nacionalidad = $temp_persona->nacionalidad;
+    $persona->fecha_nacimiento = $temp_persona->fecha_nacimiento;
+    $persona->correo_institucional = $temp_persona->correo_institucional;
+    $persona->correo_principal = $temp_persona->correo_principal;
+    $persona->grupo_sanguineo = $temp_persona->grupo_sanguineo;
+    $persona->sexo = $temp_persona->sexo;
+    $persona->estado_civil = $temp_persona->estado_civil;
+    
+    if ($persona->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+
+    //return redirect()->back()->with($result);
 
     $temp_info_numeros = TempInfoNumero::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->orderBy('id','ASC')
       ->get();
+    $info_numeros = InfoNumeros::select('*')
+      ->where('persona_id', $persona->id)
+      ->orderBy('id','ASC')
+      ->get();
+    foreach($info_numeros as $info_numero){
+      if ($info_numero->delete()) {
+        $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+      } else {
+        $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+      }
+    }
+
+    $info_numero = new InfoNumeros;
+    foreach($temp_info_numeros as $temp_info_numero){
+      $info_numero->persona_id = $persona->id;
+      $info_numero->numero = $temp_info_numero->numero;
+      $info_numero->descripcion = $temp_info_numero->descripcion;
+      $info_numero->estado = $temp_info_numero->estado_numero;;
+      $info_numero->estado = $temp_info_numero->estado_numero;;
+      if ($info_numero->save()) {
+        $result = ['successMessage' => 'TempDatoPersonale creada con éxito'];
+      } else {
+        $result = ['errorMessage' => 'No se pudo crear el TempDatoPersonale'];
+      }
+
+    }
   }
 }

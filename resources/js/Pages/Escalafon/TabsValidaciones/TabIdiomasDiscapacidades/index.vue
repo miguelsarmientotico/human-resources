@@ -31,7 +31,7 @@
     </div>
     <div class="card">
       <div class="card-header" role="tablist">
-        <b-card no-body class="mb-1" v-for="(temp_idioma, index) in temp_info_idiomas" :key="index">
+        <b-card no-body class="mb-1" v-for="(temp_idioma, index) in tempInfoIdiomas" :key="index">
           <b-card-header header-tag="header" class="p-1" role="tab">
             <b-button block v-b-toggle="'accordion-idioma-' + index" variant="info">{{temp_idioma.idioma.descripcion}}
             </b-button>
@@ -42,32 +42,64 @@
                 <b-col>
                   <div class="card-header">
                     <b-row>
-                      <b-col>
-                        <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
-                          <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
-                            :value="temp_idioma.idioma.descripcion" required>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
-                          <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
-                            :value="temp_idioma.nivel_conversacion" required>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-col>
-                      <b-col>
-                        <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
-                          <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
-                            :value="temp_idioma.nivel_escritura" required>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-col>
+                      <h3 class="mx-auto mt-4">Informacion Anterior</h3>
+                    </b-row>
+                    <b-row class="mb-2">
+                      <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
+                        <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
+                          :value="temp_idioma.idioma.descripcion" required disabled>
+                        </b-form-input>
+                      </b-form-group>
+                    </b-row>
+                    <b-row class="mb-2">
+                      <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
+                        <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
+                          :value="temp_idioma.nivel_conversacion" required disabled>
+                        </b-form-input>
+                      </b-form-group>
+                    </b-row>
+                    <b-row class="mb-2">
+                      <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
+                        <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
+                          :value="temp_idioma.nivel_escritura" required disabled>
+                        </b-form-input>
+                      </b-form-group>
+                    </b-row>
+                    <b-row class="border-top border-dark">
+                      <h3 class="mx-auto mt-4">Informacion Nueva</h3>
+                    </b-row>
+                    <b-row class="mb-2">
+                      <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
+                        <b-form-select v-model="temp_idioma.idioma_id" :disabled="accionTempIdiomas[index]=='Mostrar'"
+                          class="mt-0 input" trim>
+                          <option v-for="idioma in idiomas" :key="idioma.id" :value="idioma.id">
+                            {{ idioma.descripcion }}
+                          </option>
+                        </b-form-select>
+                      </b-form-group>
+                    </b-row>
+                    <b-row class="mb-2">
+                      <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
+                        <b-form-select v-model.trim="temp_idioma.nivel_conversacion" class="mt-0 input"
+                          :disabled="accionTempIdiomas[index]=='Mostrar'" :options="optionsIdiomasNivel" trim>
+                        </b-form-select>
+                      </b-form-group>
+                    </b-row>
+                    <b-row class="mb-2">
+                      <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
+                        <b-form-select v-model.trim="temp_idioma.nivel_escritura" class="mt-0 input"
+                          :disabled="accionTempIdiomas[index]=='Mostrar'" :options="optionsIdiomasNivel" trim>
+                        </b-form-select>
+                      </b-form-group>
                     </b-row>
                     <b-row>
-                      <b-button  @click="accion = 'Editar'" variant="warning">Editar Datos
+                      <b-button v-if="accionTempIdiomas[index]=='Mostrar'"
+                        v-on:click="cambiarEstadoIdioma(index,'Editar')" variant="warning">
+                        Editar
                       </b-button>
-                      <b-button v-if="accion == 'Editar'" @click="actualizar" variant="success">
+                      <b-button v-if="accionTempIdiomas[index]=='Editar'" variant="success"
+                        @click="actualizarTempIdiomas(index)"
+                      >
                         Actualizar
                       </b-button>
                     </b-row>
@@ -95,7 +127,7 @@
     </div>
     <div class="card">
       <div class="card-header" role="tablist">
-        <b-card no-body class="mb-1" v-for="(temp_discapacidad, index) in temp_info_discapacidades" :key="index">
+        <b-card no-body class="mb-1" v-for="(temp_discapacidad, index) in tempInfoDiscapacidades" :key="index">
           <b-card-header header-tag="header" class="p-1" role="tab">
             <b-button block v-b-toggle="'accordion-discapacidad-' + index" variant="info">
               {{temp_discapacidad.tipo_discapacidad.descripcion}}
@@ -107,13 +139,38 @@
                 <b-col>
                   <div class="card-header">
                     <b-row>
-                      <b-col>
-                        <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
-                          <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
-                            :value="temp_discapacidad.tipo_discapacidad.descripcion" required>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-col>
+                      <h3 class="mx-auto mt-4">Informacion Anterior</h3>
+                    </b-row>
+                    <b-row>
+                      <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
+                        <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
+                          :value="temp_discapacidad.tipo_discapacidad.descripcion" required disabled>
+                        </b-form-input>
+                      </b-form-group>
+                    </b-row>
+                    <b-row class="border-top border-dark">
+                      <h3 class="mx-auto mt-4">Informacion Nueva</h3>
+                    </b-row>
+                    <b-row>
+                      <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
+                         <b-form-select v-model="temp_discapacidad.tipo_discapacidad_id" :disabled="accionTempDiscapacidades[index]=='Mostrar'"
+                          class="mt-0 input" trim>
+                          <option v-for="discapacidad in tipo_discapacidades" :key="discapacidad.id" :value="discapacidad.id">
+                            {{ discapacidad.descripcion }}
+                          </option>
+                        </b-form-select>
+                      </b-form-group>
+                    </b-row>
+                    <b-row class="justify-content-center">
+                      <b-button v-if="accionTempDiscapacidades[index]=='Mostrar'"
+                        v-on:click="cambiarEstadoDiscapacidad(index,'Editar')" variant="warning">
+                        Editar
+                      </b-button>
+                      <b-button v-if="accionTempDiscapacidades[index]=='Editar'" variant="success"
+                        @click="actualizarTempDiscapacidades(index)"
+                      >
+                        Actualizar
+                      </b-button>
                     </b-row>
                   </div>
                 </b-col>
@@ -160,7 +217,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion","info_validaciones","validacion", "temp_info_idiomas", "temp_info_discapacidades"],
+  props: ["info_validacion","info_validaciones","validacion", "temp_info_idiomas", "temp_info_discapacidades", "idiomas", "tipo_discapacidades"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -173,6 +230,11 @@ export default {
     //console.log(responseUbigeos);
     return {
       accion: "",
+      optionsIdiomasNivel:[
+        {value: 'BÁSICO   ', text: 'BÁSICO'},
+        {value: 'INTERMEDIO   ', text: 'INTERMEDIO'},
+        {value: 'AVANZADO   ', text: 'AVANZADO'},
+      ],
       tempObservacion: {
         observacion: ""
       },
@@ -183,24 +245,33 @@ export default {
       selected: null,
       options: [
         { value: null, text: 'Seleccione una opcion' }
-      ]
+      ],
+      tempInfoIdiomas: [],
+      tempInfoDiscapacidades: [],
+      accionTempIdiomas: [],
+      accionTempDiscapacidades: [],
       // datapicker'
     };
   },
   created() {
-    console.log("idiomas",this.temp_info_idiomas);
-    console.log("discapacidades",this.temp_info_discapacidades);
-    if (!this.dependencia || !this.dependencia.id) {
+    console.log("tipo discapacidades", this.tipo_discapacidades)
+    this.temp_info_idiomas.map(()=>{
+      this.accionTempIdiomas.push("");
+    });
+    this.temp_info_discapacidades.map(()=>{
+      this.accionTempDiscapacidades.push("");
+    });
+    if (!this.temp_info_idiomas && this.temp_info_discapacidades ) {
       this.accion = "Crear";
     } else {
-      this.institucionForm = {
-        nombre: this.dependencia.nombre,
-        parent_id: this.dependencia.parent_id,
-        acronimo: this.dependencia.acronimo,
-        short: this.dependencia.short,
-      };
-
-      this.accion = "Mostrar";
+      this.tempInfoIdiomas = this.temp_info_idiomas;
+      this.tempInfoDiscapacidades = this.temp_info_discapacidades;
+      this.temp_info_idiomas.map((element, index)=>{
+        this.accionTempIdiomas[index]="Mostrar";
+      });
+      this.temp_info_discapacidades.map((element, index)=>{
+        this.accionTempDiscapacidades[index]="Mostrar";
+      });
     }
   },
   methods: {
@@ -209,6 +280,18 @@ export default {
         return "";
       }
       return value.toUpperCase();
+    },
+    cambiarEstadoIdioma(index,value){
+      // debugger;
+      this.accionTempIdiomas[index] = value;
+      this.$forceUpdate();
+      // this.refreshTable();
+    },
+    cambiarEstadoDiscapacidad(index,value){
+      // debugger;
+      this.accionTempDiscapacidades[index] = value;
+      this.$forceUpdate();
+      // this.refreshTable();
     },
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
@@ -238,6 +321,16 @@ export default {
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
       return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
+    },
+    actualizarTempIdiomas(index) {
+      this.$inertia.put(route("escalafon.temp_info_idiomas.update", [this.temp_info_idiomas[index].id]), this.tempInfoIdiomas[index]);
+      this.accionTempIdiomas[index] = 'Mostrar';
+      //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
+    },
+    actualizarTempDiscapacidades(index) {
+      this.$inertia.put(route("escalafon.temp_info_discapacidades.update", [this.temp_info_discapacidades[index].id]), this.tempInfoDiscapacidades[index]);
+      this.accionTempDiscapacidades[index] = 'Mostrar';
+      //this.$inertia.put(route("escalafon.tab_datos_personales.update", [this.info_validacion.id]), this.tempPersonaForm);
     },
   },
 };

@@ -8,6 +8,9 @@ use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
 use App\Models\TempInfoIdioma;
 use App\Models\TempInfoDiscapacidad;
+use App\Models\Idioma;
+use App\Models\TipoDiscapacidad;
+use App\Models\TipoDocumento;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -35,6 +38,10 @@ class TabIdiomasDiscapacidadesController extends Controller
       ->with('documento_legajo.archivo', 'idioma')
       ->orderBy('id','ASC')
       ->get();
+    
+    $idiomas = Idioma::select('*')
+      ->orderBy('id', 'ASC')
+      ->get();
 
     $temp_info_discapacidades = TempInfoDiscapacidad::select('*')
       ->where('info_validacion_id', $info_validacion->id)
@@ -42,7 +49,11 @@ class TabIdiomasDiscapacidadesController extends Controller
       ->orderBy('id','ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabIdiomasDiscapacidades/index', compact('info_validacion','info_validaciones', 'validacion', 'temp_info_idiomas', 'temp_info_discapacidades'));
+    $tipo_discapacidades = TipoDiscapacidad::select('*')
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    return Inertia::render('Escalafon/TabsValidaciones/TabIdiomasDiscapacidades/index', compact('info_validacion','info_validaciones', 'validacion', 'temp_info_idiomas', 'idiomas', 'temp_info_discapacidades', 'tipo_discapacidades'));
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){

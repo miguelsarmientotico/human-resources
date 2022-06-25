@@ -36,7 +36,7 @@
             <b-button variant="danger" :disabled="!estadoFinalizar">Faltante</b-button>
           </inertia-link>
           <inertia-link
-            :href="route('escalafon.tabs_validaciones.finalizar', validacion)"
+            :href="route('escalafon.tabs_validaciones.finalizar', info_validaciones[0])"
             :disabled="!estadoFinalizar"
           >
             <b-button variant="success" :disabled="!estadoFinalizar">Finalizar</b-button>
