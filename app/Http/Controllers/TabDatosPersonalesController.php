@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Validacione;
 use App\Models\InfoValidacion;
+use App\Models\InfoNumeros;
 use App\Models\TipoValidacione;
 use App\Models\TempPersona;
 use App\Models\Persona;

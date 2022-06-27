@@ -70,7 +70,7 @@ class TempInfoEstudioController extends Controller
     return redirect()->route('escalafon.temp_info_estudios.index')->with($result);
   }
 
-  public function update(Request $request, TempEstudio $temp_info_estudio)
+  public function update(TempEstudio $temp_info_estudio, Request $request)
   {
     $input = $request->validate([
       'escuela_grado' => 'required',
