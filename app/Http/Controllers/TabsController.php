@@ -54,10 +54,6 @@ class TabsController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
-<<<<<<< HEAD
-    //dd($info_validacion);
-=======
->>>>>>> 2fc72a5a857915b957b9c37dfc181a365b3554a5
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
