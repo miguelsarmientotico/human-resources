@@ -49,16 +49,15 @@ class TabsController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
-    dd($info_validacion);
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
-    foreach($info_validaciones as $info_validacion){
-      $name = $info_validacion->tipo_validacion->controlador;
-      app()->call("App\Http\Controllers\\$name@finalizar", [$info_validacion]);
-    }
+    // foreach($info_validaciones as $info_validacion){
+    //   $name = $info_validacion->tipo_validacion->controlador;
+      app()->call("App\Http\Controllers\TabDocumentosIdentidadController@finalizar", [$info_validacion]);
+    //}
   }
 
 }
