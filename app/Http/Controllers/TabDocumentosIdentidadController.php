@@ -8,6 +8,8 @@ use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
 use App\Models\TempDocumentoIdentidad;
 use App\Models\DocumentoIdentidad;
+use App\Models\Persona;
+use App\Models\TempPersona;
 use App\Models\TipoDocumento;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
@@ -79,11 +81,16 @@ class TabDocumentosIdentidadController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
-    // $temp_documento_identidades = TempDocumentoIdentidad::select('*')
-    //   ->where('info_validacion_id', $info_validacion->id)
-    //   ->orderBy('id', 'ASC')
-    //   ->get();
-    // dd($info_validacion);
-    \Log::info("temp documento ");
+  // $validacion = Validacione::select('*')
+  //   ->where('id', $info_validacion->validacion_id)
+  //   ->with('validacion.persona')
+  //   ->first();
+  // $persona = Persona::select('*')
+  //   ->where('id', $validacion->persona_id)
+  //   ->first();
+  // $temp_persona = TempPersona::select('*')
+  //   ->where('info_validacion_id', $info_validacion->id)
+  //   ->first();
+    \Log::info("temp documento ".$info_validacion);
   }
 }
