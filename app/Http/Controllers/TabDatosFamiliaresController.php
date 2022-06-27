@@ -8,17 +8,21 @@ use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
 use App\Models\TempInfoFamiliar;
 use Inertia\Inertia;
+use App\Models\TempInfoDireccion;
+use App\Models\TempInfoNumero;
+use App\Models\Familia;
+use App\Models\InfoDireccion;
+use App\Models\InfoNumeros;
+use App\Models\Ubigeo;
 use Illuminate\Support\Facades\Hash;
 
 class TabDatosFamiliaresController extends Controller
 {
-  public function createTab
-(){
+  public function createTab(){
     return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione','validaciones'));
   }
 
   public function showTab(InfoValidacion $info_validacion){
-
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
@@ -28,12 +32,95 @@ class TabDatosFamiliaresController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
-    $temp_info_familiares = TempInfoFamiliar::select('*')
-      ->where('info_validacion_id', $info_validacion->id)
+    $temp_info_familiares = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
+      ->select('temp_info_familiares.*', 'p.*')
+      ->where('temp_info_familiares.titular_persona_id', $validacion->persona_id)
+      ->orderBy('temp_info_familiares.id', 'ASC')
       ->get();
 
+    $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $temp_info_familiares->pluck('familiar_persona_id'))->get();
+
+    foreach( $direccion_familiares as $i => $df ) {
+      $numero_familiares = TempInfoNumero::where('persona_id', $df->persona_id)->first();
+
+      $temp_info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
+      $temp_info_familiares[$i]->direccion = $df->direccion;
+      $temp_info_familiares[$i]->referencia =$df->referencia;
+
+      if($numero_familiares != null){
+          $temp_info_familiares[$i]->numero_id = $numero_familiares->id;
+          $temp_info_familiares[$i]->numero = $numero_familiares->numero;
+          $temp_info_familiares[$i]->descripcion = $numero_familiares->descripcion;
+          $temp_info_familiares[$i]->estado_numero = $numero_familiares->estado_numero;
+      }
+
+
+      if($df->ubigeo_info->parent_id != null){
+
+        
+          $distrito = Ubigeo::select('description')->where('id', $df->ubigeo_info->id)->first();
+          $temp_info_familiares[$i]->distrito = $distrito->description;
+
+          $provincia= Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->id)->first();
+          $temp_info_familiares[$i]->provincia = $provincia->description;
+        
+          $departamento= Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id)->first();
+          $temp_info_familiares[$i]->departamento = $departamento->description;
+          // $temp_info_familiares[$i]->departamento = Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id)->first()->pluck('description')->first();
+          $temp_info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+      } else {
+          $temp_info_familiares[$i]->pais = $df->ubigeo_info->description;
+      }
+    }
+
+    $info_familiares = Familia::join('personas as p', 'p.id', 'familiares.familiar_persona_id')
+            ->select('familiares.*', 'p.*')
+            ->where('familiares.titular_persona_id', $validacion->persona_id)
+            ->orderBy('familiares.id', 'ASC')
+            ->get();
+
+    $direccion_familiares = InfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
+
+    foreach( $direccion_familiares as $i => $df ) {
+        $numero_familiares = InfoNumeros::where('persona_id', $df->persona_id)->first();
+        // dd($direccion_familiares->toArray());
+        $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
+        $info_familiares[$i]->direccion = $df->direccion;
+        $info_familiares[$i]->referencia =$df->referencia;
+
+        if($numero_familiares != null){
+            $info_familiares[$i]->numero_id = $numero_familiares->id;
+            $info_familiares[$i]->numero = $numero_familiares->numero;
+            $info_familiares[$i]->descripcion = $numero_familiares->descripcion;
+            $info_familiares[$i]->estado = $numero_familiares->estado;
+        }
+
+        if($df->ubigeo_info->parent_id != null){
+
+            $distrito = Ubigeo::select('description')->where('id', $df->ubigeo_info->id)->first();
+            $info_familiares[$i]->distrito = $distrito->description;
+
+            $provincia= Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->id)->first();
+            $info_familiares[$i]->provincia = $provincia->description;
+
+            $departamento= Ubigeo::select('description')->where('id', $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id)->first();
+            $info_familiares[$i]->departamento = $departamento->description;
+
+
+            $info_familiares[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+        } else {
+            $info_familiares[$i]->pais = $df->ubigeo_info->description;
+        }
+    }
+
+
+    // \Log::info( "info_validaciones:" . $info_validaciones);
+    // \Log::info( "validacion:" . $validacion);
+     \Log::info( "temp_info_familiares:" . $temp_info_familiares);
+    // \Log::info( "info_familiares:" . $info_familiares);
+
     //temp datos familiares -> info validacion
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('validacion','info_validaciones', 'info_validacion', 'temp_info_familiares'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('validacion','info_validaciones', 'info_validacion', 'temp_info_familiares', 'info_familiares'));
   }
 
   public function update(){

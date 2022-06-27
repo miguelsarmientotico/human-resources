@@ -429,6 +429,17 @@
     </b-container>
     <b-container>
       <!-- <b-card> -->
+        <b-form-group
+          :state="validar_declaracion_jurada"
+          invalid-feedback="Debe Aceptar los Términos y Condiciones"
+          class="text-center"               
+          >
+          <b-alert show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
+            <b-form-checkbox  v-model="form.desclaracion_jurada" size="sm" style="font-size: 14px; font-family: 'Poppins',
+            'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
+            "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
+          </b-alert>
+        </b-form-group>
         <b-row>
           <b-col class="text-center">
             <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -501,6 +512,8 @@ export default {
         paisDNI: "PERU",
         departamentoDNI: null,
         provinciaDNI: null,
+
+        desclaracion_jurada:null,
       },
 
       optionPais:[],
@@ -572,7 +585,7 @@ export default {
     }
     this.loadPaises();
     this.loadDepartamentos();
-    setTimeout(() => this.is_loading = true, 750);
+    this.is_loading = true;
   },
   watch: {
     "form.departamentoN" (val) {
@@ -726,6 +739,9 @@ export default {
         return (this.form_dni.referencia == null) ? false : this.form_dni.referencia.length > 0 && this.form_dni.referencia.length < 251;
       return (this.form_dni.referencia == null) ? null : this.form_dni.referencia.length > 0 && this.form_dni.referencia.length < 251;
     },
+    validar_declaracion_jurada(){
+      return (this.state_registro && this.form.desclaracion_jurada == null) ?  false : true;
+    },
   },
   methods: {
     validar(){
@@ -748,6 +764,7 @@ export default {
 
       if(this.validar_direccionN == false || this.validar_referenciaN == false ||
         this.validar_direccionDA == false || this.validar_referenciaDA == false ||
+        this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
         this.validar_direccionDNI == false || this.validar_referenciaDNI == false)
           return;
 

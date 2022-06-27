@@ -13,6 +13,7 @@ class Ubigeo extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'id',
         'pais',
         'dpto',
         'prov',

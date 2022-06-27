@@ -216,7 +216,7 @@
                     <div
                         class="text-center text-light rounded container"
                         :style="accion == 'Crear' || accion == 'Editar' ? 
-                        'background-color: #113b66; width: 700px' : 'background-color: #c4c0c1; width: 700px'"
+                        'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
                       >
                         <label>
                           <div
@@ -226,7 +226,7 @@
                               Click para subir archivo
                             </span>
                             <span v-else>
-                              Click para subir archivo de {{titleDocumento}}
+                              Click para subir archivo de: <br v-if="titleDocumento.length > 8"><b>{{titleDocumento}}</b>
                             </span> 
                           </div>
                          
@@ -242,6 +242,16 @@
                   </div>
                 </div>
               </div>
+              <b-form-group
+                  :state="validar_declaracion_jurada"
+                  invalid-feedback="Debe Aceptar los Términos y Condiciones"               
+              >
+                <b-alert show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
+                  <b-form-checkbox  v-model="documentoForm.desclaracion_jurada" size="sm" style="font-size: 14px; font-family: 'Poppins',
+                  'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
+                  "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
+                </b-alert>
+              </b-form-group>
           </b-card-body>
         </b-row>
         <b-row>
@@ -299,6 +309,7 @@ export default {
         persona_id: this.persona_id,
         es_principal: this.principal,
         tipo_documento_legajo_id: 1,
+        desclaracion_jurada:null,
       },
       files: {
         status_doc: null,
@@ -333,7 +344,6 @@ export default {
     }
     this.tipo = this.principal ? "Principal" : "Adicional";
     this.buscarDocuTipo();
-    setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
     validar_tipoD() {
@@ -371,12 +381,15 @@ export default {
         return (this.documentoForm.grado_militar == null) ? false : this.documentoForm.grado_militar.length > 0 && this.documentoForm.grado_militar.length <= 50;
       return (this.documentoForm.grado_militar == null) ? null : this.documentoForm.grado_militar.length > 0 && this.documentoForm.grado_militar.length <= 50;
     },
+    validar_declaracion_jurada(){
+      return (this.state_registro && this.documentoForm.desclaracion_jurada == null) ?  false : true;
+    },
   },
   methods: {
     validar(){
       this.state_registro = true;
 
-      if(this.validar_tipoD == false || this.validar_numD == false || this.validar_fechaV == false)
+      if(this.validar_tipoD == false || this.validar_numD == false || this.validar_fechaV == false || this.validar_discapacidadT == false  || this.validar_declaracion_jurada == false)
         return;
 
       if(this.documentoForm.tipo_documento_id == '5' && this.validar_categoria == false)
@@ -524,37 +537,36 @@ export default {
         this.files.file_doc = null;
     },
     async buscarDocuTipo() {
-      // console.log("documento Identidad " + this.documentoForm.tipo_documento_id);
-    
-       
-     
     if(this.rol != 5){
       await axios
         .get(`api/docu_tipos/tipo-documentos`)
         .then(response => {
           this.tipo_documentos = response.data;
+          this.is_loading = true;
         })
         .catch(error => {
           console.log(error);
         });
     }else{
       if(this.documentoForm.tipo_documento_id!=null){
-      await axios
-        .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
-        .then(response => {
-          this.tipo_documentos_filtro = response.data;
-          // console.log("este es " + this.tipo_documentos_filtro);
-        })
-        .catch(error => {
-          console.log(error);
-        });
+        await axios
+          .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
+          .then(response => {
+            this.tipo_documentos_filtro = response.data;
+            this.is_loading = true;
+          })
+          .catch(error => {
+            console.log(error);
+          });
       }
       await axios
         .post(`api/docu_tipos/tipo-documentos_temp/${this.persona_id}`)
         .then(response2 => {
            this.tipo_documentos= response2.data;
+           this.is_loading = true;
            if(this.info_documento || this.info_documento.id){
               this.tipo_documentos.push(this.tipo_documentos_filtro);
+              this.is_loading = true;
            }
         })
          .catch(error => {

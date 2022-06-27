@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Validacione;
+use App\Models\Persona;
 use Illuminate\Http\Request;
 use App\Models\Validacion;
 use App\Models\InfoValidacion;
@@ -17,7 +18,11 @@ class TabsController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
-    return Inertia::render('Escalafon/TabsValidaciones/index', compact('info_validaciones'));
+
+    $persona= Persona::select('*')
+      ->where('id', $validacion->persona_id)
+      ->first();
+    return Inertia::render('Escalafon/TabsValidaciones/index', compact('info_validaciones','persona'));
   }
 
   public function cambiar_estado(InfoValidacion $info_validacion, Request $request){

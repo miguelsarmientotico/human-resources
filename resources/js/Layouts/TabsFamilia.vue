@@ -501,6 +501,17 @@
                 </b-col>
               </b-row>
             </div>
+            <b-form-group
+              :state="validar_declaracion_jurada"
+              invalid-feedback="Debe Aceptar los Términos y Condiciones"
+              class="text-center"               
+              >
+              <b-alert show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
+                <b-form-checkbox  v-model="familiarForm.desclaracion_jurada" size="sm" style="font-size: 14px; font-family: 'Poppins',
+                'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
+                "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
+              </b-alert>
+            </b-form-group>
             <b-row>
               <b-col class="text-center">
                 <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
@@ -555,6 +566,7 @@ export default {
         celular: null,
         estado_civil: "No Disponible",
         es_unsa: null,
+        desclaracion_jurada:null,
       },
       form_nacimiento: {
         ubigeo_id: null,
@@ -667,7 +679,7 @@ export default {
     this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
     this.loadPaises();
     this.loadDepartamentos();
-    setTimeout(() => this.is_loading = true, 750);
+    this.is_loading = true;
   },
   computed: {
     validar_nombre() {
@@ -722,6 +734,9 @@ export default {
       if(this.state_registro)
         return (this.familiarForm.fecha_nacimiento == null) ? false : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
       return (this.familiarForm.fecha_nacimiento == null) ? null : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
+    },
+    validar_declaracion_jurada(){
+      return (this.state_registro && this.familiarForm.desclaracion_jurada == null) ?  false : true;
     },
     // validar_EstadoC(){
     //   if(this.state_registro)
@@ -805,6 +820,7 @@ export default {
         this.validar_apellidoP == null || this.validar_apellidoP == false ||
         this.validar_apellidoM == null || this.validar_apellidoM == false ||
         this.validar_correoP == null || this.validar_correoP == false ||
+        this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
         // this.validar_celular == null || this.validar_celular == false ||
         // this.validar_telefono == null || this.validar_telefono == false ||
         this.validar_sexo == null || this.validar_sexo == false ||
