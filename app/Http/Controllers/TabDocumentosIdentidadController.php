@@ -79,11 +79,33 @@ class TabDocumentosIdentidadController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
-    // $temp_documento_identidades = TempDocumentoIdentidad::select('*')
-    //   ->where('info_validacion_id', $info_validacion->id)
-    //   ->orderBy('id', 'ASC')
-    //   ->get();
-    // dd($info_validacion);
-    \Log::info("temp documento ");
+
+    $info_validaciones= InfoValidacion::select('*')
+      ->where('validacion_id', $info_validacion->validacion_id)
+      ->with('tipo_validacion')
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    $id_persona = Validacione::select('*')
+      ->where('id', $info_validaciones[0]->validacion_id)
+      ->orderBy('id', 'ASC')
+      ->first();
+
+    $documentoIdentidad = DocumentoIdentidad::select('*')
+      ->where('persona_id', $id_persona->persona_id)
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    $info_tempDocumentoIdentidad= TempDocumentoIdentidad::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->with('documento_legajo.archivo','tipo_documento')
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    \Log::info("info_validacion: ".$info_validacion);
+    \Log::info("id_persona: ".$id_persona);
+    \Log::info("documentoIdentidad: ".$documentoIdentidad);
+    \Log::info("info_tempDocumentoIdentidad: ".$info_tempDocumentoIdentidad);
+
   }
 }
