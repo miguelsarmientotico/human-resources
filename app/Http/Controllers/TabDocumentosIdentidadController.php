@@ -102,10 +102,10 @@ class TabDocumentosIdentidadController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
-    \Log::info("info_validacion: ".$info_validacion);
-    \Log::info("id_persona: ".$id_persona);
-    \Log::info("documentoIdentidad: ".$documentoIdentidad);
-    \Log::info("info_tempDocumentoIdentidad: ".$info_tempDocumentoIdentidad);
+    // \Log::info("info_validacion: ".$info_validacion);
+    // \Log::info("id_persona: ".$id_persona);
+    // \Log::info("documentoIdentidad: ".$documentoIdentidad);
+    // \Log::info("info_tempDocumentoIdentidad: ".$info_tempDocumentoIdentidad);
 
   }
 }
