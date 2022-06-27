@@ -97,8 +97,11 @@
                     <b-badge variant="darkred" align="right">Estado Civil:</b-badge>
                   </b-col>
                   <b-col class="text-left">
-                    <span>
+                    <span v-if="this.persona.estado_civil != null">
                       <b> {{this.persona.estado_civil}} </b>
+                    </span>
+                    <span v-if="this.persona.grupo_sanguineo == null">
+                      <b> NO DISPONIBLE </b>
                     </span>
                   </b-col>
                 </b-row>
@@ -107,8 +110,11 @@
                     <b-badge variant="darkred" align="right">Grupo Sanguineo:</b-badge>
                   </b-col>
                   <b-col class="text-left">
-                    <span>
+                    <span v-if="this.persona.grupo_sanguineo != null">
                       <b> {{this.persona.grupo_sanguineo}} </b>
+                    </span>
+                    <span v-if="this.persona.grupo_sanguineo == null">
+                      <b> NO DISPONIBLE </b>
                     </span>
                   </b-col>
                 </b-row>
