@@ -13,6 +13,7 @@ use App\Models\TempPersona;
 use App\Models\TipoDocumento;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Constraint\Count;
 
 class TabDocumentosIdentidadController extends Controller
 {
@@ -67,12 +68,6 @@ class TabDocumentosIdentidadController extends Controller
   public function actualizarDocumento(InfoValidacion $info_validacion, Request $request )
   {
 
-    // foreach ($request as $key => $detalle) {
-    //   \Log::info("aaa".$detalle);
-    // }
-    // $newData = $request->all();
-    // $form = json_decode($newData['documento']);
-    // \Log::info("2_".$form);
   }
   public function store(){
   }
@@ -81,16 +76,50 @@ class TabDocumentosIdentidadController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
-  // $validacion = Validacione::select('*')
-  //   ->where('id', $info_validacion->validacion_id)
-  //   ->with('validacion.persona')
-  //   ->first();
-  // $persona = Persona::select('*')
-  //   ->where('id', $validacion->persona_id)
-  //   ->first();
-  // $temp_persona = TempPersona::select('*')
-  //   ->where('info_validacion_id', $info_validacion->id)
-  //   ->first();
-    \Log::info("temp documento ".$info_validacion);
+
+    $info_validaciones= InfoValidacion::select('*')
+      ->where('validacion_id', $info_validacion->validacion_id)
+      ->with('tipo_validacion')
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    $id_persona = Validacione::select('*')
+      ->where('id', $info_validaciones[0]->validacion_id)
+      ->orderBy('id', 'ASC')
+      ->first();
+
+    $documentoIdentidad = DocumentoIdentidad::select('*')
+      ->where('persona_id', $id_persona->persona_id)
+      ->orderBy('id', 'ASC')
+      ->get();
+
+    $info_tempDocumentoIdentidad= TempDocumentoIdentidad::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->with('documento_legajo.archivo','tipo_documento')
+      ->orderBy('id', 'ASC')
+      ->get();
+    $id_documento = $info_tempDocumentoIdentidad->pluck('tipo_documento')->pluck('id')->all();
+
+    
+    foreach($info_tempDocumentoIdentidad as $temp_identidad){
+
+      if($documentoIdentidad->contains('tipo_documento_id',$temp_identidad->tipo_documento->id)){
+      }else{
+        $documento_identidad = new DocumentoIdentidad;
+        $documento_identidad->tipo_documento_id = $temp_identidad->tipo_documento_id;
+        $documento_identidad->documento_legajo_id = $temp_identidad->documento_legajo_id;
+        $documento_identidad->numero_documento = $temp_identidad->numero_documento;
+        $documento_identidad->persona_id = $temp_identidad->persona_id;
+        $documento_identidad->fecha_vencimiento = $temp_identidad->fecha_vencimiento;
+        $documento_identidad->es_principal = $temp_identidad->es_principal;
+        $documento_identidad->servicio_militar = $temp_identidad->servicio_militar;
+        $documento_identidad->arma_militar = $temp_identidad->arma_militar;
+        $documento_identidad->clase_militar = $temp_identidad->clase_militar;
+        $documento_identidad->grado_militar = $temp_identidad->grado_militar;
+        $documento_identidad->categoria_licencia = $temp_identidad->categoria_licencia;
+        $documento_identidad->save();
+        \Log::info("Guardado");
+      }
+    }
   }
 }

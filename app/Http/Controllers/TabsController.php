@@ -59,8 +59,9 @@ class TabsController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
+    // \Log::info("aaaa ".$info_validaciones);
       app()->call("App\Http\Controllers\TabDocumentosIdentidadController@finalizar", [
-        "info_validacion" => $info_validacion
+        "info_validacion" => $info_validaciones[1]
       ]);
     //}
   }
