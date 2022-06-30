@@ -44,12 +44,18 @@ class TabDatosPersonalesController extends Controller
       ->orderBy('id','ASC')
       ->get();
 
+    $info_numeros = InfoNumeros::select('*')
+      ->where('persona_id', $validacion->persona->id)
+      ->orderBy('id','ASC')
+      ->get();
+
     return Inertia::render('Escalafon/TabsValidaciones/TabDatosPersonales/index', compact(
       'validacion',
       'info_validacion',
       'info_validaciones',
       'temp_persona',
-      'temp_info_numeros'
+      'temp_info_numeros',
+      'info_numeros'
     ));
   }
 
@@ -90,7 +96,7 @@ class TabDatosPersonalesController extends Controller
   public function finalizar(InfoValidacion $info_validacion){
     $validacion = Validacione::select('*')
       ->where('id', $info_validacion->validacion_id)
-      ->with('validacion.persona')
+      ->with('persona')
       ->first();
     $persona = Persona::select('*')
       ->where('id', $validacion->persona_id)
@@ -108,14 +114,14 @@ class TabDatosPersonalesController extends Controller
     $persona->grupo_sanguineo = $temp_persona->grupo_sanguineo;
     $persona->sexo = $temp_persona->sexo;
     $persona->estado_civil = $temp_persona->estado_civil;
-    
+    /**
+     *  Actualizacion de la tabla de personas 
+     */
     if ($persona->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
-
-    //return redirect()->back()->with($result);
 
     $temp_info_numeros = TempInfoNumero::select('*')
       ->where('info_validacion_id', $info_validacion->id)
@@ -125,27 +131,41 @@ class TabDatosPersonalesController extends Controller
       ->where('persona_id', $persona->id)
       ->orderBy('id','ASC')
       ->get();
+    $index = 0 ;
     foreach($info_numeros as $info_numero){
-      if ($info_numero->delete()) {
-        $result = ['successMessage' => 'Dependencia eliminada con éxito'];
-      } else {
-        $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+      if(array_key_exists($index, $temp_info_numeros)){
+        $info_numero->persona_id = $persona->id;
+        $info_numero->numero = $temp_info_numeros[$index]->numero;
+        $info_numero->descripcion = $temp_info_numeros[$index]->descripcion;
+        $info_numero->estado = $temp_info_numeros[$index]->estado_numero;;
+        if ($info_numero->update()) {
+          $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+        } else {
+          $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+        }
       }
+      else{
+        if ($info_numero->delete()) {
+          $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+        } else {
+          $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+        }
+      }
+      $index++;
     }
 
     $info_numero = new InfoNumeros;
-    foreach($temp_info_numeros as $temp_info_numero){
+    while(array_key_exists($index, $temp_info_numeros)){
       $info_numero->persona_id = $persona->id;
-      $info_numero->numero = $temp_info_numero->numero;
-      $info_numero->descripcion = $temp_info_numero->descripcion;
-      $info_numero->estado = $temp_info_numero->estado_numero;;
-      $info_numero->estado = $temp_info_numero->estado_numero;;
+      $info_numero->numero = $temp_info_numeros[$index]->numero;
+      $info_numero->descripcion = $temp_info_numeros[$index]->descripcion;
+      $info_numero->estado = $temp_info_numeros[$index]->estado_numero;;
       if ($info_numero->save()) {
         $result = ['successMessage' => 'TempDatoPersonale creada con éxito'];
       } else {
         $result = ['errorMessage' => 'No se pudo crear el TempDatoPersonale'];
       }
-
+      $index++;
     }
   }
 }

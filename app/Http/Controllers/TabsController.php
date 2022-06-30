@@ -54,7 +54,6 @@ class TabsController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
-    //dd($info_validacion);
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
@@ -62,7 +61,7 @@ class TabsController extends Controller
       ->get();
     foreach($info_validaciones as $info_validacion){
       $name = $info_validacion->tipo_validacion->controlador;
-      app()->call("App\Http\Controllers\\$name@finalizar", [$info_validacion]);
+      app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion'=>$info_validacion]);
     }
   }
 

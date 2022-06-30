@@ -31,6 +31,11 @@ class TabEstudiosRealizadosController extends Controller
       ->with('persona')
       ->first();
 
+    $estudios = TempEstudio::select('*') 
+      ->where('persona_id', $validacion->persona->id)
+      ->with('grado','institucion', 'documento_legajo.archivo')
+      ->get();
+
     $temp_estudios = TempEstudio::select('*') 
       ->where('info_validacion_id', $info_validacion->id)
       ->with('grado','institucion', 'documento_legajo.archivo')
@@ -44,7 +49,7 @@ class TabEstudiosRealizadosController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudios/index', compact('info_validaciones', 'info_validacion', 'validacion', 'temp_estudios', 'grados', 'instituciones'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudios/index', compact('info_validaciones', 'info_validacion', 'validacion', 'temp_estudios', 'grados', 'instituciones', 'estudios'));
   }
 
   public function update(){

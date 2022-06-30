@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Validacione;
 use App\Models\InfoValidacion;
+use App\Models\Persona;
 use App\Models\TipoValidacione;
 use App\Models\TempDocumentoIdentidad;
 use App\Models\DocumentoIdentidad;
@@ -42,15 +43,16 @@ class TabDocumentosIdentidadController extends Controller
       ->where('id', $info_validaciones[0]->validacion_id)
       ->orderBy('id', 'ASC')
       ->first();
-    $documentoIdentidad = DocumentoIdentidad::select('*')
+    $documento_identidades = DocumentoIdentidad::select('*')
       ->where('persona_id',  $id_persona->persona_id)
+      ->with('documento_legajo.archivo','tipo_documento')
       ->orderBy('id', 'ASC')
       ->get();
     $tipo_documento_identidades = TipoDocumento:: select('*') 
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documentoIdentidad','tipo_documento_identidades'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documento_identidades','tipo_documento_identidades'));
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){
@@ -79,9 +81,40 @@ class TabDocumentosIdentidadController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    $validacion = Validacione::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->with('persona')
+      ->first();
+    $persona = Persona::select('*')
+      ->where('id', $validacion->persona_id)
+      ->first();
+    $documento_identidades = DocumentoIdentidad::select('*')->where('persona_id', $persona->id)
+    ->get();
+
     $temp_documento_identidades = TempDocumentoIdentidad::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->orderBy('id', 'ASC')
       ->get();
+    
+foreach($documento_identidades as $documento_identidad){
+  if ($documento_identidad->delete()) {
+    $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+  } else {
+    $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+  }
+}
+
+$documento_identidad = new DocumentoIdentidad;
+foreach($temp_documento_identidades as $temp_documento_identidad){
+  $documento_identidad->tipo_documento_id = $temp_documento_identidad->tipo_documento_id;
+  $documento_identidad->numero_documento = $temp_documento_identidad->numero_documento;
+  $documento_identidad->fecha_vencimiento = $temp_documento_identidad->fecha_vencimiento;
+  if ($documento_identidad->save()) {
+    $result = ['successMessage' => 'TempDatoPersonale creada con éxito'];
+  } else {
+    $result = ['errorMessage' => 'No se pudo crear el TempDatoPersonale'];
+  }
+
+}
   }
 }
