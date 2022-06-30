@@ -30,69 +30,65 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header" role="tablist">
-        <b-card no-body class="mb-1" v-for="(temp_estudio, index) in tempInfoEstudios" :key="index">
-          <b-card-header header-tag="header" class="p-1" role="tab">
-            <b-button block v-b-toggle="'accordion-' + index" variant="info">{{temp_estudio.grado.descripcion}}
-            </b-button>
-          </b-card-header>
-          <b-collapse :id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
-            <b-card-body>
-              <b-row>
-                <b-col>
-                  <div class="card-header">
-                    <b-row>
-                      <h3 class="mx-auto mt-4">Informacion Anterior</h3>
-                    </b-row>
+      <b-col>
+        <div class="card-header" role="tablist">
+          <b-card no-body class="mb-1" v-for="(temp_estudio, index) in tempInfoEstudios" :key="index">
+            <b-card-header header-tag="header" class="p-1" role="tab">
+              <b-button block v-b-toggle="'accordion-' + index" variant="info">{{temp_estudio.grado.descripcion}}
+              </b-button>
+            </b-card-header>
+            <b-collapse :id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
+              <b-card-body>
+                <b-row>
+                  <b-col>
+                    <div class="card-header">
+                      <b-row>
+                        <h3 class="mx-auto mt-4">Informacion Anterior</h3>
+                      </b-row>
+                      <div v-if="estudios.find((element)=>element.grado_id===temp_estudio.grado_id)">
+                        <b-row>
+                          <b-form-group id="input-group-1" label="Grado Academico:" label-for="input-2">
+                            {{estudios.find((element)=>element.grado_id===temp_estudio.grado_id).escuela_grado}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row>
+                          <b-form-group id="input-group-1" label="Descripcion Grado:" label-for="input-2">
+                            {{estudios.find((element)=>element.grado_id===temp_estudio.grado_id).grado.descripcion}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row>
+                          <b-form-group id="input-group-1" label="Fecha de Obtencion:" label-for="input-2">
+                            {{estudios.find((element)=>element.grado_id===temp_estudio.grado_id).fecha_obtencion}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row>
+                          <b-form-group id="input-group-1" label="Institucion:" label-for="input-2">
+                            {{estudios.find((element)=>element.grado_id===temp_estudio.grado_id).institucion.descripcion}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row>
+                          <b-form-group label="Validado por Sunedu" v-slot="{ ariaDescribedby }">
+                            <b-form-radio :v-model="estudio.validado_sunedu" :aria-describedby="ariaDescribedby"
+                              name="some-radios" value=true>Si</b-form-radio>
+                            <b-form-radio :v-model="estudio.validado_sunedu" :aria-describedby="ariaDescribedby"
+                              name="some-radios" value=false>No</b-form-radio>
+                          </b-form-group>
+                        </b-row>
+                      </div>
+                      <b-row class="border-top border-dark">
+                        <h3 class="mx-auto mt-4">Informacion Nueva</h3>
+                      </b-row>
                       <b-row>
                         <b-form-group id="input-group-1" label="Grado Academico:" label-for="input-2">
                           <b-form-input id="input-1" type="Grado Academico" placeholder="Grado Academico"
-                            :value="temp_estudio.escuela_grado" required disabled>
+                            :value="temp_estudio.escuela_grado" required
+                            :readonly="accionTempEstudios[index]=='Mostrar'">
                           </b-form-input>
                         </b-form-group>
                       </b-row>
                       <b-row>
                         <b-form-group id="input-group-1" label="Descripcion Grado:" label-for="input-2">
-                          <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
-                            :value="temp_estudio.grado.descripcion" required disabled>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-row>
-                      <b-row>
-                        <b-form-group id="input-group-1" label="Fecha de Obtencion:" label-for="input-2">
-                          <b-form-input id="input-1" type="Fecha de Obtencion" placeholder="Fecha de Obtencion"
-                            :value="temp_estudio.fecha_obtencion" required disabled>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-row>
-                      <b-row>
-                        <b-form-group id="input-group-1" label="Institucion:" label-for="input-2">
-                          <b-form-input id="input-1" type="Institucion" placeholder="Institucion"
-                            :value="temp_estudio.institucion.descripcion" required disabled>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-row>
-                      <b-row>
-                        <b-form-group label="Validado por Sunedu" v-slot="{ ariaDescribedby }">
-                          <b-form-radio :v-model="estudio.validado_sunedu" :aria-describedby="ariaDescribedby"
-                            name="some-radios" value=true>Si</b-form-radio>
-                          <b-form-radio :v-model="estudio.validado_sunedu" :aria-describedby="ariaDescribedby"
-                            name="some-radios" value=false>No</b-form-radio>
-                        </b-form-group>
-                      </b-row>
-                    <b-row class="border-top border-dark">
-                      <h3 class="mx-auto mt-4">Informacion Nueva</h3>
-                    </b-row>
-                      <b-row>
-                        <b-form-group id="input-group-1" label="Grado Academico:" label-for="input-2">
-                          <b-form-input id="input-1" type="Grado Academico" placeholder="Grado Academico"
-                            :value="temp_estudio.escuela_grado" required :readonly="accionTempEstudios[index]=='Mostrar'">
-                          </b-form-input>
-                        </b-form-group>
-                      </b-row>
-                      <b-row>
-                        <b-form-group id="input-group-1" label="Descripcion Grado:" label-for="input-2">
-                           <b-form-select v-model="temp_estudio.grado_id"
+                          <b-form-select v-model="temp_estudio.grado_id"
                             :disabled="accionTempEstudios[index]=='Mostrar'" class="mt-0 input" trim>
                             <option v-for="grado in grados" :key="grado.id" :value="grado.id">
                               {{ grado.descripcion }}
@@ -103,13 +99,14 @@
                       <b-row>
                         <b-form-group id="input-group-1" label="Fecha de Obtencion:" label-for="input-2">
                           <b-form-input id="input-1" type="date" placeholder="Fecha de Obtencion"
-                            :value="temp_estudio.fecha_obtencion" required :readonly="accionTempEstudios[index]=='Mostrar'">
+                            :value="temp_estudio.fecha_obtencion" required
+                            :readonly="accionTempEstudios[index]=='Mostrar'">
                           </b-form-input>
                         </b-form-group>
                       </b-row>
                       <b-row>
                         <b-form-group id="input-group-1" label="Institucion:" label-for="input-2">
-                           <b-form-select v-model="temp_estudio.institucion_id"
+                          <b-form-select v-model="temp_estudio.institucion_id"
                             :disabled="accionTempEstudios[index]=='Mostrar'" class="mt-0 input" trim>
                             <option v-for="institucion in instituciones" :key="institucion.id" :value="institucion.id">
                               {{ institucion.descripcion }}
@@ -125,38 +122,40 @@
                             name="some-radios" value=false>No</b-form-radio>
                         </b-form-group>
                       </b-row>
-                    <b-row class="justify-content-center">
-                      <b-button v-if="accionTempEstudios[index]=='Mostrar'" v-on:click="cambiarEstado(index,'Editar')"
-                        variant="warning">
-                        Editar
-                      </b-button>
-                      <b-button v-if="accionTempEstudios[index]=='Editar'" variant="success"
-                        @click="actualizarDatosEstudios(index)"
-                      >
-                        Actualizar
-                      </b-button>
-                    </b-row>
-                  </div>
-                </b-col>
-                <b-col>
+                      <b-row class="justify-content-center">
+                        <b-button v-if="accionTempEstudios[index]=='Mostrar'" v-on:click="cambiarEstado(index,'Editar')"
+                          variant="warning">
+                          Editar
+                        </b-button>
+                        <b-button v-if="accionTempEstudios[index]=='Editar'" variant="success"
+                          @click="actualizarDatosEstudios(index)">
+                          Actualizar
+                        </b-button>
+                      </b-row>
+                    </div>
+                  </b-col>
+                  <b-col>
 
-                  <b-card-text>
+                    <b-card-text>
 
-                    <iframe v-bind:src="showDocumentEspecific(temp_estudio.documento_legajo)" width="100%"
-                      height="800px" title="website" style="border: 10px solid black;">
-                    </iframe>
-                    <!-- <b-row class="text-center"> <b-col>
+                      <iframe v-bind:src="showDocumentEspecific(temp_estudio.documento_legajo)" width="100%"
+                        height="800px" title="website" style="border: 10px solid black;">
+                      </iframe>
+                      <!-- <b-row class="text-center"> <b-col>
                             <span class="p-2 text-white d-block bg-dark">Datos del Documento de Identidad</span>
                           </b-col>
                         </b-row> -->
 
-                  </b-card-text>
-                </b-col>
-              </b-row>
-            </b-card-body>
-          </b-collapse>
-        </b-card>
-      </div>
+                    </b-card-text>
+                  </b-col>
+                </b-row>
+              </b-card-body>
+            </b-collapse>
+          </b-card>
+        </div>
+      </b-col>
+      <b-col>
+      </b-col>
     </div>
     <div class="card">
       <b-row>
@@ -184,7 +183,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["validacion","info_validaciones","info_validacion","temp_estudios", "grados", "instituciones"],
+  props: ["validacion","info_validaciones","info_validacion","temp_estudios", "grados", "instituciones", "estudios"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,

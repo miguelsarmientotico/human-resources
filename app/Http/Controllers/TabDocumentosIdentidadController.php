@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Validacione;
 use App\Models\InfoValidacion;
+use App\Models\Persona;
 use App\Models\TipoValidacione;
 use App\Models\TempDocumentoIdentidad;
 use App\Models\DocumentoIdentidad;
-use App\Models\Persona;
 use App\Models\TempPersona;
 use App\Models\TipoDocumento;
 use Inertia\Inertia;
@@ -45,15 +45,16 @@ class TabDocumentosIdentidadController extends Controller
       ->where('id', $info_validaciones[0]->validacion_id)
       ->orderBy('id', 'ASC')
       ->first();
-    $documentoIdentidad = DocumentoIdentidad::select('*')
+    $documento_identidades = DocumentoIdentidad::select('*')
       ->where('persona_id',  $id_persona->persona_id)
+      ->with('documento_legajo.archivo','tipo_documento')
       ->orderBy('id', 'ASC')
       ->get();
     $tipo_documento_identidades = TipoDocumento:: select('*') 
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documentoIdentidad','tipo_documento_identidades'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documento_identidades','tipo_documento_identidades'));
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){

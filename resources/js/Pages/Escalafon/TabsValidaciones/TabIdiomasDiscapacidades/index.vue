@@ -44,27 +44,26 @@
                     <b-row>
                       <h3 class="mx-auto mt-4">Informacion Anterior</h3>
                     </b-row>
-                    <b-row class="mb-2">
-                      <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
-                        <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
-                          :value="temp_idioma.idioma.descripcion" required disabled>
-                        </b-form-input>
-                      </b-form-group>
-                    </b-row>
-                    <b-row class="mb-2">
-                      <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
-                        <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
-                          :value="temp_idioma.nivel_conversacion" required disabled>
-                        </b-form-input>
-                      </b-form-group>
-                    </b-row>
-                    <b-row class="mb-2">
-                      <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
-                        <b-form-input id="input-1" type="Descripcion Grado" placeholder="Descripcion Grado"
-                          :value="temp_idioma.nivel_escritura" required disabled>
-                        </b-form-input>
-                      </b-form-group>
-                    </b-row>
+                    <div v-if="info_idiomas.find((element)=>element.idioma_id===temp_idioma.idioma_id)">
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Idioma:" label-for="input-2">
+                          {{info_idiomas.find((element)=>element.idioma_id===temp_idioma.idioma_id).idioma.descripcion}}
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Nivel Conversacion:" label-for="input-2">
+                          {{info_idiomas.find((element)=>element.idioma_id===temp_idioma.idioma_id).nivel_conversacion}}
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Nivel Escritura:" label-for="input-2">
+                          {{info_idiomas.find((element)=>element.idioma_id===temp_idioma.idioma_id).nivel_escritura}}
+                        </b-form-group>
+                      </b-row>
+                    </div>
+                    <div v-else>
+                      No existe informacion del tipo de elemnto
+                    </div>
                     <b-row class="border-top border-dark">
                       <h3 class="mx-auto mt-4">Informacion Nueva</h3>
                     </b-row>
@@ -98,8 +97,7 @@
                         Editar
                       </b-button>
                       <b-button v-if="accionTempIdiomas[index]=='Editar'" variant="success"
-                        @click="actualizarTempIdiomas(index)"
-                      >
+                        @click="actualizarTempIdiomas(index)">
                         Actualizar
                       </b-button>
                     </b-row>
@@ -141,21 +139,25 @@
                     <b-row>
                       <h3 class="mx-auto mt-4">Informacion Anterior</h3>
                     </b-row>
-                    <b-row>
-                      <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
-                        <b-form-input id="input-1" type="Academico" placeholder="Grado Academico"
-                          :value="temp_discapacidad.tipo_discapacidad.descripcion" required disabled>
-                        </b-form-input>
-                      </b-form-group>
-                    </b-row>
+                    <div v-if="info_discapacidades.find((element)=>element.tipo_discapacidad_id===temp_discapacidad.tipo_discapacidad_id)">
+                      <b-row>
+                        <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
+                        {{info_discapacidades.find((element)=>element.tipo_discapacidad_id===temp_discapacidad.tipo_discapacidad_id).tipo_discapacidad.descripcion}}
+                        </b-form-group>
+                      </b-row>
+                    </div>
+                    <div v-else>
+                      No existe registro previo.
+                    </div>
                     <b-row class="border-top border-dark">
                       <h3 class="mx-auto mt-4">Informacion Nueva</h3>
                     </b-row>
                     <b-row>
                       <b-form-group id="input-group-1" label="Discapacidad:" label-for="input-2">
-                         <b-form-select v-model="temp_discapacidad.tipo_discapacidad_id" :disabled="accionTempDiscapacidades[index]=='Mostrar'"
-                          class="mt-0 input" trim>
-                          <option v-for="discapacidad in tipo_discapacidades" :key="discapacidad.id" :value="discapacidad.id">
+                        <b-form-select v-model="temp_discapacidad.tipo_discapacidad_id"
+                          :disabled="accionTempDiscapacidades[index]=='Mostrar'" class="mt-0 input" trim>
+                          <option v-for="discapacidad in tipo_discapacidades" :key="discapacidad.id"
+                            :value="discapacidad.id">
                             {{ discapacidad.descripcion }}
                           </option>
                         </b-form-select>
@@ -167,8 +169,7 @@
                         Editar
                       </b-button>
                       <b-button v-if="accionTempDiscapacidades[index]=='Editar'" variant="success"
-                        @click="actualizarTempDiscapacidades(index)"
-                      >
+                        @click="actualizarTempDiscapacidades(index)">
                         Actualizar
                       </b-button>
                     </b-row>
@@ -217,7 +218,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion","info_validaciones","validacion", "temp_info_idiomas", "temp_info_discapacidades", "idiomas", "tipo_discapacidades"],
+  props: ["info_validacion","info_validaciones","validacion", "temp_info_idiomas", "temp_info_discapacidades", "idiomas", "tipo_discapacidades", "info_idiomas", "info_discapacidades"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -231,9 +232,9 @@ export default {
     return {
       accion: "",
       optionsIdiomasNivel:[
-        {value: 'BÁSICO   ', text: 'BÁSICO'},
-        {value: 'INTERMEDIO   ', text: 'INTERMEDIO'},
-        {value: 'AVANZADO   ', text: 'AVANZADO'},
+        {value: 'BÁSICO', text: 'BÁSICO'},
+        {value: 'INTERMEDIO', text: 'INTERMEDIO'},
+        {value: 'AVANZADO', text: 'AVANZADO'},
       ],
       tempObservacion: {
         observacion: ""

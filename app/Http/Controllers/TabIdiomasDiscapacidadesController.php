@@ -9,6 +9,9 @@ use App\Models\TipoValidacione;
 use App\Models\TempInfoIdioma;
 use App\Models\TempInfoDiscapacidad;
 use App\Models\Idioma;
+use App\Models\InfoIdioma;
+use App\Models\InfoDiscapacidad;
+use App\Models\Persona;
 use App\Models\TipoDiscapacidad;
 use App\Models\TipoDocumento;
 use Inertia\Inertia;
@@ -33,6 +36,17 @@ class TabIdiomasDiscapacidadesController extends Controller
       ->with('persona')
       ->first();
 
+    $info_idiomas = InfoIdioma::select('*')
+      ->where('persona_id', $validacion->persona->id)
+      ->with('idioma')
+      ->orderBy('id','ASC')
+      ->get();
+    $info_discapacidades = InfoDiscapacidad::select('*')
+      ->where('persona_id', $validacion->persona->id)
+      ->with('tipo_discapacidad')
+      ->orderBy('id','ASC')
+      ->get();
+
     $temp_info_idiomas = TempInfoIdioma::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->with('documento_legajo.archivo', 'idioma')
@@ -53,35 +67,10 @@ class TabIdiomasDiscapacidadesController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabIdiomasDiscapacidades/index', compact('info_validacion','info_validaciones', 'validacion', 'temp_info_idiomas', 'idiomas', 'temp_info_discapacidades', 'tipo_discapacidades'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabIdiomasDiscapacidades/index', compact('info_validacion','info_validaciones', 'validacion', 'temp_info_idiomas', 'idiomas', 'temp_info_discapacidades', 'tipo_discapacidades', 'info_idiomas', 'info_discapacidades'));
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){
-    $temp_persona = TempPersona::select('*')
-      ->where('info_validacion_id', $info_validacion->id)
-      ->first();
-
-    $temp_info_numeros = TempInfoNumero::select('*')
-      ->where('info_validacion_id', $info_validacion->id)
-      ->orderBy('id','ASC')
-      ->get();
-    $temp_persona->nombres = $request->nombres;
-    $temp_persona->apellido_paterno = $request->apellido_paterno;
-    $temp_persona->apellido_materno = $request->apellido_materno;
-    $temp_persona->nacionalidad = $request->nacionalidad;
-    $temp_persona->fecha_nacimiento = $request->fecha_nacimiento;
-    $temp_persona->correo_institucional = $request->correo_institucional;
-    $temp_persona->correo_principal = $request->correo_principal;
-    $temp_persona->grupo_sanguineo = $request->grupo_sanguineo;
-    $temp_persona->sexo = $request->sexo;
-    $temp_persona->estado_civil = $request->estado_civil;
-    if ($temp_persona->update()) {
-      $result = ['successMessage' => 'Actualizado con éxito'];
-    } else {
-      $result = ['errorMessage' => 'No se pudo actualizar'];
-    }
-
-    return redirect()->back()->with($result);
   }
 
   public function store(){
@@ -91,17 +80,101 @@ class TabIdiomasDiscapacidadesController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    $validacion = Validacione::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->with('persona')
+      ->first();
+
     $temp_info_idiomas = TempInfoIdioma::select('*')
       ->where('info_validacion_id', $info_validacion->id)
-      ->with('documento_legajo.archivo')
       ->orderBy('id','ASC')
       ->get();
-
     $temp_info_discapacidades = TempInfoDiscapacidad::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->orderBy('id','ASC')
       ->get();
 
+    $info_idiomas = InfoIdioma::select('*')
+      ->where('persona_id', $validacion->persona->id)
+      ->orderBy('id','ASC')
+      ->get();
+    $info_discapacidades = InfoDiscapacidad::select('*')
+      ->where('persona_id', $validacion->persona->id)
+      ->orderBy('id','ASC')
+      ->get();
+    $index = 0 ;
+    foreach($info_idiomas as $info_idioma){
+      if(array_key_exists($index, $temp_info_idiomas)){
+        $info_idioma->persona_id = $validacion->persona->id;
+        $info_idioma->nivel_conversacion = $temp_info_idiomas[$index]->numero;
+        $info_idioma->nivel_escritura = $temp_info_idiomas[$index]->descripcion;
+        $info_idioma->documento_legajo_id = $temp_info_idiomas[$index]->estado_numero;;
+        $info_idioma->es_principal = $temp_info_idiomas[$index]->es_principal;
+        if ($info_idioma->update()) {
+          $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+        } else {
+          $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+        }
+      }
+      else{
+        if ($info_idioma->delete()) {
+          $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+        } else {
+          $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+        }
+      }
+      $index++;
+    }
+
+    $info_numero = new InfoIdioma;
+    while(array_key_exists($index, $temp_info_idiomas)){
+      $info_idioma->persona_id = $validacion->persona->id;
+      $info_idioma->nivel_conversacion = $temp_info_idiomas[$index]->numero;
+      $info_idioma->nivel_escritura = $temp_info_idiomas[$index]->descripcion;
+      $info_idioma->documento_legajo_id = $temp_info_idiomas[$index]->estado_numero;;
+      $info_idioma->es_principal = $temp_info_idiomas[$index]->es_principal;
+      if ($info_numero->save()) {
+        $result = ['successMessage' => 'TempDatoPersonale creada con éxito'];
+      } else {
+        $result = ['errorMessage' => 'No se pudo crear el TempDatoPersonale'];
+      }
+      $index++;
+    }
+
+    $index = 0 ;
+    foreach($info_discapacidades as $info_discapacidad){
+      if(array_key_exists($index, $temp_info_discapacidades)){
+        $info_discapacidad->persona_id = $validacion->persona->id;
+        $info_discapacidad->tipo_discapacidad_id = $temp_info_discapacidades[$index]->tipo_discapacidad_id;
+        $info_discapacidad->documento_legajo_id = $temp_info_discapacidades[$index]->documento_legajo_id;
+        if ($info_discapacidad->update()) {
+          $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+        } else {
+          $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+        }
+      }
+      else{
+        if ($info_discapacidad->delete()) {
+          $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+        } else {
+          $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+        }
+      }
+      $index++;
+    }
+
+    $info_discapacidad = new InfoIdioma;
+    while(array_key_exists($index, $temp_info_discapacidades)){
+      $info_discapacidad->persona_id = $validacion->persona->id;
+      $info_discapacidad->tipo_discapacidad_id = $temp_info_discapacidades[$index]->tipo_discapacidad_id;
+      $info_discapacidad->documento_legajo_id = $temp_info_discapacidades[$index]->documento_legajo_id;
+      if ($info_discapacidad->save()) {
+        $result = ['successMessage' => 'TempDatoPersonale creada con éxito'];
+      } else {
+        $result = ['errorMessage' => 'No se pudo crear el TempDatoPersonale'];
+      }
+      $index++;
+    }
   }
 
 }
