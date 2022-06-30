@@ -100,10 +100,24 @@ class TabDocumentosIdentidadController extends Controller
       ->get();
     $id_documento = $info_tempDocumentoIdentidad->pluck('tipo_documento')->pluck('id')->all();
 
-    
+      // \Log::info("Documento Identidad ".$documentoIdentidad);
+    $docIdentidad=collect([]);
     foreach($info_tempDocumentoIdentidad as $temp_identidad){
 
       if($documentoIdentidad->contains('tipo_documento_id',$temp_identidad->tipo_documento->id)){
+        $docIdentidad = $documentoIdentidad->firstWhere('tipo_documento_id', '==', $temp_identidad->tipo_documento->id);
+        $docIdentidad->documento_legajo_id = $temp_identidad->documento_legajo_id;
+        $docIdentidad->numero_documento = $temp_identidad->numero_documento;
+        $docIdentidad->persona_id = $temp_identidad->persona_id;
+        $docIdentidad->fecha_vencimiento = $temp_identidad->fecha_vencimiento;
+        $docIdentidad->es_principal = $temp_identidad->es_principal;
+        $docIdentidad->servicio_militar = $temp_identidad->servicio_militar;
+        $docIdentidad->arma_militar = $temp_identidad->arma_militar;
+        $docIdentidad->clase_militar = $temp_identidad->clase_militar;
+        $docIdentidad->grado_militar = $temp_identidad->grado_militar;
+        $docIdentidad->categoria_licencia = $temp_identidad->categoria_licencia;
+        $docIdentidad->update();
+
       }else{
         $documento_identidad = new DocumentoIdentidad;
         $documento_identidad->tipo_documento_id = $temp_identidad->tipo_documento_id;

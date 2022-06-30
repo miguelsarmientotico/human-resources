@@ -60,8 +60,8 @@ class TabsController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
     // \Log::info("aaaa ".$info_validaciones);
-      app()->call("App\Http\Controllers\TabDocumentosIdentidadController@finalizar", [
-        "info_validacion" => $info_validaciones[1]
+      app()->call("App\Http\Controllers\TabDatosFamiliaresController@finalizar", [
+        "info_validacion" => $info_validaciones[5]
       ]);
     //}
   }

@@ -82,8 +82,43 @@ class TabEstudiosRealizadosController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
-    \Log::info("estudios: ".$estudios);
-    \Log::info("temp_estudios: ".$temp_estudios);
+    // \Log::info("estudios: ".$estudios);
+    // \Log::info("temp_estudios: ".$temp_estudios);
+
+    $estudio=collect([]);
+    foreach($temp_estudios as $temp_estudio){
+
+      if($estudios->contains('grado_id',$temp_estudio->grado->id)
+        && $estudios->contains('fecha_obtencion',$temp_estudio->fecha_obtencion)
+        && $estudios->contains('institucion_id',$temp_estudio->institucion_id)
+      ){
+        $estudio = $estudios
+        ->where('grado_id', '==', $temp_estudio->grado->id)
+        ->where('fecha_obtencion', '==', $temp_estudio->fecha_obtencion)
+        ->where('institucion_id', '==', $temp_estudio->institucion_id)->first();
+   
+        $estudio->persona_id = $temp_estudio->persona_id;
+        $estudio->escuela_grado = $temp_estudio->escuela_grado;
+        $estudio->institucion_id = $temp_estudio->institucion_id;
+        $estudio->fecha_obtencion = $temp_estudio->fecha_obtencion;
+        $estudio->validado_sunedu = $temp_estudio->validado_sunedu;
+        $estudio->documento_legajo_id = $temp_estudio->documento_legajo_id;
+        \Log::info("Estudios Actualizados ". $estudio);
+        $estudio->update();
+
+      }else{
+        $estudio = new Estudio;
+        $estudio->grado_id = $temp_estudio->grado_id;
+        $estudio->persona_id = $temp_estudio->persona_id;
+        $estudio->escuela_grado = $temp_estudio->escuela_grado;
+        $estudio->institucion_id = $temp_estudio->institucion_id;
+        $estudio->fecha_obtencion = $temp_estudio->fecha_obtencion;
+        $estudio->validado_sunedu = $temp_estudio->validado_sunedu;
+        $estudio->documento_legajo_id = $temp_estudio->documento_legajo_id;
+        $estudio->save();
+        \Log::info("Creados". $estudio);
+      }
+    }
 
   }
 
