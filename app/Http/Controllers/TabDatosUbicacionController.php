@@ -94,17 +94,17 @@ class TabDatosUbicacionController extends Controller
       ->where('persona_id', $persona->id)
       ->where('tipo','N')
       ->orderBy('id', 'ASC')
-      ->get();
+      ->first();
     $info_direccion_U= InfoDireccion::select('*')
       ->where('persona_id', $persona->id)
       ->where('tipo','U')
       ->orderBy('id', 'ASC')
-      ->get();
+      ->first();
     $info_direccion_D= InfoDireccion::select('*')
       ->where('persona_id', $persona->id)
       ->where('tipo','D')
       ->orderBy('id', 'ASC')
-      ->get();
+      ->first();
     $temp_direccion_N= TempInfoDireccion::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->where('tipo','N')
