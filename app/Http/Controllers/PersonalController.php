@@ -1204,7 +1204,7 @@ class PersonalController extends Controller
             $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = $request->form_familiar["correo_principal"];
+            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'No Disponible' : $request->form_familiar["correo_principal"];
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
@@ -1418,7 +1418,7 @@ class PersonalController extends Controller
             $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = $request->form_familiar["correo_principal"];
+            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'No Disponible' : $request->form_familiar["correo_principal"];
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];

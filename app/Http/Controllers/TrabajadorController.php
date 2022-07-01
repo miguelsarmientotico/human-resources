@@ -381,9 +381,7 @@ class TrabajadorController extends Controller
                     $registro_numero->numero = $data->numero;
                     $registro_numero->descripcion = $data->descripcion;
                     $registro_numero->estado_numero = $data->estado;
-
                     $registro_numero->temp_persona_id = $persona->id;
-
                     $registro_numero->save();
                 }
             }
@@ -1467,9 +1465,7 @@ class TrabajadorController extends Controller
             $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = $request->form_familiar["correo_principal"];
-            // $familiar->telefono = $request->form_familiar["telefono"];
-            // $familiar->celular = $request->f->form_familiar["estado_civil"];
+            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'No Disponible' : $request->form_familiar["correo_principal"];
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->update();
@@ -1477,9 +1473,12 @@ class TrabajadorController extends Controller
             if($request->numeroForm["id"] != null){
                 $registro_numero = TempInfoNumero::find($request->numeroForm["id"]); 
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = $request->numeroForm["descripcion"];
-                $registro_numero->estado_numero = $request->numeroForm["estado"];
+                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'No Disponible' : $request->numeroForm["numero"];
+                // $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'No Disponible' : $request->numeroForm["descripcion"];
+                // $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado_numero = ($request->numeroForm["estado"] == null) ? null : $request->numeroForm["estado"];
+                // $registro_numero->estado_numero = $request->numeroForm["estado"];
                 $registro_numero->update();
                 \Log::info("TEMPFamiliar Telefono actualizado".$registro_numero->estado);
             }
@@ -1487,9 +1486,12 @@ class TrabajadorController extends Controller
             if($request->numeroForm["id"] == null){
                 $registro_numero = new TempInfoNumero;
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = $request->numeroForm["descripcion"];
-                $registro_numero->estado_numero = $request->numeroForm["estado"];
+                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'No Disponible' : $request->numeroForm["numero"];
+                // $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'No Disponible' : $request->numeroForm["descripcion"];
+                // $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado_numero = ($request->numeroForm["estado"] == null) ? null : $request->numeroForm["estado"];
+                // $registro_numero->estado_numero = $request->numeroForm["estado"];
                 $registro_numero->save();
                 \Log::info("TEMPFamiliar Telefono Creado".$registro_numero->estado);
             }
@@ -1551,11 +1553,11 @@ class TrabajadorController extends Controller
             $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = $request->form_familiar["correo_principal"];
+            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'No Disponible' : $request->form_familiar["correo_principal"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->save();
-
+            // dd($request->numeroForm);
             if($request->numeroForm["id"] == null){
                 $registro_numero = new TempInfoNumero;
                 $registro_numero->info_validacion_id = $info_validacion->id;
@@ -1563,9 +1565,11 @@ class TrabajadorController extends Controller
                 $registro_numero->estado = "ND";
 
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = $request->numeroForm["descripcion"];
-                $registro_numero->estado_numero = $request->numeroForm["estado"];
+                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'No Disponible' : $request->numeroForm["numero"];
+                // $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'No Disponible' : $request->numeroForm["descripcion"];
+                // $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                $registro_numero->estado_numero = ($request->numeroForm["estado"] == null) ? null : $request->numeroForm["estado"];
                 $registro_numero->save();
                 \Log::info("Familiar Telefono Creado".$registro_numero);
             }

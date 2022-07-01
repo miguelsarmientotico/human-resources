@@ -76,6 +76,7 @@
                 </div>
               </div>
             </div>
+          <div v-if="accion != 'Mostrar'">          
             <b-form-group
                 :state="validar_declaracion_jurada"
                 invalid-feedback="Debe Aceptar los Términos y Condiciones"               
@@ -85,7 +86,7 @@
                 'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
                 "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
               </b-alert>
-            </b-form-group>
+            </b-form-group></div>
           </b-card-body>
         </b-row>
         <b-row>

@@ -399,17 +399,20 @@
                    Añadir Número&nbsp;&nbsp;&nbsp;
                 </b-button>
             </div>
+            <div v-if="accion != 'Mostrar'">
             <b-form-group
               :state="validar_declaracion_jurada"
               invalid-feedback="Debe Aceptar los Términos y Condiciones"
               class="text-center"               
               >
-              <b-alert show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
+              <b-alert
+               show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
                 <b-form-checkbox  v-model="legajoForm.desclaracion_jurada" size="sm" style="font-size: 14px; font-family: 'Poppins',
                 'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
                 "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
               </b-alert>
             </b-form-group>
+            </div>
             <b-row class="text-center">
               <b-col>
                 <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
@@ -666,18 +669,12 @@ export default {
 
     validar(){
       this.state_registro = true;
-
       if(this.validar_nombre == false || this.validar_nombre == null ||
          this.validar_apellidoP == false || this.validar_apellidoP == null ||
          this.validar_apellidoM == false || this.validar_apellidoM == null || 
          this.validar_correoI == false || this.validar_correoI == null ||
          this.validar_correoP == false || this.validar_correoP == null || 
          this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
-        //  this.validar_celular == false || this.validar_celular == null ||
-        //  this.validar_telefono == false || this.validar_telefono == null || 
-        //  this.v_telefono() == false || this.v_telefono() == null ||
-        //  this.v_descricion() == false || this.v_descricion() == null ||
-        //  this.v_estado() == false || this.v_estado() == null || 
          this.validar_sexo == false || this.validar_sexo == null ||
          this.validar_nacionalidad == false || this.validar_nacionalidad == null || 
          this.validar_fechaN == false || this.validar_fechaN == null ||
@@ -685,6 +682,14 @@ export default {
          this.validar_grupoS == false || this.validar_grupoS == null)
           return;
 
+      for(let i=0; i<this.numeroForm.length; i++){
+        if(
+          this.v_telefono(i) == false || this.v_telefono(i) == null ||
+          this.v_descricion(i) == false || this.v_descricion(i) == null ||
+          this.v_estado(i) == false || this.v_estado(i) == null
+          )
+        return;
+      }
       if(this.accion == "Crear")
         this.registrar();
       else if(this.accion == "Editar")
