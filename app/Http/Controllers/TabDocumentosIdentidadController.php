@@ -5,12 +5,15 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Validacione;
 use App\Models\InfoValidacion;
+use App\Models\Persona;
 use App\Models\TipoValidacione;
 use App\Models\TempDocumentoIdentidad;
 use App\Models\DocumentoIdentidad;
-use App\Models\Persona;
 use App\Models\TempPersona;
 use App\Models\TipoDocumento;
+use App\Models\TipoDocumentoLegajo;
+use App\Models\DocumentoLegajo;
+use App\Models\Archivo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use PHPUnit\Framework\Constraint\Count;
@@ -45,15 +48,16 @@ class TabDocumentosIdentidadController extends Controller
       ->where('id', $info_validaciones[0]->validacion_id)
       ->orderBy('id', 'ASC')
       ->first();
-    $documentoIdentidad = DocumentoIdentidad::select('*')
+    $documento_identidades = DocumentoIdentidad::select('*')
       ->where('persona_id',  $id_persona->persona_id)
+      ->with('documento_legajo.archivo','tipo_documento')
       ->orderBy('id', 'ASC')
       ->get();
     $tipo_documento_identidades = TipoDocumento:: select('*') 
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documentoIdentidad','tipo_documento_identidades'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documento_identidades','tipo_documento_identidades'));
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){
@@ -77,6 +81,7 @@ class TabDocumentosIdentidadController extends Controller
 
   public function finalizar(InfoValidacion $info_validacion){
 
+   
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
@@ -87,7 +92,7 @@ class TabDocumentosIdentidadController extends Controller
       ->where('id', $info_validaciones[0]->validacion_id)
       ->orderBy('id', 'ASC')
       ->first();
-
+    // \Log::info("persona ".$id_persona);
     $documentoIdentidad = DocumentoIdentidad::select('*')
       ->where('persona_id', $id_persona->persona_id)
       ->orderBy('id', 'ASC')
@@ -100,10 +105,26 @@ class TabDocumentosIdentidadController extends Controller
       ->get();
     $id_documento = $info_tempDocumentoIdentidad->pluck('tipo_documento')->pluck('id')->all();
 
-    
+    \Log::info("Temp Documento Identidad ".$info_tempDocumentoIdentidad);
+    $docIdentidad=collect([]);
     foreach($info_tempDocumentoIdentidad as $temp_identidad){
 
       if($documentoIdentidad->contains('tipo_documento_id',$temp_identidad->tipo_documento->id)){
+
+        $docIdentidad = $documentoIdentidad->firstWhere('tipo_documento_id', '==', $temp_identidad->tipo_documento->id);
+        $docIdentidad->documento_legajo_id = $temp_identidad->documento_legajo_id;
+        $docIdentidad->numero_documento = $temp_identidad->numero_documento;
+        $docIdentidad->persona_id = $temp_identidad->persona_id;
+        $docIdentidad->fecha_vencimiento = $temp_identidad->fecha_vencimiento;
+        $docIdentidad->es_principal = $temp_identidad->es_principal;
+        $docIdentidad->servicio_militar = $temp_identidad->servicio_militar;
+        $docIdentidad->arma_militar = $temp_identidad->arma_militar;
+        $docIdentidad->clase_militar = $temp_identidad->clase_militar;
+        $docIdentidad->grado_militar = $temp_identidad->grado_militar;
+        $docIdentidad->categoria_licencia = $temp_identidad->categoria_licencia;
+        $docIdentidad->update();
+        \Log::info("Actualizado");
+
       }else{
         $documento_identidad = new DocumentoIdentidad;
         $documento_identidad->tipo_documento_id = $temp_identidad->tipo_documento_id;

@@ -32,6 +32,26 @@ class TabDatosUbicacionController extends Controller
       ->with('persona')
       ->first();
 
+    $direccion_N= InfoDireccion::select('*')
+      ->where('persona_id', $validacion->persona->id)
+      ->where('tipo','N')
+      ->with('ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent')
+      ->orderBy('id', 'ASC')
+      ->first();
+    $direccion_U= InfoDireccion::select('*')
+      ->where('persona_id', $validacion->persona->id)
+      ->where('tipo','U')
+      ->with('ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent')
+      ->orderBy('id', 'ASC')
+      ->first();
+    $direccion_D= InfoDireccion::select('*')
+      ->where('persona_id', $validacion->persona->id)
+      ->where('tipo','D')
+      ->with('ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent')
+      ->orderBy('id', 'ASC')
+      ->first();
+
+
     $temp_direccion_N= TempInfoDireccion::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->where('tipo','N')
@@ -50,7 +70,7 @@ class TabDatosUbicacionController extends Controller
 
     $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosUbicacion/index', compact('validacion','info_validacion','info_validaciones','temp_direccion_N','temp_direccion_U','temp_direccion_D','ubigeos'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosUbicacion/index', compact('validacion','info_validacion','info_validaciones','direccion_N','direccion_U','direccion_D','temp_direccion_N','temp_direccion_U','temp_direccion_D','ubigeos'));
   }
 
   public function update(){
@@ -65,7 +85,7 @@ class TabDatosUbicacionController extends Controller
   public function finalizar(InfoValidacion $info_validacion){
     $validacion = Validacione::select('*')
       ->where('id', $info_validacion->validacion_id)
-      ->with('validacion.persona')
+      ->with('persona')
       ->first();
     $persona = Persona::select('*')
       ->where('id', $validacion->persona_id)
@@ -74,17 +94,17 @@ class TabDatosUbicacionController extends Controller
       ->where('persona_id', $persona->id)
       ->where('tipo','N')
       ->orderBy('id', 'ASC')
-      ->get();
+      ->first();
     $info_direccion_U= InfoDireccion::select('*')
       ->where('persona_id', $persona->id)
       ->where('tipo','U')
       ->orderBy('id', 'ASC')
-      ->get();
+      ->first();
     $info_direccion_D= InfoDireccion::select('*')
       ->where('persona_id', $persona->id)
       ->where('tipo','D')
       ->orderBy('id', 'ASC')
-      ->get();
+      ->first();
     $temp_direccion_N= TempInfoDireccion::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->where('tipo','N')
@@ -100,6 +120,7 @@ class TabDatosUbicacionController extends Controller
       ->where('tipo','D')
       ->orderBy('id', 'ASC')
       ->first();
+
     $info_direccion_N->ubigeo_id = $temp_direccion_N->ubigeo_id;
     $info_direccion_N->direccion = $temp_direccion_N->direccion;
     $info_direccion_N->referencia = $temp_direccion_N->referencia;
@@ -130,7 +151,6 @@ class TabDatosUbicacionController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
-    return redirect()->back()->with($result);
   }
 
 }

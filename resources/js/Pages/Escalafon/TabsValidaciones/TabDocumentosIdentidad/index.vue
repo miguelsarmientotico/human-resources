@@ -53,27 +53,26 @@
                       <b-row>
                         <h3 class="mx-auto mt-4">Informacion Anterior</h3>
                       </b-row>
-                      <b-row class="mb-2">
-                        <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
-                          <b-form-input v-model="temp_documento_identidad.tipo_documento.descripcion" id="input-1"
-                            type="Numero Documento" placeholder="Numero Documento" :readonly="true" required>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-row>
-                      <b-row class="mb-2">
-                        <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
-                          <b-form-input v-model="temp_documento_identidad.numero_documento" id="input-1"
-                            type="Numero Documento" placeholder="Numero Documento" :readonly="true" required>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-row>
-                      <b-row class="mb-2">
-                        <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
-                          <b-form-input v-model="temp_documento_identidad.fecha_vencimiento" id="input-1"
-                            type="Fecha de Vencimiento" placeholder="Fecha de Vencimiento" :readonly="true" required>
-                          </b-form-input>
-                        </b-form-group>
-                      </b-row>
+                      <div v-if="documento_identidades.find((element)=>element.tipo_documento_id===temp_documento_identidad.tipo_documento_id)">
+                        <b-row class="mb-2">
+                          <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
+                            {{documento_identidades.find((element)=>element.tipo_documento_id===temp_documento_identidad.tipo_documento_id).tipo_documento.descripcion}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row class="mb-2">
+                          <b-form-group id="input-group-1" label="Numero Documento:" label-for="input-2">
+                            {{documento_identidades.find((element)=>element.tipo_documento_id===temp_documento_identidad.tipo_documento_id).numero_documento}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row class="mb-2">
+                          <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
+                            {{documento_identidades.find((element)=>element.tipo_documento_id===temp_documento_identidad.tipo_documento_id).fecha_vencimiento}}
+                          </b-form-group>
+                        </b-row>
+                      </div>
+                      <div v-else>
+                        No Existe Ningunga informacion anterior que coincida con este elemento
+                      </div>
                       <b-row class="border-top border-dark">
                         <h3 class="mx-auto mt-4">Informacion Nueva</h3>
                       </b-row>
@@ -154,7 +153,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion", "info_validaciones", "info_tempDocumentoIdentidad", "documentoIdentidad", "tipo_documento_identidades"],
+  props: ["info_validacion", "info_validaciones", "info_tempDocumentoIdentidad", "documento_identidades", "tipo_documento_identidades"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -207,6 +206,10 @@ export default {
     //this.buscarDocuTipo();
   },
   methods: {
+    viewInfoAnterior(tipo_documento_id, value){
+      const LastDocumento =  this.documento_identidades.find((element)=>element.tipo_documento_id===tipo_documento_id)[`${value}`];
+      return LastDocumento;
+    },
     cambiarEstado(index,value){
       // debugger;
       this.accionTempDocumentosIdentidad[index] = value;

@@ -295,6 +295,7 @@ export default {
       tipo_documentos_filtro: [],
       tipo_documentos: [],
       flag_update_label_documento:false,
+      flag_doc_llenos:false,
       tipo_documento_temp: [],
       response2: [],
       documentoForm: {
@@ -563,9 +564,15 @@ export default {
         .post(`api/docu_tipos/tipo-documentos_temp/${this.persona_id}`)
         .then(response2 => {
            this.tipo_documentos= response2.data;
+           console.log("lista Documentos25 ",this.tipo_documentos.length);
+           this.flag_doc_llenos = this.tipo_documentos.length == 0 ? true:false;
+           this.$emit('flag_doc_llenos', this.flag_doc_llenos)
            this.is_loading = true;
            if(this.info_documento || this.info_documento.id){
+             
               this.tipo_documentos.push(this.tipo_documentos_filtro);
+              //flag_doc_llenos
+              
               this.is_loading = true;
            }
         })
