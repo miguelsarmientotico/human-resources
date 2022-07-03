@@ -271,7 +271,6 @@
               </b-col>
               <b-col>
                 <b-form-group id="input-group-14" label="Correo Personal: (Opcional)" label-for="input-14"
-                :state="validar_correoP"
                 class="label"
                 invalid-feedback="Debe ingresar un correo personal válido"  
                 >
@@ -398,6 +397,8 @@
               </b-col>
               <b-col>
                 <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
+                :state="validar_direccionN"
+                invalid-feedback="Indique dirección"
                 class="label">
                     <b-form-input
                     id="input-25"
@@ -449,7 +450,6 @@
                 <b-col cols="3">
                   <b-form-group label="Número:"
                   class="label"
-                  :state="v_telefono(i)"
                   invalid-feedback="Debe ingresar un número de teléfono válido"
                   >
                       <b-form-input
@@ -467,7 +467,6 @@
                 <b-col cols="6">
                   <b-form-group label="Descripción:" 
                   class="label"
-                  :state="v_descricion(i)"
                   invalid-feedback="Debe ingresar descripcion del telefono"
                   >
                     <b-form-input
@@ -483,7 +482,6 @@
                 </b-col>
                 <b-col cols="3">
                     <b-form-group label="Estado:" class="label"
-                    :state="v_estado(i)"
                     invalid-feedback="Debe seleccionar un estado"
                     >
                       <b-form-select
@@ -501,6 +499,7 @@
                 </b-col>
               </b-row>
             </div>
+            <div v-if="accion != 'Mostrar'">
             <b-form-group
               :state="validar_declaracion_jurada"
               invalid-feedback="Debe Aceptar los Términos y Condiciones"
@@ -512,6 +511,7 @@
                 "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
               </b-alert>
             </b-form-group>
+            </div>
             <b-row>
               <b-col class="text-center">
                 <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
@@ -606,14 +606,14 @@ export default {
           // { value: 'B', text: 'B' },
           // { value: 'AB', text: 'AB' },
           // { value: 'O', text: 'O' },
-          { value: 'O-  ', text: 'O-  ' },
-          { value: 'O+  ', text: 'O+  ' },
-          { value: 'A-  ', text: 'A-  ' },
-          { value: 'A+  ', text: 'A+  ' },
-          { value: 'B-  ', text: 'B-  ' },
-          { value: 'B+  ', text: 'B+  ' },
-          { value: 'AB- ', text: 'AB- ' },
-          { value: 'AB+ ', text: 'AB+ ' },
+          { value: 'O-', text: 'O-' },
+          { value: 'O+', text: 'O+' },
+          { value: 'A-', text: 'A-' },
+          { value: 'A+', text: 'A+' },
+          { value: 'B-', text: 'B-' },
+          { value: 'B+', text: 'B+' },
+          { value: 'AB-', text: 'AB-' },
+          { value: 'AB+', text: 'AB+' },
       ],
       optionEstadoTelefono: [
           { value: true, text: 'ACTIVO' },
@@ -819,10 +819,8 @@ export default {
       if(this.validar_nombre == null || this.validar_nombre == false ||
         this.validar_apellidoP == null || this.validar_apellidoP == false ||
         this.validar_apellidoM == null || this.validar_apellidoM == false ||
-        this.validar_correoP == null || this.validar_correoP == false ||
+        // this.validar_correoP == null || this.validar_correoP == false ||
         this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
-        // this.validar_celular == null || this.validar_celular == false ||
-        // this.validar_telefono == null || this.validar_telefono == false ||
         this.validar_sexo == null || this.validar_sexo == false ||
         this.validar_es_unsa == null || this.validar_es_unsa == false ||
         this.validar_nacionalidad == false ||
