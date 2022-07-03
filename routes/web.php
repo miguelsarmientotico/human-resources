@@ -462,7 +462,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/temp_info_numeros/{temp_info_numeros}/restaurar', [TempInfoNumeroController::class, 'restore'])->name('temp_info_numeros.restore');
     Route::resource('temp_info_numeros', TempInfoNumeroController::class);
 
-    Route::post('/temp_info_vacunas/{temp_info_vacunas}/restaurar', [TempInfoVacunaController::class, 'restore'])->name('temp_info_vacunas.restore');
+    Route::post('/temp_info_vacunas/{temp_info_vacuna}/restaurar', [TempInfoVacunaController::class, 'restore'])->name('temp_info_vacunas.restore');
     Route::resource('temp_info_vacunas', TempInfoVacunaController::class);
 
     Route::post('/temp_personas/{temp_personas}/restaurar', [TempPersonaController::class, 'restore'])->name('temp_personas.restore');

@@ -7,6 +7,7 @@ use App\Models\TempInfoVacuna;
 use Illuminate\Http\Request;
 use App\Models\Validacione;
 use App\Models\InfoValidacion;
+use App\Models\TipoVacuna;
 use App\Models\TipoValidacione;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
@@ -30,17 +31,22 @@ class TabDatosVacunacionesController extends Controller
       ->with('persona')
       ->first();
 
-    $temp_info_vacunacion = TempInfoVacuna::select('*')
+    $temp_info_vacunaciones = TempInfoVacuna::select('*')
       ->where('info_validacion_id', $info_validacion->id)
+      ->with('documento_legajo', 'tipo_vacuna')
       ->orderBy('id', 'ASC')
       ->get();
 
-    $infoVacuna = InfoVacuna::select('*')
+    $info_vacunaciones = InfoVacuna::select('*')
       ->where('persona_id',  $validacion->persona->id)
+      ->with('documento_legajo', 'tipo_vacuna')
+      ->orderBy('id', 'ASC')
+      ->get();
+    $tipo_vacunas = TipoVacuna::select('*')
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosVacunaciones/index', compact('info_validacion','info_validaciones','temp_info_vacunacion','infoVacuna'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosVacunaciones/index', compact('info_validacion','info_validaciones','temp_info_vacunaciones','info_vacunaciones', 'tipo_vacunas'));
   }
 
   public function update(){
