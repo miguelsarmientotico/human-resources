@@ -238,13 +238,14 @@ class TabDatosFamiliaresController extends Controller
         && $info_familiares->contains('apellido_materno',$temp_familia->apellido_materno)
         && $info_familiares->contains('fecha_nacimiento',$temp_familia->fecha_nacimiento)
       ){
-        $familiar = $info_familiares
+        $familiare = $info_familiares
         ->where('nombres', '==', $temp_familia->nombres)
         ->where('apellido_paterno', '==', $temp_familia->apellido_paterno)
         ->where('apellido_materno', '==', $temp_familia->apellido_materno)
         ->where('fecha_nacimiento', '==', $temp_familia->fecha_nacimiento)
         ->first();
-   
+        // dd($familiar->toArray());
+        $familiar = Persona::find($familiare->id);
         $familiar->nombres = $temp_familia->nombres;
         $familiar->apellido_paterno =$temp_familia->apellido_paterno;
         $familiar->apellido_materno = $temp_familia->apellido_materno;
@@ -254,36 +255,35 @@ class TabDatosFamiliaresController extends Controller
         $familiar->correo_principal = $temp_familia->correo_principal ;
         $familiar->estado_civil = $temp_familia->estado_civil;
         $familiar->grupo_sanguineo = $temp_familia->grupo_sanguineo;
-        // $familiar->update();
+        $familiar->update();
+        
 
         if($familiar->numero_id){
             $registro_numero = InfoNumeros::find($familiar->numero_id);
-            $registro_numero->persona_id = $temp_familia->familiar_persona_id;
+            $registro_numero->persona_id = $familiar->id;
             $registro_numero->numero =  $temp_familia->numero;
             $registro_numero->descripcion = $temp_familia->descripcion;
             $registro_numero->estado = $temp_familia->estado_numero;
-            // $registro_numero->update();  
+            $registro_numero->update();  
         }
 
         $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
+        
         $info_direccion_nacimiento->ubigeo_id = $temp_familia->ubigeo_id;
         $info_direccion_nacimiento->direccion = $temp_familia->direccion;
         $info_direccion_nacimiento->referencia = $temp_familia->referencia;
         $info_direccion_nacimiento->tipo = "N"; // A que se refiere ??
-        $info_direccion_nacimiento->persona_id = $temp_familia->familiar_persona_id;
-        // $info_direccion_nacimiento->update();
-
-        $tipo_familiar = new Familia;
-        $tipo_familiar->titular_persona_id =$temp_familia->titular_persona_id;
-        $tipo_familiar->familiar_persona_id = $temp_familia->familiar_persona_id;
-        $tipo_familiar->tipo_familiar_id = $temp_familia->tipo_familiar_id;
-        $tipo_familiar->trabajador_unsa = $temp_familia->trabajador_unsa;
+        $info_direccion_nacimiento->persona_id = $familiar->id;
+        $info_direccion_nacimiento->update();
 
         $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
+        $tipo_familiar->titular_persona_id =$temp_familia->titular_persona_id;
+        $tipo_familiar->familiar_persona_id = $familiar->id;
+        $tipo_familiar->tipo_familiar_id = $temp_familia->tipo_familiar_id;
         $tipo_familiar->trabajador_unsa = $temp_familia->trabajador_unsa;
-        // $tipo_familiar->update();
-        
-        // $estudio->update();
+        $tipo_familiar->update();
+        \Log::info("Familia Actualizado");
+       
       }else{
         $familiar = new Persona;
         $familiar->nombres = $temp_familia->nombres;
@@ -301,7 +301,7 @@ class TabDatosFamiliaresController extends Controller
     
         if($familiar->numero_id){
             $registro_numero = new InfoNumeros;
-            $registro_numero->persona_id = $temp_familia->familiar_persona_id;
+            $registro_numero->persona_id = $familiar->id;
             $registro_numero->numero =  $temp_familia->numero;
             $registro_numero->descripcion = $temp_familia->descripcion;
             $registro_numero->estado = $temp_familia->estado_numero;
@@ -313,7 +313,7 @@ class TabDatosFamiliaresController extends Controller
         $info_direccion_nacimiento->direccion = $temp_familia->direccion;
         $info_direccion_nacimiento->referencia = $temp_familia->referencia;
         $info_direccion_nacimiento->tipo = "N";
-        $info_direccion_nacimiento->persona_id = $temp_familia->familiar_persona_id;
+        $info_direccion_nacimiento->persona_id = $familiar->id;
         $info_direccion_nacimiento->save();
 
         $tipo_familiar = new Familia;
