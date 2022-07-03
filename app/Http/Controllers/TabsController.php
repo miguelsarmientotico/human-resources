@@ -65,7 +65,7 @@ class TabsController extends Controller
     // }
     // \Log::info("message".$info_validaciones);
       $name = $info_validacion->tipo_validacion->controlador;
-      app()->call("App\Http\Controllers\TabDocumentosIdentidadController@finalizar", ['info_validacion'=>$info_validaciones[1]]);
+      app()->call("App\Http\Controllers\TabDatosFamiliaresController@finalizar", ['info_validacion'=>$info_validaciones[5]]);
  
     return redirect()->back();
   }
