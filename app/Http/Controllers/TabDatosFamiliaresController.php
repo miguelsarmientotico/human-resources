@@ -232,13 +232,13 @@ class TabDatosFamiliaresController extends Controller
     $familiar=collect([]);
     // $familiar=collect([]);
     foreach($temp_info_familiares as $temp_familia){
-
+      // dd($temp_info_familiares->toArray());
       if($info_familiares->contains('nombres',$temp_familia->nombres)
         && $info_familiares->contains('apellido_paterno',$temp_familia->apellido_paterno)
         && $info_familiares->contains('apellido_materno',$temp_familia->apellido_materno)
         && $info_familiares->contains('fecha_nacimiento',$temp_familia->fecha_nacimiento)
       ){
-        $estudio = $info_familiares
+        $familiar = $info_familiares
         ->where('nombres', '==', $temp_familia->nombres)
         ->where('apellido_paterno', '==', $temp_familia->apellido_paterno)
         ->where('apellido_materno', '==', $temp_familia->apellido_materno)
@@ -252,30 +252,26 @@ class TabDatosFamiliaresController extends Controller
         $familiar->sexo = $temp_familia->sexo;
         $familiar->fecha_nacimiento = $temp_familia->fecha_nacimiento;
         $familiar->correo_principal = $temp_familia->correo_principal ;
-        // $familiar->telefono = $request->form_familiar["telefono"];
-        // $familiar->celular = $request->form_familiar["celular"];
         $familiar->estado_civil = $temp_familia->estado_civil;
         $familiar->grupo_sanguineo = $temp_familia->grupo_sanguineo;
         // $familiar->update();
 
-        //if($request->numeroForm["id"] == null){
-            // $registro_numero = InfoNumeros::find($request->numeroForm["id"]);
-            // $registro_numero->persona_id = $temp_familia->familiar_persona_id;
-            // $registro_numero->numero =  $temp_familia->numero;
-            // $registro_numero->descripcion = $temp_familia->descripcion;
-            // $registro_numero->estado = $temp_familia->estado_numero;
-            // $registro_numero->save();
-           
-        //}
+        if($familiar->numero_id){
+            $registro_numero = InfoNumeros::find($familiar->numero_id);
+            $registro_numero->persona_id = $temp_familia->familiar_persona_id;
+            $registro_numero->numero =  $temp_familia->numero;
+            $registro_numero->descripcion = $temp_familia->descripcion;
+            $registro_numero->estado = $temp_familia->estado_numero;
+            // $registro_numero->update();  
+        }
 
-        $info_direccion_nacimiento = new InfoDireccion;
+        $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
         $info_direccion_nacimiento->ubigeo_id = $temp_familia->ubigeo_id;
         $info_direccion_nacimiento->direccion = $temp_familia->direccion;
         $info_direccion_nacimiento->referencia = $temp_familia->referencia;
         $info_direccion_nacimiento->tipo = "N"; // A que se refiere ??
         $info_direccion_nacimiento->persona_id = $temp_familia->familiar_persona_id;
-        // $info_direccion_nacimiento->save();
-
+        // $info_direccion_nacimiento->update();
 
         $tipo_familiar = new Familia;
         $tipo_familiar->titular_persona_id =$temp_familia->titular_persona_id;
@@ -283,13 +279,12 @@ class TabDatosFamiliaresController extends Controller
         $tipo_familiar->tipo_familiar_id = $temp_familia->tipo_familiar_id;
         $tipo_familiar->trabajador_unsa = $temp_familia->trabajador_unsa;
 
-
-
+        $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
+        $tipo_familiar->trabajador_unsa = $temp_familia->trabajador_unsa;
+        // $tipo_familiar->update();
+        
         // $estudio->update();
-
       }else{
-     
-
         $familiar = new Persona;
         $familiar->nombres = $temp_familia->nombres;
         $familiar->apellido_paterno =$temp_familia->apellido_paterno;
@@ -302,45 +297,39 @@ class TabDatosFamiliaresController extends Controller
         // $familiar->celular = $request->form_familiar["celular"];
         $familiar->estado_civil = $temp_familia->estado_civil;
         $familiar->grupo_sanguineo = $temp_familia->grupo_sanguineo;
-        // $familiar->save();
+        $familiar->save();
     
-        //if($request->numeroForm["id"] == null){
+        if($familiar->numero_id){
             $registro_numero = new InfoNumeros;
             $registro_numero->persona_id = $temp_familia->familiar_persona_id;
             $registro_numero->numero =  $temp_familia->numero;
             $registro_numero->descripcion = $temp_familia->descripcion;
             $registro_numero->estado = $temp_familia->estado_numero;
-            // $registro_numero->save();
-      
-        //}
+            $registro_numero->save();
+        }
 
         $info_direccion_nacimiento = new InfoDireccion;
         $info_direccion_nacimiento->ubigeo_id = $temp_familia->ubigeo_id;
         $info_direccion_nacimiento->direccion = $temp_familia->direccion;
         $info_direccion_nacimiento->referencia = $temp_familia->referencia;
-        // $info_direccion_nacimiento->tipo = $temp_familia->form_nacimiento["tipo"]; // A que se refiere ??
+        $info_direccion_nacimiento->tipo = "N";
         $info_direccion_nacimiento->persona_id = $temp_familia->familiar_persona_id;
-        // $info_direccion_nacimiento->save();
-
+        $info_direccion_nacimiento->save();
 
         $tipo_familiar = new Familia;
         $tipo_familiar->titular_persona_id =$temp_familia->titular_persona_id;
-        $tipo_familiar->familiar_persona_id = $temp_familia->familiar_persona_id;
+        $tipo_familiar->familiar_persona_id = $familiar->id;
         $tipo_familiar->tipo_familiar_id = $temp_familia->tipo_familiar_id;
         $tipo_familiar->trabajador_unsa = $temp_familia->trabajador_unsa;
+        // dd($familiar->id);
+        $tipo_familiar->save();
 
-        \Log::info($familiar);
-        \Log::info($registro_numero);
-        \Log::info($info_direccion_nacimiento);
-        \Log::info($tipo_familiar);
+        // \Log::info($familiar);
+        // \Log::info($registro_numero);
+        // \Log::info($info_direccion_nacimiento);
+        // \Log::info($tipo_familiar);
         \Log::info("----------------------------------------------------------------");
-        // $tipo_familiar->save();
-          
-
-
-
-
-
+        \Log::info("Familiar Creado");              
         // \Log::info("Creados". $estudio);
       }
     }
