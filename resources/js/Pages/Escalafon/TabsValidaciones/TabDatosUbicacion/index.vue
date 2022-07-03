@@ -43,7 +43,12 @@
               <div class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.pais" :disabled="accion == 'Mostrar'">
+                    <b-form-select 
+                    id="input-10" 
+                    v-model="ubigeoLocalDomicilio.pais" 
+                      v-on:change="selectedUbigeo(ubigeoLocalNacimiento,'pais')"
+                    :disabled="accion == 'Mostrar'"
+                    >
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -58,14 +63,18 @@
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.departamento"
-                      :disabled="accion == 'Mostrar'">
+                    <b-form-select 
+                      id="input-10" 
+                      v-model="ubigeoLocalNacimiento.departamento"
+                      v-on:change="selectedUbigeo(ubigeoLocalNacimiento,'departamento')"
+                      :disabled="accion == 'Mostrar'"
+                    >
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
                         </option>
                       </template>
-                      <option v-for="ubigeo in getUbigeos(ubigeoLocalDomicilio.pais)" :key="ubigeo.id"
+                      <option v-for="ubigeo in getUbigeos(ubigeoLocalNacimiento.pais)" :key="ubigeo.id"
                         :value="ubigeo.id">
                         {{ ubigeo.description }}
                       </option>
@@ -75,14 +84,15 @@
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.provincia"
+                    <b-form-select id="input-10" v-model="ubigeoLocalNacimiento.provincia"
+                      v-on:change="selectedUbigeo(ubigeoLocalNacimiento,'provincia')"
                       :disabled="accion == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
                         </option>
                       </template>
-                      <option v-for="ubigeo in getUbigeos(ubigeoLocalDomicilio.departamento)" :key="ubigeo.id"
+                      <option v-for="ubigeo in getUbigeos(ubigeoLocalNacimiento.departamento)" :key="ubigeo.id"
                         :value="ubigeo.id">
                         {{ ubigeo.description }}
                       </option>
@@ -92,14 +102,14 @@
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.distrito"
+                    <b-form-select id="input-10" v-model="ubigeoLocalNacimiento.distrito"
                       :disabled="accion == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
                         </option>
                       </template>
-                      <option v-for="ubigeo in getUbigeos(ubigeoLocalDomicilio.provincia)" :key="ubigeo.id"
+                      <option v-for="ubigeo in getUbigeos(ubigeoLocalNacimiento.provincia)" :key="ubigeo.id"
                         :value="ubigeo.id">
                         {{ ubigeo.description }}
                       </option>
@@ -813,6 +823,20 @@ export default {
     },
   },
   methods: {
+    selectedUbigeo(ubigeo_json, propiedad){
+      if(propiedad==='provincia'){
+          ubigeo_json[`distrito`] = null;
+      }
+      if(propiedad==='departamento'){
+          ubigeo_json[`provincia`] = null;
+          ubigeo_json[`distrito`] = null;
+      }
+      if(propiedad==='pais'){
+          ubigeo_json[`departamento`] = null;
+          ubigeo_json[`provincia`] = null;
+          ubigeo_json[`distrito`] = null;
+      }
+    },
     getUbigeosPaises() {
       return this.ubigeos.filter(ubigeo => ubigeo.parent_id === null);
     },

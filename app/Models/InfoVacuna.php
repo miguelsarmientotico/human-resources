@@ -28,4 +28,7 @@ class InfoVacuna extends Model
         return $this->belongsTo(DocumentoLegajo::class);
     }
 
+    public function tipo_vacuna(){
+        return $this->belongsTo(TipoVacuna::class, 'tipo_vacuna_id', 'id');
+    }
 }

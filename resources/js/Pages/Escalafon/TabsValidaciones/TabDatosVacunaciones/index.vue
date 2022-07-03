@@ -34,108 +34,109 @@
         <b-col>
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Informacion del Vacuna</span>
-            </b-col>
-          </b-row>
-          <div class="card-header" v-for="(original, i) in tempInfoVacunacion" :key="i">
-            <b-row>
-              <b-col>
-                <b-form-group label="Tipo de Vacuna:" class="label" label-size="sm">
-                  <b-form-select size="sm" v-model="original.tipo_vacuna_id" :options="optionVacuna"
-                    :disabled="accionTempInfoVacunacion[i]=='Mostrar'" class="mt-0 input" trim>
-                  </b-form-select>
-                </b-form-group>
-              </b-col>
-              <b-col>
-                <b-form-group label-size="sm" label="Número de Dosis:" class="label">
-                  <b-form-select size="sm" v-model="original.numero_dosis" class="input mt-0" :options="optionNDosis"
-                    trim :disabled="accionTempInfoVacunacion[i]=='Mostrar'">
-                  </b-form-select>
-                </b-form-group>
-              </b-col>
-            </b-row>
-            <b-row>
-              <b-col>
-                <b-form-group id="input-group-1" label="Fecha de Vacunacion:" label-for="input-2" label-size="sm">
-                  <b-form-input v-model="original.fecha_vacuna" type="date" placeholder="Fecha de Vacunacion"
-                    :disabled="accionTempInfoVacunacion[i]=='Mostrar'" size="sm" class="mb-2 input" locale="es-ES"
-                    :date-format-options="{
-                      year: 'numeric',
-                      month: 'numeric',
-                      day: 'numeric',
-                    }" required>
-                  </b-form-input>
-                </b-form-group>
-              </b-col>
-              <b-col>
-                <b-form-group id="input-group-1" label="Fabricante - #Lote:" label-for="input-2" label-size="sm">
-                  <b-form-input size="sm" v-model="original.fabricante_lote" placeholder="Fabricante - #Lote"
-                    :disabled="accionTempInfoVacunacion[i]=='Mostrar'" required class="input" trim>
-                  </b-form-input>
-                </b-form-group>
-              </b-col>
-            </b-row>
-            <b-row>
-              <b-col>
-                <b-form-group id="input-group-1" label="Lugar de Vacunacion:" label-for="input-2" label-size="sm">
-                  <b-form-input :disabled="accionTempInfoVacunacion[i]=='Mostrar'" v-model="original.lugar_direccion"
-                    :readonly="accion == 'Mostrar'" placeholder="Ingrese el lugar de Vacunacion" size="sm" class="input"
-                    required trim>
-                  </b-form-input>
-                </b-form-group>
-              </b-col>
-            </b-row>
-            <b-row>
-              <b-button v-if="accionTempInfoVacunacion[i]=='Mostrar'" v-on:click="cambiarEstado(i,'Editar')"
-                variant="warning">
-                Editar
-              </b-button>
-              <b-button v-if="accionTempInfoVacunacion[i]=='Editar'" variant="success"
-                @click="actualizarTempIdiomas(index)">
-                Actualizar
-              </b-button>
-            </b-row>
-          </div>
-        </b-col>
-        <b-col>
-          <b-row class="text-center">
-            <b-col>
-              <span class="p-2 text-white d-block bg-dark">Visor de Informacion</span>
+              <span class="p-2 text-white d-block bg-dark">Documentos de Identidad</span>
             </b-col>
           </b-row>
           <div class="card-header" role="tablist">
-            <b-card no-body class="mb-1">
+            <b-card no-body class="mb-1" v-for="(temp_info_vacunacion, index) in tempInfoVacunaciones" :key="index">
               <b-card-header header-tag="header" class="p-1" role="tab">
-                <b-button block v-b-toggle.accordion-1 variant="info">Informacion Almacenada del Trabajador</b-button>
+                <b-button block v-b-toggle="'accordion-' + index" variant="info">
+                  {{ temp_info_vacunacion.numero_dosis }} Dosis
+                </b-button>
               </b-card-header>
-              <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
+              <b-collapse :id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
                 <b-card-body>
-                  <b-card-text>Informacion Antigua del Usuario</b-card-text>
-                </b-card-body>
-              </b-collapse>
-            </b-card>
-
-            <b-card no-body class="mb-1">
-              <b-card-header header-tag="header" class="p-1" role="tab">
-                <b-button block v-b-toggle.accordion-2 variant="info">Documento 1</b-button>
-              </b-card-header>
-              <b-collapse id="accordion-2" visible accordion="my-accordion" role="tabpanel">
-                <b-card-body>
-                  <b-card-text>
-                    <div v-if="stateDoc === true">
-                      <iframe v-bind:src="urlDoc" width="100%" height="800px" title="website"
-                        style="border: 10px solid black;">
+                  <b-row>
+                    <b-col>
+                      <b-row>
+                        <h3 class="mx-auto mt-4">Informacion Anterior</h3>
+                      </b-row>
+                      <div
+                        v-if="info_vacunaciones.find((element)=>element.numerto_dosis===temp_info_vacunacion.numero_dosis)">
+                        <b-row class="mb-2">
+                          <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
+                            {{info_vacunaciones.find((element)=>element.numero_dosis===temp_info_vacunacion.numerto_dosis)}}
+                          </b-form-group>
+                        </b-row>
+                      </div>
+                      <div v-else>
+                        No Existe Ningunga informacion anterior que coincida con este elemento
+                      </div>
+                      <b-row class="border-top border-dark">
+                        <h3 class="mx-auto mt-4">Informacion Nueva</h3>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Tipo de Vacuna:" label-for="input-2">
+                          <b-form-select v-model="temp_info_vacunacion.tipo_vacuna_id"
+                            :disabled="accionTempInfoVacunaciones[index]=='Mostrar'" class="mt-0 input" trim>
+                            <option v-for="tipo_vacuna in tipo_vacunas" :key="tipo_vacuna.id" :value="tipo_vacuna.id">
+                              {{ tipo_vacuna.descripcion }}
+                            </option>
+                          </b-form-select>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Numero de Dosis:" label-for="input-2">
+                          <b-form-select 
+                            v-model="temp_info_vacunacion.numero_dosis"
+                            :options="optionNDosis"
+                            :disabled="accionTempInfoVacunaciones[index]=='Mostrar'" 
+                            class="mt-0 input" 
+                            trim
+                            >
+                          </b-form-select>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Fecha de Vacunacion:" label-for="input-2">
+                          <b-form-input v-model="temp_info_vacunacion.fecha_vacuna" id="input-1"
+                            type="date" placeholder=" Fecha de Vacunacion"
+                            :readonly="accionTempInfoVacunaciones[index]=='Mostrar'" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Fabricante - #Lote:" label-for="input-2">
+                          <b-form-input v-model="temp_info_vacunacion.fabricante_lote" id="input-1"
+                            type="Numero Documento" placeholder="Fabricante Lote"
+                            :readonly="accionTempInfoVacunaciones[index]=='Mostrar'" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="mb-2">
+                        <b-form-group id="input-group-1" label="Lugar de Vacunacion:" label-for="input-2">
+                          <b-form-input v-model="temp_info_vacunacion.lugar_direccion" id="input-1"
+                            type="Numero Documento" placeholder="Lugar de Vacunacion"
+                            :readonly="accionTempInfoVacunaciones[index]=='Mostrar'" required>
+                          </b-form-input>
+                        </b-form-group>
+                      </b-row>
+                      <b-row class="justify-content-center">
+                        <b-button 
+                          v-if="accionTempInfoVacunaciones[index]=='Mostrar'"
+                          v-on:click="cambiarEstado(index,'Editar')" 
+                          variant="warning"
+                        >
+                          Editar
+                        </b-button>
+                        <b-button 
+                          v-if="accionTempInfoVacunaciones[index]=='Editar'" 
+                          @click="actualizarTempInfoVacunacion(index)"
+                          variant="success"
+                        >
+                          Actualizar
+                        </b-button>
+                      </b-row>
+                    </b-col>
+                    <b-col>
+                      <iframe v-bind:src="showDocumentEspecific(temp_info_vacunacion.documento_legajo)" width="100%"
+                        height="800px" title="website" style="border: 10px solid black;">
                       </iframe>
-                    </div>
-                    <div v-else>
-                      No existe Documento
-                    </div>
-
-                  </b-card-text>
+                    </b-col>
+                  </b-row>
                 </b-card-body>
               </b-collapse>
             </b-card>
-
           </div>
         </b-col>
       </b-row>
@@ -154,8 +155,6 @@
             </b-row>
           </div>
         </b-col>
-        <b-col>
-        </b-col>
       </b-row>
     </div>
   </validacion-layout>
@@ -168,17 +167,13 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion","info_validaciones","temp_info_vacunacion","infoVacuna"],
+  props: ["info_validacion","info_validaciones","temp_info_vacunaciones","info_vacunaciones", "tipo_vacunas"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
     FormCargoLaboral,
   },
   data() {
-    //const responseTipoInstituciones = await axios.get(`escalafon/tipo_instituciones`);
-    //const responseUbigeos = await axios.get(`escalafon/ubigeos`);
-    //console.log(responseTipoInstituciones);
-    //console.log(responseUbigeos);
     return {
       stateDoc:false,
       urlDoc:"",
@@ -194,8 +189,8 @@ export default {
         { value: "3", text: "Tercera" },
       ],
       selected: null,
-      tempInfoVacunacion: [],
-      accionTempInfoVacunacion: [],
+      tempInfoVacunaciones: [],
+      accionTempInfoVacunaciones: [],
       options: [
           { value: null, text: 'Seleccione una opcion' }
       ]
@@ -203,22 +198,15 @@ export default {
     };
   },
   created() {
-    console.log("info_validacion", this.info_validacion);
-    console.log("info_validaciones", this.info_validaciones);
-    console.log("temp_info_vacunacion", this.temp_info_vacunacion);
-    console.log("infoVacuna", this.infoVacuna);
-
-    this.showDocument();
-    this.tempInfoVacunacion = [...this.temp_info_vacunacion]
-    this.tempInfoVacunacion.map(()=>{
-      this.accionTempInfoVacunacion.push("Mostrar");
+    this.tempInfoVacunaciones = [...this.temp_info_vacunaciones]
+    this.tempInfoVacunaciones.map(()=>{
+      this.accionTempInfoVacunaciones.push("Mostrar");
     })
-    this.buscarTipoVacuna();
   },
   methods: {
      cambiarEstado(index,value){
       // debugger;
-      this.accionTempInfoVacunacion[index] = value;
+      this.accionTempInfoVacunaciones[index] = value;
       this.$forceUpdate();
       // this.refreshTable();
     },
@@ -231,10 +219,9 @@ export default {
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
     },
-    actualizar() {
-      // debugger;
-      console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
+    actualizarTempInfoVacunacion(index) {
+      this.$inertia.put(route("escalafon.temp_info_vacunas.update", [this.temp_info_vacunaciones[index].id]), this.tempInfoVacunaciones[index]);
+      this.accionTempInfoVacunaciones[index] = 'Mostrar';
     },
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));
@@ -259,6 +246,13 @@ export default {
       }else{
         this.stateDoc=false;
       }
+    },
+    showDocumentEspecific(documento_legajo) {
+      // console.log();
+      if (documento_legajo === null) {
+        return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
+      }
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
     },
     completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);
