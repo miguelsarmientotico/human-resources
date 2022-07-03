@@ -236,9 +236,16 @@ export default {
   methods: {
     validar(){
       this.state_registro = true;
-
-      if(this.validar_idiomaT == false || this.validar_idiomaNC == false || this.validar_idiomaNE == false || this.validar_declaracion_jurada == false)
+      console.log("adasdasd");
+      console.log(this.principal);
+      if(!this.principal){
+          if(this.validar_idiomaT == false || this.validar_idiomaNC == false || this.validar_idiomaNE == false || this.validar_declaracion_jurada == false)
         return;
+      }else{
+          if(this.validar_idiomaT == false)
+        return;
+      }
+    
       
       if(this.accion == "Crear")
         this.registrar();

@@ -280,7 +280,7 @@ class PersonalController extends Controller
         }        
         return redirect()->back()->with($result);
     }
-
+ 
     public function registrarDocumento(Request $request)
     {
         $this->validate($request, [

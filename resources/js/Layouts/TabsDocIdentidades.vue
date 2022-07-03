@@ -12,6 +12,8 @@
             :principal="true"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_documento="flag_update_label_documento=$event"
+            @flag_doc_llenos="flag_doc_llenos=$event"
+            
           ></tabs-documentos>
         </b-tab>
 
@@ -34,16 +36,16 @@
             :principal="false"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_documento="flag_update_label_documento=$event"
-            
+            @flag_doc_llenos="flag_doc_llenos=$event"
           ></tabs-documentos>
         </b-tab>
-
-        <template v-slot:tabs-end>
-          <b-nav-item role="presentation" @click.prevent="newTab" href="#">
-            Nuevo documento <b-icon icon="plus-square"></b-icon>
-          </b-nav-item>
-        </template>
-
+       
+          <template v-slot:tabs-end>
+              <b-nav-item role="presentation" @click.prevent="newTab" href="#" v-show="!flag_doc_llenos">
+              Nuevo documento<b-icon icon="plus-square"></b-icon>
+              </b-nav-item>
+          </template>
+        
       </b-tabs>
     </b-card>
   </div>
@@ -69,6 +71,7 @@ export default {
       titles: new Array(this.info_documento_secundarios.length),
       tabCounter: 1,
       info_documento_principal_temp:null,
+      flag_doc_llenos:false,
       info_documento_secundarios_temp:[],
 
     };
@@ -83,6 +86,7 @@ export default {
   },
   computed: {
     actualizarLabelTab() {
+        console.log("Entre" + this.flag_doc_llenos);
         if(this.flag_update_label_documento){
           try{
             axios

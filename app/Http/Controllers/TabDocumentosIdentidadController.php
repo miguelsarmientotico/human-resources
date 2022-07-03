@@ -11,6 +11,9 @@ use App\Models\TempDocumentoIdentidad;
 use App\Models\DocumentoIdentidad;
 use App\Models\TempPersona;
 use App\Models\TipoDocumento;
+use App\Models\TipoDocumentoLegajo;
+use App\Models\DocumentoLegajo;
+use App\Models\Archivo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use PHPUnit\Framework\Constraint\Count;
@@ -78,6 +81,7 @@ class TabDocumentosIdentidadController extends Controller
 
   public function finalizar(InfoValidacion $info_validacion){
 
+   
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
@@ -88,7 +92,7 @@ class TabDocumentosIdentidadController extends Controller
       ->where('id', $info_validaciones[0]->validacion_id)
       ->orderBy('id', 'ASC')
       ->first();
-
+    // \Log::info("persona ".$id_persona);
     $documentoIdentidad = DocumentoIdentidad::select('*')
       ->where('persona_id', $id_persona->persona_id)
       ->orderBy('id', 'ASC')
@@ -101,11 +105,12 @@ class TabDocumentosIdentidadController extends Controller
       ->get();
     $id_documento = $info_tempDocumentoIdentidad->pluck('tipo_documento')->pluck('id')->all();
 
-      // \Log::info("Documento Identidad ".$documentoIdentidad);
+    \Log::info("Temp Documento Identidad ".$info_tempDocumentoIdentidad);
     $docIdentidad=collect([]);
     foreach($info_tempDocumentoIdentidad as $temp_identidad){
 
       if($documentoIdentidad->contains('tipo_documento_id',$temp_identidad->tipo_documento->id)){
+
         $docIdentidad = $documentoIdentidad->firstWhere('tipo_documento_id', '==', $temp_identidad->tipo_documento->id);
         $docIdentidad->documento_legajo_id = $temp_identidad->documento_legajo_id;
         $docIdentidad->numero_documento = $temp_identidad->numero_documento;
@@ -118,6 +123,7 @@ class TabDocumentosIdentidadController extends Controller
         $docIdentidad->grado_militar = $temp_identidad->grado_militar;
         $docIdentidad->categoria_licencia = $temp_identidad->categoria_licencia;
         $docIdentidad->update();
+        \Log::info("Actualizado");
 
       }else{
         $documento_identidad = new DocumentoIdentidad;
