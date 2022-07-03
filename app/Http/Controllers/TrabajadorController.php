@@ -539,7 +539,7 @@ class TrabajadorController extends Controller
 
                 $file = $request->file('documento');
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_documento->descripcion, $form->persona_id);
-                $persona = TempPersona::find($temp_person->id);
+                $persona = Persona::find($person->id);
                 $file->move(\Storage::path($persona->path), $name);
 
                 $archivo= new Archivo();
