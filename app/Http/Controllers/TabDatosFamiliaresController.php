@@ -262,7 +262,7 @@ class TabDatosFamiliaresController extends Controller
             $registro_numero->numero =  $temp_familia->numero;
             $registro_numero->descripcion = $temp_familia->descripcion;
             $registro_numero->estado = $temp_familia->estado_numero;
-            // $registro_numero->update();  
+            $registro_numero->update();  
         }
 
         $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
@@ -272,14 +272,14 @@ class TabDatosFamiliaresController extends Controller
         $info_direccion_nacimiento->referencia = $temp_familia->referencia;
         $info_direccion_nacimiento->tipo = "N"; // A que se refiere ??
         $info_direccion_nacimiento->persona_id = $familiar->id;
-        // $info_direccion_nacimiento->update();
+        $info_direccion_nacimiento->update();
 
         $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
         $tipo_familiar->titular_persona_id =$temp_familia->titular_persona_id;
         $tipo_familiar->familiar_persona_id = $familiar->id;
         $tipo_familiar->tipo_familiar_id = $temp_familia->tipo_familiar_id;
         $tipo_familiar->trabajador_unsa = $temp_familia->trabajador_unsa;
-        // $tipo_familiar->update();
+        $tipo_familiar->update();
         \Log::info("Familia Actualizado");
        
       }else{
@@ -302,7 +302,7 @@ class TabDatosFamiliaresController extends Controller
         $registro_numero->descripcion = $temp_familia->descripcion;
         $registro_numero->estado = $temp_familia->estado_numero;
         $registro_numero->save();
-        
+
         // if($familiar->numero_id){
         //     $registro_numero = new InfoNumeros;
         //     $registro_numero->persona_id = $familiar->id;
