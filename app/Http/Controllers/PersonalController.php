@@ -1214,9 +1214,12 @@ class PersonalController extends Controller
             if($request->numeroForm["id"] == null){
                 $registro_numero = new InfoNumeros;
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = $request->numeroForm["descripcion"];
-                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'No Disponible' : $request->numeroForm["numero"];
+                // $registro_numero->numero = $request->numeroForm["numero"];
+                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'No Disponible' : $request->numeroForm["descripcion"];
+                // $registro_numero->descripcion = $request->numeroForm["descripcion"];
+                // $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->estado = ($request->numeroForm["estado"] == null) ? null : $request->numeroForm["estado"];
                 $registro_numero->save();
                 \Log::info("Familiar Telefono Creado".$registro_numero);
             }
