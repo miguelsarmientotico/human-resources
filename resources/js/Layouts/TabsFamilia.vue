@@ -623,7 +623,7 @@ export default {
     };
   },
   created() {
-    // console.log("grupo_sanguineo:", this.info_familiar);
+    console.log("info_familiar:", this.info_familiar);
     if(!this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
       this.flag_buscar_dni = true;
