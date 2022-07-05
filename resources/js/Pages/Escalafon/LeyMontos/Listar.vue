@@ -118,13 +118,27 @@
             >
               <b-icon icon="check"></b-icon>
             </b-button>
-            <inertia-link
-              v-if="!row.item.deleted_at"
-              class="btn btn-success btn-sm"
-              :href="route('escalafon.ley_ingresos.show', row.item.id)"
+          <b-button
+                size="sm"
+                @click="row.toggleDetails"
+                class="mt-0 mr-2"
+                variant="success"
+                style="font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font: 11pt/11pt 'Exo';"
             >
-              <b-icon icon="cash-stack"></b-icon>
-            </inertia-link>
+                Ficha
+                <b-icon v-if="row.detailsShowing == true "
+                  icon="chevron-up"
+                  variant="light">
+                </b-icon>
+                <b-icon v-if="row.detailsShowing == false "
+                  icon="chevron-down"
+                  variant="light">
+                </b-icon>
+            </b-button>
+          </template>
+          <template v-slot:row-details="row">
+              <!-- {{row}} -->
+              <data_form_patrimonio :ingreso="row.item.id"></data_form_patrimonio>
           </template>
          </b-table>
         <b-row>
@@ -146,10 +160,12 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import data_form_patrimonio from "@/Components/data-patrimonio.vue";
 export default {
   name: "escalafon.tipo_periodos.index",
   components: {
     AdminLayout,
+    data_form_patrimonio,
   },
   data() {
     return {

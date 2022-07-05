@@ -75,6 +75,8 @@ use App\Http\Controllers\TempInfoVacunaController;
 use App\Http\Controllers\TempPersonaController;
 use App\Http\Controllers\TempDocumentoIdentidadeController;
 use App\Http\Controllers\TempInfoIdiomaController;
+use App\Http\Controllers\PatrimonioConceptoController;
+
 
 /*
  * Tab de Validaciones Controllers
@@ -218,6 +220,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
     Route::resource('personales', PersonalController::class)->parameters(['personales' => 'personal']);
 
+    //CONSULTA PATRIMONIO DETALLE
+    Route::get('mi-patrimonios/{ingreso}', [PatrimonioConceptoController::class, 'getPatrimonioDetalle'])->name('consulta-patrimonios');
     //CONSULTA PERSONA DETALLE
     Route::get('consulta-persona/{persona}', [PersonalController::class, 'getPersonaDetalle'])->name('consulta-persona');
     Route::get('consulta-documentos/{persona}', [PersonalController::class, 'getDocumentosDetalle'])->name('consulta-documentos');

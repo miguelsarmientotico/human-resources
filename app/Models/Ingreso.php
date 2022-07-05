@@ -12,8 +12,10 @@ class Ingreso extends Model
     protected $table = 'ingresos';
     public $timestamps = true;
     protected $fillable = [
+        'id',
         'descripcion',
         'monto',
+        'razon',
         'tipo_ingreso_id',
         'informacion_rol_id',
     ];

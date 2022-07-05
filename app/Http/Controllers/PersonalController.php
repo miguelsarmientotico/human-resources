@@ -21,6 +21,8 @@ use App\Models\InfoVacuna;
 use App\Models\InfoNumeros;
 use App\Models\InfoMedica;
 use App\Models\TipoVacuna;
+use App\Models\Ingreso;
+
 use App\Models\ModelRoles;
 use App\Models\TempPersona;
 use App\Models\TempInfoNumero;
@@ -1586,7 +1588,11 @@ class PersonalController extends Controller
     public function getPersonaDetalle(Persona $persona){
         return $persona;
     }
-
+    public function getPatrimonioDetalle(Request $request){
+      //  dd($patrimonio);
+        \Log::info("asadasde");
+        // return $patrimonio;
+    }
     public function getDocumentosDetalle(Persona $persona)
     {
         $query = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
