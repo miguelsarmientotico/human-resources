@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\LeyIngreso;
+use App\Models\DocumentoPatrimonioConcepto;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -11,12 +12,11 @@ class LeyIngresosController extends Controller
 {
   public function index(Request $request)
   {
-    $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
+    $ley_ingresos = DocumentoPatrimonioConcepto::select('id', 'descripcion', 'enlace_documento')->get();
     if(!$request->has('page')){
       return Inertia::render('Escalafon/LeyMontos/Listar', compact('ley_ingresos'));
     }
-
-    $query = LeyIngreso::where('descripcion', 'like', '%' . $request->filter . '%')
+    $query = DocumentoPatrimonioConcepto::where('descripcion', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -32,7 +32,7 @@ class LeyIngresosController extends Controller
     return $query->paginate($request->size);
   }  
 
-  public function show(LeyIngreso $ley_ingreso){
+  public function show(DocumentoPatrimonioConcepto $ley_ingreso){
     return Inertia::render('Escalafon/LeyMontos/NuevoMostrar', compact('ley_ingreso'));
   }
 
@@ -49,8 +49,9 @@ class LeyIngresosController extends Controller
       'descripcion' => 'required',
     ]);
 
-    $ley_ingreso = new LeyIngreso;
+    $ley_ingreso = new DocumentoPatrimonioConcepto;
     $ley_ingreso->descripcion = $request->descripcion;
+    $ley_ingreso->enlace_documento = $request->enlace_documento;
 
     if ($ley_ingreso->save()) {
       $result = ['successMessage' => 'LeyIngreso creada con éxito'];
@@ -61,13 +62,14 @@ class LeyIngresosController extends Controller
     return redirect()->route('escalafon.ley_ingresos.index')->with($result);
   }
 
-  public function update(Request $request, LeyIngreso $ley_ingreso)
+  public function update(Request $request, DocumentoPatrimonioConcepto $ley_ingreso)
   {
     $input = $request->validate([
       'descripcion' => 'required',
     ]);
 
     $ley_ingreso->descripcion = $request->descripcion;
+    $ley_ingreso->enlace_documento = $request->enlace_documento;
 
     if ($ley_ingreso->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
@@ -78,7 +80,7 @@ class LeyIngresosController extends Controller
     return redirect()->route('escalafon.ley_ingresos.index')->with($result);
   }
 
-  public function destroy(LeyIngreso $ley_ingreso){
+  public function destroy(DocumentoPatrimonioConcepto $ley_ingreso){
     if ($ley_ingreso->delete()) {
       $result = ['successMessage' => 'LeyIngreso eliminada con éxito'];
     } else {
@@ -91,7 +93,7 @@ class LeyIngresosController extends Controller
   public function restore($id) 
   {                   
     try {
-      $ley_ingreso = LeyIngreso::withTrashed()->findOrFail($id);
+      $ley_ingreso = DocumentoPatrimonioConcepto::withTrashed()->findOrFail($id);
       $ley_ingreso->restore();
       $result = ['successMessage' => 'LeyIngreso restaurada con éxito'];
     }
