@@ -12,11 +12,107 @@
           <li class="breadcrumb-item active">{{ accion }} Ley Ingreso</li>
         </ol>
       </div>
+      <b-card
+        style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+        border-variant="secondary"
+        header="Información Patrimonio Conceptos"
+        header-bg-variant="secondary"
+        header-text-variant="white">
+        <b-row>
+          <b-col style="border: 1px solid; border-color: #74788D; border-radius: 0.5rem;">
+            <b-row style="padding-top: 0.5rem;">
+              <b-col>
+                <b-form-group
+                label="Descripcion:" label-for="input-2">
+                  <b-form-input
+                    v-model="institucionForm.descripcion"
+                    placeholder="Descripcion"
+                    autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                    :formatter="formatter"
+                  ></b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group label="Monto:" label-for="input-2">
+                  <b-form-input
+                    v-model="institucionForm.descripcion"
+                    placeholder="Descripcion"
+                    autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                    :formatter="formatter"
+                  ></b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-row style="padding-top: 0.5rem;">
+              <b-col>
+                <b-form-group
+                label="Razón:" label-for="input-2">
+                  <b-form-input
+                    v-model="institucionForm.descripcion"
+                    placeholder="Descripcion"
+                    autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                    :formatter="formatter"
+                  ></b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group label="Tipo de Movimiento:" label-for="input-2">
+                  <b-form-input
+                    v-model="institucionForm.descripcion"
+                    placeholder="Descripcion"
+                    autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                    :formatter="formatter"
+                  ></b-form-input>
+                </b-form-group>
+              </b-col>
+            </b-row>
+          </b-col>
+          <b-col style="border: 1px solid; border-color: #74788D; border-radius: 0.5rem;">
+            <b-row>
+              <b-col>
+                <b-form-group label="Tipo Movimiento:" 
+                label-for="input-2">
+                  <b-form-select
+                    placeholder="Descripcion<"
+                    autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                    :formatter="formatter"
+                    trim
+                  >
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione estado civil</option>
+                    </template>
+                  </b-form-select>
+                </b-form-group>
+              </b-col>
+              <b-col>
+                <b-form-group label="Documento Patrimonio:" label-for="input-2"
+                >
+                  <b-form-select
+                    placeholder="Descripcion<"
+                    autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                    :formatter="formatter"
+                    trim
+                  >
+                    <template v-slot:first>
+                      <option :value="null" disabled>Seleccione estado civil</option>
+                    </template>
+                  </b-form-select>
+                </b-form-group>
+              </b-col>
+            </b-row>
+          </b-col>
+        </b-row>
+      </b-card>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-2" label="Descripcion:" label-for="input-2">
+          <b-form-group label="Descripcion:" label-for="input-2">
             <b-form-input
-              id="input-2"
               v-model="institucionForm.descripcion"
               placeholder="Descripcion"
               autocomplete="off"
@@ -27,9 +123,8 @@
               {{ $page.props.errors.descripcion }}
             </div>
           </b-form-group>
-          <b-form-group id="input-group-2" label="Monto S/. :" label-for="input-2">
+          <b-form-group label="Monto S/. :" label-for="input-2">
             <b-form-input
-              id="input-2"
               v-model="institucionForm.descripcion"
               placeholder="Descripcion"
               autocomplete="off"
@@ -41,9 +136,8 @@
             </div>
           </b-form-group>
 
-          <b-form-group id="input-group-2" label="Tipo de Ingreso:" label-for="input-2">
+          <b-form-group label="Tipo de Ingreso:" label-for="input-2">
             <b-form-select 
-              id="input-9" 
               v-model="institucionForm.dependencia_id"
               :disabled="accion == 'Mostrar'"
             >
@@ -96,20 +190,15 @@ export default {
     FormCargoLaboral
   },
   data() {
-    //const responseTipoInstituciones = await axios.get(`escalafon/tipo_instituciones`);
-    //const responseUbigeos = await axios.get(`escalafon/ubigeos`);
-    //console.log(responseTipoInstituciones);
-    //console.log(responseUbigeos);
     return {
       accion: "",
-
+      dependencias: [],
       // ejemplo para los selects
       selected: null,
       options: [
           { value: null, text: 'Seleccione una opcion' }
       ],
       institucionForm: {}
-      // datapicker'
     };
   },
   created() {
@@ -119,7 +208,6 @@ export default {
       this.institucionForm = {
         descripcion: this.ley_ingreso.descripcion,
       };
-
       this.accion = "Mostrar";
     }
   },
@@ -145,7 +233,6 @@ export default {
 };
 </script>
 <style scoped>
-
   ::v-deep .nav-pills .mytab .nav-link:not(.active) {
     background-color: #F6F6F6 !important;
   }
@@ -158,5 +245,13 @@ export default {
     border: 1px solid;
     border-left: 0px none;
     border-color: #F6F6F6;
+  }
+  .label {
+    color: #74788D;
+    font-size: 14px;
+    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .input{
+    border: #74788D solid 1px;
   }
 </style>
