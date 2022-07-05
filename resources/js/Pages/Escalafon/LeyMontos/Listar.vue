@@ -147,7 +147,7 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
-  name: "escalafon.tipo_periodos.index",
+  // name: "escalafon.tipo_periodos.index",
   components: {
     AdminLayout,
   },
@@ -163,6 +163,12 @@ export default {
         {
           key: "descripcion",
           label: "Descripción",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "enlace_documento",
+          label: "Enlace del Documento",
           class: "text-center",
           sortable: true,
         },
