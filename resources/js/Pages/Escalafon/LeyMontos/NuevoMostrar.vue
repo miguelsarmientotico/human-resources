@@ -20,7 +20,7 @@
         header-text-variant="white">
         <b-row>
           <b-col style="border: 1px solid; border-color: #74788D; border-radius: 0.5rem;">
-            <b-row style="padding-top: 0.5rem;">
+            <b-row style="padding-top: 1rem; padding-left: 1rem; padding-right: 1rem;">
               <b-col>
                 <b-form-group
                 label="Descripcion:" label-for="input-2">
@@ -45,7 +45,7 @@
                 </b-form-group>
               </b-col>
             </b-row>
-            <b-row style="padding-top: 0.5rem;">
+            <b-row style="padding-top: 1rem; padding-left: 1rem; padding-right: 1rem;">
               <b-col>
                 <b-form-group
                 label="Razón:" label-for="input-2">
@@ -72,7 +72,7 @@
             </b-row>
           </b-col>
           <b-col style="border: 1px solid; border-color: #74788D; border-radius: 0.5rem;">
-            <b-row>
+            <b-row style="padding-top: 1rem; padding-left: 1rem; padding-right: 1rem;">
               <b-col>
                 <b-form-group label="Tipo Movimiento:" 
                 label-for="input-2">
@@ -106,6 +106,49 @@
                 </b-form-group>
               </b-col>
             </b-row>
+              <!-- 123 -->
+              <div v-for="(input, i) in patrimonioForm" :key="i">
+                <b-row style="padding-top: 0rem; padding-left: 1rem; padding-right: 1rem;">
+                  <b-col cols="6">
+                    <b-form-group label="Descripcion:"
+                    >
+                        <b-form-input
+                        v-model="input.descripcion"
+                        placeholder="Ingrese numero teléfono y/o celular"
+                        type="text"
+                        required
+                        autocomplete="off"
+                        trim
+                        ></b-form-input>
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group label="Enlace Documento:"
+                    >
+                        <b-form-input
+                        v-model="input.enlace"
+                        placeholder="Ingrese numero teléfono y/o celular"
+                        type="text"
+                        required
+                        autocomplete="off"
+                        trim
+                        ></b-form-input>
+                    </b-form-group>
+                  </b-col>
+                </b-row>
+              </div>
+              <div class="pb-3 text-center">
+                <b-button 
+                  pill
+                  size="sm" 
+                  variant="info" 
+                  @click="add" 
+                  class="text-center"
+                  >
+                  <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
+                   Añadir Ley&nbsp;&nbsp;&nbsp;
+                </b-button>
+              </div>
           </b-col>
         </b-row>
       </b-card>
@@ -198,7 +241,13 @@ export default {
       options: [
           { value: null, text: 'Seleccione una opcion' }
       ],
-      institucionForm: {}
+      institucionForm: {},
+      patrimonioForm: [
+        {
+          descripcion: null,
+          enlace: null,
+        },
+      ],
     };
   },
   created() {
@@ -212,6 +261,13 @@ export default {
     }
   },
   methods: {
+    add() {
+      this.idx++;
+      this.patrimonioForm.push({
+        descripcion: null,
+        enlace: null,
+      });
+    },
     formatter (value) {
       if(parseInt(value)){
         return "";
