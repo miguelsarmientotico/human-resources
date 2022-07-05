@@ -525,7 +525,7 @@ export default {
         // telefono: this.personal.telefono,
         // celular: this.personal.celular,
         estado_civil: this.personal.estado_civil,
-        grupo_sanguineo: this.personal.grupo_sanguineo.trim(),
+        grupo_sanguineo: this.personal.grupo_sanguineo,
       };
       // console.log("numeros", this.personal);
       if(this.info_numeros.length >= 1){
@@ -534,7 +534,7 @@ export default {
             if(i == 0){
               this.numeroForm[0] = {
                 id: this.info_numeros[i].id,  
-                numero: this.info_numeros[i].numero.trim(),  
+                numero: this.info_numeros[i].numero,  
                 persona_id: this.personal.id,  
                 descripcion: this.info_numeros[i].descripcion,  
                 estado: this.info_numeros[i].estado,  
@@ -553,7 +553,7 @@ export default {
             if(i == 0){
               this.numeroForm[0] = {
                 id: this.info_numeros[i].id,  
-                numero: this.info_numeros[i].numero.trim(),  
+                numero: this.info_numeros[i].numero,  
                 persona_id: this.personal.id,  
                 descripcion: this.info_numeros[i].descripcion,  
                 estado: this.info_numeros[i].estado_numero,  

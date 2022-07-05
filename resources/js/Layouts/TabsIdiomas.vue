@@ -204,6 +204,7 @@ export default {
     // console.log("this.info_idioma", this.info_idioma);
     if(!this.info_idioma || !this.info_idioma.id){
       this.accion = "Crear";
+      this.is_loading = true;
     } else {
       this.idiomaForm = {
         idioma_id: this.info_idioma.idioma_id,

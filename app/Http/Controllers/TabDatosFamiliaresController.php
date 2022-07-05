@@ -255,8 +255,6 @@ class TabDatosFamiliaresController extends Controller
         $familiar->correo_principal = $temp_familia->correo_principal ;
         $familiar->estado_civil = $temp_familia->estado_civil;
         $familiar->grupo_sanguineo = $temp_familia->grupo_sanguineo;
-        $familiar->update();
-        
 
         if($familiar->numero_id){
             $registro_numero = InfoNumeros::find($familiar->numero_id);
@@ -293,20 +291,26 @@ class TabDatosFamiliaresController extends Controller
         $familiar->sexo = $temp_familia->sexo;
         $familiar->fecha_nacimiento = $temp_familia->fecha_nacimiento;
         $familiar->correo_principal = $temp_familia->correo_principal ;
-        // $familiar->telefono = $request->form_familiar["telefono"];
-        // $familiar->celular = $request->form_familiar["celular"];
         $familiar->estado_civil = $temp_familia->estado_civil;
         $familiar->grupo_sanguineo = $temp_familia->grupo_sanguineo;
         $familiar->save();
-    
-        if($familiar->numero_id){
-            $registro_numero = new InfoNumeros;
-            $registro_numero->persona_id = $familiar->id;
-            $registro_numero->numero =  $temp_familia->numero;
-            $registro_numero->descripcion = $temp_familia->descripcion;
-            $registro_numero->estado = $temp_familia->estado_numero;
-            $registro_numero->save();
-        }
+
+        // dd($familiar->toArray());
+        $registro_numero = new InfoNumeros;
+        $registro_numero->persona_id = $familiar->id;
+        $registro_numero->numero =  $temp_familia->numero;
+        $registro_numero->descripcion = $temp_familia->descripcion;
+        $registro_numero->estado = $temp_familia->estado_numero;
+        $registro_numero->save();
+
+        // if($familiar->numero_id){
+        //     $registro_numero = new InfoNumeros;
+        //     $registro_numero->persona_id = $familiar->id;
+        //     $registro_numero->numero =  $temp_familia->numero;
+        //     $registro_numero->descripcion = $temp_familia->descripcion;
+        //     $registro_numero->estado = $temp_familia->estado_numero;
+        //     // $registro_numero->save();
+        // }
 
         $info_direccion_nacimiento = new InfoDireccion;
         $info_direccion_nacimiento->ubigeo_id = $temp_familia->ubigeo_id;

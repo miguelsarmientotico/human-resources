@@ -118,6 +118,13 @@
             >
               <b-icon icon="check"></b-icon>
             </b-button>
+            <inertia-link
+              v-if="!row.item.deleted_at"
+              class="btn btn-success btn-sm"
+              :href="route('escalafon.ley_ingresos.show', row.item.id)"
+            >
+              <b-icon icon="cash-stack"></b-icon>
+            </inertia-link>
           </template>
          </b-table>
         <b-row>
