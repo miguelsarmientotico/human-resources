@@ -141,7 +141,6 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function rolinformaciondocumentolegajopersona(Persona $persona){
     $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::select('*')
       ->with('informacion_rol')
-      ->with('rol')
       ->with('tipo_trabajador')
       ->with('condicion_trabajador')
       ->with('categoria_trabajador')
@@ -283,6 +282,8 @@ class RolInformacionDocumentoLegajoController extends Controller
   {
     $input = $request->validate([
       'persona_id' => 'required',
+      'codigo' => 'required',
+      'estado' => 'required',
       'tipo_trabajador_id' => 'required',
       'condicion_trabajador_id' => 'required',
       'categoria_trabajador_id' => 'required',
@@ -290,7 +291,8 @@ class RolInformacionDocumentoLegajoController extends Controller
       'ubicacion_id' => 'required',
     ]);
     $rol_informacion_documento_legajo = new RolInformacionDocumentoLegajo;
-    $rol_informacion_documento_legajo->rol_id = $request->rol_id;
+    $rol_informacion_documento_legajo->codigo = $request->codigo;
+    $rol_informacion_documento_legajo->estado = $request->estado;
     $rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
     $rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
     $rol_informacion_documento_legajo->categoria_trabajador_id = $request->categoria_trabajador_id;
@@ -314,16 +316,12 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function rolinformacionstore(Request $request)
   {
     $input = $request->validate([
-      'codigo' => 'required',
-      'estado' => 'required',
       'horas_semanales' => 'required',
       'fecha_inicio' => 'required',
       'fecha_fin' => 'required',
       'rol_informacion_documento_legajo_id' => 'required',
     ]);
     $informacion_role = new InformacionRol;
-    $informacion_role->codigo = $request->codigo;
-    $informacion_role->estado = $request->estado;
     $informacion_role->horas_semanales = $request->horas_semanales;
     $informacion_role->fecha_inicio = $request->fecha_inicio;
     $informacion_role->fecha_fin = $request->fecha_fin;

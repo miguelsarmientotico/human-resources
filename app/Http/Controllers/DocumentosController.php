@@ -21,6 +21,8 @@ class DocumentosController extends Controller
           'Content-Type' => mime_content_type($path)
         ]);
       }
+
+      \Log::warning('path oficial',$path);
       $path = \Storage::path($path);
       $content = file_get_contents($path, true);
       return response($content)->withHeaders([

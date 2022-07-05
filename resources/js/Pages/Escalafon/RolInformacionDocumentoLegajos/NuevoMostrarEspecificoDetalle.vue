@@ -56,17 +56,44 @@
       <div class="card-body">
         <div>
           <b-card no-body>
-            <div class="d-flex justify-content-center">
-              <h2>
-                {{rolTitulo(formRolInformacion.rol_id)}}
-              </h2>
-            </div>
             <b-tabs pills card vertical start v-model="tabIndex">
               <b-tab 
                 title="Puesto Laboral" 
                 :disabled="tabRol"
               >
                 <b-form>
+                  <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
+                    <b-form-input
+                      id="input-2" v-model="formRolInformacion.codigo"
+                      placeholder="Codigo del Trabajador"
+                      autocomplete="off"
+                      :readonly="accionRol == 'Mostrar'"
+                      :formatter="formatter12"
+                    ></b-form-input>
+                    <div v-if="errors.codigo.value" class="text-danger">
+                      {{ errors.codigo.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group 
+                    v-if="accionRol==='Mostrar'|| accionRol==='Editar'"
+                    id="input-group-2" 
+                    label="Estado:" 
+                    label-for="input-2"
+                  >
+                    <b-form-select 
+                      id="input-9" 
+                      v-model="formRolInformacion.estado"
+                      :disabled="accionRol == 'Mostrar'"
+                    >
+                      <option
+                        v-for="estado in estados"
+                        :key="estado.key"
+                        :value="estado.key"
+                      >
+                        {{ estado.name }}
+                      </option>
+                    </b-form-select>
+                  </b-form-group>
                   <b-form-group id="input-group-2" label="Seleccionar Tipo de Trabajador:" label-for="input-2">
                     <v-select
                       v-model="formRolInformacion.tipo_trabajador_id"
@@ -158,47 +185,6 @@
                     </div>
                   </b-form-group>
 
-                  <b-form-group
-                    id="input-group-3"
-                    label="Es Operador:"
-                    label-for="checkboxes"
-                  >
-                    <b-form-checkbox
-                      id="input-40"
-                      v-model="flag_upda"
-                      name="check-button"
-                      :disabled="accionRol == 'Mostrar'"
-                      switch
-                    >
-                      Activo
-                    </b-form-checkbox>
-                    <div
-                      v-if="$page.props.errors.flag_upda"
-                      class="text-danger"
-                    >
-                      {{ $page.props.errors.flag_upda }}
-                    </div>
-                  </b-form-group>
-
-                  <b-form-group v-if="getFlag()" id="input-group-2" label="Seleccionar Rol en el Sistema:" label-for="input-2">
-                    <v-select
-                      v-model="formRolInformacion.rol_id"
-                      :options="rolesfiltrado"
-                      label="name"
-                      value="id"
-                      :reduce="(rol) => rol.id"
-                      placeholder="Búsqueda Rol en el Sistema"
-                      :disabled="accionRol == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
-                    <div v-if="errors.rol.value" class="text-danger">
-                      {{ errors.rol.message }}
-                    </div>
-                  </b-form-group>
-
                   <b-button
                     v-if="accionRol == 'Crear'"
                     @click="registrar"
@@ -226,38 +212,6 @@
                 :disabled="tabInfo"
               >
                 <b-form>
-                  <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
-                    <b-form-input
-                      id="input-2" v-model="formInformacionRol.codigo"
-                      placeholder="Codigo del Trabajador"
-                      autocomplete="off"
-                      :readonly="accionInfo == 'Mostrar'"
-                      :formatter="formatter12"
-                    ></b-form-input>
-                    <div v-if="errors.codigo.value" class="text-danger">
-                      {{ errors.codigo.message }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group 
-                    v-if="accionInfo==='Mostrar'|| accionInfo==='Editar'"
-                    id="input-group-2" 
-                    label="Estado:" 
-                    label-for="input-2"
-                  >
-                    <b-form-select 
-                      id="input-9" 
-                      v-model="formInformacionRol.estado"
-                      :disabled="accionInfo == 'Mostrar'"
-                    >
-                      <option
-                        v-for="estado in estados"
-                        :key="estado.key"
-                        :value="estado.key"
-                      >
-                        {{ estado.name }}
-                      </option>
-                    </b-form-select>
-                  </b-form-group>
                   <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
                     <b-form-input
                       id="input-2"
@@ -635,7 +589,6 @@ export default {
   },
   data() {
     return {
-      flag_upda: false,
       estados: [
         {
           key: 'A',
@@ -752,12 +705,9 @@ export default {
       accionRol: "",
       accionInfo: "",
       formRolInformacion:{
+        estado: 'A'
       },
       formInformacionRol:{
-        cargo_laboral_id: null,
-        tipo_categoria_id: null,
-        ubicacion_id: null,
-        estado: 'A'
       },
       ubigeost: [],
       tabState: true,
@@ -843,15 +793,14 @@ export default {
       this.accionInfo = "Crear";
       this.formRolInformacion = {
         persona_id: this.persona.id,
-        rol_id: null,
         tipo_trabajador_id: null,
         condicion_trabajador_id: null,
         categoria_trabajador_id: null,
         dependencia_id: null,
         ubicacion_id: null,
+        estado: 'A'
       };
       this.formInformacionRol = {
-        estado: 'A'
       }
       this.tabRol=false;
       this.tabInfo=true;
@@ -863,8 +812,9 @@ export default {
       //console.log(this.rol_informacion_documento_legajo);
       this.formRolInformacion = {
         //id: this.rol_informacion_documento_legajo.id,
+        codigo: this.rol_informacion_documento_legajo.codigo,
+        estado: this.rol_informacion_documento_legajo.estado,
         persona_id: this.rol_informacion_documento_legajo.persona_id,
-        rol_id: this.rol_informacion_documento_legajo.rol_id,
         tipo_trabajador_id: this.rol_informacion_documento_legajo.tipo_trabajador_id,
         condicion_trabajador_id: this.rol_informacion_documento_legajo.condicion_trabajador_id,
         categoria_trabajador_id: this.rol_informacion_documento_legajo.categoria_trabajador_id,
@@ -872,7 +822,6 @@ export default {
         ubicacion_id: this.rol_informacion_documento_legajo.ubicacion_id,
       };
       //console.log("formrolinformaicon", this.formRolInformacion);
-      this.flag_upda = !!this.formRolInformacion.rol_id;
       //console.log("form rol", this.formInformacionRol);
       this.formInformacionRol = {};
       this.accionRol = "Mostrar";
@@ -891,8 +840,6 @@ export default {
       }
       else{
         this.formInformacionRol = {
-          codigo: this.informacion_role.codigo,
-          estado: this.informacion_role.estado,
           horas_semanales: this.informacion_role.horas_semanales,
           fecha_inicio: this.informacion_role.fecha_inicio,
           fecha_fin: this.informacion_role.fecha_fin,
@@ -921,10 +868,6 @@ export default {
         }
       }
       return dependenciasRes;
-    },
-    getFlag(){
-      if(!this.flag_upda) this.formRolInformacion.rol_id = null;
-      return this.flag_upda;
     },
     filterCondicionTrabajadores() {
       return this.condicion_trabajadores.filter(condicion_trabajadore => condicion_trabajadore.tipo_trabajador_id===this.formRolInformacion.tipo_trabajador_id);
@@ -981,33 +924,33 @@ export default {
     formatter12 (value) {
       return this.formatter(value).substring(0,12);
     },
-    registrar() {
+    async registrar() {
       //console.log('rol informacion',this.formRolInformacion);
       //console.log(!!this.formRolInformacion.rol_id);
-      this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
-      this.tabRol = true;
-      this.tabInfo = false;
-    },
-    registrarInformacionRol() {
-      //console.log('form', this.formInformacionRol);
-      if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
-        this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
-      }
-      //console.log('form', this.formInformacionRol);
-      if(!this.formInformacionRol.codigo){
+      if(!this.formRolInformacion.codigo){
         this.errors.codigo.value=true;
         return;
       }
+      await this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
+      this.tabRol = true;
+      this.tabInfo = false;
+    },
+    async registrarInformacionRol() {
+      //console.log('form', this.formInformacionRol);
       if(!this.formInformacionRol.horas_semanales){
         this.errors.horas.value=true;
         return;
       }
+      if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
+        this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
+      }
+      //console.log('form', this.formInformacionRol);
       if(!this.formInformacionRol.observacion){
         this.errors.observacion.value=true;
         return;
       }
       //console.log("informacion",this.formInformacionRol);
-      this.$inertia.post(route("escalafon.rolinformacionstore"), this.formInformacionRol);
+      await this.$inertia.post(route("escalafon.rolinformacionstore"), this.formInformacionRol);
     },
     actualizar() {
       this.$inertia.put(route("escalafon.rol_informacion_documento_legajo.rol_informacion_documento_legajos.update", [this.rol_informacion_documento_legajo.id]), this.formRolInformacion);

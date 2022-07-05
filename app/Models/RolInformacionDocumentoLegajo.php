@@ -13,8 +13,9 @@ class RolInformacionDocumentoLegajo extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'codigo',
+        'estado',
         'persona_id',
-        'rol_id',
         'tipo_trabajador_id',
         'condicion_trabajador_id',
         'categoria_trabajador_id',
@@ -25,9 +26,6 @@ class RolInformacionDocumentoLegajo extends Model
 
     public function persona(){
         return $this->belongsTo(Persona::class, 'persona_id', 'id');
-    }
-    public function rol(){
-        return $this->belongsTo(Rol::class, 'rol_id', 'id');
     }
     public function tipo_trabajador(){
         return $this->belongsTo(TipoTrabajador::class, 'tipo_trabajador_id', 'id');
