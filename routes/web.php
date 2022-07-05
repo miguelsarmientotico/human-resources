@@ -77,6 +77,7 @@ use App\Http\Controllers\TempDocumentoIdentidadeController;
 use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
 
+use App\Http\Controllers\TempInfoDireccioneController;
 
 /*
  * Tab de Validaciones Controllers
@@ -451,7 +452,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::get('/especificos/{especific}', [TempDatoPersonaleController::class, 'especific'])->name('especific');
 
-    Route::post('/temp_info_direcciones/{temp_info_direcciones}/restaurar', [TempInfoDireccioneController::class, 'restore'])->name('temp_info_direcciones.restore');
+    Route::post('/temp_info_direcciones/{temp_info_direccione}/restaurar', [TempInfoDireccioneController::class, 'restore'])->name('temp_info_direcciones.restore');
     Route::resource('temp_info_direcciones', TempInfoDireccioneController::class);
 
     Route::post('/temp_info_discapacidades/{temp_info_discapacidades}/restaurar', [TempInfoDiscapacidadeController::class, 'restore'])->name('temp_info_discapacidades.restore');

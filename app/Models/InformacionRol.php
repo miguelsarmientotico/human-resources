@@ -13,11 +13,12 @@ class InformacionRol extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'codigo',
-        'estado',
+        'fecha_inicio',
+        'fecha_fin',
         'horas_semanales',
         'observacion',
         'rol_informacion_documento_legajo_id',
+        'path',
     ];
 
     public function rol_informacion_documento_legajo(){

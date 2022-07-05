@@ -5,7 +5,7 @@
         <b-row>
           <b-col>
             <ol class="breadcrumb">
-              <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
+              <li class="breadcrumb-item active">{{ accionN }} Dependencia</li>
             </ol>
           </b-col>
         </b-row>
@@ -47,7 +47,7 @@
                     id="input-10" 
                     v-model="ubigeoLocalDomicilio.pais" 
                       v-on:change="selectedUbigeo(ubigeoLocalNacimiento,'pais')"
-                    :disabled="accion == 'Mostrar'"
+                    :disabled="accionN == 'Mostrar'"
                     >
                       <template v-slot:first>
                         <option :value="null" selected disabled>
@@ -67,7 +67,7 @@
                       id="input-10" 
                       v-model="ubigeoLocalNacimiento.departamento"
                       v-on:change="selectedUbigeo(ubigeoLocalNacimiento,'departamento')"
-                      :disabled="accion == 'Mostrar'"
+                      :disabled="accionN == 'Mostrar'"
                     >
                       <template v-slot:first>
                         <option :value="null" selected disabled>
@@ -86,7 +86,7 @@
                   <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
                     <b-form-select id="input-10" v-model="ubigeoLocalNacimiento.provincia"
                       v-on:change="selectedUbigeo(ubigeoLocalNacimiento,'provincia')"
-                      :disabled="accion == 'Mostrar'">
+                      :disabled="accionN == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -103,7 +103,7 @@
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
                     <b-form-select id="input-10" v-model="ubigeoLocalNacimiento.distrito"
-                      :disabled="accion == 'Mostrar'">
+                      :disabled="accionN == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -119,12 +119,12 @@
                     </div>
 
                   </b-form-group>
-                  <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+                  <b-button v-if="accionN == 'Crear'" @click="registrar" variant="success">
                     Registrar
                   </b-button>
-                  <b-button v-else-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning">Editar
+                  <b-button v-else-if="accionN == 'Mostrar'" @click="accionN = 'Editar'" variant="warning">Editar
                   </b-button>
-                  <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                  <b-button v-else-if="accionN == 'Editar'" @click="actualizarN" variant="success">
                     Actualizar
                   </b-button>
                 </b-form>
@@ -141,7 +141,7 @@
               <div class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.pais" :disabled="accion == 'Mostrar'">
+                    <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.pais" :disabled="accionU == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -157,7 +157,7 @@
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
                     <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.departamento"
-                      :disabled="accion == 'Mostrar'">
+                      :disabled="accionU == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -174,7 +174,7 @@
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
                     <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.provincia"
-                      :disabled="accion == 'Mostrar'">
+                      :disabled="accionU == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -191,7 +191,7 @@
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
                     <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.distrito"
-                      :disabled="accion == 'Mostrar'">
+                      :disabled="accionU == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -212,7 +212,7 @@
                       <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
                         :state="validar_direccionDA" class="label" invalid-feedback="Indique dirección">
                         <b-form-input id="input-25" v-model="tempDireccionU.direccion" placeholder="Ingrese dirección"
-                          :formatter="formatter" :readonly="accion == 'Mostrar'" autocomplete="off" class="input" trim>
+                          :formatter="formatter" :readonly="accionU == 'Mostrar'" autocomplete="off" class="input" trim>
                         </b-form-input>
                       </b-form-group>
                     </b-col>
@@ -220,17 +220,17 @@
                       <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
                         :state="validar_referenciaDA" class="label" invalid-feedback="Indique referencia">
                         <b-form-input id="input-26" v-model="tempDireccionU.referencia" placeholder="Ingrese referencia"
-                          autocomplete="off" :formatter="formatter" :readonly="accion == 'Mostrar'" class="input" trim>
+                          autocomplete="off" :formatter="formatter" :readonly="accionU == 'Mostrar'" class="input" trim>
                         </b-form-input>
                       </b-form-group>
                     </b-col>
                   </b-row>
-                  <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+                  <b-button v-if="accionU == 'Crear'" @click="registrar" variant="success">
                     Registrar
                   </b-button>
-                  <b-button v-else-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning">Editar
+                  <b-button v-else-if="accionU == 'Mostrar'" @click="accionU = 'Editar'" variant="warning">Editar
                   </b-button>
-                  <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                  <b-button v-else-if="accionU == 'Editar'" @click="actualizarU" variant="success">
                     Actualizar
                   </b-button>
                 </b-form>
@@ -247,7 +247,7 @@
               <div class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.pais" :disabled="accion == 'Mostrar'">
+                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.pais" :disabled="accionD == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -262,7 +262,7 @@
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.departamento" :disabled="accion == 'Mostrar'">
+                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.departamento" :disabled="accionD == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -277,7 +277,7 @@
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.provincia" :disabled="accion == 'Mostrar'">
+                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.provincia" :disabled="accionD == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -293,7 +293,7 @@
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.distrito" :disabled="accion == 'Mostrar'">
+                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.distrito" :disabled="accionD == 'Mostrar'">
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -314,7 +314,7 @@
                       <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
                         :state="validar_direccionDA" class="label" invalid-feedback="Indique dirección">
                         <b-form-input id="input-25" v-model="tempDireccionD.direccion" placeholder="Ingrese dirección"
-                          :formatter="formatter" :readonly="accion == 'Mostrar'" autocomplete="off" class="input" trim>
+                          :formatter="formatter" :readonly="accionD == 'Mostrar'" autocomplete="off" class="input" trim>
                         </b-form-input>
                       </b-form-group>
                     </b-col>
@@ -322,17 +322,17 @@
                       <b-form-group id="input-group-26" label="Referencia:" label-for="input-26"
                         :state="validar_referenciaDA" class="label" invalid-feedback="Indique referencia">
                         <b-form-input id="input-26" v-model="tempDireccionD.referencia" placeholder="Ingrese referencia"
-                          autocomplete="off" :formatter="formatter" :readonly="accion == 'Mostrar'" class="input" trim>
+                          autocomplete="off" :formatter="formatter" :readonly="accionD == 'Mostrar'" class="input" trim>
                         </b-form-input>
                       </b-form-group>
                     </b-col>
                   </b-row>
-                  <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+                  <b-button v-if="accionD == 'Crear'" @click="registrar" variant="success">
                     Registrar
                   </b-button>
-                  <b-button v-else-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning">Editar
+                  <b-button v-else-if="accionD == 'Mostrar'" @click="accionD = 'Editar'" variant="warning">Editar
                   </b-button>
-                  <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                  <b-button v-else-if="accionD == 'Editar'" @click="actualizarD" variant="success">
                     Actualizar
                   </b-button>
                 </b-form>
@@ -489,7 +489,9 @@ export default {
   },
   data() {
     return {
-      accion: "",
+      accionN: "",
+      accionU: "",
+      accionD: "",
       tempObservacion: {
         observacion: ""
       },
@@ -665,7 +667,9 @@ export default {
       catch (e) {
         console.log(e);
       }
-      this.accion = "Mostrar";
+      this.accionN = "Mostrar";
+      this.accionU = "Mostrar";
+      this.accionD = "Mostrar";
     }
 
   },
@@ -883,9 +887,20 @@ export default {
     registrar() {
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
     },
-    actualizar() {
-      console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
+    actualizarN() {
+      this.tempDireccionN.ubigeo_id = this.ubigeoLocalNacimiento.distrito;
+      this.$inertia.put(route("escalafon.temp_info_direcciones.update", [this.temp_direccion_N.id]), this.tempDireccionN);
+      this.accionN = "Mostrar";
+    },
+    actualizarU() {
+      this.tempDireccionU.ubigeo_id = this.ubigeoLocalDomicilio.distrito;
+      this.$inertia.put(route("escalafon.temp_info_direcciones.update", [this.temp_direccion_U.id]), this.tempDireccionU);
+      this.accionU = "Mostrar";
+    },
+    actualizarD() {
+      this.tempDireccionU.ubigeo_id = this.ubigeoLocalDNI.distrito;
+      this.$inertia.put(route("escalafon.temp_info_direcciones.update", [this.temp_direccion_D.id]), this.tempDireccionD);
+      this.accionD = "Mostrar";
     },
     cancelar() {
       this.$inertia.get(route("escalafon.dependencias.index"));

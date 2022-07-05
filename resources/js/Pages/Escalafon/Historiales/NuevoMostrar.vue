@@ -62,8 +62,8 @@
             </div>
           </b-form-group>
           <b-form-file
-            v-model="file1"
-            :state="Boolean(file1)"
+            v-model="institucionForm.file"
+            :state="Boolean(institucionForm.file)"
             placeholder="Choose a file or drop it here..."
             drop-placeholder="Drop file here..."
           ></b-form-file>

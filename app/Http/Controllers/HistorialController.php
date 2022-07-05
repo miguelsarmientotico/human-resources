@@ -186,7 +186,8 @@ class HistorialController extends Controller
     $tipo_documento_legajos = TipoDocumentoLegajo::select('id', 'nombre')->get();
     return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale','persona','documento_identidad', 'tipo_documento_legajos'));
   }
-  public function historialinformacionrolupdate(Request $request, Historial $historiale){
+  public function historialinformacionrolupdate(Historial $historiale, Request $request){
+
     $input = $request->validate([
       'tipo_periodo_id' => 'required',
       'fecha_inicio' => 'required',
