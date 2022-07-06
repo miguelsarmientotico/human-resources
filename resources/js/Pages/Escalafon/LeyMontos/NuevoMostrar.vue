@@ -86,6 +86,7 @@
                     >
                         <b-form-input
                         size="sm"
+                        :disabled="accion == 'Mostrar'"
                         v-model="input.descripcion"
                         placeholder="Ingrese concepto"
                         type="text"
@@ -101,6 +102,7 @@
                     >
                         <b-form-input
                         size="sm"
+                        :disabled="accion == 'Mostrar'"
                         v-model="input.monto"
                         placeholder="Ingrese monto"
                         type="text"
@@ -116,6 +118,7 @@
                     >
                         <b-form-input
                         size="sm"
+                        :disabled="accion == 'Mostrar'"
                         v-model="input.razon"
                         placeholder="Ingrese razón"
                         type="text"
@@ -126,7 +129,7 @@
                     </b-form-group>
                   </b-col>
                   <b-col cols="3">
-                    <b-form-group label="Tipo Movimiento:"
+                    <!-- <b-form-group label="Tipo Movimiento:"
                     label-size="sm"
                     >
                         <b-form-input
@@ -138,7 +141,23 @@
                         autocomplete="off"
                         trim
                         ></b-form-input>
-                    </b-form-group>
+                    </b-form-group> -->
+                    
+                    <b-form-group label-size="sm"  label="Tipo de Movimiento:" 
+                        invalid-feedback="Seleccione Tipo Movimiento"
+                        >
+                          <b-form-select
+                            v-model="input.tipo_movimiento_id"
+                            size="sm"
+                            :disabled="accion == 'Mostrar'"
+                            :options="tipo_movimiento"
+                            trim
+                            >
+                            <template v-slot:first>
+                              <option :value="null" disabled>Seleccione Tipo Movimiento</option>
+                            </template>
+                          </b-form-select>
+                      </b-form-group>
                   </b-col>
                 </b-row>
               </div>
@@ -159,7 +178,7 @@
         <hr>
         <b-row class="text-center">
           <b-col>
-            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+            <!-- <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button> -->
             <b-button v-if="accion == 'Crear'" @click="validar()" variant="success" squared  
             >
               Registrar
@@ -187,7 +206,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.ley_ingreso.show",
-  props: ["ley_ingreso","patrimonio_concepto"],
+  props: ["ley_ingreso","patrimonio_concepto","tipo_movimiento"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -196,6 +215,7 @@ export default {
   data() {
     return {
       accion: "",
+      documento_patrimonio_id:null,
       dependencias: [],
       // ejemplo para los selects
       selected: null,
@@ -264,8 +284,46 @@ export default {
       }
       return value.toUpperCase();
     },
+     validar(){
+      if(this.accion == "Crear")
+        this.registrar();
+      else if(this.accion == "Editar")
+        this.actualizar();
+    },
     registrar() {
-      this.$inertia.post(route("escalafon.ley_ingresos.store"), this.institucionForm);
+       const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let formData = new FormData();
+       const json = JSON.stringify(this.documentoPatrimonioForm);
+      //  console.log(json);
+      //  const array = [ 1, 2 ];
+      //  formData.append("numbers", JSON.stringify(array));
+       formData.append("documentoPatrimonioForm", json);
+       console.log(formData.getAll('documentoPatrimonioForm'));
+        const json1 = JSON.stringify(this.patrimonioForm);
+      formData.append("patrimonioForm", json1);
+      // console.log(formData.getAll('patrimonioForm'));
+      // console.log("DATA2",this.documentoPatrimonioForm);
+      // console.log("detalle ",this.patrimonioForm);
+      // this.$inertia.post(route("escalafon.ley_ingresos.store"), this.institucionForm);
+      axios
+        .post("escalafon/registrar-ley-ingresos", formData, config)
+        .then((response) => {
+          if(response.data.status){
+            this.documento_patrimonio_id = response.data.documento_patrimonio_id;
+            console.log(this.documento_patrimonio_id );
+            this.accion = "Mostrar";  
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+      });
+
     },
     actualizar() {
       // debugger;
@@ -274,7 +332,21 @@ export default {
     },
     cancelar() {
       this.$inertia.get(route("escalafon.ley_ingresos.index"));
-    }
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
+    },
   },
 };
 </script>

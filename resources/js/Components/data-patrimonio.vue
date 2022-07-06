@@ -69,7 +69,7 @@
                 :key="documento.id"
                 class="mb-4" style="background-color: #F8F9FA;">
               <b-col sm="3" class="text-sm-right" style="color: #64001D;">
-                <b>Descripción de Ingreso:</b>
+                <b>Descripción:</b>
               </b-col>
               <b-col>{{documento.ingreso_descripcion}}</b-col>
               <b-col sm="3" class="text-sm-right" style="color: #64001D;">

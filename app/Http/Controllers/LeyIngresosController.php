@@ -6,8 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\LeyIngreso;
 use App\Models\DocumentoPatrimonioConcepto;
 use App\Models\PatrimonioConcepto;
+use App\Models\TipoMovimiento;
 use Inertia\Inertia;
-use Illuminate\Support\Facades\Hash;
 
 class LeyIngresosController extends Controller
 {
@@ -35,15 +35,19 @@ class LeyIngresosController extends Controller
 
   public function show(DocumentoPatrimonioConcepto $ley_ingreso){
     // dd($ley_ingreso->toArray());
+
     $patrimonio_concepto = PatrimonioConcepto::where('documento_patrimonio_concepto_id', $ley_ingreso->id)->get();
-    
-    return Inertia::render('Escalafon/LeyMontos/NuevoMostrar', compact('ley_ingreso', 'patrimonio_concepto'));
+    $tipo_movimiento = TipoMovimiento::select('id as value', 'descripcion as text')->get();
+    \Log::info("Tipo Movimiento".$tipo_movimiento);
+    return Inertia::render('Escalafon/LeyMontos/NuevoMostrar', compact('ley_ingreso', 'patrimonio_concepto','tipo_movimiento'));
   }
 
   public function create()
   {
     $ley_ingreso = null;
-    return Inertia::render('Escalafon/LeyMontos/NuevoMostrar', compact('ley_ingreso'));
+    $patrimonio_concepto = null;
+    $tipo_movimiento = TipoMovimiento::select('id as value', 'descripcion as text')->get();
+    return Inertia::render('Escalafon/LeyMontos/NuevoMostrar', compact('ley_ingreso', 'patrimonio_concepto','tipo_movimiento'));
   }
 
   public function store(Request $request)
@@ -64,6 +68,46 @@ class LeyIngresosController extends Controller
     }
 
     return redirect()->route('escalafon.ley_ingresos.index')->with($result);
+  }
+  public function registrarLeyIngresos(Request $request)
+  {
+    // \Log::info("entre");
+    $newData = $request->all();
+    $form = json_decode($newData['documentoPatrimonioForm']);
+    $form_patrimonio_concepto = json_decode($newData['patrimonioForm']);
+    try {
+      //\DB::beginTransaction();
+      // \Log::info("aqui");
+      $documento_patrimonio = new DocumentoPatrimonioConcepto;
+      $documento_patrimonio->descripcion = $form->descripcion;
+      $documento_patrimonio->enlace_documento = $form->enlace_documento;
+      $documento_patrimonio->save();
+    //  if($form_patrimonio_concepto[0]->id == null){
+          foreach($form_patrimonio_concepto as $data){      
+           //  \Log::info($data->monto);
+               $patrimonio_concepto = new PatrimonioConcepto;
+               $patrimonio_concepto->descripcion = $data->descripcion;
+               $patrimonio_concepto->monto = $data->monto;
+               $patrimonio_concepto->razon = $data->razon;
+               $patrimonio_concepto->tipo_movimiento_id = $data->tipo_movimiento_id;
+               $patrimonio_concepto->documento_patrimonio_concepto_id = $documento_patrimonio->id;
+               $patrimonio_concepto->save();
+              // \Log::info("Registrado");
+          }
+      //}
+      // \DB::commit();
+      $msg = "Patrimonio Concepto registrado exitosamente!";
+      return response()->json(['status' => true, 'mensaje' => $msg, 'documento_patrimonio_id' => $documento_patrimonio->id]);
+
+  } catch (\Exception $e) {
+      \DB::rollBack();
+      // \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+      $msg = "No se pudo registrar el Personal.";
+      return response()->json(['status' => false, 'mensaje' => $msg, 'documento_patrimonio->id' => null]);
+  }
+
+    // \Log::info("Ley ".$form->descripcion);
+    // \Log::info("Lista ".$form1[1]->descripcion);
   }
 
   public function update(Request $request, DocumentoPatrimonioConcepto $ley_ingreso)
