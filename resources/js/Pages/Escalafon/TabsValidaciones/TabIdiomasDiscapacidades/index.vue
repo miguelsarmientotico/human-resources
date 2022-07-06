@@ -255,7 +255,6 @@ export default {
     };
   },
   created() {
-    console.log("tipo discapacidades", this.tipo_discapacidades)
     this.temp_info_idiomas.map(()=>{
       this.accionTempIdiomas.push("");
     });
@@ -321,7 +320,7 @@ export default {
       if(documento_legajo===null){
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
-      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
     },
     actualizarTempIdiomas(index) {
       this.$inertia.put(route("escalafon.temp_info_idiomas.update", [this.temp_info_idiomas[index].id]), this.tempInfoIdiomas[index]);

@@ -4,14 +4,15 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use App\Models\Archivo;
 
 class DocumentosController extends Controller 
 {
-  public function verDocumento($path)
+  public function verDocumento($id)
   {
     try {
-        \Log::warning($path);
-      if($path==='null') {
+        \Log::warning($id);
+      if($id==='null') {
         \Log::warning('existe documento+identidad');
         $path = \Storage::path('2022/test.pdf');
         \Log::warning($path);
@@ -21,9 +22,12 @@ class DocumentosController extends Controller
           'Content-Type' => mime_content_type($path)
         ]);
       }
-
-      \Log::warning('path oficial',$path);
-      $path = \Storage::path($path);
+      
+    $archivo= Archivo::select('*')
+      ->where('id', $id)
+      ->first();
+      \Log::warning("el path si existe");
+      $path = \Storage::path($archivo->path);
       $content = file_get_contents($path, true);
       return response($content)->withHeaders([
         'Content-Type' => mime_content_type($path)

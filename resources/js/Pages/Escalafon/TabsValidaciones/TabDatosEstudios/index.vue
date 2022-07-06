@@ -221,7 +221,7 @@ export default {
       this.accion = "Crear";
     } else {
       this.tempObservacion.observacion = this.info_validacion.observacion;
-      this.tempInfoEstudios = this.temp_estudios;
+      this.tempInfoEstudios = [...this.temp_estudios];
       this.temp_estudios.map(()=>{
         this.accionTempEstudios.push("Mostrar");
       });
@@ -270,7 +270,7 @@ export default {
       if(documento_legajo===null){
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
-      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
     },
     showDocument() {
       // console.log();
