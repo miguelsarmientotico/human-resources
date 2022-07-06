@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\LeyIngreso;
 use App\Models\DocumentoPatrimonioConcepto;
+use App\Models\PatrimonioConcepto;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -33,7 +34,10 @@ class LeyIngresosController extends Controller
   }  
 
   public function show(DocumentoPatrimonioConcepto $ley_ingreso){
-    return Inertia::render('Escalafon/LeyMontos/NuevoMostrar', compact('ley_ingreso'));
+    // dd($ley_ingreso->toArray());
+    $patrimonio_concepto = PatrimonioConcepto::where('documento_patrimonio_concepto_id', $ley_ingreso->id)->get();
+    
+    return Inertia::render('Escalafon/LeyMontos/NuevoMostrar', compact('ley_ingreso', 'patrimonio_concepto'));
   }
 
   public function create()
