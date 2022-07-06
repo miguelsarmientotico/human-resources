@@ -411,6 +411,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     // Route::post('/ley_ingresos/{ley_ingreso}/restaurar', [LeyIngresosController::class, 'restore'])->name('ley_ingresos.restore');
     Route::post('/registrar-ley-ingresos', [LeyIngresosController::class, 'registrarLeyIngresos'])->name('registrar_ley_ingresos');
+    Route::post('/actualizar-ley-ingresos', [LeyIngresosController::class, 'actualizarLeyIngresos'])->name('actualizar_ley_ingresos');
 
     Route::resource('ley_ingresos', LeyIngresosController::class);
 

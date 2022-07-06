@@ -101,13 +101,57 @@ class LeyIngresosController extends Controller
 
   } catch (\Exception $e) {
       \DB::rollBack();
-      // \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
       $msg = "No se pudo registrar el Personal.";
       return response()->json(['status' => false, 'mensaje' => $msg, 'documento_patrimonio->id' => null]);
   }
-
     // \Log::info("Ley ".$form->descripcion);
     // \Log::info("Lista ".$form1[1]->descripcion);
+  }
+
+  public function actualizarLeyIngresos(Request $request){ 
+    $this->validate($request, [
+      "patrimonioForm" => 'required',
+      "documentoPatrimonioForm" => 'required',
+    ]);
+    $newData = $request->all();
+    $form = json_decode($newData['documentoPatrimonioForm']);
+    $form_patrimonio_concepto = json_decode($newData['patrimonioForm']);
+    // dd($form_patrimonio_concepto[1]->id);
+    try {
+      $documento_patrimonio = DocumentoPatrimonioConcepto::find($form->id);
+      $documento_patrimonio->descripcion = $form->descripcion;
+      $documento_patrimonio->enlace_documento = $form->enlace_documento;
+      $documento_patrimonio->update();
+
+      foreach($form_patrimonio_concepto as $data){      
+        if($data->id != null)
+          $patrimonio_concepto = PatrimonioConcepto::find($data->id);
+          $patrimonio_concepto->descripcion = $data->descripcion;
+          $patrimonio_concepto->monto = $data->monto;
+          $patrimonio_concepto->razon = $data->razon;
+          $patrimonio_concepto->tipo_movimiento_id = $data->tipo_movimiento_id;
+          $patrimonio_concepto->documento_patrimonio_concepto_id = $documento_patrimonio->id;
+          $patrimonio_concepto->update();
+        if($data->id == null){
+          $patrimonio_concepto = new PatrimonioConcepto;
+          $patrimonio_concepto->descripcion = $data->descripcion;
+          $patrimonio_concepto->monto = $data->monto;
+          $patrimonio_concepto->razon = $data->razon;
+          $patrimonio_concepto->tipo_movimiento_id = $data->tipo_movimiento_id;
+          $patrimonio_concepto->documento_patrimonio_concepto_id = $documento_patrimonio->id;
+          $patrimonio_concepto->save();
+        }
+      }
+
+      $msg = "Patrimonio Concepto actualizado exitosamente!";
+      return response()->json(['status' => true, 'mensaje' => $msg, 'documento_patrimonio_id' => $documento_patrimonio->id]);
+
+    } catch (\Exception $e) {
+      \DB::rollBack();
+      \Log::warning('LeyIngreso, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+      $msg = "No se pudo actualizar el Personal.";
+      return response()->json(['status' => false, 'mensaje' => $msg, 'documento_patrimonio->id' => null]);
+    }
   }
 
   public function update(Request $request, DocumentoPatrimonioConcepto $ley_ingreso)

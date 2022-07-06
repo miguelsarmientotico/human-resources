@@ -224,11 +224,13 @@ export default {
       ],
       institucionForm: {},
       documentoPatrimonioForm: {
+        id: null,
         descripcion: null,
         enlace_documento: null,
       },
       patrimonioForm: [
         {
+          id: null,
           descripcion: null,
           monto: null,
           razon: null,
@@ -244,6 +246,7 @@ export default {
       this.accion = "Crear";
     } else {
       this.documentoPatrimonioForm = {
+        id: this.ley_ingreso.id,
         descripcion: this.ley_ingreso.descripcion,
         enlace_documento: this.ley_ingreso.enlace_documento,
       };
@@ -251,6 +254,7 @@ export default {
         for(let i=0; i<this.patrimonio_concepto.length; i++){
           if(i == 0){
             this.patrimonioForm[0] = {
+              id: this.patrimonio_concepto[i].id,
               descripcion: this.patrimonio_concepto[i].descripcion,
               monto: this.patrimonio_concepto[i].monto,
               razon: this.patrimonio_concepto[i].razon,
@@ -259,6 +263,7 @@ export default {
           }
           else{
             this.patrimonioForm.push({
+              id: this.patrimonio_concepto[i].id,
               descripcion: this.patrimonio_concepto[i].descripcion,
               monto: this.patrimonio_concepto[i].monto,
               razon: this.patrimonio_concepto[i].razon,
@@ -274,8 +279,11 @@ export default {
     add() {
       this.idx++;
       this.patrimonioForm.push({
+        id: null,
         descripcion: null,
-        enlace: null,
+        monto: null,
+        razon: null,
+        tipo_movimiento_id: null,
       });
     },
     formatter (value) {
@@ -295,20 +303,12 @@ export default {
         headers: {
           "content-type": "multipart/form-data",
         },
-      };
+        };
       let formData = new FormData();
-       const json = JSON.stringify(this.documentoPatrimonioForm);
-      //  console.log(json);
-      //  const array = [ 1, 2 ];
-      //  formData.append("numbers", JSON.stringify(array));
-       formData.append("documentoPatrimonioForm", json);
-       console.log(formData.getAll('documentoPatrimonioForm'));
-        const json1 = JSON.stringify(this.patrimonioForm);
+      const json = JSON.stringify(this.documentoPatrimonioForm);
+      const json1 = JSON.stringify(this.patrimonioForm);
       formData.append("patrimonioForm", json1);
-      // console.log(formData.getAll('patrimonioForm'));
-      // console.log("DATA2",this.documentoPatrimonioForm);
-      // console.log("detalle ",this.patrimonioForm);
-      // this.$inertia.post(route("escalafon.ley_ingresos.store"), this.institucionForm);
+      formData.append("documentoPatrimonioForm", json);
       axios
         .post("escalafon/registrar-ley-ingresos", formData, config)
         .then((response) => {
@@ -326,9 +326,32 @@ export default {
 
     },
     actualizar() {
-      // debugger;
-      console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.ley_ingresos.update", [this.ley_ingreso.id]), this.institucionForm);
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let formData = new FormData();
+      const json = JSON.stringify(this.documentoPatrimonioForm);
+      const json1 = JSON.stringify(this.patrimonioForm);
+      formData.append("patrimonioForm", json1);
+      formData.append("documentoPatrimonioForm", json);
+
+      axios
+        .post("escalafon/actualizar-ley-ingresos", formData, config)
+        .then((response) => {
+          if(response.data.status){
+            this.documento_patrimonio_id = response.data.documento_patrimonio_id;
+            console.log(this.documento_patrimonio_id );
+            this.accion = "Mostrar";  
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+      });
+
     },
     cancelar() {
       this.$inertia.get(route("escalafon.ley_ingresos.index"));
