@@ -255,14 +255,14 @@ export default {
       if (documento_legajo === null) {
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
-      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.path}`;
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
     },
     showDocument() {
       // console.log();
       let id_documento = this.info_tempDocumentoIdentidad[0].id;
       if (id_documento != null || id_documento != '') {
         this.stateDoc = true;
-        this.urlDoc = process.env.MIX_APP_URL + `api/documentos_trabajador/show/${id_documento}`;
+        this.urlDoc = process.env.MIX_APP_URL + `api/documentos_general/show/${id_documento}`;
       } else {
         this.stateDoc = false;
       }

@@ -32,7 +32,7 @@ class TabEstudiosRealizadosController extends Controller
       ->with('persona')
       ->first();
 
-    $estudios = TempEstudio::select('*') 
+    $estudios = Estudio::select('*') 
       ->where('persona_id', $validacion->persona->id)
       ->with('grado','institucion', 'documento_legajo.archivo')
       ->get();

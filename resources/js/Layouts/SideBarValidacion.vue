@@ -31,15 +31,15 @@
         <div class="ml-4 metismenu list-unstyled" id="side-menu">
           <inertia-link
             :href="route('escalafon.validaciones.index')"
-            :disabled="!estadoFinalizar"
+            :disabled="estadoFinalizar()"
           >
-            <b-button variant="danger" :disabled="!estadoFinalizar">Faltante</b-button>
+            <b-button variant="danger" :disabled="estadoFinalizar()">Faltante</b-button>
           </inertia-link>
           <inertia-link
             :href="route('escalafon.tabs_validaciones.finalizar', info_validaciones[0])"
-            :disabled="!estadoFinalizar"
+            :disabled="!estadoFinalizar()"
           >
-            <b-button variant="success" :disabled="!estadoFinalizar">Finalizar</b-button>
+            <b-button variant="success" :disabled="!estadoFinalizar()">Finalizar</b-button>
           </inertia-link>
         </div>
       </div>
@@ -116,8 +116,9 @@ export default {
   methods: {
     estadoFinalizar() {
       return this.info_validaciones.reduce((a, b) => {
-        return a.estado_id === 1 && b.estado_id === 1;
-      });
+        //debugger;
+        return a && b.estado_id === 1;
+      }, true);
     },
     /*showMenuEspecific(elements){
       elements.map((valor)=>{

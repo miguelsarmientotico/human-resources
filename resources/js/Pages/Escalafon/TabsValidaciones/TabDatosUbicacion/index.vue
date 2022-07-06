@@ -40,7 +40,7 @@
                   <span class="p-2 text-white d-block bg-dark">Direccion de Nacimiento</span>
                 </b-col>
               </b-row>
-              <div class="card-header">
+              <div v-if="tempDireccionN.ubigeo_id" class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
                     <b-form-select 
@@ -62,7 +62,11 @@
                       {{ $page.props.errors.descripcion }}
                     </div>
                   </b-form-group>
-                  <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
+                  <b-form-group 
+                    id="input-group-2" 
+                    label="Departamento:" 
+                    label-for="input-2"
+                  >
                     <b-form-select 
                       id="input-10" 
                       v-model="ubigeoLocalNacimiento.departamento"
@@ -129,6 +133,9 @@
                   </b-button>
                 </b-form>
               </div>
+              <div v-else>
+                No existen datos registrados
+              </div>
             </b-col>
           </b-row>
           <b-row>
@@ -138,7 +145,7 @@
                   <span class="p-2 text-white d-block bg-dark">Direccion del Domicilio Actual</span>
                 </b-col>
               </b-row>
-              <div class="card-header">
+              <div v-if="tempDireccionU.ubigeo_id" class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
                     <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.pais" :disabled="accionU == 'Mostrar'">
@@ -235,6 +242,9 @@
                   </b-button>
                 </b-form>
               </div>
+              <div v-else>
+                No existen datos registrados
+              </div>
             </b-col>
           </b-row>
           <b-row>
@@ -244,7 +254,7 @@
                   <span class="p-2 text-white d-block bg-dark">Direccion que registra en su DNI</span>
                 </b-col>
               </b-row>
-              <div class="card-header">
+              <div v-if="tempDireccionD.ubigeo_id" class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
                     <b-form-select id="input-10" v-model="ubigeoLocalDNI.pais" :disabled="accionD == 'Mostrar'">
@@ -337,6 +347,9 @@
                   </b-button>
                 </b-form>
               </div>
+              <div v-else>
+                No existen datos registrados
+              </div>
             </b-col>
           </b-row>
         </b-col>
@@ -353,7 +366,7 @@
                   <span class="p-2 text-white d-block bg-dark">Direccion de Nacimiento</span>
                 </b-col>
               </b-row>
-              <div class="card-header">
+              <div v-if="direccion_N" class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
                     {{direccion_N.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent.description}}
@@ -369,6 +382,9 @@
                   </b-form-group>
                 </b-form>
               </div>
+              <div v-else>
+                No existe Datos Registrados
+              </div>
             </b-col>
           </b-row>
           <b-row>
@@ -378,7 +394,7 @@
                   <span class="p-2 text-white d-block bg-dark">Direccion del Domicilio Actual</span>
                 </b-col>
               </b-row>
-              <div class="card-header">
+              <div v-if="direccion_U" class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
                     {{direccion_U.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent.description}}
@@ -408,6 +424,9 @@
                   </b-row>
                 </b-form>
               </div>
+              <div v-else>
+                No existen datos registrados
+              </div>
             </b-col>
           </b-row>
           <b-row>
@@ -417,7 +436,7 @@
                   <span class="p-2 text-white d-block bg-dark">Direccion que registra en su DNI</span>
                 </b-col>
               </b-row>
-              <div class="card-header">
+              <div v-if="direccion_D" class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
                     {{direccion_D.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent.description}}
@@ -446,6 +465,9 @@
                     </b-col>
                   </b-row>
                 </b-form>
+              </div>
+              <div>
+                No existen datos registrados
               </div>
             </b-col>
           </b-row>
@@ -888,17 +910,17 @@ export default {
       this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
     },
     actualizarN() {
-      this.tempDireccionN.ubigeo_id = this.ubigeoLocalNacimiento.distrito;
+      this.tempDireccionN.ubigeo_id = this.ubigeoLocalNacimiento.pais!==1? this.ubigeoLocalNacimiento.pais: this.ubigeoLocalNacimiento.distrito;
       this.$inertia.put(route("escalafon.temp_info_direcciones.update", [this.temp_direccion_N.id]), this.tempDireccionN);
       this.accionN = "Mostrar";
     },
     actualizarU() {
-      this.tempDireccionU.ubigeo_id = this.ubigeoLocalDomicilio.distrito;
+      this.tempDireccionU.ubigeo_id = this.ubigeoLocalDomicilio.pais!==1? this.ubigeoLocalDomicilio.pais: this.ubigeoLocalDomicilio.distrito;
       this.$inertia.put(route("escalafon.temp_info_direcciones.update", [this.temp_direccion_U.id]), this.tempDireccionU);
       this.accionU = "Mostrar";
     },
     actualizarD() {
-      this.tempDireccionU.ubigeo_id = this.ubigeoLocalDNI.distrito;
+      this.tempDireccionD.ubigeo_id = this.ubigeoLocalDNI.pais!==1? this.ubigeoLocalDNI.pais: this.ubigeoLocalDNI.distrito;
       this.$inertia.put(route("escalafon.temp_info_direcciones.update", [this.temp_direccion_D.id]), this.tempDireccionD);
       this.accionD = "Mostrar";
     },
