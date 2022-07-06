@@ -408,7 +408,9 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/dependencias/{dependencia}/restaurar', [DependenciaController::class, 'restore'])->name('dependencias.restore');
     Route::resource('dependencias', DependenciaController::class);
 
-    Route::post('/ley_ingresos/{ley_ingreso}/restaurar', [LeyIngresosController::class, 'restore'])->name('ley_ingresos.restore');
+    // Route::post('/ley_ingresos/{ley_ingreso}/restaurar', [LeyIngresosController::class, 'restore'])->name('ley_ingresos.restore');
+    Route::post('/registrar-ley-ingresos', [LeyIngresosController::class, 'registrarLeyIngresos'])->name('registrar_ley_ingresos');
+
     Route::resource('ley_ingresos', LeyIngresosController::class);
 
     Route::post('/cargo_laborales/{cargo_laborale}/restaurar', [CargoLaboralController::class, 'restore'])->name('cargo_laborales.restore');

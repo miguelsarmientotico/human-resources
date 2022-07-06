@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Persona;
 use App\Models\Ingreso;
 use App\Models\LeyIngreso;
+use App\Models\DocumentoPatrimonioConcepto;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -17,14 +18,14 @@ class PatrimonioConceptoController extends Controller
   
   }  
 
-  public function getPatrimonioDetalle(LeyIngreso $ingreso){
+  public function getPatrimonioDetalle(DocumentoPatrimonioConcepto $ingreso){
     //dd($request);
     \Log::info("asadasde".$ingreso);
-    $query = LeyIngreso::join('ingresos as td', 'td.ley_ingreso_id', 'ley_ingresos.id')
+    $query = DocumentoPatrimonioConcepto::join('patrimonio_conceptos as td', 'td.documento_patrimonio_concepto_id', 'documento_patrimonio_conceptos.id')
     ->join('tipo_movimientos','tipo_movimientos.id','td.tipo_movimiento_id')
-    ->select('ley_ingresos.descripcion as ley_descripcion','td.descripcion as ingreso_descripcion','td.monto','tipo_movimientos.descripcion as movimiento')
-    ->where('ley_ingresos.id', $ingreso->id)
-    ->orderBy('ley_ingresos.id', 'ASC')
+    ->select('documento_patrimonio_conceptos.descripcion as ley_descripcion','td.descripcion as ingreso_descripcion','td.monto','tipo_movimientos.descripcion as movimiento')
+    ->where('documento_patrimonio_conceptos.id', $ingreso->id)
+    ->orderBy('documento_patrimonio_conceptos.id', 'ASC')
     ->get();
     \Log::info($query);
     return $query;
