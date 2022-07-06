@@ -162,7 +162,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import data_form_patrimonio from "@/Components/data-patrimonio.vue";
 export default {
-  name: "escalafon.tipo_periodos.index",
+  // name: "escalafon.tipo_periodos.index",
   components: {
     AdminLayout,
     data_form_patrimonio,
@@ -179,6 +179,12 @@ export default {
         {
           key: "descripcion",
           label: "Descripción",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "enlace_documento",
+          label: "Enlace del Documento",
           class: "text-center",
           sortable: true,
         },

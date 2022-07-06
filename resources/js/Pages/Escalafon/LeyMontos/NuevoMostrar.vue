@@ -18,103 +18,76 @@
         header="Información Patrimonio Conceptos"
         header-bg-variant="secondary"
         header-text-variant="white">
-        <b-row>
-          <b-col style="border: 1px solid; border-color: #74788D; border-radius: 0.5rem;">
-            <b-row style="padding-top: 1rem; padding-left: 1rem; padding-right: 1rem;">
-              <b-col>
-                <b-form-group
-                label="Descripcion:" label-for="input-2">
-                  <b-form-input
-                    v-model="institucionForm.descripcion"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    :formatter="formatter"
-                  ></b-form-input>
-                </b-form-group>
-              </b-col>
-              <b-col>
-                <b-form-group label="Monto:" label-for="input-2">
-                  <b-form-input
-                    v-model="institucionForm.descripcion"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    :formatter="formatter"
-                  ></b-form-input>
-                </b-form-group>
-              </b-col>
-            </b-row>
-            <b-row style="padding-top: 1rem; padding-left: 1rem; padding-right: 1rem;">
-              <b-col>
-                <b-form-group
-                label="Razón:" label-for="input-2">
-                  <b-form-input
-                    v-model="institucionForm.descripcion"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    :formatter="formatter"
-                  ></b-form-input>
-                </b-form-group>
-              </b-col>
-              <b-col>
-                <b-form-group label="Tipo de Movimiento:" label-for="input-2">
-                  <b-form-input
-                    v-model="institucionForm.descripcion"
-                    placeholder="Descripcion"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    :formatter="formatter"
-                  ></b-form-input>
-                </b-form-group>
-              </b-col>
-            </b-row>
+        <b-row style="padding-bottom: 0.65rem">
+          <b-col>
+            <b-input-group prepend="Descripcion:" class="mt-3">
+              <b-form-input
+                v-model="documentoPatrimonioForm.descripcion"
+                placeholder="Ingrese la descripcion y/o concepto del patrimonio"
+                autocomplete="off"
+                :readonly="accion == 'Mostrar'"
+                :formatter="formatter"
+              >
+              </b-form-input>
+              <!-- <b-input-group-append>
+                <b-button variant="outline-success">Button</b-button>
+                <b-button variant="info">Button</b-button>
+              </b-input-group-append> -->
+            </b-input-group>
+            <!-- <b-form-group
+              label="Descripcion:" label-for="input-2">
+            <b-form-input
+                v-model="institucionForm.descripcion"
+                placeholder="Descripcion"
+                autocomplete="off"
+                :readonly="accion == 'Mostrar'"
+                :formatter="formatter"
+              ></b-form-input>
+            </b-form-group> -->
           </b-col>
-          <b-col style="border: 1px solid; border-color: #74788D; border-radius: 0.5rem;">
-            <b-row style="padding-top: 1rem; padding-left: 1rem; padding-right: 1rem;">
-              <b-col>
-                <b-form-group label="Tipo Movimiento:" 
-                label-for="input-2">
-                  <b-form-select
-                    placeholder="Descripcion<"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    :formatter="formatter"
-                    trim
-                  >
-                    <template v-slot:first>
-                      <option :value="null" disabled>Seleccione estado civil</option>
-                    </template>
-                  </b-form-select>
-                </b-form-group>
-              </b-col>
-              <b-col>
-                <b-form-group label="Documento Patrimonio:" label-for="input-2"
-                >
-                  <b-form-select
-                    placeholder="Descripcion<"
-                    autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
-                    :formatter="formatter"
-                    trim
-                  >
-                    <template v-slot:first>
-                      <option :value="null" disabled>Seleccione estado civil</option>
-                    </template>
-                  </b-form-select>
-                </b-form-group>
-              </b-col>
-            </b-row>
+          <b-col>
+            <b-input-group prepend="Enlace:" class="mt-3">
+              <b-form-input
+                v-model="documentoPatrimonioForm.enlace_documento"
+                placeholder="Ingrese el enlace y/o link del documento"
+                autocomplete="off"
+                :readonly="accion == 'Mostrar'"
+                :formatter="formatter"
+              >
+              </b-form-input>
+            </b-input-group>
+            <!-- <b-form-group
+              label="Enlace:" label-for="input-2">
+            <b-form-input
+                v-model="institucionForm.descripcion"
+                placeholder="Enlace y/o Link del documento"
+                autocomplete="off"
+                :readonly="accion == 'Mostrar'"
+                :formatter="formatter"
+              ></b-form-input>
+            </b-form-group> -->
+          </b-col>
+        </b-row>
+        <hr>
+        <b-row>
+          <b-col>
               <!-- 123 -->
               <div v-for="(input, i) in patrimonioForm" :key="i">
+                <b-row style="padding-bottom: .65rem;">
+                  <b-col class="text-center">
+                    <label for="duration" style="font-size: 15px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+                    variant="dark"><b>Patrimonio Concepto #{{i+1}}</b></label>
+                  </b-col>
+                </b-row>
                 <b-row style="padding-top: 0rem; padding-left: 1rem; padding-right: 1rem;">
-                  <b-col cols="6">
-                    <b-form-group label="Descripcion:"
+                  <b-col cols="3">
+                    <b-form-group label="Concepto:"
+                    label-size="sm"
                     >
                         <b-form-input
+                        size="sm"
                         v-model="input.descripcion"
-                        placeholder="Ingrese numero teléfono y/o celular"
+                        placeholder="Ingrese concepto"
                         type="text"
                         required
                         autocomplete="off"
@@ -122,12 +95,44 @@
                         ></b-form-input>
                     </b-form-group>
                   </b-col>
-                  <b-col cols="6">
-                    <b-form-group label="Enlace Documento:"
+                  <b-col cols="3">
+                    <b-form-group label="Monto:"
+                    label-size="sm"
                     >
                         <b-form-input
-                        v-model="input.enlace"
-                        placeholder="Ingrese numero teléfono y/o celular"
+                        size="sm"
+                        v-model="input.monto"
+                        placeholder="Ingrese monto"
+                        type="text"
+                        required
+                        autocomplete="off"
+                        trim
+                        ></b-form-input>
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="3">
+                    <b-form-group label="Razon:"
+                    label-size="sm"
+                    >
+                        <b-form-input
+                        size="sm"
+                        v-model="input.razon"
+                        placeholder="Ingrese razón"
+                        type="text"
+                        required
+                        autocomplete="off"
+                        trim
+                        ></b-form-input>
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="3">
+                    <b-form-group label="Tipo Movimiento:"
+                    label-size="sm"
+                    >
+                        <b-form-input
+                        size="sm"
+                        v-model="input.tipo_movimiento_id"
+                        placeholder="Ingrese tipo de movimiento"
                         type="text"
                         required
                         autocomplete="off"
@@ -146,75 +151,31 @@
                   class="text-center"
                   >
                   <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
-                   Añadir Ley&nbsp;&nbsp;&nbsp;
+                   Añadir Nuevo Concepto&nbsp;&nbsp;&nbsp;
                 </b-button>
               </div>
           </b-col>
         </b-row>
-      </b-card>
-      <div class="card-body">
-        <b-form>
-          <b-form-group label="Descripcion:" label-for="input-2">
-            <b-form-input
-              v-model="institucionForm.descripcion"
-              placeholder="Descripcion"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-form-group label="Monto S/. :" label-for="input-2">
-            <b-form-input
-              v-model="institucionForm.descripcion"
-              placeholder="Descripcion"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-
-          <b-form-group label="Tipo de Ingreso:" label-for="input-2">
-            <b-form-select 
-              v-model="institucionForm.dependencia_id"
-              :disabled="accion == 'Mostrar'"
+        <hr>
+        <b-row class="text-center">
+          <b-col>
+            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+            <b-button v-if="accion == 'Crear'" @click="validar()" variant="success" squared  
             >
-              <template v-slot:first>
-                <option :value="null" selected disabled>
-                  Seleccione una opción
-                </option>
-              </template>
-              <option
-                v-for="dependencia in dependencias"
-                :key="dependencia.id"
-                :value="dependencia.id"
-              >
-                {{ dependencia.nombre }}
-              </option>
-            </b-form-select>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
-            </div>
-          </b-form-group>
-          <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
-            Registrar
-          </b-button>
-          <b-button
-            v-else-if="accion == 'Mostrar'"
-            @click="accion = 'Editar'"
-            variant="warning"
-          >Editar</b-button
-        >
-          <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
-            Actualizar
-          </b-button>
-        </b-form>
-      </div>
+              Registrar
+            </b-button>
+            <b-button
+              v-if="accion == 'Mostrar'"
+              @click="accion = 'Editar'"
+              variant="warning"
+              squared
+              >Editar</b-button
+            >
+            <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared
+            >Actualizar</b-button>
+          </b-col>
+        </b-row>
+      </b-card>
     </div>
   </admin-layout>
 </template>
@@ -226,7 +187,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.ley_ingreso.show",
-  props: ["ley_ingreso"],
+  props: ["ley_ingreso","patrimonio_concepto"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -242,21 +203,50 @@ export default {
           { value: null, text: 'Seleccione una opcion' }
       ],
       institucionForm: {},
+      documentoPatrimonioForm: {
+        descripcion: null,
+        enlace_documento: null,
+      },
       patrimonioForm: [
         {
           descripcion: null,
-          enlace: null,
+          monto: null,
+          razon: null,
+          tipo_movimiento_id: null,
         },
       ],
     };
   },
   created() {
+    console.log("ley_ingreso", this.ley_ingreso);
+    console.log("ley_ingreso", this.patrimonio_concepto);
     if (!this.ley_ingreso || !this.ley_ingreso.id) {
       this.accion = "Crear";
     } else {
-      this.institucionForm = {
+      this.documentoPatrimonioForm = {
         descripcion: this.ley_ingreso.descripcion,
+        enlace_documento: this.ley_ingreso.enlace_documento,
       };
+      if(this.patrimonio_concepto.length >= 1){
+        for(let i=0; i<this.patrimonio_concepto.length; i++){
+          if(i == 0){
+            this.patrimonioForm[0] = {
+              descripcion: this.patrimonio_concepto[i].descripcion,
+              monto: this.patrimonio_concepto[i].monto,
+              razon: this.patrimonio_concepto[i].razon,
+              tipo_movimiento_id: this.patrimonio_concepto[i].tipo_movimiento_id,
+            }
+          }
+          else{
+            this.patrimonioForm.push({
+              descripcion: this.patrimonio_concepto[i].descripcion,
+              monto: this.patrimonio_concepto[i].monto,
+              razon: this.patrimonio_concepto[i].razon,
+              tipo_movimiento_id: this.patrimonio_concepto[i].tipo_movimiento_id,
+            });
+          }
+        }
+      }
       this.accion = "Mostrar";
     }
   },
