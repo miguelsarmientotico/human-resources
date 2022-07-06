@@ -116,7 +116,7 @@
                     >
                         <b-form-input
                         size="sm"
-                        v-model="input.monto"
+                        v-model="input.razon"
                         placeholder="Ingrese razón"
                         type="text"
                         required
@@ -131,7 +131,7 @@
                     >
                         <b-form-input
                         size="sm"
-                        v-model="input.monto"
+                        v-model="input.tipo_movimiento_id"
                         placeholder="Ingrese tipo de movimiento"
                         type="text"
                         required
@@ -156,6 +156,25 @@
               </div>
           </b-col>
         </b-row>
+        <hr>
+        <b-row class="text-center">
+          <b-col>
+            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+            <b-button v-if="accion == 'Crear'" @click="validar()" variant="success" squared  
+            >
+              Registrar
+            </b-button>
+            <b-button
+              v-if="accion == 'Mostrar'"
+              @click="accion = 'Editar'"
+              variant="warning"
+              squared
+              >Editar</b-button
+            >
+            <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared
+            >Actualizar</b-button>
+          </b-col>
+        </b-row>
       </b-card>
     </div>
   </admin-layout>
@@ -168,7 +187,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.ley_ingreso.show",
-  props: ["ley_ingreso"],
+  props: ["ley_ingreso","patrimonio_concepto"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -191,13 +210,16 @@ export default {
       patrimonioForm: [
         {
           descripcion: null,
-          enlace: null,
+          monto: null,
+          razon: null,
+          tipo_movimiento_id: null,
         },
       ],
     };
   },
   created() {
     console.log("ley_ingreso", this.ley_ingreso);
+    console.log("ley_ingreso", this.patrimonio_concepto);
     if (!this.ley_ingreso || !this.ley_ingreso.id) {
       this.accion = "Crear";
     } else {
@@ -205,6 +227,26 @@ export default {
         descripcion: this.ley_ingreso.descripcion,
         enlace_documento: this.ley_ingreso.enlace_documento,
       };
+      if(this.patrimonio_concepto.length >= 1){
+        for(let i=0; i<this.patrimonio_concepto.length; i++){
+          if(i == 0){
+            this.patrimonioForm[0] = {
+              descripcion: this.patrimonio_concepto[i].descripcion,
+              monto: this.patrimonio_concepto[i].monto,
+              razon: this.patrimonio_concepto[i].razon,
+              tipo_movimiento_id: this.patrimonio_concepto[i].tipo_movimiento_id,
+            }
+          }
+          else{
+            this.patrimonioForm.push({
+              descripcion: this.patrimonio_concepto[i].descripcion,
+              monto: this.patrimonio_concepto[i].monto,
+              razon: this.patrimonio_concepto[i].razon,
+              tipo_movimiento_id: this.patrimonio_concepto[i].tipo_movimiento_id,
+            });
+          }
+        }
+      }
       this.accion = "Mostrar";
     }
   },
