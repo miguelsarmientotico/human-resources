@@ -20,6 +20,7 @@ use App\Models\TipoTrabajador;
 use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
 use App\Models\LeyIngreso;
+use App\Models\DocumentoPatrimonioConcepto;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -229,6 +230,8 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role = InformacionRol::select('*')->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
       ->first();
     $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
+    $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')->get();
+    // dd($documento_patrimonio_concepto->toArray());
     if($informacion_role==null){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
         compact(
@@ -245,8 +248,9 @@ class RolInformacionDocumentoLegajoController extends Controller
           'categoria_trabajadores',
           'dependencias',
           'ubicaciones',
-        'ley_ingresos',
-          'tipo_reconocimientos'
+          'ley_ingresos',
+          'tipo_reconocimientos',
+          'documento_patrimonio_concepto'
         ));
     }
     $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
@@ -263,10 +267,10 @@ class RolInformacionDocumentoLegajoController extends Controller
         'roles',
         'tipo_categorias',
         'persona',
-          'tipo_trabajadores',
-          'condicion_trabajadores',
-          'categoria_trabajadores',
-          'dependencias',
+        'tipo_trabajadores',
+        'condicion_trabajadores',
+        'categoria_trabajadores',
+        'dependencias',
         'ubicaciones',
         'ley_ingresos',
         'documento_identidad',
@@ -274,7 +278,8 @@ class RolInformacionDocumentoLegajoController extends Controller
         'ingresos',
         'reconocimientos',
         'tipo_periodos',
-        'tipo_reconocimientos'
+        'tipo_reconocimientos',
+        'documento_patrimonio_concepto'
       ));
   }
 

@@ -551,6 +551,41 @@
                   </div>
                 </div>
               </b-tab>
+              <b-tab
+                title="Concepto Ley"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <b-alert variant="light" show>
+                        <p style="margin-top:0; margin-bottom: -1.5em;" class="text-center"><b>CONCEPTO: </b>{{documento_patrimonio_concepto[0].descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_concepto[0].enlace_documento}}</p>
+                        <b-table 
+                          ref="tbl_concepto_ley"
+                          show-empty
+                          striped 
+                          hover
+                          bordered 
+                          small
+                          responsive
+                          stacked="md"
+                          :items="myProvider"
+                          :fields="fields"
+                          :current-page="currentPage"
+                          :per-page="perPage"
+                          :filter="filter"
+                          :sort-by:sync="sortBy"
+                          :sort-desc:sync="sortDesc"
+                          :sort-direction="sortDirection"
+                          @filtered="onFiltered"
+                          empty-text="No hay legajos para mostrar"
+                          empty-filtered-text="No hay legajos que coincidan con su búsqueda."
+                        >
+                        </b-table>
+                      </b-alert>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
             </b-tabs>
           </b-card>
         </div>
@@ -582,13 +617,61 @@ export default {
     'dependencias',
     'ubicaciones',
     'ley_ingresos',
-    'tipo_reconocimientos'
+    'tipo_reconocimientos',
+    'documento_patrimonio_concepto'
   ],
   components: {
     AdminLayout
   },
   data() {
     return {
+      fields: [
+        {
+          key: 'id',
+          label: 'ID',
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: 'descripcion',
+          label: 'DESCRIPCIÓN',
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: 'monto',
+          label: 'MONTO',
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: 'razon',
+          label: 'RAZON',
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: 'tipo_movimiento',
+          label: 'TIPO MOVIMIENTO',
+          sortable: true,
+          class: "text-center",
+        }
+      ],
+      index: 1,
+      totalRows: 1,
+      currentPage: 1,
+      perPage: 15,
+      pageOptions: [30, 50, 100],
+      sortBy: null,
+      sortDesc: false,
+      sortDirection: "asc",
+      filter: null,
+      // items: [
+      //   { age: 40, first_name: 'Dickerson', id: '1' },
+      //   { age: 21, first_name: 'Larsen', id: '2' },
+      //   { age: 89, first_name: 'Geneva', id: '3' },
+      //   { age: 38, first_name: 'Jami', id: '4' }
+      // ],
       estados: [
         {
           key: 'A',
@@ -770,7 +853,7 @@ export default {
     };
   },
   created() {
-    //console.log("aubcaciones",this.ubicaciones);
+    console.log("documento_patrimonio_concepto",this.documento_patrimonio_concepto);
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
@@ -855,6 +938,32 @@ export default {
     //debugger;
   },
   methods: {
+    refreshTable() {
+      this.$refs.tbl_concepto_ley.refresh();
+    },
+    onFiltered(filteredItems) {
+      this.totalRows = filteredItems.length;
+      this.currentPage = 1;
+    },
+    myProvider(ctx) {
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage;
+
+      if (ctx.filter !== "" && ctx.filter !== null) {
+        params += "&filter=" + ctx.filter;
+      }
+
+      if (ctx.sortBy !== "" && ctx.sortBy !== null) {
+        params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
+      }
+
+      const promise = axios.get(`escalafon/ley_ingresos${params}`);
+
+      return promise.then((response) => {
+        const tipo_periodos = response.data.data;
+        this.totalRows = response.data.total;
+        return tipo_periodos || [];
+      });
+    },
 
     ordenarDependencias() {
       let dependenciasRes = [];
