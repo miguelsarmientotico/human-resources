@@ -185,6 +185,24 @@
                     </div>
                   </b-form-group>
 
+                  <b-form-group id="input-group-2" label="Documento Patrimonio Concepto :" label-for="input-2">
+                    <v-select
+                      v-model="formRolInformacion.documento_patrimonio_concepto"
+                      :options="documento_patrimonio_concepto"
+                      label="descripcion"
+                      value="id"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda documento patrimonio concepto"
+                      :disabled="accionRol == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
                   <b-button
                     v-if="accionRol == 'Crear'"
                     @click="registrar"
@@ -582,7 +600,8 @@ export default {
     'dependencias',
     'ubicaciones',
     'ley_ingresos',
-    'tipo_reconocimientos'
+    'tipo_reconocimientos',
+    'documento_patrimonio_concepto',
   ],
   components: {
     AdminLayout
@@ -798,6 +817,7 @@ export default {
         categoria_trabajador_id: null,
         dependencia_id: null,
         ubicacion_id: null,
+        documento_patrimonio_concepto:null,
         estado: 'A'
       };
       this.formInformacionRol = {

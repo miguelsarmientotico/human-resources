@@ -19,6 +19,7 @@ use App\Models\Dependencia;
 use App\Models\TipoTrabajador;
 use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
+use App\Models\DocumentoPatrimonioConcepto;
 use App\Models\LeyIngreso;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
@@ -184,6 +185,10 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderBy('descripcion', 'ASC')
       ->get();
     $informacion_role = null;
+
+    $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
+    ->orderBy('descripcion', 'ASC')
+    ->get();
     //dd($persona);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
@@ -195,7 +200,8 @@ class RolInformacionDocumentoLegajoController extends Controller
         'categoria_trabajadores',
         'dependencias',
         'ubicaciones',
-        'persona'
+        'persona',
+        'documento_patrimonio_concepto',
       ));
   }
   
@@ -229,6 +235,10 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role = InformacionRol::select('*')->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
       ->first();
     $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
+    $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
+    ->orderBy('descripcion', 'ASC')
+    ->get();
+
     if($informacion_role==null){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
         compact(
@@ -246,7 +256,8 @@ class RolInformacionDocumentoLegajoController extends Controller
           'dependencias',
           'ubicaciones',
         'ley_ingresos',
-          'tipo_reconocimientos'
+          'tipo_reconocimientos',
+          'documento_patrimonio_concepto',
         ));
     }
     $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
@@ -255,6 +266,9 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderBy('id', 'ASC')->get();
     $ingresos = Ingreso::withTrashed()->select('*')->with('tipo_ingreso')->where('informacion_rol_id',$informacion_role->id)
       ->orderBy('id', 'ASC')->get();
+    $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
+      ->orderBy('descripcion', 'ASC')
+      ->get();
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_informacion_documento_legajo',
@@ -274,7 +288,8 @@ class RolInformacionDocumentoLegajoController extends Controller
         'ingresos',
         'reconocimientos',
         'tipo_periodos',
-        'tipo_reconocimientos'
+        'tipo_reconocimientos',
+        'documento_patrimonio_concepto',
       ));
   }
 
@@ -290,6 +305,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       'dependencia_id' => 'required',
       'ubicacion_id' => 'required',
     ]);
+    dd($request);
     $rol_informacion_documento_legajo = new RolInformacionDocumentoLegajo;
     $rol_informacion_documento_legajo->codigo = $request->codigo;
     $rol_informacion_documento_legajo->estado = $request->estado;
@@ -300,16 +316,17 @@ class RolInformacionDocumentoLegajoController extends Controller
     $rol_informacion_documento_legajo->ubicacion_id = $request->ubicacion_id;
     $rol_informacion_documento_legajo->persona_id = $request->persona_id;
 
-    if ($rol_informacion_documento_legajo->save()) {
-      $result = ['successMessage' => [
-        'rol_informacion_documento_legajo' => $rol_informacion_documento_legajo,
-        'tipo' => 1,
-        'message' => 'Rol Creado con Exito'
-      ]];
-    } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
-    }
-    return redirect()->back()->with($result);
+    // if ($rol_informacion_documento_legajo->save()) {
+    //   $result = ['successMessage' => [
+    //     'rol_informacion_documento_legajo' => $rol_informacion_documento_legajo,
+    //     'tipo' => 1,
+    //     'message' => 'Rol Creado con Exito'
+    //   ]];
+    // } else {
+    //   $result = ['errorMessage' => 'No se pudo crear el usuario'];
+    // }
+    // return redirect()->back()->with($result);
+
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
