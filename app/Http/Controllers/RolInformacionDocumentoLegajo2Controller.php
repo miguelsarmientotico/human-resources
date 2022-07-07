@@ -67,6 +67,7 @@ class RolInformacionDocumentoLegajoController extends Controller
 
   public function store(Request $request)
   {
+    dd($request);
     $input = $request->validate([
       'persona_id' => 'required',
       'documento_legajo_id' => 'required',
@@ -85,6 +86,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+
 
     return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }

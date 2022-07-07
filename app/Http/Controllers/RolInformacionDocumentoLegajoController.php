@@ -309,6 +309,16 @@ class RolInformacionDocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial->nombre_tabla = "rol_informacion_documento_legajos";
+    $historial->statement = "insert";
+    $historial->tabla_id = $rol_informacion_documento_legajo->id;
+    $historial->descripcion = "se inserto informacion";
+    dd($historial);
+    $historial_usuario->store($historial);
+
     return redirect()->back()->with($result);
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
