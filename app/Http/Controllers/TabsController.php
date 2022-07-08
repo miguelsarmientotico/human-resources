@@ -63,6 +63,25 @@ class TabsController extends Controller
       $name = $info_validacion->tipo_validacion->controlador;
       app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion'=>$info_validacion]);
     }
+    $validacion= Validacion::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->first();
+    $finalizado=true;
+    foreach($info_validaciones as $info_validacion){
+      $finalizado = $finalizado && $info_validacion->tipo_validacion_id === 1;
+    }
+    if($finalizado){
+      $validacion->estado_validacion_id = 2;
+    }
+    else{
+      $validacion->estado_validacion_id = 3;
+    }
+    if($validacion->update()){
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    }
+    else{
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
     return redirect()->back();
   }
 
