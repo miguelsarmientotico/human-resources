@@ -185,6 +185,24 @@
                     </div>
                   </b-form-group>
 
+                  <b-form-group id="input-group-2" label="Documento Patrimonio Concepto :" label-for="input-2">
+                    <v-select
+                      v-model="formRolInformacion.documento_patrimonio_concepto"
+                      :options="documento_patrimonio_concepto"
+                      label="descripcion"
+                      value="id"
+                      :reduce="(categoria) => categoria.id"
+                      placeholder="Búsqueda documento patrimonio concepto"
+                      :disabled="accionRol == 'Mostrar'"
+                      class="mt-0 input"
+                      size="lg"
+                      style="border-radius:8px;"
+                      trim
+                    />
+                    <div v-if="errors.rol.value" class="text-danger">
+                      {{ errors.rol.message }}
+                    </div>
+                  </b-form-group>
                   <b-button
                     v-if="accionRol == 'Crear'"
                     @click="registrar"
@@ -619,7 +637,8 @@ export default {
     'ley_ingresos',
     'tipo_reconocimientos',
     'documento_patrimonio_concepto',
-    'patrimonio_concepto'
+    'patrimonio_concepto',
+    'documento_patrimonio_concepto_select',
   ],
   components: {
     AdminLayout
@@ -658,6 +677,7 @@ export default {
           class: "text-center",
         }
       ],
+      roleUpdatelist:[],
       index: 1,
       totalRows: 1,
       currentPage: 1,
@@ -882,6 +902,7 @@ export default {
         categoria_trabajador_id: null,
         dependencia_id: null,
         ubicacion_id: null,
+        documento_patrimonio_concepto:null,
         estado: 'A'
       };
       this.formInformacionRol = {
@@ -893,7 +914,7 @@ export default {
     } 
     else {
       //console.log("si existe el puesto");
-      //console.log(this.rol_informacion_documento_legajo);
+      console.log(this.documento_patrimonio_concepto);
       this.formRolInformacion = {
         //id: this.rol_informacion_documento_legajo.id,
         codigo: this.rol_informacion_documento_legajo.codigo,
@@ -904,6 +925,7 @@ export default {
         categoria_trabajador_id: this.rol_informacion_documento_legajo.categoria_trabajador_id,
         dependencia_id: this.rol_informacion_documento_legajo.dependencia_id,
         ubicacion_id: this.rol_informacion_documento_legajo.ubicacion_id,
+        documento_patrimonio_concepto :this.documento_patrimonio_concepto_select,
       };
       //console.log("formrolinformaicon", this.formRolInformacion);
       //console.log("form rol", this.formInformacionRol);
@@ -1067,7 +1089,17 @@ export default {
     },
     actualizarRol() {
       //console.log("actualizando Rol");
-      this.$inertia.put(route("escalafon.rolupdate", [this.rol_informacion_documento_legajo.id]), this.formRolInformacion);
+      // this.roleUpdatelist=[
+      //      {"rol_id": this.rol_informacion_documento_legajo.id},
+      //      {"rol_id2":this.formRolInformacion.documento_patrimonio_concepto}
+      // ];
+      this.roleUpdatelist.push(this.rol_informacion_documento_legajo.id);
+      this.roleUpdatelist.push(this.formRolInformacion.documento_patrimonio_concepto);
+    //  var json1 = JSON.stringify(this.roleUpdatelist);
+      // console.log(json1);
+      // console.log("envioo ",this.roleUpdatelist);
+      this.$inertia.put(route("escalafon.rolupdate", [this.rol_informacion_documento_legajo.id]), this.roleUpdatelist);
+      //  this.$inertia.put(route("escalafon.rolupdate", [this.rol_informacion_documento_legajo.id]), this.formRolInformacion);
       this.accionRol="Mostrar";
     },
     actualizarInfo() {

@@ -19,11 +19,12 @@ use App\Models\Dependencia;
 use App\Models\TipoTrabajador;
 use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
-use App\Models\LeyIngreso;
 use App\Models\DocumentoPatrimonioConcepto;
 use App\Models\PatrimonioConcepto;
+use App\Models\PatrimonioConceptosInformacionRoles;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use Symfony\Component\ErrorHandler\Debug;
 
 class RolInformacionDocumentoLegajoController extends Controller
 {
@@ -186,6 +187,10 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderBy('descripcion', 'ASC')
       ->get();
     $informacion_role = null;
+
+    $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
+    // ->orderBy('descripcion', 'ASC')
+    ->get();
     //dd($persona);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
@@ -197,7 +202,8 @@ class RolInformacionDocumentoLegajoController extends Controller
         'categoria_trabajadores',
         'dependencias',
         'ubicaciones',
-        'persona'
+        'persona',
+        'documento_patrimonio_concepto',
       ));
   }
   
@@ -231,8 +237,39 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role = InformacionRol::select('*')->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
       ->first();
     $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
+    
     $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')->get();
     // $patrimonio_concepto = PatrimonioConcepto::select('*')->get();
+
+    $documento_patrimonio_concepto2 = PatrimonioConceptosInformacionRoles::select("*")
+      ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
+      ->join("patrimonio_conceptos","patrimonio_conceptos_informacion_roles.patrimonio_concepto_id","patrimonio_conceptos.id")
+      ->join("documento_patrimonio_conceptos","documento_patrimonio_conceptos.id","patrimonio_conceptos.documento_patrimonio_concepto_id")
+      ->first();
+    if($documento_patrimonio_concepto2 == null){
+      $documento_patrimonio_concepto_select = DocumentoPatrimonioConcepto::select("*")
+      // ->where("id",$documento_patrimonio_concepto2->id)
+      ->orderBy('descripcion', 'ASC')
+      ->first();
+    }else{
+      $documento_patrimonio_concepto_select = DocumentoPatrimonioConcepto::select("*")
+      ->where("id",$documento_patrimonio_concepto2->id)
+      ->orderBy('descripcion', 'ASC')
+      ->first();
+    }
+  
+
+    $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
+    // ->where("id",$documento_patrimonio_concepto2->id)
+    ->orderBy('descripcion', 'ASC')
+    ->get();
+  
+    // \Log::info($documento_patrimonio_concepto_informes);
+
+    // $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
+    // ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
+    // ->get();
+
     if($informacion_role==null){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
         compact(
@@ -253,6 +290,7 @@ class RolInformacionDocumentoLegajoController extends Controller
           'tipo_reconocimientos',
           'documento_patrimonio_concepto',
           // 'patrimonio_concepto'
+          'documento_patrimonio_concepto_select',
         ));
     }
     $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
@@ -261,6 +299,14 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderBy('id', 'ASC')->get();
     $ingresos = Ingreso::withTrashed()->select('*')->with('tipo_ingreso')->where('informacion_rol_id',$informacion_role->id)
       ->orderBy('id', 'ASC')->get();
+  
+
+    // \Log::info("AA".$documento_patrimonio_concepto2);
+    $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
+      // ->where("id",$documento_patrimonio_concepto2->id)
+      ->orderBy('descripcion', 'ASC')
+      ->get();
+    \Log::info( $documento_patrimonio_concepto);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_informacion_documento_legajo',
@@ -283,6 +329,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         'tipo_reconocimientos',
         'documento_patrimonio_concepto',
         // 'patrimonio_concepto'
+        'documento_patrimonio_concepto_select',
       ));
   }
 
@@ -298,6 +345,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       'dependencia_id' => 'required',
       'ubicacion_id' => 'required',
     ]);
+    //dd($request);
     $rol_informacion_documento_legajo = new RolInformacionDocumentoLegajo;
     $rol_informacion_documento_legajo->codigo = $request->codigo;
     $rol_informacion_documento_legajo->estado = $request->estado;
@@ -308,7 +356,19 @@ class RolInformacionDocumentoLegajoController extends Controller
     $rol_informacion_documento_legajo->ubicacion_id = $request->ubicacion_id;
     $rol_informacion_documento_legajo->persona_id = $request->persona_id;
 
+    $list_patrimonio_concepto = PatrimonioConcepto::select('*')
+    ->where("documento_patrimonio_concepto_id",$request->documento_patrimonio_concepto)
+    ->get();
+    // \Log::info($list_patrimonio_concepto);
+    //dd($list_patrimonio_concepto);
     if ($rol_informacion_documento_legajo->save()) {
+      foreach( $list_patrimonio_concepto as $i => $df ) {
+        $patrimonio_concepto_informes_roles = new PatrimonioConceptosInformacionRoles;
+        $patrimonio_concepto_informes_roles->rol_informacion_documento_legajo_id = $rol_informacion_documento_legajo->id;
+        $patrimonio_concepto_informes_roles->patrimonio_concepto_id = $df->id;
+        $patrimonio_concepto_informes_roles->save();
+        // \Log::info("Creado".$patrimonio_concepto_informes_roles);
+      }
       $result = ['successMessage' => [
         'rol_informacion_documento_legajo' => $rol_informacion_documento_legajo,
         'tipo' => 1,
@@ -317,7 +377,14 @@ class RolInformacionDocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+
+    
+
+    // $patrimonio_concepto_informes_roles->patrimonio_concepto_id = 
+
+ 
     return redirect()->back()->with($result);
+
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
@@ -354,10 +421,42 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
   public function rolupdate(Request $request, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
   {
-    $input = $request->validate([
-      'rol_id' => 'required',
-    ]);
-    $rol_informacion_documento_legajo->rol_id = $request->rol_id;
+    // foreach ($request as $key => $detalle) {
+    //   \Log::info($detalle);
+    // }
+    // dd($request);
+    \Log::info($request[0]);
+    // \Log::info($request->);
+    // \Log::info($request[1]);
+
+    // $input = $request->validate([
+    //   'rol_id' => 'required',
+    // ]);
+    // \Log::info($rol_informacion_documento_legajo);
+    $rol_informacion_documento_legajo->id = $request[0];
+    $documento_patrimonio_concepto = PatrimonioConceptosInformacionRoles::select('*')
+    ->where("rol_informacion_documento_legajo_id",$rol_informacion_documento_legajo->id)
+    ->get();
+    // \Log::info($documento_patrimonio_concepto);
+
+    
+    if($documento_patrimonio_concepto->count()==0){
+      $list_patrimonio_concepto = PatrimonioConcepto::select('*')
+      ->where("documento_patrimonio_concepto_id",$request[1])
+      ->get();
+      // \Log::info($list_patrimonio_concepto);
+      foreach( $list_patrimonio_concepto as $i => $df ) {
+        $patrimonio_concepto_informes_roles = new PatrimonioConceptosInformacionRoles;
+        $patrimonio_concepto_informes_roles->rol_informacion_documento_legajo_id = $rol_informacion_documento_legajo->id;
+        $patrimonio_concepto_informes_roles->patrimonio_concepto_id = $df->id;
+        $patrimonio_concepto_informes_roles->save();
+        // \Log::info("Creado".$patrimonio_concepto_informes_roles);
+      }
+    }
+    // // $documento_patrimonio_concepto = PatrimonioConceptosInformacionRoles::select('*')
+    // ->where()
+    // ->orderBy('descripcion', 'ASC')
+    // ->get();
 
     if ($rol_informacion_documento_legajo->update()) {
       $result = ['successMessage' => 'Se actualizo el rol informacion documento legajo'];
@@ -365,12 +464,13 @@ class RolInformacionDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
     return redirect()->back()->with($result);
+    
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
   public function rolinformacionupdate(Request $request, InformacionRol $informacion_role)
   {
-    //dd($request);
+   
     $input = $request->validate([
       'codigo' => 'required',
       'estado' => 'required',
