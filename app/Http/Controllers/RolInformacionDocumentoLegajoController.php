@@ -312,12 +312,13 @@ class RolInformacionDocumentoLegajoController extends Controller
 
     $historial_usuario = new HistorialUsuarioController;
     $historial = new Request;
-    $historial->nombre_tabla = "rol_informacion_documento_legajos";
-    $historial->statement = "insert";
-    $historial->tabla_id = $rol_informacion_documento_legajo->id;
-    $historial->descripcion = "se inserto informacion";
-    dd($historial);
-    $historial_usuario->store($historial);
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "tabla_id" => $rol_informacion_documento_legajo->id,
+      "descripcion" => "se inserto informacion"
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
 
     return redirect()->back()->with($result);
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);

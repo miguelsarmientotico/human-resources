@@ -4,7 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Laravel\Socialite\Facades\Socialite;
+use App\Models\Persona;
 use App\Models\User;
+use App\Models\ModelRoles;
+use App\Models\AccesoGoogle;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ValidacioneController;
+use Exception;
 use App\Http\Requests\StoreHistorialUsuarioRequest;
 use App\Http\Requests\UpdateHistorialUsuarioRequest;
 use App\Models\HistorialUsuario;
@@ -38,18 +44,11 @@ class HistorialUsuarioController extends Controller
      * @return \Illuminate\Http\Response
      */
     //public function store(StoreHistorialUsuarioRequest $request)
-    public function store(Request $request)
+    public function store($request)
     {
-      $input = $request->validate([
-        'nombre_tabla' => 'required',
-        'statement' => 'required',
-        'tabla_id' => 'required',
-        'descripcion' => 'required',
-      ]);
 
-      $google_user = Socialite::driver('google')->stateless()->user();
-      $finduser = User::where('email', $google_user->email)->first();
-      dd($finduser);
+      //$google_user = Socialite::driver('google')->stateless()->user();
+      //$finduser = User::where('email', $google_user->email)->first();
 
       $historial_usuario = new HistorialUsuario;
       $historial_usuario->nombre_tabla = $request->nombre_tabla;

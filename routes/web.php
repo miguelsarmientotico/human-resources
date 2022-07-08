@@ -432,9 +432,11 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/categoria_trabajadores/{categoria_trabajadore}/restaurar', [CategoriaTrabajadorController::class, 'restore'])->name('categoria_trabajadores.restore');
     Route::resource('categoria_trabajadores', CategoriaTrabajadorController::class);
 
+    Route::get('/validacion_estados/{validacion_estado}', [ValidacioneController::class, 'index_specific'])->name('validaciones.specific');
     Route::post('/validaciones/{validacione}/restaurar', [ValidacioneController::class, 'restore'])->name('validaciones.restore');
     Route::resource('validaciones', ValidacioneController::class);
     Route::get('/validaciones_finalizar/{validacione}', [ValidacioneController::class, 'finalizar'])->name('validaciones.finalizar');
+
 
     Route::post('/estado_validaciones/{estado_validacione}/restaurar', [EstadoValidacioneController::class, 'restore'])->name('estado_validaciones.restore');
     Route::resource('estado_validaciones', EstadoValidacioneController::class);
