@@ -266,7 +266,17 @@ import TabsContactoEmergencia from "@/Layouts/TabsContactoEmergencia";
 
 export default {
   name: "escalafon.legajos.show",
-  props: ["personal", "info_documentos", "ubicaciones", "info_idiomas", "info_estudios", "info_familiares", "info_discapacidades", "info_vacunas", "info_numeros", "info_datos_medicos"],
+  props: [
+    "personal", 
+    "info_documentos", 
+    "ubicaciones", 
+    "info_idiomas", 
+    "info_estudios", 
+    "info_familiares", 
+    "info_discapacidades", 
+    "info_vacunas", 
+    "info_numeros", 
+    "info_datos_medicos"],
   components: {
     AdminLayout,
     TabsFamilia,
