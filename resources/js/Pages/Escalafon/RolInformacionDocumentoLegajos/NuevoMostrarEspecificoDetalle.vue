@@ -618,7 +618,8 @@ export default {
     'ubicaciones',
     'ley_ingresos',
     'tipo_reconocimientos',
-    'documento_patrimonio_concepto'
+    'documento_patrimonio_concepto',
+    'patrimonio_concepto'
   ],
   components: {
     AdminLayout
@@ -651,7 +652,7 @@ export default {
           class: "text-center",
         },
         {
-          key: 'tipo_movimiento',
+          key: 'tipo_movimiento_id',
           label: 'TIPO MOVIMIENTO',
           sortable: true,
           class: "text-center",
@@ -853,7 +854,7 @@ export default {
     };
   },
   created() {
-    console.log("documento_patrimonio_concepto",this.documento_patrimonio_concepto);
+    console.log("patrimonio_concepto",this.patrimonio_concepto);
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
@@ -956,7 +957,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/ley_ingresos${params}`);
+      const promise = axios.get(`escalafon/patrimonio_concepto_informacion_rol${params}`);
 
       return promise.then((response) => {
         const tipo_periodos = response.data.data;

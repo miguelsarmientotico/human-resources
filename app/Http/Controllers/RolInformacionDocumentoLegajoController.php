@@ -21,6 +21,7 @@ use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
 use App\Models\LeyIngreso;
 use App\Models\DocumentoPatrimonioConcepto;
+use App\Models\PatrimonioConcepto;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -231,7 +232,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->first();
     $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
     $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')->get();
-    // dd($documento_patrimonio_concepto->toArray());
+    // $patrimonio_concepto = PatrimonioConcepto::select('*')->get();
     if($informacion_role==null){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
         compact(
@@ -250,7 +251,8 @@ class RolInformacionDocumentoLegajoController extends Controller
           'ubicaciones',
           'ley_ingresos',
           'tipo_reconocimientos',
-          'documento_patrimonio_concepto'
+          'documento_patrimonio_concepto',
+          // 'patrimonio_concepto'
         ));
     }
     $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
@@ -279,7 +281,8 @@ class RolInformacionDocumentoLegajoController extends Controller
         'reconocimientos',
         'tipo_periodos',
         'tipo_reconocimientos',
-        'documento_patrimonio_concepto'
+        'documento_patrimonio_concepto',
+        // 'patrimonio_concepto'
       ));
   }
 
