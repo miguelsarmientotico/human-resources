@@ -65,8 +65,44 @@ class TabsController extends Controller
     // }
     // \Log::info("message".$info_validaciones);
       $name = $info_validacion->tipo_validacion->controlador;
-      app()->call("App\Http\Controllers\TabDatosFamiliaresController@finalizar", ['info_validacion'=>$info_validaciones[5]]);
+      //app()->call("App\Http\Controllers\TabDatosFamiliaresController@finalizar", ['info_validacion'=>$info_validaciones[5]]);
  
+      app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion'=>$info_validacion]);
+    
+    $validacion= Validacion::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->first();
+    $validacion->estado_validacion_id = 2;
+    if($validacion->update()){
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    }
+    else{
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+    return redirect()->back();
+  }
+
+  public function observar(InfoValidacion $info_validacion){
+    $info_validaciones= InfoValidacion::select('*')
+      ->where('validacion_id', $info_validacion->validacion_id)
+      ->where('estado_id', 1)
+      ->with('tipo_validacion')
+      ->orderBy('id', 'ASC')
+      ->get();
+    foreach($info_validaciones as $info_validacion){
+      $name = $info_validacion->tipo_validacion->controlador;
+      app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion'=>$info_validacion]);
+    }
+    $validacion= Validacion::select('*')
+      ->where('id', $info_validacion->validacion_id)
+      ->first();
+    $validacion->estado_validacion_id = 3;
+    if($validacion->update()){
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    }
+    else{
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
     return redirect()->back();
   }
 

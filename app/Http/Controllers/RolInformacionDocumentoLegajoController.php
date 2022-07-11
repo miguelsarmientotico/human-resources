@@ -388,11 +388,16 @@ class RolInformacionDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
-    
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "tabla_id" => $rol_informacion_documento_legajo->id,
+      "descripcion" => "se inserto informacion"
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
 
-    // $patrimonio_concepto_informes_roles->patrimonio_concepto_id = 
-
- 
     return redirect()->back()->with($result);
 
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);

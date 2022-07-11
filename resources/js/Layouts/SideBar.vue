@@ -178,16 +178,16 @@ export default {
           show: this.$permissions.can([{ name: 'Listar Administracion' }]),
           children: [
             {
-              name: "Validaciones",
-              path: route("escalafon.validaciones.index"),
+              name: "Por Atender",
+              path: route("escalafon.validaciones.specific", 1),
             },
             {
-              name: "Pendientes",
-              path: route("escalafon.validaciones.index"),
+              name: "Observados",
+              path: route("escalafon.validaciones.specific", 3),
             },
             {
-              name: "Temporal Datos personales",
-              path: route("escalafon.temp_dato_personales.create"),
+              name: "Atendidos",
+              path: route("escalafon.validaciones.specific", 2),
             },
           ],
           icon: "uil-user-square",

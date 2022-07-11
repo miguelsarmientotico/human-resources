@@ -10,8 +10,19 @@ use Illuminate\Support\Facades\Hash;
 
 class ValidacioneController extends Controller
 {
+
+  public function index_specific($validacion_estado)
+  {
+    $validaciones = Validacione::with("persona","estado_validacion")
+      ->select('*')
+      ->where('estado_validacion_id', $validacion_estado)
+      ->get();
+      return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones'));
+  }  
+
   public function index(Request $request)
   {
+    dd($request);
     $validaciones = Validacione::with("persona","estado_validacion")->select('*')->get();
     if(!$request->has('page')){
       return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones'));
