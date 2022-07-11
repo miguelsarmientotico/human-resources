@@ -237,7 +237,7 @@ class TrabajadorController extends Controller
     }
     public function actualizarDocumentos()
     {
-        \Log::info("Ingrese Profin x2");
+        
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
         $info_documentos = TempDocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'temp_documento_identidades.tipo_documento_id')
         ->select('temp_documento_identidades.*', 'td.descripcion')

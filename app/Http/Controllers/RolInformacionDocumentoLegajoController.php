@@ -22,6 +22,7 @@ use App\Models\LeyIngreso;
 use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
 use App\Models\DocumentoPatrimonioConcepto;
+use App\Models\LeyIngreso;
 use App\Models\PatrimonioConcepto;
 use App\Models\PatrimonioConceptosInformacionRoles;
 use Inertia\Inertia;
@@ -297,7 +298,6 @@ class RolInformacionDocumentoLegajoController extends Controller
           'ley_ingresos',
           'tipo_reconocimientos',
           'documento_patrimonio_concepto',
-          // 'patrimonio_concepto'
           'documento_patrimonio_concepto_select',
           'filter_rol_patrimonio',
           'patrimonio_concepto_id'
@@ -312,11 +312,11 @@ class RolInformacionDocumentoLegajoController extends Controller
   
 
     // \Log::info("AA".$documento_patrimonio_concepto2);
-    $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
-      ->where("id",$documento_patrimonio_concepto2->id)
-      ->orderBy('descripcion', 'ASC')
-      ->get();
-    // \Log::info( $documento_patrimonio_concepto);
+    //$documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
+      // ->where("id",$documento_patrimonio_concepto2->id)
+      // ->orderBy('descripcion', 'ASC')
+      // ->get();
+    \Log::info( $documento_patrimonio_concepto);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_informacion_documento_legajo',
@@ -338,7 +338,6 @@ class RolInformacionDocumentoLegajoController extends Controller
         'tipo_periodos',
         'tipo_reconocimientos',
         'documento_patrimonio_concepto',
-        // 'patrimonio_concepto'
         'documento_patrimonio_concepto_select',
         'filter_rol_patrimonio',
         'patrimonio_concepto_id'
