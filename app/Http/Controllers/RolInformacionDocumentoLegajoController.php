@@ -18,7 +18,6 @@ use App\Models\PatrimonioConceptoInformacionRol;
 use App\Models\Ubicacion;
 use App\Models\Dependencia;
 use App\Models\TipoTrabajador;
-use App\Models\LeyIngreso;
 use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
 use App\Models\DocumentoPatrimonioConcepto;

@@ -116,22 +116,22 @@ class LeyIngresosController extends Controller
     $newData = $request->all();
     $form = json_decode($newData['documentoPatrimonioForm']);
     $form_patrimonio_concepto = json_decode($newData['patrimonioForm']);
-    // dd($form_patrimonio_concepto[1]->id);
     try {
       $documento_patrimonio = DocumentoPatrimonioConcepto::find($form->id);
       $documento_patrimonio->descripcion = $form->descripcion;
       $documento_patrimonio->enlace_documento = $form->enlace_documento;
       $documento_patrimonio->update();
-
+      // dd($form_patrimonio_concepto);
       foreach($form_patrimonio_concepto as $data){      
-        if($data->id != null)
+        if($data->id != null){
           $patrimonio_concepto = PatrimonioConcepto::find($data->id);
           $patrimonio_concepto->descripcion = $data->descripcion;
           $patrimonio_concepto->monto = $data->monto;
           $patrimonio_concepto->razon = $data->razon;
           $patrimonio_concepto->tipo_movimiento_id = $data->tipo_movimiento_id;
           $patrimonio_concepto->documento_patrimonio_concepto_id = $documento_patrimonio->id;
-          $patrimonio_concepto->update();
+          $patrimonio_concepto->update(); 
+        }
         if($data->id == null){
           $patrimonio_concepto = new PatrimonioConcepto;
           $patrimonio_concepto->descripcion = $data->descripcion;

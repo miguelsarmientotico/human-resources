@@ -250,18 +250,17 @@ export default {
         descripcion: this.ley_ingreso.descripcion,
         enlace_documento: this.ley_ingreso.enlace_documento,
       };
-      if(this.patrimonio_concepto.length >= 1){
-        for(let i=0; i<this.patrimonio_concepto.length; i++){
-          if(i == 0){
+      // if(this.patrimonio_concepto.length >= 1){
+        for(let i = 0; i < this.patrimonio_concepto.length; i++){
+          if (i == 0) {
             this.patrimonioForm[0] = {
               id: this.patrimonio_concepto[i].id,
               descripcion: this.patrimonio_concepto[i].descripcion,
               monto: this.patrimonio_concepto[i].monto,
               razon: this.patrimonio_concepto[i].razon,
               tipo_movimiento_id: this.patrimonio_concepto[i].tipo_movimiento_id,
-            }
-          }
-          else{
+            };
+          } else {
             this.patrimonioForm.push({
               id: this.patrimonio_concepto[i].id,
               descripcion: this.patrimonio_concepto[i].descripcion,
@@ -271,13 +270,12 @@ export default {
             });
           }
         }
-      }
+      // }
       this.accion = "Mostrar";
     }
   },
   methods: {
     add() {
-      this.idx++;
       this.patrimonioForm.push({
         id: null,
         descripcion: null,
