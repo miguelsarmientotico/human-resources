@@ -238,6 +238,9 @@ class RolInformacionDocumentoLegajoController extends Controller
     $informacion_role = InformacionRol::select('*')->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
       ->first();
     $ley_ingresos = LeyIngreso::select('id', 'descripcion')->get();
+    
+    $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')->get();
+    // $patrimonio_concepto = PatrimonioConcepto::select('*')->get();
 
     $documento_patrimonio_concepto2 = PatrimonioConceptosInformacionRoles::select("*")
       ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
@@ -268,8 +271,6 @@ class RolInformacionDocumentoLegajoController extends Controller
     // ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
     // ->get();
 
-    // $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')->get();
-    // $patrimonio_concepto = PatrimonioConcepto::select('*')->get();
     if($informacion_role==null){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
         compact(
@@ -290,7 +291,6 @@ class RolInformacionDocumentoLegajoController extends Controller
           'tipo_reconocimientos',
           'documento_patrimonio_concepto',
           'documento_patrimonio_concepto_select',
-          // 'patrimonio_concepto'
         ));
     }
     $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
@@ -329,7 +329,6 @@ class RolInformacionDocumentoLegajoController extends Controller
         'tipo_reconocimientos',
         'documento_patrimonio_concepto',
         'documento_patrimonio_concepto_select',
-        // 'patrimonio_concepto'
       ));
   }
 

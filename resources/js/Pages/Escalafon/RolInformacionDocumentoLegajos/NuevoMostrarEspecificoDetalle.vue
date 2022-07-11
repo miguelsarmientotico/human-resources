@@ -637,8 +637,13 @@ export default {
     'ley_ingresos',
     'tipo_reconocimientos',
     'documento_patrimonio_concepto',
+<<<<<<< HEAD
     'documento_patrimonio_concepto_select',
     'patrimonio_concepto'
+=======
+    'patrimonio_concepto',
+    'documento_patrimonio_concepto_select',
+>>>>>>> cab6615825deaf6d32bd2401825bd4df41b8c904
   ],
   components: {
     AdminLayout
