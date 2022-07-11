@@ -355,6 +355,21 @@ export default {
           ],
           icon: "uil-user",
         },
+        {
+          name: "Control",
+          show: this.$permissions.can([{ name: 'Listar Trabajador' }]),
+          children: [
+            {
+              name: "Asistencias",
+              path: route("trabajador.datos-personales.index"),
+            },
+            {
+              name: "Previas",
+              path: route("trabajador.datos-personales.index"),
+            },
+          ],
+          icon: "uil-user",
+        },
         
         
         // {
