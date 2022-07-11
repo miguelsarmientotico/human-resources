@@ -13,6 +13,7 @@ class RolInformacionDocumentoLegajo extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'id',
         'codigo',
         'estado',
         'persona_id',

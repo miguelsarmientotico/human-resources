@@ -415,7 +415,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/actualizar-ley-ingresos', [LeyIngresosController::class, 'actualizarLeyIngresos'])->name('actualizar_ley_ingresos');
 
     Route::resource('ley_ingresos', LeyIngresosController::class);
-    Route::resource('patrimonio_concepto_informacion_rol', PatrimonioConceptosInformacionRolesController::class);
+    Route::resource('patrimonio_concept_info_rol', PatrimonioConceptosInformacionRolesController::class);
 
     Route::post('/cargo_laborales/{cargo_laborale}/restaurar', [CargoLaboralController::class, 'restore'])->name('cargo_laborales.restore');
     Route::resource('cargo_laborales', CargoLaboralController::class);

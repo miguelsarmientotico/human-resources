@@ -14,9 +14,11 @@ use App\Models\Reconocimiento;
 use App\Models\Rol;
 use App\Models\InformacionRol;
 use App\Models\TipoPeriodo;
+use App\Models\PatrimonioConceptoInformacionRol;
 use App\Models\Ubicacion;
 use App\Models\Dependencia;
 use App\Models\TipoTrabajador;
+use App\Models\LeyIngreso;
 use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
 use App\Models\DocumentoPatrimonioConcepto;
@@ -260,7 +262,7 @@ class RolInformacionDocumentoLegajoController extends Controller
   
 
     $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
-    // ->where("id",$documento_patrimonio_concepto2->id)
+    // ->where("id",$documento_patrimonio_concep  to2->id)
     ->orderBy('descripcion', 'ASC')
     ->get();
   
@@ -269,6 +271,12 @@ class RolInformacionDocumentoLegajoController extends Controller
     // $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
     // ->where('rol_informacion_documento_legajo_id',$rol_informacion_documento_legajo->id)
     // ->get();
+    // \Log::info("rol_informacion_documento_legajo".$rol_informacion_documento_legajo->id);
+
+    $filter_rol_patrimonio = PatrimonioConceptoInformacionRol::where('rol_informacion_documento_legajo_id', $rol_informacion_documento_legajo->id)->first();
+    // \Log::info("filter_rol_patrimonio".$filter_rol_patrimonio);
+    $patrimonio_concepto_id = PatrimonioConcepto::where('id', $filter_rol_patrimonio->patrimonio_concepto_id)->get();
+
 
     if($informacion_role==null){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
@@ -291,6 +299,8 @@ class RolInformacionDocumentoLegajoController extends Controller
           'documento_patrimonio_concepto',
           // 'patrimonio_concepto'
           'documento_patrimonio_concepto_select',
+          'filter_rol_patrimonio',
+          'patrimonio_concepto_id'
         ));
     }
     $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
@@ -303,10 +313,10 @@ class RolInformacionDocumentoLegajoController extends Controller
 
     // \Log::info("AA".$documento_patrimonio_concepto2);
     $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
-      // ->where("id",$documento_patrimonio_concepto2->id)
+      ->where("id",$documento_patrimonio_concepto2->id)
       ->orderBy('descripcion', 'ASC')
       ->get();
-    \Log::info( $documento_patrimonio_concepto);
+    // \Log::info( $documento_patrimonio_concepto);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_informacion_documento_legajo',
@@ -330,6 +340,8 @@ class RolInformacionDocumentoLegajoController extends Controller
         'documento_patrimonio_concepto',
         // 'patrimonio_concepto'
         'documento_patrimonio_concepto_select',
+        'filter_rol_patrimonio',
+        'patrimonio_concepto_id'
       ));
   }
 

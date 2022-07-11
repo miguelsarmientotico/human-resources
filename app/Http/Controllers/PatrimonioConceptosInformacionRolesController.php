@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\PatrimonioConcepto;
+use App\Models\TipoMovimiento;
 use Inertia\Inertia;
 
 class PatrimonioConceptosInformacionRolesController extends Controller
@@ -17,7 +18,6 @@ class PatrimonioConceptosInformacionRolesController extends Controller
       }
       $query = PatrimonioConcepto::where('descripcion', 'like', '%' . $request->filter . '%')
         ->orderBy('id', 'ASC');
-  
       $sortby = $request->sortby;
   
       if ($sortby && !empty($sortby)) {                        

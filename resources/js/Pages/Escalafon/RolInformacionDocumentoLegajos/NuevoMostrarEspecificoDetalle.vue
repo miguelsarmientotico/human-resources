@@ -570,7 +570,7 @@
                 </div>
               </b-tab>
               <b-tab
-                title="Concepto Ley"
+                title="Planilla"
               >
                 <b-card-text>
                   <b-container fluid>
@@ -579,11 +579,16 @@
                         <p style="margin-top:0; margin-bottom: -1.5em;" class="text-center"><b>CONCEPTO: </b>{{documento_patrimonio_concepto[0].descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_concepto[0].enlace_documento}}</p>
                         <b-table 
                           ref="tbl_concepto_ley"
+                          head-variant="dark"
+                          table-variant="light"
+                          borderless
+                          bordered
+                          outlined
+                          fixed
+                          hover
+                          small
                           show-empty
                           striped 
-                          hover
-                          bordered 
-                          small
                           responsive
                           stacked="md"
                           :items="myProvider"
@@ -598,6 +603,17 @@
                           empty-text="No hay legajos para mostrar"
                           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
                         >
+                        
+                        <template v-slot:custom-foot>
+                          <tr>
+                              <td class="bg-dark text-white">
+                                  <b>TOTAL:</b> 
+                              </td>
+                              <td class="bg-light text-dark">
+                                {{monto_pago_total}}
+                              </td>
+                          </tr>
+                        </template>
                         </b-table>
                       </b-alert>
                     </b-alert>
@@ -639,6 +655,8 @@ export default {
     'documento_patrimonio_concepto',
     'patrimonio_concepto',
     'documento_patrimonio_concepto_select',
+    "filter_rol_patrimonio",
+    "patrimonio_concepto_id"
   ],
   components: {
     AdminLayout
@@ -660,6 +678,9 @@ export default {
         },
         {
           key: 'monto',
+          formatter: value => {
+            return `S/. ${value}`;
+          },
           label: 'MONTO',
           sortable: true,
           class: "text-center",
@@ -672,6 +693,9 @@ export default {
         },
         {
           key: 'tipo_movimiento_id',
+          formatter: value => {
+            return (value == 1) ? 'INGRESO' : 'EGRESO';
+          },
           label: 'TIPO MOVIMIENTO',
           sortable: true,
           class: "text-center",
@@ -687,12 +711,6 @@ export default {
       sortDesc: false,
       sortDirection: "asc",
       filter: null,
-      // items: [
-      //   { age: 40, first_name: 'Dickerson', id: '1' },
-      //   { age: 21, first_name: 'Larsen', id: '2' },
-      //   { age: 89, first_name: 'Geneva', id: '3' },
-      //   { age: 38, first_name: 'Jami', id: '4' }
-      // ],
       estados: [
         {
           key: 'A',
@@ -870,11 +888,15 @@ export default {
           id: 2,
           name: "docente"
         },
-      ]
+      ],
+      monto_pago_total: 0,
     };
   },
   created() {
+    
+    console.log("filter_rol_patrimonio",this.filter_rol_patrimonio);
     console.log("patrimonio_concepto",this.patrimonio_concepto);
+    console.log("patrimonio_concepto_id",this.patrimonio_concepto_id);
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
@@ -979,13 +1001,17 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/patrimonio_concepto_informacion_rol${params}`);
+      const promise = axios.get(`escalafon/patrimonio_concept_info_rol${params}`);
 
       return promise.then((response) => {
         const tipo_periodos = response.data.data;
         this.totalRows = response.data.total;
         return tipo_periodos || [];
       });
+      // if(this.patrimonio_concepto.length>0){
+      //   for(let i of this.patrimonio_concepto)
+      //     monto_pago_total += i.monto;
+      // }
     },
 
     ordenarDependencias() {
