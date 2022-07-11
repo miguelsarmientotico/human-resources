@@ -30,7 +30,7 @@
         </ul>
         <div class="ml-4 metismenu list-unstyled" id="side-menu">
           <inertia-link
-            :href="route('escalafon.validaciones.index')"
+            :href="route('escalafon.tabs_validaciones.observar', info_validaciones[0])"
             :disabled="estadoFinalizar()"
           >
             <b-button variant="danger" :disabled="estadoFinalizar()">Faltante</b-button>

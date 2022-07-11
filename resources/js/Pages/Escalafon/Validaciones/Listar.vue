@@ -76,7 +76,7 @@
           small
           responsive
           stacked="md"
-          :items="myProvider"
+          :items="validaciones"
           :fields="fields"
           :current-page="currentPage"
           :per-page="perPage"

@@ -486,6 +486,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::put('/estados/{info_validacion}', [TabsController::class, 'cambiar_estado'])->name('estados.cambiar_estado');
     Route::put('/observaciones/{info_validacion}', [TabsController::class, 'cambiar_observacion'])->name('observaciones.cambiar_observacion');
     Route::get('/finalizar/{info_validacion}', [TabsController::class, 'finalizar'])->name('tabs_validaciones.finalizar');
+    Route::get('/observar/{info_validacion}', [TabsController::class, 'observar'])->name('tabs_validaciones.observar');
 
     Route::get('/tab_datos_ubicaciones/{info_validacion}', [TabDatosUbicacionController::class, 'showTab'])->name('tab_datos_ubicacione.show_tab');
     Route::get('/tab_datos_familiares/{info_validacion}', [TabDatosFamiliaresController::class, 'showTab'])->name('tab_datos_familiares.show_tab');
