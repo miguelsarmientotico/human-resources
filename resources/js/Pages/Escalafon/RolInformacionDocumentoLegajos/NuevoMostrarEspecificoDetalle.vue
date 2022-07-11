@@ -576,7 +576,7 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <b-alert variant="light" show>
-                        <p style="margin-top:0; margin-bottom: -1.5em;" class="text-center"><b>CONCEPTO: </b>{{documento_patrimonio_concepto[0].descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_concepto[0].enlace_documento}}</p>
+                        <p style="margin-top:0; margin-bottom: -1.5em;" class="text-center"><b>CONCEPTO: </b>{{documento_patrimonio_conceptos.descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_conceptos.enlace_documento}}</p>
                         <b-table 
                           ref="tbl_concepto_ley"
                           head-variant="dark"
@@ -591,7 +591,7 @@
                           striped 
                           responsive
                           stacked="md"
-                          :items="myProvider"
+                          :items="this.lista_patrimonio_concepto"
                           :fields="fields"
                           :current-page="currentPage"
                           :per-page="perPage"
@@ -606,11 +606,12 @@
                         
                         <template v-slot:custom-foot>
                           <tr>
+                              <td></td>
                               <td class="bg-dark text-white">
                                   <b>TOTAL:</b> 
                               </td>
-                              <td class="bg-light text-dark">
-                                {{monto_pago_total}}
+                              <td class="bg-light text-dark"> S/. 
+                                {{monto_pago_total.toFixed(2)}}
                               </td>
                           </tr>
                         </template>
@@ -655,8 +656,10 @@ export default {
     'documento_patrimonio_concepto',
     'patrimonio_concepto',
     'documento_patrimonio_concepto_select',
-    "filter_rol_patrimonio",
-    "patrimonio_concepto_id"
+    "patrimonio_concepto_informacion_rol",
+    "patrimonio_concepto",
+    "lista_patrimonio_concepto",
+    "documento_patrimonio_conceptos"
   ],
   components: {
     AdminLayout
@@ -892,11 +895,19 @@ export default {
       monto_pago_total: 0,
     };
   },
+  beforeUpdate() {
+    if(this.lista_patrimonio_concepto.length>0){
+      for(let i of this.lista_patrimonio_concepto)
+        this.monto_pago_total += Number(i.monto);
+    }
+  },
   created() {
     
-    console.log("filter_rol_patrimonio",this.filter_rol_patrimonio);
+    console.log("patrimonio_concepto_informacion_rol",this.patrimonio_concepto_informacion_rol);
     console.log("patrimonio_concepto",this.patrimonio_concepto);
-    console.log("patrimonio_concepto_id",this.patrimonio_concepto_id);
+    console.log("patrimonio_concepto",this.patrimonio_concepto);
+    console.log("lista_patrimonio_concepto",this.lista_patrimonio_concepto);
+    console.log("documento_patrimonio_conceptos",this.documento_patrimonio_conceptos);
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
