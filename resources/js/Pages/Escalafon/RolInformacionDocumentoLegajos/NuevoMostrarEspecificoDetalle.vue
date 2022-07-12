@@ -576,8 +576,25 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <b-alert variant="light" show>
-                        <p style="margin-top:0; margin-bottom: -1.5em;" class="text-center"><b>CONCEPTO: </b>{{documento_patrimonio_conceptos.descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_conceptos.enlace_documento}}</p>
+                        <b-row>
+                          <b-col cols="9" class="text-left">
+                            <p style="margin-top:0; margin-bottom: -1.5rem;" class="text-left"><b>CONCEPTO: </b>{{documento_patrimonio_conceptos.descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_conceptos.enlace_documento}}</p>
+                          </b-col>
+                          <b-col cols="3" class="text-right">
+                            <b-button
+                              pill
+                              size="sm"
+                              variant="success"
+                              class="text-center"
+                              :href="route('escalafon.registrar_planilla')"
+                              >
+                              <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
+                              <b>Añadir a Lista</b>
+                            </b-button>
+                          </b-col>
+                        </b-row>
                         <b-table 
+                          style="margin-top: -1.5rem !important;"
                           ref="tbl_concepto_ley"
                           head-variant="dark"
                           table-variant="light"
@@ -603,7 +620,6 @@
                           empty-text="No hay legajos para mostrar"
                           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
                         >
-                        
                         <template v-slot:custom-foot>
                           <tr>
                               <td></td>
@@ -614,6 +630,16 @@
                                 {{monto_pago_total.toFixed(2)}}
                               </td>
                           </tr>
+                        </template>
+                        <template v-slot:cell(acciones)="row">
+                          <b-button
+                            v-if="!row.item.deleted_at"
+                            variant="danger"
+                            size="sm"
+                            title="Eliminar"
+                          >
+                            <b-icon icon="trash"></b-icon>
+                          </b-button>
                         </template>
                         </b-table>
                       </b-alert>
@@ -702,7 +728,8 @@ export default {
           label: 'TIPO MOVIMIENTO',
           sortable: true,
           class: "text-center",
-        }
+        },
+        { key: "acciones", label: "ACCIONES", class: "text-center" },
       ],
       roleUpdatelist:[],
       index: 1,
