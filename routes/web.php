@@ -298,9 +298,6 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/ingresoinformacionrol/{informacion_role}', [IngresoController::class, 'ingresoinformacionrol'])->name('ingresoinformacionrol');
     Route::get('/ingresoinformacionrolcreate/{informacion_role}', [IngresoController::class, 'ingresoinformacionrolcreate'])->name('ingresoinformacionrolcreate');
     
-    // REGISTRAR CONCEPTO PLANILLA ADICIONAL
-    Route::get('/registrar-planilla', [IngresoController::class, 'registrarPlanilla'])->name('registrar_planilla');
-
     Route::get('/ingresoinformacionrolshow/{ingreso}', [IngresoController::class, 'ingresoinformacionrolshow'])->name('ingresoinformacionrolshow');
     Route::put('/ingresoinformacionrolupdate/{ingreso}', [IngresoController::class, 'ingresoinformacionrolupdate'])->name('ingresoinformacionrolupdate');
 

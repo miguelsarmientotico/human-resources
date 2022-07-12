@@ -578,23 +578,127 @@
                       <b-alert variant="light" show>
                         <b-row>
                           <b-col cols="9" class="text-left">
-                            <p style="margin-top:0; margin-bottom: -1.5rem;" class="text-left"><b>CONCEPTO: </b>{{documento_patrimonio_conceptos.descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_conceptos.enlace_documento}}</p>
+                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b>{{documento_patrimonio_conceptos.descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_conceptos.enlace_documento}}</p>
                           </b-col>
                           <b-col cols="3" class="text-right">
                             <b-button
                               pill
                               size="sm"
+                              v-b-toggle="'collapse-2'"
                               variant="success"
                               class="text-center"
-                              :href="route('escalafon.registrar_planilla')"
                               >
                               <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
                               <b>Añadir a Lista</b>
                             </b-button>
                           </b-col>
                         </b-row>
+                        <b-row>
+                          <b-col class="pb-0">
+                            <b-collapse id="collapse-2">
+                              <b-card 
+                                border-variant="dark"
+                                header-border-variant="dark"
+                                header= "Datos a Añadir"
+                                header-text-variant="white"
+                                header-tag="header"
+                                header-bg-variant="dark"
+                                body-bg-variant="secondary"
+                                body-border-variant="dark"
+                                body-text-variant="white"
+                                align="left">
+                                <b-card-text>
+                                  <!-- Lorem ipsum dolor sit amet, consectetur adipiscing elit. -->
+                                  <b-row>
+                                    <b-col>
+                                      <b-form-group label="Concepto:"
+                                        label-size="sm"
+                                        >
+                                            <b-form-input
+                                            size="sm"
+                                            :disabled="accion == 'Mostrar'"
+                                            v-model="patrimonioForm.descripcion"
+                                            placeholder="Ingrese concepto"
+                                            type="text"
+                                            required
+                                            autocomplete="off"
+                                            trim
+                                            ></b-form-input>
+                                        </b-form-group>
+                                    </b-col>
+                                    <b-col>
+                                      <b-form-group label="Monto:"
+                                        label-size="sm"
+                                        >
+                                            <b-form-input
+                                            size="sm"
+                                            :disabled="accion == 'Mostrar'"
+                                            v-model="patrimonioForm.monto"
+                                            placeholder="Ingrese monto"
+                                            type="text"
+                                            required
+                                            autocomplete="off"
+                                            trim
+                                            ></b-form-input>
+                                        </b-form-group>
+                                    </b-col>
+                                    <b-col>
+                                      <b-form-group label="Razon:"
+                                        label-size="sm"
+                                        >
+                                            <b-form-input
+                                            size="sm"
+                                            :disabled="accion == 'Mostrar'"
+                                            v-model="patrimonioForm.razon"
+                                            placeholder="Ingrese razón"
+                                            type="text"
+                                            required
+                                            autocomplete="off"
+                                            trim
+                                            ></b-form-input>
+                                        </b-form-group>
+                                    </b-col>
+                                    <b-col>
+                                      <b-form-group label-size="sm"  label="Tipo de Movimiento:" 
+                                        invalid-feedback="Seleccione Tipo Movimiento"
+                                        >
+                                          <b-form-select
+                                            v-model="patrimonioForm.tipo_movimiento_id"
+                                            size="sm"
+                                            :disabled="accion == 'Mostrar'"
+                                            trim
+                                            >
+                                            <template v-slot:first>
+                                              <option :value="null" disabled>Seleccione Tipo Movimiento</option>
+                                            </template>
+                                          </b-form-select>
+                                      </b-form-group>
+                                    </b-col>
+                                  </b-row>
+                                  <hr>
+                                  <b-row class="text-center">
+                                    <b-col>
+                                      <b-button variant="danger" squared>Limpiar</b-button>
+                                      <b-button variant="success" squared  
+                                      >
+                                        Registrar
+                                      </b-button>
+                                      <b-button
+                                        variant="warning"
+                                        squared
+                                        >Editar</b-button
+                                      >
+                                      <b-button  variant="success" squared
+                                      >Actualizar</b-button>
+                                    </b-col>
+                                  </b-row>
+                                </b-card-text>
+                              </b-card>
+                            </b-collapse>
+                          </b-col>
+                        </b-row>
                         <b-table 
-                          style="margin-top: -1.5rem !important;"
+                          class="pt-0"
                           ref="tbl_concepto_ley"
                           head-variant="dark"
                           table-variant="light"
@@ -692,6 +796,14 @@ export default {
   },
   data() {
     return {
+      accion: "",
+      patrimonioForm:{
+          id: null,
+          descripcion: null,
+          monto: null,
+          razon: null,
+          tipo_movimiento_id: null,        
+      },
       fields: [
         {
           key: 'id',
@@ -924,8 +1036,14 @@ export default {
   },
   beforeUpdate() {
     if(this.lista_patrimonio_concepto.length>0){
-      for(let i of this.lista_patrimonio_concepto)
-        this.monto_pago_total += Number(i.monto);
+      for(let i of this.lista_patrimonio_concepto){
+        if(i.razon == -1){
+          this.monto_pago_total -= Number(i.monto);
+        }
+        if(i.razon == 1){
+          this.monto_pago_total += Number(i.monto);
+        }
+      }
     }
   },
   created() {
@@ -1046,10 +1164,6 @@ export default {
         this.totalRows = response.data.total;
         return tipo_periodos || [];
       });
-      // if(this.patrimonio_concepto.length>0){
-      //   for(let i of this.patrimonio_concepto)
-      //     monto_pago_total += i.monto;
-      // }
     },
 
     ordenarDependencias() {

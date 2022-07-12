@@ -165,9 +165,6 @@ class IngresoController extends Controller
     return Inertia::render('Escalafon/Ingresos/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'persona','documento_identidad', 'tipo_documento_legajos', 'tipo_ingresos'));
   }
 
-  public function registrarPlanilla(){
-    return Inertia::render('Escalafon/Ingresos/NuevoMostrarPlanilla');
-  }
   
   public function ingresoinformacionrolshow(Ingreso $ingreso){
     //dd($ingreso);
