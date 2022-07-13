@@ -393,8 +393,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $historial_t = array(
       "nombre_tabla" => "rol_informacion_documento_legajos",
       "statement" => "insert",
-      "tabla_id" => $rol_informacion_documento_legajo->id,
-      "descripcion" => "se inserto informacion"
+      "element" => $rol_informacion_documento_legajo,
     );
     $historial_usuario->store(json_decode(json_encode($historial_t)));
 

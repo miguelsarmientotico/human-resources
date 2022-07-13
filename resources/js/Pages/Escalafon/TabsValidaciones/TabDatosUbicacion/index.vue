@@ -22,8 +22,7 @@
             </b-modal>
           </b-col>
           <b-col cols="auto" class="p-3">
-
-            <inertia-link :href="route('escalafon.validaciones.index')">
+            <inertia-link :href="route('escalafon.validaciones.specific',1)">
               <b-button variant="success">Salir</b-button>
             </inertia-link>
           </b-col>
@@ -148,7 +147,9 @@
               <div v-if="tempDireccionU.ubigeo_id" class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.pais" :disabled="accionU == 'Mostrar'">
+                    <b-form-select id="input-10" v-model="ubigeoLocalDomicilio.pais" 
+                    disabled
+                    >
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
@@ -257,7 +258,7 @@
               <div v-if="tempDireccionD.ubigeo_id" class="card-header">
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
-                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.pais" :disabled="accionD == 'Mostrar'">
+                    <b-form-select id="input-10" v-model="ubigeoLocalDNI.pais" disabled>
                       <template v-slot:first>
                         <option :value="null" selected disabled>
                           Seleccione...
