@@ -193,7 +193,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
     // ->orderBy('descripcion', 'ASC')
     ->get();
-    //dd($persona);
+    // dd($persona);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_usuarios', 
@@ -373,6 +373,8 @@ class RolInformacionDocumentoLegajoController extends Controller
     $rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
     $rol_informacion_documento_legajo->ubicacion_id = $request->ubicacion_id;
     $rol_informacion_documento_legajo->persona_id = $request->persona_id;
+    $rol_informacion_documento_legajo->ley_id = $request->documento_patrimonio_concepto;
+    
 
     $list_patrimonio_concepto = PatrimonioConcepto::select('*')
     ->where("documento_patrimonio_concepto_id",$request->documento_patrimonio_concepto)

@@ -22,6 +22,7 @@ class RolInformacionDocumentoLegajo extends Model
         'categoria_trabajador_id',
         'dependencia_id',
         'ubicacion_id',
+        'ley_id',
         'path',
     ];
 

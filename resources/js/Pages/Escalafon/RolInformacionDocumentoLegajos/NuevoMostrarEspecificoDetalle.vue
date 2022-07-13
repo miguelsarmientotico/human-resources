@@ -577,9 +577,9 @@
                     <b-alert variant="secondary" show>
                       <b-alert variant="light" show>
                         <b-row>
-                          <b-col cols="9" class="text-left">
+                          <!-- <b-col cols="9" class="text-left">
                             <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b>{{documento_patrimonio_conceptos.descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_conceptos.enlace_documento}}</p>
-                          </b-col>
+                          </b-col> -->
                           <b-col cols="3" class="text-right">
                             <b-button
                               pill
