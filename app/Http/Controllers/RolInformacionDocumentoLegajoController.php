@@ -17,6 +17,7 @@ use App\Models\TipoPeriodo;
 use App\Models\PatrimonioConceptoInformacionRol;
 use App\Models\Ubicacion;
 use App\Models\Dependencia;
+use App\Models\TipoMovimiento;
 use App\Models\TipoTrabajador;
 use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
@@ -170,7 +171,14 @@ class RolInformacionDocumentoLegajoController extends Controller
         'rol_usuarios'
       ));
   }
-  
+  public function rolinformaciondocumentolegajoPatrimonioConceptocreate(Request $request){
+    $this->validate($request, [
+        'patrimonioForm' => 'required',
+    ]);
+    $newData = $request->all();
+    $form = json_decode($newData['patrimonioForm']);
+    dd($form);
+  }
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
 
     $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
@@ -281,6 +289,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     \Log::info("lista_patrimonio_concepto".$lista_patrimonio_concepto);
     $documento_patrimonio_conceptos = DocumentoPatrimonioConcepto::where('id', $patrimonio_concepto[0]->documento_patrimonio_concepto_id)->first();
     \Log::info("documento_patrimonio_conceptos".$documento_patrimonio_conceptos);
+    $tipo_movimiento = TipoMovimiento::select('id as value', 'descripcion as text')->get();
 
     if($informacion_role==null){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
@@ -305,7 +314,8 @@ class RolInformacionDocumentoLegajoController extends Controller
           'patrimonio_concepto_informacion_rol',
           'patrimonio_concepto',
           'lista_patrimonio_concepto',
-          'documento_patrimonio_conceptos'
+          'documento_patrimonio_conceptos',
+          'tipo_movimiento'
         ));
     }
     $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
@@ -347,7 +357,8 @@ class RolInformacionDocumentoLegajoController extends Controller
         'patrimonio_concepto_informacion_rol',
         'patrimonio_concepto',
         'lista_patrimonio_concepto',
-        'documento_patrimonio_conceptos'
+        'documento_patrimonio_conceptos',
+        'tipo_movimiento'
       ));
   }
 
