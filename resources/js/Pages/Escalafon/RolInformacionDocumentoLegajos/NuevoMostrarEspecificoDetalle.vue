@@ -439,7 +439,7 @@
               </b-tab>
               <b-tab 
                 title="Ingresos"
-                :disabled="tabHistoriales" >
+                :disabled="tabHistoriales">
                 <div class="card">
                   <div class="pr-1 mt-3 mr-3">
                     <inertia-link
@@ -578,7 +578,8 @@
                       <b-alert variant="light" show>
                         <b-row>
                           <b-col cols="9" class="text-left">
-                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b>{{documento_patrimonio_conceptos.descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_conceptos.enlace_documento}}</p>
+                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b> <span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.descripcion}}</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <b>ENLACE: </b><span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.enlace_documento}}</span></p> 
                           </b-col>
                           <b-col cols="3" class="text-right">
                             <b-button
@@ -725,7 +726,7 @@
                           :sort-desc:sync="sortDesc"
                           :sort-direction="sortDirection"
                           @filtered="onFiltered"
-                          empty-text="No hay legajos para mostrar"
+                          empty-text="No hay conceptos para mostrar"
                           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
                         >
                         <template v-slot:custom-foot>
