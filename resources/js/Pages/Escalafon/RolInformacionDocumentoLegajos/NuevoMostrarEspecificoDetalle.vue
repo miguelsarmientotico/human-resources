@@ -439,7 +439,7 @@
               </b-tab>
               <b-tab 
                 title="Ingresos"
-                :disabled="tabHistoriales" >
+                :disabled="tabHistoriales">
                 <div class="card">
                   <div class="pr-1 mt-3 mr-3">
                     <inertia-link
@@ -577,9 +577,10 @@
                     <b-alert variant="secondary" show>
                       <b-alert variant="light" show>
                         <b-row>
-                          <!-- <b-col cols="9" class="text-left">
-                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b>{{documento_patrimonio_conceptos.descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_conceptos.enlace_documento}}</p>
-                          </b-col> -->
+                          <b-col cols="9" class="text-left">
+                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b> <span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.descripcion}}</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <b>ENLACE: </b><span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.enlace_documento}}</span></p> 
+                          </b-col>
                           <b-col cols="3" class="text-right">
                             <b-button
                               pill
@@ -666,6 +667,7 @@
                                             v-model="patrimonioForm.tipo_movimiento_id"
                                             size="sm"
                                             :disabled="accion == 'Mostrar'"
+                                            :options="tipo_movimiento"
                                             trim
                                             >
                                             <template v-slot:first>
@@ -678,17 +680,19 @@
                                   <hr>
                                   <b-row class="text-center">
                                     <b-col>
-                                      <b-button variant="danger" squared>Limpiar</b-button>
-                                      <b-button variant="success" squared  
+                                      <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+                                      <b-button v-if="accion == 'Crear'" @click="registrarPlanilla()" variant="success" squared  
                                       >
                                         Registrar
                                       </b-button>
                                       <b-button
+                                        v-if="accion == 'Mostrar'"
+                                        @click="accion = 'Editar'"
                                         variant="warning"
                                         squared
                                         >Editar</b-button
                                       >
-                                      <b-button  variant="success" squared
+                                      <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared
                                       >Actualizar</b-button>
                                     </b-col>
                                   </b-row>
@@ -699,6 +703,7 @@
                         </b-row>
                         <b-table 
                           class="pt-0"
+                          style="margin-top: -2rem; !important"
                           ref="tbl_concepto_ley"
                           head-variant="dark"
                           table-variant="light"
@@ -721,7 +726,7 @@
                           :sort-desc:sync="sortDesc"
                           :sort-direction="sortDirection"
                           @filtered="onFiltered"
-                          empty-text="No hay legajos para mostrar"
+                          empty-text="No hay conceptos para mostrar"
                           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
                         >
                         <template v-slot:custom-foot>
@@ -789,7 +794,8 @@ export default {
     "patrimonio_concepto_informacion_rol",
     "patrimonio_concepto",
     "lista_patrimonio_concepto",
-    "documento_patrimonio_conceptos"
+    "documento_patrimonio_conceptos",
+    "tipo_movimiento"
   ],
   components: {
     AdminLayout
@@ -1035,6 +1041,7 @@ export default {
     };
   },
   beforeUpdate() {
+    this.accion = "Crear";
     if(this.lista_patrimonio_concepto.length>0){
       for(let i of this.lista_patrimonio_concepto){
         if(i.razon == -1){
@@ -1139,6 +1146,41 @@ export default {
     //debugger;
   },
   methods: {
+    limpiar(){},
+    validar(){},
+    registrarPlanilla(){
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+      let formData = new FormData();
+      const json = JSON.stringify(this.patrimonioForm);
+      formData.append("patrimonioForm", json);
+      axios
+        .post("escalafon/rol_informacion_documento_legajo_patrimonio_concepto_create", formData, config)
+        .then((response) => {
+          this.show_mensaje(response.data.mensaje, response.data.status);
+        })
+        .catch((error) => {
+          console.log("Error:" + error);
+        });
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
+    },
     refreshTable() {
       this.$refs.tbl_concepto_ley.refresh();
     },
