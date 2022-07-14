@@ -56,7 +56,7 @@
           class="float-right btn btn-success"
           :href="route('escalafon.rolinformaciondocumentolegajopersonacreate',persona)"
         >
-          Nuevo 23
+          Nuevo
         </inertia-link>
       </div>
       <div class="card-body">
