@@ -39,6 +39,6 @@ class ResetAsistenciasTable extends Migration
      */
     public function down()
     {
-        //
+        Schema::dropIfExists('asistencias');
     }
 }
