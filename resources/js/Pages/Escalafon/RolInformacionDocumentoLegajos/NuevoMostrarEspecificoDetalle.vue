@@ -815,6 +815,7 @@ export default {
           // descripcion: null,
           // monto: null,
           // razon: null,
+          rol_informacion_documento_legajo_id:null,
           documento_patrimonio_concepto: null,        
       },
       fields: [
@@ -1168,14 +1169,19 @@ export default {
           "content-type": "multipart/form-data",
         },
       };
-
       let formData = new FormData();
+      //this.patrimonio_concepto_informacion_rol
+      this.patrimonioForm.rol_informacion_documento_legajo_id = this.patrimonio_concepto_informacion_rol.rol_informacion_documento_legajo_id;
+      // console.log("viste robert",this.patrimonioForm);
       const json = JSON.stringify(this.patrimonioForm);
+      
       formData.append("patrimonioForm", json);
       axios
         .post("escalafon/rol_informacion_documento_legajo_patrimonio_concepto_create", formData, config)
         .then((response) => {
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.lista_patrimonio_concepto = response.data.lista_patrimonio_concepto;
+          this.refreshTable();
         })
         .catch((error) => {
           console.log("Error:" + error);

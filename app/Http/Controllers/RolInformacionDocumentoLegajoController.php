@@ -29,6 +29,8 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\ErrorHandler\Debug;
 
+use function Psy\debug;
+
 class RolInformacionDocumentoLegajoController extends Controller
 {
     //
@@ -171,13 +173,34 @@ class RolInformacionDocumentoLegajoController extends Controller
         'rol_usuarios'
       ));
   }
+  // Creando Patrimonio Conceptos ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
   public function rolinformaciondocumentolegajoPatrimonioConceptocreate(Request $request){
     $this->validate($request, [
         'patrimonioForm' => 'required',
     ]);
     $newData = $request->all();
     $form = json_decode($newData['patrimonioForm']);
-    dd($form);
+    // \Log::info("recibido en el back ".$form->documento_patrimonio_concepto);
+    // \Log::info("recibido en el back 2".$form->rol_informacion_documento_legajo_id);
+    $list_patrimonio_concepto = PatrimonioConcepto::select('*')
+    ->where("documento_patrimonio_concepto_id",$form->documento_patrimonio_concepto)
+    ->get();
+    foreach( $list_patrimonio_concepto as $i => $df ) {
+        $patrimonio_concepto_informes_roles = new PatrimonioConceptosInformacionRoles;
+        $patrimonio_concepto_informes_roles->rol_informacion_documento_legajo_id = $form->rol_informacion_documento_legajo_id;
+        $patrimonio_concepto_informes_roles->patrimonio_concepto_id = $df->id;
+        $patrimonio_concepto_informes_roles->save();
+        // \Log::info("Creado".$patrimonio_concepto_informes_roles);
+    }
+
+    $lista_patrimonio_concepto = PatrimonioConceptoInformacionRol::select('patrimonio_conceptos.id','patrimonio_conceptos.descripcion','patrimonio_conceptos.monto','patrimonio_conceptos.descripcion','tipo_movimientos.razon')
+    ->join('patrimonio_conceptos', 'patrimonio_conceptos_informacion_roles.patrimonio_concepto_id', '=', 'patrimonio_conceptos.id')
+    ->join('tipo_movimientos', 'patrimonio_conceptos.tipo_movimiento_id', '=', 'tipo_movimientos.id')
+    ->where('rol_informacion_documento_legajo_id','=',$form->rol_informacion_documento_legajo_id)->get();
+
+    $msg = "Patrimonio Concepto registrado exitosamente!";
+    return response()->json(['mensaje' => $msg,'status' => true,'lista_patrimonio_concepto' => $lista_patrimonio_concepto]);
+    // dd($form);
   }
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
 
@@ -289,8 +312,31 @@ class RolInformacionDocumentoLegajoController extends Controller
     // \Log::info("patrimonio_concepto_informacion_rol".$patrimonio_concepto_informacion_rol);
     $patrimonio_concepto = PatrimonioConcepto::where('id', $patrimonio_concepto_informacion_rol->patrimonio_concepto_id)->get();
     // \Log::info("patrimonio_concepto".$patrimonio_concepto);
-    $lista_patrimonio_concepto = PatrimonioConcepto::where('documento_patrimonio_concepto_id', $patrimonio_concepto[0]->documento_patrimonio_concepto_id)->get();
+
+    // $lista_patrimonio_concepto = PatrimonioConcepto::where('documento_patrimonio_concepto_id', $patrimonio_concepto[0]->documento_patrimonio_concepto_id)->get();
+
     // \Log::info("lista_patrimonio_concepto".$lista_patrimonio_concepto);
+    // \Log::info("patrimonio antiguo ".$lista_patrimonio_concepto);
+
+
+    //:::::::::::::::::::::::::::: IDENTIFICADO :::::::::::::::::::::::::::::::::::::::::::
+
+    // select patrimonio_conceptos.descripcion ,patrimonio_conceptos.monto,patrimonio_conceptos.descripcion ,tipo_movimientos.descripcion from patrimonio_conceptos_informacion_roles 
+    // inner join patrimonio_conceptos on patrimonio_conceptos_informacion_roles.patrimonio_concepto_id = patrimonio_conceptos.id
+    // inner join tipo_movimientos on patrimonio_conceptos.tipo_movimiento_id = tipo_movimientos.id 
+    // where rol_informacion_documento_legajo_id = 5270
+
+    $lista_patrimonio_concepto = PatrimonioConceptoInformacionRol::select('patrimonio_conceptos.id','patrimonio_conceptos.descripcion','patrimonio_conceptos.monto','patrimonio_conceptos.descripcion','tipo_movimientos.razon')
+      ->join('patrimonio_conceptos', 'patrimonio_conceptos_informacion_roles.patrimonio_concepto_id', '=', 'patrimonio_conceptos.id')
+      ->join('tipo_movimientos', 'patrimonio_conceptos.tipo_movimiento_id', '=', 'tipo_movimientos.id')
+      ->where('rol_informacion_documento_legajo_id','=',$rol_informacion_documento_legajo->id)->get();
+
+      // \Log::info("patrimonio nuevo ".$lista_patrimonio_concepto_n);
+
+
+    //:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
     $documento_patrimonio_conceptos = DocumentoPatrimonioConcepto::where('id', $patrimonio_concepto[0]->documento_patrimonio_concepto_id)->first();
     // \Log::info("documento_patrimonio_conceptos".$documento_patrimonio_conceptos);
     $tipo_movimiento = TipoMovimiento::select('id as value', 'descripcion as text')->get();
