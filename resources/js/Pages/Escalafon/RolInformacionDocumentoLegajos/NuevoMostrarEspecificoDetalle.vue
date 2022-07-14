@@ -1050,20 +1050,14 @@ export default {
   },
   beforeUpdate() {
     this.accion = "Crear";
-    if(this.lista_patrimonio_concepto.length>0){
-      for(let i of this.lista_patrimonio_concepto){
-        if(i.razon == -1){
-          this.monto_pago_total -= Number(i.monto);
-        }
-        if(i.razon == 1){
-          this.monto_pago_total += Number(i.monto);
-        }
-      }
-    }
-    // if(this.documento_patrimonio_concepto_planillas>0){
-    //   for(let i =0; 0 < this.documento_patrimonio_concepto_planillas.length; i++){
-    //     if(this.documento_patrimonio_concepto_planillas[i].id == this.documento_patrimonio_concepto_select.id)
-    //       this.documento_patrimonio_concepto_planillas.splice(i-1,i);
+    // if(this.lista_patrimonio_concepto.length>0){
+    //   for(let i of this.lista_patrimonio_concepto){
+    //     if(i.razon == -1){
+    //       this.monto_pago_total -= Number(i.monto);
+    //     }
+    //     if(i.razon == 1){
+    //       this.monto_pago_total += Number(i.monto);
+    //     }
     //   }
     // }
   },
@@ -1087,6 +1081,9 @@ export default {
     //console.log("tipo_categorias", this.tipo_categorias);
     //console.log("person", this.persona);
     //console.log("accion rol",this.rol_informacion_documento_legajo);
+    if(this.lista_patrimonio_concepto.length>0){
+      this.calcularMonto(this.lista_patrimonio_concepto); 
+    }
 
     if(this.$page.props.successMessage){
       this.tabIndex++;
@@ -1161,6 +1158,17 @@ export default {
     //debugger;
   },
   methods: {
+    calcularMonto(lista_patrimonio_concepto){
+      this.monto_pago_total = 0;
+      for(let i of lista_patrimonio_concepto){
+        if(i.razon == -1){
+          this.monto_pago_total -= Number(i.monto);
+        }
+        if(i.razon == 1){
+          this.monto_pago_total += Number(i.monto);
+        }
+      }
+    },
     limpiar(){},
     validar(){},
     registrarPlanilla(){
@@ -1181,6 +1189,7 @@ export default {
         .then((response) => {
           this.show_mensaje(response.data.mensaje, response.data.status);
           this.lista_patrimonio_concepto = response.data.lista_patrimonio_concepto;
+          this.calcularMonto(this.lista_patrimonio_concepto); 
           this.refreshTable();
         })
         .catch((error) => {
