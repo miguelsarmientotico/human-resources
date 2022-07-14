@@ -55,8 +55,9 @@ class HistorialUsuarioController extends Controller
       $historial_usuario->user_id = $user_id;
       $historial_usuario->nombre_tabla = $request->nombre_tabla;
       $historial_usuario->statement = $request->statement;
-      $historial_usuario->tabla_id = $request->tabla_id;
-      $descripcion = "El usuario ".$historial_usuario->user_id." ".$historial_usuario->statement."el elemento con el id=".$historial_usuario->tabla_id."en la tabla ".$historial_usuario->nombre_tabla;
+      $historial_usuario->tabla_id = $request->element->id;
+      $descripcion = "user_id=".$historial_usuario->user_id." ".$historial_usuario->statement." -> id=".$historial_usuario->tabla_id." ".$historial_usuario->nombre_tabla." => ".json_encode($request->element);
+      //$descripcion = "";
       $historial_usuario->descripcion = $descripcion;
 //user_id=63 insert -> id=5251 rol_informacion_documento_legajos
 
