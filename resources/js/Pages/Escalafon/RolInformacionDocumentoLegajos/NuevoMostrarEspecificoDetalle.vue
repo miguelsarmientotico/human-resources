@@ -571,6 +571,7 @@
               </b-tab>
               <b-tab
                 title="Planilla"
+                :disabled="tabHistoriales"
               >
                 <b-card-text>
                   <b-container fluid>
@@ -600,18 +601,18 @@
                               <b-card 
                                 border-variant="dark"
                                 header-border-variant="dark"
-                                header= "Datos a Añadir"
+                                header= "Concepto Patrimonio a Añadir"
                                 header-text-variant="white"
                                 header-tag="header"
-                                header-bg-variant="dark"
-                                body-bg-variant="secondary"
+                                header-bg-variant="darkred"
+                                body-bg-variant="light"
                                 body-border-variant="dark"
-                                body-text-variant="white"
+                                body-text-variant="dark"
                                 align="left">
                                 <b-card-text>
                                   <!-- Lorem ipsum dolor sit amet, consectetur adipiscing elit. -->
-                                  <b-row>
-                                    <b-col>
+                                  <b-row class="pb-0">
+                                    <!-- <b-col>
                                       <b-form-group label="Concepto:"
                                         label-size="sm"
                                         >
@@ -658,27 +659,32 @@
                                             trim
                                             ></b-form-input>
                                         </b-form-group>
-                                    </b-col>
+                                    </b-col> -->
                                     <b-col>
-                                      <b-form-group label-size="sm"  label="Tipo de Movimiento:" 
-                                        invalid-feedback="Seleccione Tipo Movimiento"
+                                      <b-form-group label-size="sm"  label="Documento Patrimonio Concepto:" 
+                                        invalid-feedback="Seleccione Documento Patrimonio Concepto"
                                         >
-                                          <b-form-select
-                                            v-model="patrimonioForm.tipo_movimiento_id"
-                                            size="sm"
-                                            :disabled="accion == 'Mostrar'"
-                                            :options="tipo_movimiento"
-                                            trim
-                                            >
-                                            <template v-slot:first>
-                                              <option :value="null" disabled>Seleccione Tipo Movimiento</option>
-                                            </template>
-                                          </b-form-select>
+                                            <v-select
+                                              background-color= "#FFFFFF"
+                                              v-model="patrimonioForm.documento_patrimonio_concepto"
+                                              :options="documento_patrimonio_concepto_planillas"
+                                              label="descripcion"
+                                              value="id"
+                                              :reduce="(categoria) => categoria.id"
+                                              placeholder="Búsqueda documento patrimonio concepto"
+                                              class="mt-0 input"
+                                              size="lg"
+                                              style="border-radius:8px;"
+                                              trim
+                                            />
+                                            <div v-if="errors.rol.value" class="text-danger">
+                                              {{ errors.rol.message }}
+                                            </div>
                                       </b-form-group>
                                     </b-col>
                                   </b-row>
-                                  <hr>
-                                  <b-row class="text-center">
+                                  <!-- <hr> -->
+                                  <b-row class="text-center pt-0">
                                     <b-col>
                                       <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
                                       <b-button v-if="accion == 'Crear'" @click="registrarPlanilla()" variant="success" squared  
@@ -795,7 +801,8 @@ export default {
     "patrimonio_concepto",
     "lista_patrimonio_concepto",
     "documento_patrimonio_conceptos",
-    "tipo_movimiento"
+    "tipo_movimiento",
+    "documento_patrimonio_concepto_planillas"
   ],
   components: {
     AdminLayout
@@ -805,10 +812,10 @@ export default {
       accion: "",
       patrimonioForm:{
           id: null,
-          descripcion: null,
-          monto: null,
-          razon: null,
-          tipo_movimiento_id: null,        
+          // descripcion: null,
+          // monto: null,
+          // razon: null,
+          documento_patrimonio_concepto: null,        
       },
       fields: [
         {
@@ -1052,9 +1059,16 @@ export default {
         }
       }
     }
+    // if(this.documento_patrimonio_concepto_planillas>0){
+    //   for(let i =0; 0 < this.documento_patrimonio_concepto_planillas.length; i++){
+    //     if(this.documento_patrimonio_concepto_planillas[i].id == this.documento_patrimonio_concepto_select.id)
+    //       this.documento_patrimonio_concepto_planillas.splice(i-1,i);
+    //   }
+    // }
   },
   created() {
-    
+    console.log("documento_patrimonio_concepto_planillas",this.documento_patrimonio_concepto_planillas);
+    console.log("documento_patrimonio_concepto_select",this.documento_patrimonio_concepto_select);
     console.log("patrimonio_concepto_informacion_rol",this.patrimonio_concepto_informacion_rol);
     console.log("patrimonio_concepto",this.patrimonio_concepto);
     console.log("patrimonio_concepto",this.patrimonio_concepto);

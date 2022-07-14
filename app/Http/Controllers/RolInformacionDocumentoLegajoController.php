@@ -273,6 +273,10 @@ class RolInformacionDocumentoLegajoController extends Controller
     // ->where("id",$documento_patrimonio_concep  to2->id)
     ->orderBy('descripcion', 'ASC')
     ->get();
+
+    $documento_patrimonio_concepto_planillas = DocumentoPatrimonioConcepto::where('id' , '!=' , $documento_patrimonio_concepto_select->id)
+    ->orderBy('descripcion', 'ASC')
+    ->get();
   
     // \Log::info($documento_patrimonio_concepto_informes);
 
@@ -315,7 +319,7 @@ class RolInformacionDocumentoLegajoController extends Controller
           'patrimonio_concepto',
           'lista_patrimonio_concepto',
           'documento_patrimonio_conceptos',
-          'tipo_movimiento'
+          'tipo_movimiento',
         ));
     }
     $historiales = Historial::withTrashed()->select('*')->where('informacion_rol_id',$informacion_role->id)
@@ -358,7 +362,8 @@ class RolInformacionDocumentoLegajoController extends Controller
         'patrimonio_concepto',
         'lista_patrimonio_concepto',
         'documento_patrimonio_conceptos',
-        'tipo_movimiento'
+        'tipo_movimiento',
+        'documento_patrimonio_concepto_planillas'
       ));
   }
 
