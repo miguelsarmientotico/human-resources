@@ -79,6 +79,7 @@ use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
 
 use App\Http\Controllers\TempInfoDireccioneController;
+use App\Http\Controllers\PreviaVacacionesController;
 
 /*
  * Tab de Validaciones Controllers
@@ -335,7 +336,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
     Route::resource('ubigeos', UbigeoController::class);
 
-    Route::post('/ubicaciones/{ubicacione}/restaurar', [UbicaionController::class, 'restore'])->name('ubicaciones.restore');
+    Route::post('/ubicaciones/{ubicacione}/restaurar', [UbicacionController::class, 'restore'])->name('ubicaciones.restore');
     Route::resource('ubicaciones', UbicacionController::class);
 
     Route::post('/tipo_reconocimientos/{tipo_reconocimiento}/restaurar', [TipoReconocimientoController::class, 'restore'])->name('tipo_reconocimientos.restore');
@@ -469,7 +470,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::resource('temp_info_estudios', TempInfoEstudioController::class);
 
     Route::post('/temp_info_familiares/{temp_info_familiares}/restaurar', [TempInfoFamiliareController::class, 'restore'])->name('temp_info_familiares.restore');
-    Route::resource('temp_info_familiares', empInfoFamiliareController::class);
+    Route::resource('temp_info_familiares', TempInfoFamiliareController::class);
 
     Route::post('/temp_info_numeros/{temp_info_numeros}/restaurar', [TempInfoNumeroController::class, 'restore'])->name('temp_info_numeros.restore');
     Route::resource('temp_info_numeros', TempInfoNumeroController::class);
@@ -593,5 +594,25 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
     Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
+  });
+});
+Route::group(['middleware' => ['role:Escalafon']], function () {
+  Route::name('control.')->prefix('control')->group(function () {
+    //Mis Previas
+    Route::get('/previa_vacaciones/iniciar', function () {
+      return Inertia::render('Control/MisPrevias/Listar');
+    })->name('previa_vacaciones.iniciar');
+    Route::resource('previa_vacaciones', PreviaVacacionesController::class);
+    //Registro de Previas
+    Route::get('/registro_previas/iniciar', function () {
+      return Inertia::render('Control/RegistroPrevias/Listar');
+    })->name('registro_previas.iniciar');
+    Route::get('/registro_previas', [PreviaVacacionesController::class, 'listarPrevias'])->name('registro_previas.listar');
+    Route::get('/registro_previas/crear', [PreviaVacacionesController::class, 'crearRegistro'])->name('registro_previas.crear'); 
+    Route::post('/registro_previas', [PreviaVacacionesController::class, 'guardarRegistro'])->name('registro_previas.guardar');
+    Route::get('/registro_previas/{previa}', [PreviaVacacionesController::class, 'mostrarRegistro'])->name('registro_previas.mostrar');    
+    Route::put('/registro_previas/{previa}', [PreviaVacacionesController::class, 'actualizarRegistro'])->name('registro_previas.actualizar');
+    // Route::delete('/registro_previas/registro/{previa_id}', [PreviaVacacionesController::class, 'destroy'])->name('registro_previas.eliminar');
+    // Route::post('/registro_previas/registro/{previa_id}/restaurar', [PreviaVacacionesController::class, 'restore'])->name('registro_previas.restaurar');
   });
 });

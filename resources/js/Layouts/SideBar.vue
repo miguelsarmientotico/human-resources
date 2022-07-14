@@ -364,8 +364,12 @@ export default {
               path: route("trabajador.datos-personales.index"),
             },
             {
-              name: "Previas",
-              path: route("trabajador.datos-personales.index"),
+              name: "Mis Previas",
+              path: route("control.previa_vacaciones.iniciar"),
+            },
+            {
+              name: "Registro Previas",
+              path: route("control.registro_previas.iniciar"),
             },
           ],
           icon: "uil-user",

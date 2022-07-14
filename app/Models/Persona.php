@@ -26,4 +26,12 @@ class Persona extends Model
         'grupo_sanguineo',
         'fecha_nacimiento',
     ];
+
+    public function user(){
+        return $this->hasOne(User::class, 'email', 'correo_institucional');
+    }
+
+    public function documento_identidades(){
+        return $this->hasMany(DocumentoIdentidad::class, 'persona_id');
+    }
 }
