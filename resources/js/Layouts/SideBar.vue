@@ -361,10 +361,14 @@ export default {
           children: [
             {
               name: "Asistencias",
-              path: route("trabajador.datos-personales.index"),
+              path: route("control.asistencias.index"),
             },
             {
               name: "Previas",
+              path: route("trabajador.datos-personales.index"),
+            },
+            {
+              name: "Mis Previas",
               path: route("trabajador.datos-personales.index"),
             },
           ],

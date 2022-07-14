@@ -77,7 +77,7 @@ use App\Http\Controllers\TempPersonaController;
 use App\Http\Controllers\TempDocumentoIdentidadeController;
 use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
-
+use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\TempInfoDireccioneController;
 
 /*
@@ -335,7 +335,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
     Route::resource('ubigeos', UbigeoController::class);
 
-    Route::post('/ubicaciones/{ubicacione}/restaurar', [UbicaionController::class, 'restore'])->name('ubicaciones.restore');
+    Route::post('/ubicaciones/{ubicacione}/restaurar', [UbicacionController::class, 'restore'])->name('ubicaciones.restore');
     Route::resource('ubicaciones', UbicacionController::class);
 
     Route::post('/tipo_reconocimientos/{tipo_reconocimiento}/restaurar', [TipoReconocimientoController::class, 'restore'])->name('tipo_reconocimientos.restore');
@@ -469,7 +469,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::resource('temp_info_estudios', TempInfoEstudioController::class);
 
     Route::post('/temp_info_familiares/{temp_info_familiares}/restaurar', [TempInfoFamiliareController::class, 'restore'])->name('temp_info_familiares.restore');
-    Route::resource('temp_info_familiares', empInfoFamiliareController::class);
+    Route::resource('temp_info_familiares', TempInfoFamiliareController::class);
 
     Route::post('/temp_info_numeros/{temp_info_numeros}/restaurar', [TempInfoNumeroController::class, 'restore'])->name('temp_info_numeros.restore');
     Route::resource('temp_info_numeros', TempInfoNumeroController::class);
@@ -593,5 +593,13 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
     Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
+  });
+  Route::group(['middleware' => ['role:Escalafon']], function () {
+    Route::name('control.')->prefix('control')->group(function () {
+      Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('control.asistencias.restore');
+      Route::resource('asistencias', AsistenciaController::class);
+
+      Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
+    });
   });
 });
