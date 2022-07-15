@@ -77,7 +77,7 @@ use App\Http\Controllers\TempPersonaController;
 use App\Http\Controllers\TempDocumentoIdentidadeController;
 use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
-
+use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\TempInfoDireccioneController;
 use App\Http\Controllers\PreviaVacacionesController;
 
@@ -298,6 +298,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::get('/ingresoinformacionrol/{informacion_role}', [IngresoController::class, 'ingresoinformacionrol'])->name('ingresoinformacionrol');
     Route::get('/ingresoinformacionrolcreate/{informacion_role}', [IngresoController::class, 'ingresoinformacionrolcreate'])->name('ingresoinformacionrolcreate');
+    
     Route::get('/ingresoinformacionrolshow/{ingreso}', [IngresoController::class, 'ingresoinformacionrolshow'])->name('ingresoinformacionrolshow');
     Route::put('/ingresoinformacionrolupdate/{ingreso}', [IngresoController::class, 'ingresoinformacionrolupdate'])->name('ingresoinformacionrolupdate');
 
@@ -324,6 +325,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/rol_informacion_documento_legajo_persona/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersona'])->name('rolinformaciondocumentolegajopersona');
     Route::get('/rol_informacion_documento_legajo_persona_create/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonacreate'])->name('rolinformaciondocumentolegajopersonacreate');
     Route::get('/rol_informacion_documento_legajo_persona_show/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonashow'])->name('rolinformaciondocumentolegajopersonashow');
+    // Route::get('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
+    Route::post('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
 
     Route::post('/rol_informacion_documento_legajo_persona_rolstore', [RolInformacionDocumentoLegajoController::class, 'rolstore'])->name('rolstore');
     Route::post('/rol_informacion_documento_legajo_persona_informacionrol', [RolInformacionDocumentoLegajoController::class, 'rolinformacionstore'])->name('rolinformacionstore');
@@ -594,6 +597,14 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
     Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
+  });
+  Route::group(['middleware' => ['role:Escalafon']], function () {
+    Route::name('control.')->prefix('control')->group(function () {
+      Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('control.asistencias.restore');
+      Route::resource('asistencias', AsistenciaController::class);
+
+      Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
+    });
   });
 });
 Route::group(['middleware' => ['role:Escalafon']], function () {

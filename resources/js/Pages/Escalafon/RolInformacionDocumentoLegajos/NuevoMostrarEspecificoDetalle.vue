@@ -439,7 +439,7 @@
               </b-tab>
               <b-tab 
                 title="Ingresos"
-                :disabled="tabHistoriales" >
+                :disabled="tabHistoriales">
                 <div class="card">
                   <div class="pr-1 mt-3 mr-3">
                     <inertia-link
@@ -571,13 +571,145 @@
               </b-tab>
               <b-tab
                 title="Planilla"
+                :disabled="tabHistoriales"
               >
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <b-alert variant="light" show>
-                        <p style="margin-top:0; margin-bottom: -1.5em;" class="text-center"><b>CONCEPTO: </b>{{documento_patrimonio_concepto[0].descripcion}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>ENLACE: </b>{{documento_patrimonio_concepto[0].enlace_documento}}</p>
+                        <b-row>
+                          <b-col cols="9" class="text-left">
+                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b> <span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.descripcion}}</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <b>ENLACE: </b><span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.enlace_documento}}</span></p> 
+                          </b-col>
+                          <b-col cols="3" class="text-right">
+                            <b-button
+                              pill
+                              size="sm"
+                              v-b-toggle="'collapse-2'"
+                              variant="success"
+                              class="text-center"
+                              >
+                              <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
+                              <b>Añadir a Lista</b>
+                            </b-button>
+                          </b-col>
+                        </b-row>
+                        <b-row>
+                          <b-col class="pb-0">
+                            <b-collapse id="collapse-2">
+                              <b-card 
+                                border-variant="dark"
+                                header-border-variant="dark"
+                                header= "Concepto Patrimonio a Añadir"
+                                header-text-variant="white"
+                                header-tag="header"
+                                header-bg-variant="darkred"
+                                body-bg-variant="light"
+                                body-border-variant="dark"
+                                body-text-variant="dark"
+                                align="left">
+                                <b-card-text>
+                                  <!-- Lorem ipsum dolor sit amet, consectetur adipiscing elit. -->
+                                  <b-row class="pb-0">
+                                    <!-- <b-col>
+                                      <b-form-group label="Concepto:"
+                                        label-size="sm"
+                                        >
+                                            <b-form-input
+                                            size="sm"
+                                            :disabled="accion == 'Mostrar'"
+                                            v-model="patrimonioForm.descripcion"
+                                            placeholder="Ingrese concepto"
+                                            type="text"
+                                            required
+                                            autocomplete="off"
+                                            trim
+                                            ></b-form-input>
+                                        </b-form-group>
+                                    </b-col>
+                                    <b-col>
+                                      <b-form-group label="Monto:"
+                                        label-size="sm"
+                                        >
+                                            <b-form-input
+                                            size="sm"
+                                            :disabled="accion == 'Mostrar'"
+                                            v-model="patrimonioForm.monto"
+                                            placeholder="Ingrese monto"
+                                            type="text"
+                                            required
+                                            autocomplete="off"
+                                            trim
+                                            ></b-form-input>
+                                        </b-form-group>
+                                    </b-col>
+                                    <b-col>
+                                      <b-form-group label="Razon:"
+                                        label-size="sm"
+                                        >
+                                            <b-form-input
+                                            size="sm"
+                                            :disabled="accion == 'Mostrar'"
+                                            v-model="patrimonioForm.razon"
+                                            placeholder="Ingrese razón"
+                                            type="text"
+                                            required
+                                            autocomplete="off"
+                                            trim
+                                            ></b-form-input>
+                                        </b-form-group>
+                                    </b-col> -->
+                                    <b-col>
+                                      <b-form-group label-size="sm"  label="Documento Patrimonio Concepto:" 
+                                        invalid-feedback="Seleccione Documento Patrimonio Concepto"
+                                        >
+                                            <v-select
+                                              background-color= "#FFFFFF"
+                                              v-model="patrimonioForm.documento_patrimonio_concepto"
+                                              :options="documento_patrimonio_concepto_planillas"
+                                              label="descripcion"
+                                              value="id"
+                                              :reduce="(categoria) => categoria.id"
+                                              placeholder="Búsqueda documento patrimonio concepto"
+                                              class="mt-0 input"
+                                              size="lg"
+                                              style="border-radius:8px;"
+                                              trim
+                                            />
+                                            <div v-if="errors.rol.value" class="text-danger">
+                                              {{ errors.rol.message }}
+                                            </div>
+                                      </b-form-group>
+                                    </b-col>
+                                  </b-row>
+                                  <!-- <hr> -->
+                                  <b-row class="text-center pt-0">
+                                    <b-col>
+                                      <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+                                      <b-button v-if="accion == 'Crear'" @click="registrarPlanilla()" variant="success" squared  
+                                      >
+                                        Registrar
+                                      </b-button>
+                                      <b-button
+                                        v-if="accion == 'Mostrar'"
+                                        @click="accion = 'Editar'"
+                                        variant="warning"
+                                        squared
+                                        >Editar</b-button
+                                      >
+                                      <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared
+                                      >Actualizar</b-button>
+                                    </b-col>
+                                  </b-row>
+                                </b-card-text>
+                              </b-card>
+                            </b-collapse>
+                          </b-col>
+                        </b-row>
                         <b-table 
+                          class="pt-0"
+                          style="margin-top: -2rem; !important"
                           ref="tbl_concepto_ley"
                           head-variant="dark"
                           table-variant="light"
@@ -591,7 +723,7 @@
                           striped 
                           responsive
                           stacked="md"
-                          :items="myProvider"
+                          :items="this.lista_patrimonio_concepto"
                           :fields="fields"
                           :current-page="currentPage"
                           :per-page="perPage"
@@ -600,19 +732,29 @@
                           :sort-desc:sync="sortDesc"
                           :sort-direction="sortDirection"
                           @filtered="onFiltered"
-                          empty-text="No hay legajos para mostrar"
+                          empty-text="No hay conceptos para mostrar"
                           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
                         >
-                        
                         <template v-slot:custom-foot>
                           <tr>
+                              <td></td>
                               <td class="bg-dark text-white">
                                   <b>TOTAL:</b> 
                               </td>
-                              <td class="bg-light text-dark">
-                                {{monto_pago_total}}
+                              <td class="bg-light text-dark"> S/. 
+                                {{monto_pago_total.toFixed(2)}}
                               </td>
                           </tr>
+                        </template>
+                        <template v-slot:cell(acciones)="row">
+                          <b-button
+                            v-if="!row.item.deleted_at"
+                            variant="danger"
+                            size="sm"
+                            title="Eliminar"
+                          >
+                            <b-icon icon="trash"></b-icon>
+                          </b-button>
                         </template>
                         </b-table>
                       </b-alert>
@@ -655,14 +797,27 @@ export default {
     'documento_patrimonio_concepto',
     'patrimonio_concepto',
     'documento_patrimonio_concepto_select',
-    "filter_rol_patrimonio",
-    "patrimonio_concepto_id"
+    "patrimonio_concepto_informacion_rol",
+    "patrimonio_concepto",
+    "lista_patrimonio_concepto",
+    "documento_patrimonio_conceptos",
+    "tipo_movimiento",
+    "documento_patrimonio_concepto_planillas"
   ],
   components: {
     AdminLayout
   },
   data() {
     return {
+      accion: "",
+      patrimonioForm:{
+          id: null,
+          // descripcion: null,
+          // monto: null,
+          // razon: null,
+          rol_informacion_documento_legajo_id:null,
+          documento_patrimonio_concepto: null,        
+      },
       fields: [
         {
           key: 'id',
@@ -699,7 +854,8 @@ export default {
           label: 'TIPO MOVIMIENTO',
           sortable: true,
           class: "text-center",
-        }
+        },
+        { key: "acciones", label: "ACCIONES", class: "text-center" },
       ],
       roleUpdatelist:[],
       index: 1,
@@ -892,11 +1048,27 @@ export default {
       monto_pago_total: 0,
     };
   },
+  beforeUpdate() {
+    this.accion = "Crear";
+    // if(this.lista_patrimonio_concepto.length>0){
+    //   for(let i of this.lista_patrimonio_concepto){
+    //     if(i.razon == -1){
+    //       this.monto_pago_total -= Number(i.monto);
+    //     }
+    //     if(i.razon == 1){
+    //       this.monto_pago_total += Number(i.monto);
+    //     }
+    //   }
+    // }
+  },
   created() {
-    
-    console.log("filter_rol_patrimonio",this.filter_rol_patrimonio);
+    console.log("documento_patrimonio_concepto_planillas",this.documento_patrimonio_concepto_planillas);
+    console.log("documento_patrimonio_concepto_select",this.documento_patrimonio_concepto_select);
+    console.log("patrimonio_concepto_informacion_rol",this.patrimonio_concepto_informacion_rol);
     console.log("patrimonio_concepto",this.patrimonio_concepto);
-    console.log("patrimonio_concepto_id",this.patrimonio_concepto_id);
+    console.log("patrimonio_concepto",this.patrimonio_concepto);
+    console.log("lista_patrimonio_concepto",this.lista_patrimonio_concepto);
+    console.log("documento_patrimonio_conceptos",this.documento_patrimonio_conceptos);
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
@@ -909,6 +1081,9 @@ export default {
     //console.log("tipo_categorias", this.tipo_categorias);
     //console.log("person", this.persona);
     //console.log("accion rol",this.rol_informacion_documento_legajo);
+    if(this.lista_patrimonio_concepto.length>0){
+      this.calcularMonto(this.lista_patrimonio_concepto); 
+    }
 
     if(this.$page.props.successMessage){
       this.tabIndex++;
@@ -983,6 +1158,58 @@ export default {
     //debugger;
   },
   methods: {
+    calcularMonto(lista_patrimonio_concepto){
+      this.monto_pago_total = 0;
+      for(let i of lista_patrimonio_concepto){
+        if(i.razon == -1){
+          this.monto_pago_total -= Number(i.monto);
+        }
+        if(i.razon == 1){
+          this.monto_pago_total += Number(i.monto);
+        }
+      }
+    },
+    limpiar(){},
+    validar(){},
+    registrarPlanilla(){
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let formData = new FormData();
+      //this.patrimonio_concepto_informacion_rol
+      this.patrimonioForm.rol_informacion_documento_legajo_id = this.patrimonio_concepto_informacion_rol.rol_informacion_documento_legajo_id;
+      // console.log("viste robert",this.patrimonioForm);
+      const json = JSON.stringify(this.patrimonioForm);
+      
+      formData.append("patrimonioForm", json);
+      axios
+        .post("escalafon/rol_informacion_documento_legajo_patrimonio_concepto_create", formData, config)
+        .then((response) => {
+          this.show_mensaje(response.data.mensaje, response.data.status);
+          this.lista_patrimonio_concepto = response.data.lista_patrimonio_concepto;
+          this.calcularMonto(this.lista_patrimonio_concepto); 
+          this.refreshTable();
+        })
+        .catch((error) => {
+          console.log("Error:" + error);
+        });
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
+    },
     refreshTable() {
       this.$refs.tbl_concepto_ley.refresh();
     },
@@ -1008,10 +1235,6 @@ export default {
         this.totalRows = response.data.total;
         return tipo_periodos || [];
       });
-      // if(this.patrimonio_concepto.length>0){
-      //   for(let i of this.patrimonio_concepto)
-      //     monto_pago_total += i.monto;
-      // }
     },
 
     ordenarDependencias() {

@@ -73,14 +73,16 @@
           <b-col>
               <!-- 123 -->
               <div v-for="(input, i) in patrimonioForm" :key="i">
-                <b-row style="padding-bottom: .65rem;">
+                <b-row>
                   <b-col class="text-center">
-                    <label for="duration" style="font-size: 15px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-                    variant="dark"><b>Patrimonio Concepto #{{i+1}}</b></label>
+                    <b-alert show variant="info">
+                      <label for="duration" style="font-size: 15px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+                      variant="primary"><b>PATRIMONIO CONCEPTO #{{i+1}}</b></label>
+                    </b-alert>
                   </b-col>
                 </b-row>
                 <b-row style="padding-top: 0rem; padding-left: 1rem; padding-right: 1rem;">
-                  <b-col cols="3">
+                  <b-col cols="6">
                     <b-form-group label="Concepto:"
                     label-size="sm"
                     >
@@ -96,7 +98,7 @@
                         ></b-form-input>
                     </b-form-group>
                   </b-col>
-                  <b-col cols="3">
+                  <b-col cols="6">
                     <b-form-group label="Monto:"
                     label-size="sm"
                     >
@@ -112,7 +114,9 @@
                         ></b-form-input>
                     </b-form-group>
                   </b-col>
-                  <b-col cols="3">
+                </b-row>
+                <b-row style="padding-top: 0rem; padding-left: 1rem; padding-right: 1rem;">
+                  <b-col cols="6">
                     <b-form-group label="Razon:"
                     label-size="sm"
                     >
@@ -128,7 +132,7 @@
                         ></b-form-input>
                     </b-form-group>
                   </b-col>
-                  <b-col cols="3">
+                  <b-col cols="6">
                     <!-- <b-form-group label="Tipo Movimiento:"
                     label-size="sm"
                     >
@@ -160,6 +164,7 @@
                       </b-form-group>
                   </b-col>
                 </b-row>
+              <hr>
               </div>
               <div class="pb-3 text-center">
                 <b-button 
