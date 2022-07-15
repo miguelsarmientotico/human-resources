@@ -298,6 +298,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::get('/ingresoinformacionrol/{informacion_role}', [IngresoController::class, 'ingresoinformacionrol'])->name('ingresoinformacionrol');
     Route::get('/ingresoinformacionrolcreate/{informacion_role}', [IngresoController::class, 'ingresoinformacionrolcreate'])->name('ingresoinformacionrolcreate');
+    
     Route::get('/ingresoinformacionrolshow/{ingreso}', [IngresoController::class, 'ingresoinformacionrolshow'])->name('ingresoinformacionrolshow');
     Route::put('/ingresoinformacionrolupdate/{ingreso}', [IngresoController::class, 'ingresoinformacionrolupdate'])->name('ingresoinformacionrolupdate');
 
@@ -324,6 +325,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/rol_informacion_documento_legajo_persona/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersona'])->name('rolinformaciondocumentolegajopersona');
     Route::get('/rol_informacion_documento_legajo_persona_create/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonacreate'])->name('rolinformaciondocumentolegajopersonacreate');
     Route::get('/rol_informacion_documento_legajo_persona_show/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonashow'])->name('rolinformaciondocumentolegajopersonashow');
+    // Route::get('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
+    Route::post('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
 
     Route::post('/rol_informacion_documento_legajo_persona_rolstore', [RolInformacionDocumentoLegajoController::class, 'rolstore'])->name('rolstore');
     Route::post('/rol_informacion_documento_legajo_persona_informacionrol', [RolInformacionDocumentoLegajoController::class, 'rolinformacionstore'])->name('rolinformacionstore');
