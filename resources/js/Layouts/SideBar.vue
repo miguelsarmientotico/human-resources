@@ -371,6 +371,10 @@ export default {
               name: "Registro Previas",
               path: route("control.registro_previas.iniciar"),
             },
+            {
+              name: "Aceptar Previas",
+              path: route("control.aceptar_previas.iniciar"),
+            },
           ],
           icon: "uil-user",
         },

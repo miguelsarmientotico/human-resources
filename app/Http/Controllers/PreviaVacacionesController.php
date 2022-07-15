@@ -146,12 +146,14 @@ class PreviaVacacionesController extends Controller
         //
     }
 
-    public function contratoActual(){
-        // $user = UsersValidacionesAtencion::with('validacion')->where('user_id', 237)->first();
-        $user = UsersValidacionesAtencion::with('validacion')->where('user_id', Auth::id())->first();
+    public function contratoActual(bool $jefe = false){
+        // $user = UsersValidacionesAtencion::with('validacion')->where('user_id', Auth::id())->first();
         $persona = Auth::user()->persona;
         $contrato = RolInformacionDocumentoLegajo::where('persona_id', $persona->id)
                                 ->where('estado', 'A')
+                                // ->when($jefe, function ($query){
+                                //     return $query->where('isJefe', true);
+                                // })
                                 ->first();
 
         return $contrato;
@@ -263,5 +265,64 @@ class PreviaVacacionesController extends Controller
         }
       
         return redirect()->route('control.registro_previas.iniciar')->with($result);
+    }
+
+    public function listarPreviasDependencia(Request $request)
+    {
+        $contratoJefe = $this->contratoActual(true);
+        
+        $query = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
+                            $query->where('descripcion', 'DNI');
+                            }])
+                ->whereHas('contrato', function($query) use($contratoJefe) {
+                    $query->where('dependencia_id', $contratoJefe->dependencia_id);
+                })
+                ->where('estado', 'Pendiente')
+                ->where(function ($query) use($request) {
+                    $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')       
+                    ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
+                })
+                ->orderBy('id', 'ASC');
+        
+        $sortby = $request->sortby;
+
+        if ($sortby && !empty($sortby)) {                        
+            $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+            $query = $query->orderBy($sortby, $sortdirection);
+        }
+        else {
+        // $query = $query->withTrashed();
+        }      
+
+        return $query->paginate($request->size);
+    }
+
+    public function aceptarPrevia(PreviaVacaciones $previa)
+    {
+        try {
+            $previa->estado = 'Aceptado';
+            $previa->update();
+            $result = ['successMessage' => 'Previa aceptada con Éxito','error'=>false];
+            
+        } catch (\Throwable $e) {
+            Log::warning('PreviaVacacionesController@aceptarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $result = ['errorMessage' => 'No se pudo actualizar la previa','error' => true];
+        }
+        
+        return $result;
+    }
+    public function observarPrevia(PreviaVacaciones $previa)
+    {
+        try {
+            $previa->estado='Observado';
+            $previa->update();
+            $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
+            
+        } catch (\Throwable $e) {
+            Log::warning('PreviaVacacionesController@observarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $result = ['errorMessage' => 'No se pudo observar la previa','error' => true];
+        }
+        
+        return $result;
     }
 }
