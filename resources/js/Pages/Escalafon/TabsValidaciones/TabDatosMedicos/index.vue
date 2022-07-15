@@ -36,7 +36,7 @@
             </b-modal>
           </b-col>
           <b-col cols="auto" class="p-3">
-            <inertia-link :href="route('escalafon.validaciones.index')">
+            <inertia-link :href="route('escalafon.validaciones.specific',1)">
               <b-button variant="success">Salir</b-button>
             </inertia-link>
           </b-col>

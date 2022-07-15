@@ -14,6 +14,8 @@ class AddLeyToRolInformacionDocumentoLegajosTable extends Migration
     public function up()
     {
         Schema::table('rol_informacion_documento_legajos', function (Blueprint $table) {
+            $table->unsignedInteger('meses_trabajados')->nullable()->comment("meses trabajados");
+            $table->timestamp('fecha_inicio_acumulado')->nullable()->comment('fecha');
             $table->unsignedTinyInteger('ley_id')->nullable()->comment("Ley perteneciente");
             $table->foreign('ley_id')->references('id')->on('documento_patrimonio_conceptos')->onUpdate('cascade');
         });

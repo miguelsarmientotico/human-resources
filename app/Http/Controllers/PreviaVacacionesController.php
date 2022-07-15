@@ -1,0 +1,267 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\PreviaVacaciones;
+use App\Models\UsersValidacionesAtencion;
+use App\Models\RolInformacionDocumentoLegajo;
+use App\Models\DocumentoIdentidad;
+use App\Models\Validacione;
+use App\Models\Persona;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Inertia\Inertia;
+
+class PreviaVacacionesController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {
+        $contrato = $this->contratoActual();
+
+        if($contrato){
+            $query = PreviaVacaciones::where('rol_informacion_documento_legajo_id', $contrato->id)
+                    ->where(function ($query) use($request) {
+                        $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')            
+                        ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
+                    })
+                    ->orderBy('id', 'ASC');
+        }else{
+            $query = PreviaVacaciones::
+                    where(function ($query) use($request) {
+                        $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')            
+                        ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
+                    })
+                    ->orderBy('id', 'ASC');
+        }
+                               
+
+        $sortby = $request->sortby;
+
+        if ($sortby && !empty($sortby)) {                        
+            $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+            $query = $query->orderBy($sortby, $sortdirection);
+        }
+        else {
+        // $query = $query->withTrashed();
+        }      
+
+        return $query->paginate($request->size);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+    $previa_vacacione = new PreviaVacaciones();
+    $previa_vacacione->fecha_inicio = null;
+    $previa_vacacione->fecha_fin = null;
+
+    return Inertia::render('Control/MisPrevias/NuevoMostrar', compact('previa_vacacione'));
+    }               
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $previa = new PreviaVacaciones();
+        $previa->fecha_inicio = $request->fecha_inicio;
+        $previa->fecha_fin = $request->fecha_fin;
+        $previa->estado = "Pendiente";
+        $previa->user_id = Auth::id();
+        $previa->rol_informacion_documento_legajo_id = $this->contratoActual()->id;
+
+        if ($previa->save()) {
+            $result = ['successMessage' => 'Previa creada con éxito'];
+        } else {
+            $result = ['errorMessage' => 'No se pudo crear la Previa'];
+        }
+
+        return redirect()->route('control.previa_vacaciones.iniciar')->with($result);
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\PreviaVacaciones  $previaVacaciones
+     * @return \Illuminate\Http\Response
+     */
+    public function show(PreviaVacaciones $previa_vacacione)
+    {   
+        return Inertia::render('Control/MisPrevias/NuevoMostrar', compact('previa_vacacione'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\PreviaVacaciones  $previaVacaciones
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(PreviaVacaciones $previa)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\PreviaVacaciones  $previaVacaciones
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, PreviaVacaciones $previa)
+    { 
+        $previa->fecha_inicio = $request->fecha_inicio;
+        $previa->fecha_fin = $request->fecha_fin;
+      
+          if ($previa->update()) {
+            $result = ['successMessage' => 'Previa actualizada con éxito'];
+          } else {
+            $result = ['errorMessage' => 'No se pudo actualizar la Previa'];
+          }
+      
+          return redirect()->route('control.previa_vacaciones.iniciar')->with($result);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\PreviaVacaciones  $previaVacaciones
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(PreviaVacaciones $previa)
+    {
+        //
+    }
+
+    public function contratoActual(){
+        // $user = UsersValidacionesAtencion::with('validacion')->where('user_id', 237)->first();
+        $user = UsersValidacionesAtencion::with('validacion')->where('user_id', Auth::id())->first();
+        $persona = Auth::user()->persona;
+        $contrato = RolInformacionDocumentoLegajo::where('persona_id', $persona->id)
+                                ->where('estado', 'A')
+                                ->first();
+
+        return $contrato;
+    }
+
+    public function listarPrevias(Request $request)
+    {
+        $query = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
+                            $query->where('descripcion', 'DNI');
+                            }])
+                ->where('user_id', Auth::id())
+                ->where(function ($query) use($request) {
+                    $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')       
+                    ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
+                })
+                ->orderBy('id', 'ASC');
+        
+        $sortby = $request->sortby;
+
+        if ($sortby && !empty($sortby)) {                        
+            $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+            $query = $query->orderBy($sortby, $sortdirection);
+        }
+        else {
+        // $query = $query->withTrashed();
+        }      
+
+        return $query->paginate($request->size);
+    }
+    
+    public function crearRegistro()
+    {
+    $previa = new PreviaVacaciones();
+    $previa->fecha_inicio = null;
+    $previa->fecha_fin = null;
+    $previa->dni = null;
+
+    return Inertia::render('Control/RegistroPrevias/NuevoMostrar', compact('previa'));
+    }               
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function guardarRegistro(Request $request)
+    {   
+        try {
+            $previa = new PreviaVacaciones();
+            $previa->fecha_inicio = $request->fecha_inicio;
+            $previa->fecha_fin = $request->fecha_fin;
+            $previa->estado = "Pendiente";
+            $previa->user_id = Auth::id();
+            $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $request->dni)->first();
+            if($documento_identidad != null) {
+                $contrato = RolInformacionDocumentoLegajo::where('persona_id', $documento_identidad->persona->id)
+                        ->where('estado', 'A')
+                        ->first();
+                $previa->rol_informacion_documento_legajo_id = $contrato->id;
+                $previa->save();
+
+                $result = ['successMessage' => 'Previa creada con éxito'];
+            }else{
+                $result = ['errorMessage' => 'No se encontró al trabajador'];
+            }
+        } catch (\Exception $e) {
+            $result = ['errorMessage' => 'No se pudo crear la Previa'];
+            Log::error('PreviaVacacionesController@guardarRegistro, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());   
+        }
+
+        return redirect()->route('control.registro_previas.iniciar')->with($result);
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\PreviaVacaciones  $previaVacaciones
+     * @return \Illuminate\Http\Response
+     */
+    public function mostrarRegistro(PreviaVacaciones $previa)
+    {
+        $previa = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
+                    $query->where('descripcion', 'DNI');
+                    }])
+                    ->find($previa->id);
+        return Inertia::render('Control/RegistroPrevias/NuevoMostrar', compact('previa'));
+    }
+
+    public function actualizarRegistro(Request $request, PreviaVacaciones $previa)
+    { 
+        $previa->fecha_inicio = $request->fecha_inicio;
+        $previa->fecha_fin = $request->fecha_fin;
+        $previa->estado = 'Pendiente';
+        $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $request->dni)->first();
+        if($documento_identidad != null) {
+            $contrato = RolInformacionDocumentoLegajo::where('persona_id', $documento_identidad->persona->id)
+                    ->where('estado', 'A')
+                    ->first();
+            $previa->rol_informacion_documento_legajo_id = $contrato->id;
+
+            if ($previa->update()) {
+                $result = ['successMessage' => 'Previa actualizada con éxito'];
+            } else {
+                $result = ['errorMessage' => 'No se pudo actualizar la Previa'];
+            }
+        }else{
+            $result = ['errorMessage' => 'No se encontró al trabajador'];
+        }
+      
+        return redirect()->route('control.registro_previas.iniciar')->with($result);
+    }
+}

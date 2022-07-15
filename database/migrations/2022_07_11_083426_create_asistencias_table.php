@@ -15,11 +15,11 @@ class CreateAsistenciasTable extends Migration
     {
         Schema::create('asistencias', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de la asistencia');
-            $table->time('hora_inicio')->comment('hora de inicio');
-            $table->time('hora_fin')->comment('hora fin');
-            $table->time('fecha')->comment('fecha');
-            $table->string('estado')->comment('estado');
-            $table->string('tipo')->comment('tipo');
+            $table->timestamp('hora_inicio')->comment('hora de inicio');
+            $table->timestamp('hora_fin')->comment('hora fin');
+            $table->timestamp('fecha')->comment('fecha');
+            $table->enum('estado', ['tardanza', 'completa', 'incompleta'])->nullable()->comment("Estado de la asistencia: tardanza, completa, incompleta");
+            $table->enum('tipo', ['biometrico', 'firma'])->nullable()->comment("Tipo de asistencia: biometrico, firma");
             $table->unsignedTinyInteger('user_id')->comment('Identificador del usuario');
             $table->unsignedTinyInteger('informacion_rol_id')->comment('Identificador de la informacion rol');
 

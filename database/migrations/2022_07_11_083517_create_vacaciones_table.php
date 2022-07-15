@@ -15,8 +15,8 @@ class CreateVacacionesTable extends Migration
     {
         Schema::create('vacaciones', function (Blueprint $table) {
             $table->tinyIncrements('id')->comment('Identificador de la asistencia');
-            $table->time('fecha_inicio')->comment('fecha de inicio');
-            $table->time('fecha_fin')->comment('fecha fin');
+            $table->timestamp('fecha_inicio')->comment('fecha de inicio');
+            $table->timestamp('fecha_fin')->comment('fecha fin');
             $table->unsignedInteger('dias_acumulados')->comment('dias acumulados');
             $table->unsignedTinyInteger('rol_informacion_documento_legajo_id')->comment('Identificador de la rol informacion documento legajos');
 

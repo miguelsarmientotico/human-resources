@@ -79,7 +79,7 @@ class TabsController extends Controller
     else{
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
-    return redirect()->back();
+    return redirect()->route('escalafon.validaciones.specific', 2);
   }
 
   public function observar(InfoValidacion $info_validacion){
@@ -103,7 +103,7 @@ class TabsController extends Controller
     else{
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
-    return redirect()->back();
+    return redirect()->route('escalafon.validaciones.specific', 3);
   }
 
 }

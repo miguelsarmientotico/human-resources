@@ -14,17 +14,17 @@ class CreatePreviaVacacionesTable extends Migration
     public function up()
     {
         Schema::create('previa_vacaciones', function (Blueprint $table) {
-            $table->tinyIncrements('id')->comment('Identificador de la asistencia');
-            $table->time('fecha_inicio')->comment('fecha de inicio');
-            $table->time('fecha_fin')->comment('fecha fin');
+            $table->tinyIncrements('id')->comment('Identificador de la previa');
+            $table->date('fecha_inicio')->comment('fecha de inicio');
+            $table->date('fecha_fin')->comment('fecha fin');
+            $table->enum('estado', ['Pendiente', 'Aceptado', 'Observado'])->nullable()->comment("Estado de la previa: Pendiente, Aceptado, Observado");
             $table->unsignedTinyInteger('user_id')->comment('Identificador del usuario');
-            $table->unsignedTinyInteger('informacion_rol_id')->comment('Identificador de la informacion rol');
+            $table->unsignedTinyInteger('rol_informacion_documento_legajo_id')->comment('Identificador del RolInformacionDocumentoLegajos');
 
             $table->timestamps();
-            $table->softDeletes();
             
             $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade');
-            $table->foreign('informacion_rol_id')->references('id')->on('informacion_roles')->onUpdate('cascade');
+            $table->foreign('rol_informacion_documento_legajo_id')->references('id')->on('rol_informacion_documento_legajos')->onUpdate('cascade');
         });
     }
 

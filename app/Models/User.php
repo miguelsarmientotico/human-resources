@@ -105,4 +105,7 @@ class User extends Authenticatable implements MustVerifyEmail
      * @return string
      */
 
+    public function persona(){
+        return $this->belongsTo(Persona::class, 'email', 'correo_institucional');
+    }
 }
