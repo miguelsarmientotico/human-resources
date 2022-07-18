@@ -202,6 +202,18 @@ class RolInformacionDocumentoLegajoController extends Controller
     return response()->json(['mensaje' => $msg,'status' => true,'lista_patrimonio_concepto' => $lista_patrimonio_concepto]);
     // dd($form);
   }
+
+  
+  public function destroyley(PatrimonioConceptoInformacionRol $leye){
+    \Log::info("Ley a eliminar".$leye);
+    // if ($leye->delete()) {
+    //   $result = ['successMessage' => 'Historial eliminada con éxito'];
+    // } else {
+    //   $result = ['errorMessage' => 'No se pudo eliminar el Historial'];
+    // }
+
+    // return redirect()->back()->with($result);
+  }
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
 
     $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
