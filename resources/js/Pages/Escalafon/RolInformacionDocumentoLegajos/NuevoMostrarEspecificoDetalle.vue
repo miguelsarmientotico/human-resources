@@ -752,9 +752,19 @@
                             variant="danger"
                             size="sm"
                             title="Eliminar"
+                            @click="eliminarLey(row.item)"
                           >
                             <b-icon icon="trash"></b-icon>
                           </b-button>
+                           <b-button
+                              v-else
+                              variant="success"
+                              size="sm"
+                              title="Restaurar"
+                              @click="restaurarLey(row.item)"
+                            >
+                              <b-icon icon="check"></b-icon>
+                           </b-button>
                         </template>
                         </b-table>
                       </b-alert>
@@ -1194,6 +1204,38 @@ export default {
         })
         .catch((error) => {
           console.log("Error:" + error);
+        });
+    },
+    eliminarLey(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer desactivar", {
+          title: "Desactivar concepto ley",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.delete(route("escalafon.leyes.destroyley", [item.id]));
+            this.refreshTable();
+          }
+        });
+    },
+    async restaurarLey(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+          title: "Restaurar Legajo",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.refreshTable();
+          }
         });
     },
     show_mensaje(mensaje, status) {

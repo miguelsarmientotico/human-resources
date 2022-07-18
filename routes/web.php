@@ -328,6 +328,9 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     // Route::get('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
     Route::post('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
 
+    Route::post('/leyes/{leye}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('leyes.restore');
+    Route::resource('leyes', RolInformacionDocumentoLegajoController::class);
+
     Route::post('/rol_informacion_documento_legajo_persona_rolstore', [RolInformacionDocumentoLegajoController::class, 'rolstore'])->name('rolstore');
     Route::post('/rol_informacion_documento_legajo_persona_informacionrol', [RolInformacionDocumentoLegajoController::class, 'rolinformacionstore'])->name('rolinformacionstore');
     Route::put('/rol_informacion_documento_legajo_persona_rolupdate/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolupdate'])->name('rolupdate');
