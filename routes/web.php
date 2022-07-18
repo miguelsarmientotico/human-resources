@@ -325,12 +325,12 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/rol_informacion_documento_legajo_persona/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersona'])->name('rolinformaciondocumentolegajopersona');
     Route::get('/rol_informacion_documento_legajo_persona_create/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonacreate'])->name('rolinformaciondocumentolegajopersonacreate');
     Route::get('/rol_informacion_documento_legajo_persona_show/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonashow'])->name('rolinformaciondocumentolegajopersonashow');
-    // Route::get('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
+
     Route::post('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
+    Route::delete('/eliminar_concepto/{concepto}', [RolInformacionDocumentoLegajoController::class, 'destroy'])->name('conceptoEliminar');
 
     Route::post('/leyes/{leye}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('leyes.restore');
     Route::resource('leyes', RolInformacionDocumentoLegajoController::class);
-    Route::delete('leyes', 'RolInformacionDocumentoLegajoController@destroyley');
 
     Route::post('/rol_informacion_documento_legajo_persona_rolstore', [RolInformacionDocumentoLegajoController::class, 'rolstore'])->name('rolstore');
     Route::post('/rol_informacion_documento_legajo_persona_informacionrol', [RolInformacionDocumentoLegajoController::class, 'rolinformacionstore'])->name('rolinformacionstore');

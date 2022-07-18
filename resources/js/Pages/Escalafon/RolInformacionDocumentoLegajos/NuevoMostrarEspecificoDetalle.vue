@@ -1217,8 +1217,12 @@ export default {
         })
         .then((value) => {
           if (value) {
-            axios.delete('escalafon/leyes/'+item.id,{_method: 'delete'})
+            // axios.delete('escalafon/leyes/'+item.id,{_method: 'delete'})
             // this.$inertia.delete(route("escalafon.leyes.destroyley", [item.id]));
+            console.log("el item", item);
+            this.$inertia.delete(
+              route("escalafon.conceptoEliminar", [item.id])
+            );
             this.refreshTable();
           }
         });
