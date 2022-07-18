@@ -138,9 +138,9 @@ class VerificacionController extends Controller
      * @param  \App\Models\Verificacion  $verificacion
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Verificacion $verificacion)
+    public function destroy(Verificacion $verificacione)
     {
-        if ($verificacion->delete()) {
+        if ($verificacione->delete()) {
             $result = ['successMessage' => 'Verificación eliminada con éxito'];
           } else {
             $result = ['errorMessage' => 'No se pudo eliminar la Verificación'];
