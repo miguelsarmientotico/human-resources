@@ -204,7 +204,7 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
 
   
-  public function destroyley(PatrimonioConceptoInformacionRol $leye){
+  public function destroyley(Request $leye){
     \Log::info("Ley a eliminar".$leye);
     // if ($leye->delete()) {
     //   $result = ['successMessage' => 'Historial eliminada con éxito'];

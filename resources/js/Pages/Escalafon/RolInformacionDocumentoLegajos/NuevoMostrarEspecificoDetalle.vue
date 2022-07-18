@@ -1217,7 +1217,8 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.leyes.destroyley", [item.id]));
+            axios.delete('escalafon/leyes/'+item.id,{_method: 'delete'})
+            // this.$inertia.delete(route("escalafon.leyes.destroyley", [item.id]));
             this.refreshTable();
           }
         });

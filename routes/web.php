@@ -330,6 +330,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::post('/leyes/{leye}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('leyes.restore');
     Route::resource('leyes', RolInformacionDocumentoLegajoController::class);
+    Route::delete('leyes', 'RolInformacionDocumentoLegajoController@destroyley');
 
     Route::post('/rol_informacion_documento_legajo_persona_rolstore', [RolInformacionDocumentoLegajoController::class, 'rolstore'])->name('rolstore');
     Route::post('/rol_informacion_documento_legajo_persona_informacionrol', [RolInformacionDocumentoLegajoController::class, 'rolinformacionstore'])->name('rolinformacionstore');
