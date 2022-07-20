@@ -142,7 +142,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
-import moment from 'moment'
+import moment from 'moment';
 export default {
   name: "control.verificaciones.index",
   components: {

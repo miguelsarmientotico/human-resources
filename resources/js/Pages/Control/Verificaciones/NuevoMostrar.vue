@@ -14,7 +14,16 @@
           </li>
         </ol>
       </div>
+      <div class="pr-1 mt-3 mr-3">
+        <b-button
+          class="float-right btn btn-secondary"
+          @click="habilitar_scan"
+        >
+          Scanear <b-icon icon="upc-scan" aria-hidden="true"></b-icon>
+        </b-button>
+      </div>
       <div class="card-body">
+        <StreamBarcodeReader v-if="scan" @decode="onDecode"></StreamBarcodeReader>
         <b-form>
           <b-row>
             <b-col>
@@ -81,6 +90,7 @@
                   v-model="form.estado"
                   :options="estados"
                   :disabled="accion == 'Mostrar'"
+                  required
                 >
                 </b-form-select>
                 <div v-if="$page.props.errors.estado" class="text-danger">
@@ -143,12 +153,15 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
-
+import { StreamBarcodeReader } from "vue-barcode-reader";
+//const StreamBarcodeReader = require('vue-barcode-reader');
+import moment from 'moment';
 export default {
   name: "verificaciones.mostrar",
   props: ["verificacion", "numero_documento", "info_rol"],
   components: {
-    AdminLayout
+    AdminLayout,
+    StreamBarcodeReader
   },
   data() {
     return {
@@ -164,10 +177,15 @@ export default {
           { value: 'Presente', text: 'Presente' },
           { value: 'Ausente', text: 'Ausente' },
         ],
+      scan: false,
     };
   },
   created() {
+    this.isMobile();
     if (!this.verificacion || !this.verificacion.id) {
+      var date = new Date().toLocaleString("en-US", {timeZone: "America/Lima"});
+      this.form.fecha = moment(date).format("YYYY-MM-DD");
+      this.form.hora = moment(date).format("HH:mm:ss");
       this.accion = "Crear";
     } else {
       this.dni = this.numero_documento;
@@ -189,6 +207,9 @@ export default {
         axios.get(`/control/informacion_roles/${this.dni}`)
           .then((response) => {
             this.informacion_roles = response.data;
+            if(this.informacion_roles.length == 1) {
+              this.form.informacion_rol_id = response.data[0].value;
+            }
         });
       }
     },
@@ -201,11 +222,46 @@ export default {
       this.$inertia.put(route("control.verificaciones.update", [this.verificacion.id]), this.form);
     },
     onContext(ctx) {
-        // The date formatted in the locale, or the `label-no-date-selected` string
-        this.formatted = ctx.selectedFormatted
-        // The following will be an empty string until a valid date is entered
-        this.selected = ctx.selectedYMD
+      // The date formatted in the locale, or the `label-no-date-selected` string
+      this.formatted = ctx.selectedFormatted
+      // The following will be an empty string until a valid date is entered
+      this.selected = ctx.selectedYMD
+    },
+    onDecode (result) {
+      this.dni = result;
+      this.form.estado = 'Presente';
+      this.scan = false;
+    },
+    habilitar_scan(){
+      if(this.scan == true){
+        this.scan = false;
+      } else {
+        this.scan = true;
       }
+    },
+    isMobile(){
+      let details = navigator.userAgent;
+  
+        /* Creating a regular expression 
+        containing some mobile devices keywords 
+        to search it in details string*/
+        let regexp = /android|iphone|kindle|ipad/i;
+  
+        /* Using test() method to search regexp in details
+        it returns boolean value*/
+        let isMobileDevice = regexp.test(details);
+  
+        if (isMobileDevice) {
+            this.scan = true;//document.write("You are using a Mobile Device");
+        } else {
+            this.scan = false;//document.write("You are using Desktop");
+        }
+    }
   }
 };
 </script>
+<style>
+video{
+  width:100%;
+}
+</style>
