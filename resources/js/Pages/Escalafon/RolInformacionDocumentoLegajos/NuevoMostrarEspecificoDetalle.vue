@@ -577,11 +577,19 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <b-alert variant="light" show>
+                        <!-- <b-alert show variant="success" v-if="$page.props.successMessage">
+                                {{ $page.props.successMessage }}</b-alert
+                              >
+                              <b-alert show variant="danger" v-if="$page.props.errorMessage">
+                                {{ $page.props.errorMessage }}
+                            </b-alert> -->
                         <b-row>
+                            
                           <b-col cols="9" class="text-left">
                             <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b> <span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.descripcion}}</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                             <b>ENLACE: </b><span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.enlace_documento}}</span></p> 
                           </b-col>
+                          
                           <b-col cols="3" class="text-right">
                             <b-button
                               pill
@@ -752,9 +760,19 @@
                             variant="danger"
                             size="sm"
                             title="Eliminar"
+                            @click="eliminarLey(row.item)"
                           >
                             <b-icon icon="trash"></b-icon>
                           </b-button>
+                           <b-button
+                              v-else
+                              variant="success"
+                              size="sm"
+                              title="Restaurar"
+                              @click="restaurarLey(row.item)"
+                            >
+                              <b-icon icon="check"></b-icon>
+                           </b-button>
                         </template>
                         </b-table>
                       </b-alert>
@@ -1194,6 +1212,45 @@ export default {
         })
         .catch((error) => {
           console.log("Error:" + error);
+        });
+    },
+    eliminarLey(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer desactivar", {
+          title: "Desactivar concepto ley",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            // axios.delete('escalafon/leyes/'+item.id,{_method: 'delete'})
+            // this.$inertia.delete(route("escalafon.leyes.destroyley", [item.id]));
+            console.log("el item", item);
+            this.$inertia.delete(
+              route("escalafon.conceptoEliminar", [item.id])
+            );
+            // this.refreshTable();
+            console.log("este es",this.$page.props.successMessage);
+            this.calcularMonto(this.$page.props.successMessage);
+          }
+        });
+    },
+    async restaurarLey(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
+          title: "Restaurar Legajo",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("escalafon.legajos.restore", [item.id]));
+            this.refreshTable();
+          }
         });
     },
     show_mensaje(mensaje, status) {

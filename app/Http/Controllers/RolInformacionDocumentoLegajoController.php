@@ -109,12 +109,20 @@ class RolInformacionDocumentoLegajoController extends Controller
     return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
-  public function destroy(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
-    if ($rol_informacion_documento_legajo->delete()) {
-      $result = ['successMessage' => 'Rol eliminada con éxito'];
+  public function destroy(PatrimonioConceptoInformacionRol $concepto){
+    \Log::info("Ley a eliminar".$concepto);
+    // dd($leye);
+   $id = $concepto->rol_informacion_documento_legajo_id;
+    if ($concepto->delete()) {
+      $lista_patrimonio_concepto = PatrimonioConceptoInformacionRol::select('patrimonio_conceptos_informacion_roles.id','patrimonio_conceptos.descripcion','patrimonio_conceptos.monto','patrimonio_conceptos.descripcion','tipo_movimientos.razon')
+      ->join('patrimonio_conceptos', 'patrimonio_conceptos_informacion_roles.patrimonio_concepto_id', '=', 'patrimonio_conceptos.id')
+      ->join('tipo_movimientos', 'patrimonio_conceptos.tipo_movimiento_id', '=', 'tipo_movimientos.id')
+      ->where('rol_informacion_documento_legajo_id','=',$id )->get();
+      $result = ['successMessage' => $lista_patrimonio_concepto];
     } else {
-      $result = ['errorMessage' => 'No se pudo eliminar el Rol'];
+      $result = ['errorMessage' => 'No se pudo eliminar Patrimonio Concepto'];
     }
+    
 
     return redirect()->back()->with($result);
   }
@@ -193,7 +201,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         // \Log::info("Creado".$patrimonio_concepto_informes_roles);
     }
 
-    $lista_patrimonio_concepto = PatrimonioConceptoInformacionRol::select('patrimonio_conceptos.id','patrimonio_conceptos.descripcion','patrimonio_conceptos.monto','patrimonio_conceptos.descripcion','tipo_movimientos.razon')
+    $lista_patrimonio_concepto = PatrimonioConceptoInformacionRol::select('patrimonio_conceptos_informacion_roles.id','patrimonio_conceptos.descripcion','patrimonio_conceptos.monto','patrimonio_conceptos.descripcion','tipo_movimientos.razon')
     ->join('patrimonio_conceptos', 'patrimonio_conceptos_informacion_roles.patrimonio_concepto_id', '=', 'patrimonio_conceptos.id')
     ->join('tipo_movimientos', 'patrimonio_conceptos.tipo_movimiento_id', '=', 'tipo_movimientos.id')
     ->where('rol_informacion_documento_legajo_id','=',$form->rol_informacion_documento_legajo_id)->get();
@@ -201,6 +209,18 @@ class RolInformacionDocumentoLegajoController extends Controller
     $msg = "Patrimonio Concepto registrado exitosamente!";
     return response()->json(['mensaje' => $msg,'status' => true,'lista_patrimonio_concepto' => $lista_patrimonio_concepto]);
     // dd($form);
+  }
+
+  
+  public function destroyley(Request $leye){
+    \Log::info("Ley a eliminar".$leye);
+    // if ($leye->delete()) {
+    //   $result = ['successMessage' => 'Historial eliminada con éxito'];
+    // } else {
+    //   $result = ['errorMessage' => 'No se pudo eliminar el Historial'];
+    // }
+
+    // return redirect()->back()->with($result);
   }
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
 
@@ -326,7 +346,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     // inner join tipo_movimientos on patrimonio_conceptos.tipo_movimiento_id = tipo_movimientos.id 
     // where rol_informacion_documento_legajo_id = 5270
 
-    $lista_patrimonio_concepto = PatrimonioConceptoInformacionRol::select('patrimonio_conceptos.id','patrimonio_conceptos.descripcion','patrimonio_conceptos.monto','patrimonio_conceptos.descripcion','tipo_movimientos.razon')
+    $lista_patrimonio_concepto = PatrimonioConceptoInformacionRol::select('patrimonio_conceptos_informacion_roles.id','patrimonio_conceptos.descripcion','patrimonio_conceptos.monto','patrimonio_conceptos.descripcion','tipo_movimientos.razon')
       ->join('patrimonio_conceptos', 'patrimonio_conceptos_informacion_roles.patrimonio_concepto_id', '=', 'patrimonio_conceptos.id')
       ->join('tipo_movimientos', 'patrimonio_conceptos.tipo_movimiento_id', '=', 'tipo_movimientos.id')
       ->where('rol_informacion_documento_legajo_id','=',$rol_informacion_documento_legajo->id)->get();
