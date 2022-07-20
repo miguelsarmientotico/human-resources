@@ -631,5 +631,10 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     // Route::get('/aceptar_previas/{previa}', [PreviaVacacionesController::class, 'mostrarPrevia'])->name('aceptar_previas.mostrar');    
     Route::post('/aceptar_previa/{previa}', [PreviaVacacionesController::class, 'aceptarPrevia'])->name('aceptar_previas.aceptar');
     Route::post('/observar_previa/{previa}', [PreviaVacacionesController::class, 'observarPrevia'])->name('aceptar_previas.observar');
+    // Route::get('/appointments', 'AppointmentController@index');
+    // Route::get('/appointments/filter', 'AppointmentController@filter');
+    // Route::post('/appointments/new', 'AppointmentController@store');
+    // Route::patch('/appointments/{appointment}/edit', 'AppointmentController@update');
+    // Route::delete('/appointments/{appointment}', 'AppointmentController@destroy');
   });
 });

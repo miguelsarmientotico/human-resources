@@ -271,39 +271,40 @@ class PreviaVacacionesController extends Controller
     {
         $contratoJefe = $this->contratoActual(true);
         
-        $query = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
+        $previas = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
                             $query->where('descripcion', 'DNI');
                             }])
+                ->select('rol_informacion_documento_legajo_id', 'estado', 'fecha_inicio as start', 'fecha_fin as end', 'id')
                 ->whereHas('contrato', function($query) use($contratoJefe) {
                     $query->where('dependencia_id', $contratoJefe->dependencia_id);
                 })
-                ->where('estado', 'Pendiente')
+                ->whereIn('estado', ['Pendiente', 'Aceptado'])
                 ->where(function ($query) use($request) {
                     $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')       
                     ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
                 })
-                ->orderBy('id', 'ASC');
-        
-        $sortby = $request->sortby;
+                ->orderBy('id', 'ASC')
+                ->get();
 
-        if ($sortby && !empty($sortby)) {                        
-            $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
-            $query = $query->orderBy($sortby, $sortdirection);
-        }
-        else {
-        // $query = $query->withTrashed();
-        }      
-
-        return $query->paginate($request->size);
+        return $previas;
     }
 
-    public function aceptarPrevia(PreviaVacaciones $previa)
+    public function aceptarPrevia(Request $request, PreviaVacaciones $previa)
     {
         try {
-            $previa->estado = 'Aceptado';
+            Log::info($request);
+            Log::info($previa);
+            $previa->estado = $request->estado;
+            if($request->estado == 'Observado'){
+                $previa->observacion = $request->observacion;
+            }
             $previa->update();
-            $result = ['successMessage' => 'Previa aceptada con Éxito','error'=>false];
-            
+
+            if($request->estado == 'Aceptado'){
+                $result = ['successMessage' => 'Previa aceptada con Éxito','error' => false];
+            }else if($request->estado == 'Observado'){
+                $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
+            }
         } catch (\Throwable $e) {
             Log::warning('PreviaVacacionesController@aceptarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $result = ['errorMessage' => 'No se pudo actualizar la previa','error' => true];
@@ -311,18 +312,18 @@ class PreviaVacacionesController extends Controller
         
         return $result;
     }
-    public function observarPrevia(PreviaVacaciones $previa)
-    {
-        try {
-            $previa->estado='Observado';
-            $previa->update();
-            $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
+    // public function observarPrevia(PreviaVacaciones $previa)
+    // {
+    //     try {
+    //         $previa->estado='Observado';
+    //         $previa->update();
+    //         $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
             
-        } catch (\Throwable $e) {
-            Log::warning('PreviaVacacionesController@observarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $result = ['errorMessage' => 'No se pudo observar la previa','error' => true];
-        }
+    //     } catch (\Throwable $e) {
+    //         Log::warning('PreviaVacacionesController@observarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+    //         $result = ['errorMessage' => 'No se pudo observar la previa','error' => true];
+    //     }
         
-        return $result;
-    }
+    //     return $result;
+    // }
 }
