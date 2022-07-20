@@ -78,6 +78,7 @@ use App\Http\Controllers\TempDocumentoIdentidadeController;
 use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
 use App\Http\Controllers\AsistenciaController;
+use App\Http\Controllers\VerificacionController;
 use App\Http\Controllers\TempInfoDireccioneController;
 use App\Http\Controllers\PreviaVacacionesController;
 
@@ -604,8 +605,12 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
   });
   Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::name('control.')->prefix('control')->group(function () {
-      Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('control.asistencias.restore');
+      //Asistencias
+      Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('asistencias.restore');
       Route::resource('asistencias', AsistenciaController::class);
+      //Verificacion
+      Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
+      Route::resource('verificaciones', VerificacionController::class);
 
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
     });

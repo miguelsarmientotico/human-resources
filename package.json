@@ -40,6 +40,7 @@
         "pdfobject": "^2.2.5",
         "sweetalert2": "^10.16.7",
         "vee-validate": "^3.4.9",
+        "vue-barcode-reader": "^1.0.2",
         "vue-chartjs": "^3.5.1",
         "vue-cute-timeline": "^1.2.10",
         "vue-json-excel": "^0.3.0",
