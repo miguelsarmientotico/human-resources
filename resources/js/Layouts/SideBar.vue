@@ -375,6 +375,10 @@ export default {
               name: "Verificaciones",
               path: route("control.verificaciones.index"),
             },
+            {
+              name: "Aceptar Previas",
+              path: route("control.aceptar_previas.iniciar"),
+            },
           ],
           icon: "uil-user",
         },
