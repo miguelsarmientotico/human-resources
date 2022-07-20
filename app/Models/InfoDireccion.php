@@ -23,4 +23,8 @@ class InfoDireccion extends Model
     public function ubigeo_info(){
         return $this->belongsTo(Ubigeo::class, 'ubigeo_id', 'id');
     }
+
+    public function pais(){
+        return $this->belongsTo(Ubigeo::class, 'pais', 'pais')->orderBy('id','ASC')->first();
+    }
 }
