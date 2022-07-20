@@ -33,6 +33,14 @@ class DocumentoIdentidadController extends Controller
   }  
 
   public function show(DocumentoIdentidad $documento_identidad){
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "documento_identidades",
+      "statement" => "view",
+      "element" => $documento_identidad,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/DocumentoIdentidades/NuevoMostrar', compact('documento_identidad'));
   }
 
@@ -71,9 +79,27 @@ class DocumentoIdentidadController extends Controller
 
     if ($documento_identidad->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "documento_identidades",
+      "statement" => "insert",
+      "element" => $documento_identidad,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('admin.documento_identidades.index')->with($result);
   }
@@ -106,9 +132,27 @@ class DocumentoIdentidadController extends Controller
 
     if ($documento_identidad->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "documento_identidades",
+      "statement" => "update",
+      "element" => $documento_identidad,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('admin.documento_identidades.index')->with($result);
   }
@@ -116,10 +160,28 @@ class DocumentoIdentidadController extends Controller
   public function destroy(DocumentoIdentidad $documento_identidad){
     if ($documento_identidad->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "documento_identidades",
+      "statement" => "destroy",
+      "element" => $documento_identidad,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -129,12 +191,30 @@ class DocumentoIdentidadController extends Controller
       $documento_identidad = DocumentoIdentidad::withTrashed()->findOrFail($id);
       $documento_identidad->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "documento_identidades",
+      "statement" => "restore",
+      "element" => $documento_identidad,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
       \Log::warning('DocumentoIdentidadController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 }

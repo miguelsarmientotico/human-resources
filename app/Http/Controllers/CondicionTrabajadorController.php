@@ -38,6 +38,14 @@ class CondicionTrabajadorController extends Controller
   public function show(CondicionTrabajador $condicion_trabajadore){
 
     $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "condicion_trabajadores",
+      "statement" => "niew",
+      "element" => $condicion_trabajadore,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/CondicionTrabajadores/NuevoMostrar', compact('condicion_trabajadore','tipo_trabajadores'));
   }
 
@@ -45,6 +53,16 @@ class CondicionTrabajadorController extends Controller
   {
     $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
     $condicion_trabajadore = null;
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return Inertia::render('Escalafon/CondicionTrabajadores/NuevoMostrar', compact('condicion_trabajadore', 'tipo_trabajadores'));
   }
 
@@ -67,6 +85,24 @@ class CondicionTrabajadorController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el Tipo de Periodo'];
     }
 
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "condicion_trabajadores",
+      "statement" => "insert",
+      "element" => $condicion_trabajadore,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.condicion_trabajadores.index')->with($result);
   }
 
@@ -88,6 +124,24 @@ class CondicionTrabajadorController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "condicion_trabajadores",
+      "statement" => "update",
+      "element" => $condicion_trabajadore,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.condicion_trabajadores.index')->with($result);
   }
 
@@ -98,6 +152,24 @@ class CondicionTrabajadorController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Periodo'];
     }
 
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "condicion_trabajadores",
+      "statement" => "destroy",
+      "element" => $condicion_trabajadore,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -113,6 +185,24 @@ class CondicionTrabajadorController extends Controller
       \Log::warning('CondicionTrabajadorController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "condicion_trabajadores",
+      "statement" => "restore",
+      "element" => $condicion_trabajadore,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 }

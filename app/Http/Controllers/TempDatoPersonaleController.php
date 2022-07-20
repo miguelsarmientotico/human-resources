@@ -34,6 +34,16 @@ class TempDatoPersonaleController extends Controller
 
   public function show(TempDatoPersonale $temp_dato_personale){
     //dd($dependencia);
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     $temp_dato_personales = TempDatoPersonale::select('id', 'nombre')->get();
     return Inertia::render('Escalafon/TempDatoPersonales/NuevoMostrar', compact('temp_dato_personale','temp_dato_personales'));
   }
@@ -66,6 +76,16 @@ class TempDatoPersonaleController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el TempDatoPersonale'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.temp_dato_personales.index')->with($result);
   }
 
@@ -88,6 +108,16 @@ class TempDatoPersonaleController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.temp_dato_personales.index')->with($result);
   }
 
@@ -98,6 +128,16 @@ class TempDatoPersonaleController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -113,6 +153,16 @@ class TempDatoPersonaleController extends Controller
          
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
   public function especific($id)
