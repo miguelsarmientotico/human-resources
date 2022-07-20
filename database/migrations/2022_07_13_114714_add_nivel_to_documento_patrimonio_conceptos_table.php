@@ -14,8 +14,8 @@ class AddNivelToDocumentoPatrimonioConceptosTable extends Migration
     public function up()
     {
         Schema::table('documento_patrimonio_conceptos', function (Blueprint $table) {
-            $table->integer('nivel')->comment('nivel jerarquico del documento en la institucion');
-            $table->unsignedTinyInteger('tipo_documento_patrimonio_concepto_id')->comment('Tipo de Documento que representa la Norma');
+            $table->integer('nivel')->nullable()->comment('nivel jerarquico del documento en la institucion');
+            $table->unsignedTinyInteger('tipo_documento_patrimonio_concepto_id')->nullable()->comment('Tipo de Documento que representa la Norma');
             
             $table->foreign('tipo_documento_patrimonio_concepto_id')->references('id')->on('tipo_documento_patrimonio_conceptos')->onUpdate('cascade');
         });

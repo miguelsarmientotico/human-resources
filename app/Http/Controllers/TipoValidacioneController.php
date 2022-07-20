@@ -15,7 +15,6 @@ class TipoValidacioneController extends Controller
     if(!$request->has('page')){
       return Inertia::render('Escalafon/TipoValidaciones/Listar', compact('tipo_validaciones'));
     }
-    dd($request);
 
     $query = TipoValidacione::where('nombre', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
@@ -29,12 +28,19 @@ class TipoValidacioneController extends Controller
     else {
       $query = $query->withTrashed();
     }      
-    dd($query);
 
     return $query->paginate($request->size);
   }  
 
   public function show(TipoValidacione $tipo_validacione){
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "tipo_validaciones",
+      "statement" => "view",
+      "element" => $tipo_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/TipoValidaciones/NuevoMostrar', compact('tipo_validacione'));
   }
 
@@ -59,10 +65,28 @@ class TipoValidacioneController extends Controller
 
     if ($tipo_validacione->save()) {
       $result = ['successMessage' => 'TipoValidacione creada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "tipo_validaciones",
+      "statement" => "insert",
+      "element" => $tipo_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear el TipoValidacione'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.tipo_validaciones.index')->with($result);
   }
 
@@ -79,20 +103,56 @@ class TipoValidacioneController extends Controller
 
     if ($tipo_validacione->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "tipo_validaciones",
+      "statement" => "update",
+      "element" => $tipo_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.tipo_validaciones.index')->with($result);
   }
 
   public function destroy(TipoValidacione $tipo_validacione){
     if ($tipo_validacione->delete()) {
       $result = ['successMessage' => 'TipoValidacione eliminada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "tipo_validaciones",
+      "statement" => "destroy",
+      "element" => $tipo_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el TipoValidacione'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -102,12 +162,30 @@ class TipoValidacioneController extends Controller
       $tipo_validacione = TipoValidacione::withTrashed()->findOrFail($id);
       $tipo_validacione->restore();
       $result = ['successMessage' => 'TipoValidacione restaurada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "tipo_validaciones",
+      "statement" => "restore",
+      "element" => $tipo_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el TipoValidacione'];
             
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 }

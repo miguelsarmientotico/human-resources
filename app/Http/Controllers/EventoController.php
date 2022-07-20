@@ -42,6 +42,16 @@ class EventoController extends Controller
 
   public function show(Evento $evento){
     $tipo_eventos = TipoPeriodo::select('id', 'descripcion')->get();
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return Inertia::render('Escalafon/Eventos/NuevoMostrar', compact('evento','tipo_eventos'));
   }
 
@@ -78,6 +88,16 @@ class EventoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     $informacion_role = InformacionRol::select('*' )
       ->where('id',$evento->informacion_rol_id)
       ->first();
@@ -107,6 +127,16 @@ class EventoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.eventos.index')->with($result);
   }
 
@@ -117,6 +147,16 @@ class EventoController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Evento'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -132,6 +172,16 @@ class EventoController extends Controller
       \Log::warning('EventoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -142,6 +192,16 @@ class EventoController extends Controller
       $result = ['successMessage' => "Complete los Datos de Informacion Rol"];
       return redirect()->back()->with($result);
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     $eventos = Evento::select('*')->where('informacion_rol_id',$informacion_role->id)
       ->orderBy('id', 'ASC')->get();
     return Inertia::render('Escalafon/Eventos/ListarEspecifico', compact('informacion_role', 'eventos'));
@@ -151,6 +211,16 @@ class EventoController extends Controller
 
     $eventos = Evento::select('*')->where('informacion_rol_id', $informacion_role->id)
       ->orderBy('id', 'ASC')->get();
+      /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return Inertia::render('Escalafon/Eventos/ListarEspecifico', compact('informacion_role', 'eventos'));
   }
   
@@ -166,6 +236,16 @@ class EventoController extends Controller
       ->where('persona_id',$persona->id)
       ->first();
     $tipo_documento_legajos = TipoDocumentoLegajo::select('id', 'nombre')->get();
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return Inertia::render('Escalafon/Eventos/NuevoMostrarEspecifico', compact('tipo_eventos', 'informacion_role', 'persona','documento_identidad', 'tipo_documento_legajos'));
   }
   
@@ -185,6 +265,16 @@ class EventoController extends Controller
       ->where('persona_id',$persona->id)
       ->first();
     $tipo_documento_legajos = TipoDocumentoLegajo::select('id', 'nombre')->get();
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return Inertia::render('Escalafon/Eventos/NuevoMostrarEspecifico', compact('tipo_eventos',  'evento','persona','documento_identidad', 'tipo_documento_legajos'));
   }
   public function eventoinformacionrolupdate(Request $request, Evento $evento){
@@ -204,6 +294,16 @@ class EventoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
     $informacion_role = InformacionRol::find($evento->informacion_rol_id);
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('escalafon.eventoinformacionrol', [$informacion_role])->with($result);
   }

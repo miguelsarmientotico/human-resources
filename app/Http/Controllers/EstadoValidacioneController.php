@@ -32,6 +32,14 @@ class EstadoValidacioneController extends Controller
   }  
 
   public function show(EstadoValidacione $estado_validacione){
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estado_validaciones",
+      "statement" => "view",
+      "element" => $estado_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/EstadoValidaciones/NuevoMostrar', compact('estado_validacione'));
   }
 
@@ -58,10 +66,28 @@ class EstadoValidacioneController extends Controller
 
     if ($estado_validacione->save()) {
       $result = ['successMessage' => 'EstadoValidacione creada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estado_validaciones",
+      "statement" => "insert",
+      "element" => $estado_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear el EstadoValidacione'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.estado_validaciones.index')->with($result);
   }
 
@@ -80,20 +106,56 @@ class EstadoValidacioneController extends Controller
 
     if ($estado_validacione->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estado_validaciones",
+      "statement" => "update",
+      "element" => $estado_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.estado_validaciones.index')->with($result);
   }
 
   public function destroy(EstadoValidacione $estado_validacione){
     if ($estado_validacione->delete()) {
       $result = ['successMessage' => 'EstadoValidacione eliminada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estado_validaciones",
+      "statement" => "destroy",
+      "element" => $estado_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el EstadoValidacione'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -103,12 +165,30 @@ class EstadoValidacioneController extends Controller
       $estado_validacione = EstadoValidacione::withTrashed()->findOrFail($id);
       $estado_validacione->restore();
       $result = ['successMessage' => 'EstadoValidacione restaurada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estado_validaciones",
+      "statement" => "restore",
+      "element" => $estado_validacione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el EstadoValidacione'];
       \Log::warning('EstadoValidacione@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 }

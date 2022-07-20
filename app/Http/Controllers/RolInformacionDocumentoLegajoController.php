@@ -56,6 +56,16 @@ class RolInformacionDocumentoLegajoController extends Controller
 
   public function show(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
     $rol_usuarios = null;
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrar', compact('rol_informacion_documento_legajo', 'rol_usuarios'));
   }
 
@@ -86,6 +96,16 @@ class RolInformacionDocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
@@ -102,6 +122,16 @@ class RolInformacionDocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
@@ -113,6 +143,16 @@ class RolInformacionDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Rol'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -128,6 +168,16 @@ class RolInformacionDocumentoLegajoController extends Controller
       \Log::warning('RolInformacionDocumentoLegajoController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -422,6 +472,16 @@ class RolInformacionDocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::find($informacion_role->rol_informacion_documento_legajo_id);
     $persona = Persona::find($rol_informacion_documento_legajo->persona_id);
 
@@ -477,6 +537,16 @@ class RolInformacionDocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
     
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
@@ -507,6 +577,16 @@ class RolInformacionDocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
     //return redirect()->back()->with($result);
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);

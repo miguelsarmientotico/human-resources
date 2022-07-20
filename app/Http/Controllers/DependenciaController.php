@@ -35,6 +35,14 @@ class DependenciaController extends Controller
   public function show(Dependencia $dependencia){
     //dd($dependencia);
     $dependencias = Dependencia::select('id', 'nombre')->get();
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "dependencias",
+      "statement" => "view",
+      "element" => $dependencia,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia','dependencias'));
   }
 
@@ -42,6 +50,16 @@ class DependenciaController extends Controller
   {
     $dependencia = null;
     $dependencias = Dependencia::select('id', 'nombre')->get();
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return Inertia::render('Escalafon/Dependencias/NuevoMostrar', compact('dependencia', 'dependencias'));
   }
 
@@ -65,6 +83,24 @@ class DependenciaController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el Dependencia'];
     }
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "dependencias",
+      "statement" => "insert",
+      "element" => $dependencia,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('escalafon.dependencias.index')->with($result);
   }
@@ -87,7 +123,25 @@ class DependenciaController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "dependencias",
+      "statement" => "update",
+      "element" => $dependencia,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.dependencias.index')->with($result);
   }
 
@@ -98,6 +152,24 @@ class DependenciaController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
     }
 
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "dependencias",
+      "statement" => "destroy",
+      "element" => $dependencia,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -107,11 +179,29 @@ class DependenciaController extends Controller
       $dependencia = Dependencia::withTrashed()->findOrFail($id);
       $dependencia->restore();
       $result = ['successMessage' => 'Dependencia restaurada con éxito'];
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "dependencias",
+        "statement" => "restore",
+        "element" => $dependencia,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 }

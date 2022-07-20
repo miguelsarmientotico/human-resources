@@ -42,6 +42,14 @@ class InformacionRolController extends Controller
     $tipo_categorias = TipoCategoria::select('id', 'descripcion')
       ->orderBy('descripcion', 'ASC')
       ->get();
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "informacion_roles",
+      "statement" => "view",
+      "element" => $informacion_role,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/InformacionRoles/NuevoMostrar', compact(
       'cargo_laborales',
       'tipo_categorias',
@@ -63,7 +71,6 @@ class InformacionRolController extends Controller
 
   public function store(Request $request)
   {
-    dd($request);
     $input = $request->validate([
       'codigo' => 'required',
       'estado' => 'required',
@@ -73,7 +80,6 @@ class InformacionRolController extends Controller
       'ubicacion_id' => 'required',
       'observacion' => 'required',
     ]);
-    dd($request);
     $informacion_rol = new InformacionRol;
     $informacion_rol->codigo = $request->codigo;
     $informacion_rol->estado = $request->estado;
@@ -91,6 +97,16 @@ class InformacionRolController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.informacion_roles.index')->with($result);
   }
 
@@ -119,6 +135,16 @@ class InformacionRolController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('escalafon.informacion_roles.index')->with($result);
   }
@@ -130,6 +156,16 @@ class InformacionRolController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
