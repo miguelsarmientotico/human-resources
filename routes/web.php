@@ -328,6 +328,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::post('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
     Route::delete('/eliminar_concepto/{concepto}', [RolInformacionDocumentoLegajoController::class, 'destroy'])->name('conceptoEliminar');
+    Route::get('rol_informacion_documento_legajo_patrimonio_concepto_lista/{concepto}', [RolInformacionDocumentoLegajoController::class, 'listarPatrimonioConcepto'])->name('rol_informacion_documento_legajo_patrimonio_concepto_lista');
+
 
     Route::post('/leyes/{leye}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('leyes.restore');
     Route::resource('leyes', RolInformacionDocumentoLegajoController::class);
@@ -425,6 +427,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::resource('ley_ingresos', LeyIngresosController::class);
     Route::resource('patrimonio_concept_info_rol', PatrimonioConceptosInformacionRolesController::class);
 
+  
     Route::post('/cargo_laborales/{cargo_laborale}/restaurar', [CargoLaboralController::class, 'restore'])->name('cargo_laborales.restore');
     Route::resource('cargo_laborales', CargoLaboralController::class);
 
@@ -532,6 +535,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
       Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
       Route::resource('reconocimientos', ReconocimientoController::class);
+
+      Route::get('/patrimonio_conceptos_informacion_roles/{concepto}', [RolInformacionDocumentoLegajoController::class, 'listarPatrimonioConcepto'])->name('patrimonio_conceptos_informacion_roles.show');
     });
 
     Route::post('/permissions/{permission}/restaurar', [PermissionController::class, 'restore'])->name('permissions.restore');
