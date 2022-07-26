@@ -175,12 +175,6 @@ export default {
           sortable: true,
         },
         {
-          key: "tipo",
-          label: "Tipo",
-          class: "text-center",
-          sortable: true,
-        },
-        {
           key: "estado",
           label: "Estado",
           class: "text-center",

@@ -16,104 +16,121 @@
       </div>
       <div class="card-body">
         <b-form>
-          <b-form-group id="input-group-1" label="Hora de Inicio:" label-for="example-input" label-align="left" style="text-align:left">
-            <b-input-group class="mb-3">
-              <b-form-input
-                id="example-input"
-                v-model="form.hora_inicio"
-                type="text"
-                placeholder="HH:mm:ss"
-                :disabled="accion == 'Mostrar'"
-              ></b-form-input>
-              <b-input-group-append>
-              <b-form-timepicker
-                v-model="form.hora_inicio"
-                button-only
-                right
-                show-seconds
-                locale="en"
-                :disabled="accion == 'Mostrar'"
-                aria-controls="example-input"
-                ></b-form-timepicker>
-              </b-input-group-append>
-            </b-input-group>
-            <div v-if="$page.props.errors.hora_inicio" class="text-danger">
-              {{ $page.props.errors.hora_inicio }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Hora Fin:" label-for="example-input" style="text-align:left">
-            <b-input-group class="mb-3">
-              <b-form-input
-                id="example-input"
-                v-model="form.hora_fin"
-                type="text"
-                placeholder="HH:mm:ss"
-                :disabled="accion == 'Mostrar'"
-              ></b-form-input>
-              <b-input-group-append>
-              <b-form-timepicker
-                v-model="form.hora_fin"
-                button-only
-                right
-                show-seconds
-                locale="en"
-                :disabled="accion == 'Mostrar'"
-                aria-controls="example-input"
-                ></b-form-timepicker>
-              </b-input-group-append>
-            </b-input-group>
-            <div v-if="$page.props.errors.hora_fin" class="text-danger">
-              {{ $page.props.errors.hora_fin }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-1" label="Fecha de Registro:" label-for="input-1" label-align="left" style="margin: 0 auto; margin-bottom:1rem; text-align:left">
-            <b-form-datepicker
-                id="imput-1"
-                v-model="form.fecha"
-                placeholder="Fecha de Asistencia"
-                :disabled="accion == 'Mostrar'"
-                required
-            ></b-form-datepicker>
-            <div v-if="$page.props.errors.fecha" class="text-danger">
-              {{ $page.props.errors.fecha }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-            <b-form-select 
-              id="input-9" 
-              v-model="form.estado"
-              :options="estados"
-              :disabled="accion == 'Mostrar'"
-            >
-            </b-form-select>
-            <div v-if="$page.props.errors.estado" class="text-danger">
-              {{ $page.props.errors.estado }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Tipo:" label-for="input-2">
-            <b-form-select 
-              id="input-9" 
-              v-model="form.tipo"
-              :options="tipos"
-              :disabled="accion == 'Mostrar'"
-            >
-            </b-form-select>
-            <div v-if="$page.props.errors.tipo" class="text-danger">
-              {{ $page.props.errors.tipo }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="DNI:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="dni"
-              placeholder="dni"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-            ></b-form-input>
-            <div v-if="$page.props.errors.dni" class="text-danger">
-              {{ $page.props.errors.dni }}
-            </div>                               
-          </b-form-group>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-1" label="Hora de Inicio:" label-for="example-input" label-align="left" style="text-align:left">
+                <b-input-group class="mb-3">
+                  <b-form-input
+                    id="example-input"
+                    v-model="form.hora_inicio"
+                    type="text"
+                    placeholder="HH:mm:ss"
+                    :disabled="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <b-input-group-append>
+                  <b-form-timepicker
+                    v-model="form.hora_inicio"
+                    button-only
+                    right
+                    show-seconds
+                    locale="en"
+                    :disabled="accion == 'Mostrar'"
+                    aria-controls="example-input"
+                    ></b-form-timepicker>
+                  </b-input-group-append>
+                </b-input-group>
+                <div v-if="$page.props.errors.hora_inicio" class="text-danger">
+                  {{ $page.props.errors.hora_inicio }}
+                </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-2" label="Hora Fin:" label-for="example-input" style="text-align:left">
+                <b-input-group class="mb-3">
+                  <b-form-input
+                    id="example-input"
+                    v-model="form.hora_fin"
+                    type="text"
+                    placeholder="hh:mm:ss"
+                    :disabled="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <b-input-group-append>
+                  <b-form-timepicker
+                    v-model="form.hora_fin"
+                    button-only
+                    right
+                    show-seconds
+                    locale="en"
+                    :disabled="accion == 'Mostrar'"
+                    aria-controls="example-input"
+                    ></b-form-timepicker>
+                  </b-input-group-append>
+                </b-input-group>
+                <div v-if="$page.props.errors.hora_fin" class="text-danger">
+                  {{ $page.props.errors.hora_fin }}
+                </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-1" label="Fecha de Registro:" label-for="input-1" label-align="left" style="margin: 0 auto; margin-bottom:1rem; text-align:left">
+                <b-form-datepicker
+                    id="imput-1"
+                    v-model="form.fecha"
+                    placeholder="Fecha de Asistencia"
+                    :disabled="accion == 'Mostrar'"
+                    required
+                ></b-form-datepicker>
+                <div v-if="$page.props.errors.fecha" class="text-danger">
+                  {{ $page.props.errors.fecha }}
+                </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            
+            <b-col>
+              <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
+                <b-form-select 
+                  id="input-9" 
+                  v-model="form.estado"
+                  :options="estados"
+                  :disabled="accion == 'Mostrar'"
+                >
+                </b-form-select>
+                <div v-if="$page.props.errors.estado" class="text-danger">
+                  {{ $page.props.errors.estado }}
+                </div>
+              </b-form-group>
+            </b-col>
+            <!-- <b-col>
+              <b-form-group id="input-group-2" label="Tipo:" label-for="input-2">
+                <b-form-select 
+                  id="input-9" 
+                  v-model="form.tipo"
+                  :options="tipos"
+                  :disabled="accion == 'Mostrar'"
+                >
+                </b-form-select>
+                <div v-if="$page.props.errors.tipo" class="text-danger">
+                  {{ $page.props.errors.tipo }}
+                </div>
+              </b-form-group>
+            </b-col> -->
+            <b-col>
+              <b-form-group id="input-group-2" label="DNI:" label-for="input-2">
+                <b-form-input
+                  id="input-2"
+                  v-model="dni"
+                  placeholder="Número de DNI"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.dni" class="text-danger">
+                  {{ $page.props.errors.dni }}
+                </div>                               
+              </b-form-group>
+            </b-col>
+          </b-row>
           <b-form-group id="input-group-2" label="Informacion Rol:" label-for="input-2">
             <b-form-select 
               id="input-9" 
@@ -176,12 +193,12 @@ export default {
           { value: 'Completa', text: 'Completa' },
           { value: 'Incompleta', text: 'Incompleta' },
         ],
-      tipos: 
+      /* tipos: 
         [
           { value: null, text: '-- Seleccione --', disabled: true },
           { value: 'Biometrico', text: 'Biometrico' },
           { value: 'Firma', text: 'Firma' },
-        ],
+        ], */
     };
   },
   created() {
@@ -196,7 +213,7 @@ export default {
         hora_fin: this.asistencia.hora_fin,
         fecha: this.asistencia.fecha,
         estado: this.asistencia.estado,
-        tipo: this.asistencia.tipo,
+        //tipo: this.asistencia.tipo,
         user_id: this.asistencia.user_id,
         informacion_rol_id: this.asistencia.informacion_rol_id,
       };
