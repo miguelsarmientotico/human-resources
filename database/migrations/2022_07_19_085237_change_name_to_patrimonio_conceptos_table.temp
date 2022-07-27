@@ -14,7 +14,7 @@ class ChangeNameToPatrimonioConceptosTable extends Migration
     public function up()
     {
         Schema::table('patrimonio_conceptos', function (Blueprint $table) {
-            $table->renameColumn('razon', 'porcentaje');
+            //$table->renameColumn('razon', 'porcentaje');
         });
     }
 
