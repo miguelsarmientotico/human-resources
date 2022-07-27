@@ -379,6 +379,10 @@ export default {
               name: "Aceptar Previas",
               path: route("control.aceptar_previas.iniciar"),
             },
+            {
+              name: "Cargar Biometricos",
+              path: route("control.biometricos.index"),
+            },
           ],
           icon: "uil-user",
         },

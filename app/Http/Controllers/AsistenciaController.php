@@ -72,7 +72,6 @@ class AsistenciaController extends Controller
         $asistencia->hora_fin = $request->hora_fin;
         $asistencia->fecha = $request->fecha;
         $asistencia->estado = $request->estado;
-        $asistencia->tipo = $request->tipo;
         $asistencia->user_id = \Auth::id();
         $asistencia->informacion_rol_id = $request->informacion_rol_id;
         \Log::info($asistencia);
@@ -136,7 +135,6 @@ class AsistenciaController extends Controller
         $asistencia->hora_fin = $request->hora_fin;
         $asistencia->fecha = $request->fecha;
         $asistencia->estado = $request->estado;
-        $asistencia->tipo = $request->tipo;
         $asistencia->user_id = \Auth::id();
         $asistencia->informacion_rol_id = $request->informacion_rol_id;
 

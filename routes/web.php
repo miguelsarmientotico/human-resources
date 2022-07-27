@@ -79,6 +79,7 @@ use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
 use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\VerificacionController;
+use App\Http\Controllers\BiometricoTempController;
 use App\Http\Controllers\TempInfoDireccioneController;
 use App\Http\Controllers\PreviaVacacionesController;
 
@@ -611,8 +612,12 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
       //Verificacion
       Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
       Route::resource('verificaciones', VerificacionController::class);
-
+      //
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
+      //Biometrico Temp
+      Route::post('/biometricos/upload', [BiometricoTempController::class , 'uploadBiometricoTemp'])->name('biometricos.upload');
+      Route::post('/biometricos/{biometrico}/restaurar', [BiometricoTempController::class, 'restore'])->name('biometricos.restore');
+      Route::resource('biometricos', BiometricoTempController::class);
     });
   });
 });
