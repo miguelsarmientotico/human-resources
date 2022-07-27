@@ -7,9 +7,9 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.previa_vacaciones.iniciar')">Lista de Grados</inertia-link>
+            <inertia-link :href="route('control.previa_vacaciones.iniciar')">Lista de Previas</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Grado</li>
+          <li class="breadcrumb-item active">{{ accion }} Previa</li>
         </ol>
       </div>
       <div class="card-body">
@@ -21,6 +21,7 @@
               placeholder="Fecha Inicio"
               autocomplete="off"
               type="date"
+              :min="min_fecha_inicio"
               :readonly="accion == 'Mostrar'"
             ></b-form-input>
             <div v-if="$page.props.errors.fecha_inicio" class="text-danger">
@@ -34,7 +35,8 @@
               placeholder="Fecha Fin"
               autocomplete="off"
               type="date"
-              :readonly="accion == 'Mostrar'"
+              :min="min_fecha_fin"
+              :readonly="accion == 'Mostrar' || !formData.fecha_inicio"
             ></b-form-input>
             <div v-if="$page.props.errors.fecha_inicio" class="text-danger">
               {{ $page.props.errors.fecha_inicio }}
@@ -44,7 +46,7 @@
             Registrar
           </b-button>
           <b-button
-            v-else-if="accion == 'Mostrar'"
+            v-else-if="accion == 'Mostrar' && formData.estado === 'Observado'"
             @click="accion = 'Editar'"
             variant="warning"
           >Editar</b-button
@@ -60,6 +62,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import moment from 'moment';
 
 export default {
   name: "control.misPrevias.show",
@@ -72,22 +75,34 @@ export default {
     return {
       accion: "",
       formData:this.previa_vacacione,
-
+      // minDate: moment(this.previa_vacacione.fecha_inicio).add(7, 'days').format("YYYY-MM-DD"),
       // ejemplo para los selects
       selected: null,
       options: [
           { value: null, text: 'Seleccione una opcion' }
-      ]
+      ],
       // datapicker'
     };
   },
+  computed: {
+    min_fecha_inicio () {
+      return moment().add(1, 'days').format('YYYY-MM-DD');
+    },
+    min_fecha_fin () {
+      return moment(this.formData.fecha_inicio).add(6, 'days').format("YYYY-MM-DD");
+    },
+  }, 
   created() {
-    
     if (!this.formData.id) {
       this.accion = "Crear";
     } else {
       this.accion = "Mostrar";
     }
+  },
+  watch: {
+    'formData.fecha_inicio': function() {
+        this.formData.fecha_fin = null;
+    },
   },
   methods: {
     formatter (value) {

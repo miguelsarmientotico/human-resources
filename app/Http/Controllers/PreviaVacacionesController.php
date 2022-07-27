@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
+use \Datetime;
 
 class PreviaVacacionesController extends Controller
 {
@@ -121,18 +122,20 @@ class PreviaVacacionesController extends Controller
      * @param  \App\Models\PreviaVacaciones  $previaVacaciones
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, PreviaVacaciones $previa)
+    public function update(Request $request, PreviaVacaciones $previa_vacacione)
     { 
-        $previa->fecha_inicio = $request->fecha_inicio;
-        $previa->fecha_fin = $request->fecha_fin;
-      
-          if ($previa->update()) {
+        try {
+            $previa_vacacione->fecha_inicio = $request->fecha_inicio;
+            $previa_vacacione->fecha_fin = $request->fecha_fin;
+            $previa_vacacione->estado = "Pendiente";
+            $previa_vacacione->update();
+
             $result = ['successMessage' => 'Previa actualizada con éxito'];
-          } else {
+        } catch (\Exception $e) {
             $result = ['errorMessage' => 'No se pudo actualizar la Previa'];
-          }
-      
-          return redirect()->route('control.previa_vacaciones.iniciar')->with($result);
+            Log::error('PreviaVacacionesController@update, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());   
+        }
+        return redirect()->route('control.previa_vacaciones.iniciar')->with($result);
     }
 
     /**
@@ -151,9 +154,9 @@ class PreviaVacacionesController extends Controller
         $persona = Auth::user()->persona;
         $contrato = RolInformacionDocumentoLegajo::where('persona_id', $persona->id)
                                 ->where('estado', 'A')
-                                // ->when($jefe, function ($query){
-                                //     return $query->where('isJefe', true);
-                                // })
+                                ->when($jefe, function ($query){
+                                    return $query->where('es_jefe', true);
+                                })
                                 ->first();
 
         return $contrato;
@@ -270,10 +273,11 @@ class PreviaVacacionesController extends Controller
     public function listarPreviasDependencia(Request $request)
     {
         $contratoJefe = $this->contratoActual(true);
-        
-        $previas = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
-                            $query->where('descripcion', 'DNI');
-                            }])
+
+        if($contratoJefe){
+            $previas = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
+                $query->where('descripcion', 'DNI');
+                }])
                 ->select('rol_informacion_documento_legajo_id', 'estado', 'fecha_inicio as start', 'fecha_fin as end', 'id')
                 ->whereHas('contrato', function($query) use($contratoJefe) {
                     $query->where('dependencia_id', $contratoJefe->dependencia_id);
@@ -285,6 +289,9 @@ class PreviaVacacionesController extends Controller
                 })
                 ->orderBy('id', 'ASC')
                 ->get();
+        }else{
+            $previas = array();
+        }
 
         return $previas;
     }
@@ -292,10 +299,10 @@ class PreviaVacacionesController extends Controller
     public function aceptarPrevia(Request $request, PreviaVacaciones $previa)
     {
         try {
-            Log::info($request);
-            Log::info($previa);
             $previa->estado = $request->estado;
-            if($request->estado == 'Observado'){
+            if($request->estado == 'Aceptado'){
+                $previa->observacion = null;
+            }else if($request->estado == 'Observado'){
                 $previa->observacion = $request->observacion;
             }
             $previa->update();
@@ -312,10 +319,24 @@ class PreviaVacacionesController extends Controller
         
         return $result;
     }
-    // public function observarPrevia(PreviaVacaciones $previa)
+    // public function mesesAdenda(PreviaVacaciones $previa, Request $request)
     // {
-    //     try {
-    //         $previa->estado='Observado';
+    //     try {            
+    //         $datetime1=new DateTime($request->fecha_inicio);
+    //         $datetime2=new DateTime($request->fecha_inicio);
+            
+    //         # obtenemos la diferencia entre las dos fechas
+    //         $interval=$datetime2->diff($datetime1);
+            
+    //         # obtenemos la diferencia en meses
+    //         $intervalMeses=$interval->format("%m");
+    //         # obtenemos la diferencia en años y la multiplicamos por 12 para tener los meses
+    //         $intervalAnos = $interval->format("%y")*12;
+ 
+    //         echo "hay una diferencia de ".($intervalMeses + $intervalAnos)." meses";
+
+    //         $contrato = RolInformacionDocumentoLegajo::first();
+    //         $contrato->meses_trabajados += $intervalMeses + $intervalAnos;
     //         $previa->update();
     //         $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
             
@@ -326,4 +347,6 @@ class PreviaVacacionesController extends Controller
         
     //     return $result;
     // }
+
+
 }
