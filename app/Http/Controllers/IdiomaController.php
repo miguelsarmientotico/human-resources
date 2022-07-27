@@ -60,6 +60,14 @@ class IdiomaController extends Controller
   }  
 
   public function show(Idioma $idioma){
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "idiomas",
+      "statement" => "view",
+      "element" => $idioma,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/Idiomas/NuevoMostrar', compact('idioma'));
   }
 
@@ -80,10 +88,28 @@ class IdiomaController extends Controller
 
     if ($idioma->save()) {
       $result = ['successMessage' => 'Idioma creado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "idiomas",
+      "statement" => "insert",
+      "element" => $idioma,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear el Idioma'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.idiomas.index')->with($result);
   }
 
@@ -97,20 +123,56 @@ class IdiomaController extends Controller
 
     if ($idioma->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "idiomas",
+      "statement" => "update",
+      "element" => $idioma,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.idiomas.index')->with($result);
   }
 
   public function destroy(Idioma $idioma){
     if ($idioma->delete()) {
       $result = ['successMessage' => 'Idioma eliminado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "idiomas",
+      "statement" => "destroy",
+      "element" => $idioma,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Idioma'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -120,12 +182,30 @@ class IdiomaController extends Controller
       $idioma = Idioma::withTrashed()->findOrFail($id);
       $idioma->restore();
       $result = ['successMessage' => 'Idioma restaurado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "idiomas",
+      "statement" => "restore",
+      "element" => $idioma,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el Idioma'];
       \Log::warning('IdiomaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 }

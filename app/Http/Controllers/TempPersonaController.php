@@ -34,6 +34,16 @@ class TempPersonaController extends Controller
 
   public function show(TempPersona $temp_perona){
     //dd($dependencia);
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     $temp_peronas = TempPersona::select('id', 'nombre')->get();
     return Inertia::render('Escalafon/TempPersonas/NuevoMostrar', compact('temp_persona','temp_personas'));
   }
@@ -66,6 +76,16 @@ class TempPersonaController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el Dependencia'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('escalafon.temp_personas.index')->with($result);
   }
 
@@ -101,6 +121,16 @@ class TempPersonaController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -111,6 +141,16 @@ class TempPersonaController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -125,6 +165,16 @@ class TempPersonaController extends Controller
       $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 }

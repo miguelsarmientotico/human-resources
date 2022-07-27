@@ -39,6 +39,16 @@ class IngresoController extends Controller
   }  
 
   public function show(Ingreso $ingreso){
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
     return Inertia::render('Escalafon/Ingresos/NuevoMostrar', compact('ingreso','tipo_periodos'));
   }
@@ -70,6 +80,16 @@ class IngresoController extends Controller
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     $informacion_role = InformacionRol::select('*' )
       ->where('id',$ingreso->informacion_rol_id)
       ->first();
@@ -98,6 +118,16 @@ class IngresoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('escalafon.ingresos.index')->with($result);
   }
@@ -109,6 +139,16 @@ class IngresoController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Ingreso'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -124,6 +164,16 @@ class IngresoController extends Controller
       \Log::warning('Ingreso@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -134,6 +184,16 @@ class IngresoController extends Controller
       $result = ['successMessage' => "Complete los Datos de Informacion Rol"];
       return redirect()->back()->with($result);
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     $ingresos = Ingreso::select('*')->where('informacion_rol_id',$informacion_role->id)
       ->orderBy('id', 'ASC')->get();
     return Inertia::render('Escalafon/Ingresos/ListarEspecifico', compact('informacion_role', 'ingresos'));
@@ -145,6 +205,16 @@ class IngresoController extends Controller
     $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
       ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
       ->first();
+      /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow',compact('rol_informacion_documento_legajo'))->with($result);
   }
@@ -184,6 +254,16 @@ class IngresoController extends Controller
       ->where('persona_id',$persona->id)
       ->first();
     $tipo_documento_legajos = TipoDocumentoLegajo::select('id', 'nombre')->get();
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return Inertia::render('Escalafon/Ingresos/NuevoMostrarEspecifico', compact('tipo_periodos','tipo_ingresos', 'ingreso','persona','documento_identidad', 'tipo_documento_legajos'));
   }
   public function ingresoinformacionrolupdate(Request $request, Ingreso $ingreso){
@@ -206,6 +286,16 @@ class IngresoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     //dd($result);
     $informacion_role = InformacionRol::find($ingreso->informacion_rol_id);
     //dd($informacion_role);

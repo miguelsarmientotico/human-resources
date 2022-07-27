@@ -32,6 +32,14 @@ class EstudioController extends Controller
   }  
 
   public function show(Estudio $estudio){
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estudios",
+      "statement" => "view",
+      "element" => $estudio,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/Estudios/NuevoMostrar', compact('estudio'));
   }
 
@@ -62,10 +70,28 @@ class EstudioController extends Controller
 
     if ($estudio->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estudios",
+      "statement" => "insert",
+      "element" => $estudio,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('general.estudios.index')->with($result);
   }
 
@@ -89,20 +115,56 @@ class EstudioController extends Controller
 
     if ($estudio->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estudios",
+      "statement" => "update",
+      "element" => $estudio,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->route('general.estudios.index')->with($result);
   }
 
   public function destroy(Estudio $estudio){
     if ($estudio->delete()) {
       $result = ['successMessage' => 'Area eliminada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estudios",
+      "statement" => "destroy",
+      "element" => $estudio,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -112,12 +174,30 @@ class EstudioController extends Controller
       $estudio = Estudio::withTrashed()->findOrFail($id);
       $estudio->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "estudios",
+      "statement" => "restore",
+      "element" => $estudio,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
       \Log::warning('EstudioController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 }

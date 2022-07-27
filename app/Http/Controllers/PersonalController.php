@@ -69,13 +69,15 @@ class PersonalController extends Controller
             ->orderBy('documento_identidades.id', 'ASC')
             ->get();
 
-        $ubicaciones = InfoDireccion::join('ubigeos as u', 'u.id', 'info_direcciones.ubigeo_id')
-            ->select('info_direcciones.*', 'u.*')
+        //$ubicaciones = InfoDireccion::join('ubigeos as u', 'u.id', 'info_direcciones.ubigeo_id')
+        $ubicaciones = InfoDireccion::select('*')
             ->where('info_direcciones.persona_id', $personal->id)
+            ->with('ubigeo_info.ubigeo_parent.ubigeo_parent')
             ->get();
 
         foreach($ubicaciones as $u)
         {
+            dd($u);
             if($u->ubigeo_info->parent_id != null){
                 $u->distrito = $u->ubigeo_info->id;
                 $u->provincia = $u->ubigeo_info->ubigeo_parent->id;

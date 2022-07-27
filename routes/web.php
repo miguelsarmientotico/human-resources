@@ -78,6 +78,7 @@ use App\Http\Controllers\TempDocumentoIdentidadeController;
 use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
 use App\Http\Controllers\AsistenciaController;
+use App\Http\Controllers\VerificacionController;
 use App\Http\Controllers\TempInfoDireccioneController;
 use App\Http\Controllers\PreviaVacacionesController;
 
@@ -611,8 +612,12 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
   });
   Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::name('control.')->prefix('control')->group(function () {
-      Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('control.asistencias.restore');
+      //Asistencias
+      Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('asistencias.restore');
       Route::resource('asistencias', AsistenciaController::class);
+      //Verificacion
+      Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
+      Route::resource('verificaciones', VerificacionController::class);
 
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
     });
@@ -634,7 +639,18 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/registro_previas', [PreviaVacacionesController::class, 'guardarRegistro'])->name('registro_previas.guardar');
     Route::get('/registro_previas/{previa}', [PreviaVacacionesController::class, 'mostrarRegistro'])->name('registro_previas.mostrar');    
     Route::put('/registro_previas/{previa}', [PreviaVacacionesController::class, 'actualizarRegistro'])->name('registro_previas.actualizar');
-    // Route::delete('/registro_previas/registro/{previa_id}', [PreviaVacacionesController::class, 'destroy'])->name('registro_previas.eliminar');
-    // Route::post('/registro_previas/registro/{previa_id}/restaurar', [PreviaVacacionesController::class, 'restore'])->name('registro_previas.restaurar');
+    //Aceptar Previas
+    Route::get('/aceptar_previas/iniciar', function () {
+      return Inertia::render('Control/AceptarPrevias/Listar');
+    })->name('aceptar_previas.iniciar');
+    Route::get('/aceptar_previas', [PreviaVacacionesController::class, 'listarPreviasDependencia'])->name('aceptar_previas.listar');
+    // Route::get('/aceptar_previas/{previa}', [PreviaVacacionesController::class, 'mostrarPrevia'])->name('aceptar_previas.mostrar');    
+    Route::post('/aceptar_previa/{previa}', [PreviaVacacionesController::class, 'aceptarPrevia'])->name('aceptar_previas.aceptar');
+    Route::post('/observar_previa/{previa}', [PreviaVacacionesController::class, 'observarPrevia'])->name('aceptar_previas.observar');
+    // Route::get('/appointments', 'AppointmentController@index');
+    // Route::get('/appointments/filter', 'AppointmentController@filter');
+    // Route::post('/appointments/new', 'AppointmentController@store');
+    // Route::patch('/appointments/{appointment}/edit', 'AppointmentController@update');
+    // Route::delete('/appointments/{appointment}', 'AppointmentController@destroy');
   });
 });

@@ -38,6 +38,16 @@ class TipoDiscapacidadController extends Controller
   }  
 
   public function show(TipoDiscapacidad $tipo_discapacidade){
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return Inertia::render('Escalafon/TipoDiscapacidades/NuevoMostrar', compact('tipo_discapacidade'));
   }
 
@@ -61,6 +71,16 @@ class TipoDiscapacidadController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el Tipo de Discapacidad'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('escalafon.tipo_discapacidades.index')->with($result);
   }
@@ -78,6 +98,16 @@ class TipoDiscapacidadController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
 
     return redirect()->route('escalafon.tipo_discapacidades.index')->with($result);
   }
@@ -89,6 +119,16 @@ class TipoDiscapacidadController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Tipo de Discapacidad'];
     }
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 
@@ -104,6 +144,16 @@ class TipoDiscapacidadController extends Controller
       \Log::warning('TipoDiscapacidadController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
     return redirect()->back()->with($result);
   }
 }

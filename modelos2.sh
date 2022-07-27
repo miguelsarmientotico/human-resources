@@ -40,3 +40,15 @@ php artisan make:migration update_info_validacion_observacion_estado_to_temp_inf
 php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_vacunas_table
 php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_estudios_table
 php artisan make:migration update_info_validacion_observacion_estado_to_temp_info_numeros_table
+
+
+/*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */

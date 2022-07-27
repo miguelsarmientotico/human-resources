@@ -372,8 +372,12 @@ export default {
               path: route("control.registro_previas.iniciar"),
             },
             {
-              name: "Mis Previas",
-              path: route("trabajador.datos-personales.index"),
+              name: "Verificaciones",
+              path: route("control.verificaciones.index"),
+            },
+            {
+              name: "Aceptar Previas",
+              path: route("control.aceptar_previas.iniciar"),
             },
           ],
           icon: "uil-user",

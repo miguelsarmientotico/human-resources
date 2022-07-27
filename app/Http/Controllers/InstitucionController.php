@@ -42,6 +42,14 @@ class InstitucionController extends Controller
 
   public function show(Institucion $institucione){
     $tipo_instituciones = TipoInstitucion::select('id', 'descripcion')->get();
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "instituciones",
+      "statement" => "view",
+      "element" => $institucione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
     return Inertia::render('Escalafon/Instituciones/NuevoMostrar', compact(
       'institucione',
@@ -77,6 +85,14 @@ class InstitucionController extends Controller
 
     if ($institucione->save()) {
       $result = ['successMessage' => 'Institución creada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "instituciones",
+      "statement" => "insert",
+      "element" => $institucione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear la Institución'];
     }
@@ -98,6 +114,14 @@ class InstitucionController extends Controller
 
     if ($institucione->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "instituciones",
+      "statement" => "update",
+      "element" => $institucione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
@@ -108,6 +132,14 @@ class InstitucionController extends Controller
   public function destroy(Institucion $institucione){
     if ($institucione->delete()) {
       $result = ['successMessage' => 'Institución eliminada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "instituciones",
+      "statement" => "destroy",
+      "element" => $institucione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Institución'];
     }
@@ -121,6 +153,14 @@ class InstitucionController extends Controller
       $institucione = Institucion::withTrashed()->findOrFail($id);
       $institucione->restore();
       $result = ['successMessage' => 'Institución restaurada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "instituciones",
+      "statement" => "restore",
+      "element" => $institucione,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el Institución'];

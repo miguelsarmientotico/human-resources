@@ -39,6 +39,14 @@ class ReconocimientoController extends Controller
 
   public function show(Reconocimiento $reconocimiento){
     $tipo_reconocimientos = TipoReconocimiento::select('id', 'descripcion')->get();
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "reconocimientos",
+      "statement" => "view",
+      "element" => $reconocimiento,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/Reconocimientos/NuevoMostrar', compact('reconocimiento', 'tipo_reconocimientos'));
   }
 
@@ -66,6 +74,14 @@ class ReconocimientoController extends Controller
 
     if ($reconocimiento->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "reconocimientos",
+      "statement" => "insert",
+      "element" => $reconocimiento,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
@@ -92,6 +108,14 @@ class ReconocimientoController extends Controller
 
     if ($reconocimiento->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "reconocimientos",
+      "statement" => "update",
+      "element" => $reconocimiento,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
@@ -111,6 +135,14 @@ class ReconocimientoController extends Controller
   public function destroy(Reconocimiento $reconocimiento){
     if ($reconocimiento->delete()) {
       $result = ['successMessage' => 'Reconocimiento eliminada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "reconocimientos",
+      "statement" => "destroy",
+      "element" => $reconocimiento,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Reconocimiento'];
     }
@@ -124,6 +156,14 @@ class ReconocimientoController extends Controller
       $reconocimiento = Reconocimiento::withTrashed()->findOrFail($id);
       $reconocimiento->restore();
       $result = ['successMessage' => 'Reconocimiento restaurada con éxito'];
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "reconocimientos",
+      "statement" => "restore",
+      "element" => $reconocimiento,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];

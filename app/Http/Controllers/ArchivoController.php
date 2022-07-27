@@ -32,6 +32,14 @@ class ArchivoController extends Controller
   }  
 
   public function show(Archivo $archivo){
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "archivos",
+      "statement" => "view",
+      "element" => $archivo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return Inertia::render('Escalafon/Archivos/NuevoMostrar', compact('archivo'));
   }
 
@@ -61,6 +69,14 @@ class ArchivoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "archivos",
+      "statement" => "insert",
+      "element" => $archivo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
 
     return redirect()->route('escalafon.archivos.index')->with($result);
   }
@@ -84,6 +100,14 @@ class ArchivoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "archivos",
+      "statement" => "update",
+      "element" => $archivo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
 
     return redirect()->route('escalafon.archivos.index')->with($result);
   }
@@ -95,6 +119,14 @@ class ArchivoController extends Controller
       $result = ['errorMessage' => 'No se pudo eliminar el Area'];
     }
 
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "archivos",
+      "statement" => "destroy",
+      "element" => $archivo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
     return redirect()->back()->with($result);
   }
 
@@ -104,6 +136,14 @@ class ArchivoController extends Controller
       $archivo = Archivo::withTrashed()->findOrFail($id);
       $archivo->restore();
       $result = ['successMessage' => 'Area restaurada con éxito'];
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "archivo",
+        "statement" => "restore",
+        "element" => $archivo,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
