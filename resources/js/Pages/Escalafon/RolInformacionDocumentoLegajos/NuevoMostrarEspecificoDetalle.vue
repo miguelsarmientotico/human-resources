@@ -586,8 +586,8 @@
                         <b-row>
                             
                           <b-col cols="9" class="text-left">
-                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b> <span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.descripcion}}</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                            <b>ENLACE: </b><span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_conceptos.enlace_documento}}</span></p> 
+                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b> <span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_concepto_select.descripcion}}</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <b>ENLACE: </b><span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_concepto_select.enlace_documento}}</span></p> 
                           </b-col>
                           
                           <b-col cols="3" class="text-right">
@@ -756,7 +756,7 @@
                         </template>
                         <template v-slot:cell(acciones)="row">
                           <b-button
-                            v-if="!row.item.deleted_at"
+                            v-if="!row.item.flag"
                             variant="danger"
                             size="sm"
                             title="Eliminar"
@@ -764,7 +764,7 @@
                           >
                             <b-icon icon="trash"></b-icon>
                           </b-button>
-                           <b-button
+                           <!-- <b-button
                               v-else
                               variant="success"
                               size="sm"
@@ -772,7 +772,7 @@
                               @click="restaurarLey(row.item)"
                             >
                               <b-icon icon="check"></b-icon>
-                           </b-button>
+                           </b-button> -->
                         </template>
                         </b-table>
                       </b-alert>
@@ -834,7 +834,9 @@ export default {
           // monto: null,
           // razon: null,
           rol_informacion_documento_legajo_id:null,
-          documento_patrimonio_concepto: null,        
+          documento_patrimonio_concepto: null, 
+          select_id:null,
+          seleccionado_descripcion:null,       
       },
       fields: [
         {
@@ -860,7 +862,7 @@ export default {
         },
         {
           key: 'razon',
-          label: 'RAZON',
+          label: 'Multiplicador',
           sortable: true,
           class: "text-center",
         },
@@ -1080,16 +1082,18 @@ export default {
     // }
   },
   created() {
-    console.log("documento_patrimonio_concepto_planillas",this.documento_patrimonio_concepto_planillas);
-    console.log("documento_patrimonio_concepto_select",this.documento_patrimonio_concepto_select);
-    console.log("patrimonio_concepto_informacion_rol",this.patrimonio_concepto_informacion_rol);
-    console.log("patrimonio_concepto",this.patrimonio_concepto);
-    console.log("patrimonio_concepto",this.patrimonio_concepto);
-    console.log("lista_patrimonio_concepto",this.lista_patrimonio_concepto);
-    console.log("documento_patrimonio_conceptos",this.documento_patrimonio_conceptos);
+    // console.log("documento_patrimonio_concepto_planillas",this.documento_patrimonio_concepto_planillas);
+    // console.log("documento_patrimonio_concepto_select",this.documento_patrimonio_concepto_select);
+    // console.log("patrimonio_concepto_informacion_rol",this.patrimonio_concepto_informacion_rol);
+    // console.log("patrimonio_concepto",this.patrimonio_concepto);
+    // console.log("patrimonio_concepto",this.patrimonio_concepto);
+    // console.log("lista_patrimonio_concepto",this.lista_patrimonio_concepto);
+    // console.log("documento_patrimonio_conceptos",this.documento_patrimonio_conceptos);
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
+    
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
+
     //console.log("rol filtrado", this.rolesfiltrado);
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo);
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo.id);
@@ -1099,9 +1103,14 @@ export default {
     //console.log("tipo_categorias", this.tipo_categorias);
     //console.log("person", this.persona);
     //console.log("accion rol",this.rol_informacion_documento_legajo);
-    if(this.lista_patrimonio_concepto.length>0){
-      this.calcularMonto(this.lista_patrimonio_concepto); 
+
+    console.log("patrimonio concepto",this.lista_patrimonio_concepto);
+    if(this.lista_patrimonio_concepto){
+      if(this.lista_patrimonio_concepto.length>0){
+        this.calcularMonto(this.lista_patrimonio_concepto); 
+      }
     }
+    
 
     if(this.$page.props.successMessage){
       this.tabIndex++;
@@ -1109,6 +1118,7 @@ export default {
     }
     if (!this.rol_informacion_documento_legajo || !this.rol_informacion_documento_legajo.id) {
       this.accionRol = "Crear";
+      console.log("creacion",this.accionRol);
       this.accionInfo = "Crear";
       this.formRolInformacion = {
         persona_id: this.persona.id,
@@ -1175,6 +1185,11 @@ export default {
     //console.log("acction", this.accion);
     //debugger;
   },
+   computed: {
+    actualizarDrop(valor) {
+       this.documento_patrimonio_concepto_planillas = valor;
+    },
+  },
   methods: {
     calcularMonto(lista_patrimonio_concepto){
       this.monto_pago_total = 0;
@@ -1198,7 +1213,9 @@ export default {
       let formData = new FormData();
       //this.patrimonio_concepto_informacion_rol
       this.patrimonioForm.rol_informacion_documento_legajo_id = this.patrimonio_concepto_informacion_rol.rol_informacion_documento_legajo_id;
-      // console.log("viste robert",this.patrimonioForm);
+      this.patrimonioForm.select_id = this.documento_patrimonio_concepto_select
+      // this.patrimonioForm.documento_patrimonio_concepto
+      
       const json = JSON.stringify(this.patrimonioForm);
       
       formData.append("patrimonioForm", json);
@@ -1207,6 +1224,8 @@ export default {
         .then((response) => {
           this.show_mensaje(response.data.mensaje, response.data.status);
           this.lista_patrimonio_concepto = response.data.lista_patrimonio_concepto;
+          this.documento_patrimonio_concepto_planillas = response.data.documento_patrimonio_concepto_planillas;
+          this.patrimonioForm.documento_patrimonio_concepto = 0;
           this.calcularMonto(this.lista_patrimonio_concepto); 
           this.refreshTable();
         })
@@ -1214,7 +1233,7 @@ export default {
           console.log("Error:" + error);
         });
     },
-    eliminarLey(item) {
+    async eliminarLey(item) {
       this.$bvModal
         .msgBoxConfirm("¿Esta seguro de querer desactivar", {
           title: "Desactivar concepto ley",
@@ -1227,13 +1246,41 @@ export default {
           if (value) {
             // axios.delete('escalafon/leyes/'+item.id,{_method: 'delete'})
             // this.$inertia.delete(route("escalafon.leyes.destroyley", [item.id]));
-            console.log("el item", item);
-            this.$inertia.delete(
-              route("escalafon.conceptoEliminar", [item.id])
-            );
+            let formData = new FormData();
+            const json = JSON.stringify(this.documento_patrimonio_concepto_planillas);
+            formData.append("listaDocPatriConcepto", json);
+            console.log("lista drop",this.documento_patrimonio_concepto_planillas);
+         
+            axios
+              .post(route("escalafon.rol_informacion_documento_legajo_patrimonio_concepto_lista",item.id),formData)
+              .then((response) => {
+            
+                this.lista_patrimonio_concepto = response.data.lista_patrimonio_concepto;
+                this.documento_patrimonio_concepto_planillas.length = 0;
+                console.log("Arreglo",this.documento_patrimonio_concepto_planillas);
+                console.log("Arreglo 2 ",response.data.documento_patrimonio_seleccion_actual);
+                this.documento_patrimonio_concepto_planillas = response.data.documento_patrimonio_seleccion_actual;
+                console.log("Arreglo 3 ",this.documento_patrimonio_concepto_planillas);
+                console.log("selector",response.data.documento_patrimonio_seleccion_actual);
+                console.log("Lista",this.documento_patrimonio_concepto_planillas);
+
+                // response.data.documento_patrimonio_seleccion_actual.forEach(element2 => {
+                //      let nuevo = this.documento_patrimonio_concepto_planillas.find(element => element.id == element2.id);
+                //      if(!nuevo){
+                //       this.documento_patrimonio_concepto_planillas.push(element2);
+                //      }
+                // });
+                // this.documento_patrimonio_concepto_planillas.push(response.data.documento_patrimonio_seleccion_actual);
+                this.calcularMonto(this.lista_patrimonio_concepto); 
+                  // this.calcularMonto(response.data.lista_patrimonio_concepto); 
+              })
+              .catch((error) => {
+                console.log(error);
+              })
+        
             // this.refreshTable();
-            console.log("este es",this.$page.props.successMessage);
-            this.calcularMonto(this.$page.props.successMessage);
+            // console.log("este es",this.$page.props.listaPatrimonio);
+            // this.calcularMonto(this.$page.props.listaPatrimonio);
           }
         });
     },

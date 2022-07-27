@@ -81,6 +81,7 @@ class LeyIngresosController extends Controller
       $documento_patrimonio = new DocumentoPatrimonioConcepto;
       $documento_patrimonio->descripcion = $form->descripcion;
       $documento_patrimonio->enlace_documento = $form->enlace_documento;
+      $documento_patrimonio->nivel =$form->nivel;
       $documento_patrimonio->save();
     //  if($form_patrimonio_concepto[0]->id == null){
           foreach($form_patrimonio_concepto as $data){      
