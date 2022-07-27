@@ -14,7 +14,7 @@ class ChangeNameToTipoMovimientosTable extends Migration
     public function up()
     {
         Schema::table('tipo_movimientos', function (Blueprint $table) {
-            $table->renameColumn('razon', 'multiplicador');
+            //$table->renameColumn('razon', 'multiplicador');
         });
     }
 

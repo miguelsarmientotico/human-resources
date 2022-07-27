@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class ChangeDateToRolInformacionDocumentoLegajosTable extends Migration
+class ChangeDates2ToRolInformacionDocumentoLegajosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,7 +14,8 @@ class ChangeDateToRolInformacionDocumentoLegajosTable extends Migration
     public function up()
     {
         Schema::table('rol_informacion_documento_legajos', function (Blueprint $table) {
-            //
+           $table->boolean('es_jefe')->nullable()->comment('si es jefe');
+            $table->date('fecha_inicio_acumulado')->change(); //
         });
     }
 
