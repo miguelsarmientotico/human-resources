@@ -13,6 +13,7 @@ class TipoPeriodo extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'id',
         'descripcion',
     ];
 }

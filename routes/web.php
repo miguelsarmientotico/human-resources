@@ -77,8 +77,10 @@ use App\Http\Controllers\TempPersonaController;
 use App\Http\Controllers\TempDocumentoIdentidadeController;
 use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
-
+use App\Http\Controllers\AsistenciaController;
+use App\Http\Controllers\VerificacionController;
 use App\Http\Controllers\TempInfoDireccioneController;
+use App\Http\Controllers\PreviaVacacionesController;
 
 /*
  * Tab de Validaciones Controllers
@@ -297,6 +299,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::get('/ingresoinformacionrol/{informacion_role}', [IngresoController::class, 'ingresoinformacionrol'])->name('ingresoinformacionrol');
     Route::get('/ingresoinformacionrolcreate/{informacion_role}', [IngresoController::class, 'ingresoinformacionrolcreate'])->name('ingresoinformacionrolcreate');
+    
     Route::get('/ingresoinformacionrolshow/{ingreso}', [IngresoController::class, 'ingresoinformacionrolshow'])->name('ingresoinformacionrolshow');
     Route::put('/ingresoinformacionrolupdate/{ingreso}', [IngresoController::class, 'ingresoinformacionrolupdate'])->name('ingresoinformacionrolupdate');
 
@@ -324,6 +327,12 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/rol_informacion_documento_legajo_persona_create/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonacreate'])->name('rolinformaciondocumentolegajopersonacreate');
     Route::get('/rol_informacion_documento_legajo_persona_show/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonashow'])->name('rolinformaciondocumentolegajopersonashow');
 
+    Route::post('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
+    Route::delete('/eliminar_concepto/{concepto}', [RolInformacionDocumentoLegajoController::class, 'destroy'])->name('conceptoEliminar');
+
+    Route::post('/leyes/{leye}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('leyes.restore');
+    Route::resource('leyes', RolInformacionDocumentoLegajoController::class);
+
     Route::post('/rol_informacion_documento_legajo_persona_rolstore', [RolInformacionDocumentoLegajoController::class, 'rolstore'])->name('rolstore');
     Route::post('/rol_informacion_documento_legajo_persona_informacionrol', [RolInformacionDocumentoLegajoController::class, 'rolinformacionstore'])->name('rolinformacionstore');
     Route::put('/rol_informacion_documento_legajo_persona_rolupdate/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolupdate'])->name('rolupdate');
@@ -335,7 +344,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/ubigeos/{ubigeo}/restaurar', [UbigeoController::class, 'restore'])->name('ubigeos.restore');
     Route::resource('ubigeos', UbigeoController::class);
 
-    Route::post('/ubicaciones/{ubicacione}/restaurar', [UbicaionController::class, 'restore'])->name('ubicaciones.restore');
+    Route::post('/ubicaciones/{ubicacione}/restaurar', [UbicacionController::class, 'restore'])->name('ubicaciones.restore');
     Route::resource('ubicaciones', UbicacionController::class);
 
     Route::post('/tipo_reconocimientos/{tipo_reconocimiento}/restaurar', [TipoReconocimientoController::class, 'restore'])->name('tipo_reconocimientos.restore');
@@ -469,7 +478,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::resource('temp_info_estudios', TempInfoEstudioController::class);
 
     Route::post('/temp_info_familiares/{temp_info_familiares}/restaurar', [TempInfoFamiliareController::class, 'restore'])->name('temp_info_familiares.restore');
-    Route::resource('temp_info_familiares', empInfoFamiliareController::class);
+    Route::resource('temp_info_familiares', TempInfoFamiliareController::class);
 
     Route::post('/temp_info_numeros/{temp_info_numeros}/restaurar', [TempInfoNumeroController::class, 'restore'])->name('temp_info_numeros.restore');
     Route::resource('temp_info_numeros', TempInfoNumeroController::class);
@@ -593,5 +602,48 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
     Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
+  });
+  Route::group(['middleware' => ['role:Escalafon']], function () {
+    Route::name('control.')->prefix('control')->group(function () {
+      //Asistencias
+      Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('asistencias.restore');
+      Route::resource('asistencias', AsistenciaController::class);
+      //Verificacion
+      Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
+      Route::resource('verificaciones', VerificacionController::class);
+
+      Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
+    });
+  });
+});
+Route::group(['middleware' => ['role:Escalafon']], function () {
+  Route::name('control.')->prefix('control')->group(function () {
+    //Mis Previas
+    Route::get('/previa_vacaciones/iniciar', function () {
+      return Inertia::render('Control/MisPrevias/Listar');
+    })->name('previa_vacaciones.iniciar');
+    Route::resource('previa_vacaciones', PreviaVacacionesController::class);
+    //Registro de Previas
+    Route::get('/registro_previas/iniciar', function () {
+      return Inertia::render('Control/RegistroPrevias/Listar');
+    })->name('registro_previas.iniciar');
+    Route::get('/registro_previas', [PreviaVacacionesController::class, 'listarPrevias'])->name('registro_previas.listar');
+    Route::get('/registro_previas/crear', [PreviaVacacionesController::class, 'crearRegistro'])->name('registro_previas.crear'); 
+    Route::post('/registro_previas', [PreviaVacacionesController::class, 'guardarRegistro'])->name('registro_previas.guardar');
+    Route::get('/registro_previas/{previa}', [PreviaVacacionesController::class, 'mostrarRegistro'])->name('registro_previas.mostrar');    
+    Route::put('/registro_previas/{previa}', [PreviaVacacionesController::class, 'actualizarRegistro'])->name('registro_previas.actualizar');
+    //Aceptar Previas
+    Route::get('/aceptar_previas/iniciar', function () {
+      return Inertia::render('Control/AceptarPrevias/Listar');
+    })->name('aceptar_previas.iniciar');
+    Route::get('/aceptar_previas', [PreviaVacacionesController::class, 'listarPreviasDependencia'])->name('aceptar_previas.listar');
+    // Route::get('/aceptar_previas/{previa}', [PreviaVacacionesController::class, 'mostrarPrevia'])->name('aceptar_previas.mostrar');    
+    Route::post('/aceptar_previa/{previa}', [PreviaVacacionesController::class, 'aceptarPrevia'])->name('aceptar_previas.aceptar');
+    Route::post('/observar_previa/{previa}', [PreviaVacacionesController::class, 'observarPrevia'])->name('aceptar_previas.observar');
+    // Route::get('/appointments', 'AppointmentController@index');
+    // Route::get('/appointments/filter', 'AppointmentController@filter');
+    // Route::post('/appointments/new', 'AppointmentController@store');
+    // Route::patch('/appointments/{appointment}/edit', 'AppointmentController@update');
+    // Route::delete('/appointments/{appointment}', 'AppointmentController@destroy');
   });
 });

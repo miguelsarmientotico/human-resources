@@ -170,7 +170,7 @@
         </b-button>
       </div>
       <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
-        <b-card-body class="text-center tw-justify-items-center">
+        <b-card-body class="text-center tw-justify-items-center"> 
           <div
             class="border border-secondary rounded text-secondary m-3 p-3"
             style="border-width: 3px !important"

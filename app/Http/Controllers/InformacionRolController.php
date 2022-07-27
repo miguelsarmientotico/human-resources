@@ -7,6 +7,7 @@ use App\Models\InformacionRol;
 use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\CargoLaboral;
 use App\Models\TipoCategoria;
+use App\Models\DocumentoIdentidad;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -199,5 +200,23 @@ class InformacionRolController extends Controller
   public function informacionrolridlshow(Persona $persona, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
     return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'rol_informacion_documento_legajo'));
+  }
+
+  public function informacion_roles($dni) {
+    $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $dni)->first();
+    if($documento_identidad!=null) {
+      $informacion_roles = InformacionRol::with('rol_informacion_documento_legajo.categoria_trabajador', 'rol_informacion_documento_legajo.dependencia')
+                                    ->whereHas('rol_informacion_documento_legajo', function($query) use($documento_identidad) {
+                                        $query->where('persona_id', $documento_identidad->persona->id);
+                                    })->get();
+      $info_roles = array();
+      foreach ($informacion_roles as $indice => $info_rol) {
+        $info_roles[$indice]['value'] = $info_rol->id;
+        $info_roles[$indice]['text'] = $info_rol->rol_informacion_documento_legajo->categoria_trabajador->nombre . " - " . 
+                                        $info_rol->rol_informacion_documento_legajo->dependencia->nombre;            
+      }
+      return $info_roles;
+    }
+    return null;
   }
 }
