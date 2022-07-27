@@ -85,8 +85,8 @@
           :sort-desc:sync="sortDesc"
           :sort-direction="sortDirection"
           @filtered="onFiltered"
-          empty-text="No hay legajos para mostrar"
-          empty-filtered-text="No hay legajos que coincidan con su búsqueda."
+          empty-text="No hay asistencias para mostrar"
+          empty-filtered-text="No hay asistencias que coincidan con su búsqueda."
         >
           <template v-slot:cell(fecha_)="row">
               {{ row.item.fecha | fecha }}
