@@ -22,7 +22,7 @@ use App\Models\InfoNumeros;
 use App\Models\InfoMedica;
 use App\Models\TipoVacuna;
 use App\Models\Ingreso;
-
+use App\Models\PersonasRestore;
 use App\Models\ModelRoles;
 use App\Models\TempPersona;
 use App\Models\TempInfoNumero;
@@ -231,8 +231,27 @@ class PersonalController extends Controller
 
     public function update(Request $request, Persona $personal)
     {
+        // $lista_persona_restore = PersonasRestore::select('id','nombres','apellido_paterno','apellido_materno','num_doc')->get();
+        //     foreach ((object) $lista_persona_restore as  $persona_restore) {
+        //         $persona = Persona::select('personas.*')
+        //         ->join('documento_identidades','personas.id','=','documento_identidades.persona_id')
+        //         // ->where('apellido_paterno','!=',$persona->apellido_paterno)
+        //         ->where('nombres','!=',$persona_restore->nombres)
+        //         ->where('documento_identidades.numero_documento',$persona_restore->num_doc)
+        //         ->first();
+        //         if($persona){
+                   
+        //             $persona->apellido_paterno =$persona_restore->apellido_paterno;
+        //             $persona->apellido_materno =$persona_restore->apellido_materno;
+        //             $persona->nacionalidad = 'PERU';
+        //             $personal = $persona;
+        //             $persona->update();
+        //             \Log::info("Actualizado");
+       
 
-
+        //         }
+        //     }
+        
         try {
             \DB::beginTransaction();
             
