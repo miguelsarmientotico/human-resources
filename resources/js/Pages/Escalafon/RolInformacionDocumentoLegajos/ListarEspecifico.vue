@@ -116,7 +116,7 @@
           small
           responsive
           stacked="md"
-          :items="rol_informacion_documento_legajos"
+          :items="myProvider"
           :fields="fields"
           :current-page="currentPage"
           :per-page="perPage"
@@ -273,10 +273,10 @@ export default {
       this.$refs.tbl_personas.refresh();
     },
     myProvider(ctx) {
-      console.log(this.rol_informacion_documento_legajos);
+      //console.log(this.rol_informacion_documento_legajos);
 
-      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&persona_id=" + 1;
-
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&persona_id=" + this.persona.id;
+      //debugger;
       if (ctx.filter !== "" && ctx.filter !== null) {
         params += "&filter=" + ctx.filter;
       }
