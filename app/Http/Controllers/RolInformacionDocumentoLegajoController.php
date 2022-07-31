@@ -274,7 +274,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->orderby('id', 'asc')->get();
     //dd($rol_informacion_documento_legajos);
     $roles= Rol::select('id', 'name' )
-      ->orderBy('name', 'ASC')
+      ->orderBy('id', 'ASC')
       ->get();
     $rol_usuarios = null;
     $documento_identidad = DocumentoIdentidad::select('*' )
