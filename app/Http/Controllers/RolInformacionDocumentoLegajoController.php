@@ -39,7 +39,16 @@ class RolInformacionDocumentoLegajoController extends Controller
     if(!$request->has('page')){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/Listar');
     }
-    $query = RolInformacionDocumentoLegajo::where('persona_id', 'like', '%' . $request->filter . '%')
+//where('tipo_trabajador', 'like', '%' . $request->filter . '%')
+    $query = RolInformacionDocumentoLegajo::select('*')
+      ->where('id', 'like', '%' . $request->filter . '%')
+      ->with('informacion_rol')
+      ->with('tipo_trabajador')
+      ->with('condicion_trabajador')
+      ->with('categoria_trabajador')
+      ->with('dependencia')
+      ->with('ubicacion')
+      ->where('persona_id', $request->persona_id)
       ->orderBy('id', 'ASC');
     //$query = RolInformacionDocumentoLegajo::where('rol_id', 'like', '%' . $request->filter . '%')
       //->orderBy('id', 'ASC');
