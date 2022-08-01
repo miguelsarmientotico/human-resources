@@ -33,7 +33,7 @@ class TabDatosVacunacionesController extends Controller
 
     $temp_info_vacunaciones = TempInfoVacuna::select('*')
       ->where('info_validacion_id', $info_validacion->id)
-      ->with('documento_legajo', 'tipo_vacuna')
+      ->with('documento_legajo.archivo', 'tipo_vacuna')
       ->orderBy('id', 'ASC')
       ->get();
 
