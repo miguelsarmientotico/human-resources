@@ -85,7 +85,7 @@ class LeyIngresosController extends Controller
       $documento_patrimonio->save();
     //  if($form_patrimonio_concepto[0]->id == null){
           foreach($form_patrimonio_concepto as $data){      
-           //  \Log::info($data->monto);
+                \Log::info("tipo movimiento ".$data->tipo_movimiento_id);
                $patrimonio_concepto = new PatrimonioConcepto;
                $patrimonio_concepto->descripcion = $data->descripcion;
                $patrimonio_concepto->monto = $data->monto;
