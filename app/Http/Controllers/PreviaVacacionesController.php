@@ -33,14 +33,8 @@ class PreviaVacacionesController extends Controller
                     })
                     ->orderBy('id', 'ASC');
         }else{
-            $query = PreviaVacaciones::
-                    where(function ($query) use($request) {
-                        $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')            
-                        ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
-                    })
-                    ->orderBy('id', 'ASC');
-        }
-                               
+            $query = array();
+        }              
 
         $sortby = $request->sortby;
 
@@ -152,12 +146,17 @@ class PreviaVacacionesController extends Controller
     public function contratoActual(bool $jefe = false){
         // $user = UsersValidacionesAtencion::with('validacion')->where('user_id', Auth::id())->first();
         $persona = Auth::user()->persona;
-        $contrato = RolInformacionDocumentoLegajo::where('persona_id', $persona->id)
+        if($persona){
+            $contrato = RolInformacionDocumentoLegajo::where('persona_id', $persona->id)
                                 ->where('estado', 'A')
                                 ->when($jefe, function ($query){
                                     return $query->where('es_jefe', true);
                                 })
                                 ->first();
+        }else{
+            $contrato = null;
+        }
+        
 
         return $contrato;
     }
@@ -319,34 +318,33 @@ class PreviaVacacionesController extends Controller
         
         return $result;
     }
-    // public function mesesAdenda(PreviaVacaciones $previa, Request $request)
-    // {
-    //     try {            
-    //         $datetime1=new DateTime($request->fecha_inicio);
-    //         $datetime2=new DateTime($request->fecha_inicio);
+    public function mesesAdenda(PreviaVacaciones $previa, Request $request)
+    {
+        try {            
+            $datetime1=new DateTime($request->fecha_inicio);
+            $datetime2=new DateTime($request->fecha_inicio);
             
-    //         # obtenemos la diferencia entre las dos fechas
-    //         $interval=$datetime2->diff($datetime1);
+            # obtenemos la diferencia entre las dos fechas
+            $interval=$datetime2->diff($datetime1);
             
-    //         # obtenemos la diferencia en meses
-    //         $intervalMeses=$interval->format("%m");
-    //         # obtenemos la diferencia en años y la multiplicamos por 12 para tener los meses
-    //         $intervalAnos = $interval->format("%y")*12;
+            # obtenemos la diferencia en meses
+            // $intervalMeses=$interval->format("%m");
+            Log::info($interval->days);
+            # obtenemos la diferencia en años y la multiplicamos por 12 para tener los meses
+            // $intervalAnos = $interval->format("%y")*12;
  
-    //         echo "hay una diferencia de ".($intervalMeses + $intervalAnos)." meses";
+            // echo "hay una diferencia de ".($intervalMeses + $intervalAnos)." meses";
 
-    //         $contrato = RolInformacionDocumentoLegajo::first();
-    //         $contrato->meses_trabajados += $intervalMeses + $intervalAnos;
-    //         $previa->update();
-    //         $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
+            $contrato = RolInformacionDocumentoLegajo::first();
+            $contrato->meses_trabajados += $interval->days;
+            $contrato->update();
+            $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
             
-    //     } catch (\Throwable $e) {
-    //         Log::warning('PreviaVacacionesController@observarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-    //         $result = ['errorMessage' => 'No se pudo observar la previa','error' => true];
-    //     }
+        } catch (\Throwable $e) {
+            Log::warning('PreviaVacacionesController@observarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $result = ['errorMessage' => 'No se pudo observar la previa','error' => true];
+        }
         
-    //     return $result;
-    // }
-
-
+        return $result;
+    }
 }
