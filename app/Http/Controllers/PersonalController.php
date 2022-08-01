@@ -77,7 +77,7 @@ class PersonalController extends Controller
 
         foreach($ubicaciones as $u)
         {
-            dd($u);
+            // dd($u);
             if($u->ubigeo_info->parent_id != null){
                 $u->distrito = $u->ubigeo_info->id;
                 $u->provincia = $u->ubigeo_info->ubigeo_parent->id;

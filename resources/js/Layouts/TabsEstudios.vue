@@ -337,8 +337,21 @@ export default {
       else if(this.accion == "Editar")
         this.actualizar();
     },
-    formatter (value) {
-      return String(value).substring(0,100).toUpperCase();
+    formatter (value, event) {
+      // return String(value).substring(0,50).toUpperCase();
+      const {
+        target: {
+          selectionEnd,
+          selectionStart
+        }
+      } = event
+
+      setTimeout(() => {
+        event.target.selectionStart = selectionStart;
+        event.target.selectionEnd = selectionEnd;
+      })
+
+      return value.replace(/\s+/g, ' ').toUpperCase();
     },
     isText (event) {
       if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
