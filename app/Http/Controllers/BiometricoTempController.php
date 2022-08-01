@@ -145,21 +145,38 @@ class BiometricoTempController extends Controller
 
         return redirect()->back()->with($result);
     }
-
+    public function procesar(){
+        
+    }
     public function uploadBiometricoTemp(Request $request)
     {
-        $txt_file = fopen($request->archivo,'r');
-        $a = 1;
-        while ($line = fgets($txt_file)) {
-            $rows = explode(',', $line);
-            
-            \Log::info($line);
-            $a++;
+        try {
+            DB::beginTransaction();
+            $txt_file = fopen($request->archivo,'r');
+            $a = 1;
+            while ($line = fgets($txt_file)) {
+                $rows = preg_split("/\t+/", $line);
+                //$rows = explode(',', $line);
+                if(count($rows) > 2){
+                    $registro_biometrico = new BiometricoTemp;
+                    $registro_biometrico->numero_documento = $rows[0];
+                    $registro_biometrico->fecha_hora = $rows[1];
+                    $registro_biometrico->tipo = $rows[2];
+                    $registro_biometrico->user_id = \Auth::id();
+                    $registro_biometrico->save();
+                }
+                DB::commit();
+                $a++;
+            }
+            fclose($txt_file);
+            DB::commit();
+            $result = ['successMessage' => 'Datos subidos con éxito'];
+            return redirect()->route('control.biometricos.index')->with($result);
+        } catch (\Exception $e) {   
+            DB::rollBack();         
+            $result = ['errorMessage' => 'Se ha producido un error, vuelve a intentarlo más tarde', 'error' => true];
+            \Log::error('BiometricoTempController@deleteAsesor, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
         }
-        fclose($txt_file);
-        $result = ['successMessage' => 'Datos subidos con éxito'];
-        return redirect()->route('control.biometricos.index')->with($result);
-
     }
     
 }

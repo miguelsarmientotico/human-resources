@@ -19,14 +19,24 @@
           Nuevo
         </inertia-link>
 
-        <b-button @click="mostrarModal = !mostrarModal" class=" mr-2 float-right btn btn-warning">
+        <b-button @click="mostrarModalImportar = !mostrarModalImportar" class=" mr-2 float-right btn btn-warning">
           Importar
         </b-button>
-        <b-modal 
-          v-model="mostrarModal"
-          @ok="subir_archivo"
-          >
+        <b-button @click="mostrarModalProcesar = !mostrarModalPrecesar" class=" mr-2 float-right btn btn-secondary">
+          Procesar
+        </b-button>
+        <b-modal v-model="mostrarModalImportar" @ok="subir_archivo">
           <b-form enctype="multipart/form-data" @submit.prevent="registrarArchivo" class="my-3">
+            <b-form-file
+            v-model="file"
+            :state="Boolean(file)"
+            placeholder="Elija un archivo o suéltelo aquí..."
+            drop-placeholder="Suelta el archivo aquí..."
+          ></b-form-file>
+          </b-form>
+        </b-modal>
+        <b-modal v-model="mostrarModalProcesar" @ok="procesar">
+          <b-form @submit.prevent="procesar" class="my-3">
             <b-form-file
             v-model="file"
             :state="Boolean(file)"
@@ -199,8 +209,10 @@ export default {
       sortDesc: false,
       sortDirection: "asc",
       filter: null,
-      mostrarModal: false,
-      file:null
+      mostrarModalImportar: false,
+      mostrarModalPrecesar: false,
+      file: null,
+      tiempo_procesarmiento: 7,
     };
   },
   filters: {
@@ -277,7 +289,7 @@ export default {
 
 			let config = { headers: { "Content-Type": "multipart/form-data" } };
       this.$inertia.post(route("control.biometricos.upload"), formData, config);
-			
+			this.refreshTable();
       /* axios
         .post('/control/biometricos/upload', formData, config)
 				.then((response) => {
@@ -293,6 +305,9 @@ export default {
 						});
 				});
        */
+    },
+    procesar(){
+
     }
   },
 };
