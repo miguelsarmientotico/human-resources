@@ -49,7 +49,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->with('dependencia')
       ->with('ubicacion')
       ->where('persona_id', $request->persona_id)
-      ->orderBy('id', 'ASC');
+      ->orderBy('id', 'DESC');
     //$query = RolInformacionDocumentoLegajo::where('rol_id', 'like', '%' . $request->filter . '%')
       //->orderBy('id', 'ASC');
 
@@ -209,7 +209,10 @@ class RolInformacionDocumentoLegajoController extends Controller
    
     // $documento_patrimonio_seleccion_actual = DocumentoPatrimonioConcepto::where('id',$concepto->id)
     // ->get();
- 
+  $documento_patrimonio_seleccion_actual = ($documento_patrimonio_seleccion_actual->count()!=0) ? $documento_patrimonio_seleccion_actual : [];
+  $lista_patrimonio_concepto = ($lista_patrimonio_concepto->count()!=0) ? $lista_patrimonio_concepto : [];
+  $listaTemp = ($listaTemp->count()!=0) ? $listaTemp : [];
+
 
   return response()->json(['lista_patrimonio_concepto' => $lista_patrimonio_concepto,'documento_patrimonio_seleccion_actual'=> $listaTemp]);
     /*

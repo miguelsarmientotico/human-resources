@@ -869,7 +869,7 @@ export default {
         {
           key: 'tipo_movimiento_id',
           formatter: value => {
-            return (value == 1) ? 'INGRESO' : 'EGRESO';
+            return (value == 1) ? 'EGRESO' : 'INGRESO';
           },
           label: 'TIPO MOVIMIENTO',
           sortable: true,
