@@ -635,6 +635,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
       return Inertia::render('Control/MisPrevias/Listar');
     })->name('previa_vacaciones.iniciar');
     Route::resource('previa_vacaciones', PreviaVacacionesController::class);
+    Route::get('/contrato_actual', [PreviaVacacionesController::class, 'contratoActual'])->name('previa_vacaciones.contrato_actual'); 
     //Registro de Previas
     Route::get('/registro_previas/iniciar', function () {
       return Inertia::render('Control/RegistroPrevias/Listar');

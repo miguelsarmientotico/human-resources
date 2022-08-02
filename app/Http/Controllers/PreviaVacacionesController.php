@@ -143,8 +143,7 @@ class PreviaVacacionesController extends Controller
         //
     }
 
-    public function contratoActual(bool $jefe = false){
-        // $user = UsersValidacionesAtencion::with('validacion')->where('user_id', Auth::id())->first();
+    public function contratoActual($jefe = false){
         $persona = Auth::user()->persona;
         if($persona){
             $contrato = RolInformacionDocumentoLegajo::where('persona_id', $persona->id)
@@ -157,7 +156,6 @@ class PreviaVacacionesController extends Controller
             $contrato = null;
         }
         
-
         return $contrato;
     }
 
