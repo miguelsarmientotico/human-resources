@@ -12,37 +12,41 @@
         </ol>
       </div>
       <div class="pr-1 mt-3 mr-3">
-        <inertia-link
+        <inertia-link 
           class="float-right btn btn-success"
           :href="route('control.biometricos.create')"
         >
           Nuevo
         </inertia-link>
-
         <b-button @click="mostrarModalImportar = !mostrarModalImportar" class=" mr-2 float-right btn btn-warning">
           Importar
         </b-button>
-        <b-button @click="mostrarModalProcesar = !mostrarModalPrecesar" class=" mr-2 float-right btn btn-secondary">
+        <b-button @click="mostrarModalProcesar = !mostrarModalProcesar" class=" mr-2 float-right btn btn-secondary">
           Procesar
         </b-button>
         <b-modal v-model="mostrarModalImportar" @ok="subir_archivo">
           <b-form enctype="multipart/form-data" @submit.prevent="registrarArchivo" class="my-3">
-            <b-form-file
-            v-model="file"
-            :state="Boolean(file)"
-            placeholder="Elija un archivo o suéltelo aquí..."
-            drop-placeholder="Suelta el archivo aquí..."
-          ></b-form-file>
+            <b-form-group label="Archivo a importar:" label-for="input-1">
+              <b-form-file
+                id="input-1"
+                v-model="file"
+                :state="Boolean(file)"
+                placeholder="Elija un archivo o suéltelo aquí..."
+                drop-placeholder="Suelta el archivo aquí..."
+              ></b-form-file>
+            </b-form-group>
           </b-form>
         </b-modal>
         <b-modal v-model="mostrarModalProcesar" @ok="procesar">
           <b-form @submit.prevent="procesar" class="my-3">
-            <b-form-file
-            v-model="file"
-            :state="Boolean(file)"
-            placeholder="Elija un archivo o suéltelo aquí..."
-            drop-placeholder="Suelta el archivo aquí..."
-          ></b-form-file>
+            <b-form-group label="Tiempo mínimo de jornada (en minutos):" label-for="input-2">
+              <b-form-input
+              id="input-2"
+              v-model="tiempo_procesarmiento"
+              type="number"
+              placeholder="Tiempo minimo de jornada (en minutos)"
+              ></b-form-input>
+            </b-form-group>
           </b-form>
         </b-modal>
       </div>
@@ -210,7 +214,7 @@ export default {
       sortDirection: "asc",
       filter: null,
       mostrarModalImportar: false,
-      mostrarModalPrecesar: false,
+      mostrarModalProcesar: false,
       file: null,
       tiempo_procesarmiento: 7,
     };
