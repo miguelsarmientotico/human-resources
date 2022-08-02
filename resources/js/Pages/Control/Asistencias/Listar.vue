@@ -95,6 +95,11 @@
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
           </template>
+          <template v-slot:cell(informacion_rol)="row">
+            {{row.item.informacion_rol.rol_informacion_documento_legajo.persona.nombres}},
+            {{row.item.informacion_rol.rol_informacion_documento_legajo.persona.apellido_paterno}}
+            {{row.item.informacion_rol.rol_informacion_documento_legajo.persona.apellido_materno}}
+          </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
               v-if="!row.item.deleted_at"
@@ -171,6 +176,12 @@ export default {
         {
           key: "fecha",
           label: "Fecha",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "informacion_rol",
+          label: "Persona",
           class: "text-center",
           sortable: true,
         },
