@@ -54,6 +54,7 @@
                     :href="subtab.path"
                     style="color:white;"
                     :class="{ active: path == subtab.name }"
+                    v-if="subtab.show === undefined || subtab.show"
                   >
                     {{ subtab.name | capitalize }}
                   </inertia-link>
@@ -121,6 +122,7 @@ export default {
       show_menus: [false, false, false, false, false],
       show_sidebar: true,
       variablestatica:variablestatica,
+      contratoActual: '',
     };
   },
   computed: {
@@ -364,11 +366,12 @@ export default {
               path: route("control.asistencias.index"),
             },
             {
-              name: "Mis Previas",
+              name: "Programar Vacaciones",
+              show: this.contratoActual !== '',
               path: route("control.previa_vacaciones.iniciar"),
             },
             {
-              name: "Registro Previas",
+              name: "Registro Vacaciones",
               path: route("control.registro_previas.iniciar"),
             },
             {
@@ -376,7 +379,7 @@ export default {
               path: route("control.verificaciones.index"),
             },
             {
-              name: "Aceptar Previas",
+              name: "Revisar Vacaciones",
               path: route("control.aceptar_previas.iniciar"),
             },
             {
@@ -447,6 +450,7 @@ export default {
       "aulas",
     ];
     this.show_menus[2] = mantenimiento_tabs.includes(this.path);
+    this.obtenerContrato();
   },
   methods: {
     /*showMenuEspecific(elements){
@@ -481,6 +485,13 @@ export default {
         sitebody.classList.add("vertical-collpsed");
       }
     },
+    async obtenerContrato(){
+      await axios.get(`control/contrato_actual`).then(response => {
+        this.contratoActual = response.data;
+      }).catch (function(error) {
+          console.log(error);
+      });
+    }
   },
 };
 </script>
