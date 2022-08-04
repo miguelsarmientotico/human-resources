@@ -39,9 +39,10 @@ class TabDatosVacunacionesController extends Controller
 
     $info_vacunaciones = InfoVacuna::select('*')
       ->where('persona_id',  $validacion->persona->id)
-      ->with('documento_legajo', 'tipo_vacuna')
+      ->with('documento_legajo.archivo', 'tipo_vacuna')
       ->orderBy('id', 'ASC')
       ->get();
+
     $tipo_vacunas = TipoVacuna::select('*')
       ->orderBy('id', 'ASC')
       ->get();
@@ -73,7 +74,7 @@ class TabDatosVacunacionesController extends Controller
 
     $index = 0 ;
     foreach($info_vacunas as $info_vacuna){
-      if(array_key_exists($index, $temp_info_vacunas)){
+      if(isset($temp_info_vacunas[$index])){
         $info_vacuna->persona_id = $validacion->persona->id;
         $info_vacuna->tipo_vacuna_id = $temp_info_vacunas[$index]->tipo_vacuna_id;
         $info_vacuna->fecha_vacuna = $temp_info_vacunas[$index]->fecha_vacuna;
@@ -98,7 +99,7 @@ class TabDatosVacunacionesController extends Controller
     }
 
     $info_vacuna = new InfoVacuna();
-    while(array_key_exists($index, $temp_info_vacunas)){
+    while(isset($temp_info_vacunas[$index])){
       $info_vacuna->persona_id = $validacion->persona->id;
       $info_vacuna->tipo_vacuna_id = $temp_info_vacunas[$index]->tipo_vacuna_id;
       $info_vacuna->fecha_vacuna = $temp_info_vacunas[$index]->fecha_vacuna;
