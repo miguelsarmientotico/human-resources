@@ -358,6 +358,8 @@ export default {
     }
   },
   created() {
+    this.loadPaises();
+    this.loadDepartamentos();
     // console.log("info_contacto", this.persona_id);
     // console.log("info_contacto", this.info_contacto);
     if(!this.info_contacto || !this.info_contacto.id){
@@ -400,8 +402,6 @@ export default {
 
       this.accion = "Mostrar";
     }
-    this.loadPaises();
-    this.loadDepartamentos();
     this.is_loading = true;
   },
   computed: {
