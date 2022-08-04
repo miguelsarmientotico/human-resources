@@ -16,5 +16,6 @@ class DocumentoPatrimonioConcepto extends Model
         'id',
         'descripcion',
         'enlace_documento',
+        'nivel',
     ];
 }

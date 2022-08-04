@@ -24,15 +24,15 @@
           id="aceptacion-previa"
           ref="modal"
           title="Aceptación de Previa"
+          size="lg"
           hide-footer
           scrollable
           >
           <b v-if="previa">
-              Previa de Vacaciones del {{previa.start | fecha}} al {{previa.end | fecha}} perteneciente a {{previa.contrato.persona.apellido_paterno + ' ' + 
+              Previa de Vacaciones del {{previa.start | fecha}} al {{previa.fecha_fin | fecha}} perteneciente a {{previa.contrato.persona.apellido_paterno + ' ' + 
               previa.contrato.persona.apellido_materno + ', ' + previa.contrato.persona.nombres}}
           </b>
-          <br>
-          <b-form @submit.prevent="aceptar_previa">
+          <b-form @submit.prevent="aceptar_previa" style="margin-top: 20px">
             <b-form-group id="input-group-1" label="Estado:" label-for="input-1">
               <b-form-select
                   v-model="estado"
@@ -49,19 +49,24 @@
               </b-form-select>
             </b-form-group>
             <b-form-group v-if="estado === 'Observado'" id="input-group-2" label="Observación:" label-for="input-2">
-              <b-form-input
-                  id="input-2"
-                  v-model="observacion"
-                  placeholder="Ingrese la observación"
-                  required
-              ></b-form-input>
+              <quill-editor
+                id="input-2"
+                ref="myQuillEditor"
+                v-model="observacion"
+                :options="editorOption"
+                required
+                @blur="onEditorBlur($event)"
+                @focus="onEditorFocus($event)"
+                @ready="onEditorReady($event)"
+                placeholder="Ingrese la observación"
+              /> 
             </b-form-group>
             <b-button
                 type = "submit"
                 variant="success"
                 style="margin-top:20px; margin-left:10px; float:right;"
             >
-                Registrar
+                Actualizar
             </b-button>
             <b-button 
                 @click="modalShow = false" 
@@ -85,6 +90,10 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import esLocale from "@fullcalendar/core/locales/es";
 import moment from 'moment';
+import 'quill/dist/quill.core.css';
+import 'quill/dist/quill.snow.css';
+import 'quill/dist/quill.bubble.css';
+import { quillEditor } from 'vue-quill-editor';
 const axios = require("axios");
 
 export default {
@@ -93,32 +102,10 @@ export default {
     AdminLayout,
     FullCalendar,
     moment,
+    quillEditor,
   },
   data() {
     return {
-      // fields: [
-      //   {
-      //     key: "id",
-      //     label: "Id",
-      //     sortable: true,
-      //     class: "text-center",
-      //   },
-      //   { key: "persona", label: "Persona", class: "text-center", sortable: true },
-      //   { key: "start", label: "Fecha Inicio", class: "text-center", sortable: true },
-      //   { key: "end", label: "Fecha Fin", class: "text-center", sortable: true },
-      //   { key: "estado", label: "Estado", class: "text-center", sortable: true },
-      //   { key: "condicion", label: "Condición", class: "text-center", sortable: true },
-      //   { key: "acciones", label: "Acciones", class: "text-center" },
-      // ],
-      // index: 1,
-      // totalRows: 1,
-      // currentPage: 1,
-      // perPage: 15,
-      // pageOptions: [30, 50, 100],
-      // sortBy: null,
-      // sortDesc: false,
-      // sortDirection: "asc",
-      // filter: null,
       previa: null,
       modalShow: false,
       calendarOptions: {
@@ -156,6 +143,9 @@ export default {
       estado: null,
       estados: ['Aceptado', 'Observado'],
       observacion: '',
+      editorOption: {
+        placeholder: 'Ingrese la observación de la previa'
+      },
     };
   },
   filters: {
@@ -191,7 +181,8 @@ export default {
         previas.forEach(previa => {
           previa.title = previa.estado.toUpperCase() + ': ' + previa.contrato.persona.apellido_paterno + ' ' + previa.contrato.persona.apellido_materno + ', ' + 
           previa.contrato.persona.nombres;
-          // previa.end = moment(previa.end).add(1, 'days');
+          previa.fecha_fin = previa.end;
+          previa.end = moment(previa.end).add(1, 'days').format("YYYY-MM-DD");
           if(previa.estado === 'Pendiente'){
             previa.color = 'orange';    
           }     
@@ -225,6 +216,15 @@ export default {
         variant: variant,
         appendToast: append
       })
+    },
+    onEditorBlur(quill) {
+      //console.log('editor blur!', quill)
+    },
+    onEditorFocus(quill) {
+      //console.log('editor focus!', quill)
+    },
+    onEditorReady(quill) {
+      //console.log('editor ready!', quill)
     },
   },
 };

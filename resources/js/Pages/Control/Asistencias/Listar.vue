@@ -85,8 +85,8 @@
           :sort-desc:sync="sortDesc"
           :sort-direction="sortDirection"
           @filtered="onFiltered"
-          empty-text="No hay legajos para mostrar"
-          empty-filtered-text="No hay legajos que coincidan con su búsqueda."
+          empty-text="No hay asistencias para mostrar"
+          empty-filtered-text="No hay asistencias que coincidan con su búsqueda."
         >
           <template v-slot:cell(fecha_)="row">
               {{ row.item.fecha | fecha }}
@@ -94,6 +94,11 @@
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
+          </template>
+          <template v-slot:cell(informacion_rol)="row">
+            {{row.item.informacion_rol.rol_informacion_documento_legajo.persona.nombres}},
+            {{row.item.informacion_rol.rol_informacion_documento_legajo.persona.apellido_paterno}}
+            {{row.item.informacion_rol.rol_informacion_documento_legajo.persona.apellido_materno}}
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
@@ -175,8 +180,8 @@ export default {
           sortable: true,
         },
         {
-          key: "tipo",
-          label: "Tipo",
+          key: "informacion_rol",
+          label: "Persona",
           class: "text-center",
           sortable: true,
         },

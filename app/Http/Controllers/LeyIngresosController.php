@@ -81,10 +81,11 @@ class LeyIngresosController extends Controller
       $documento_patrimonio = new DocumentoPatrimonioConcepto;
       $documento_patrimonio->descripcion = $form->descripcion;
       $documento_patrimonio->enlace_documento = $form->enlace_documento;
+      $documento_patrimonio->nivel =$form->nivel;
       $documento_patrimonio->save();
     //  if($form_patrimonio_concepto[0]->id == null){
           foreach($form_patrimonio_concepto as $data){      
-           //  \Log::info($data->monto);
+                \Log::info("tipo movimiento ".$data->tipo_movimiento_id);
                $patrimonio_concepto = new PatrimonioConcepto;
                $patrimonio_concepto->descripcion = $data->descripcion;
                $patrimonio_concepto->monto = $data->monto;
@@ -120,6 +121,7 @@ class LeyIngresosController extends Controller
       $documento_patrimonio = DocumentoPatrimonioConcepto::find($form->id);
       $documento_patrimonio->descripcion = $form->descripcion;
       $documento_patrimonio->enlace_documento = $form->enlace_documento;
+      $documento_patrimonio->nivel =$form->nivel;
       $documento_patrimonio->update();
       // dd($form_patrimonio_concepto);
       foreach($form_patrimonio_concepto as $data){      

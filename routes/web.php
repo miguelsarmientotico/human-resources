@@ -79,6 +79,7 @@ use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
 use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\VerificacionController;
+use App\Http\Controllers\BiometricoTempController;
 use App\Http\Controllers\TempInfoDireccioneController;
 use App\Http\Controllers\PreviaVacacionesController;
 
@@ -329,6 +330,10 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::post('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
     Route::delete('/eliminar_concepto/{concepto}', [RolInformacionDocumentoLegajoController::class, 'destroy'])->name('conceptoEliminar');
+   
+    Route::post('rol_informacion_documento_legajo_patrimonio_concepto_lista/{concepto}', [RolInformacionDocumentoLegajoController::class, 'listarPatrimonioConcepto'])->name('rol_informacion_documento_legajo_patrimonio_concepto_lista');
+   
+    // Route::post('/actualizar-contacto-emergencia/{familiar}', [TrabajadorController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');
 
     Route::post('/leyes/{leye}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('leyes.restore');
     Route::resource('leyes', RolInformacionDocumentoLegajoController::class);
@@ -426,6 +431,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::resource('ley_ingresos', LeyIngresosController::class);
     Route::resource('patrimonio_concept_info_rol', PatrimonioConceptosInformacionRolesController::class);
 
+  
     Route::post('/cargo_laborales/{cargo_laborale}/restaurar', [CargoLaboralController::class, 'restore'])->name('cargo_laborales.restore');
     Route::resource('cargo_laborales', CargoLaboralController::class);
 
@@ -533,6 +539,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
       Route::post('/reconocimientos/{reconocimiento}/restaurar', [ReconocimientoController::class, 'restore'])->name('reconocimientos.restore');
       Route::resource('reconocimientos', ReconocimientoController::class);
+
+      Route::get('/patrimonio_conceptos_informacion_roles/{concepto}', [RolInformacionDocumentoLegajoController::class, 'listarPatrimonioConcepto'])->name('patrimonio_conceptos_informacion_roles.show');
     });
 
     Route::post('/permissions/{permission}/restaurar', [PermissionController::class, 'restore'])->name('permissions.restore');
@@ -611,8 +619,12 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
       //Verificacion
       Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
       Route::resource('verificaciones', VerificacionController::class);
-
+      //
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
+      //Biometrico Temp
+      Route::post('/biometricos/upload', [BiometricoTempController::class , 'uploadBiometricoTemp'])->name('biometricos.upload');
+      Route::post('/biometricos/{biometrico}/restaurar', [BiometricoTempController::class, 'restore'])->name('biometricos.restore');
+      Route::resource('biometricos', BiometricoTempController::class);
     });
   });
 });
@@ -623,6 +635,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
       return Inertia::render('Control/MisPrevias/Listar');
     })->name('previa_vacaciones.iniciar');
     Route::resource('previa_vacaciones', PreviaVacacionesController::class);
+    Route::get('/contrato_actual', [PreviaVacacionesController::class, 'contratoActual'])->name('previa_vacaciones.contrato_actual'); 
     //Registro de Previas
     Route::get('/registro_previas/iniciar', function () {
       return Inertia::render('Control/RegistroPrevias/Listar');

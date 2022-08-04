@@ -67,6 +67,27 @@
               ></b-form-input>
             </b-form-group> -->
           </b-col>
+              <b-col>
+            <b-input-group prepend="Nivel:" class="mt-3">
+              <b-form-input
+                v-model="documentoPatrimonioForm.nivel"
+                placeholder="Ingrese Nivel"
+                autocomplete="off"
+                :readonly="accion == 'Mostrar'"
+              >
+              </b-form-input>
+            </b-input-group>
+            <!-- <b-form-group
+              label="Enlace:" label-for="input-2">
+            <b-form-input
+                v-model="institucionForm.descripcion"
+                placeholder="Enlace y/o Link del documento"
+                autocomplete="off"
+                :readonly="accion == 'Mostrar'"
+                :formatter="formatter"
+              ></b-form-input>
+            </b-form-group> -->
+          </b-col>
         </b-row>
         <hr>
         <b-row>
@@ -117,7 +138,7 @@
                 </b-row>
                 <b-row style="padding-top: 0rem; padding-left: 1rem; padding-right: 1rem;">
                   <b-col cols="6">
-                    <b-form-group label="Razon:"
+                    <b-form-group label="Porcentaje:"
                     label-size="sm"
                     >
                         <b-form-input
@@ -164,6 +185,22 @@
                       </b-form-group>
                   </b-col>
                 </b-row>
+                <!-- <b-row style="padding-top: 0rem; padding-left: 1rem; padding-right: 1rem;">
+                  <b-col cols="6">
+                 <b-form-input
+                        size="sm"
+                        :disabled="accion == 'Mostrar'"
+                        v-model="input.nivel"
+                        placeholder="Ingrese Nivel"
+                        type="text"
+                        required
+                        autocomplete="off"
+                        trim
+                        ></b-form-input>
+                  </b-col>
+                  <b-col cols="6">
+                  </b-col>
+                </b-row> -->
               <hr>
               </div>
               <div class="pb-3 text-center">
@@ -232,6 +269,7 @@ export default {
         id: null,
         descripcion: null,
         enlace_documento: null,
+        nivel:null,
       },
       patrimonioForm: [
         {
@@ -240,6 +278,7 @@ export default {
           monto: null,
           razon: null,
           tipo_movimiento_id: null,
+          nivel:null,
         },
       ],
     };
@@ -254,6 +293,7 @@ export default {
         id: this.ley_ingreso.id,
         descripcion: this.ley_ingreso.descripcion,
         enlace_documento: this.ley_ingreso.enlace_documento,
+        nivel : this.ley_ingreso.nivel,
       };
       // if(this.patrimonio_concepto.length >= 1){
         for(let i = 0; i < this.patrimonio_concepto.length; i++){

@@ -16,6 +16,7 @@ class PatrimonioConceptoInformacionRol extends Model
         'id',
         'patrimonio_concepto_id',
         'rol_informacion_documento_legajo_id',
+        'flag'
     ];
 
 }

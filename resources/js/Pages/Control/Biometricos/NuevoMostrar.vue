@@ -1,0 +1,192 @@
+<template>
+  <admin-layout>
+    <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('control.biometricos.index')">Lista de biometricos</inertia-link>
+          </li>
+          <li class="breadcrumb-item active">
+            {{ accion }} biometrico
+          </li>
+        </ol>
+      </div>
+      <div class="card-body">
+        <b-form>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-2" label="Número documento:" label-for="input-2">
+                <b-form-input
+                  id="input-2"
+                  v-model="form.numero_documento"
+                  placeholder="Número de Documento"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.numero_documento" class="text-danger">
+                  {{ $page.props.errors.numero_documento }}
+                </div>                               
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-2" label="Tipo:" label-for="input-2">
+                <b-form-select 
+                  id="input-9" 
+                  v-model="form.tipo"
+                  :options="tipos"
+                  :disabled="accion == 'Mostrar'"
+                >
+                </b-form-select>
+                <div v-if="$page.props.errors.tipo" class="text-danger">
+                  {{ $page.props.errors.tipo }}
+                </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-1" label="Fecha de Registro:" label-for="input-1" label-align="left" style="margin: 0 auto; margin-bottom:1rem; text-align:left">
+                <b-input-group class="mb-3">
+                  <b-form-input
+                    id="example-input"
+                    v-model="form.fecha"
+                    type="text"
+                    :disabled="accion == 'Mostrar'"
+                    placeholder="YYYY-MM-DD"
+                    autocomplete="off"
+                  ></b-form-input>
+                  <b-input-group-append>
+                    <b-form-datepicker
+                      v-model="form.fecha"
+                      button-only
+                      right
+                      :disabled="accion == 'Mostrar'"
+                      locale="en-US"
+                      aria-controls="example-input"
+                      @context="onContext"
+                    ></b-form-datepicker>
+                  </b-input-group-append>
+                </b-input-group>
+                <div v-if="$page.props.errors.fecha" class="text-danger">
+                  {{ $page.props.errors.fecha }}
+                </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-1" label="Hora:" label-for="example-input" label-align="left" style="text-align:left">
+                <b-input-group class="mb-3">
+                  <b-form-input
+                    id="hora-input"
+                    v-model="form.hora"
+                    type="text"
+                    placeholder="HH:mm:ss"
+                    :disabled="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <b-input-group-append>
+                  <b-form-timepicker
+                    v-model="form.hora"
+                    button-only
+                    right
+                    show-seconds
+                    locale="en"
+                    :disabled="accion == 'Mostrar'"
+                    aria-controls="hora-input"
+                    ></b-form-timepicker>
+                  </b-input-group-append>
+                </b-input-group>
+                <div v-if="$page.props.errors.hora" class="text-danger">
+                  {{ $page.props.errors.hora }}
+                </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          
+          
+
+
+          <b-button
+            v-if="accion == 'Crear'"
+            @click="registrar"
+            variant="success"
+          >
+            Registrar
+          </b-button>
+          <b-button
+            v-else-if="accion == 'Mostrar'"
+            @click="accion = 'Editar'"
+            variant="warning"
+          >Editar</b-button
+        >
+          <b-button
+            v-else-if="accion == 'Editar'"
+            @click="actualizar"
+            variant="success"
+          >
+            Actualizar
+          </b-button>
+        </b-form>
+      </div>
+    </div>
+  </admin-layout>
+</template>
+
+<script>
+import AdminLayout from "@/Layouts/AdminLayout";
+
+export default {
+  name: "biometricos.mostrar",
+  props: ["biometrico"],
+  components: {
+    AdminLayout
+  },
+  data() {
+    return {
+      accion: "",
+      form: {
+        tipo: null,
+      },
+      tipos: 
+        [
+          { value: null, text: '-- Seleccione --', disabled: true },
+          { value: 1, text: 'Biometrico' },
+          { value: 2, text: 'Facial' },
+          { value: 3, text: 'Tarjeta' },
+        ],
+    };
+  },
+  created() {
+    if (!this.biometrico || !this.biometrico.id) {
+      this.accion = "Crear";
+    } else {
+      this.form = {
+        id: this.biometrico.id,
+        fecha: this.verificacion.fecha_hora.substring(0,10),
+        hora: this.verificacion.fecha_hora.substring(11,19),
+        tipo: this.biometrico.tipo,
+        user_id: this.biometrico.user_id,
+      };
+      this.accion = "Mostrar";
+    }
+  },
+  watch: {
+    
+  },
+  methods: {
+    registrar() {
+      this.$inertia.post(route("control.biometricos.store"), this.form);
+    },
+    actualizar() {
+      this.$inertia.put(route("control.biometricos.update", [this.biometrico.id]), this.form);
+    },
+    onContext(ctx) {
+      // The date formatted in the locale, or the `label-no-date-selected` string
+      this.formatted = ctx.selectedFormatted
+      // The following will be an empty string until a valid date is entered
+      this.selected = ctx.selectedYMD
+    },
+  }
+};
+</script>

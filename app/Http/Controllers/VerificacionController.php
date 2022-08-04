@@ -62,7 +62,7 @@ class VerificacionController extends Controller
         $verificacion = new Verificacion;
         $verificacion->fecha_hora = $request->fecha . ' ' . $request->hora;
         $verificacion->estado = $request->estado;
-        //$verificacion->user_id = \Auth::id();
+        $verificacion->user_id = \Auth::id();
         $verificacion->informacion_rol_id = $request->informacion_rol_id;
         if ($verificacion->save()) {
             $result = ['successMessage' => 'Verificación creado con éxito'];
@@ -121,7 +121,7 @@ class VerificacionController extends Controller
     {
         $verificacione->fecha_hora = $request->fecha . ' ' . $request->hora;
         $verificacione->estado = $request->estado;
-        //$verificacione->user_id = \Auth::id();
+        $verificacione->user_id = \Auth::id();
         $verificacione->informacion_rol_id = $request->informacion_rol_id;
         if ($verificacione->update()) {
         $result = ['successMessage' => 'Actualizado con éxito'];
