@@ -283,7 +283,9 @@ export default {
       is_loading: false,
     };
   },
-  created() {
+  created() {    
+    this.buscarTipoGrados();
+    this.buscarInstTipo();
     if(!this.info_estudio || !this.info_estudio.id){
       this.accion = "Crear";
     } else {
@@ -299,8 +301,7 @@ export default {
       this.has_file = this.info_estudio.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
     }
-    this.buscarTipoGrados();
-    this.buscarInstTipo();
+    this.is_loading = true;
   },
   computed: {
     validar_grado() {
