@@ -622,9 +622,12 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
       //
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
       //Biometrico Temp
+      Route::post('/biometricos/procesar', [BiometricoTempController::class , 'procesar'])->name('biometricos.procesar');
       Route::post('/biometricos/upload', [BiometricoTempController::class , 'uploadBiometricoTemp'])->name('biometricos.upload');
       Route::post('/biometricos/{biometrico}/restaurar', [BiometricoTempController::class, 'restore'])->name('biometricos.restore');
       Route::resource('biometricos', BiometricoTempController::class);
+
+      
     });
   });
 });
@@ -635,6 +638,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
       return Inertia::render('Control/MisPrevias/Listar');
     })->name('previa_vacaciones.iniciar');
     Route::resource('previa_vacaciones', PreviaVacacionesController::class);
+    Route::get('/contrato_actual', [PreviaVacacionesController::class, 'contratoActual'])->name('previa_vacaciones.contrato_actual'); 
     //Registro de Previas
     Route::get('/registro_previas/iniciar', function () {
       return Inertia::render('Control/RegistroPrevias/Listar');

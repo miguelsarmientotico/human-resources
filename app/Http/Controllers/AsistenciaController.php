@@ -25,7 +25,8 @@ class AsistenciaController extends Controller
             return Inertia::render('Control/Asistencias/Listar');
           }
       
-          $query = Asistencia::where('id', 'like', '%' . $request->filter . '%')
+          $query = Asistencia::with('informacion_rol:id,rol_informacion_documento_legajo_id', 'informacion_rol.rol_informacion_documento_legajo:id,persona_id', 'informacion_rol.rol_informacion_documento_legajo.persona:id,nombres,apellido_paterno,apellido_materno')
+            ->where('id', 'like', '%' . $request->filter . '%')
             ->orderBy('id', 'ASC');
       
           $sortby = $request->sortby;
@@ -74,7 +75,7 @@ class AsistenciaController extends Controller
         $asistencia->estado = $request->estado;
         $asistencia->user_id = \Auth::id();
         $asistencia->informacion_rol_id = $request->informacion_rol_id;
-        \Log::info($asistencia);
+        
         if ($asistencia->save()) {
             $result = ['successMessage' => 'Asistencia creado con éxito'];
         } else {
