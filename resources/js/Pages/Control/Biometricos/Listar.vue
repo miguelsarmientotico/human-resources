@@ -311,7 +311,11 @@ export default {
        */
     },
     procesar(){
-
+      let params = {
+        tiempo_procesarmiento: this.tiempo_procesarmiento,
+      };
+      this.$inertia.post(route("control.biometricos.procesar"),params );
+			this.refreshTable();
     }
   },
 };
