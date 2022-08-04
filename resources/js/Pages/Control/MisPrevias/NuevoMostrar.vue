@@ -7,9 +7,9 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.previa_vacaciones.iniciar')">Lista de Previas</inertia-link>
+            <inertia-link :href="route('control.previa_vacaciones.iniciar')">Programar Vacaciones</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Previa</li>
+          <li class="breadcrumb-item active">{{ accion }} Vacación</li>
         </ol>
       </div>
       <div class="card-body">
