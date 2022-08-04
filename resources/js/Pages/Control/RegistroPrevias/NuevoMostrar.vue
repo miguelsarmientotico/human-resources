@@ -7,9 +7,9 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.registro_previas.iniciar')">Lista de Grados</inertia-link>
+            <inertia-link :href="route('control.registro_previas.iniciar')">Registro Vacaciones</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Grado</li>
+          <li class="breadcrumb-item active">{{ accion }} Vacación</li>
         </ol>
       </div>
       <div class="card-body">
