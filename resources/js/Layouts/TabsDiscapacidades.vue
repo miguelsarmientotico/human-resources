@@ -154,6 +154,7 @@ export default {
     };
   },
   created() {
+    this.buscarTipoDiscapacidad();
     if(!this.info_discapacidad || !this.info_discapacidad.id){
       this.accion = "Crear";
     }
@@ -166,7 +167,7 @@ export default {
       this.accion = "Mostrar";
       this.has_file = this.info_discapacidad.documento_legajo_id ? true : false;
     }
-    this.buscarTipoDiscapacidad();
+    this.is_loading = true;
   },
   computed: {
     validar_discapacidadT() {
@@ -306,7 +307,6 @@ export default {
         .get(`api/disc_tipos/tipo-discapacidades`)
         .then(function (response) {
           me.tipo_discapacidades = response.data;
-          me.is_loading = true;
         })
         .catch(function (error) {
           console.log(error);

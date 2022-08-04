@@ -70,9 +70,14 @@ class TrabajadorController extends Controller
 
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
         $finduser2 = user::where('email',auth()->user()->email)->first();
-        $user_rol= ModelRoles::where('model_id',$finduser2->id)->first();
+        $user_rol= ModelRoles::where('model_id',$finduser2->id)->get();
         // \Log::info( "mi rol" .$user_rol);
-        $rol =$user_rol->role_id;
+        foreach($user_rol as $ur){
+            if($ur->role_id === 2 || $ur->role_id === 5){
+                $rol = 5;
+            }
+        }
+        // $rol =$user_rol->role_id;
         $id_persona= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
         ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->select('tipo_validaciones.nombre', 'info_validaciones.id')

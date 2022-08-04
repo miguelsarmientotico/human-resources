@@ -623,6 +623,8 @@ export default {
     };
   },
   created() {
+    this.loadPaises();
+    this.loadDepartamentos();
     console.log("info_familiar:", this.info_familiar);
     if(!this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
@@ -677,8 +679,6 @@ export default {
       this.accion = "Mostrar";
     }
     this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
-    this.loadPaises();
-    this.loadDepartamentos();
     this.is_loading = true;
   },
   computed: {

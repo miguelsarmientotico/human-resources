@@ -507,6 +507,7 @@ export default {
     };
   },
   created() {
+    this.loadPaises();
     // console.log("info_numeros", this.info_numeros);
     // console.log("mi rol2" , this.rol);
     if (!this.personal || !this.personal.id) {
@@ -574,7 +575,7 @@ export default {
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
-    this.loadPaises();
+    this.is_loading = true;
   },
   computed: {
     validar_nombre() {
@@ -745,7 +746,6 @@ export default {
         .get(`api/ubigeos/paises`)
         .then(response => {
           this.optionPais = response.data;
-          this.is_loading = true;
         })
         .catch(error => {
           console.log(error);

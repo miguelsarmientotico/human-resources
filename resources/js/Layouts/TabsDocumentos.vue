@@ -324,6 +324,7 @@ export default {
   },
 
   created() {
+    this.buscarDocuTipo();
     if (!this.info_documento || !this.info_documento.id) {
       this.accion = "Crear";
     } else {
@@ -344,7 +345,7 @@ export default {
       this.accion = "Mostrar";
     }
     this.tipo = this.principal ? "Principal" : "Adicional";
-    this.buscarDocuTipo();
+    this.is_loading = true;
   },
   computed: {
     validar_tipoD() {
@@ -543,7 +544,7 @@ export default {
         .get(`api/docu_tipos/tipo-documentos`)
         .then(response => {
           this.tipo_documentos = response.data;
-          this.is_loading = true;
+          // this.is_loading = true;
         })
         .catch(error => {
           console.log(error);
@@ -554,7 +555,7 @@ export default {
           .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
           .then(response => {
             this.tipo_documentos_filtro = response.data;
-            this.is_loading = true;
+            // this.is_loading = true;
           })
           .catch(error => {
             console.log(error);
@@ -567,13 +568,13 @@ export default {
            console.log("lista Documentos25 ",this.tipo_documentos.length);
            this.flag_doc_llenos = this.tipo_documentos.length == 0 ? true:false;
            this.$emit('flag_doc_llenos', this.flag_doc_llenos)
-           this.is_loading = true;
+          //  this.is_loading = true;
            if(this.info_documento || this.info_documento.id){
              
               this.tipo_documentos.push(this.tipo_documentos_filtro);
               //flag_doc_llenos
               
-              this.is_loading = true;
+              // this.is_loading = true;
            }
         })
          .catch(error => {
