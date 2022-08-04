@@ -59,15 +59,15 @@ class TabsController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
-    // foreach($info_validaciones as $info_validacion){
-    //   $name = $info_validacion->tipo_validacion->controlador;
-    //   app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion'=>$info_validacion]);
-    // }
+     foreach($info_validaciones as $info_validacion){
+       $name = $info_validacion->tipo_validacion->controlador;
+       app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion'=>$info_validacion]);
+     }
     // \Log::info("message".$info_validaciones);
-      $name = $info_validacion->tipo_validacion->controlador;
+      //$name = $info_validacion->tipo_validacion->controlador;
       //app()->call("App\Http\Controllers\TabDatosFamiliaresController@finalizar", ['info_validacion'=>$info_validaciones[5]]);
  
-      app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion'=>$info_validacion]);
+      //app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion'=>$info_validacion]);
     
     $validacion= Validacion::select('*')
       ->where('id', $info_validacion->validacion_id)

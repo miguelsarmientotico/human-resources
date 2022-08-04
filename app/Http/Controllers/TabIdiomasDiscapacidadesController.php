@@ -104,12 +104,14 @@ class TabIdiomasDiscapacidadesController extends Controller
       ->get();
     $index = 0 ;
     foreach($info_idiomas as $info_idioma){
-      if(array_key_exists($index, $temp_info_idiomas)){
+      //if(array_key_exists($index, $temp_info_idiomas)){
+      if(isset($temp_info_idiomas[$index])){
         $info_idioma->persona_id = $validacion->persona->id;
-        $info_idioma->nivel_conversacion = $temp_info_idiomas[$index]->numero;
-        $info_idioma->nivel_escritura = $temp_info_idiomas[$index]->descripcion;
-        $info_idioma->documento_legajo_id = $temp_info_idiomas[$index]->estado_numero;;
+        $info_idioma->nivel_conversacion = $temp_info_idiomas[$index]->nivel_conversacion;
+        $info_idioma->nivel_escritura = $temp_info_idiomas[$index]->nivel_escritura;
+        $info_idioma->documento_legajo_id = $temp_info_idiomas[$index]->documento_legajo_id;
         $info_idioma->es_principal = $temp_info_idiomas[$index]->es_principal;
+        $info_idioma->idioma_id = $temp_info_idiomas[$index]->idioma_id;
         if ($info_idioma->update()) {
           $result = ['successMessage' => 'Dependencia eliminada con éxito'];
         } else {
@@ -126,14 +128,16 @@ class TabIdiomasDiscapacidadesController extends Controller
       $index++;
     }
 
-    $info_numero = new InfoIdioma;
-    while(array_key_exists($index, $temp_info_idiomas)){
+    $info_idioma = new InfoIdioma;
+    //while(array_key_exists($index, $temp_info_idiomas)){
+    while(isset($temp_info_idiomas[$index])){
       $info_idioma->persona_id = $validacion->persona->id;
-      $info_idioma->nivel_conversacion = $temp_info_idiomas[$index]->numero;
-      $info_idioma->nivel_escritura = $temp_info_idiomas[$index]->descripcion;
-      $info_idioma->documento_legajo_id = $temp_info_idiomas[$index]->estado_numero;;
+      $info_idioma->nivel_conversacion = $temp_info_idiomas[$index]->nivel_conversacion;
+      $info_idioma->nivel_escritura = $temp_info_idiomas[$index]->nivel_escritura;
+      $info_idioma->documento_legajo_id = $temp_info_idiomas[$index]->documento_legajo_id;;
       $info_idioma->es_principal = $temp_info_idiomas[$index]->es_principal;
-      if ($info_numero->save()) {
+      $info_idioma->idioma_id = $temp_info_idiomas[$index]->idioma_id;
+      if ($info_idioma->save()) {
         $result = ['successMessage' => 'TempDatoPersonale creada con éxito'];
       } else {
         $result = ['errorMessage' => 'No se pudo crear el TempDatoPersonale'];
@@ -143,7 +147,8 @@ class TabIdiomasDiscapacidadesController extends Controller
 
     $index = 0 ;
     foreach($info_discapacidades as $info_discapacidad){
-      if(array_key_exists($index, $temp_info_discapacidades)){
+      //if(array_key_exists($index, $temp_info_discapacidades)){
+      if(isset($temp_info_discapacidades[$index])){
         $info_discapacidad->persona_id = $validacion->persona->id;
         $info_discapacidad->tipo_discapacidad_id = $temp_info_discapacidades[$index]->tipo_discapacidad_id;
         $info_discapacidad->documento_legajo_id = $temp_info_discapacidades[$index]->documento_legajo_id;
@@ -163,8 +168,9 @@ class TabIdiomasDiscapacidadesController extends Controller
       $index++;
     }
 
-    $info_discapacidad = new InfoIdioma;
-    while(array_key_exists($index, $temp_info_discapacidades)){
+    $info_discapacidad = new InfoDiscapacidad();
+    //while(array_key_exists($index, $temp_info_discapacidades)){
+    while(isset($temp_info_discapacidades[$index])){
       $info_discapacidad->persona_id = $validacion->persona->id;
       $info_discapacidad->tipo_discapacidad_id = $temp_info_discapacidades[$index]->tipo_discapacidad_id;
       $info_discapacidad->documento_legajo_id = $temp_info_discapacidades[$index]->documento_legajo_id;

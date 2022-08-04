@@ -4,20 +4,14 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.index')">Lista de Dependencias</inertia-link>
+            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Lista de Validaciones</inertia-link>
           </li>
         </ol>
       </div>
       <div class="pr-1 mt-3 mr-3">
-        <inertia-link
-          class="float-right btn btn-success"
-          :href="route('escalafon.validaciones.create')"
-        >
-          Nuevo
-        </inertia-link>
       </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">

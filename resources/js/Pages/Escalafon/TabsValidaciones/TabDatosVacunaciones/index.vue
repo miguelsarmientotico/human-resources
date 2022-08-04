@@ -52,10 +52,30 @@
                         <h3 class="mx-auto mt-4">Informacion Anterior</h3>
                       </b-row>
                       <div
-                        v-if="info_vacunaciones.find((element)=>element.numerto_dosis===temp_info_vacunacion.numero_dosis)">
+                        v-if="info_vacunaciones.find((element)=>parseInt(element.numero_dosis)===parseInt(temp_info_vacunacion.numero_dosis))">
                         <b-row class="mb-2">
-                          <b-form-group id="input-group-1" label="Tipo de Documento:" label-for="input-2">
-                            {{info_vacunaciones.find((element)=>element.numero_dosis===temp_info_vacunacion.numerto_dosis)}}
+                          <b-form-group id="input-group-1" label="Tipo de Vacuna:" label-for="input-2">
+                            {{info_vacunaciones.find((element)=>parseInt(element.numero_dosis)===parseInt(temp_info_vacunacion.numero_dosis)).tipo_vacuna.descripcion}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row class="mb-2">
+                          <b-form-group id="input-group-1" label="Numero de Dosis:" label-for="input-2">
+                            {{info_vacunaciones.find((element)=>parseInt(element.numero_dosis)===parseInt(temp_info_vacunacion.numero_dosis)).numero_dosis}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row class="mb-2">
+                          <b-form-group id="input-group-1" label="Fecha de Vacunacion:" label-for="input-2">
+                            {{info_vacunaciones.find((element)=>parseInt(element.numero_dosis)===parseInt(temp_info_vacunacion.numero_dosis)).fecha_vacuna}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row class="mb-2">
+                          <b-form-group id="input-group-1" label="Fabricante - #Lote:" label-for="input-2">
+                            {{info_vacunaciones.find((element)=>parseInt(element.numero_dosis)===parseInt(temp_info_vacunacion.numero_dosis)).fabricante_lote}}
+                          </b-form-group>
+                        </b-row>
+                        <b-row class="mb-2">
+                          <b-form-group id="input-group-1" label="Lugar de Vacunacion:" label-for="input-2">
+                            {{info_vacunaciones.find((element)=>parseInt(element.numero_dosis)===parseInt(temp_info_vacunacion.numero_dosis)).lugar_direccion}}
                           </b-form-group>
                         </b-row>
                       </div>
@@ -77,21 +97,16 @@
                       </b-row>
                       <b-row class="mb-2">
                         <b-form-group id="input-group-1" label="Numero de Dosis:" label-for="input-2">
-                          <b-form-select 
-                            v-model="temp_info_vacunacion.numero_dosis"
-                            :options="optionNDosis"
-                            :disabled="accionTempInfoVacunaciones[index]=='Mostrar'" 
-                            class="mt-0 input" 
-                            trim
-                            >
+                          <b-form-select v-model="temp_info_vacunacion.numero_dosis" :options="optionNDosis"
+                            :disabled="accionTempInfoVacunaciones[index]=='Mostrar'" class="mt-0 input" trim>
                           </b-form-select>
                         </b-form-group>
                       </b-row>
                       <b-row class="mb-2">
                         <b-form-group id="input-group-1" label="Fecha de Vacunacion:" label-for="input-2">
-                          <b-form-input v-model="temp_info_vacunacion.fecha_vacuna" id="input-1"
-                            type="date" placeholder=" Fecha de Vacunacion"
-                            :readonly="accionTempInfoVacunaciones[index]=='Mostrar'" required>
+                          <b-form-input v-model="temp_info_vacunacion.fecha_vacuna" id="input-1" type="date"
+                            placeholder=" Fecha de Vacunacion" :readonly="accionTempInfoVacunaciones[index]=='Mostrar'"
+                            required>
                           </b-form-input>
                         </b-form-group>
                       </b-row>
@@ -112,18 +127,12 @@
                         </b-form-group>
                       </b-row>
                       <b-row class="justify-content-center">
-                        <b-button 
-                          v-if="accionTempInfoVacunaciones[index]=='Mostrar'"
-                          v-on:click="cambiarEstado(index,'Editar')" 
-                          variant="warning"
-                        >
+                        <b-button v-if="accionTempInfoVacunaciones[index]=='Mostrar'"
+                          v-on:click="cambiarEstado(index,'Editar')" variant="warning">
                           Editar
                         </b-button>
-                        <b-button 
-                          v-if="accionTempInfoVacunaciones[index]=='Editar'" 
-                          @click="actualizarTempInfoVacunacion(index)"
-                          variant="success"
-                        >
+                        <b-button v-if="accionTempInfoVacunaciones[index]=='Editar'"
+                          @click="actualizarTempInfoVacunacion(index)" variant="success">
                           Actualizar
                         </b-button>
                       </b-row>
@@ -187,6 +196,7 @@ export default {
         { value: "1  ", text: "Primera" },
         { value: "2", text: "Segunda" },
         { value: "3", text: "Tercera" },
+        { value: "4", text: "Cuarta" },
       ],
       selected: null,
       tempInfoVacunaciones: [],

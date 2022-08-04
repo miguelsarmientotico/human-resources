@@ -121,36 +121,62 @@ class TabDatosUbicacionController extends Controller
       ->orderBy('id', 'ASC')
       ->first();
 
+    if($info_direccion_N===null){
+      $info_direccion_N = new InfoDireccion();
+      $info_direccion_N->persona_id = $persona->id;
+    }
     $info_direccion_N->ubigeo_id = $temp_direccion_N->ubigeo_id;
     $info_direccion_N->direccion = $temp_direccion_N->direccion;
     $info_direccion_N->referencia = $temp_direccion_N->referencia;
     $info_direccion_N->tipo = $temp_direccion_N->tipo;
 
+    if($info_direccion_U===null){
+      $info_direccion_U = new InfoDireccion();
+      $info_direccion_U->persona_id = $persona->id;
+    }
     $info_direccion_U->ubigeo_id = $temp_direccion_U->ubigeo_id;
     $info_direccion_U->direccion = $temp_direccion_U->direccion;
     $info_direccion_U->referencia = $temp_direccion_U->referencia;
     $info_direccion_U->tipo = $temp_direccion_U->tipo;
 
+    if($info_direccion_D===null){
+      $info_direccion_D = new InfoDireccion();
+      $info_direccion_D->persona_id = $persona->id;
+    }
     $info_direccion_D->ubigeo_id = $temp_direccion_D->ubigeo_id;
     $info_direccion_D->direccion = $temp_direccion_D->direccion;
     $info_direccion_D->referencia = $temp_direccion_D->referencia;
     $info_direccion_D->tipo = $temp_direccion_D->tipo;
     
-    if ($info_direccion_N->update()) {
+    if ($info_direccion_N->id !== null && $info_direccion_N->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
-    if ($info_direccion_U->update()) {
+    if ($info_direccion_N->id === null && $info_direccion_N->save()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
-    if ($info_direccion_D->update()) {
+    if ($info_direccion_U->id !== null && $info_direccion_U->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+    if ($info_direccion_U->id === null && $info_direccion_U->save()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+    if ($info_direccion_D->id !== null && $info_direccion_D->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
+    if ($info_direccion_D->id === null && $info_direccion_D->save()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
   }
-
 }
