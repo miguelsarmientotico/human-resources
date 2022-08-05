@@ -44,14 +44,14 @@
                                     <th style ="text-align: left"><label style=" margin: 4px 0px 0px 4px;"> Principal:</label></th>
                                     <td>{{$persona->correo_principal}}</td>
                                 </tr>
-                                <tr>
+                                <!-- <tr>
                                     <th style ="text-align: left"> <label style=" margin: 4px 0px 0px 4px;"> Telefono: </label></th>
                                     <td>{{$persona->telefono}}</td>
                                 </tr>
                                 <tr>
                                     <th style ="text-align: left"><label style=" margin: 4px 0px 0px 4px;"> Celular: </label></th>
                                     <td>{{$persona->celular}}</td>
-                                </tr>
+                                </tr> -->
                                 <tr>
                                     <th style ="text-align: left"><label style=" margin: 4px 0px 0px 4px;">Estado Civil:</label></th>
                                     <td>{{$persona->estado_civil}}</td>
