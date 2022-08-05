@@ -240,15 +240,12 @@ class PersonalController extends Controller
         //         ->where('documento_identidades.numero_documento',$persona_restore->num_doc)
         //         ->first();
         //         if($persona){
-                   
         //             $persona->apellido_paterno =$persona_restore->apellido_paterno;
         //             $persona->apellido_materno =$persona_restore->apellido_materno;
         //             $persona->nacionalidad = 'PERU';
         //             $personal = $persona;
         //             $persona->update();
         //             \Log::info("Actualizado");
-       
-
         //         }
         //     }
         
@@ -467,8 +464,8 @@ class PersonalController extends Controller
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->direccion = "No Disponible";
-            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->direccion = "N/D";
+            $info_direccion_nacimiento->referencia = "N/D";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_nacimiento->save();
@@ -521,8 +518,8 @@ class PersonalController extends Controller
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->direccion = "No Disponible";
-            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->direccion = "N/D";
+            $info_direccion_nacimiento->referencia = "N/D";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_nacimiento->update();
@@ -1227,7 +1224,7 @@ class PersonalController extends Controller
             $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'No Disponible' : $request->form_familiar["correo_principal"];
+            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
@@ -1237,9 +1234,9 @@ class PersonalController extends Controller
             if($request->numeroForm["id"] == null){
                 $registro_numero = new InfoNumeros;
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'No Disponible' : $request->numeroForm["numero"];
+                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'N/D' : $request->numeroForm["numero"];
                 // $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'No Disponible' : $request->numeroForm["descripcion"];
+                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'N/D' : $request->numeroForm["descripcion"];
                 // $registro_numero->descripcion = $request->numeroForm["descripcion"];
                 // $registro_numero->estado = $request->numeroForm["estado"];
                 $registro_numero->estado = ($request->numeroForm["estado"] == null) ? null : $request->numeroForm["estado"];
@@ -1444,7 +1441,7 @@ class PersonalController extends Controller
             $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'No Disponible' : $request->form_familiar["correo_principal"];
+            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];

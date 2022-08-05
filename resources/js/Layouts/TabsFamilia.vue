@@ -564,7 +564,7 @@ export default {
         grupo_sanguineo: null,
         telefono: null,
         celular: null,
-        estado_civil: "No Disponible",
+        estado_civil: "N/D",
         es_unsa: null,
         desclaracion_jurada:null,
       },

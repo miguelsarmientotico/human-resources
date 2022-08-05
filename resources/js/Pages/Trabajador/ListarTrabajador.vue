@@ -309,6 +309,7 @@ export default {
     "info_cv",
     "info_foto",
     "info_pn",
+    "info_contacto",
   ],
   components: {
     AdminLayout,
