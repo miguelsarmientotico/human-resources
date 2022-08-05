@@ -309,6 +309,7 @@ export default {
     "info_cv",
     "info_foto",
     "info_pn",
+    "info_contacto",
   ],
   components: {
     AdminLayout,
@@ -386,10 +387,10 @@ export default {
       this.info_hijos = this.info_familiares.slice(0);
     }
 
-    for (let i of this.info_familiares) {
-      if (i.tipo_familiar_id == 9) this.info_contacto = i;
-    }
-    setTimeout(() => this.is_loading = true, 500);
+    // for (let i of this.info_familiares) {
+    //   if (i.tipo_familiar_id == 9) this.info_contacto = i;
+    // }
+    // setTimeout(() => this.is_loading = true, 500);
   },
   beforeUpdate() {
     if (this.sgte && this.persona_id != null) {
