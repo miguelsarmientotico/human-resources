@@ -206,7 +206,7 @@ export default {
     };
   },
   created() {
-    this.buscarIdioTipo();
+    
     console.log("this.info_idioma", this.info_idioma);
     if(!this.info_idioma || !this.info_idioma.id){
       this.accion = "Crear";
@@ -222,6 +222,7 @@ export default {
       this.has_file = this.info_idioma.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
     }
+    this.buscarIdioTipo();
     this.tipo = this.principal ? "Lengua Materna" : "Adicional";
     this.is_loading = true;
   },
