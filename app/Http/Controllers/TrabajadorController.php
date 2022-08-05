@@ -380,7 +380,7 @@ class TrabajadorController extends Controller
                     $registro_numero = new TempInfoNumero;
                     $registro_numero->info_validacion_id =  $info_validacion->id;
                     $registro_numero->observaciones = "undefined";
-                    $registro_numero->estado = "ND";
+                    $registro_numero->estado = "N/D";
 
                     $registro_numero->persona_id = $person->id;
                     $registro_numero->numero = $data->numero;
@@ -484,7 +484,7 @@ class TrabajadorController extends Controller
                     $registro_numero = new TempInfoNumero;
                     $registro_numero->info_validacion_id =  $info_validacion->id;
                     $registro_numero->observaciones = "undefined";
-                    $registro_numero->estado = "ND";
+                    $registro_numero->estado = "N/D";
                     $registro_numero->persona_id = $person->id;
                     $registro_numero->numero = $data->numero;
                     $registro_numero->descripcion = $data->descripcion;
@@ -567,7 +567,7 @@ class TrabajadorController extends Controller
 
             $documento_identidad->info_validacion_id =  $info_validacion->id;
             $documento_identidad->observaciones = "undefined";
-            $documento_identidad->estado = "ND";
+            $documento_identidad->estado = "N/D";
 
             $documento_identidad->tipo_documento_id = $form->tipo_documento_id;
             $documento_identidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
@@ -707,7 +707,7 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento = new TempInfoDireccion;
             $info_direccion_nacimiento->info_validacion_id = $info_validacion->id;
             $info_direccion_nacimiento->observaciones="undefined";
-            $info_direccion_nacimiento->estado = "ND";
+            $info_direccion_nacimiento->estado = "N/D";
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
@@ -721,7 +721,7 @@ class TrabajadorController extends Controller
             $info_direccion_actual = new TempInfoDireccion;
             $info_direccion_actual->info_validacion_id = $info_validacion->id;
             $info_direccion_actual->observaciones="undefined";
-            $info_direccion_actual->estado = "ND";
+            $info_direccion_actual->estado = "N/D";
             $info_direccion_actual->ubigeo_id = $request->form_direccion["ubigeo_id"];
             $info_direccion_actual->direccion = $request->form_direccion["direccion"];
             $info_direccion_actual->referencia = $request->form_direccion["referencia"];
@@ -733,7 +733,7 @@ class TrabajadorController extends Controller
             $info_direccion_dni = new TempInfoDireccion;
             $info_direccion_dni->info_validacion_id = $info_validacion->id;
             $info_direccion_dni->observaciones="undefined";
-            $info_direccion_dni->estado = "ND";
+            $info_direccion_dni->estado = "N/D";
             $info_direccion_dni->ubigeo_id = $request->form_dni["ubigeo_id"];
             $info_direccion_dni->direccion = $request->form_dni["direccion"];
             $info_direccion_dni->referencia = $request->form_dni["referencia"];
@@ -943,7 +943,7 @@ class TrabajadorController extends Controller
 
             $registro_discapacidad->info_validacion_id = $info_validacion->id;
             $registro_discapacidad->observaciones="undefined";
-            $registro_discapacidad->estado = "ND";
+            $registro_discapacidad->estado = "N/D";
             
             $registro_discapacidad->tipo_discapacidad_id = $form->tipo_discapacidad_id;
             $registro_discapacidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
@@ -1090,7 +1090,7 @@ class TrabajadorController extends Controller
 
                 $infoVacuna->info_validacion_id = $info_validacion->id;
                 $infoVacuna->observaciones="undefined";
-                $infoVacuna->estado = "ND";
+                $infoVacuna->estado = "N/D";
 
                 $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
                 $infoVacuna->persona_id = $person->id;
@@ -1194,7 +1194,7 @@ class TrabajadorController extends Controller
                     $infoVacuna = new TempInfoVacuna;
                     $infoVacuna->info_validacion_id =  $info_validacion->id;
                     $infoVacuna->observaciones = "undefined";
-                    $infoVacuna->estado = "ND";
+                    $infoVacuna->estado = "N/D";
 
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
                     $infoVacuna->persona_id = $person->id;
@@ -1274,7 +1274,7 @@ class TrabajadorController extends Controller
 
             $registro_idioma->info_validacion_id = $info_validacion->id;
             $registro_idioma->observaciones="undefined";
-            $registro_idioma->estado = "ND";
+            $registro_idioma->estado = "N/D";
 
             $registro_idioma->idioma_id = $form->idioma_id;
             $registro_idioma->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
@@ -1353,7 +1353,7 @@ class TrabajadorController extends Controller
             $registro_estudio = new TempEstudio;
             $registro_estudio->info_validacion_id = $info_validacion->id;
             $registro_estudio->observaciones="undefined";
-            $registro_estudio->estado = "ND";
+            $registro_estudio->estado = "N/D";
             $registro_estudio->grado_id = $form->grado_id;
             $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
             $registro_estudio->escuela_grado = $form->descripcion_grado;
@@ -1551,7 +1551,7 @@ class TrabajadorController extends Controller
             $familiar = new TempPersona;
             $familiar->info_validacion_id = $info_validacion->id;
             $familiar->observaciones = "undefined";
-            $familiar->estado = "ND";
+            $familiar->estado = "N/D";
             $familiar->nombres = $request->form_familiar["nombres"];
             $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
             $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
@@ -1567,7 +1567,7 @@ class TrabajadorController extends Controller
                 $registro_numero = new TempInfoNumero;
                 $registro_numero->info_validacion_id = $info_validacion->id;
                 $registro_numero->observaciones = "undefined";
-                $registro_numero->estado = "ND";
+                $registro_numero->estado = "N/D";
 
                 $registro_numero->persona_id = $familiar->id;
                 $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'No Disponible' : $request->numeroForm["numero"];
@@ -1582,7 +1582,7 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento = new TempInfoDireccion;
             $info_direccion_nacimiento->info_validacion_id =  $info_validacion->id;
             $info_direccion_nacimiento->observaciones ="undefined";
-            $info_direccion_nacimiento->estado ="ND";
+            $info_direccion_nacimiento->estado ="N/D";
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
@@ -1596,7 +1596,7 @@ class TrabajadorController extends Controller
             $tipo_familiar = new TempInfoFamiliar;
             $tipo_familiar->info_validacion_id = $info_validacion->id;
             $tipo_familiar->observaciones = "undefined";
-            $tipo_familiar->estado = "ND";
+            $tipo_familiar->estado = "N/D";
             $tipo_familiar->titular_persona_id = $person->id;
             $tipo_familiar->familiar_persona_id = $familiar->id;
             $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
@@ -1637,26 +1637,26 @@ class TrabajadorController extends Controller
             $familiar = new TempPersona;
             $familiar->info_validacion_id = $info_validacion->id;
             $familiar->observaciones = "undefined";
-            $familiar->estado = "ND";
+            $familiar->estado = "N/D";
 
             $familiar->nombres = $request->form_familiar["nombres"];
             $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
             $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
-            $familiar->nacionalidad = "ND";
-            $familiar->sexo = "ND";
+            $familiar->nacionalidad = "N/D";
+            $familiar->sexo = "N/D";
             $familiar->fecha_nacimiento = null;
-            $familiar->correo_principal = "ND";
+            $familiar->correo_principal = "N/D";
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
-            $familiar->estado_civil = "ND";
-            $familiar->grupo_sanguineo = "ND";
+            $familiar->estado_civil = "N/D";
+            $familiar->grupo_sanguineo = "N/D";
             $familiar->save();
             \Log::info("Contacto Creado".$familiar);
             if($request->numeroForm["id"] == null){
                 $registro_numero = new TempInfoNumero;
                 $registro_numero->info_validacion_id = $info_validacion->id;
                 $registro_numero->observaciones = "undefined";
-                $registro_numero->estado = "ND";
+                $registro_numero->estado = "N/D";
 
                 $registro_numero->persona_id = $familiar->id;
                 $registro_numero->numero = $request->numeroForm["numero"];
@@ -1669,7 +1669,7 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento = new TempInfoDireccion;
             $info_direccion_nacimiento->info_validacion_id =  $info_validacion->id;
             $info_direccion_nacimiento->observaciones ="undefined";
-            $info_direccion_nacimiento->estado ="ND";
+            $info_direccion_nacimiento->estado ="N/D";
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
@@ -1683,7 +1683,7 @@ class TrabajadorController extends Controller
             $tipo_familiar = new TempInfoFamiliar;
             $tipo_familiar->info_validacion_id = $info_validacion->id;
             $tipo_familiar->observaciones = "undefined";
-            $tipo_familiar->estado = "ND";
+            $tipo_familiar->estado = "N/D";
 
             $tipo_familiar->titular_persona_id = $person->id;
             $tipo_familiar->familiar_persona_id = $familiar->id;
@@ -1722,14 +1722,14 @@ class TrabajadorController extends Controller
             $familiar->nombres = $request->form_familiar["nombres"];
             $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
             $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
-            $familiar->nacionalidad = "ND";
-            $familiar->sexo = "ND";
+            $familiar->nacionalidad = "N/D";
+            $familiar->sexo = "N/D";
             $familiar->fecha_nacimiento = null;
-            $familiar->correo_principal = "ND";
+            $familiar->correo_principal = "N/D";
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
-            $familiar->estado_civil = "ND";
-            $familiar->grupo_sanguineo = "ND";
+            $familiar->estado_civil = "N/D";
+            $familiar->grupo_sanguineo = "N/D";
             $familiar->update();
 
             if($request->numeroForm["id"] != null){
