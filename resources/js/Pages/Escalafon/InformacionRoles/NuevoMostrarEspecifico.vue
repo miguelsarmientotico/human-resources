@@ -4,137 +4,152 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.historiales.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.historiales.index')">Lista de Informacion</inertia-link>
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Informacion</li>
+          <li class="breadcrumb-item">
+            </li>
+          <li class="breadcrumb-item active">
+          </li>
+          <li class="breadcrumb-item active">Creando Historial</li>
         </ol>
       </div>
+      <div class="px-4 pt-2">
+        <div class="row">
+          <div class="col-sm-6 picture">
+            <center><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+          </div>
+          <div class="col-sm-6 details">
+            <center>
+              <p class="name"><b>
+              </b></p>
+            </center>
+            <center>
+              <p>
+              </p>
+            </center>
+            <center>
+              <p>
+              </p>
+            </center>
+          </div>
+        </div>
+        <table class="table" hidden>
+          <tr>
+            <td>
+              <p><b>1,236</b></p>
+              <p>Posts</p>
+            </td>
+            <td>
+              <p><b>767K</b></p>
+              <p>Followers</p>
+            </td>
+            <td>
+              <p><b>892</b></p>
+              <p>Following</p>
+            </td>
+          </tr>
+        </table>
+        <center hidden><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
+      </div>
       <div class="card-body">
-        <b-form>
-          <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
-            <b-form-input
-              id="input-2" v-model="formRolInformacion.codigo"
-              placeholder="Codigo del Trabajador"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.description" class="text-danger">
-              {{ $page.props.errors.description }}
-            </div>                               
-          </b-form-group>
-
-          <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="formRolInformacion.estado"
-              placeholder="Estado del Trabajador"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.description" class="text-danger">
-              {{ $page.props.errors.description }}
-            </div>                               
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="formRolInformacion.horas_semanales"
-              placeholder="Duracion Semanal de Actividades"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.description" class="text-danger">
-              {{ $page.props.errors.description }}
-            </div>                               
-          </b-form-group>
-
-          <b-form-group id="input-group-2" label="Seleccionar Cargo:" label-for="input-2">
-            <b-form-select 
-              id="input-9" 
-              v-model="formRolInformacion.cargo_laboral_id"
-              :disabled="accion == 'Mostrar'"
-            >
-              <template v-slot:first>
-                <option :value="null" selected >
-                  Seleccione...
-                </option>
-              </template>
-              <option
-                v-for="cargo_laboral in cargo_laborales"
-                :key="cargo_laboral.id"
-                :value="cargo_laboral.id"
+        <div>
+          <b-card no-body>
+            <b-tabs pills card vertical start >
+              <b-tab 
+                title="Puesto Laboral" 
+                disabled
               >
-                {{ cargo_laboral.nombre }}
-              </option>
-            </b-form-select>
-            <div v-if="$page.props.errors.institucion" class="text-danger">
-              {{ $page.props.errors.institucion }}
-            </div>
-          </b-form-group>
-
-          <b-form-group id="input-group-2" label="Seleccionar Tipo de Categoria:" label-for="input-2">
-            <b-form-select 
-              id="input-9" 
-              v-model="formRolInformacion.tipo_categoria_id"
-              :disabled="accion == 'Mostrar'"
-            >
-              <template v-slot:first>
-                <option :value="null" selected >
-                  Seleccione...
-                </option>
-              </template>
-              <option
-                v-for="tipo_categoria in tipo_categorias"
-                :key="tipo_categoria.id"
-                :value="tipo_categoria.id"
+              </b-tab>
+              <b-tab 
+                title="Informacion"
               >
-                {{ tipo_categoria.descripcion }}
-              </option>
-            </b-form-select>
-            <div v-if="$page.props.errors.institucion" class="text-danger">
-              {{ $page.props.errors.institucion }}
-            </div>
-          </b-form-group>
-          <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
-            <b-form-input
-              id="input-2"
-              v-model="formRolInformacion.observacion"
-              placeholder="Observacion"
-              autocomplete="off"
-              :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
-            ></b-form-input>
-            <div v-if="$page.props.errors.description" class="text-danger">
-              {{ $page.props.errors.description }}
-            </div>                               
-          </b-form-group>
-          <b-button
-            v-if="accion == 'Crear'"
-            @click="registrar"
-            variant="success"
-          >
-            Registrar
-          </b-button>
-          <b-button
-            v-else-if="accion == 'Mostrar'"
-            @click="accion = 'Editar'"
-            variant="warning"
-          >Editar</b-button
-        >
-          <b-button
-            v-else-if="accion == 'Editar'"
-            @click="actualizar"
-            variant="success"
-          >
-            Actualizar
-          </b-button>
-        </b-form>
+                <b-form>
+                  <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
+                    <b-form-input
+                      id="input-2"
+                      v-model="formInformacionRol.horas_semanales"
+                      placeholder="Duracion Semanal de Actividades"
+                      autocomplete="off"
+                      type="number"
+                      :readonly="accionInfo == 'Mostrar'"
+                      :formatter="formatter2"
+                    ></b-form-input>
+                    <div v-if="errors.horas.value" class="text-danger">
+                      {{ errors.horas.message }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
+                    <b-form-input
+                      id="input-2"
+                      v-model="formInformacionRol.fecha_inicio"
+                      placeholder="Nombre"
+                      autocomplete="off"
+                      type="date"
+                      :readonly="accionInfo == 'Mostrar'"
+                    ></b-form-input>
+                    <div v-if="$page.props.errors.descripcion" class="text-danger">
+                      {{ $page.props.errors.descripcion }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
+                    <b-form-input
+                      id="input-2"
+                      v-model="formInformacionRol.fecha_fin"
+                      placeholder=""
+                      autocomplete="off"
+                      type="date"
+                      :readonly="accionInfo == 'Mostrar'"
+                    ></b-form-input>
+                    <div v-if="$page.props.errors.descripcion" class="text-danger">
+                      {{ $page.props.errors.descripcion }}
+                    </div>
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
+                    <b-form-input
+                      id="input-2"
+                      v-model="formInformacionRol.observacion"
+                      placeholder="Observacion"
+                      autocomplete="off"
+                      :readonly="accionInfo == 'Mostrar'"
+                      :formatter="formatter"
+                    ></b-form-input>
+                    <div v-if="errors.observacion.value" class="text-danger">
+                      {{ errors.observacion.message }}
+                    </div>
+                  </b-form-group>
+                  <b-button
+                    v-if="accionInfo == 'Crear'"
+                    @click="registrarInformacionRol"
+                    variant="success"
+                  >
+                    Registrar
+                  </b-button>
+                  <b-button
+                    v-else-if="accionInfo == 'Mostrar'"
+                    @click="accionInfo = 'Editar'"
+                    variant="warning"
+                  >Editar</b-button
+                >
+                  <b-button
+                    v-else-if="accionInfo == 'Editar'"
+                    @click="actualizar"
+                    variant="success"
+                  >
+                    Actualizar
+                  </b-button>
+                </b-form>
+              </b-tab>
+              <b-tab 
+                title="Eventos Laborales"
+                disabled
+              >
+              </b-tab>
+            </b-tabs>
+          </b-card>
+        </div>
       </div>
     </div>
   </admin-layout>
@@ -142,173 +157,228 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
-
+import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
+import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 export default {
-  name: "informacion_role.mostrar",
-  props: ["rol_informacion_documento_legajo","cargo_laborales", "tipo_categorias", "historiales", "reconocimientos", "informacion_rol"],
+  name: "escalafon.historiales.show",
+  props: ["informacion_role","rol_informacion_documento_legajo"],
   components: {
-    AdminLayout
+    AdminLayout,
+    TableCargoLaboral,
+    FormCargoLaboral
   },
   data() {
+    //const responseTipoInstituciones = await axios.get(`escalafon/tipo_instituciones`);
+    //const responseUbigeos = await axios.get(`escalafon/ubigeos`);
+    //console.log(responseTipoInstituciones);
+    //console.log(responseUbigeos);
     return {
-      fieldsReconocimiento: [
-        {
-          key: "id",
-          label: "ID",
-          sortable: true,
-          class: "text-center",
+      formInformacionRol:{
+      },
+      errors:{
+        rol: {
+          message: 'No se asigno ningun rol',
+          value: false,
         },
-        {
-          key: "tipo_reconocimiento_id",
-          label: "Tipo Reconocimientos",
-          class: "text-center",
-          sortable: true,
+        codigo: {
+          message: 'No se asigno ningun Codigo',
+          value: false,
         },
-        {
-          key: "tiempo_efectivo",
-          label: "Tiempo Efectivo",
-          class: "text-center",
-          sortable: true,
+        horas: {
+          message: 'No se asigno ninguna Hora',
+          value: false,
         },
-        {
-          key: "fecha",
-          label: "Fecha",
-          class: "text-center",
-          sortable: true,
+        cargo: {
+          message: 'No se asigno ningun Cargo',
+          value: false,
         },
-        {
-          key: "informacion_rol_id",
-          label: "Informacion Rol",
-          class: "text-center",
-          sortable: true,
+        categoria: {
+          message: 'No se asigno ningun Categoria',
+          value: false,
         },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
-        { key: "acciones", label: "Acciones", class: "text-center" },
-      ],
-      fieldsHistorial: [
-        {
-          key: "id",
-          label: "ID",
-          sortable: true,
-          class: "text-center",
-        },
-        {
-          key: "tipo_periodo_id",
-          label: "Tipo Periodo",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "fecha_inicio",
-          label: "Fecha de Inicio",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "fecha_fin",
-          label: "Fecha de Finalizacion",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "informacion_rol_id",
-          label: "Informacion Rol",
-          class: "text-center",
-          sortable: true,
-        },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
-        { key: "acciones", label: "Acciones", class: "text-center" },
-      ],
-      fieldsRol: [
-        {
-          key: "id",
-          label: "ID",
-          sortable: true,
-          class: "text-center",
-        },
-        {
-          key: "rol_id",
-          label: "ROL",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "informacion_rol_id",
-          label: "INFORMACION",
-          class: "text-center",
-          sortable: true,
-        },
-        {
-          key: "path",
-          label: "Enlace",
-          class: "text-center",
-          sortable: true,
-        },
-        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
-        { key: "acciones", label: "Acciones", class: "text-center" },
-      ],
-      index: 1,
-      totalRows: 1,
-      currentPage: 1,
-      perPage: 15,
-      pageOptions: [30, 50, 100],
-      sortBy: null,
-      sortDesc: false,
-      sortDirection: "asc",
-      filter: null,
+        observacion: {
+          message: 'No se asigno ningun Observacion',
+          value: false,
+        }
+      },
+      accionInfo: "",
+      file1: null,
+      file2: null,
       accion: "",
-      form: {
-        flag_upda: false,
-        parent_id: null,
+      institucionForm: {
+        tipo_periodo_id: null,
+        informacion_rol_id: null,
       },
-      formRolInformacion:{
-        cargo_laboral_id: null,
-        tipo_categoria_id: null,
-        rol_informacion_documento_legajo_id: null,
-      },
-      ubigeost: []
+      // ejemplo para los selects
+      selected: null,
+      options: [
+          { value: null, text: 'Seleccione una opcion' }
+      ]
+      // datapicker'
     };
   },
   created() {
-    console.log(this.rol_informacion_documento_legajo);
-    console.log(this.cargo_laborales);
-    console.log(this.tipo_categorias);
-    console.log(this.historiales);
-    console.log(this.reconocimientos);
-    console.log(this.informacion_rol);
-    //this.rol_informacion_documento_legajo = this.ordenarUbigeos()
-    if (!this.rol_informacion_documento_legajo || !this.rol_informacion_documento_legajo.id) {
-      this.accion = "Crear";
+    
+    if (!this.informacion_role || !this.informacion_role.id) {
+      this.accionInfo = "Crear";
     } else {
-      this.formRolInformacion = {
-        cargo_laboral_id: null,
-        tipo_categoria_id: null,
-        rol_informacion_documento_legajo_id: null,
+      this.formInformacionRol = {
+        horas_semanales: this.informacion_role.horas_semanales,
+        fecha_inicio: this.informacion_role.fecha_inicio,
+        fecha_fin: this.informacion_role.fecha_fin,
+        observacion: this.informacion_role.observacion,
+        rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id,
       };
-
-      this.accion = "Mostrar";
+      this.accionInfo = "Mostrar";
     }
   },
   methods: {
+    async registrarInformacionRol() {
+      this.formInformacionRol.rol_informacion_documento_legajo_id = this.rol_informacion_documento_legajo.id;
+      //if(!this.formInformacionRol.horas_semanales){
+        //this.errors.horas.value=true;
+        //return;
+      //}
+      //if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
+        //this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
+      //}
+      //console.log('form', this.formInformacionRol);
+      //if(!this.formInformacionRol.observacion){
+        //this.errors.observacion.value=true;
+        //return;
+      //}
+      //console.log("informacion",this.formInformacionRol);
+      await this.$inertia.post(route("escalafon.informacion_roles.store"), this.formInformacionRol);
+    },
     formatter (value) {
       return value.toUpperCase();
-    },
-    formatter3 (value) {
-      return this.formatter(value).substring(0,3);
     },
     formatter2 (value) {
       return this.formatter(value).substring(0,2);
     },
-    formatter6 (value) {
-      return this.formatter(value).substring(0,6);
-    },
     registrar() {
-      console.log(this.formRolInformacion);
-      this.$inertia.post(route("escalafon.informacion_roles.store"), this.formRolInformacion);
+      try{
+        if(this.institucionForm.informacion_rol_id===null){
+          this.institucionForm.informacion_rol_id = this.informacion_role.id;
+        }
+      }
+      catch(error){
+      }
+      console.log("registrar",this.institucionForm);
+      this.$inertia.post(route("escalafon.historiales.store"), this.institucionForm);
     },
     actualizar() {
-      this.$inertia.put(route("escalafon.informacion_roles.update", [this.informacion_role.id]), this.formRolInformacion);
+      this.$inertia.put(route("escalafon.informacion_roles.update", [this.informacion_role.id]), this.formInformacionRol);
+    },
+    cancelar() {
+      this.$inertia.get(route("escalafon.historiales.index"));
     }
-  }
+  },
 };
 </script>
+<style scoped>
+::v-deep .nav-pills .mytab .nav-link:not(.active) {
+  background-color: #F6F6F6 !important;
+}
+::v-deep .nav-pills .mytab .nav-link {
+  background-color: #64001D !important;
+}
+.tab-content > .tab-pane {
+  border: 1px solid;
+  border-left: 0px none;
+  border-color: #F6F6F6;
+}
+body {
+  font-family: 'Saira Semi Condensed', sans-serif;
+}
+
+.tick {
+  position: relative;
+  top: 0.5vh
+}
+
+.main {
+  height: auto;
+  width: 35vw;
+  background-color: white;
+  margin: auto;
+  position: relative;
+  top: 15vh;
+  padding: 3vh
+}
+
+.picture img {
+  height: 8vw;
+  width: 8vw;
+  position: relative;
+  top: 1vw
+}
+
+.add {
+  background-color: #43a047;
+  position: relative;
+  top: 3vw;
+  right: 2vw
+}
+
+.name {
+  font-size: 20px
+}
+
+.details p {
+  position: relative;
+  top: 1vw
+}
+
+.name i {
+  color: blue
+}
+
+td {
+  text-align: center
+}
+
+tr {
+  border: 2px solid white
+}
+
+.table {
+  margin-top: 2vw
+}
+
+.edit {
+  background-color: #43a047;
+  width: 90%;
+  color: #fff !important
+}
+
+@media only screen and (max-width: 425px) {
+  .main {
+    width: 100vw;
+    height: auto
+  }
+
+  .picture img {
+    height: 40vw;
+    width: 40vw;
+    position: relative;
+    left: 5vw
+  }
+
+  .details p {
+    position: relative;
+    top: 5vw
+  }
+
+  .add {
+    position: relative;
+    top: 8vw
+  }
+}
+
+@media only screen and (max-height: 725px) {
+  .main {
+    height: auto
+  }
+}
+</style>
