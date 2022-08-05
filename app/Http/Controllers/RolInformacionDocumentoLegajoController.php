@@ -593,6 +593,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       'categoria_trabajador_id' => 'required',
       'dependencia_id' => 'required',
       'ubicacion_id' => 'required',
+      'es_jefe' => 'required',
     ]);
     //dd($request);
     $rol_informacion_documento_legajo = new RolInformacionDocumentoLegajo;
@@ -604,8 +605,10 @@ class RolInformacionDocumentoLegajoController extends Controller
     $rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
     $rol_informacion_documento_legajo->ubicacion_id = $request->ubicacion_id;
     $rol_informacion_documento_legajo->persona_id = $request->persona_id;
+    $rol_informacion_documento_legajo->es_jefe = $request->es_jefe;
     $rol_informacion_documento_legajo->ley_id = $request->documento_patrimonio_concepto;
     
+    //dd($rol_informacion_documento_legajo);
 
     $list_patrimonio_concepto = PatrimonioConcepto::select('*')
     ->where("documento_patrimonio_concepto_id",$request->documento_patrimonio_concepto)
@@ -691,10 +694,10 @@ class RolInformacionDocumentoLegajoController extends Controller
     // foreach ($request as $key => $detalle) {
     //   \Log::info($detalle);
     // }
-    // dd($request);
+     //dd($request);
     \Log::info("Request".$request[0]);
     \Log::info("Rol Informacion".$rol_informacion_documento_legajo);
-    dd($request[0]);
+    //dd($request[0]);
     // \Log::info($request->);
     // \Log::info($request[1]);
 
@@ -722,6 +725,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     //   }
     // }
 
+    $rol_informacion_documento_legajo->id = $request[0];
 
  
     if ($rol_informacion_documento_legajo->update()) {
