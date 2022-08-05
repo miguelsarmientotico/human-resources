@@ -194,6 +194,7 @@ class BiometricoTempController extends Controller
                     if(($hora - strtotime($registro_mismo_dia->hora_inicio)) > ($request->tiempo_procesarmiento * 60)){
                         if($registro_mismo_dia->hora_fin == null || strtotime($registro_mismo_dia->fecha_fin) < $hora){
                             $registro_mismo_dia->hora_fin = substr($registro->fecha_hora, 11);
+                            $registro_mismo_dia->estado = "Completa";
                         }
                     }
                     $registro_mismo_dia->save();
@@ -202,7 +203,7 @@ class BiometricoTempController extends Controller
                     $asistencia->hora_inicio = substr($registro->fecha_hora, 11);
                     //$asistencia->hora_fin = $request->hora_fin;
                     $asistencia->fecha = $fecha;
-                    $asistencia->estado = "Completa";
+                    $asistencia->estado = "Incompleta";
                     $asistencia->user_id = \Auth::id();
                     $asistencia->informacion_rol_id = 11671;
                     $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $registro->numero_documento)->first();
