@@ -88,11 +88,16 @@ class PersonalController extends Controller
             }
         }
 
-        $info_idiomas = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
-            ->select('info_idiomas.*', 'i.descripcion')
-            ->where('info_idiomas.persona_id', $personal->id)
+        // $info_idiomas = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
+        //     ->select('info_idiomas.*', 'i.descripcion')
+        //     ->where('info_idiomas.persona_id', $personal->id)
+        //     ->orderBy('info_idiomas.id', 'ASC')
+        //     ->get();
+
+        $info_idiomas = InfoIdioma::where('persona_id', $personal->id)
             ->orderBy('info_idiomas.id', 'ASC')
             ->get();
+        \Log::info("info_idiomas".$info_idiomas);
 
         $info_estudios = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')
             ->join('instituciones as i', 'i.id', 'estudios.institucion_id')
