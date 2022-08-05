@@ -238,7 +238,7 @@ export default {
   methods: {
     loadDocument(persona) {
       window.open(
-        route("export-pdf", persona),
+        route("escalafon.export-pdf", persona),
         "_blank"
       );
     },

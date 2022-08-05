@@ -165,6 +165,7 @@ class TrabajadorController extends Controller
         $info_familiares = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
             ->select('temp_info_familiares.*', 'p.*')
             ->where('temp_info_familiares.titular_persona_id', $finduser->id)
+            ->where('temp_info_familiares.tipo_familiar_id', '!=', 9)
             ->orderBy('temp_info_familiares.id', 'ASC')
             ->get();
         $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
@@ -183,7 +184,6 @@ class TrabajadorController extends Controller
                 $info_familiares[$i]->estado_numero = $numero_familiares->estado_numero;
             }
 
-
             if($df->ubigeo_info->parent_id != null){
                 $info_familiares[$i]->distrito = $df->ubigeo_info->id;
                 $info_familiares[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
@@ -194,6 +194,38 @@ class TrabajadorController extends Controller
             }
         }
 
+        $info_contacto = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
+            ->select('temp_info_familiares.*', 'p.*')
+            ->where('temp_info_familiares.titular_persona_id', $finduser->id)
+            ->where('temp_info_familiares.tipo_familiar_id', '=', 9)
+            ->orderBy('temp_info_familiares.id', 'ASC')
+            ->get();
+        
+        $direccion_contacto = TempInfoDireccion::whereIn('persona_id', $info_contacto->pluck('familiar_persona_id'))->get();
+        foreach( $direccion_contacto as $i => $df ) {
+            $numero_contacto = TempInfoNumero::where('persona_id', $df->persona_id)->first();
+
+            $info_contacto[$i]->ubigeo_id = $df->ubigeo_id;
+            $info_contacto[$i]->direccion = $df->direccion;
+            $info_contacto[$i]->referencia =$df->referencia;
+
+            if($numero_contacto != null){
+                $info_contacto[$i]->numero_id = $numero_contacto->id;
+                $info_contacto[$i]->numero = $numero_contacto->numero;
+                $info_contacto[$i]->descripcion = $numero_contacto->descripcion;
+                $info_contacto[$i]->estado_numero = $numero_contacto->estado_numero;
+            }
+
+            if($df->ubigeo_info->parent_id != null){
+                $info_contacto[$i]->distrito = $df->ubigeo_info->id;
+                $info_contacto[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
+                $info_contacto[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+                $info_contacto[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+            } else {
+                $info_contacto[$i]->pais = $df->ubigeo_info->description;
+            }
+        }
+        // dd($info_contacto->toArray());
         // $info_discapacidades = TempInfoDiscapacidad::join('tipo_discapacidades as td ', 'td.id', 'temp_info_discapacidades.tipo_discapacidad_id')
         //     ->select('temp_info_discapacidades.*', 'td.descripcion')
         //     ->where('temp_info_discapacidades.persona_id', $finduser->id)
@@ -231,6 +263,7 @@ class TrabajadorController extends Controller
         $info_idiomas = ($info_idiomas->count()!=0) ? $info_idiomas : [];
         $info_estudios = ($info_estudios->count()!=0) ? $info_estudios : [];
         $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
+        $info_contacto = ($info_contacto->count()!=0) ? $info_contacto : [];
         $info_discapacidades = ($info_discapacidades->count()!=0) ? $info_discapacidades : [];
         $info_vacunas = ($info_vacunas->count()!=0) ? $info_vacunas : [];
         $info_numeros = ($info_numeros->count()!=0) ? $info_numeros : [];
@@ -238,7 +271,7 @@ class TrabajadorController extends Controller
         $info_foto = ($info_foto != null) ? $info_foto : null;
         $info_pn = ($info_pn != null) ? $info_pn : null;
 
-        return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol','info_cv','info_foto','info_pn'));
+        return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol','info_cv','info_foto','info_pn','info_contacto'));
     }
     public function actualizarDocumentos()
     {
@@ -356,7 +389,7 @@ class TrabajadorController extends Controller
 
             $persona->info_validacion_id = $info_validacion->id;
             $persona->observaciones = 'undefined';
-            $persona->estado = 'ND';
+            $persona->estado = 'N/D';
 
             $persona->nombres = $form_legajo->nombres;
             $persona->apellido_paterno = $form_legajo->apellido_paterno;
@@ -711,8 +744,8 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->direccion = "No Disponible";
-            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->direccion = "N/D";
+            $info_direccion_nacimiento->referencia = "N/D";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $person->id;
             $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
@@ -776,8 +809,8 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->direccion = "No Disponible";
-            $info_direccion_nacimiento->referencia = "No Disponible";
+            $info_direccion_nacimiento->direccion = "N/D";
+            $info_direccion_nacimiento->referencia = "N/D";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             // $info_direccion_nacimiento->persona_id = $person->id;
             // $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
@@ -1470,7 +1503,7 @@ class TrabajadorController extends Controller
             $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'No Disponible' : $request->form_familiar["correo_principal"];
+            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->update();
@@ -1478,9 +1511,9 @@ class TrabajadorController extends Controller
             if($request->numeroForm["id"] != null){
                 $registro_numero = TempInfoNumero::find($request->numeroForm["id"]); 
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'No Disponible' : $request->numeroForm["numero"];
+                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'N/D' : $request->numeroForm["numero"];
                 // $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'No Disponible' : $request->numeroForm["descripcion"];
+                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'N/D' : $request->numeroForm["descripcion"];
                 // $registro_numero->descripcion = $request->numeroForm["descripcion"];
                 $registro_numero->estado_numero = ($request->numeroForm["estado"] == null) ? null : $request->numeroForm["estado"];
                 // $registro_numero->estado_numero = $request->numeroForm["estado"];
@@ -1491,9 +1524,9 @@ class TrabajadorController extends Controller
             if($request->numeroForm["id"] == null){
                 $registro_numero = new TempInfoNumero;
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'No Disponible' : $request->numeroForm["numero"];
+                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'N/D' : $request->numeroForm["numero"];
                 // $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'No Disponible' : $request->numeroForm["descripcion"];
+                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'N/D' : $request->numeroForm["descripcion"];
                 // $registro_numero->descripcion = $request->numeroForm["descripcion"];
                 $registro_numero->estado_numero = ($request->numeroForm["estado"] == null) ? null : $request->numeroForm["estado"];
                 // $registro_numero->estado_numero = $request->numeroForm["estado"];
@@ -1558,7 +1591,7 @@ class TrabajadorController extends Controller
             $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'No Disponible' : $request->form_familiar["correo_principal"];
+            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->save();
@@ -1570,9 +1603,9 @@ class TrabajadorController extends Controller
                 $registro_numero->estado = "N/D";
 
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'No Disponible' : $request->numeroForm["numero"];
+                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'N/D' : $request->numeroForm["numero"];
                 // $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'No Disponible' : $request->numeroForm["descripcion"];
+                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'N/D' : $request->numeroForm["descripcion"];
                 // $registro_numero->descripcion = $request->numeroForm["descripcion"];
                 $registro_numero->estado_numero = ($request->numeroForm["estado"] == null) ? null : $request->numeroForm["estado"];
                 $registro_numero->save();
