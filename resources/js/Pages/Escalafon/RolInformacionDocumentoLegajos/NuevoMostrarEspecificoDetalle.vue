@@ -10,9 +10,7 @@
             <inertia-link :href="route('escalafon.personales.index')">Lista de Personas</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link 
-              :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)"
-            >
+            <inertia-link :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)">
               Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
             </inertia-link>
           </li>
@@ -22,11 +20,13 @@
       <div class="px-4 pt-2">
         <div class="row">
           <div class="col-sm-6 picture">
-            <center class="mb-4"><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+            <center class="mb-4"><img class="circle responsive-img"
+                src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1">
+            </center>
             <center>
               <p class="name"><b>
                   Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
-              </b></p>
+                </b></p>
             </center>
             <center>
               <p>
@@ -35,7 +35,7 @@
             </center>
             <center>
               <p>
-                Celular: {{persona.celular}} 
+                Celular: {{persona.celular}}
               </p>
             </center>
           </div>
@@ -47,7 +47,7 @@
             </center>
             <center>
               <p>
-                Fecha de Nacimiento: {{persona.fecha_nacimiento}} 
+                Fecha de Nacimiento: {{persona.fecha_nacimiento}}
               </p>
             </center>
           </div>
@@ -57,308 +57,199 @@
         <div>
           <b-card no-body>
             <b-tabs pills card vertical start v-model="tabIndex">
-              <b-tab 
-                title="Puesto Laboral" 
-                :disabled="tabRol"
-              >
+              <b-tab title="Puesto Laboral" :disabled="tabRol">
                 <b-form>
                   <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
-                    <b-form-input
-                      id="input-2" v-model="formRolInformacion.codigo"
-                      placeholder="Codigo del Trabajador"
-                      autocomplete="off"
-                      :readonly="accionRol == 'Mostrar'"
-                      :formatter="formatter12"
-                    ></b-form-input>
+                    <b-form-input id="input-2" v-model="formRolInformacion.codigo" placeholder="Codigo del Trabajador"
+                      autocomplete="off" :readonly="accionRol == 'Mostrar'" :formatter="formatter12"></b-form-input>
                     <div v-if="errors.codigo.value" class="text-danger">
                       {{ errors.codigo.message }}
                     </div>
                   </b-form-group>
-                  <b-form-group 
-                    v-if="accionRol==='Mostrar'|| accionRol==='Editar'"
-                    id="input-group-2" 
-                    label="Estado:" 
-                    label-for="input-2"
-                  >
-                    <b-form-select 
-                      id="input-9" 
-                      v-model="formRolInformacion.estado"
-                      :disabled="accionRol == 'Mostrar'"
-                    >
-                      <option
-                        v-for="estado in estados"
-                        :key="estado.key"
-                        :value="estado.key"
-                      >
+                  <b-form-group v-if="accionRol==='Mostrar'|| accionRol==='Editar'" id="input-group-2" label="Estado:"
+                    label-for="input-2">
+                    <b-form-select id="input-9" v-model="formRolInformacion.estado" :disabled="accionRol == 'Mostrar'">
+                      <option v-for="estado in estados" :key="estado.key" :value="estado.key">
                         {{ estado.name }}
                       </option>
                     </b-form-select>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Seleccionar Tipo de Trabajador:" label-for="input-2">
-                    <v-select
-                      v-model="formRolInformacion.tipo_trabajador_id"
-                      :options="tipo_trabajadores"
-                      label="nombre"
-                      value="id"
-                      :reduce="(tipo_trabajadore) => tipo_trabajadore.id"
-                      placeholder="Búsqueda por Tipo de Trabajador"
-                      :disabled="accionRol == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
+                    <v-select v-model="formRolInformacion.tipo_trabajador_id" :options="tipo_trabajadores"
+                      label="nombre" value="id" :reduce="(tipo_trabajadore) => tipo_trabajadore.id"
+                      placeholder="Búsqueda por Tipo de Trabajador" :disabled="accionRol == 'Mostrar'"
+                      class="mt-0 input" size="lg" style="border-radius:8px;" trim />
                     <div v-if="errors.rol.value" class="text-danger">
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Seleccionar Condicion del Trabajador:" label-for="input-2">
-                    <v-select
-                      v-model="formRolInformacion.condicion_trabajador_id"
-                      :options="filterCondicionTrabajadores()"
-                      label="nombre"
-                      value="id"
-                      :reduce="(categoria) => categoria.id"
-                      placeholder="Búsqueda por Condicion del trabajador"
-                      :disabled="accionRol == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
+                    <v-select v-model="formRolInformacion.condicion_trabajador_id"
+                      :options="filterCondicionTrabajadores()" label="nombre" value="id"
+                      :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Condicion del trabajador"
+                      :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
                     <div v-if="errors.rol.value" class="text-danger">
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Seleccionar Categoria del Trabajador:" label-for="input-2">
-                    <v-select
-                      v-model="formRolInformacion.categoria_trabajador_id"
-                      :options="filterCategoriaTrabajadores()"
-                      label="nombre"
-                      value="id"
-                      :reduce="(categoria) => categoria.id"
-                      placeholder="Búsqueda por Categoria del Trabajador"
-                      :disabled="accionRol == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
+                    <v-select v-model="formRolInformacion.categoria_trabajador_id"
+                      :options="filterCategoriaTrabajadores()" label="nombre" value="id"
+                      :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Categoria del Trabajador"
+                      :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
                     <div v-if="errors.rol.value" class="text-danger">
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Dependencia del Trabajador:" label-for="input-2">
-                    <v-select
-                      v-model="formRolInformacion.dependencia_id"
-                      :options="dependencias"
-                      label="nombre"
-                      value="id"
-                      :reduce="(categoria) => categoria.id"
-                      placeholder="Búsqueda por Dependencias"
-                      :disabled="accionRol == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
+                    <v-select v-model="formRolInformacion.dependencia_id" :options="dependencias" label="nombre"
+                      value="id" :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Dependencias"
+                      :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
                     <div v-if="errors.rol.value" class="text-danger">
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Ubicacion del Trabajador:" label-for="input-2">
-                    <v-select
-                      v-model="formRolInformacion.ubicacion_id"
-                      :options="ubicaciones"
-                      label="nombre"
-                      value="id"
-                      :reduce="(categoria) => categoria.id"
-                      placeholder="Búsqueda por Ubicacion"
-                      :disabled="accionRol == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
+                    <v-select v-model="formRolInformacion.ubicacion_id" :options="ubicaciones" label="nombre" value="id"
+                      :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Ubicacion"
+                      :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
                     <div v-if="errors.rol.value" class="text-danger">
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
+                  <b-form-group id="input-group-2" label="Es Jefe:" v-slot="{ isJefe }">
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="formRolInformacion.es_jefe"
+                      name="checkbox-1"
+                      value=true
+                      unchecked-value=false|null
+                      :disabled="accionRol == 'Mostrar'"
+                      >
+                        Es Jefe
+                      </b-form-checkbox>
+                    </b-form-group>
 
-                  <b-form-group id="input-group-2" label="Documento Patrimonio Concepto :" label-for="input-2">
-                    <v-select
-                      v-model="formRolInformacion.documento_patrimonio_concepto"
-                      :options="documento_patrimonio_concepto"
-                      label="descripcion"
-                      value="id"
-                      :reduce="(categoria) => categoria.id"
-                      placeholder="Búsqueda documento patrimonio concepto"
-                      :disabled="accionRol == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
+                    <b-form-group id="input-group-2" label="Documento Patrimonio Concepto :" label-for="input-2">
+                      <v-select v-model="formRolInformacion.documento_patrimonio_concepto"
+                      :options="documento_patrimonio_concepto" label="descripcion" value="id"
+                      :reduce="(categoria) => categoria.id" placeholder="Búsqueda documento patrimonio concepto"
+                      :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
                     <div v-if="errors.rol.value" class="text-danger">
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
-                  <b-button
-                    v-if="accionRol == 'Crear'"
-                    @click="registrar"
-                    variant="success"
-                  >
+                  <b-button v-if="accionRol == 'Crear'" @click="registrar" variant="success">
                     Siguiente
                   </b-button>
-                  <b-button
-                    v-if="accionRol == 'Mostrar'"
-                    @click="accionRol = 'Editar'"
-                    variant="warning"
-                  >Editar</b-button
-                >
-                  <b-button
-                    v-if="accionRol == 'Editar'"
-                    @click="actualizarRol"
-                    variant="success"
-                  >
+                  <b-button v-if="accionRol == 'Mostrar'" @click="accionRol = 'Editar'" variant="warning">Editar
+                  </b-button>
+                  <b-button v-if="accionRol == 'Editar'" @click="actualizarRol" variant="success">
                     Actualizar
                   </b-button>
                 </b-form>
               </b-tab>
-              <b-tab 
-                title="Informacion"
-                :disabled="tabInfo"
-              >
-                <b-form>
-                  <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="formInformacionRol.horas_semanales"
-                      placeholder="Duracion Semanal de Actividades"
-                      autocomplete="off"
-                      type="number"
-                      :readonly="accionInfo == 'Mostrar'"
-                      :formatter="formatter2"
-                    ></b-form-input>
-                    <div v-if="errors.horas.value" class="text-danger">
-                      {{ errors.horas.message }}
+              <b-tab title="Informacion" :disabled="tabInfo">
+                <div v-if="!tabInfo">
+                  <div class="card">
+                    <div class="pr-1 mt-3 mr-3">
+                      <inertia-link class="float-right btn btn-success"
+                        :href="route('escalafon.informacion_roles_create', rol_informacion_documento_legajo)">
+                        Nuevo
+                      </inertia-link>
                     </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="formInformacionRol.fecha_inicio"
-                      placeholder="Nombre"
-                      autocomplete="off"
-                      type="date"
-                      :readonly="accionInfo == 'Mostrar'"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.descripcion" class="text-danger">
-                      {{ $page.props.errors.descripcion }}
+                    <div class="card-body">
+                      <b-alert show variant="success" v-if="$page.props.successMessage">
+                        {{ $page.props.successMessage }}</b-alert>
+                      <b-alert show variant="danger" v-if="$page.props.errorMessage">
+                        {{ $page.props.errorMessage }}
+                      </b-alert>
+                      <b-row>
+                        <b-col sm="12" md="4" lg="4" class="my-1">
+                          <b-form-group label="Registros por página: " label-cols-sm="6" label-align-sm="right"
+                            label-size="sm" label-for="perPageSelect" class="mb-0">
+                            <b-form-select v-model="perPage" id="perPageSelect" size="sm" :options="pageOptions">
+                            </b-form-select>
+                          </b-form-group>
+                        </b-col>
+                        <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
+                          <b-form-group label="Buscar: " label-cols-sm="3" label-align-sm="right" label-size="sm"
+                            label-for="filterInput" class="mb-0">
+                            <b-input-group size="sm">
+                              <b-form-input v-model="filter" type="search" id="filterInput"
+                                placeholder="Escriba el texto a buscar..."></b-form-input>
+                              <b-input-group-append>
+                                <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
+                              </b-input-group-append>
+                            </b-input-group>
+                          </b-form-group>
+                        </b-col>
+                      </b-row>
+                      <b-table ref="tbl_informacion" show-empty striped hover bordered small responsive stacked="md"
+                        :items="myProviderInformacionRoles" :fields="fieldsInformacion" :current-page="currentPage"
+                        :per-page="perPage" :filter="filter" :sort-by:sync="sortBy" :sort-desc:sync="sortDesc"
+                        :sort-direction="sortDirection" @filtered="onFiltered" empty-text="No hay legajos para mostrar"
+                        empty-filtered-text="No hay legajos que coincidan con su búsqueda.">
+                        <template v-slot:cell(tipo_periodo_id)="data">
+                          {{getTipoPeriodo(data.item.tipo_periodo_id)}}
+                        </template>
+                        <template v-slot:cell(condicion)="row">
+                          <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+                          <b-badge v-else variant="secondary">Inactivo</b-badge>
+                        </template>
+                        <template v-slot:cell(acciones)="row">
+                          <inertia-link v-if="!row.item.deleted_at" class="btn btn-primary btn-sm"
+                            :href="route('escalafon.informacion_roles_show', row.item.id)">
+                            <b-icon icon="eye"></b-icon>
+                          </inertia-link>
+                          <b-button v-if="!row.item.deleted_at" variant="danger" size="sm" title="Eliminar"
+                            @click="eliminarHistorial(row.item)">
+                            <b-icon icon="trash"></b-icon>
+                          </b-button>
+                          <b-button v-else variant="success" size="sm" title="Restaurar"
+                            @click="restaurarHistorial(row.item)">
+                            <b-icon icon="check"></b-icon>
+                          </b-button>
+                        </template>
+                      </b-table>
+                      <b-row>
+                        <b-col offset-md="8" md="4" class="my-1">
+                          <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill"
+                            size="sm" class="my-0"></b-pagination>
+                        </b-col>
+                      </b-row>
                     </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="formInformacionRol.fecha_fin"
-                      placeholder=""
-                      autocomplete="off"
-                      type="date"
-                      :readonly="accionInfo == 'Mostrar'"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.descripcion" class="text-danger">
-                      {{ $page.props.errors.descripcion }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="formInformacionRol.observacion"
-                      placeholder="Observacion"
-                      autocomplete="off"
-                      :readonly="accionInfo == 'Mostrar'"
-                      :formatter="formatter"
-                    ></b-form-input>
-                    <div v-if="errors.observacion.value" class="text-danger">
-                      {{ errors.observacion.message }}
-                    </div>
-                  </b-form-group>
-                  <b-button
-                    v-if="accionInfo == 'Crear'"
-                    @click="registrarInformacionRol"
-                    variant="success"
-                  >
-                    Registrar
-                  </b-button>
-                  <b-button
-                    v-else-if="accionInfo == 'Mostrar'"
-                    @click="accionInfo = 'Editar'"
-                    variant="warning"
-                  >Editar</b-button
-                >
-                  <b-button
-                    v-else-if="accionInfo == 'Editar'"
-                    @click="actualizarInfo"
-                    variant="success"
-                  >
-                    Actualizar
-                  </b-button>
-                </b-form>
+                  </div>
+                </div>
               </b-tab>
-              <b-tab 
-                title="Eventos Laborales"
-                :disabled="tabHistoriales" >
+              <b-tab title="Eventos Laborales" :disabled="tabHistoriales">
                 <div class="card">
                   <div class="pr-1 mt-3 mr-3">
-                    <inertia-link
-                      class="float-right btn btn-success"
-                      v-if="informacion_role"
-                      :href="route('escalafon.historialinformacionrolcreate', informacion_role)"
-                    >
+                    <inertia-link class="float-right btn btn-success" v-if="informacion_role"
+                      :href="route('escalafon.historialinformacionrolcreate', informacion_role)">
                       Nuevo
                     </inertia-link>
                   </div>
                   <div class="card-body">
                     <b-alert show variant="success" v-if="$page.props.successMessage">
-                      {{ $page.props.successMessage }}</b-alert
-                  >
+                      {{ $page.props.successMessage }}</b-alert>
                     <b-alert show variant="danger" v-if="$page.props.errorMessage">
                       {{ $page.props.errorMessage }}
                     </b-alert>
                     <b-row>
                       <b-col sm="12" md="4" lg="4" class="my-1">
-                        <b-form-group
-                          label="Registros por página: "
-                          label-cols-sm="6"
-                          label-align-sm="right"
-                          label-size="sm"
-                          label-for="perPageSelect"
-                          class="mb-0"
-                        >
-                          <b-form-select
-                            v-model="perPage"
-                            id="perPageSelect"
-                            size="sm"
-                            :options="pageOptions"
-                          ></b-form-select>
+                        <b-form-group label="Registros por página: " label-cols-sm="6" label-align-sm="right"
+                          label-size="sm" label-for="perPageSelect" class="mb-0">
+                          <b-form-select v-model="perPage" id="perPageSelect" size="sm" :options="pageOptions">
+                          </b-form-select>
                         </b-form-group>
                       </b-col>
                       <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
-                        <b-form-group
-                          label="Buscar: "
-                          label-cols-sm="3"
-                          label-align-sm="right"
-                          label-size="sm"
-                          label-for="filterInput"
-                          class="mb-0"
-                        >
+                        <b-form-group label="Buscar: " label-cols-sm="3" label-align-sm="right" label-size="sm"
+                          label-for="filterInput" class="mb-0">
                           <b-input-group size="sm">
-                            <b-form-input
-                              v-model="filter"
-                              type="search"
-                              id="filterInput"
-                              placeholder="Escriba el texto a buscar..."
-                            ></b-form-input>
+                            <b-form-input v-model="filter" type="search" id="filterInput"
+                              placeholder="Escriba el texto a buscar..."></b-form-input>
                             <b-input-group-append>
                               <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
                             </b-input-group-append>
@@ -366,27 +257,11 @@
                         </b-form-group>
                       </b-col>
                     </b-row>
-                    <b-table
-                      ref="tbl_personas"
-                      show-empty
-                      striped
-                      hover
-                      bordered
-                      small
-                      responsive
-                      stacked="md"
-                      :items="historiales"
-                      :fields="fieldsHistorial"
-                      :current-page="currentPage"
-                      :per-page="perPage"
-                      :filter="filter"
-                      :sort-by:sync="sortBy"
-                      :sort-desc:sync="sortDesc"
-                      :sort-direction="sortDirection"
-                      @filtered="onFiltered"
-                      empty-text="No hay legajos para mostrar"
-                      empty-filtered-text="No hay legajos que coincidan con su búsqueda."
-                    >
+                    <b-table ref="tbl_personas" show-empty striped hover bordered small responsive stacked="md"
+                      :items="historiales" :fields="fieldsHistorial" :current-page="currentPage" :per-page="perPage"
+                      :filter="filter" :sort-by:sync="sortBy" :sort-desc:sync="sortDesc" :sort-direction="sortDirection"
+                      @filtered="onFiltered" empty-text="No hay legajos para mostrar"
+                      empty-filtered-text="No hay legajos que coincidan con su búsqueda.">
                       <template v-slot:cell(tipo_periodo_id)="data">
                         {{getTipoPeriodo(data.item.tipo_periodo_id)}}
                       </template>
@@ -395,102 +270,57 @@
                         <b-badge v-else variant="secondary">Inactivo</b-badge>
                       </template>
                       <template v-slot:cell(acciones)="row">
-                        <inertia-link
-                          v-if="!row.item.deleted_at"
-                          class="btn btn-primary btn-sm"
-                          :href="route('escalafon.historialinformacionrolshow', row.item.id)"
-                        >
+                        <inertia-link v-if="!row.item.deleted_at" class="btn btn-primary btn-sm"
+                          :href="route('escalafon.historialinformacionrolshow', row.item.id)">
                           <b-icon icon="eye"></b-icon>
                         </inertia-link>
-                        <b-button
-                          v-if="!row.item.deleted_at"
-                          variant="danger"
-                          size="sm"
-                          title="Eliminar"
-                          @click="eliminarHistorial(row.item)"
-                        >
+                        <b-button v-if="!row.item.deleted_at" variant="danger" size="sm" title="Eliminar"
+                          @click="eliminarHistorial(row.item)">
                           <b-icon icon="trash"></b-icon>
                         </b-button>
-                        <b-button
-                          v-else
-                          variant="success"
-                          size="sm"
-                          title="Restaurar"
-                          @click="restaurarHistorial(row.item)"
-                        >
+                        <b-button v-else variant="success" size="sm" title="Restaurar"
+                          @click="restaurarHistorial(row.item)">
                           <b-icon icon="check"></b-icon>
                         </b-button>
                       </template>
                     </b-table>
                     <b-row>
                       <b-col offset-md="8" md="4" class="my-1">
-                        <b-pagination
-                          v-model="currentPage"
-                          :total-rows="totalRows"
-                          :per-page="perPage"
-                          align="fill"
-                          size="sm"
-                          class="my-0"
-                        ></b-pagination>
+                        <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill"
+                          size="sm" class="my-0"></b-pagination>
                       </b-col>
                     </b-row>
                   </div>
                 </div>
               </b-tab>
-              <b-tab 
-                title="Ingresos"
-                :disabled="tabHistoriales">
+              <b-tab title="Ingresos" :disabled="tabHistoriales">
                 <div class="card">
                   <div class="pr-1 mt-3 mr-3">
-                    <inertia-link
-                      class="float-right btn btn-success"
-                      v-if="informacion_role"
-                      :href="route('escalafon.ingresoinformacionrolcreate', informacion_role)"
-                    >
+                    <inertia-link class="float-right btn btn-success" v-if="informacion_role"
+                      :href="route('escalafon.ingresoinformacionrolcreate', informacion_role)">
                       Nuevo
                     </inertia-link>
                   </div>
                   <div class="card-body">
                     <b-alert show variant="success" v-if="$page.props.successMessage">
-                      {{ $page.props.successMessage }}</b-alert
-                  >
+                      {{ $page.props.successMessage }}</b-alert>
                     <b-alert show variant="danger" v-if="$page.props.errorMessage">
                       {{ $page.props.errorMessage }}
                     </b-alert>
                     <b-row>
                       <b-col sm="12" md="4" lg="4" class="my-1">
-                        <b-form-group
-                          label="Registros por página: "
-                          label-cols-sm="6"
-                          label-align-sm="right"
-                          label-size="sm"
-                          label-for="perPageSelect"
-                          class="mb-0"
-                        >
-                          <b-form-select
-                            v-model="perPage"
-                            id="perPageSelect"
-                            size="sm"
-                            :options="pageOptions"
-                          ></b-form-select>
+                        <b-form-group label="Registros por página: " label-cols-sm="6" label-align-sm="right"
+                          label-size="sm" label-for="perPageSelect" class="mb-0">
+                          <b-form-select v-model="perPage" id="perPageSelect" size="sm" :options="pageOptions">
+                          </b-form-select>
                         </b-form-group>
                       </b-col>
                       <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
-                        <b-form-group
-                          label="Buscar: "
-                          label-cols-sm="3"
-                          label-align-sm="right"
-                          label-size="sm"
-                          label-for="filterInput"
-                          class="mb-0"
-                        >
+                        <b-form-group label="Buscar: " label-cols-sm="3" label-align-sm="right" label-size="sm"
+                          label-for="filterInput" class="mb-0">
                           <b-input-group size="sm">
-                            <b-form-input
-                              v-model="filter"
-                              type="search"
-                              id="filterInput"
-                              placeholder="Escriba el texto a buscar..."
-                            ></b-form-input>
+                            <b-form-input v-model="filter" type="search" id="filterInput"
+                              placeholder="Escriba el texto a buscar..."></b-form-input>
                             <b-input-group-append>
                               <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
                             </b-input-group-append>
@@ -498,27 +328,11 @@
                         </b-form-group>
                       </b-col>
                     </b-row>
-                    <b-table
-                      ref="tbl_personas"
-                      show-empty
-                      striped
-                      hover
-                      bordered
-                      small
-                      responsive
-                      stacked="md"
-                      :items="ingresos"
-                      :fields="fieldsIngreso"
-                      :current-page="currentPage"
-                      :per-page="perPage"
-                      :filter="filter"
-                      :sort-by:sync="sortBy"
-                      :sort-desc:sync="sortDesc"
-                      :sort-direction="sortDirection"
-                      @filtered="onFiltered"
-                      empty-text="No hay legajos para mostrar"
-                      empty-filtered-text="No hay legajos que coincidan con su búsqueda."
-                    >
+                    <b-table ref="tbl_personas" show-empty striped hover bordered small responsive stacked="md"
+                      :items="ingresos" :fields="fieldsIngreso" :current-page="currentPage" :per-page="perPage"
+                      :filter="filter" :sort-by:sync="sortBy" :sort-desc:sync="sortDesc" :sort-direction="sortDirection"
+                      @filtered="onFiltered" empty-text="No hay legajos para mostrar"
+                      empty-filtered-text="No hay legajos que coincidan con su búsqueda.">
                       <template v-slot:cell(tipo_ingreso_id)="data">
                         {{data.item.tipo_ingreso.descripcion}}
                       </template>
@@ -527,52 +341,30 @@
                         <b-badge v-else variant="secondary">Inactivo</b-badge>
                       </template>
                       <template v-slot:cell(acciones)="row">
-                        <inertia-link
-                          v-if="!row.item.deleted_at"
-                          class="btn btn-primary btn-sm"
-                          :href="route('escalafon.ingresoinformacionrolshow', row.item.id)"
-                        >
+                        <inertia-link v-if="!row.item.deleted_at" class="btn btn-primary btn-sm"
+                          :href="route('escalafon.ingresoinformacionrolshow', row.item.id)">
                           <b-icon icon="eye"></b-icon>
                         </inertia-link>
-                        <b-button
-                          v-if="!row.item.deleted_at"
-                          variant="danger"
-                          size="sm"
-                          title="Eliminar"
-                          @click="eliminarHistorial(row.item)"
-                        >
+                        <b-button v-if="!row.item.deleted_at" variant="danger" size="sm" title="Eliminar"
+                          @click="eliminarHistorial(row.item)">
                           <b-icon icon="trash"></b-icon>
                         </b-button>
-                        <b-button
-                          v-else
-                          variant="success"
-                          size="sm"
-                          title="Restaurar"
-                          @click="restaurarHistorial(row.item)"
-                        >
+                        <b-button v-else variant="success" size="sm" title="Restaurar"
+                          @click="restaurarHistorial(row.item)">
                           <b-icon icon="check"></b-icon>
                         </b-button>
                       </template>
                     </b-table>
                     <b-row>
                       <b-col offset-md="8" md="4" class="my-1">
-                        <b-pagination
-                          v-model="currentPage"
-                          :total-rows="totalRows"
-                          :per-page="perPage"
-                          align="fill"
-                          size="sm"
-                          class="my-0"
-                        ></b-pagination>
+                        <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill"
+                          size="sm" class="my-0"></b-pagination>
                       </b-col>
                     </b-row>
                   </div>
                 </div>
               </b-tab>
-              <b-tab
-                title="Planilla"
-                :disabled="tabHistoriales"
-              >
+              <b-tab title="Planilla" :disabled="tabHistoriales">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
@@ -584,20 +376,18 @@
                                 {{ $page.props.errorMessage }}
                             </b-alert> -->
                         <b-row>
-                            
+
                           <b-col cols="9" class="text-left">
-                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b> <span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_concepto_select.descripcion}}</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                            <b>ENLACE: </b><span v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_concepto_select.enlace_documento}}</span></p> 
+                            <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b> <span
+                                v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_concepto_select.descripcion}}</span>
+                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                              <b>ENLACE: </b><span
+                                v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_concepto_select.enlace_documento}}</span>
+                            </p>
                           </b-col>
-                          
+
                           <b-col cols="3" class="text-right">
-                            <b-button
-                              pill
-                              size="sm"
-                              v-b-toggle="'collapse-2'"
-                              variant="success"
-                              class="text-center"
-                              >
+                            <b-button pill size="sm" v-b-toggle="'collapse-2'" variant="success" class="text-center">
                               <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
                               <b>Añadir a Lista</b>
                             </b-button>
@@ -606,17 +396,10 @@
                         <b-row>
                           <b-col class="pb-0">
                             <b-collapse id="collapse-2">
-                              <b-card 
-                                border-variant="dark"
-                                header-border-variant="dark"
-                                header= "Concepto Patrimonio a Añadir"
-                                header-text-variant="white"
-                                header-tag="header"
-                                header-bg-variant="darkred"
-                                body-bg-variant="light"
-                                body-border-variant="dark"
-                                body-text-variant="dark"
-                                align="left">
+                              <b-card border-variant="dark" header-border-variant="dark"
+                                header="Concepto Patrimonio a Añadir" header-text-variant="white" header-tag="header"
+                                header-bg-variant="darkred" body-bg-variant="light" body-border-variant="dark"
+                                body-text-variant="dark" align="left">
                                 <b-card-text>
                                   <!-- Lorem ipsum dolor sit amet, consectetur adipiscing elit. -->
                                   <b-row class="pb-0">
@@ -669,45 +452,33 @@
                                         </b-form-group>
                                     </b-col> -->
                                     <b-col>
-                                      <b-form-group label-size="sm"  label="Documento Patrimonio Concepto:" 
-                                        invalid-feedback="Seleccione Documento Patrimonio Concepto"
-                                        >
-                                            <v-select
-                                              background-color= "#FFFFFF"
-                                              v-model="patrimonioForm.documento_patrimonio_concepto"
-                                              :options="documento_patrimonio_concepto_planillas"
-                                              label="descripcion"
-                                              value="id"
-                                              :reduce="(categoria) => categoria.id"
-                                              placeholder="Búsqueda documento patrimonio concepto"
-                                              class="mt-0 input"
-                                              size="lg"
-                                              style="border-radius:8px;"
-                                              trim
-                                            />
-                                            <div v-if="errors.rol.value" class="text-danger">
-                                              {{ errors.rol.message }}
-                                            </div>
+                                      <b-form-group label-size="sm" label="Documento Patrimonio Concepto:"
+                                        invalid-feedback="Seleccione Documento Patrimonio Concepto">
+                                        <v-select background-color="#FFFFFF"
+                                          v-model="patrimonioForm.documento_patrimonio_concepto"
+                                          :options="documento_patrimonio_concepto_planillas" label="descripcion"
+                                          value="id" :reduce="(categoria) => categoria.id"
+                                          placeholder="Búsqueda documento patrimonio concepto" class="mt-0 input"
+                                          size="lg" style="border-radius:8px;" trim />
+                                        <div v-if="errors.rol.value" class="text-danger">
+                                          {{ errors.rol.message }}
+                                        </div>
                                       </b-form-group>
                                     </b-col>
                                   </b-row>
                                   <!-- <hr> -->
                                   <b-row class="text-center pt-0">
                                     <b-col>
-                                      <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
-                                      <b-button v-if="accion == 'Crear'" @click="registrarPlanilla()" variant="success" squared  
-                                      >
+                                      <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger"
+                                        @click="limpiar" squared>Limpiar</b-button>
+                                      <b-button v-if="accion == 'Crear'" @click="registrarPlanilla()" variant="success"
+                                        squared>
                                         Registrar
                                       </b-button>
-                                      <b-button
-                                        v-if="accion == 'Mostrar'"
-                                        @click="accion = 'Editar'"
-                                        variant="warning"
-                                        squared
-                                        >Editar</b-button
-                                      >
-                                      <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared
-                                      >Actualizar</b-button>
+                                      <b-button v-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning"
+                                        squared>Editar</b-button>
+                                      <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared>
+                                        Actualizar</b-button>
                                     </b-col>
                                   </b-row>
                                 </b-card-text>
@@ -715,56 +486,30 @@
                             </b-collapse>
                           </b-col>
                         </b-row>
-                        <b-table 
-                          class="pt-0"
-                          style="margin-top: -2rem; !important"
-                          ref="tbl_concepto_ley"
-                          head-variant="dark"
-                          table-variant="light"
-                          borderless
-                          bordered
-                          outlined
-                          fixed
-                          hover
-                          small
-                          show-empty
-                          striped 
-                          responsive
-                          stacked="md"
-                          :items="this.lista_patrimonio_concepto"
-                          :fields="fields"
-                          :current-page="currentPage"
-                          :per-page="perPage"
-                          :filter="filter"
-                          :sort-by:sync="sortBy"
-                          :sort-desc:sync="sortDesc"
-                          :sort-direction="sortDirection"
-                          @filtered="onFiltered"
-                          empty-text="No hay conceptos para mostrar"
-                          empty-filtered-text="No hay legajos que coincidan con su búsqueda."
-                        >
-                        <template v-slot:custom-foot>
-                          <tr>
+                        <b-table class="pt-0" style="margin-top: -2rem; !important" ref="tbl_concepto_ley"
+                          head-variant="dark" table-variant="light" borderless bordered outlined fixed hover small
+                          show-empty striped responsive stacked="md" :items="this.lista_patrimonio_concepto"
+                          :fields="fields" :current-page="currentPage" :per-page="perPage" :filter="filter"
+                          :sort-by:sync="sortBy" :sort-desc:sync="sortDesc" :sort-direction="sortDirection"
+                          @filtered="onFiltered" empty-text="No hay conceptos para mostrar"
+                          empty-filtered-text="No hay legajos que coincidan con su búsqueda.">
+                          <template v-slot:custom-foot>
+                            <tr>
                               <td></td>
                               <td class="bg-dark text-white">
-                                  <b>TOTAL:</b> 
+                                <b>TOTAL:</b>
                               </td>
-                              <td class="bg-light text-dark"> S/. 
+                              <td class="bg-light text-dark"> S/.
                                 {{monto_pago_total.toFixed(2)}}
                               </td>
-                          </tr>
-                        </template>
-                        <template v-slot:cell(acciones)="row">
-                          <b-button
-                            v-if="!row.item.flag"
-                            variant="danger"
-                            size="sm"
-                            title="Eliminar"
-                            @click="eliminarLey(row.item)"
-                          >
-                            <b-icon icon="trash"></b-icon>
-                          </b-button>
-                           <!-- <b-button
+                            </tr>
+                          </template>
+                          <template v-slot:cell(acciones)="row">
+                            <b-button v-if="!row.item.flag" variant="danger" size="sm" title="Eliminar"
+                              @click="eliminarLey(row.item)">
+                              <b-icon icon="trash"></b-icon>
+                            </b-button>
+                            <!-- <b-button
                               v-else
                               variant="success"
                               size="sm"
@@ -773,7 +518,7 @@
                             >
                               <b-icon icon="check"></b-icon>
                            </b-button> -->
-                        </template>
+                          </template>
                         </b-table>
                       </b-alert>
                     </b-alert>
@@ -904,6 +649,40 @@ export default {
           key: 'C',
           name: 'Cese'
         },
+      ],
+      fieldsInformacion: [
+        {
+          key: "id",
+          label: "ID",
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: "horas_semanales",
+          label: "Horas Semanales",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "fecha_inicio",
+          label: "Fecha Inicio",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "fecha_fin",
+          label: "Fecha Fin",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "observacion",
+          label: "Observacion",
+          class: "text-center",
+          sortable: true,
+        },
+        { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
+        { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       fieldsReconocimiento: [
         {
@@ -1141,7 +920,7 @@ export default {
       //console.log("si existe el puesto");
       console.log(this.documento_patrimonio_concepto);
       this.formRolInformacion = {
-        //id: this.rol_informacion_documento_legajo.id,
+        id: this.rol_informacion_documento_legajo.id,
         codigo: this.rol_informacion_documento_legajo.codigo,
         estado: this.rol_informacion_documento_legajo.estado,
         persona_id: this.rol_informacion_documento_legajo.persona_id,
@@ -1150,10 +929,9 @@ export default {
         categoria_trabajador_id: this.rol_informacion_documento_legajo.categoria_trabajador_id,
         dependencia_id: this.rol_informacion_documento_legajo.dependencia_id,
         ubicacion_id: this.rol_informacion_documento_legajo.ubicacion_id,
+        es_jefe: this.rol_informacion_documento_legajo.es_jefe,
         documento_patrimonio_concepto :this.documento_patrimonio_concepto_select,
       };
-      //console.log("formrolinformaicon", this.formRolInformacion);
-      //console.log("form rol", this.formInformacionRol);
       this.formInformacionRol = {};
       this.accionRol = "Mostrar";
       //console.log("formRolInformacion", this.informacion_role);
@@ -1340,6 +1118,25 @@ export default {
         return tipo_periodos || [];
       });
     },
+    myProviderInformacionRoles(ctx) {
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&rol=" + this.formRolInformacion.id;
+
+      if (ctx.filter !== "" && ctx.filter !== null) {
+        params += "&filter=" + ctx.filter;
+      }
+
+      if (ctx.sortBy !== "" && ctx.sortBy !== null) {
+        params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
+      }
+
+      const promise = axios.get(`escalafon/informacion_roles${params}`);
+
+      return promise.then((response) => {
+        const tipo_periodos = response.data.data;
+        this.totalRows = response.data.total;
+        return tipo_periodos || [];
+      });
+    },
 
     ordenarDependencias() {
       let dependenciasRes = [];
@@ -1417,7 +1214,8 @@ export default {
         return;
       }
       await this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
-      this.tabRol = true;
+      this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo; this.tabRol = true;
+      this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo; this.tabRol = true;
       this.tabInfo = false;
     },
     async registrarInformacionRol() {
@@ -1446,7 +1244,7 @@ export default {
       //      {"rol_id": this.rol_informacion_documento_legajo.id},
       //      {"rol_id2":this.formRolInformacion.documento_patrimonio_concepto}
       // ];
-      this.roleUpdatelist.push(this.rol_informacion_documento_legajo.id);
+      this.roleUpdatelist.push(this.rol_informacion_documento_legajo);
       this.roleUpdatelist.push(this.formRolInformacion.documento_patrimonio_concepto);
     //  var json1 = JSON.stringify(this.roleUpdatelist);
       // console.log(json1);

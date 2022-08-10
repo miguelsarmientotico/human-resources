@@ -8,6 +8,7 @@ use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\DocumentoIdentidad;
 use App\Models\Validacione;
 use App\Models\Persona;
+use App\Models\Dependencia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -146,7 +147,8 @@ class PreviaVacacionesController extends Controller
     public function contratoActual($jefe = false){
         $persona = Auth::user()->persona;
         if($persona){
-            $contrato = RolInformacionDocumentoLegajo::where('persona_id', $persona->id)
+            $contrato = RolInformacionDocumentoLegajo::with('dependencia.parent')->with('dependencia.sub_dependencias')
+                                ->where('persona_id', $persona->id)
                                 ->where('estado', 'A')
                                 ->when($jefe, function ($query){
                                     return $query->where('es_jefe', true);
@@ -269,23 +271,37 @@ class PreviaVacacionesController extends Controller
 
     public function listarPreviasDependencia(Request $request)
     {
-        $contratoJefe = $this->contratoActual(true);
+        $contrato_jefe = $this->contratoActual(true);
+        $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
 
-        if($contratoJefe){
-            $previas = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
+        if($contrato_jefe){
+            $previas_dependencia = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
                 $query->where('descripcion', 'DNI');
                 }])
                 ->select('rol_informacion_documento_legajo_id', 'estado', 'fecha_inicio as start', 'fecha_fin as end', 'id')
-                ->whereHas('contrato', function($query) use($contratoJefe) {
-                    $query->where('dependencia_id', $contratoJefe->dependencia_id);
+                ->whereHas('contrato', function($query) use($contrato_jefe) {
+                    $query->where('dependencia_id', $contrato_jefe->dependencia_id)
+                        ->when($contrato_jefe->dependencia->parent, function ($query) use($contrato_jefe){
+                            return $query->where('id', '<>', $contrato_jefe->id);
+                        });
                 })
                 ->whereIn('estado', ['Pendiente', 'Aceptado'])
-                ->where(function ($query) use($request) {
-                    $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')       
-                    ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
-                })
-                ->orderBy('id', 'ASC')
                 ->get();
+
+            $previas_sub_dependencia = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
+                $query->where('descripcion', 'DNI');
+                }])
+                ->select('rol_informacion_documento_legajo_id', 'estado', 'fecha_inicio as start', 'fecha_fin as end', 'id')
+                ->whereHas('contrato', function($query) use($sub_dependencias) {
+                    $query->whereIn('dependencia_id', $sub_dependencias)
+                        ->where('es_jefe', true);
+                })
+                ->whereIn('estado', ['Pendiente', 'Aceptado'])
+                ->get();
+
+            //$previas = array_merge((array)$previas_dependencia, (array)$previas_sub_dependencia);
+            $merged = $previas_dependencia->merge($previas_sub_dependencia);
+            $previas = $merged->all();
         }else{
             $previas = array();
         }
