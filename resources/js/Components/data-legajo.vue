@@ -31,8 +31,8 @@
           <b-col sm="3" class="text-sm-right" style="color: #64001D;">
             <b>Sexo:</b>
           </b-col>
-          <b-col v-if="consulta.sexo == 'M' "> MASCULINO </b-col>
-          <b-col v-if="consulta.sexo == 'F' "> FEMENINO </b-col>
+          <b-col v-if="consulta.sexo == 'Masculino' "> MASCULINO </b-col>
+          <b-col v-if="consulta.sexo == 'Femenino' "> FEMENINO </b-col>
         </b-row>
         <b-row class="mb-2">
           <b-col sm="3" class="text-sm-right" style="color: #64001D;">
@@ -57,10 +57,11 @@
           <b-col sm="3" class="text-sm-right" style="color: #64001D;">
             <b>Estado Civil:</b>
           </b-col>
-          <b-col v-if="consulta.estado_civil == 'S' "> SOLTERO </b-col>
-          <b-col v-if="consulta.estado_civil == 'C' "> CASADO </b-col>
-          <b-col v-if="consulta.estado_civil == 'V' "> VIUDO </b-col>
-          <b-col v-if="consulta.estado_civil == 'D' "> DIVORCIADO </b-col>
+          <b-col v-if="consulta.estado_civil == 'Soltero' "> SOLTERO </b-col>
+          <b-col v-if="consulta.estado_civil == 'Casado' "> CASADO </b-col>
+          <b-col v-if="consulta.estado_civil == 'Viudo' "> VIUDO </b-col>
+          <b-col v-if="consulta.estado_civil == 'Divorciado' "> DIVORCIADO </b-col>
+          <b-col v-if="consulta.estado_civil == 'Conviviente' "> CONVIVIENTE </b-col>
         </b-row>
         <b-row class="mb-2">
           <!-- <b-col sm="3" class="text-sm-right" style="color: #64001D;">
@@ -310,9 +311,9 @@
               <b-col sm="3" class="text-sm-right" style="color: #64001D;">
                     <b>Nivel Conversación:</b>
                   </b-col>
-                  <b-col v-if="idioma.nivel_conversacion == 1 "> Básico </b-col>
-                  <b-col v-if="idioma.nivel_conversacion == 2 "> Intermedio </b-col>
-                  <b-col v-if="idioma.nivel_conversacion == 3 "> Avanzado </b-col>
+                  <b-col v-if="idioma.nivel_conversacion == 'BÁSICO' "> Básico </b-col>
+                  <b-col v-if="idioma.nivel_conversacion == 'INTERMEDIO' "> Intermedio </b-col>
+                  <b-col v-if="idioma.nivel_conversacion == 'AVANZADO' "> Avanzado </b-col>
               </b-row>
               <b-row  
                   class="mb-4">
@@ -324,9 +325,9 @@
               <b-col sm="3" class="text-sm-right" style="color: #64001D;">
                     <b>Nivel Escritura:</b>
                   </b-col>
-                  <b-col v-if="idioma.nivel_escritura == 1 "> Básico </b-col>
-                  <b-col v-if="idioma.nivel_escritura == 2 "> Intermedio </b-col>
-                  <b-col v-if="idioma.nivel_escritura == 3 "> Avanzado </b-col>
+                  <b-col v-if="idioma.nivel_conversacion == 'BÁSICO' "> Básico </b-col>
+                  <b-col v-if="idioma.nivel_conversacion == 'INTERMEDIO' "> Intermedio </b-col>
+                  <b-col v-if="idioma.nivel_conversacion == 'AVANZADO' "> Avanzado </b-col>
               </b-row>
             </b-container>
             
@@ -422,8 +423,8 @@
               <b-col sm="3" class="text-sm-right" style="color: #64001D;">
                     <b>Sexo:</b>
                   </b-col>
-                   <b-col v-if="familia.sexo == 'M' "> MASCULINO </b-col>
-                   <b-col v-if="familia.sexo == 'F' "> FEMENINO </b-col>
+                   <b-col v-if="familia.sexo == 'Masculino' "> MASCULINO </b-col>
+                   <b-col v-if="familia.sexo == 'Femenino' "> FEMENINO </b-col>
 
               <b-col sm="3" class="text-sm-right" style="color: #64001D;">
                     <b>Fecha Nacimiento:</b>
@@ -438,17 +439,18 @@
                     <b>Estado civil:</b>
                   </b-col>
                   <!-- <b-col>{{familia.estado_civil}}</b-col> -->
-                  <b-col v-if="familia.estado_civil == 'S' "> SOLTERO </b-col>
-                  <b-col v-if="familia.estado_civil == 'C' "> CASADO </b-col>
-                  <b-col v-if="familia.estado_civil == 'V' "> VIUDO </b-col>
-                  <b-col v-if="familia.estado_civil == 'D' "> DIVORCIADO </b-col>
+                  <b-col v-if="consulta.estado_civil == 'Soltero' "> SOLTERO </b-col>
+                  <b-col v-if="consulta.estado_civil == 'Casado' "> CASADO </b-col>
+                  <b-col v-if="consulta.estado_civil == 'Viudo' "> VIUDO </b-col>
+                  <b-col v-if="consulta.estado_civil == 'Divorciado' "> DIVORCIADO </b-col>
+                  <b-col v-if="consulta.estado_civil == 'Conviviente' "> CONVIVIENTE </b-col>
               <b-col sm="3" class="text-sm-right" style="color: #64001D;">
                     <b>Correo Personal:</b>
                   </b-col>
                   <b-col>{{familia.correo_principal}}</b-col>
                   
                 </b-row>
-                <b-row  
+                <!-- <b-row  
                   class="mb-4">
               <b-col sm="3" class="text-sm-right" style="color: #64001D;">
                     <b>Celular:</b>
@@ -458,7 +460,7 @@
                     <b>Telefono:</b>
                   </b-col>
                   <b-col>{{familia.telefono}}</b-col>
-                </b-row>
+                </b-row> -->
       
               </b-container>
             </template>

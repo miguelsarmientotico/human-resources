@@ -324,7 +324,7 @@ export default {
   },
 
   created() {
-    this.buscarDocuTipo();
+    
     if (!this.info_documento || !this.info_documento.id) {
       this.accion = "Crear";
     } else {
@@ -340,12 +340,15 @@ export default {
         persona_id: this.persona_id,
         es_principal: this.principal,
         tipo_documento_legajo_id: 1,
+        
       };
+      console.log("soy",this.documentoForm.tipo_documento_id);
       this.has_file = this.info_documento.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
     }
     this.tipo = this.principal ? "Principal" : "Adicional";
     this.is_loading = true;
+    this.buscarDocuTipo();
   },
   computed: {
     validar_tipoD() {
@@ -539,6 +542,7 @@ export default {
         this.files.file_doc = null;
     },
     async buscarDocuTipo() {
+    console.log("soy2",this.documentoForm.tipo_documento_id);
     if(this.rol != 5){
       await axios
         .get(`api/docu_tipos/tipo-documentos`)
@@ -550,11 +554,14 @@ export default {
           console.log(error);
         });
     }else{
+      console.log("tipor",this.documentoForm.tipo_documento_id);
       if(this.documentoForm.tipo_documento_id!=null){
+        console.log("nuevooo Ingrese");
         await axios
           .post(`api/docu_tipos/tipo-documentos_general_busqueda/${this.documentoForm.tipo_documento_id}`)
           .then(response => {
             this.tipo_documentos_filtro = response.data;
+            console.log("filtro " ,this.tipo_documentos_filtro);
             // this.is_loading = true;
           })
           .catch(error => {
@@ -565,13 +572,18 @@ export default {
         .post(`api/docu_tipos/tipo-documentos_temp/${this.persona_id}`)
         .then(response2 => {
            this.tipo_documentos= response2.data;
-           console.log("lista Documentos25 ",this.tipo_documentos.length);
+
+            console.log("lista Documentos25 ",this.tipo_documentos);
+          // console.log(this.tipo_documentos);
            this.flag_doc_llenos = this.tipo_documentos.length == 0 ? true:false;
            this.$emit('flag_doc_llenos', this.flag_doc_llenos)
           //  this.is_loading = true;
+          // this.tipo_documentos.push(this.tipo_documentos_filtro);
            if(this.info_documento || this.info_documento.id){
-             
+            //  console.log("filtrooo ",this.tipo_documentos);
+              console.log("adsasdasd");
               this.tipo_documentos.push(this.tipo_documentos_filtro);
+              // console.log("documentosss ",this.tipo_documentos);
               //flag_doc_llenos
               
               // this.is_loading = true;

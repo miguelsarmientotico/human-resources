@@ -186,12 +186,14 @@ export default {
       },
       dni: null,
       informacion_roles: [],
-      estados: 
+      estados:
         [
           { value: null, text: '-- Seleccione --', disabled: true },
-          { value: 'Tardanza', text: 'Tardanza' },
-          { value: 'Completa', text: 'Completa' },
-          { value: 'Incompleta', text: 'Incompleta' },
+          { value: 'Tardanza', text: 'Tardanza'},
+          { value: 'Completa', text: 'Completa'},
+          { value: 'Incompleta', text: 'Incompleta'},
+          { value: 'Completa-Tardanza', text: 'Completa-Tardanza'},
+          { value: 'Incompleta-Tardanza', text: 'Incompleta-Tardanza'},
         ],
       /* tipos: 
         [

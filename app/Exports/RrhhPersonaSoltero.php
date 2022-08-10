@@ -13,7 +13,7 @@ class RrhhPersonaSoltero implements FromCollection, WithHeadings
     {
         $query=\DB::table('personas')
         ->select("nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","telefono","celular","estado_civil","grupo_sanguineo")
-        ->where('personas.estado_civil','=','S')
+        ->where('personas.estado_civil','=','Soltero')
         ->get();  
         return $query;
     }

@@ -19,7 +19,7 @@ class ResetAsistenciasTable extends Migration
             $table->time('hora_inicio')->comment('hora de inicio');
             $table->time('hora_fin')->nullable()->comment('hora fin');
             $table->date('fecha')->comment('fecha');
-            $table->enum('estado', ['Tardanza','Completa', 'Incompleta'])->comment('Estado');
+            $table->enum('estado', ['Tardanza', 'Completa', 'Incompleta', 'Completa-Tardanza', 'Incompleta-Tardanza'])->comment('Estado');
             $table->enum('tipo', ['Biometrico','Firma'])->comment('tipo');
             $table->unsignedTinyInteger('user_id')->comment('Identificador del usuario');
             $table->unsignedTinyInteger('informacion_rol_id')->comment('Identificador de la informacion rol');

@@ -19,7 +19,7 @@ class InformacionRolController extends Controller
       return Inertia::render('Escalafon/InformacionRoles/ListarEspecifico');
     }
 
-    $query = InformacionRol::where('rol_informacion_documento_legajo_id', 'like', '%' . $request->filter . '%')
+    $query = InformacionRol::where('rol_informacion_documento_legajo_id', $request->rol)
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
@@ -58,39 +58,35 @@ class InformacionRolController extends Controller
     ));
   }
 
+  public function createSpecific(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
+  {
+    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('rol_informacion_documento_legajo'));
+  }
+  public function showSpecific(InformacionRol $informacion_role ){
+    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('informacion_role'));
+  }
+
   public function create()
   {
     $informacion_rol = null;
-    $cargo_laborales = CargoLaboral::select('id', 'nombre' )
-      ->orderBy('nombre', 'ASC')
-      ->get();
-    $tipo_categorias = TipoCategoria::select('id', 'descripcion')
-      ->orderBy('descripcion', 'ASC')
-      ->get();
-    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrar', compact('informacion_rol', 'cargo_laborales', 'tipo_categorias'));
+    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('informacion_rol'));
   }
 
   public function store(Request $request)
   {
     $input = $request->validate([
-      'codigo' => 'required',
-      'estado' => 'required',
       'horas_semanales' => 'required',
-      'cargo_laboral_id' => 'required',
-      'tipo_categoria_id' => 'required',
-      'ubicacion_id' => 'required',
+      'fecha_inicio' => 'required',
+      'fecha_fin' => 'required',
       'observacion' => 'required',
+      'rol_informacion_documento_legajo_id' => 'required',
     ]);
     $informacion_rol = new InformacionRol;
-    $informacion_rol->codigo = $request->codigo;
-    $informacion_rol->estado = $request->estado;
     $informacion_rol->horas_semanales = $request->horas_semanales;
-    $informacion_rol->cargo_laboral_id = $request->cargo_laboral_id;
-    $informacion_rol->tipo_categoria_id = $request->tipo_categoria_id;
-    $informacion_rol->ubicacion_id = $request->ubicacion_id;
+    $informacion_rol->fecha_inicio = $request->fecha_inicio;
+    $informacion_rol->fecha_fin = $request->fecha_fin;
     $informacion_rol->observacion = $request->observacion;
     $informacion_rol->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
-    dd($informacion_rol);
 
     if ($informacion_rol->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -108,30 +104,27 @@ class InformacionRolController extends Controller
     );
     $historial_usuario->store(json_decode(json_encode($historial_t)));
     */
-    return redirect()->route('escalafon.informacion_roles.index')->with($result);
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::where('id', $informacion_rol->rol_informacion_documento_legajo_id)
+      ->first();
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', $rol_informacion_documento_legajo);
   }
 
-  public function update(Request $request, InformacionRol $informacion_rol)
+  public function update(InformacionRol $informacion_role, Request $request)
   {
     $input = $request->validate([
-      'codigo' => 'required',
-      'estado' => 'required',
       'horas_semanales' => 'required',
-      'cargo_laboral_id' => 'required',
-      'tipo_categoria_id' => 'required',
+      'fecha_inicio' => 'required',
+      'fecha_fin' => 'required',
       'observacion' => 'required',
       'rol_informacion_documento_legajo_id' => 'required',
     ]);
+    $informacion_role->horas_semanales = $request->horas_semanales;
+    $informacion_role->fecha_inicio = $request->fecha_inicio;
+    $informacion_role->fecha_fin = $request->fecha_fin;
+    $informacion_role->observacion = $request->observacion;
+    $informacion_role->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
-    $informacion_rol->codigo = $request->codigo;
-    $informacion_rol->estado = $request->estado;
-    $informacion_rol->horas_semanales = $request->horas_semanales;
-    $informacion_rol->cargo_laboral_id = $request->cargo_laboral_id;
-    $informacion_rol->tipo_categoria_id = $request->tipo_categoria_id;
-    $informacion_rol->observacion = $request->observacion;
-    $informacion_rol->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
-
-    if ($informacion_rol->update()) {
+    if ($informacion_role->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
@@ -147,7 +140,9 @@ class InformacionRolController extends Controller
     $historial_usuario->store(json_decode(json_encode($historial_t)));
     */
 
-    return redirect()->route('escalafon.informacion_roles.index')->with($result);
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::where('id', $informacion_role->rol_informacion_documento_legajo_id)
+      ->first();
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', $rol_informacion_documento_legajo);
   }
 
   public function destroy(InformacionRol $informacion_rol){
@@ -192,15 +187,15 @@ class InformacionRolController extends Controller
     return Inertia::render('Escalafon/InformacionRoles/ListarEspecifico', compact('rol_informacion_documento_legajo', 'informacion_roles'));
   }
   
-  public function informacionrolridlcreate(Persona $persona){
-    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role'));
-  }
+  //public function informacionrolridlcreate(Persona $persona){
+    //$tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+    //return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role'));
+  //}
   
-  public function informacionrolridlshow(Persona $persona, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
-    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'rol_informacion_documento_legajo'));
-  }
+  //public function informacionrolridlshow(Persona $persona, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
+    //$tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+    //return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'rol_informacion_documento_legajo'));
+  //}
 
   public function informacion_roles($dni) {
     $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $dni)->first();
