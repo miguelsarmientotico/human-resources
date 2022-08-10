@@ -200,6 +200,7 @@
                      </span>
                   </div>
                 </div>
+                <div v-if="accion != 'Mostrar'">
                 <b-form-group
                     :state="validar_declaracion_jurada"
                     invalid-feedback="Debe Aceptar los Términos y Condiciones"               
@@ -210,6 +211,7 @@
                     "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
                   </b-alert>
                 </b-form-group>
+                </div>
             </b-card-body>
           </b-row>
           <b-row>
@@ -364,8 +366,8 @@ export default {
       if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
     },
     verNombreArchivo(event) {
-      console.log("tamaño es ",event.target.files[0].size);
-      this.tamaño_maximo_archivo = (event.target.files[0].size > 207865)?true:false; 
+      // console.log("tamaño es ",event.target.files[0].size);
+      this.tamaño_maximo_archivo = (event.target.files[0].size > 2000000)?true:false; 
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
       this.files.status_doc =  true;
