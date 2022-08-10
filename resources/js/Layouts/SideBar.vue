@@ -374,10 +374,10 @@ export default {
               show: this.contratoActual !== '',
               path: route("control.previa_vacaciones.iniciar"),
             },
-            {
-              name: "Registro Vacaciones",
-              path: route("control.registro_previas.iniciar"),
-            },
+            // {
+            //   name: "Registro Vacaciones",
+            //   path: route("control.registro_previas.iniciar"),
+            // },
             {
               name: "Verificaciones",
               path: route("control.verificaciones.index"),

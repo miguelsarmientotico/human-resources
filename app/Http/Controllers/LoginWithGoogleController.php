@@ -34,7 +34,7 @@ class LoginWithGoogleController extends Controller
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
                 $qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
-                if(!$qryTempPersona){
+                if(!$qryTempPersona && $google_user->email!='sisinscripcionadm@unsa.edu.pe'){
                     $finduser2 = Persona::where('correo_institucional', $google_user->email)->first();
 
                     $automatizacion = new AutomatizacionController;

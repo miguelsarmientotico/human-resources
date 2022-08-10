@@ -1296,14 +1296,14 @@ class PersonalController extends Controller
             $familiar->nombres = $request->form_familiar["nombres"];
             $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
             $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
-            $familiar->nacionalidad = "ND";
-            $familiar->sexo = "ND";
+            $familiar->nacionalidad = "N/D";
+            $familiar->sexo = "N/D";
             $familiar->fecha_nacimiento = null;
-            $familiar->correo_principal = "ND";
+            $familiar->correo_principal = "N/D";
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
-            $familiar->estado_civil = "ND";
-            $familiar->grupo_sanguineo = "ND";
+            $familiar->estado_civil = "N/D";
+            $familiar->grupo_sanguineo = "N/D";
             $familiar->save();
             \Log::info("Contacto Creado".$familiar);
             if($request->numeroForm["id"] == null){
@@ -1511,14 +1511,14 @@ class PersonalController extends Controller
             $familiar->nombres = $request->form_familiar["nombres"];
             $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
             $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
-            $familiar->nacionalidad = "ND";
-            $familiar->sexo = "ND";
+            $familiar->nacionalidad = "N/D";
+            $familiar->sexo = "N/D";
             $familiar->fecha_nacimiento = null;
-            $familiar->correo_principal = "ND";
+            $familiar->correo_principal = "N/D";
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
-            $familiar->estado_civil = "ND";
-            $familiar->grupo_sanguineo = "ND";
+            $familiar->estado_civil = "N/D";
+            $familiar->grupo_sanguineo = "N/D";
             $familiar->update();
 
             if($request->numeroForm["id"] != null){

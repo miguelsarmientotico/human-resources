@@ -290,6 +290,11 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::get('/historialrol/{rol_informacion_documento_legajo}', [HistorialController::class, 'historialrol'])->name('historialrol');
 
+    Route::get('/informacionrol/{rol_infomacion_documento_legajo}', [InformacionRolController::class, 'informacionrol'])->name('informacionrol');
+    Route::get('/informacionrolcreate/{rol_informacion_documento_legajo}', [InformacionRol::class, 'informacionrolcreate'])->name('informacionrolcreate');
+    Route::get('/informacionrolshow/{informacion_rol}', [InformacionRol::class, 'informacionrolshow'])->name('informacionrolshow');
+    Route::put('/informacionrolupdate/{informacion_rol}', [InformacionRol::class, 'informacionrolupdate'])->name('informacionrolupdate');
+    
     Route::get('/historialinformacionrol/{informacion_role}', [HistorialController::class, 'historialinformacionrol'])->name('historialinformacionrol');
     Route::get('/historialinformacionrolcreate/{informacion_role}', [HistorialController::class, 'historialinformacionrolcreate'])->name('historialinformacionrolcreate');
     Route::get('/historialinformacionrolshow/{historiale}', [HistorialController::class, 'historialinformacionrolshow'])->name('historialinformacionrolshow');
@@ -316,6 +321,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::post('/informacion_roles/{informacion_role}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
     Route::resource('informacion_roles', InformacionRolController::class);
+    Route::get('/informacion_roles_create/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'createSpecific'])->name('informacion_roles_create');
+    Route::get('/informacion_roles_show/{informacion_role}', [InformacionRolController::class, 'showSpecific'])->name('informacion_roles_show');
 
     Route::get('/informacion_rol_ridl/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridl'])->name('informacionrolridl');
     Route::get('/informacion_rol_ridl_create/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridlcreate'])->name('informacionrolridlcreate');
