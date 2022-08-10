@@ -480,8 +480,8 @@ export default {
       accion: "",
       form_nacimiento: {
         ubigeo_id: null,
-        direccion: "No Disponible",
-        referencia: "No Disponible",
+        direccion: "N/D",
+        referencia: "N/D",
         tipo: 'N',
         persona_id: this.persona_id,
       },
@@ -536,7 +536,8 @@ export default {
     };
   },
   created() {
-    
+    this.loadPaises();
+    this.loadDepartamentos();
     if(!this.ubicaciones.length){
       this.accion = "Crear";
     } else {
@@ -585,8 +586,6 @@ export default {
       }
       this.accion = "Mostrar";
     }
-    this.loadPaises();
-    this.loadDepartamentos();
     this.is_loading = true;
   },
   watch: {

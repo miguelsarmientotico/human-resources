@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.registro_previas.iniciar')">Lista de Previas Registradas</inertia-link>
+            <inertia-link :href="route('control.registro_previas.iniciar')">Registro Vacaciones</inertia-link>
           </li>
         </ol>
       </div>

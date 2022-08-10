@@ -44,14 +44,14 @@
                                     <th style ="text-align: left"><label style=" margin: 4px 0px 0px 4px;"> Principal:</label></th>
                                     <td>{{$persona->correo_principal}}</td>
                                 </tr>
-                                <tr>
+                                <!-- <tr>
                                     <th style ="text-align: left"> <label style=" margin: 4px 0px 0px 4px;"> Telefono: </label></th>
                                     <td>{{$persona->telefono}}</td>
                                 </tr>
                                 <tr>
                                     <th style ="text-align: left"><label style=" margin: 4px 0px 0px 4px;"> Celular: </label></th>
                                     <td>{{$persona->celular}}</td>
-                                </tr>
+                                </tr> -->
                                 <tr>
                                     <th style ="text-align: left"><label style=" margin: 4px 0px 0px 4px;">Estado Civil:</label></th>
                                     <td>{{$persona->estado_civil}}</td>
@@ -117,21 +117,21 @@
                         echo'<tr>
                             <td scope="row">'.$i.'</td>';
 
-                        if ($r->es_principal == 1)
+                        if ($r->es_principal == true)
                             echo'<td> PRINCIPAL</td>';
-                        elseif ($r->es_principal == "")
+                        elseif ($r->es_principal == false)
                             echo'<td> ADICIONAL </td>';
-                        if ($r->nivel_conversacion == 1)
+                        if ($r->nivel_conversacion == "BÁSICO")
                             echo'<td> BASICO </td>';
-                        elseif ($r->nivel_conversacion == 2)
+                        elseif ($r->nivel_conversacion == "INTERMEDIO")
                             echo'<td> INTERMEDIO </td>';
-                        elseif ($r->nivel_conversacion == 3)
+                        elseif ($r->nivel_conversacion == "AVANZADO")
                             echo'<td> AVANZADO </td>';
-                        if ($r->nivel_escritura == 1)
+                        if ($r->nivel_escritura == "BÁSICO")
                             echo'<td> BASICO </td>';
-                        elseif ($r->nivel_escritura == 2)
+                        elseif ($r->nivel_escritura == "INTERMEDIO")
                             echo'<td> INTERMEDIO </td>';
-                        elseif ($r->nivel_escritura == 3)
+                        elseif ($r->nivel_escritura == "AVANZADO")
                             echo'<td> AVANZADO </td>';
                         echo'<td>'.$r->descripcion.'</td>';
                         echo'</tr>';

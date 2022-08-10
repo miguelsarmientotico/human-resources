@@ -302,7 +302,7 @@ export default {
   name: "tabs-contacto-emergencia",
   props: {
      persona_id: Number,
-     info_contacto: Object,
+     info_contacto: Array,
      rol: Number,
   },
   data() {
@@ -320,7 +320,7 @@ export default {
         grupo_sanguineo: null,
         telefono: null,
         celular: null,
-        estado_civil: "No Disponible",
+        estado_civil: "N/D",
         es_unsa: null,
         desclaracion_jurada:null,
       },
@@ -358,50 +358,50 @@ export default {
     }
   },
   created() {
-    // console.log("info_contacto", this.persona_id);
+    this.loadPaises();
+    this.loadDepartamentos();
+    console.log("info_contacto", this.info_contacto[0]);
     // console.log("info_contacto", this.info_contacto);
-    if(!this.info_contacto || !this.info_contacto.id){
+    if(!this.info_contacto.length || !this.info_contacto[0].id){
       this.accion = "Crear";
     } else {
       this.familiarForm = {
-        nombres: this.info_contacto.nombres,
-        apellido_paterno: this.info_contacto.apellido_paterno,
-        apellido_materno: this.info_contacto.apellido_materno,
+        nombres: this.info_contacto[0].nombres,
+        apellido_paterno: this.info_contacto[0].apellido_paterno,
+        apellido_materno: this.info_contacto[0].apellido_materno,
       };
       this.form_nacimiento = {
-        ubigeo_id: this.info_contacto.ubigeo_id,
-        direccion: this.info_contacto.direccion,
-        referencia: this.info_contacto.referencia,
+        ubigeo_id: this.info_contacto[0].ubigeo_id,
+        direccion: this.info_contacto[0].direccion,
+        referencia: this.info_contacto[0].referencia,
         tipo: 'U',
         persona_id: this.persona_id,
       }
-      if(this.info_contacto.id!=null){
+      if(this.info_contacto[0].id!=null){
         if(this.rol!=5){
           this.numeroForm[0] = {
-            id: this.info_contacto.numero_id,  
-            numero: this.info_contacto.numero,  
-            persona_id: this.info_contacto.id,  
-            descripcion: this.info_contacto.descripcion,  
-            estado: this.info_contacto.estado,  
+            id: this.info_contacto[0].numero_id,  
+            numero: this.info_contacto[0].numero,  
+            persona_id: this.info_contacto[0].id,  
+            descripcion: this.info_contacto[0].descripcion,  
+            estado: this.info_contacto[0].estado,  
           };
         }else{
           this.numeroForm[0] = {
-            id: this.info_contacto.numero_id,  
-            numero: this.info_contacto.numero,  
-            persona_id: this.info_contacto.id,  
-            descripcion: this.info_contacto.descripcion,  
-            estado: this.info_contacto.estado_numero,  
+            id: this.info_contacto[0].numero_id,  
+            numero: this.info_contacto[0].numero,  
+            persona_id: this.info_contacto[0].id,  
+            descripcion: this.info_contacto[0].descripcion,  
+            estado: this.info_contacto[0].estado_numero,  
           };
         }      
       }
-      this.form.paisN = this.info_contacto.pais;
-      this.form.departamentoN = this.info_contacto.departamento;
-      this.form.provinciaN = this.info_contacto.provincia;
+      this.form.paisN = this.info_contacto[0].pais;
+      this.form.departamentoN = this.info_contacto[0].departamento;
+      this.form.provinciaN = this.info_contacto[0].provincia;
 
       this.accion = "Mostrar";
     }
-    this.loadPaises();
-    this.loadDepartamentos();
     this.is_loading = true;
   },
   computed: {
@@ -595,7 +595,7 @@ export default {
 
     },
     actualizar() {
-      let id_familia =  this.familia_id == null ? this.info_contacto.id : this.familia_id;
+      let id_familia =  this.familia_id == null ? this.info_contacto[0].id : this.familia_id;
       let formulario = {
         form_nacimiento: this.form_nacimiento,
         form_familiar: this.familiarForm,

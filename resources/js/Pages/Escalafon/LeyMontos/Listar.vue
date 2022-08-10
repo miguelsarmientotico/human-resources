@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.ley_ingresos.index')">Lista de Tipos de Periodo</inertia-link>
+            <inertia-link :href="route('escalafon.ley_ingresos.index')">Lista de Normas Legales</inertia-link>
           </li>
         </ol>
       </div>

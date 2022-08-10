@@ -362,6 +362,10 @@ export default {
           show: this.$permissions.can([{ name: 'Listar Trabajador' }]),
           children: [
             {
+              name: "Cargar Biometricos",
+              path: route("control.biometricos.index"),
+            },
+            {
               name: "Asistencias",
               path: route("control.asistencias.index"),
             },
@@ -370,10 +374,10 @@ export default {
               show: this.contratoActual !== '',
               path: route("control.previa_vacaciones.iniciar"),
             },
-            {
-              name: "Registro Vacaciones",
-              path: route("control.registro_previas.iniciar"),
-            },
+            // {
+            //   name: "Registro Vacaciones",
+            //   path: route("control.registro_previas.iniciar"),
+            // },
             {
               name: "Verificaciones",
               path: route("control.verificaciones.index"),
@@ -381,10 +385,6 @@ export default {
             {
               name: "Revisar Vacaciones",
               path: route("control.aceptar_previas.iniciar"),
-            },
-            {
-              name: "Cargar Biometricos",
-              path: route("control.biometricos.index"),
             },
           ],
           icon: "uil-user",

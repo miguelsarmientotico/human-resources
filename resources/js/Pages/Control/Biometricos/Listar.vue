@@ -284,7 +284,7 @@ export default {
       this.totalRows = filteredItems.length;
       this.currentPage = 1;
     },
-    subir_archivo(){
+    async subir_archivo(){
       let formData = new FormData();
 
 			formData.append("archivo", this.file);
@@ -292,7 +292,7 @@ export default {
 			formData.append("nombre_archivo", this.file.name);
 
 			let config = { headers: { "Content-Type": "multipart/form-data" } };
-      this.$inertia.post(route("control.biometricos.upload"), formData, config);
+      await this.$inertia.post(route("control.biometricos.upload"), formData, config);
 			this.refreshTable();
       /* axios
         .post('/control/biometricos/upload', formData, config)
@@ -310,8 +310,12 @@ export default {
 				});
        */
     },
-    procesar(){
-
+    async procesar(){
+      let params = {
+        tiempo_procesarmiento: this.tiempo_procesarmiento,
+      };
+      await this.$inertia.post(route("control.biometricos.procesar"),params );
+			this.refreshTable();
     }
   },
 };

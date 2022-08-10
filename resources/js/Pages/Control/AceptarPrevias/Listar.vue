@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.registro_previas.iniciar')">Lista para Aceptar Previas</inertia-link>
+            <inertia-link :href="route('control.registro_previas.iniciar')">Revisar Vacaciones</inertia-link>
           </li>
         </ol>
       </div>
@@ -23,13 +23,13 @@
           v-model="modalShow"  
           id="aceptacion-previa"
           ref="modal"
-          title="Aceptación de Previa"
+          title="Aceptación de Vacación"
           size="lg"
           hide-footer
           scrollable
           >
           <b v-if="previa">
-              Previa de Vacaciones del {{previa.start | fecha}} al {{previa.fecha_fin | fecha}} perteneciente a {{previa.contrato.persona.apellido_paterno + ' ' + 
+              Vacación del {{previa.start | fecha}} al {{previa.fecha_fin | fecha}} perteneciente a {{previa.contrato.persona.apellido_paterno + ' ' + 
               previa.contrato.persona.apellido_materno + ', ' + previa.contrato.persona.nombres}}
           </b>
           <b-form @submit.prevent="aceptar_previa" style="margin-top: 20px">

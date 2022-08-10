@@ -75,7 +75,7 @@ class AsistenciaController extends Controller
         $asistencia->estado = $request->estado;
         $asistencia->user_id = \Auth::id();
         $asistencia->informacion_rol_id = $request->informacion_rol_id;
-        \Log::info($asistencia);
+        
         if ($asistencia->save()) {
             $result = ['successMessage' => 'Asistencia creado con éxito'];
         } else {

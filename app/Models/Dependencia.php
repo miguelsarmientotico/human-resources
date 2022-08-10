@@ -22,4 +22,9 @@ class Dependencia extends Model
     public function parent(){
         return $this->belongsTo(Dependencia::class, 'parent_id', 'id');
     }
+
+    public function sub_dependencias()
+    {
+        return $this->hasMany(Dependencia::class,'parent_id');
+    }
 }

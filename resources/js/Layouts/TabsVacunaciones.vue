@@ -356,6 +356,7 @@ export default {
       this.has_file = this.info_vacunas[0].documento_legajo_id ? true : false;
     }
     //    this.actualizar();
+    this.is_loading = true;
   },
   computed: {
     validar_declaracion_jurada(){
@@ -517,7 +518,7 @@ export default {
         .get(`api/vacu_tipos/tipo-vacunas`)
         .then((response) => {
           this.optionVacuna = response.data;
-          this.is_loading = true;
+          // this.is_loading = true;
         })
         .catch((error) => {
           console.log(error);

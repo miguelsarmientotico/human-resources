@@ -7,6 +7,9 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use App\Models\BiometricoTemp;
+use App\Models\Asistencia;
+use App\Models\DocumentoIdentidad;
+use App\Models\InformacionRol;
 
 class BiometricoTempController extends Controller
 {
@@ -145,9 +148,7 @@ class BiometricoTempController extends Controller
 
         return redirect()->back()->with($result);
     }
-    public function procesar(){
-        
-    }
+
     public function uploadBiometricoTemp(Request $request)
     {
         try {
@@ -176,6 +177,57 @@ class BiometricoTempController extends Controller
             DB::rollBack();         
             $result = ['errorMessage' => 'Se ha producido un error, vuelve a intentarlo más tarde', 'error' => true];
             \Log::error('BiometricoTempController@deleteAsesor, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+        }
+    }
+
+    public function procesar(Request $request)
+    {
+        try {
+            DB::beginTransaction();
+            $registros_biometricos = BiometricoTemp::get();
+            foreach ($registros_biometricos as $key => $registro) {
+                $fecha = substr($registro->fecha_hora, 0, 10);
+                $hora = strtotime(substr($registro->fecha_hora, 11));
+                $registro_mismo_dia = Asistencia::where('fecha', $fecha)
+                                      ->latest()->first();
+                if($registro_mismo_dia){
+                    if(($hora - strtotime($registro_mismo_dia->hora_inicio)) > ($request->tiempo_procesarmiento * 60)){
+                        if($registro_mismo_dia->hora_fin == null || strtotime($registro_mismo_dia->fecha_fin) < $hora){
+                            $registro_mismo_dia->hora_fin = substr($registro->fecha_hora, 11);
+                            $registro_mismo_dia->estado = "Completa";
+                        }
+                    }
+                    $registro_mismo_dia->save();
+                } else {
+                    $asistencia = new Asistencia;
+                    $asistencia->hora_inicio = substr($registro->fecha_hora, 11);
+                    //$asistencia->hora_fin = $request->hora_fin;
+                    $asistencia->fecha = $fecha;
+                    $asistencia->estado = "Incompleta";
+                    $asistencia->user_id = \Auth::id();
+                    $asistencia->informacion_rol_id = 11671;
+                    $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $registro->numero_documento)->first();
+                    if($documento_identidad != null) {
+                        $informacion_rol = InformacionRol::with('rol_informacion_documento_legajo.categoria_trabajador', 'rol_informacion_documento_legajo.dependencia')
+                                                        ->whereHas('rol_informacion_documento_legajo', function($query) use($documento_identidad) {
+                                                            $query->where('persona_id', $documento_identidad->persona->id);
+                                                        })->first();
+                        
+                        if($informacion_rol){
+                            $asistencia->informacion_rol_id = $informacion_rol->id;    
+                        }
+                    }
+                    $asistencia->save();
+                }
+                $registro->delete();
+            }
+            DB::commit();
+            $result = ['successMessage' => 'Datos procesados con éxito'];
+            return redirect()->route('control.biometricos.index')->with($result);
+        } catch (\Exception $e) {   
+            DB::rollBack();         
+            $result = ['errorMessage' => 'Se ha producido un error, vuelve a intentarlo más tarde', 'error' => true];
+            \Log::error('BiometricoTempController@procesar, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
         }
     }
     

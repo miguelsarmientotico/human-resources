@@ -249,7 +249,7 @@ export default {
     methods: {
       loadDocument(persona) {
         window.open(
-          route("export-pdf2", persona),
+          route("escalafon.export-pdf2", persona),
           "_blank"
         );
       },
