@@ -194,6 +194,11 @@
                         </div>
                     </div>
                   </div>
+                  <div>
+                     <span v-if="tamaño_maximo_archivo">
+                        Este archivo supero el limite permitido
+                     </span>
+                  </div>
                 </div>
                 <b-form-group
                     :state="validar_declaracion_jurada"
@@ -244,6 +249,7 @@ export default {
       estudio_id: null,
       accion: "",
       grados: [],
+      tamaño_maximo_archivo:false,
       optionsInstitucion: [],
       flag_update_label_estudio:false,
       estudioForm:{
@@ -358,6 +364,8 @@ export default {
       if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
     },
     verNombreArchivo(event) {
+      console.log("tamaño es ",event.target.files[0].size);
+      this.tamaño_maximo_archivo = (event.target.files[0].size > 207865)?true:false; 
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
       this.files.status_doc =  true;
