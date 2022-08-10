@@ -359,7 +359,9 @@ export default {
         },
         {
           name: "Control",
-          show: this.$permissions.can([{ name: 'Listar Trabajador' }]),
+          show: this.$permissions.can([
+                  {name: 'Programar Vacaciones'},
+                  {name: 'Revisar Vacaciones'}]),
           children: [
             {
               name: "Cargar Biometricos",
@@ -371,7 +373,7 @@ export default {
             },
             {
               name: "Programar Vacaciones",
-              show: this.contratoActual !== '',
+              show: this.contratoActual !== '' && this.$permissions.can([{ name: 'Programar Vacaciones' }]),
               path: route("control.previa_vacaciones.iniciar"),
             },
             // {
@@ -384,6 +386,7 @@ export default {
             },
             {
               name: "Revisar Vacaciones",
+              show: this.$permissions.can([{ name: 'Revisar Vacaciones' }]),
               path: route("control.aceptar_previas.iniciar"),
             },
           ],
