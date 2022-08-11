@@ -51,12 +51,12 @@ class BiometricoTempController extends Controller
     public function store(Request $request)
     {
         
-        /* $request->validate([
-            'hora_inicio' => 'required',
-            'hora_fin' => 'required',
+        $request->validate([
+            'numero_documento' => 'required|min:8',
+            'hora' => 'required',
             'fecha' => 'required',
-            'informacion_rol_id' => 'required',
-        ]); */
+            'tipo' => 'required',
+        ]);
         $biometrico = new BiometricoTemp;
         $biometrico->numero_documento = $request->numero_documento;
         $biometrico->fecha_hora = $request->fecha . ' ' . $request->hora;

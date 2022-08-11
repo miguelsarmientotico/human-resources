@@ -22,6 +22,7 @@
                 <b-form-input
                   id="input-2"
                   v-model="form.numero_documento"
+                  :min="8" :max="9"
                   placeholder="Número de Documento"
                   autocomplete="off"
                   :readonly="accion == 'Mostrar'"
