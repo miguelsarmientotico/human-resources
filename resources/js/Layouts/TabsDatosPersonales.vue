@@ -31,7 +31,7 @@
                         >
                           <b-form-input
                             required
-                            v-model="num_dni"
+                            v-model="legajoForm.num_dni"
                             placeholder="Ingrese número de documento nacional de identidad (D.N.I)"
                             @keypress="isNumber"
                             maxlength="8"
@@ -41,7 +41,7 @@
                         </b-form-group>
                       </b-col>
                       <b-col cols="1" class="text-right">
-                          <b-button size="sm" style="background-color:#64001D !important;" @click="getNameFromApisPeru(num_dni)" 
+                          <b-button size="sm" style="background-color:#64001D !important;" @click="getNameFromApisPeru(legajoForm.num_dni)" 
                             ><b-icon icon="search"
                           ><span>BUSCAR</span></b-icon>
                           </b-button>
@@ -448,7 +448,7 @@ export default {
   data() {
     return {
       flag_buscar_dni: false,
-      num_dni:null,
+      // num_dni:null,
       status_encontrado: false,
       persona_id: null,
       accion: "",
@@ -464,6 +464,7 @@ export default {
         estado_civil: null,
         grupo_sanguineo: null,
         desclaracion_jurada:null,
+        num_dni:null,
       },
       numeroForm: [
         {
@@ -885,7 +886,7 @@ export default {
         });
       }
 
-
+// sasda
     },
     limpiar() {
       this.legajoForm.nombres = null;

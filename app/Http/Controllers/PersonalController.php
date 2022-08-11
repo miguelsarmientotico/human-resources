@@ -185,47 +185,54 @@ class PersonalController extends Controller
         $newData = $request->all();
         $form_legajo = json_decode($newData['legajoForm']);
         $form_numero = json_decode($newData['numeroForm']);
-        // dd($form_legajo);
-        try {
-            \DB::beginTransaction();
-
-            $persona = new Persona;
-            $persona->nombres = $form_legajo->nombres;
-            $persona->apellido_paterno = $form_legajo->apellido_paterno;
-            $persona->apellido_materno = $form_legajo->apellido_materno;
-            $persona->nacionalidad = $form_legajo->nacionalidad;
-            $persona->sexo = $form_legajo->sexo;
-            $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
-            $persona->correo_institucional = $form_legajo->correo_institucional;
-            $persona->correo_principal = $form_legajo->correo_principal;
-            $persona->estado_civil = $form_legajo->estado_civil;
-            $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
-            $year = now()->year;
-            $persona->path = $year.'/';
-            $persona->save();
-
-            $persona->path = $persona->path . $persona->id;
-            $persona->update();
-
-            if($form_numero[0]->id == null){
-                foreach($form_numero as $data){            
-                    $registro_numero = new InfoNumeros;
-                    $registro_numero->persona_id = $persona->id;
-                    $registro_numero->numero = $data->numero;
-                    $registro_numero->descripcion = $data->descripcion;
-                    $registro_numero->estado = $data->estado;
-                    $registro_numero->save();
+        $numDocExistente = DocumentoIdentidad::where('tipo_documento_id', 1)
+                           ->where('numero_documento', $form_legajo->num_dni)
+                           ->first();
+        if(!$numDocExistente){
+            try {
+                \DB::beginTransaction();
+    
+                $persona = new Persona;
+                $persona->nombres = $form_legajo->nombres;
+                $persona->apellido_paterno = $form_legajo->apellido_paterno;
+                $persona->apellido_materno = $form_legajo->apellido_materno;
+                $persona->nacionalidad = $form_legajo->nacionalidad;
+                $persona->sexo = $form_legajo->sexo;
+                $persona->fecha_nacimiento = $form_legajo->fecha_nacimiento;
+                $persona->correo_institucional = $form_legajo->correo_institucional;
+                $persona->correo_principal = $form_legajo->correo_principal;
+                $persona->estado_civil = $form_legajo->estado_civil;
+                $persona->grupo_sanguineo = $form_legajo->grupo_sanguineo;
+                $year = now()->year;
+                $persona->path = $year.'/';
+                $persona->save();
+    
+                $persona->path = $persona->path . $persona->id;
+                $persona->update();
+    
+                if($form_numero[0]->id == null){
+                    foreach($form_numero as $data){            
+                        $registro_numero = new InfoNumeros;
+                        $registro_numero->persona_id = $persona->id;
+                        $registro_numero->numero = $data->numero;
+                        $registro_numero->descripcion = $data->descripcion;
+                        $registro_numero->estado = $data->estado;
+                        $registro_numero->save();
+                    }
                 }
+                \DB::commit();
+                $msg = "Personal registrado exitosamente!";
+                return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
+    
+            } catch (\Exception $e) {
+                \DB::rollBack();
+                \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+                $msg = "No se pudo registrar el Personal.";
+                return response()->json(['status' => false, 'mensaje' => $msg, 'persona_id' => null]);
             }
-            \DB::commit();
-            $msg = "Personal registrado exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
-
-        } catch (\Exception $e) {
-            \DB::rollBack();
-            \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
-            $msg = "No se pudo registrar el Personal.";
-            return response()->json(['status' => false, 'mensaje' => $msg, 'persona_id' => null]);
+        }else{
+            $msg = "PERSONAL YA SE ENCUENTRA REGISTRADO";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => null]);
         }
     }
 
