@@ -124,11 +124,25 @@ class RolInformacionDocumentoLegajoController extends Controller
   public function update(Request $request, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
   {
     $input = $request->validate([
-      'rol_usuario_id' => 'required',
+      'persona_id' => 'required',
+      'codigo' => 'required',
+      'estado' => 'required',
+      'tipo_trabajador_id' => 'required',
+      'condicion_trabajador_id' => 'required',
+      'categoria_trabajador_id' => 'required',
+      'dependencia_id' => 'required',
+      'ubicacion_id' => 'required',
+      'es_jefe' => 'required',
     ]);
-
-    $rol_informacion_documento_legajo->rol_usuario_id = $request->rol_usuario_id;
-
+    $rol_informacion_documento_legajo->codigo = $request->codigo;
+    $rol_informacion_documento_legajo->estado = $request->estado;
+    $rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
+    $rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
+    $rol_informacion_documento_legajo->categoria_trabajador_id = $request->categoria_trabajador_id;
+    $rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
+    $rol_informacion_documento_legajo->ubicacion_id = $request->ubicacion_id;
+    $rol_informacion_documento_legajo->persona_id = $request->persona_id;
+    $rol_informacion_documento_legajo->es_jefe = $request->es_jefe;
     if ($rol_informacion_documento_legajo->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
@@ -145,7 +159,8 @@ class RolInformacionDocumentoLegajoController extends Controller
     $historial_usuario->store(json_decode(json_encode($historial_t)));
     */
 
-    return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
+    return redirect()->back()->with($result);
+    //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
   public function destroy(PatrimonioConceptoInformacionRol $concepto){

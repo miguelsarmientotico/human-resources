@@ -1250,6 +1250,7 @@ export default {
       // console.log(json1);
       // console.log("envioo ",this.roleUpdatelist);
       this.$inertia.put(route("escalafon.rolupdate", [this.rol_informacion_documento_legajo.id]), this.roleUpdatelist);
+      this.$inertia.put(route("escalafon.rol_informacion_documento_legajos.update", [this.rol_informacion_documento_legajo.id]), this.formRolInformacion);
       //  this.$inertia.put(route("escalafon.rolupdate", [this.rol_informacion_documento_legajo.id]), this.formRolInformacion);
       this.accionRol="Mostrar";
     },
