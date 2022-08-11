@@ -221,6 +221,11 @@
                 </div>
               </div>
             </div>
+            <div style="margin-top:0.15rem;">
+                <span v-if="tamaño_maximo_archivo">
+                  <b style="color: red;">Este archivo supero el limite permitido</b>
+                </span>
+            </div>
           </div>
           <b-form-group
               :state="validar_declaracion_jurada"
@@ -317,6 +322,7 @@ export default {
       flag_fabricante_lote: null,
       flag_lugar_direccion: null,
       is_loading: false,
+      tamaño_maximo_archivo:false,
     };
   },
   created() {
@@ -426,6 +432,7 @@ export default {
     },
 
     verNombreArchivo(event) {
+      this.tamaño_maximo_archivo = (event.target.files[0].size > 2000000)?true:false; 
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
       this.files.status_doc = true;

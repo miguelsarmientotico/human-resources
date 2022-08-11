@@ -241,7 +241,13 @@
                     </div>
                   </div>
                 </div>
+                <div style="margin-top:0.15rem;">
+                    <span v-if="tamaño_maximo_archivo">
+                      <b style="color: red;">Este archivo supero el limite permitido</b>
+                    </span>
+                </div>
               </div>
+              <div v-if="accion != 'Mostrar'">
               <b-form-group
                   :state="validar_declaracion_jurada"
                   invalid-feedback="Debe Aceptar los Términos y Condiciones"               
@@ -252,6 +258,7 @@
                   "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
                 </b-alert>
               </b-form-group>
+              </div>
           </b-card-body>
         </b-row>
         <b-row>
@@ -294,6 +301,7 @@ export default {
       titleDocumento:"",
       tipo_documentos_filtro: [],
       tipo_documentos: [],
+      tamaño_maximo_archivo:false,
       flag_update_label_documento:false,
       flag_doc_llenos:false,
       tipo_documento_temp: [],
@@ -422,6 +430,7 @@ export default {
       if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
     },
     verNombreArchivo(event) {
+      this.tamaño_maximo_archivo = (event.target.files[0].size > 2000000)?true:false; 
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
       this.files.status_doc =  true;

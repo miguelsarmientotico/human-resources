@@ -85,6 +85,11 @@
                         </div>
                     </div>
                   </div>
+                  <div style="margin-top:0.15rem;">
+                     <span v-if="tamaño_maximo_archivo">
+                        <b style="color: red;">Este archivo supero el limite permitido</b>
+                     </span>
+                  </div>
                 </div>
                 <div v-if="accion != 'Mostrar'">
                 <b-form-group
@@ -137,6 +142,7 @@ export default {
       discapacidad_id: null,
       accion: "",
       tipo_discapacidades: [],
+      tamaño_maximo_archivo:false,
       flag_update_label_discapacidad:false,
       discapacidadForm:{
         tipo_discapacidad_id: null,
@@ -189,6 +195,7 @@ export default {
         this.actualizar();
     },
     verNombreArchivo(event) {
+      this.tamaño_maximo_archivo = (event.target.files[0].size > 2000000)?true:false; 
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
       this.files.status_doc =  true;

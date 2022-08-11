@@ -194,9 +194,9 @@
                         </div>
                     </div>
                   </div>
-                  <div>
+                  <div style="margin-top:0.15rem;">
                      <span v-if="tamaño_maximo_archivo">
-                        Este archivo supero el limite permitido
+                        <b style="color: red;">Este archivo supero el limite permitido</b>
                      </span>
                   </div>
                 </div>
