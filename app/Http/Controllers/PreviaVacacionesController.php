@@ -32,7 +32,7 @@ class PreviaVacacionesController extends Controller
                         $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')            
                         ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
                     })
-                    ->orderBy('id', 'ASC');
+                    ->orderBy('id', 'DESC');
         }else{
             $query = array();
         }              
