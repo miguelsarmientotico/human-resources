@@ -1798,4 +1798,15 @@ class PersonalController extends Controller
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
+    public function actualizarDocumentos()
+    {
+        
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_documentos = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
+        ->select('documento_identidades.*', 'td.descripcion')
+        ->where('documento_identidades.persona_id', $finduser->id)
+        ->orderBy('documento_identidades.id', 'ASC')
+        ->get();
+        return $info_documentos;
+    }
 }

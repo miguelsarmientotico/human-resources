@@ -282,6 +282,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     // ACTUALIZAR DATOS MEDICOS
     Route::post('/actualizar-datos-medicos', [PersonalController::class, 'actualizarDatosMedicos'])->name('actualizar_datos_medicos');
 
+    Route::get('/actualizar-documentos-general', [PersonalController::class, 'actualizarDocumentos'])->name('actualizar_documentos_general');
+
     Route::post('/estudios/{estudio}/restaurar', [EstudiosController::class, 'restore'])->name('estudios.restore');
     Route::resource('estudios', EstudiosController::class);
 

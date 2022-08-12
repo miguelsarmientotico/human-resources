@@ -12,6 +12,7 @@
             :principal="true"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_documento="flag_update_label_documento=$event"
+            @flag_is_escalafon="flag_is_escalafon=$event"
             @flag_doc_llenos="flag_doc_llenos=$event"
             
           ></tabs-documentos>
@@ -36,6 +37,7 @@
             :principal="false"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_documento="flag_update_label_documento=$event"
+            @flag_is_escalafon="flag_is_escalafon=$event"
             @flag_doc_llenos="flag_doc_llenos=$event"
           ></tabs-documentos>
         </b-tab>
@@ -68,6 +70,7 @@ export default {
     return {
       tabs: [],
       flag_update_label_documento:false,
+      flag_is_escalafon:false,
       titles: new Array(this.info_documento_secundarios.length),
       tabCounter: 1,
       info_documento_principal_temp:null,
@@ -111,7 +114,34 @@ export default {
           }
        
         }
+
+        if(this.flag_is_escalafon){
+          try{
+            axios
+                .get(route("escalafon.actualizar_documentos_general"))
+                .then(element=> {
+
+                this.info_documento_principal_temp = null;
+                this.info_documento_secundarios_temp.length=0;
+        
+                this.titles.length = 0;
+                this.info_documento_principal_temp = element.data[0];
+                this.info_documento_secundarios_temp = element.data.slice(0);
+                for (let i = 1; i < this.info_documento_secundarios_temp.length; i++){
+                  this.titles[i] = this.info_documento_secundarios_temp[i].descripcion;
+                }
+            })
+            .catch(error => {
+              console.log(error);
+            });
+          }catch(error ) {
+              console.log(error);
+          }
+       
+        }
        this.flag_update_label_documento = false;
+       this.flag_is_escalafon = false;
+       
        return this.flag_update_label_documento;
     },
   },

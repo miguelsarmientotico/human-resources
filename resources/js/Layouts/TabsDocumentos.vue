@@ -328,6 +328,7 @@ export default {
       has_file: false,
       state_registro: false,
       is_loading: false,
+      flag_is_escalafon: false,
     };
   },
 
@@ -454,6 +455,8 @@ export default {
           if(response.data.status){
             this.documento_id = response.data.documento_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_is_escalafon = true;
+            this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
