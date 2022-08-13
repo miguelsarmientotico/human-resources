@@ -11,6 +11,7 @@
             :rol="rol"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_idioma="flag_update_label_idioma=$event"
+            @flag_is_escalafon="flag_is_escalafon=$event"
             >
           </tabs-idiomas>
         </b-tab>
@@ -33,6 +34,7 @@
             :rol="rol"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_idioma="flag_update_label_idioma=$event"
+            @flag_is_escalafon="flag_is_escalafon=$event"
           ></tabs-idiomas>
         </b-tab>
 
@@ -65,6 +67,7 @@ export default {
     return {
       tabs: [],
       flag_update_label_idioma:false,
+      flag_is_escalafon:false,
       titles: new Array(this.info_idioma_secundarios.length),
       tabCounter: 1,
       info_idiomas_principal_temp:null,
@@ -103,9 +106,35 @@ export default {
           }catch(error ) {
               console.log(error);
           }
-       
-        }
+       }
+
+       if(this.flag_is_escalafon){
+          try{
+            axios
+                .get(route("escalafon.actualizar_idiomas_general"))
+                .then(element=> {
+                // console.log("estoy aqui "+element);
+                this.info_idiomas_principal_temp = null;
+                this.info_idiomas_secundarios_temp.length=0;
+        
+                this.titles.length = 0;
+                this.info_idiomas_principal_temp = element.data[0];
+                this.info_idiomas_secundarios_temp = element.data.slice(0);
+                for (let i = 1; i < this.info_idiomas_secundarios_temp.length; i++){
+                  this.titles[i] = this.info_idiomas_secundarios_temp[i].descripcion;
+                }
+            })
+            .catch(error => {
+              console.log(error);
+            });
+          }catch(error ) {
+              console.log(error);
+          }
+       }
+
        this.flag_update_label_idioma = false;
+       this.flag_is_escalafon = false;
+
        return this.flag_update_label_idioma;
     },
   },

@@ -209,6 +209,7 @@ export default {
       state_registro: false,
       has_file: false,
       is_loading: false,
+      flag_is_escalafon: false,
     };
   },
   created() {
@@ -289,6 +290,8 @@ export default {
           if(response.data.status){
             this.idioma_id = response.data.idioma_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_is_escalafon = true;
+            this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -305,7 +308,7 @@ export default {
             this.idioma_id = response.data.idioma_id;
             if(this.files.file_doc != null) this.has_file = true;
             this.flag_update_label_idioma = true;
-             this.$emit('flag_update_label_idioma', this.flag_update_label_idioma)
+            this.$emit('flag_update_label_idioma', this.flag_update_label_idioma)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -335,6 +338,8 @@ export default {
           .post(route("escalafon.actualizar_idioma", id_idioma), formData, config)
           .then((response) => {
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_is_escalafon = true;
+            this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           })

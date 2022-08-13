@@ -281,6 +281,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/actualizar-numero', [PersonalController::class, 'actualizarNumero'])->name('actualizar_numero');
     // ACTUALIZAR DATOS MEDICOS
     Route::post('/actualizar-datos-medicos', [PersonalController::class, 'actualizarDatosMedicos'])->name('actualizar_datos_medicos');
+    Route::get('/actualizar-idiomas-general', [PersonalController::class, 'actualizarIdiomas'])->name('actualizar_idiomas_general');
 
     Route::get('/actualizar-documentos-general', [PersonalController::class, 'actualizarDocumentos'])->name('actualizar_documentos_general');
 

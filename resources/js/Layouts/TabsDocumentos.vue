@@ -504,6 +504,8 @@ export default {
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
+          this.flag_is_escalafon = true;
+          this.$emit('flag_is_escalafon', this.flag_is_escalafon)
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {

@@ -1809,4 +1809,14 @@ class PersonalController extends Controller
         ->get();
         return $info_documentos;
     }
+    public function actualizarIdiomas()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_idiomas = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
+            ->select('info_idiomas.*', 'i.descripcion')
+            ->where('info_idiomas.persona_id', $finduser->id)
+            ->orderBy('info_idiomas.id', 'ASC')
+            ->get();
+        return $info_idiomas;
+    }
 }
