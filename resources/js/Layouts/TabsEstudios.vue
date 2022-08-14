@@ -289,6 +289,7 @@ export default {
       state_registro: false,
       has_file: false,
       is_loading: false,
+      flag_is_escalafon: false,
     };
   },
   created() {    
@@ -390,6 +391,8 @@ export default {
           if(response.data.status){
             this.estudio_id = response.data.estudio_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_is_escalafon = true;
+            this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";  
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -437,6 +440,8 @@ export default {
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
+          this.flag_is_escalafon = true;
+          this.$emit('flag_is_escalafon', this.flag_is_escalafon)
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {

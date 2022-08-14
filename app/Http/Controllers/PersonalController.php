@@ -1819,4 +1819,27 @@ class PersonalController extends Controller
             ->get();
         return $info_idiomas;
     }
+
+    public function actualizarDiscapacidades()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_discapacidades = InfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'info_discapacidades.tipo_discapacidad_id')
+            ->select('info_discapacidades.*', 'td.descripcion')
+            ->where('info_discapacidades.persona_id', $finduser->id)
+            ->orderBy('info_discapacidades.id', 'ASC')
+            ->get();
+        return $info_discapacidades;
+    }
+
+    public function actualizarEstudios()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_estudios = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')
+        ->join('instituciones as i', 'i.id', 'estudios.institucion_id')
+        ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+        ->where('estudios.persona_id', $finduser->id)
+        ->orderBy('estudios.id', 'ASC')
+        ->get();
+        return $info_estudios;
+    }
 }
