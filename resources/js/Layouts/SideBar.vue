@@ -389,7 +389,32 @@ export default {
           ],
           icon: "uil-user",
         },
-        
+        {
+          name: "Emision De Documentos",
+          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+          children: [
+            {
+              name: "Asignacion de Permisos de Emision",
+              path: route("escalafon.user_emisores.index"),
+            },
+            {
+              name: "Emision ",
+              path: route("escalafon.emisores.index"), 
+              
+            },
+            {
+              name: "Documentos Emisor ",
+              path: route("escalafon.documento_emisores.index"), 
+              
+            },
+            {
+              name: "Tipo Documentos Emisor ",
+              path: route("escalafon.tipo_documento_emisores.index"), 
+              
+            },
+          ],
+          icon: "uil-user-square",
+        }, 
         
         // {
         //   name: "Pensiones",
