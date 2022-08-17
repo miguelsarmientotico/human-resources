@@ -1798,4 +1798,48 @@ class PersonalController extends Controller
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
+    public function actualizarDocumentos()
+    {
+        
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_documentos = DocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'documento_identidades.tipo_documento_id')
+        ->select('documento_identidades.*', 'td.descripcion')
+        ->where('documento_identidades.persona_id', $finduser->id)
+        ->orderBy('documento_identidades.id', 'ASC')
+        ->get();
+        return $info_documentos;
+    }
+    public function actualizarIdiomas()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_idiomas = InfoIdioma::join('idiomas as i', 'i.id', 'info_idiomas.idioma_id')
+            ->select('info_idiomas.*', 'i.descripcion')
+            ->where('info_idiomas.persona_id', $finduser->id)
+            ->orderBy('info_idiomas.id', 'ASC')
+            ->get();
+        return $info_idiomas;
+    }
+
+    public function actualizarDiscapacidades()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_discapacidades = InfoDiscapacidad::join('tipo_discapacidades as td', 'td.id', 'info_discapacidades.tipo_discapacidad_id')
+            ->select('info_discapacidades.*', 'td.descripcion')
+            ->where('info_discapacidades.persona_id', $finduser->id)
+            ->orderBy('info_discapacidades.id', 'ASC')
+            ->get();
+        return $info_discapacidades;
+    }
+
+    public function actualizarEstudios()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_estudios = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')
+        ->join('instituciones as i', 'i.id', 'estudios.institucion_id')
+        ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+        ->where('estudios.persona_id', $finduser->id)
+        ->orderBy('estudios.id', 'ASC')
+        ->get();
+        return $info_estudios;
+    }
 }

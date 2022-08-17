@@ -85,6 +85,11 @@
                         </div>
                     </div>
                   </div>
+                  <div style="margin-top:0.15rem;">
+                     <span v-if="tamaño_maximo_archivo">
+                        <b style="color: red;">Este archivo supero el limite permitido</b>
+                     </span>
+                  </div>
                 </div>
                 <div v-if="accion != 'Mostrar'">
                 <b-form-group
@@ -137,6 +142,7 @@ export default {
       discapacidad_id: null,
       accion: "",
       tipo_discapacidades: [],
+      tamaño_maximo_archivo:false,
       flag_update_label_discapacidad:false,
       discapacidadForm:{
         tipo_discapacidad_id: null,
@@ -151,6 +157,7 @@ export default {
       state_registro:false,
       has_file: false,
       is_loading: false,
+      flag_is_escalafon: false,
     };
   },
   created() {
@@ -189,6 +196,7 @@ export default {
         this.actualizar();
     },
     verNombreArchivo(event) {
+      this.tamaño_maximo_archivo = (event.target.files[0].size > 2000000)?true:false; 
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
       this.files.status_doc =  true;
@@ -212,6 +220,8 @@ export default {
           if(response.data.status){
             this.discapacidad_id = response.data.discapacidad_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_is_escalafon = true;
+            this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -258,6 +268,8 @@ export default {
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
+          this.flag_is_escalafon = true;
+          this.$emit('flag_is_escalafon', this.flag_is_escalafon)
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
@@ -269,9 +281,9 @@ export default {
         .post(route("trabajador.actualizar_discapacidad", id_discapacidad), formData, config)
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
-            this.flag_update_label_discapacidad = true;
-            this.$emit('flag_update_label_discapacidad', this.flag_update_label_discapacidad)
           this.accion = "Mostrar";
+          this.flag_update_label_discapacidad = true;
+          this.$emit('flag_update_label_discapacidad', this.flag_update_label_discapacidad)
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {

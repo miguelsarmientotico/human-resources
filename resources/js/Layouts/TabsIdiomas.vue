@@ -122,6 +122,11 @@
                           </div>
                       </div>
                     </div>
+                    <div style="margin-top:0.15rem;">
+                      <span v-if="tamaño_maximo_archivo">
+                          <b style="color: red;">Este archivo supero el limite permitido</b>
+                      </span>
+                    </div>
                   </div>
                   <div v-if="accion != 'Mostrar'">
                   <b-form-group
@@ -178,6 +183,7 @@ export default {
     return {
       idioma_id: null,
       accion: "",
+      tamaño_maximo_archivo:false,
       tipo_idiomas: [],
       tipo_idiomas_filtro: [],
       flag_update_label_idioma:false,
@@ -203,6 +209,7 @@ export default {
       state_registro: false,
       has_file: false,
       is_loading: false,
+      flag_is_escalafon: false,
     };
   },
   created() {
@@ -260,6 +267,7 @@ export default {
         this.actualizar();
     },
     verNombreArchivo(event) {
+      this.tamaño_maximo_archivo = (event.target.files[0].size > 2000000)?true:false; 
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
       this.files.status_doc =  true;
@@ -282,6 +290,8 @@ export default {
           if(response.data.status){
             this.idioma_id = response.data.idioma_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_is_escalafon = true;
+            this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -298,7 +308,7 @@ export default {
             this.idioma_id = response.data.idioma_id;
             if(this.files.file_doc != null) this.has_file = true;
             this.flag_update_label_idioma = true;
-             this.$emit('flag_update_label_idioma', this.flag_update_label_idioma)
+            this.$emit('flag_update_label_idioma', this.flag_update_label_idioma)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -328,6 +338,8 @@ export default {
           .post(route("escalafon.actualizar_idioma", id_idioma), formData, config)
           .then((response) => {
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_is_escalafon = true;
+            this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
           })

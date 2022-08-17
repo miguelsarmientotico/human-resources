@@ -95,6 +95,12 @@ use App\Http\Controllers\TabDocumentosIdentidadController;
 use App\Http\Controllers\TabEstudiosRealizadosController;
 use App\Http\Controllers\TabIdiomasDiscapacidadesController;
 
+// Emision de Documentos Controladores
+use App\Http\Controllers\EmisoreController;
+use App\Http\Controllers\DocumentoEmisoreController;
+use App\Http\Controllers\TipoDocumentoEmisoreController;
+use App\Http\Controllers\UserEmisoreController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -281,6 +287,11 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/actualizar-numero', [PersonalController::class, 'actualizarNumero'])->name('actualizar_numero');
     // ACTUALIZAR DATOS MEDICOS
     Route::post('/actualizar-datos-medicos', [PersonalController::class, 'actualizarDatosMedicos'])->name('actualizar_datos_medicos');
+    Route::get('/actualizar-idiomas-general', [PersonalController::class, 'actualizarIdiomas'])->name('actualizar_idiomas_general');
+    Route::get('/actualizar-discapacidades-general', [PersonalController::class, 'actualizarDiscapacidades'])->name('actualizar_discapacidades_general');
+    Route::get('/actualizar-estudios-general', [PersonalController::class, 'actualizarEstudios'])->name('actualizar_estudios_general');
+
+    Route::get('/actualizar-documentos-general', [PersonalController::class, 'actualizarDocumentos'])->name('actualizar_documentos_general');
 
     Route::post('/estudios/{estudio}/restaurar', [EstudiosController::class, 'restore'])->name('estudios.restore');
     Route::resource('estudios', EstudiosController::class);
@@ -318,6 +329,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/reconocimientoinformacionrolcreate/{informacion_role}', [ReconocimientoController::class, 'reconocimientoinformacionrolcreate'])->name('reconocimientoinformacionrolcreate');
     Route::get('/reconocimientoinformacionrolshow/{reconocimiento}', [ReconocimientoController::class, 'reconocimientoinformacionrolshow'])->name('reconocimientoinformacionrolshow');
     Route::put('/reconocimientoinformacionrolupdate/{reconocimiento}', [ReconocimientoController::class, 'reconocimientoinformacionrolupdate'])->name('reconocimientoinformacionrolupdate');
+
 
     Route::post('/informacion_roles/{informacion_role}/restaurar', [InformacionRolController::class, 'restore'])->name('informacion_roles.restore');
     Route::resource('informacion_roles', InformacionRolController::class);
@@ -533,6 +545,19 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::post('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'actualizarDocumento'])->name('actualizar_documento_validacion');
 
     Route::get('/tab_idiomas_discapacidades/{info_validacion}', [TabIdiomasDiscapacidadesController::class, 'showTab'])->name('tab_idiomas_discapacidades.show_tab');
+
+    // Emision de Documantos
+    Route::post('/emisores/{emisore}/restaurar', [EmisoreController::class, 'restore'])->name('emisores.restore');
+    Route::resource('emisores', EmisoreController::class);
+
+    Route::post('/tipo_documento_emisores/{tipo_documento_emisore}/restaurar', [TipoDocumentoEmisoreController::class, 'restore'])->name('tipo_documento_emisores.restore');
+    Route::resource('tipo_documento_emisores', TipoDocumentoEmisoreController::class);
+
+    Route::post('/documento_emisores/{documento_emisore}/restaurar', [DocumentoEmisoreController::class, 'restore'])->name('documento_emisores.restore');
+    Route::resource('documento_emisores', DocumentoEmisoreController::class);
+
+    Route::post('/user_emisores/{user_emisore}/restaurar', [UserEmisoreController::class, 'restore'])->name('user_emisores.restore');
+    Route::resource('user_emisores', UserEmisoreController::class);
 
     Route::name('rol_informacion_documento_legajo.')->prefix('rol_informacion_documento_legajo')->group(function () {
       Route::post('/ridl_personas/{ridl_persona}/restaurar', [RolInformacionDocumentoLegajoPersonaController::class, 'restore'])->name('ridl_personas.restore');
