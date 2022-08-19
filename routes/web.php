@@ -77,6 +77,7 @@ use App\Http\Controllers\TempPersonaController;
 use App\Http\Controllers\TempDocumentoIdentidadeController;
 use App\Http\Controllers\TempInfoIdiomaController;
 use App\Http\Controllers\PatrimonioConceptoController;
+use App\Http\Controllers\ConfiguracionControlController;
 use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\VerificacionController;
 use App\Http\Controllers\BiometricoTempController;
@@ -645,6 +646,9 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
   });
   Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::name('control.')->prefix('control')->group(function () {
+      //Configuracion
+      Route::get('/configuracion_control', [ConfiguracionControlController::class, 'show'])->name('configuracion_control.show');
+      Route::post('/configuracion_control/actualizar', [ConfiguracionControlController::class, 'update'])->name('configuracion_control.update');
       //Asistencias
       Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('asistencias.restore');
       Route::resource('asistencias', AsistenciaController::class);
@@ -657,6 +661,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
       Route::post('/biometricos/procesar', [BiometricoTempController::class , 'procesar'])->name('biometricos.procesar');
       Route::post('/biometricos/upload', [BiometricoTempController::class , 'uploadBiometricoTemp'])->name('biometricos.upload');
       Route::post('/biometricos/{biometrico}/restaurar', [BiometricoTempController::class, 'restore'])->name('biometricos.restore');
+      Route::get('/biometricos/manual', [BiometricoTempController::class, 'manual'])->name('biometricos.manual');
       Route::resource('biometricos', BiometricoTempController::class);
 
       
