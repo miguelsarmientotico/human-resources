@@ -203,6 +203,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 import moment from 'moment';
 export default {
   name: "control.biometricos.index",
+  props: ["configuracion"],
   components: {
     AdminLayout,
   },
@@ -260,7 +261,7 @@ export default {
       mostrarImportarDocentes: false,
       mostrarModalProcesar: false,
       file: null,
-      tiempo_procesarmiento: 7,
+      tiempo_procesarmiento: this.configuracion.min_entre_marcaciones,
       tipo_trabajador: null,
       tipos_trabajador: [
           { value: null, text: '-- Seleccione --', disabled: true },

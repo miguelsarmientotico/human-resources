@@ -10,13 +10,15 @@ use App\Models\BiometricoTemp;
 use App\Models\Asistencia;
 use App\Models\DocumentoIdentidad;
 use App\Models\InformacionRol;
+use App\Models\ConfiguracionControl;
 
 class BiometricoTempController extends Controller
 {
     public function index(Request $request)
     {
         if(!$request->has('page')){
-            return Inertia::render('Control/Biometricos/Listar');
+            $configuracion = ConfiguracionControl::first();
+            return Inertia::render('Control/Biometricos/Listar', compact('configuracion'));
           }
       
           $query = BiometricoTemp::where('id', 'like', '%' . $request->filter . '%')
