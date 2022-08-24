@@ -20,26 +20,30 @@ class HistorialController extends Controller
 {
   public function index(Request $request)
   {
-    if(!$request->has('page')){
+    if (!$request->has('page')) {
       return Inertia::render('Escalafon/Historiales/Listar');
     }
-    $query = Historial::where('fecha_inicio', 'like', '%' . $request->filter . '%')
+    $informacion_role = InformacionRol::where('id', $request->informacion_rol)->first();
+    $informacion_role = InformacionRol::where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)
+    ->where('estado', true)
+    ->first();
+    $query = Historial::where('informacion_rol_id', $informacion_role->id)
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;
 
-    if ($sortby && !empty($sortby)) {                        
+    if ($sortby && !empty($sortby)) {
       $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
       $query = $query->orderBy($sortby, $sortdirection);
-    }
-    else {
+    } else {
       $query = $query->withTrashed();
-    }      
+    }
 
     return $query->paginate($request->size);
-  }  
+  }
 
-  public function show(Historial $historial){
+  public function show(Historial $historial)
+  {
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
     $historial_usuario = new HistorialUsuarioController;
     $historial = new Request;
@@ -49,7 +53,7 @@ class HistorialController extends Controller
       "element" => $historial,
     );
     $historial_usuario->store(json_decode(json_encode($historial_t)));
-    return Inertia::render('Escalafon/Historiales/NuevoMostrar', compact('historial','tipo_periodos'));
+    return Inertia::render('Escalafon/Historiales/NuevoMostrar', compact('historial', 'tipo_periodos'));
   }
 
   public function create()
@@ -81,37 +85,26 @@ class HistorialController extends Controller
 
     if ($historial->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "historiales",
-      "statement" => "insert",
-      "element" => $historial,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
+      $historial_usuario = new HistorialUsuarioController;
+      $historial_t = array(
+        "nombre_tabla" => "historiales",
+        "statement" => "insert",
+        "element" => $historial,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
-    /*
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "rol_informacion_documento_legajos",
-      "statement" => "insert",
-      "element" => $rol_informacion_documento_legajo,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
-    */
 
-    $informacion_role = InformacionRol::select('*' )
-      ->where('id',$historial->informacion_rol_id)
+    $informacion_role = InformacionRol::select('*')
+      ->where('id', $historial->informacion_rol_id)
       ->first();
 
-    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
-      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*')
+      ->where('id', $informacion_role->rol_informacion_documento_legajo_id)
       ->first();
 
-    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow',compact('rol_informacion_documento_legajo'))->with($result);
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', compact('rol_informacion_documento_legajo'))->with($result);
   }
 
   public function update(Request $request, Historial $historial)
@@ -128,14 +121,14 @@ class HistorialController extends Controller
 
     if ($historial->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "historiales",
-      "statement" => "update",
-      "element" => $historial,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "historiales",
+        "statement" => "update",
+        "element" => $historial,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
@@ -153,17 +146,18 @@ class HistorialController extends Controller
     return redirect()->route('escalafon.historiales.index')->with($result);
   }
 
-  public function destroy(Historial $historiale){
+  public function destroy(Historial $historiale)
+  {
     if ($historiale->delete()) {
       $result = ['successMessage' => 'Historial eliminada con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "historiales",
-      "statement" => "destroy",
-      "element" => $historial,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "historiales",
+        "statement" => "destroy",
+        "element" => $historial,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Historial'];
     }
@@ -181,25 +175,24 @@ class HistorialController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function restore($id) 
-  {                   
+  public function restore($id)
+  {
     try {
       $historiale = Historial::withTrashed()->findOrFail($id);
       $historiale->restore();
       $result = ['successMessage' => 'Historial restaurada con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "historiales",
-      "statement" => "restore",
-      "element" => $historial,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
-    }
-    catch(\Exception $e) {
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "historiales",
+        "statement" => "restore",
+        "element" => $historial,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
+    } catch (\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('HistorialController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
-    }        
+      \Log::warning('HistorialController@restore, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+    }
 
     /*
     $historial_usuario = new HistorialUsuarioController;
@@ -214,54 +207,59 @@ class HistorialController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function historialrol(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
+  public function historialrol(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
+  {
     //$informacion_role = InformacionRol::find($rol_informacion_documento_legajo->informacion_rol_id);
-    $informacion_role = InformacionRol::where('rol_informacion_documento_legajo_id','like','%'.$rol_informacion_documento_legajo->id.'%')->first();
-    if($informacion_role == null){
+    $informacion_role = InformacionRol::where('rol_informacion_documento_legajo_id', 'like', '%' . $rol_informacion_documento_legajo->id . '%')->first();
+    if ($informacion_role == null) {
       $result = ['successMessage' => "Complete los Datos de Informacion Rol"];
       return redirect()->back()->with($result);
     }
-    $historiales = Historial::select('*')->where('informacion_rol_id',$informacion_role->id)
+    $historiales = Historial::select('*')->where('informacion_rol_id', $informacion_role->id)
       ->orderBy('id', 'ASC')->get();
     return Inertia::render('Escalafon/Historiales/ListarEspecifico', compact('informacion_role', 'historiales'));
   }
 
-  public function historialinformacionrol(InformacionRol $informacion_role){
+  public function historialinformacionrol(InformacionRol $informacion_role)
+  {
 
     $historiales = Historial::select('*')->where('informacion_rol_id', $informacion_role->id)
       ->orderBy('id', 'ASC')->get();
     return Inertia::render('Escalafon/Historiales/ListarEspecifico', compact('informacion_role', 'historiales'));
   }
-  
-  public function historialinformacionrolcreate(InformacionRol $informacion_role){
+
+  public function historialinformacionrolcreate(InformacionRol $informacion_role)
+  {
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
-      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+    $informacion_role = InformacionRol::where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)->where('estado', true)->first();
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*')
+      ->where('id', $informacion_role->rol_informacion_documento_legajo_id)
       ->first();
-    $persona = Persona::select('*' )
-      ->where('id',$rol_informacion_documento_legajo->persona_id)
+    $persona = Persona::select('*')
+      ->where('id', $rol_informacion_documento_legajo->persona_id)
       ->first();
-    $documento_identidad = DocumentoIdentidad::select('*' )
-      ->where('persona_id',$persona->id)
+    $documento_identidad = DocumentoIdentidad::select('*')
+      ->where('persona_id', $persona->id)
       ->first();
     $tipo_documento_legajos = TipoDocumentoLegajo::select('id', 'nombre')->get();
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'persona','documento_identidad', 'tipo_documento_legajos'));
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'persona', 'documento_identidad', 'tipo_documento_legajos'));
   }
-  
-  public function historialinformacionrolshow(Historial $historiale){
+
+  public function historialinformacionrolshow(Historial $historiale)
+  {
     //dd($historiale);
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    $informacion_role = InformacionRol::select('*' )
-      ->where('id',$historiale->informacion_rol_id)
+    $informacion_role = InformacionRol::select('*')
+      ->where('id', $historiale->informacion_rol_id)
       ->first();
-    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*' )
-      ->where('id',$informacion_role->rol_informacion_documento_legajo_id)
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*')
+      ->where('id', $informacion_role->rol_informacion_documento_legajo_id)
       ->first();
-    $persona = Persona::select('*' )
-      ->where('id',$rol_informacion_documento_legajo->persona_id)
+    $persona = Persona::select('*')
+      ->where('id', $rol_informacion_documento_legajo->persona_id)
       ->first();
-    $documento_identidad = DocumentoIdentidad::select('*' )
-      ->where('persona_id',$persona->id)
+    $documento_identidad = DocumentoIdentidad::select('*')
+      ->where('persona_id', $persona->id)
       ->first();
     $tipo_documento_legajos = TipoDocumentoLegajo::select('id', 'nombre')->get();
     /*
@@ -274,9 +272,10 @@ class HistorialController extends Controller
     );
     $historial_usuario->store(json_decode(json_encode($historial_t)));
     */
-    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale','persona','documento_identidad', 'tipo_documento_legajos'));
+    return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale', 'persona', 'documento_identidad', 'tipo_documento_legajos'));
   }
-  public function historialinformacionrolupdate(Historial $historiale, Request $request){
+  public function historialinformacionrolupdate(Historial $historiale, Request $request)
+  {
 
     $input = $request->validate([
       'tipo_periodo_id' => 'required',
@@ -290,14 +289,14 @@ class HistorialController extends Controller
 
     if ($historiale->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "historiales",
-      "statement" => "update",
-      "element" => $historial,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "historiales",
+        "statement" => "update",
+        "element" => $historial,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
@@ -316,49 +315,55 @@ class HistorialController extends Controller
     return redirect()->route('escalafon.historialinformacionrol', [$informacion_role])->with($result);
   }
 
-  public function getNombreArchivo($documento_legajo, $descripcion, $num_doc){
-    return strtolower($this->eliminar_acentos($documento_legajo.'_'.$descripcion.'_'.$num_doc.'_'.now()->format('Y-M-D_H:m:s').'.pdf'));
+  public function getNombreArchivo($documento_legajo, $descripcion, $num_doc)
+  {
+    return strtolower($this->eliminar_acentos($documento_legajo . '_' . $descripcion . '_' . $num_doc . '_' . now()->format('Y-M-D_H:m:s') . '.pdf'));
   }
 
-    function eliminar_acentos($cadena){
-        //Reemplazamos la A y a
-		$cadena = str_replace(
-            array('Á', 'À', 'Â', 'Ä', 'á', 'à', 'ä', 'â', 'ª'),
-            array('A', 'A', 'A', 'A', 'a', 'a', 'a', 'a', 'a'),
-            $cadena
-            );
-     
-            //Reemplazamos la E y e
-            $cadena = str_replace(
-            array('É', 'È', 'Ê', 'Ë', 'é', 'è', 'ë', 'ê'),
-            array('E', 'E', 'E', 'E', 'e', 'e', 'e', 'e'),
-            $cadena );
-     
-            //Reemplazamos la I y i
-            $cadena = str_replace(
-            array('Í', 'Ì', 'Ï', 'Î', 'í', 'ì', 'ï', 'î'),
-            array('I', 'I', 'I', 'I', 'i', 'i', 'i', 'i'),
-            $cadena );
-     
-            //Reemplazamos la O y o
-            $cadena = str_replace(
-            array('Ó', 'Ò', 'Ö', 'Ô', 'ó', 'ò', 'ö', 'ô'),
-            array('O', 'O', 'O', 'O', 'o', 'o', 'o', 'o'),
-            $cadena );
-     
-            //Reemplazamos la U y u
-            $cadena = str_replace(
-            array('Ú', 'Ù', 'Û', 'Ü', 'ú', 'ù', 'ü', 'û'),
-            array('U', 'U', 'U', 'U', 'u', 'u', 'u', 'u'),
-            $cadena );
-     
-            //Reemplazamos la N, n, C y c
-            $cadena = str_replace(
-            array('Ñ', 'ñ', 'Ç', 'ç'),
-            array('N', 'n', 'C', 'c'),
-            $cadena
-            );
-            
-            return $cadena;
-    }
+  function eliminar_acentos($cadena)
+  {
+    //Reemplazamos la A y a
+    $cadena = str_replace(
+      array('Á', 'À', 'Â', 'Ä', 'á', 'à', 'ä', 'â', 'ª'),
+      array('A', 'A', 'A', 'A', 'a', 'a', 'a', 'a', 'a'),
+      $cadena
+    );
+
+    //Reemplazamos la E y e
+    $cadena = str_replace(
+      array('É', 'È', 'Ê', 'Ë', 'é', 'è', 'ë', 'ê'),
+      array('E', 'E', 'E', 'E', 'e', 'e', 'e', 'e'),
+      $cadena
+    );
+
+    //Reemplazamos la I y i
+    $cadena = str_replace(
+      array('Í', 'Ì', 'Ï', 'Î', 'í', 'ì', 'ï', 'î'),
+      array('I', 'I', 'I', 'I', 'i', 'i', 'i', 'i'),
+      $cadena
+    );
+
+    //Reemplazamos la O y o
+    $cadena = str_replace(
+      array('Ó', 'Ò', 'Ö', 'Ô', 'ó', 'ò', 'ö', 'ô'),
+      array('O', 'O', 'O', 'O', 'o', 'o', 'o', 'o'),
+      $cadena
+    );
+
+    //Reemplazamos la U y u
+    $cadena = str_replace(
+      array('Ú', 'Ù', 'Û', 'Ü', 'ú', 'ù', 'ü', 'û'),
+      array('U', 'U', 'U', 'U', 'u', 'u', 'u', 'u'),
+      $cadena
+    );
+
+    //Reemplazamos la N, n, C y c
+    $cadena = str_replace(
+      array('Ñ', 'ñ', 'Ç', 'ç'),
+      array('N', 'n', 'C', 'c'),
+      $cadena
+    );
+
+    return $cadena;
+  }
 }

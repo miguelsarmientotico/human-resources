@@ -335,6 +335,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::resource('informacion_roles', InformacionRolController::class);
     Route::get('/informacion_roles_create/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'createSpecific'])->name('informacion_roles_create');
     Route::get('/informacion_roles_show/{informacion_role}', [InformacionRolController::class, 'showSpecific'])->name('informacion_roles_show');
+    Route::post('/informacion_roles_activar/{informacion_role}', [InformacionRolController::class, 'activarInformacionRol'])->name('informacion_roles.activar');
 
     Route::get('/informacion_rol_ridl/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridl'])->name('informacionrolridl');
     Route::get('/informacion_rol_ridl_create/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridlcreate'])->name('informacionrolridlcreate');

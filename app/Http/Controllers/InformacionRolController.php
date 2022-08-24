@@ -78,7 +78,6 @@ class InformacionRolController extends Controller
       'horas_semanales' => 'required',
       'fecha_inicio' => 'required',
       'fecha_fin' => 'required',
-      'observacion' => 'required',
       'rol_informacion_documento_legajo_id' => 'required',
     ]);
     $informacion_rol = new InformacionRol;
@@ -213,5 +212,20 @@ class InformacionRolController extends Controller
       return $info_roles;
     }
     return null;
+  }
+  public function activarInformacionRol(InformacionRol $informacion_role) {
+    $informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)
+      ->get();
+
+    foreach($informacion_roles as $informacion_rol){
+      if($informacion_rol->id === $informacion_role->id){
+        $informacion_rol->estado = true;
+      }
+      else{
+        $informacion_rol->estado = false;
+      }
+      $informacion_rol->update();
+    }
+    return redirect()->back();
   }
 }

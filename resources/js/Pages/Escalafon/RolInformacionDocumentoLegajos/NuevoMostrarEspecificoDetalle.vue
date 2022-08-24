@@ -102,7 +102,7 @@
                     </div>
                   </b-form-group>
                   <b-form-group id="input-group-2" label="Dependencia del Trabajador:" label-for="input-2">
-                    <v-select v-model="formRolInformacion.dependencia_id" :options="dependencias" label="nombre"
+                    <v-select v-model="formRolInformacion.dependencia_id" :options="dependenciasOrdenadas" label="nombre"
                       value="id" :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Dependencias"
                       :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
                     <div v-if="errors.rol.value" class="text-danger">
@@ -117,21 +117,15 @@
                       {{ errors.rol.message }}
                     </div>
                   </b-form-group>
-                  <b-form-group id="input-group-2" label="Es Jefe:" v-slot="{ isJefe }">
-                    <b-form-checkbox
-                      id="checkbox-1"
-                      v-model="formRolInformacion.es_jefe"
-                      name="checkbox-1"
-                      value=true
-                      unchecked-value=false|null
-                      :disabled="accionRol == 'Mostrar'"
-                      >
-                        Es Jefe
-                      </b-form-checkbox>
-                    </b-form-group>
+                  <b-form-group id="input-group-2" v-slot="{ isJefe }">
+                    <b-form-checkbox id="checkbox-1" v-model="formRolInformacion.es_jefe" name="checkbox-1" value=true
+                      unchecked-value=false|null :disabled="accionRol == 'Mostrar'">
+                      Es Jefe
+                    </b-form-checkbox>
+                  </b-form-group>
 
-                    <b-form-group id="input-group-2" label="Documento Patrimonio Concepto :" label-for="input-2">
-                      <v-select v-model="formRolInformacion.documento_patrimonio_concepto"
+                  <b-form-group id="input-group-2" label="Ley de Ingreso Laboral" label-for="input-2">
+                    <v-select v-model="formRolInformacion.documento_patrimonio_concepto"
                       :options="documento_patrimonio_concepto" label="descripcion" value="id"
                       :reduce="(categoria) => categoria.id" placeholder="Búsqueda documento patrimonio concepto"
                       :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
@@ -193,6 +187,10 @@
                         <template v-slot:cell(tipo_periodo_id)="data">
                           {{getTipoPeriodo(data.item.tipo_periodo_id)}}
                         </template>
+                        <template v-slot:cell(estado)="row">
+                          <b-badge v-if="row.item.estado" variant="success">Activo</b-badge>
+                          <b-badge v-else variant="secondary">Inactivo</b-badge>
+                        </template>
                         <template v-slot:cell(condicion)="row">
                           <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
                           <b-badge v-else variant="secondary">Inactivo</b-badge>
@@ -202,6 +200,10 @@
                             :href="route('escalafon.informacion_roles_show', row.item.id)">
                             <b-icon icon="eye"></b-icon>
                           </inertia-link>
+                          <b-button v-if="!row.item.deleted_at" variant="success" size="sm" title="Activar"
+                            @click="activarInformacionRoles(row.item)">
+                            <b-icon icon="power"></b-icon>
+                          </b-button>
                           <b-button v-if="!row.item.deleted_at" variant="danger" size="sm" title="Eliminar"
                             @click="eliminarHistorial(row.item)">
                             <b-icon icon="trash"></b-icon>
@@ -258,7 +260,7 @@
                       </b-col>
                     </b-row>
                     <b-table ref="tbl_personas" show-empty striped hover bordered small responsive stacked="md"
-                      :items="historiales" :fields="fieldsHistorial" :current-page="currentPage" :per-page="perPage"
+                      :items="myProviderEventos" :fields="fieldsHistorial" :current-page="currentPage" :per-page="perPage"
                       :filter="filter" :sort-by:sync="sortBy" :sort-desc:sync="sortDesc" :sort-direction="sortDirection"
                       @filtered="onFiltered" empty-text="No hay legajos para mostrar"
                       empty-filtered-text="No hay legajos que coincidan con su búsqueda.">
@@ -681,6 +683,12 @@ export default {
           class: "text-center",
           sortable: true,
         },
+        {
+          key: "estado",
+          label: "Estado",
+          class: "text-center",
+          sortable: true,
+        },
         { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
@@ -845,6 +853,7 @@ export default {
         },
       ],
       monto_pago_total: 0,
+      dependenciasOrdenadas: [],
     };
   },
   beforeUpdate() {
@@ -871,6 +880,7 @@ export default {
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
     
+    this.dependenciasOrdenadas = this.ordenarDependencias();
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
 
     //console.log("rol filtrado", this.rolesfiltrado);
@@ -1092,6 +1102,9 @@ export default {
         variant: status ? "success" : "danger",
       });
     },
+    refreshTableInformacionRoles() {
+      this.$refs.tbl_informacion.refresh();
+    },
     refreshTable() {
       this.$refs.tbl_concepto_ley.refresh();
     },
@@ -1111,6 +1124,25 @@ export default {
       }
 
       const promise = axios.get(`escalafon/patrimonio_concept_info_rol${params}`);
+
+      return promise.then((response) => {
+        const tipo_periodos = response.data.data;
+        this.totalRows = response.data.total;
+        return tipo_periodos || [];
+      });
+    },
+    myProviderEventos(ctx) {
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&informacion_rol=" + this.informacion_role.id;
+
+      if (ctx.filter !== "" && ctx.filter !== null) {
+        params += "&filter=" + ctx.filter;
+      }
+
+      if (ctx.sortBy !== "" && ctx.sortBy !== null) {
+        params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
+      }
+
+      const promise = axios.get(`escalafon/historiales${params}`);
 
       return promise.then((response) => {
         const tipo_periodos = response.data.data;
@@ -1291,6 +1323,10 @@ export default {
             this.refreshTable();
           }
         });
+    },
+    async activarInformacionRoles(item) {
+      await this.$inertia.post(route("escalafon.informacion_roles.activar", [item.id]));
+      this.refreshTableInformacionRoles();
     },
     eliminarReconocimiento(item) {
       this.$bvModal
