@@ -153,6 +153,12 @@
           <template v-slot:cell(fecha_hora)="row">
               {{ row.item.fecha_hora | fecha_hora }}
           </template>
+          <template v-slot:cell(tipo_trabajador)="row">
+              {{ row.item.tipo_trabajador.nombre }}
+          </template>
+          <template v-slot:cell(biometrico)="row">
+              {{ row.item.biometrico.nombre }}
+          </template>
           <!-- <template v-slot:cell(acciones)="row">
             <inertia-link
               v-if="!row.item.deleted_at"
@@ -241,7 +247,7 @@ export default {
           sortable: true,
         },
         {
-          key: "nombre_biometrico",
+          key: "biometrico",
           label: "Biometrico",
           class: "text-center",
           sortable: true,
@@ -341,7 +347,7 @@ export default {
 			formData.append("archivo", this.file);
 			formData.append("type", this.file.type);
 			formData.append("nombre_archivo", this.file.name);
-			formData.append("tipo_trabajador", "Administrativo");
+			formData.append("tipo_trabajador_id", 1);
 
 			let config = { headers: { "Content-Type": "multipart/form-data" } };
       await this.$inertia.post(route("control.biometricos.upload"), formData, config);
@@ -353,7 +359,7 @@ export default {
 			formData.append("archivo", this.file);
 			formData.append("type", this.file.type);
 			formData.append("nombre_archivo", this.file.name);
-			formData.append("tipo_trabajador", "Docente");
+			formData.append("tipo_trabajador_id", 2);
 
 			let config = { headers: { "Content-Type": "multipart/form-data" } };
       await this.$inertia.post(route("control.biometricos.upload"), formData, config);

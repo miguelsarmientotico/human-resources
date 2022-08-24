@@ -107,12 +107,12 @@
           <b-row>
             <b-col>
               <b-form-group label="Seleccione tipo de biometrico:" label-for="input-1">
-              <b-form-select
-                v-model="form.tipo_trabajador"
-                :options="tipos_trabajador"
-                required
-              ></b-form-select>
-            </b-form-group>
+                <b-form-select
+                  v-model="form.tipo_trabajador_id"
+                  :options="tipos_trabajador"
+                  required
+                ></b-form-select>
+              </b-form-group>
             </b-col>
             
             <b-col>
@@ -199,8 +199,8 @@ export default {
         ],
       tipos_trabajador: [
           { value: null, text: '-- Seleccione --', disabled: true },
-          { value: 'Administrativo', text: 'Administrativo' },
-          { value: 'Docente', text: 'Docente' },
+          { value: 1, text: 'ADMINISTRATIVO' },
+          { value: 2, text: 'DOCENTE' },
         ],
     };
   },
@@ -210,13 +210,14 @@ export default {
     } else {
       this.form = {
         id: this.biometrico.id,
+        numero_documento: this.biometrico.numero_documento,
         fecha: this.biometrico.fecha_hora.substring(0,10),
         hora: this.biometrico.fecha_hora.substring(11,19),
         tipo: this.biometrico.tipo,
         user_id: this.biometrico.user_id,
         motivo_cambio: this.biometrico.motivo_cambio,
-        tipo_trabajador: this.biometrico.tipo_trabajador,
-        nombre_biometrico: this.biometrico.nombre_biometrico
+        tipo_trabajador_id: this.biometrico.tipo_trabajador_id,
+        nombre_biometrico: this.biometrico.biometrico.nombre
       };
       this.accion = "Mostrar";
     }

@@ -109,6 +109,13 @@
           <template v-slot:cell(fecha_hora)="row">
               {{ row.item.fecha_hora | fecha_hora }}
           </template>
+          
+          <template v-slot:cell(tipo_trabajador)="row">
+              {{ row.item.tipo_trabajador.nombre }}
+          </template>
+          <template v-slot:cell(biometrico)="row">
+              {{ row.item.biometrico.nombre }}
+          </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
               v-if="!row.item.deleted_at"
@@ -196,7 +203,7 @@ export default {
           sortable: true,
         },
         {
-          key: "nombre_biometrico",
+          key: "biometrico",
           label: "Biometrico",
           class: "text-center",
           sortable: true,
@@ -220,8 +227,8 @@ export default {
       tipo_trabajador: null,
       tipos_trabajador: [
           { value: null, text: '-- Seleccione --', disabled: true },
-          { value: 'Administrativo', text: 'Administrativo' },
-          { value: 'Docente', text: 'Docente' },
+          { value: 1, text: 'ADMINISTRATIVO' },
+          { value: 2, text: 'DOCENTE' },
         ],
     };
   },
