@@ -16,43 +16,42 @@
           <li class="breadcrumb-item active">Creando Historial</li>
         </ol>
       </div>
-      <div class="px-4 pt-2">
-        <div class="row">
-          <div class="col-sm-6 picture">
-            <center><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
-          </div>
-          <div class="col-sm-6 details">
+      <div class="px-4 pt-2 color-font">
+        <div class="row w-fonts mx-auto card">
+          <div class="col-sm-6 picture mx-auto my-2">
+            <center class="mb-4"><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
             <center>
               <p class="name"><b>
+                  Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
               </b></p>
             </center>
             <center>
               <p>
+                Correo Institucional: {{persona.correo_institucional}}
+              </p>
+            </center>
+            <center v-if="documento_identidad">
+              <p>
+                Documento Identidad: {{documento_identidad.numero_documento}}
               </p>
             </center>
             <center>
               <p>
+                Nacionalidad: {{persona.nacionalidad}}
+              </p>
+            </center>
+            <center>
+              <p>
+                Fecha de Nacimiento: {{persona.fecha_nacimiento}} 
+              </p>
+            </center>
+            <center>
+              <p>
+                Celular: {{persona.celular}} 
               </p>
             </center>
           </div>
         </div>
-        <table class="table" hidden>
-          <tr>
-            <td>
-              <p><b>1,236</b></p>
-              <p>Posts</p>
-            </td>
-            <td>
-              <p><b>767K</b></p>
-              <p>Followers</p>
-            </td>
-            <td>
-              <p><b>892</b></p>
-              <p>Following</p>
-            </td>
-          </tr>
-        </table>
-        <center hidden><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
       </div>
       <div class="card-body">
         <div>
@@ -147,6 +146,16 @@
                 disabled
               >
               </b-tab>
+              <b-tab 
+                title="Ingresos"
+                disabled
+              >
+              </b-tab> 
+              <b-tab 
+                title="Planillas"
+                disabled
+              >
+              </b-tab>
             </b-tabs>
           </b-card>
         </div>
@@ -175,6 +184,7 @@ export default {
     return {
       formInformacionRol:{
       },
+      persona : {},
       errors:{
         rol: {
           message: 'No se asigno ningun rol',
@@ -218,7 +228,8 @@ export default {
     };
   },
   created() {
-    
+    this.persona = !this.rol_informacion_documento_legajo ? this.informacion_role.rol_informacion_documento_legajo.persona : this.rol_informacion_documento_legajo.persona ;
+
     if (!this.informacion_role || !this.informacion_role.id) {
       this.accionInfo = "Crear";
     } else {
@@ -290,6 +301,17 @@ export default {
 }
 body {
   font-family: 'Saira Semi Condensed', sans-serif;
+}
+
+.color-font {
+  background-color: #F2F3F4;
+}
+
+.w-fonts {
+  width: 30%;
+  background-color: #FFFFFF;
+  margin-top: 40px;
+  margin-bottom: 40px
 }
 
 .tick {
