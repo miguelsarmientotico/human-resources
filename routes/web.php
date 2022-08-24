@@ -82,6 +82,7 @@ use App\Http\Controllers\VerificacionController;
 use App\Http\Controllers\BiometricoTempController;
 use App\Http\Controllers\TempInfoDireccioneController;
 use App\Http\Controllers\PreviaVacacionesController;
+use App\Http\Controllers\VacacionesController;
 
 /*
  * Tab de Validaciones Controllers
@@ -94,6 +95,7 @@ use App\Http\Controllers\TabDatosVacunacionesController;
 use App\Http\Controllers\TabDocumentosIdentidadController;
 use App\Http\Controllers\TabEstudiosRealizadosController;
 use App\Http\Controllers\TabIdiomasDiscapacidadesController;
+use App\Models\Vacaciones;
 
 // Emision de Documentos Controladores
 use App\Http\Controllers\EmisoreController;
@@ -302,9 +304,9 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/historialrol/{rol_informacion_documento_legajo}', [HistorialController::class, 'historialrol'])->name('historialrol');
 
     Route::get('/informacionrol/{rol_infomacion_documento_legajo}', [InformacionRolController::class, 'informacionrol'])->name('informacionrol');
-    Route::get('/informacionrolcreate/{rol_informacion_documento_legajo}', [InformacionRol::class, 'informacionrolcreate'])->name('informacionrolcreate');
-    Route::get('/informacionrolshow/{informacion_rol}', [InformacionRol::class, 'informacionrolshow'])->name('informacionrolshow');
-    Route::put('/informacionrolupdate/{informacion_rol}', [InformacionRol::class, 'informacionrolupdate'])->name('informacionrolupdate');
+    Route::get('/informacionrolcreate/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolcreate'])->name('informacionrolcreate');
+    Route::get('/informacionrolshow/{informacion_rol}', [InformacionRolController::class, 'informacionrolshow'])->name('informacionrolshow');
+    Route::put('/informacionrolupdate/{informacion_rol}', [InformacionRolController::class, 'informacionrolupdate'])->name('informacionrolupdate');
     
     Route::get('/historialinformacionrol/{informacion_role}', [HistorialController::class, 'historialinformacionrol'])->name('historialinformacionrol');
     Route::get('/historialinformacionrolcreate/{informacion_role}', [HistorialController::class, 'historialinformacionrolcreate'])->name('historialinformacionrolcreate');
@@ -688,11 +690,23 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/aceptar_previas', [PreviaVacacionesController::class, 'listarPreviasDependencia'])->name('aceptar_previas.listar');
     // Route::get('/aceptar_previas/{previa}', [PreviaVacacionesController::class, 'mostrarPrevia'])->name('aceptar_previas.mostrar');    
     Route::post('/aceptar_previa/{previa}', [PreviaVacacionesController::class, 'aceptarPrevia'])->name('aceptar_previas.aceptar');
-    Route::post('/observar_previa/{previa}', [PreviaVacacionesController::class, 'observarPrevia'])->name('aceptar_previas.observar');
+    // Route::post('/observar_previa/{previa}', [PreviaVacacionesController::class, 'observarPrevia'])->name('aceptar_previas.observar');
     // Route::get('/appointments', 'AppointmentController@index');
     // Route::get('/appointments/filter', 'AppointmentController@filter');
     // Route::post('/appointments/new', 'AppointmentController@store');
     // Route::patch('/appointments/{appointment}/edit', 'AppointmentController@update');
     // Route::delete('/appointments/{appointment}', 'AppointmentController@destroy');
+    //Mis Previas
+    Route::get('/vacaciones/iniciar', function () {
+      return Inertia::render('Control/Vacaciones/Listar');
+    })->name('vacaciones.iniciar');
+    Route::resource('vacaciones', VacacionesController::class);
+    // Route::get('/vacaciones/{vacacion}/solicitudes', [VacacionesController::class, 'solicitudes'])->name('vacaciones.solicitudes');
+    Route::get('/vacaciones/{vacacion}/filter', [VacacionesController::class, 'listar_solicitudes'])->name('vacaciones.listar_solicitudes');
+    Route::get('/vacaciones/{vacacion}/crear', [VacacionesController::class, 'crearSolicitud'])->name('vacaciones.crear_solicitud');
+    Route::post('/vacaciones/{vacacion}/guardar', [VacacionesController::class, 'guardarSolicitud'])->name('vacaciones.guardar_solicitud');
+    Route::get('/vacaciones/{solicitud}/mostrar', [VacacionesController::class, 'mostrarSolicitud'])->name('vacaciones.mostrar_solicitud');
+    Route::put('/vacaciones/{solicitud}/actualizar', [VacacionesController::class, 'actualizarSolicitud'])->name('vacaciones.actualizar_solicitud'); 
+    // Route::get('/contrato_actual', [VacacionesController::class, 'contratoActual'])->name('vacaciones.contrato_actual'); 
   });
 });
