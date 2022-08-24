@@ -12,20 +12,50 @@
         </ol>
       </div>
       <div class="pr-1 mt-3 mr-3">
-        <inertia-link 
+        <!-- <inertia-link 
           class="float-right btn btn-success"
           :href="route('control.biometricos.create')"
         >
           Nuevo
-        </inertia-link>
-        <b-button @click="mostrarModalImportar = !mostrarModalImportar" class=" mr-2 float-right btn btn-warning">
-          Importar
+        </inertia-link> -->
+        <b-button @click="mostrarImportarAdministrativos = !mostrarImportarAdministrativos" class=" mr-2 float-right btn btn-warning">
+          Importar datos de Administrativos
+        </b-button>
+        <b-button @click="mostrarImportarDocentes = !mostrarImportarDocentes" class=" mr-2 float-right btn btn-info">
+          Importar datos de Docentes
         </b-button>
         <b-button @click="mostrarModalProcesar = !mostrarModalProcesar" class=" mr-2 float-right btn btn-secondary">
           Procesar
         </b-button>
-        <b-modal v-model="mostrarModalImportar" @ok="subir_archivo">
+        <b-modal v-model="mostrarImportarAdministrativos" @ok="subir_archivo_administrativo">
           <b-form enctype="multipart/form-data" @submit.prevent="registrarArchivo" class="my-3">
+            <!-- <b-form-group label="Seleccione tipo de biometrico:" label-for="input-1">
+              <b-form-select
+                v-model="tipo_trabajador"
+                :options="tipos_trabajador"
+                required
+              ></b-form-select>
+            </b-form-group> -->
+            <b-form-group label="Archivo a importar:" label-for="input-1">
+              <b-form-file
+                id="input-1"
+                v-model="file"
+                :state="Boolean(file)"
+                placeholder="Elija un archivo o suéltelo aquí..."
+                drop-placeholder="Suelta el archivo aquí..."
+              ></b-form-file>
+            </b-form-group>
+          </b-form>
+        </b-modal>
+        <b-modal v-model="mostrarImportarDocentes" @ok="subir_archivo_docente">
+          <b-form enctype="multipart/form-data" @submit.prevent="registrarArchivo" class="my-3">
+            <!-- <b-form-group label="Seleccione tipo de biometrico:" label-for="input-1">
+              <b-form-select
+                v-model="tipo_trabajador"
+                :options="tipos_trabajador"
+                required
+              ></b-form-select>
+            </b-form-group> -->
             <b-form-group label="Archivo a importar:" label-for="input-1">
               <b-form-file
                 id="input-1"
@@ -39,12 +69,13 @@
         </b-modal>
         <b-modal v-model="mostrarModalProcesar" @ok="procesar">
           <b-form @submit.prevent="procesar" class="my-3">
-            <b-form-group label="Tiempo mínimo de jornada (en minutos):" label-for="input-2">
+            <b-form-group label="Tiempo mínimo entre marcaciones (en minutos):" label-for="input-2">
               <b-form-input
               id="input-2"
               v-model="tiempo_procesarmiento"
               type="number"
-              placeholder="Tiempo minimo de jornada (en minutos)"
+              placeholder="Tiempo minimo entre marcaciones (en minutos)"
+              disabled
               ></b-form-input>
             </b-form-group>
           </b-form>
@@ -122,7 +153,13 @@
           <template v-slot:cell(fecha_hora)="row">
               {{ row.item.fecha_hora | fecha_hora }}
           </template>
-          <template v-slot:cell(acciones)="row">
+          <template v-slot:cell(tipo_trabajador)="row">
+              {{ row.item.tipo_trabajador.nombre }}
+          </template>
+          <template v-slot:cell(biometrico)="row">
+              {{ row.item.biometrico.nombre }}
+          </template>
+          <!-- <template v-slot:cell(acciones)="row">
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
@@ -148,7 +185,7 @@
             >
               <b-icon icon="check"></b-icon>
             </b-button>
-          </template>
+          </template> -->
          </b-table>
         <b-row>
           <b-col offset-md="8" md="4" class="my-1">
@@ -172,6 +209,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 import moment from 'moment';
 export default {
   name: "control.biometricos.index",
+  props: ["configuracion"],
   components: {
     AdminLayout,
   },
@@ -202,21 +240,40 @@ export default {
           class: "text-center",
           sortable: true,
         },
-        { key: "acciones", label: "Acciones", class: "text-center" },
+        {
+          key: "tipo_trabajador",
+          label: "Trabajador",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "biometrico",
+          label: "Biometrico",
+          class: "text-center",
+          sortable: true,
+        },
+        //{ key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
       totalRows: 1,
       currentPage: 1,
-      perPage: 15,
+      perPage: 30,
       pageOptions: [30, 50, 100],
       sortBy: null,
       sortDesc: false,
       sortDirection: "asc",
       filter: null,
-      mostrarModalImportar: false,
+      mostrarImportarAdministrativos: false,
+      mostrarImportarDocentes: false,
       mostrarModalProcesar: false,
       file: null,
-      tiempo_procesarmiento: 7,
+      tiempo_procesarmiento: this.configuracion.min_entre_marcaciones,
+      tipo_trabajador: null,
+      tipos_trabajador: [
+          { value: null, text: '-- Seleccione --', disabled: true },
+          { value: 'Administrativo', text: 'Administrativo' },
+          { value: 'Docente', text: 'Docente' },
+        ],
     };
   },
   filters: {
@@ -284,31 +341,29 @@ export default {
       this.totalRows = filteredItems.length;
       this.currentPage = 1;
     },
-    async subir_archivo(){
+    async subir_archivo_administrativo(){
       let formData = new FormData();
 
 			formData.append("archivo", this.file);
 			formData.append("type", this.file.type);
 			formData.append("nombre_archivo", this.file.name);
+			formData.append("tipo_trabajador_id", 1);
 
 			let config = { headers: { "Content-Type": "multipart/form-data" } };
       await this.$inertia.post(route("control.biometricos.upload"), formData, config);
 			this.refreshTable();
-      /* axios
-        .post('/control/biometricos/upload', formData, config)
-				.then((response) => {
-					this.$store.dispatch("setMostrarErrores", false);
-					this.$store.dispatch("setErrors", []);
-        })
-        .catch((error) => {
-						console.log(error.response.data.errors.archivo);
-						this.$bvToast.toast(error.response.data.errors.archivo, {
-							title: `Error al adjuntar`,
-							variant: "danger",
-							solid: true,
-						});
-				});
-       */
+    },
+    async subir_archivo_docente(){
+      let formData = new FormData();
+
+			formData.append("archivo", this.file);
+			formData.append("type", this.file.type);
+			formData.append("nombre_archivo", this.file.name);
+			formData.append("tipo_trabajador_id", 2);
+
+			let config = { headers: { "Content-Type": "multipart/form-data" } };
+      await this.$inertia.post(route("control.biometricos.upload"), formData, config);
+			this.refreshTable();
     },
     async procesar(){
       let params = {

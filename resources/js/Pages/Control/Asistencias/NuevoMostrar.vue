@@ -51,7 +51,7 @@
                     id="example-input"
                     v-model="form.hora_fin"
                     type="text"
-                    placeholder="hh:mm:ss"
+                    placeholder="HH:mm:ss"
                     :disabled="accion == 'Mostrar'"
                   ></b-form-input>
                   <b-input-group-append>
@@ -117,7 +117,7 @@
               </b-form-group>
             </b-col> -->
             <b-col>
-              <b-form-group id="input-group-2" label="DNI:" label-for="input-2">
+              <b-form-group id="input-group-2" label="Número de Documento:" label-for="input-2">
                 <b-form-input
                   id="input-2"
                   v-model="dni"
@@ -195,12 +195,6 @@ export default {
           { value: 'Completa-Tardanza', text: 'Completa-Tardanza'},
           { value: 'Incompleta-Tardanza', text: 'Incompleta-Tardanza'},
         ],
-      /* tipos: 
-        [
-          { value: null, text: '-- Seleccione --', disabled: true },
-          { value: 'Biometrico', text: 'Biometrico' },
-          { value: 'Firma', text: 'Firma' },
-        ], */
     };
   },
   created() {

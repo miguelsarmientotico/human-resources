@@ -22,6 +22,7 @@
                 <b-form-input
                   id="input-2"
                   v-model="form.numero_documento"
+                  :min="8" :max="9"
                   placeholder="Número de Documento"
                   autocomplete="off"
                   :readonly="accion == 'Mostrar'"
@@ -103,9 +104,50 @@
               </b-form-group>
             </b-col>
           </b-row>
-          
-          
-
+          <b-row>
+            <b-col>
+              <b-form-group label="Seleccione tipo de biometrico:" label-for="input-1">
+                <b-form-select
+                  v-model="form.tipo_trabajador_id"
+                  :options="tipos_trabajador"
+                  required
+                ></b-form-select>
+              </b-form-group>
+            </b-col>
+            
+            <b-col>
+              <b-form-group id="input-group-2" label="Nombre de biometrico:" label-for="input-2">
+                <b-form-input
+                  id="input-2"
+                  v-model="form.nombre_biometrico"
+                  :min="8" :max="9"
+                  placeholder="Nomvre de biometrico"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.nombre_biometrico" class="text-danger">
+                  {{ $page.props.errors.nombre_biometrico }}
+                </div>                               
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-2" label="Motivo:" label-for="input-2">
+                <b-form-input
+                  id="input-2"
+                  v-model="form.motivo_cambio"
+                  :min="8" :max="9"
+                  placeholder="Describa el motivo"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.motivo_cambio" class="text-danger">
+                  {{ $page.props.errors.motivo_cambio }}
+                </div>                               
+              </b-form-group>
+            </b-col>
+          </b-row>
 
           <b-button
             v-if="accion == 'Crear'"
@@ -155,6 +197,11 @@ export default {
           { value: 2, text: 'Facial' },
           { value: 3, text: 'Tarjeta' },
         ],
+      tipos_trabajador: [
+          { value: null, text: '-- Seleccione --', disabled: true },
+          { value: 1, text: 'ADMINISTRATIVO' },
+          { value: 2, text: 'DOCENTE' },
+        ],
     };
   },
   created() {
@@ -163,10 +210,14 @@ export default {
     } else {
       this.form = {
         id: this.biometrico.id,
-        fecha: this.verificacion.fecha_hora.substring(0,10),
-        hora: this.verificacion.fecha_hora.substring(11,19),
+        numero_documento: this.biometrico.numero_documento,
+        fecha: this.biometrico.fecha_hora.substring(0,10),
+        hora: this.biometrico.fecha_hora.substring(11,19),
         tipo: this.biometrico.tipo,
         user_id: this.biometrico.user_id,
+        motivo_cambio: this.biometrico.motivo_cambio,
+        tipo_trabajador_id: this.biometrico.tipo_trabajador_id,
+        nombre_biometrico: this.biometrico.biometrico.nombre
       };
       this.accion = "Mostrar";
     }

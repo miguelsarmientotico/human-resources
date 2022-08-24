@@ -6,20 +6,23 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use App\Models\Biometrico;
 use App\Models\BiometricoTemp;
 use App\Models\Asistencia;
 use App\Models\DocumentoIdentidad;
 use App\Models\InformacionRol;
+use App\Models\ConfiguracionControl;
 
 class BiometricoTempController extends Controller
 {
     public function index(Request $request)
     {
         if(!$request->has('page')){
-            return Inertia::render('Control/Biometricos/Listar');
+            $configuracion = ConfiguracionControl::first();
+            return Inertia::render('Control/Biometricos/Listar', compact('configuracion'));
           }
       
-          $query = BiometricoTemp::where('id', 'like', '%' . $request->filter . '%')
+          $query = BiometricoTemp::with('biometrico', 'tipo_trabajador')->where('id', 'like', '%' . $request->filter . '%')
             ->orderBy('id', 'ASC');
       
           $sortby = $request->sortby;
@@ -49,20 +52,28 @@ class BiometricoTempController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    {
-        
-        /* $request->validate([
-            'hora_inicio' => 'required',
-            'hora_fin' => 'required',
+    {   
+        $request->validate([
+            'numero_documento' => 'required|min:8',
+            'hora' => 'required',
             'fecha' => 'required',
-            'informacion_rol_id' => 'required',
-        ]); */
-        $biometrico = new BiometricoTemp;
-        $biometrico->numero_documento = $request->numero_documento;
-        $biometrico->fecha_hora = $request->fecha . ' ' . $request->hora;
-        $biometrico->tipo = $request->tipo;
-        $biometrico->user_id = \Auth::id();
-        if ($biometrico->save()) {
+            'tipo' => 'required',
+        ]);
+        $biometricoTemp = new BiometricoTemp;
+        $biometricoTemp->numero_documento = $request->numero_documento;
+        $biometricoTemp->fecha_hora = $request->fecha . ' ' . $request->hora;
+        $biometricoTemp->tipo = $request->tipo;
+        $biometricoTemp->user_id = \Auth::id();
+        $biometricoTemp->motivo_cambio = $request->motivo_cambio;
+        $biometricoTemp->tipo_trabajador_id = $request->tipo_trabajador_id;
+        $biometrico = Biometrico::where('nombre', $request->nombre_biometrico)->first();
+        if(!$biometrico){
+            $biometrico = new Biometrico();
+            $biometrico->nombre = $request->nombre_biometrico;
+            $biometrico->save();
+        }
+        $biometricoTemp->biometrico_id = $biometrico->id;
+        if ($biometricoTemp->save()) {
             $result = ['successMessage' => 'Biometrico creado con éxito'];
         } else {
         $result = ['errorMessage' => 'No se pudo registrar la biometrico'];
@@ -79,7 +90,7 @@ class BiometricoTempController extends Controller
      */
     public function show($biometrico)
     {
-        $biometrico = BiometricoTemp::find($biometrico);
+        $biometrico = BiometricoTemp::with('biometrico')->where('id', $biometrico)->first();
         
         return Inertia::render('Control/Biometricos/NuevoMostrar', compact('biometrico'));
     }
@@ -103,18 +114,37 @@ class BiometricoTempController extends Controller
      */
     public function update(Request $request, BiometricoTemp $biometrico)
     {
-        $biometrico->numero_documento;
-        $biometrico->fecha_hora = $request->fecha_hora;
-        $biometrico->tipo = $request->tipo;
-        $biometrico->user_id = \Auth::id();
+        $request->validate([
+            'numero_documento' => 'required|min:8',
+            'hora' => 'required',
+            'fecha' => 'required',
+            'tipo' => 'required',
+            'motivo_cambio' => 'min:10|max:255'
+        ]);
 
-        if ($biometrico->update()) {
+        $biometricoTemp = $biometrico;
+        $biometricoTemp->numero_documento;
+        $biometricoTemp->fecha_hora = $request->fecha . ' ' . $request->hora;
+        $biometricoTemp->tipo = $request->tipo;
+        $biometricoTemp->user_id = \Auth::id();
+        $biometricoTemp->motivo_cambio = $request->motivo_cambio;
+        $biometricoTemp->tipo_trabajador_id = $request->tipo_trabajador_id;
+        $biometrico = null;
+        $biometrico = Biometrico::where('nombre', $request->nombre_biometrico)->first();
+        if(!$biometrico){
+            $biometrico = new Biometrico();
+            $biometrico->nombre = $request->nombre_biometrico;
+            $biometrico->save();
+        }
+        $biometricoTemp->biometrico_id = $biometrico->id;
+        
+        if ($biometricoTemp->update()) {
         $result = ['successMessage' => 'Actualizado con éxito'];
         } else {
         $result = ['errorMessage' => 'No se pudo actualizar'];
         }
 
-        return redirect()->route('control.biometricos.index')->with($result);
+        return redirect()->route('control.biometricos.manual')->with($result);
     }
 
     /**
@@ -154,8 +184,16 @@ class BiometricoTempController extends Controller
         try {
             DB::beginTransaction();
             $txt_file = fopen($request->archivo,'r');
-            $a = 1;
+            $a = 0;
+            $result = null;
+            $biometrico = Biometrico::where('nombre', $request->nombre_archivo)->first();
+            if(!$biometrico){
+                $biometrico = new Biometrico();
+                $biometrico->nombre = $request->nombre_archivo;
+                $biometrico->save();
+            }
             while ($line = fgets($txt_file)) {
+                $a++;
                 $rows = preg_split("/\t+/", $line);
                 //$rows = explode(',', $line);
                 if(count($rows) > 2){
@@ -164,19 +202,35 @@ class BiometricoTempController extends Controller
                     $registro_biometrico->fecha_hora = $rows[1];
                     $registro_biometrico->tipo = $rows[2];
                     $registro_biometrico->user_id = \Auth::id();
+                    $registro_biometrico->tipo_trabajador_id = $request->tipo_trabajador_id;
+                    $registro_biometrico->biometrico_id = $biometrico->id;
+                    $registro_biometrico->motivo_cambio = null;
                     $registro_biometrico->save();
                 }
-                DB::commit();
-                $a++;
+                else{
+                    $result = ['errorMessage' => 'Se ha producido un error en la linea '.$a, 'error' => true];
+                    break;
+                }
             }
             fclose($txt_file);
-            DB::commit();
-            $result = ['successMessage' => 'Datos subidos con éxito'];
+            
+            if($result == null){
+                DB::commit();
+                $result = ['successMessage' => 'Datos subidos con éxito'];
+            } else {
+                DB::rollBack();
+            }
+            if($a == 0){
+                DB::commit();
+                $result = ['errorMessage' => 'No se encontró registros en el archivo.', 'error' => true];
+            } 
+            
             return redirect()->route('control.biometricos.index')->with($result);
         } catch (\Exception $e) {   
             DB::rollBack();         
             $result = ['errorMessage' => 'Se ha producido un error, vuelve a intentarlo más tarde', 'error' => true];
-            \Log::error('BiometricoTempController@deleteAsesor, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+            \Log::error('BiometricoTempController@uploadBiometricoTemp, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine()); 
+            return redirect()->route('control.biometricos.index')->with($result);          
         }
     }
 
@@ -188,8 +242,21 @@ class BiometricoTempController extends Controller
             foreach ($registros_biometricos as $key => $registro) {
                 $fecha = substr($registro->fecha_hora, 0, 10);
                 $hora = strtotime(substr($registro->fecha_hora, 11));
+                $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $registro->numero_documento)->first();
+                if($documento_identidad != null) {
+                    $informacion_rol = InformacionRol::with('rol_informacion_documento_legajo.categoria_trabajador', 'rol_informacion_documento_legajo.dependencia')
+                                                    ->whereHas('rol_informacion_documento_legajo', function($query) use($documento_identidad) {
+                                                        $query->where('persona_id', $documento_identidad->persona->id);
+                                                    })->first();
+                    
+                    if(!$informacion_rol){
+                        //$asistencia->informacion_rol_id = $informacion_rol->id;    
+                    }
+                }
                 $registro_mismo_dia = Asistencia::where('fecha', $fecha)
-                                      ->latest()->first();
+                                    ->where('informacion_rol_id', $informacion_rol->id)
+                                    ->where('estado', '<>', 'Completa')
+                                    ->latest()->first();
                 if($registro_mismo_dia){
                     if(($hora - strtotime($registro_mismo_dia->hora_inicio)) > ($request->tiempo_procesarmiento * 60)){
                         if($registro_mismo_dia->hora_fin == null || strtotime($registro_mismo_dia->fecha_fin) < $hora){
@@ -231,4 +298,22 @@ class BiometricoTempController extends Controller
         }
     }
     
+    public function manual(Request $request)
+    {
+        if(!$request->has('page')){
+            return Inertia::render('Control/Biometricos/Manual');
+          }
+      
+          $query = BiometricoTemp::with('tipo_trabajador', 'biometrico')->where('id', 'like', '%' . $request->filter . '%')
+            ->orderBy('id', 'ASC');
+      
+          $sortby = $request->sortby;
+      
+          if ($sortby && !empty($sortby)) {                        
+            $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+            $query = $query->orderBy($sortby, $sortdirection);
+          }     
+      
+          return $query->paginate($request->size);
+    }
 }

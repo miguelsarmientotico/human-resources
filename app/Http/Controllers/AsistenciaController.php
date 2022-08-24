@@ -62,12 +62,12 @@ class AsistenciaController extends Controller
     public function store(Request $request)
     {
         
-        /* $request->validate([
+        $request->validate([
             'hora_inicio' => 'required',
-            'hora_fin' => 'required',
             'fecha' => 'required',
+            'estado' => 'required',
             'informacion_rol_id' => 'required',
-        ]); */
+        ]);
         $asistencia = new Asistencia;
         $asistencia->hora_inicio = $request->hora_inicio;
         $asistencia->hora_fin = $request->hora_fin;
