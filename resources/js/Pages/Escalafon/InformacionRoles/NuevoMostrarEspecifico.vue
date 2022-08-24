@@ -159,11 +159,13 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
+import moment from 'moment';
 export default {
   name: "escalafon.historiales.show",
   props: ["informacion_role","rol_informacion_documento_legajo"],
   components: {
     AdminLayout,
+    moment,
     TableCargoLaboral,
     FormCargoLaboral
   },
@@ -235,6 +237,8 @@ export default {
   methods: {
     async registrarInformacionRol() {
       this.formInformacionRol.rol_informacion_documento_legajo_id = this.rol_informacion_documento_legajo.id;
+      this.formInformacionRol.meses_trabajo = moment(this.formInformacionRol.fecha_fin).add(1, 'days').diff(moment(this.formInformacionRol.fecha_inicio), 'months');
+      
       //if(!this.formInformacionRol.horas_semanales){
         //this.errors.horas.value=true;
         //return;

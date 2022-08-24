@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.registro_previas.iniciar')">Revisar Vacaciones</inertia-link>
+            <inertia-link :href="route('control.aceptar_previas.listar')">Revisar Vacaciones</inertia-link>
           </li>
         </ol>
       </div>
@@ -29,8 +29,13 @@
           scrollable
           >
           <b v-if="previa">
-              Vacación del {{previa.start | fecha}} al {{previa.fecha_fin | fecha}} perteneciente a {{previa.contrato.persona.apellido_paterno + ' ' + 
-              previa.contrato.persona.apellido_materno + ', ' + previa.contrato.persona.nombres}}
+              {{previa.vacaciones.contrato.persona.apellido_paterno + ' ' + previa.vacaciones.contrato.persona.apellido_materno + ', ' + 
+              previa.vacaciones.contrato.persona.nombres}} ha solicitado vacaciones en los siguientes periodos de tiempo:
+              <ul v-for="(sub_previa) in previa.vacaciones.previas" :key="sub_previa.id">
+                <li>Del {{sub_previa.fecha_inicio | fecha}} al {{sub_previa.fecha_fin | fecha}}</li>
+              </ul>
+              <!-- Vacación del {{previa.start | fecha}} al {{previa.fecha_fin | fecha}} perteneciente a {{previa.vacaciones.contrato.persona.apellido_paterno 
+              + ' ' + previa.vacaciones.contrato.persona.apellido_materno + ', ' + previa.vacaciones.contrato.persona.nombres}} -->
           </b>
           <b-form @submit.prevent="aceptar_previa" style="margin-top: 20px">
             <b-form-group id="input-group-1" label="Estado:" label-for="input-1">
@@ -135,7 +140,7 @@ export default {
         events: [],
         eventClick: function(view) {
           this.previa = this.calendarOptions.events.find(event => event.id == view.event._def.publicId);
-          if(this.previa.estado === 'Pendiente'){
+          if(this.previa.vacaciones.estado === 'Pendiente'){
             this.modalShow = true;
           }
         }.bind(this)
@@ -179,11 +184,11 @@ export default {
       .then(response => {
         const previas = response.data;
         previas.forEach(previa => {
-          previa.title = previa.estado.toUpperCase() + ': ' + previa.contrato.persona.apellido_paterno + ' ' + previa.contrato.persona.apellido_materno + ', ' + 
-          previa.contrato.persona.nombres;
+          previa.title = previa.vacaciones.estado.toUpperCase() + ': ' + previa.vacaciones.contrato.persona.apellido_paterno + ' ' + 
+          previa.vacaciones.contrato.persona.apellido_materno + ', ' + previa.vacaciones.contrato.persona.nombres;
           previa.fecha_fin = previa.end;
           previa.end = moment(previa.end).add(1, 'days').format("YYYY-MM-DD");
-          if(previa.estado === 'Pendiente'){
+          if(previa.vacaciones.estado === 'Pendiente'){
             previa.color = 'orange';    
           }     
         });

@@ -8,7 +8,10 @@ use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\CargoLaboral;
 use App\Models\TipoCategoria;
 use App\Models\DocumentoIdentidad;
+use App\Models\Vacaciones;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
 
 class InformacionRolController extends Controller
@@ -81,32 +84,59 @@ class InformacionRolController extends Controller
       'observacion' => 'required',
       'rol_informacion_documento_legajo_id' => 'required',
     ]);
-    $informacion_rol = new InformacionRol;
-    $informacion_rol->horas_semanales = $request->horas_semanales;
-    $informacion_rol->fecha_inicio = $request->fecha_inicio;
-    $informacion_rol->fecha_fin = $request->fecha_fin;
-    $informacion_rol->observacion = $request->observacion;
-    $informacion_rol->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
+    try {
+      DB::beginTransaction();
+      $informacion_rol = new InformacionRol;
+      $informacion_rol->horas_semanales = $request->horas_semanales;
+      $informacion_rol->fecha_inicio = $request->fecha_inicio;
+      $informacion_rol->fecha_fin = $request->fecha_fin;
+      $informacion_rol->observacion = $request->observacion;
+      $informacion_rol->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
+      $informacion_rol->save();
 
-    if ($informacion_rol->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
-    } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      $contrato = RolInformacionDocumentoLegajo::find($request->rol_informacion_documento_legajo_id);
+      $contrato->meses_trabajados += $request->meses_trabajo;
+      // Log::info($contrato->meses_trabajados);
+      if($contrato->meses_trabajados >= 12){
+        $vacaciones = new Vacaciones;
+        // Log::info($informacion_rol->fecha_fin);
+        $vacaciones->fecha_inicio = date("Y-m-d", strtotime($informacion_rol->fecha_fin . " +1 day"));
+        if($contrato->meses_trabajados > 12){
+          $diferencia = $contrato->meses_trabajados - 12;
+          $vacaciones->fecha_inicio = date("Y-m-d", strtotime($vacaciones->fecha_inicio . " -". $diferencia ." month"));
+        }
+        // Log::info($vacaciones->fecha_inicio);
+        $vacaciones->fecha_fin = date("Y-m-d", strtotime($vacaciones->fecha_inicio . " +2 year"));
+        // Log::info($vacaciones->fecha_fin);
+        $vacaciones->dias_acumulados = 30;
+        $vacaciones->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
+        $vacaciones->estado = 'Pendiente';
+        $vacaciones->save();
+        $contrato->meses_trabajados -= 12;
+        // Log::info($contrato->meses_trabajados);
+      }
+      $contrato->update();
+      DB::commit();
+      $result = ['successMessage' => 'Adenda creada con éxito'];
+    } catch (\Exception $e) {
+      DB::rollBack();
+      $result = ['errorMessage' => 'No se pudo crear la Adenda'];
+      Log::error('InformacionRolController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }
 
-    /*
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "rol_informacion_documento_legajos",
-      "statement" => "insert",
-      "element" => $rol_informacion_documento_legajo,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
-    */
+      /*
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "rol_informacion_documento_legajos",
+        "statement" => "insert",
+        "element" => $rol_informacion_documento_legajo,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
+      */
     $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::where('id', $informacion_rol->rol_informacion_documento_legajo_id)
-      ->first();
-    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', $rol_informacion_documento_legajo);
+    ->first();
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', $rol_informacion_documento_legajo)->with($result);
   }
 
   public function update(InformacionRol $informacion_role, Request $request)
@@ -174,7 +204,7 @@ class InformacionRolController extends Controller
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('InformacionRolController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      Log::warning('InformacionRolController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     return redirect()->back()->with($result);

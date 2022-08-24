@@ -374,7 +374,7 @@ export default {
             {
               name: "Programar Vacaciones",
               show: this.contratoActual !== '' && this.$permissions.can([{ name: 'Programar Vacaciones' }]),
-              path: route("control.previa_vacaciones.iniciar"),
+              path: route("control.vacaciones.iniciar"),
             },
             // {
             //   name: "Registro Vacaciones",

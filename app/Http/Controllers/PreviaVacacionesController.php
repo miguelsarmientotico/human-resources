@@ -32,7 +32,7 @@ class PreviaVacacionesController extends Controller
                         $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')            
                         ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
                     })
-                    ->orderBy('id', 'DESC');
+                    ->orderBy('id', 'desc');
         }else{
             $query = array();
         }              
@@ -275,28 +275,36 @@ class PreviaVacacionesController extends Controller
         $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
 
         if($contrato_jefe){
-            $previas_dependencia = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
+            $previas_dependencia = PreviaVacaciones::with('vacaciones.previas')->with(['vacaciones.contrato.persona.documento_identidades.tipo_documento'=> function($query){
                 $query->where('descripcion', 'DNI');
                 }])
-                ->select('rol_informacion_documento_legajo_id', 'estado', 'fecha_inicio as start', 'fecha_fin as end', 'id')
-                ->whereHas('contrato', function($query) use($contrato_jefe) {
+                ->select('fecha_inicio as start', 'fecha_fin as end', 'id', 'vacaciones_id')
+                ->whereHas('vacaciones.contrato', function($query) use($contrato_jefe) {
                     $query->where('dependencia_id', $contrato_jefe->dependencia_id)
                         ->when($contrato_jefe->dependencia->parent, function ($query) use($contrato_jefe){
                             return $query->where('id', '<>', $contrato_jefe->id);
                         });
                 })
-                ->whereIn('estado', ['Pendiente', 'Aceptado'])
+                ->whereHas('vacaciones', function($query){
+                    $query->whereIn('estado', ['Pendiente', 'Aceptado']);
+                        // ->where('num_sabados', '>=', 4)
+                        // ->where('num_domingos', '>=', 4);
+                })
                 ->get();
 
-            $previas_sub_dependencia = PreviaVacaciones::with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
+            $previas_sub_dependencia = PreviaVacaciones::with('vacaciones.previas')->with(['vacaciones.contrato.persona.documento_identidades.tipo_documento'=> function($query){
                 $query->where('descripcion', 'DNI');
                 }])
-                ->select('rol_informacion_documento_legajo_id', 'estado', 'fecha_inicio as start', 'fecha_fin as end', 'id')
-                ->whereHas('contrato', function($query) use($sub_dependencias) {
+                ->select('fecha_inicio as start', 'fecha_fin as end', 'id', 'vacaciones_id')
+                ->whereHas('vacaciones.contrato', function($query) use($sub_dependencias) {
                     $query->whereIn('dependencia_id', $sub_dependencias)
                         ->where('es_jefe', true);
                 })
-                ->whereIn('estado', ['Pendiente', 'Aceptado'])
+                ->whereHas('vacaciones', function($query){
+                    $query->whereIn('estado', ['Pendiente', 'Aceptado']);
+                    // ->where('num_sabados', '>=', 4)
+                    // ->where('num_domingos', '>=', 4);
+                })
                 ->get();
 
             //$previas = array_merge((array)$previas_dependencia, (array)$previas_sub_dependencia);
@@ -312,18 +320,20 @@ class PreviaVacacionesController extends Controller
     public function aceptarPrevia(Request $request, PreviaVacaciones $previa)
     {
         try {
-            $previa->estado = $request->estado;
+            $vacaciones = $previa->vacaciones;
+            $vacaciones->estado = $request->estado;
             if($request->estado == 'Aceptado'){
-                $previa->observacion = null;
+                $vacaciones->user_id = Auth::id();
             }else if($request->estado == 'Observado'){
-                $previa->observacion = $request->observacion;
+                $vacaciones->observacion = $request->observacion;
+                $vacaciones->user_id = Auth::id();
             }
-            $previa->update();
+            $vacaciones->update();
 
             if($request->estado == 'Aceptado'){
-                $result = ['successMessage' => 'Previa aceptada con Éxito','error' => false];
+                $result = ['successMessage' => 'Vacaciones aceptadas con Éxito','error' => false];
             }else if($request->estado == 'Observado'){
-                $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
+                $result = ['successMessage' => 'Vacaciones observadas con Éxito','error'=>false];
             }
         } catch (\Throwable $e) {
             Log::warning('PreviaVacacionesController@aceptarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
@@ -332,33 +342,33 @@ class PreviaVacacionesController extends Controller
         
         return $result;
     }
-    public function mesesAdenda(PreviaVacaciones $previa, Request $request)
-    {
-        try {            
-            $datetime1=new DateTime($request->fecha_inicio);
-            $datetime2=new DateTime($request->fecha_inicio);
+    // public function mesesAdenda(PreviaVacaciones $previa, Request $request)
+    // {
+    //     try {            
+    //         $datetime1=new DateTime($request->fecha_inicio);
+    //         $datetime2=new DateTime($request->fecha_inicio);
             
-            # obtenemos la diferencia entre las dos fechas
-            $interval=$datetime2->diff($datetime1);
+    //         # obtenemos la diferencia entre las dos fechas
+    //         $interval=$datetime2->diff($datetime1);
             
-            # obtenemos la diferencia en meses
-            // $intervalMeses=$interval->format("%m");
-            Log::info($interval->days);
-            # obtenemos la diferencia en años y la multiplicamos por 12 para tener los meses
-            // $intervalAnos = $interval->format("%y")*12;
+    //         # obtenemos la diferencia en meses
+    //         // $intervalMeses=$interval->format("%m");
+    //         Log::info($interval->days);
+    //         # obtenemos la diferencia en años y la multiplicamos por 12 para tener los meses
+    //         // $intervalAnos = $interval->format("%y")*12;
  
-            // echo "hay una diferencia de ".($intervalMeses + $intervalAnos)." meses";
+    //         // echo "hay una diferencia de ".($intervalMeses + $intervalAnos)." meses";
 
-            $contrato = RolInformacionDocumentoLegajo::first();
-            $contrato->meses_trabajados += $interval->days;
-            $contrato->update();
-            $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
+    //         $contrato = RolInformacionDocumentoLegajo::first();
+    //         $contrato->meses_trabajados += $interval->days;
+    //         $contrato->update();
+    //         $result = ['successMessage' => 'Previa observada con Éxito','error'=>false];
             
-        } catch (\Throwable $e) {
-            Log::warning('PreviaVacacionesController@observarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $result = ['errorMessage' => 'No se pudo observar la previa','error' => true];
-        }
+    //     } catch (\Throwable $e) {
+    //         Log::warning('PreviaVacacionesController@observarPrevia, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+    //         $result = ['errorMessage' => 'No se pudo observar la previa','error' => true];
+    //     }
         
-        return $result;
-    }
+    //     return $result;
+    // }
 }

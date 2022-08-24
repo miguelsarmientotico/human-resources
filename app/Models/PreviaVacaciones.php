@@ -16,8 +16,8 @@ class PreviaVacaciones extends Model
         return $this->belongsTo(User::class, 'user_id')->withTrashed(); 
     }
 
-    public function contrato()
+    public function vacaciones()
     {        
-        return $this->belongsTo(RolInformacionDocumentoLegajo::class, 'rol_informacion_documento_legajo_id')->withTrashed(); 
+        return $this->belongsTo(Vacaciones::class, 'vacaciones_id')->withTrashed(); 
     }
 }
