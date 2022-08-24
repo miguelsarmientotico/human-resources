@@ -97,7 +97,7 @@
             <b-tr>
               <b-td></b-td>
               <b-td></b-td>
-              <b-td class="bg-dark text-white"><b>TOTAL:</b></b-td>
+              <b-td class="bg-dark text-center text-white"><b>TOTAL:</b></b-td>
               <b-td class="text-left" :variant='num_sabados >= 4 ? "success" : "danger"'><b>{{num_sabados}}</b></b-td>
               <b-td class="text-left" :variant='num_domingos >= 4 ? "success" : "danger"'><b>{{num_domingos}}</b></b-td>
               <b-td></b-td>
