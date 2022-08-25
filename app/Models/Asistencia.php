@@ -15,4 +15,8 @@ class Asistencia extends Model
     public function informacion_rol(){
         return $this->belongsTo(InformacionRol::class, 'informacion_rol_id', 'id');
     }
+
+    public function justificaciones(){
+        return $this->hasMany(Justificacion::class, 'asistencia_id', 'id');
+    }
 }

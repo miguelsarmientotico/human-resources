@@ -651,11 +651,13 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
       Route::post('/configuracion_control/actualizar', [ConfiguracionControlController::class, 'update'])->name('configuracion_control.update');
       //Asistencias
       Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('asistencias.restore');
+      Route::post('/actualizar-asistencia/{asistencia}', [AsistenciaController::class, 'update'])->name('actualizar_asistencia');
       Route::resource('asistencias', AsistenciaController::class);
       //Verificacion
       Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
       Route::resource('verificaciones', VerificacionController::class);
-      //
+      //API
+      
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
       //Biometrico Temp
       Route::post('/biometricos/procesar', [BiometricoTempController::class , 'procesar'])->name('biometricos.procesar');
