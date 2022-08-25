@@ -63,9 +63,11 @@ class InformacionRolController extends Controller
 
   public function createSpecific(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
   {
+    $rol_informacion_documento_legajo->load('persona');
     return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('rol_informacion_documento_legajo'));
   }
   public function showSpecific(InformacionRol $informacion_role ){
+    $informacion_role->load('rol_informacion_documento_legajo.persona');
     return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('informacion_role'));
   }
 
@@ -81,7 +83,6 @@ class InformacionRolController extends Controller
       'horas_semanales' => 'required',
       'fecha_inicio' => 'required',
       'fecha_fin' => 'required',
-      'observacion' => 'required',
       'rol_informacion_documento_legajo_id' => 'required',
     ]);
     try {
@@ -243,5 +244,20 @@ class InformacionRolController extends Controller
       return $info_roles;
     }
     return null;
+  }
+  public function activarInformacionRol(InformacionRol $informacion_role) {
+    $informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)
+      ->get();
+
+    foreach($informacion_roles as $informacion_rol){
+      if($informacion_rol->id === $informacion_role->id){
+        $informacion_rol->estado = true;
+      }
+      else{
+        $informacion_rol->estado = false;
+      }
+      $informacion_rol->update();
+    }
+    return redirect()->back();
   }
 }

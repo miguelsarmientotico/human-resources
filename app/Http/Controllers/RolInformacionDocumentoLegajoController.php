@@ -410,6 +410,7 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
   
   public function rolinformaciondocumentolegajopersonashow(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo ){
+    $rol_informacion_documento_legajo->load('tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
     $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
     $condicion_trabajadores = CondicionTrabajador::select('id', 'nombre', 'tipo_trabajador_id')->get();
     $categoria_trabajadores = CategoriaTrabajador::select('id', 'nombre', 'condicion_trabajador_id')->get();

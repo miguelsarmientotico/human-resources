@@ -16,139 +16,156 @@
           <li class="breadcrumb-item active">Creando Historial</li>
         </ol>
       </div>
-      <div class="px-4 pt-2">
-        <div class="row">
-          <div class="col-sm-6 picture">
-            <center><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
-          </div>
-          <div class="col-sm-6 details">
-            <center>
-              <p class="name"><b>
-              </b></p>
-            </center>
-            <center>
-              <p>
-              </p>
-            </center>
-            <center>
-              <p>
-              </p>
-            </center>
+
+      <div class="color-font p-4 d-flex">
+        <div class="d-flex flex-column ml-2 w-20 p-2">
+          <div class="mx-auto card w-100">
+            <div class="col picture mx-auto mb-2 w-100">
+              <center class="m-4"><img class="m-4 circle responsive-img" style="width: 60px; height: 60px" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+              <center>
+                <p ><b>
+                    Nombres:</b></br> {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Correo Institucional: </b>
+                  </br>{{persona.correo_institucional}}
+                </p>
+              </center>
+              <center v-if="documento_identidad">
+                <p>
+                  <b>Documento Identidad: </b>
+                  </br>{{documento_identidad.numero_documento}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Nacionalidad: </b>
+                  </br>{{persona.nacionalidad}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Fecha de Nacimiento: </b>
+                  </br>{{persona.fecha_nacimiento}} 
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Celular: </b>
+                  </br>{{persona.celular}} 
+                </p>
+              </center>
+            </div>
           </div>
         </div>
-        <table class="table" hidden>
-          <tr>
-            <td>
-              <p><b>1,236</b></p>
-              <p>Posts</p>
-            </td>
-            <td>
-              <p><b>767K</b></p>
-              <p>Followers</p>
-            </td>
-            <td>
-              <p><b>892</b></p>
-              <p>Following</p>
-            </td>
-          </tr>
-        </table>
-        <center hidden><a class="mt-4 waves-effect waves-light btn edit">Editar Perfil</a></center>
-      </div>
-      <div class="card-body">
-        <div>
-          <b-card no-body>
-            <b-tabs pills card vertical start >
-              <b-tab 
-                title="Puesto Laboral" 
-                disabled
-              >
-              </b-tab>
-              <b-tab 
-                title="Informacion"
-              >
-                <b-form>
-                  <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="formInformacionRol.horas_semanales"
-                      placeholder="Duracion Semanal de Actividades"
-                      autocomplete="off"
-                      type="number"
-                      :readonly="accionInfo == 'Mostrar'"
-                      :formatter="formatter2"
-                    ></b-form-input>
-                    <div v-if="errors.horas.value" class="text-danger">
-                      {{ errors.horas.message }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="formInformacionRol.fecha_inicio"
-                      placeholder="Nombre"
-                      autocomplete="off"
-                      type="date"
-                      :readonly="accionInfo == 'Mostrar'"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.descripcion" class="text-danger">
-                      {{ $page.props.errors.descripcion }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="formInformacionRol.fecha_fin"
-                      placeholder=""
-                      autocomplete="off"
-                      type="date"
-                      :readonly="accionInfo == 'Mostrar'"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.descripcion" class="text-danger">
-                      {{ $page.props.errors.descripcion }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="formInformacionRol.observacion"
-                      placeholder="Observacion"
-                      autocomplete="off"
-                      :readonly="accionInfo == 'Mostrar'"
-                      :formatter="formatter"
-                    ></b-form-input>
-                    <div v-if="errors.observacion.value" class="text-danger">
-                      {{ errors.observacion.message }}
-                    </div>
-                  </b-form-group>
-                  <b-button
-                    v-if="accionInfo == 'Crear'"
-                    @click="registrarInformacionRol"
-                    variant="success"
-                  >
-                    Registrar
-                  </b-button>
-                  <b-button
-                    v-else-if="accionInfo == 'Mostrar'"
-                    @click="accionInfo = 'Editar'"
-                    variant="warning"
-                  >Editar</b-button
+        <div class="card-body">
+          <div>
+            <b-card no-body>
+              <b-tabs content-class="mt-3 m-4" >
+                <b-tab 
+                  title="Puesto Laboral" 
+                  disabled  
                 >
-                  <b-button
-                    v-else-if="accionInfo == 'Editar'"
-                    @click="actualizar"
-                    variant="success"
+                </b-tab>
+                <b-tab 
+                  title="Informacion"
+                >
+                  <b-form>
+                    <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
+                      <b-form-input
+                        id="input-2"
+                        v-model="formInformacionRol.horas_semanales"
+                        placeholder="Duracion Semanal de Actividades"
+                        autocomplete="off"
+                        type="number"
+                        :readonly="accionInfo == 'Mostrar'"
+                        :formatter="formatter2"
+                      ></b-form-input>
+                      <div v-if="errors.horas.value" class="text-danger">
+                        {{ errors.horas.message }}
+                      </div>
+                    </b-form-group>
+                    <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
+                      <b-form-input
+                        id="input-2"
+                        v-model="formInformacionRol.fecha_inicio"
+                        placeholder="Nombre"
+                        autocomplete="off"
+                        type="date"
+                        :readonly="accionInfo == 'Mostrar'"
+                      ></b-form-input>
+                      <div v-if="$page.props.errors.descripcion" class="text-danger">
+                        {{ $page.props.errors.descripcion }}
+                      </div>
+                    </b-form-group>
+                    <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
+                      <b-form-input
+                        id="input-2"
+                        v-model="formInformacionRol.fecha_fin"
+                        placeholder=""
+                        autocomplete="off"
+                        type="date"
+                        :readonly="accionInfo == 'Mostrar'"
+                      ></b-form-input>
+                      <div v-if="$page.props.errors.descripcion" class="text-danger">
+                        {{ $page.props.errors.descripcion }}
+                      </div>
+                    </b-form-group>
+                    <b-form-group id="input-group-2" label="Observacion:" label-for="input-2">
+                      <b-form-input
+                        id="input-2"
+                        v-model="formInformacionRol.observacion"
+                        placeholder="Observacion"
+                        autocomplete="off"
+                        :readonly="accionInfo == 'Mostrar'"
+                        :formatter="formatter"
+                      ></b-form-input>
+                      <div v-if="errors.observacion.value" class="text-danger">
+                        {{ errors.observacion.message }}
+                      </div>
+                    </b-form-group>
+                    <b-button
+                      v-if="accionInfo == 'Crear'"
+                      @click="registrarInformacionRol"
+                      variant="success"
+                    >
+                      Registrar
+                    </b-button>
+                    <b-button
+                      v-else-if="accionInfo == 'Mostrar'"
+                      @click="accionInfo = 'Editar'"
+                      variant="warning"
+                    >Editar</b-button
                   >
-                    Actualizar
-                  </b-button>
-                </b-form>
-              </b-tab>
-              <b-tab 
-                title="Eventos Laborales"
-                disabled
-              >
-              </b-tab>
-            </b-tabs>
-          </b-card>
+                    <b-button
+                      v-else-if="accionInfo == 'Editar'"
+                      @click="actualizar"
+                      variant="success"
+                    >
+                      Actualizar
+                    </b-button>
+                  </b-form>
+                </b-tab>
+                <b-tab 
+                  title="Eventos Laborales"
+                  disabled
+                >
+                </b-tab>
+                <b-tab 
+                  title="Ingresos"
+                  disabled
+                >
+                </b-tab> 
+                <b-tab 
+                  title="Planillas"
+                  disabled
+                >
+                </b-tab>
+              </b-tabs>
+            </b-card>
+          </div>
         </div>
       </div>
     </div>
@@ -177,6 +194,7 @@ export default {
     return {
       formInformacionRol:{
       },
+      persona : {},
       errors:{
         rol: {
           message: 'No se asigno ningun rol',
@@ -220,7 +238,8 @@ export default {
     };
   },
   created() {
-    
+    this.persona = !this.rol_informacion_documento_legajo ? this.informacion_role.rol_informacion_documento_legajo.persona : this.rol_informacion_documento_legajo.persona ;
+
     if (!this.informacion_role || !this.informacion_role.id) {
       this.accionInfo = "Crear";
     } else {
@@ -293,6 +312,17 @@ export default {
 }
 body {
   font-family: 'Saira Semi Condensed', sans-serif;
+}
+
+.color-font {
+  background-color: #F2F3F4;
+}
+
+.w-fonts {
+  width: 30%;
+  background-color: #FFFFFF;
+  margin-top: 40px;
+  margin-bottom: 40px
 }
 
 .tick {

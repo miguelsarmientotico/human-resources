@@ -12,188 +12,196 @@
           <li class="breadcrumb-item active">Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}</li>
         </ol>
       </div>
-      <div class="px-4 pt-2">
-        <div class="row">
-          <div class="col-sm-6 picture">
-            <center class="mb-4"><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
-            <center>
-              <p class="name"><b>
-                  Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
-              </b></p>
-            </center>
-            <center>
-              <p>
-                Correo Institucional: {{persona.correo_institucional}}
-              </p>
-            </center>
-            <center>
-              <p>
-                Celular: {{persona.celular}} 
-              </p>
-            </center>
-          </div>
-          <div class="flex-column d-flex justify-content-center col-sm-6 details">
-            <center v-if="documento_identidad">
-              <p>
-                Documento Identidad: {{documento_identidad.numero_documento}}
-              </p>
-            </center>
-            <center>
-              <p>
-                Nacionalidad: {{persona.nacionalidad}}
-              </p>
-            </center>
-            <center>
-              <p>
-                Fecha de Nacimiento: {{persona.fecha_nacimiento}} 
-              </p>
-            </center>
+      <div class="color-font p-4 d-flex">
+        <div class="d-flex flex-column ml-2 w-20 p-2">
+          <div class="mx-auto card w-100">
+
+            <div class="col picture mx-auto mb-2 w-100">
+              <center class="m-4"><img class="m-4 circle responsive-img" style="width: 60px; height: 60px" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+              <center>
+                <p ><b>
+                    Nombres:</b></br> {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Correo Institucional: </b>
+                  </br>{{persona.correo_institucional}}
+                </p>
+              </center>
+              <center v-if="documento_identidad">
+                <p>
+                  <b>Documento Identidad: </b>
+                  </br>{{documento_identidad.numero_documento}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Nacionalidad: </b>
+                  </br>{{persona.nacionalidad}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Fecha de Nacimiento: </b>
+                  </br>{{persona.fecha_nacimiento}} 
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Celular: </b>
+                  </br>{{persona.celular}} 
+                </p>
+              </center>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="pr-1 mt-3 mr-3">
-        <inertia-link
-          class="float-right btn btn-success"
-          :href="route('escalafon.rolinformaciondocumentolegajopersonacreate',persona)"
-        >
-          Nuevo
-        </inertia-link>
-      </div>
-      <div class="card-body">
-        <b-alert show variant="success" v-if="$page.props.successMessage">
-          {{ $page.props.successMessage }}</b-alert
-      >
-        <b-alert show variant="danger" v-if="$page.props.errorMessage">
-          {{ $page.props.errorMessage }}
-        </b-alert>
-        <b-row>
-          <b-col sm="12" md="4" lg="4" class="my-1">
-            <b-form-group
-              label="Registros por página: "
-              label-cols-sm="6"
-              label-align-sm="right"
-              label-size="sm"
-              label-for="perPageSelect"
-              class="mb-0"
-            >
-              <b-form-select
-                v-model="perPage"
-                id="perPageSelect"
-                size="sm"
-                :options="pageOptions"
-              ></b-form-select>
-            </b-form-group>
-          </b-col>
-          <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
-            <b-form-group
-              label="Buscar: "
-              label-cols-sm="3"
-              label-align-sm="right"
-              label-size="sm"
-              label-for="filterInput"
-              class="mb-0"
-            >
-              <b-input-group size="sm">
-                <b-form-input
-                  v-model="filter"
-                  type="search"
-                  id="filterInput"
-                  placeholder="Escriba el texto a buscar..."
-                ></b-form-input>
-                <b-input-group-append>
-                  <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
-                </b-input-group-append>
-              </b-input-group>
-            </b-form-group>
-          </b-col>
-        </b-row>
-        <b-table
-          ref="tbl_personas"
-          show-empty
-          striped
-          hover
-          bordered
-          small
-          responsive
-          stacked="md"
-          :items="myProvider"
-          :fields="fields"
-          :current-page="currentPage"
-          :per-page="perPage"
-          :filter="filter"
-          :sort-by:sync="sortBy"
-          :sort-desc:sync="sortDesc"
-          :sort-direction="sortDirection"
-          @filtered="onFiltered"
-          empty-text="No hay legajos para mostrar"
-          empty-filtered-text="No hay legajos que coincidan con su búsqueda."
-        >
-          <template v-slot:cell(tipo_trabajador)="data">
-            {{getTipoTrabajador(data.item.tipo_trabajador)}}
-          </template>
-          <template v-slot:cell(condicion_trabajador)="data">
-            {{getCondicionTrabajador(data.item.condicion_trabajador)}}
-          </template>
-          <template v-slot:cell(categoria_trabajador)="data">
-            {{getCategoriaTrabajador(data.item.categoria_trabajador)}}
-          </template>
-          <template v-slot:cell(rol)="data">
-            {{getRole(data.item.rol)}}
-          </template>
-          <template v-slot:cell(condicion)="row">
-            <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
-            <b-badge v-else variant="secondary">Inactivo</b-badge>
-          </template>
-          <template v-slot:cell(fecha_inicio)="data">
-            {{getFechaInicio(data)}}
-          </template>
-          <template v-slot:cell(fecha_fin)="data">
-            {{getFechaFin(data)}}
-          </template>
-          <template v-slot:cell(estado)="data">
-            <b-badge >{{getEstado(data)}}</b-badge>
-          </template>
-          <template v-slot:cell(acciones)="row">
+        <div class="card flex-grow-1">
+          <div class="pr-1 mt-3 mr-3">
             <inertia-link
-              v-if="!row.item.deleted_at"
-              class="btn btn-primary btn-sm"
-              :href="route('escalafon.rolinformaciondocumentolegajopersonashow', row.item.id )"
+              class="float-right btn btn-success"
+              :href="route('escalafon.rolinformaciondocumentolegajopersonacreate',persona)"
             >
-              <b-icon icon="eye"></b-icon>
+              Nuevo
             </inertia-link>
-            <b-button
-              v-if="!row.item.deleted_at"
-              variant="danger"
-              size="sm"
-              title="Eliminar"
-              @click="eliminar(row.item)"
-            >
-              <b-icon icon="trash"></b-icon>
-            </b-button>
-
-            <b-button
-              v-else
-              variant="success"
-              size="sm"
-              title="Restaurar"
-              @click="restaurar(row.item)"
-            >
-              <b-icon icon="check"></b-icon>
-            </b-button>
-          </template>
-        </b-table>
-        <b-row>
-          <b-col offset-md="8" md="4" class="my-1">
-            <b-pagination
-              v-model="currentPage"
-              :total-rows="totalRows"
+          </div>
+          <div class="card-body">
+            <b-alert show variant="success" v-if="$page.props.successMessage">
+              {{ $page.props.successMessage }}</b-alert
+          >
+            <b-alert show variant="danger" v-if="$page.props.errorMessage">
+              {{ $page.props.errorMessage }}
+            </b-alert>
+            <b-row>
+              <b-col sm="12" md="4" lg="4" class="my-1">
+                <b-form-group
+                  label="Registros por página: "
+                  label-cols-sm="6"
+                  label-align-sm="right"
+                  label-size="sm"
+                  label-for="perPageSelect"
+                  class="mb-0"
+                >
+                  <b-form-select
+                    v-model="perPage"
+                    id="perPageSelect"
+                    size="sm"
+                    :options="pageOptions"
+                  ></b-form-select>
+                </b-form-group>
+              </b-col>
+              <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
+                <b-form-group
+                  label="Buscar: "
+                  label-cols-sm="3"
+                  label-align-sm="right"
+                  label-size="sm"
+                  label-for="filterInput"
+                  class="mb-0"
+                >
+                  <b-input-group size="sm">
+                    <b-form-input
+                      v-model="filter"
+                      type="search"
+                      id="filterInput"
+                      placeholder="Escriba el texto a buscar..."
+                    ></b-form-input>
+                    <b-input-group-append>
+                      <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
+                    </b-input-group-append>
+                  </b-input-group>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-table
+              ref="tbl_personas"
+              show-empty
+              striped
+              hover
+              bordered
+              small
+              responsive
+              stacked="md"
+              :items="myProvider"
+              :fields="fields"
+              :current-page="currentPage"
               :per-page="perPage"
-              align="fill"
-              size="sm"
-              class="my-0"
-            ></b-pagination>
-          </b-col>
-        </b-row>
+              :filter="filter"
+              :sort-by:sync="sortBy"
+              :sort-desc:sync="sortDesc"
+              :sort-direction="sortDirection"
+              @filtered="onFiltered"
+              empty-text="No hay legajos para mostrar"
+              empty-filtered-text="No hay legajos que coincidan con su búsqueda."
+            >
+              <template v-slot:cell(tipo_trabajador)="data">
+                {{getTipoTrabajador(data.item.tipo_trabajador)}}
+              </template>
+              <template v-slot:cell(condicion_trabajador)="data">
+                {{getCondicionTrabajador(data.item.condicion_trabajador)}}
+              </template>
+              <template v-slot:cell(categoria_trabajador)="data">
+                {{getCategoriaTrabajador(data.item.categoria_trabajador)}}
+              </template>
+              <template v-slot:cell(rol)="data">
+                {{getRole(data.item.rol)}}
+              </template>
+              <template v-slot:cell(condicion)="row">
+                <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+                <b-badge v-else variant="secondary">Inactivo</b-badge>
+              </template>
+              <template v-slot:cell(fecha_inicio)="data">
+                {{getFechaInicio(data)}}
+              </template>
+              <template v-slot:cell(fecha_fin)="data">
+                {{getFechaFin(data)}}
+              </template>
+              <template v-slot:cell(estado)="data">
+                <b-badge >{{getEstado(data)}}</b-badge>
+              </template>
+              <template v-slot:cell(acciones)="row">
+                <inertia-link
+                  v-if="!row.item.deleted_at"
+                  class="btn btn-primary btn-sm"
+                  :href="route('escalafon.rolinformaciondocumentolegajopersonashow', row.item.id )"
+                >
+                  <b-icon icon="eye"></b-icon>
+                </inertia-link>
+                <b-button
+                  v-if="!row.item.deleted_at"
+                  variant="danger"
+                  size="sm"
+                  title="Eliminar"
+                  @click="eliminar(row.item)"
+                >
+                  <b-icon icon="trash"></b-icon>
+                </b-button>
+
+                <b-button
+                  v-else
+                  variant="success"
+                  size="sm"
+                  title="Restaurar"
+                  @click="restaurar(row.item)"
+                >
+                  <b-icon icon="check"></b-icon>
+                </b-button>
+              </template>
+            </b-table>
+            <b-row>
+              <b-col offset-md="8" md="4" class="my-1">
+                <b-pagination
+                  v-model="currentPage"
+                  :total-rows="totalRows"
+                  :per-page="perPage"
+                  align="fill"
+                  size="sm"
+                  class="my-0"
+                ></b-pagination>
+              </b-col>
+            </b-row>
+          </div>
+        </div>
       </div>
     </div>
   </admin-layout>
@@ -337,6 +345,17 @@ export default {
 <style>
 body {
     font-family: 'Saira Semi Condensed', sans-serif;
+}
+
+.color-font {
+  background-color: #F2F3F4;
+}
+
+.w-fonts {
+  width: 30%;
+  background-color: #FFFFFF;
+  margin-top: 40px;
+  margin-bottom: 40px
 }
 
 .tick {

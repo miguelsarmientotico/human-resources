@@ -360,12 +360,21 @@ export default {
         {
           name: "Control",
           show: this.$permissions.can([
+                  {name: 'Listar Control'},
                   {name: 'Programar Vacaciones'},
                   {name: 'Revisar Vacaciones'}]),
           children: [
             {
+              name: "Configuración",
+              path: route("control.configuracion_control.show"),
+            },
+            {
               name: "Cargar Biometricos",
               path: route("control.biometricos.index"),
+            },
+            {
+              name: "Registro Manual Biometricos",
+              path: route("control.biometricos.manual"),
             },
             {
               name: "Asistencias",

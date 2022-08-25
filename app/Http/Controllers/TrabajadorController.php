@@ -2219,7 +2219,7 @@ class TrabajadorController extends Controller
                 'Content-Type' => mime_content_type($path)
             ]);
             }
-            \Log::info("aaa".$documento_identidad);
+            //\Log::info("aaa".$documento_identidad);
             $archivo =  $documento_identidad->documento_legajo->archivo;
 
             $path = \Storage::path($archivo->path);

@@ -46,9 +46,9 @@ class RrhhGeneralPersona implements WithStyles ,FromCollection, WithHeadings,
 // from personas 
 // where personas.estado_civil ='C'and personas.sexo ='M'and 
 // personas.grupo_sanguineo='B' 
-        \Log::info($this->tipo_sexo);
+        /*\Log::info($this->tipo_sexo);
         \Log::info($this->tipo_estado_civil);
-        \Log::info($this->tipo_grupo_sanguineo);
+        \Log::info($this->tipo_grupo_sanguineo);*/
         
         $query=\DB::table('personas')
         ->select(\DB::raw("row_number() OVER (ORDER BY nombres) idGenerado"),"nombres","apellido_paterno","apellido_materno","nacionalidad","sexo","fecha_nacimiento","correo_institucional","correo_principal","estado_civil","grupo_sanguineo")
