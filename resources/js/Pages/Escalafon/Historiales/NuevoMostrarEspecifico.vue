@@ -25,166 +25,174 @@
           <li class="breadcrumb-item active">Creando Historial</li>
         </ol>
       </div>
-      <div class="px-4 pt-2 color-font">
-        <div class="row w-fonts mx-auto card">
-          <div class="col-sm-6 picture mx-auto my-2">
-            <center class="mb-4"><img class="circle responsive-img" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
-            <center>
-              <p class="name"><b>
-                  Nombres: {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
-              </b></p>
-            </center>
-            <center>
-              <p>
-                Correo Institucional: {{persona.correo_institucional}}
-              </p>
-            </center>
-            <center v-if="documento_identidad">
-              <p>
-                Documento Identidad: {{documento_identidad.numero_documento}}
-              </p>
-            </center>
-            <center>
-              <p>
-                Nacionalidad: {{persona.nacionalidad}}
-              </p>
-            </center>
-            <center>
-              <p>
-                Fecha de Nacimiento: {{persona.fecha_nacimiento}} 
-              </p>
-            </center>
-            <center>
-              <p>
-                Celular: {{persona.celular}} 
-              </p>
-            </center>
+
+      <div class="color-font p-4 d-flex">
+        <div class="d-flex flex-column ml-2 w-20 p-2">
+          <div class="mx-auto card w-100">
+            <div class="col picture mx-auto mb-2 w-100">
+              <center class="m-4"><img class="m-4 circle responsive-img" style="width: 60px; height: 60px" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+              <center>
+                <p ><b>
+                    Nombres:</b></br> {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Correo Institucional: </b>
+                  </br>{{persona.correo_institucional}}
+                </p>
+              </center>
+              <center v-if="documento_identidad">
+                <p>
+                  <b>Documento Identidad: </b>
+                  </br>{{documento_identidad.numero_documento}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Nacionalidad: </b>
+                  </br>{{persona.nacionalidad}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Fecha de Nacimiento: </b>
+                  </br>{{persona.fecha_nacimiento}} 
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Celular: </b>
+                  </br>{{persona.celular}} 
+                </p>
+              </center>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div>
-          <b-card no-body>
-            <b-tabs pills card vertical start v-model="tabIndex">
-              <b-tab 
-                title="Puesto Laboral" 
-                disabled
-              >
-              </b-tab>
-              <b-tab 
-                title="Informacion"
-                disabled
-              >
-              </b-tab>
-              <b-tab 
-                title="Eventos Laborales"
-              >
-                <b-form>
-                  <b-form-group id="input-group-2" label="Tipo de Evento:" label-for="input-2">
-                    <v-select
-                      v-model="institucionForm.tipo_periodo_id"
-                      :options="tipo_periodos"
-                      label="descripcion"
-                      value="id"
-                      :reduce="(tipo_periodo) => tipo_periodo.id"
-                      placeholder="Búsqueda por Tipo de Evento"
-                      :disabled="accion == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
-                    <div v-if="$page.props.errors.descripcion" class="text-danger">
-                      {{ $page.props.errors.descripcion }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="institucionForm.fecha_inicio"
-                      placeholder="Nombre"
-                      autocomplete="off"
-                      type="date"
-                      :readonly="accion == 'Mostrar'"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.descripcion" class="text-danger">
-                      {{ $page.props.errors.descripcion }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
-                    <b-form-input
-                      id="input-2"
-                      v-model="institucionForm.fecha_fin"
-                      placeholder="Nombre"
-                      autocomplete="off"
-                      type="date"
-                      :readonly="accion == 'Mostrar'"
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.descripcion" class="text-danger">
-                      {{ $page.props.errors.descripcion }}
-                    </div>
-                  </b-form-group>
-
-                  <b-form-group id="input-group-2" label="Tipo de Documento:" label-for="input-2">
-                    <v-select
-                      v-model="institucionForm.tipo_documento_legajo_id"
-                      :options="tipo_documento_legajos"
-                      label="nombre"
-                      value="id"
-                      :reduce="(tipo_documento_legajo) => tipo_documento_legajo.id"
-                      placeholder="Búsqueda por Tipo de Documento"
-                      :disabled="accion == 'Mostrar'"
-                      class="mt-0 input"
-                      size="lg"
-                      style="border-radius:8px;"
-                      trim
-                    />
-                    <div v-if="$page.props.errors.descripcion" class="text-danger">
-                      {{ $page.props.errors.descripcion }}
-                    </div>
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Documento:" label-for="input-2">
-                    <div>
-                      <b-form-file
-                        v-model="institucionForm.file"
-                        :state="Boolean(institucionForm.file)"
-                        placeholder="Choose a file or drop it here..."
-                        drop-placeholder="Drop file here..."
-                      ></b-form-file>
-                      <div class="mt-3">Selected file: {{ institucionForm.file ? institucionForm.file.name : '' }}</div>
-                    </div>
-                    <div v-if="$page.props.errors.descripcion" class="text-danger">
-                      {{ $page.props.errors.descripcion }}
-                    </div>
-                  </b-form-group>
-                  <div class="my-3">
-                  </div>
-                  <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
-                    Registrar
-                  </b-button>
-                  <b-button
-                    v-else-if="accion == 'Mostrar'"
-                    @click="accion = 'Editar'"
-                    variant="warning"
-                  >Editar</b-button
+        <div class="card-body">
+          <div>
+            <b-card no-body>
+              <b-tabs content-class="mt-3 m-4" >
+                <b-tab 
+                  title="Puesto Laboral" 
+                  disabled
                 >
-                  <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
-                    Actualizar
-                  </b-button>
-                </b-form>
-              </b-tab>
-              <b-tab 
-                title="Ingresos"
-                disabled
-              >
-              </b-tab> 
-              <b-tab 
-                title="Planillas"
-                disabled
-              >
-              </b-tab>
-            </b-tabs>
-          </b-card>
+                </b-tab>
+                <b-tab 
+                  title="Informacion"
+                  disabled
+                >
+                </b-tab>
+                <b-tab 
+                  title="Eventos Laborales"
+                >
+                  <b-form>
+                    <b-form-group id="input-group-2" label="Tipo de Evento:" label-for="input-2">
+                      <v-select
+                        v-model="institucionForm.tipo_periodo_id"
+                        :options="tipo_periodos"
+                        label="descripcion"
+                        value="id"
+                        :reduce="(tipo_periodo) => tipo_periodo.id"
+                        placeholder="Búsqueda por Tipo de Evento"
+                        :disabled="accion == 'Mostrar'"
+                        class="mt-0 input"
+                        size="lg"
+                        style="border-radius:8px;"
+                        trim
+                      />
+                      <div v-if="$page.props.errors.descripcion" class="text-danger">
+                        {{ $page.props.errors.descripcion }}
+                      </div>
+                    </b-form-group>
+                    <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
+                      <b-form-input
+                        id="input-2"
+                        v-model="institucionForm.fecha_inicio"
+                        placeholder="Nombre"
+                        autocomplete="off"
+                        type="date"
+                        :readonly="accion == 'Mostrar'"
+                      ></b-form-input>
+                      <div v-if="$page.props.errors.descripcion" class="text-danger">
+                        {{ $page.props.errors.descripcion }}
+                      </div>
+                    </b-form-group>
+                    <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
+                      <b-form-input
+                        id="input-2"
+                        v-model="institucionForm.fecha_fin"
+                        placeholder="Nombre"
+                        autocomplete="off"
+                        type="date"
+                        :readonly="accion == 'Mostrar'"
+                      ></b-form-input>
+                      <div v-if="$page.props.errors.descripcion" class="text-danger">
+                        {{ $page.props.errors.descripcion }}
+                      </div>
+                    </b-form-group>
+
+                    <b-form-group id="input-group-2" label="Tipo de Documento:" label-for="input-2">
+                      <v-select
+                        v-model="institucionForm.tipo_documento_legajo_id"
+                        :options="tipo_documento_legajos"
+                        label="nombre"
+                        value="id"
+                        :reduce="(tipo_documento_legajo) => tipo_documento_legajo.id"
+                        placeholder="Búsqueda por Tipo de Documento"
+                        :disabled="accion == 'Mostrar'"
+                        class="mt-0 input"
+                        size="lg"
+                        style="border-radius:8px;"
+                        trim
+                      />
+                      <div v-if="$page.props.errors.descripcion" class="text-danger">
+                        {{ $page.props.errors.descripcion }}
+                      </div>
+                    </b-form-group>
+                    <b-form-group id="input-group-2" label="Documento:" label-for="input-2">
+                      <div>
+                        <b-form-file
+                          v-model="institucionForm.file"
+                          :state="Boolean(institucionForm.file)"
+                          placeholder="Choose a file or drop it here..."
+                          drop-placeholder="Drop file here..."
+                        ></b-form-file>
+                        <div class="mt-3">Selected file: {{ institucionForm.file ? institucionForm.file.name : '' }}</div>
+                      </div>
+                      <div v-if="$page.props.errors.descripcion" class="text-danger">
+                        {{ $page.props.errors.descripcion }}
+                      </div>
+                    </b-form-group>
+                    <div class="my-3">
+                    </div>
+                    <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+                      Registrar
+                    </b-button>
+                    <b-button
+                      v-else-if="accion == 'Mostrar'"
+                      @click="accion = 'Editar'"
+                      variant="warning"
+                    >Editar</b-button
+                  >
+                    <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                      Actualizar
+                    </b-button>
+                  </b-form>
+                </b-tab>
+                <b-tab 
+                  title="Ingresos"
+                  disabled
+                >
+                </b-tab> 
+                <b-tab 
+                  title="Planillas"
+                  disabled
+                >
+                </b-tab>
+              </b-tabs>
+            </b-card>
+          </div>
         </div>
       </div>
     </div>
