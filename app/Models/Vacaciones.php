@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Vacaciones extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
     protected $table = 'vacaciones';
     public $timestamps = true;
 

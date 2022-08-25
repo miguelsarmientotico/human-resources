@@ -95,15 +95,15 @@ class InformacionRolController extends Controller
       $informacion_rol->save();
 
       $contrato = RolInformacionDocumentoLegajo::find($request->rol_informacion_documento_legajo_id);
-      $contrato->meses_trabajados += $request->meses_trabajo;
+      $contrato->meses_trabajados += $request->dias_trabajo;
       // Log::info($contrato->meses_trabajados);
-      if($contrato->meses_trabajados >= 12){
+      if($contrato->meses_trabajados >= 365){
         $vacaciones = new Vacaciones;
         // Log::info($informacion_rol->fecha_fin);
         $vacaciones->fecha_inicio = date("Y-m-d", strtotime($informacion_rol->fecha_fin . " +1 day"));
-        if($contrato->meses_trabajados > 12){
-          $diferencia = $contrato->meses_trabajados - 12;
-          $vacaciones->fecha_inicio = date("Y-m-d", strtotime($vacaciones->fecha_inicio . " -". $diferencia ." month"));
+        if($contrato->meses_trabajados > 365){
+          $diferencia = $contrato->meses_trabajados - 365;
+          $vacaciones->fecha_inicio = date("Y-m-d", strtotime($vacaciones->fecha_inicio . " -". $diferencia ." day"));
         }
         // Log::info($vacaciones->fecha_inicio);
         $vacaciones->fecha_fin = date("Y-m-d", strtotime($vacaciones->fecha_inicio . " +2 year"));
@@ -112,7 +112,7 @@ class InformacionRolController extends Controller
         $vacaciones->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
         $vacaciones->estado = 'Pendiente';
         $vacaciones->save();
-        $contrato->meses_trabajados -= 12;
+        $contrato->meses_trabajados -= 365;
         // Log::info($contrato->meses_trabajados);
       }
       $contrato->update();

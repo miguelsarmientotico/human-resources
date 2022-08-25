@@ -6,7 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Historial;
 use App\Models\DocumentoLegajo;
-use App\Models\Archivo;
+use App\Models\Vacaciones;
 use App\Models\DocumentoIdentidad;
 use App\Models\TipoPeriodo;
 use App\Models\TipoDocumentoLegajo;
@@ -14,6 +14,8 @@ use App\Models\Persona;
 use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\InformacionRol;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
 
 class HistorialController extends Controller
@@ -71,26 +73,53 @@ class HistorialController extends Controller
       'informacion_rol_id' => 'required',
     ]);
 
-    $historial = new Historial;
-    $historial->tipo_periodo_id = $request->tipo_periodo_id;
-    $historial->fecha_inicio = $request->fecha_inicio;
-    $historial->fecha_fin = $request->fecha_fin;
-    $historial->informacion_rol_id = $request->informacion_rol_id;
-    //$historial->documento_legajo_id = strval(2);
-    //$historial->documento_legajo_id = strval($documento_legajo->id);
+    try {
+      DB::beginTransaction();
+      Log::info($request);
+      $historial = new Historial;
+      $historial->tipo_periodo_id = $request->tipo_periodo_id;
+      $historial->fecha_inicio = $request->fecha_inicio;
+      $historial->fecha_fin = $request->fecha_fin;
+      $historial->informacion_rol_id = $request->informacion_rol_id;
+      //$historial->documento_legajo_id = strval(2);
+      //$historial->documento_legajo_id = strval($documento_legajo->id);
+      $historial->save();
+        
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "historiales",
+        "statement" => "insert",
+        "element" => $historial,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
 
-    if ($historial->save()) {
-      $result = ['successMessage' => 'Usuario creada con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "historiales",
-      "statement" => "insert",
-      "element" => $historial,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
-    } else {
-      $result = ['errorMessage' => 'No se pudo crear el usuario'];
+      if($historial->tipo_periodo->descripcion == 'LICENCIA'){
+        $contrato = InformacionRol::find($request->informacion_rol_id)->rol_informacion_documento_legajo;
+        Log::info($contrato);
+        $diferencia = $contrato->meses_trabajados - $request->dias_evento;
+        Log::info($diferencia);
+        if($diferencia < 0){
+          $vacaciones = Vacaciones::where('fecha_inicio', '>', $request->fecha_inicio)->latest()->first();
+          if($vacaciones){
+            foreach ($vacaciones->previas as $key => $previa) {
+              $previa->delete();
+            }
+            $vacaciones->delete();
+          }
+          $contrato->meses_trabajados = 365 + $diferencia;
+        }else{
+          $contrato->meses_trabajados -= $request->dias_evento;
+        }
+        $contrato->update();
+      }
+      
+      DB::commit();
+      $result = ['successMessage' => 'Evento creado con éxito'];
+    } catch (\Exception $e) {
+      DB::rollBack();
+      $result = ['errorMessage' => 'No se pudo crear el Evento'];
+      Log::error('HistorialController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }
     /*
     $historial_usuario = new HistorialUsuarioController;
@@ -198,7 +227,7 @@ class HistorialController extends Controller
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      \Log::warning('HistorialController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      Log::warning('HistorialController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
     }        
 
     /*

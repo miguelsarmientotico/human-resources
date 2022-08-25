@@ -237,8 +237,8 @@ export default {
   methods: {
     async registrarInformacionRol() {
       this.formInformacionRol.rol_informacion_documento_legajo_id = this.rol_informacion_documento_legajo.id;
-      this.formInformacionRol.meses_trabajo = moment(this.formInformacionRol.fecha_fin).add(1, 'days').diff(moment(this.formInformacionRol.fecha_inicio), 'months');
-      
+      this.formInformacionRol.dias_trabajo = moment(this.formInformacionRol.fecha_fin).add(1, 'days').diff(moment(this.formInformacionRol.fecha_inicio), 'days');
+      // console.log(this.formInformacionRol.dias_trabajo);
       //if(!this.formInformacionRol.horas_semanales){
         //this.errors.horas.value=true;
         //return;
@@ -251,7 +251,6 @@ export default {
         //this.errors.observacion.value=true;
         //return;
       //}
-      //console.log("informacion",this.formInformacionRol);
       await this.$inertia.post(route("escalafon.informacion_roles.store"), this.formInformacionRol);
     },
     formatter (value) {

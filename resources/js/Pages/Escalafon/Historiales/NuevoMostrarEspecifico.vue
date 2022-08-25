@@ -189,11 +189,13 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
+import moment from 'moment';
 export default {
   name: "escalafon.historiales.show",
   props: ["tipo_periodos","tipo_documento_legajos","informacion_role","historiale","persona"],
   components: {
     AdminLayout,
+    moment,
     TableCargoLaboral,
     FormCargoLaboral
   },
@@ -241,6 +243,7 @@ export default {
       }
       catch(error){
       }
+      this.institucionForm.dias_evento = moment(this.institucionForm.fecha_fin).add(1, 'days').diff(moment(this.institucionForm.fecha_inicio), 'days');
       console.log("registrar",this.institucionForm);
       this.$inertia.post(route("escalafon.historiales.store"), this.institucionForm);
     },
