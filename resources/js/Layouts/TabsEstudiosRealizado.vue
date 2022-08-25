@@ -10,6 +10,7 @@
             :rol="rol"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_estudio="flag_update_label_estudio=$event"
+            @flag_is_escalafon="flag_is_escalafon=$event"
             >
           </tabs-estudios>
         </b-tab>
@@ -32,6 +33,7 @@
             :rol="rol"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_estudio="flag_update_label_estudio=$event"
+            @flag_is_escalafon="flag_is_escalafon=$event"
           ></tabs-estudios>
         </b-tab>
 
@@ -63,6 +65,7 @@ export default {
     return {
       tabs: [],
       flag_update_label_estudio:false,
+      flag_is_escalafon:false,
       tabCounter: 1,
       info_estudio_1: null,
       info_estudio_data: [],
@@ -114,7 +117,32 @@ export default {
           }
        
         }
+        if(this.flag_is_escalafon){
+          try{
+            axios
+                .get(route("escalafon.actualizar_estudios_general"))
+                .then(element=> {
+                this.info_estudio_temp.length = 0;
+                this.info_estudio_1 = null;
+                this.info_estudio_data.length = 0;        
+                this.titles.length = 0;
+                this.info_estudio_1= element.data[0];
+                this.info_estudio_data = element.data.slice(0);
+                for (let i = 1; i < this.info_estudio_data.length; i++){
+                    // this.tabs.push(this.tabCounter++);
+                    this.titles[i] = this.info_estudio_data[i].escuela_grado;
+                }
+              })
+              .catch(error => {
+                console.log(error);
+              });
+          }catch(error ) {
+                console.log(error);
+          }
+        }
        this.flag_update_label_estudio = false;
+       this.flag_is_escalafon = false;
+       
        return this.flag_update_label_estudio;
     },
   },

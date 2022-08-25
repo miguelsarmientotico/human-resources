@@ -194,7 +194,13 @@
                         </div>
                     </div>
                   </div>
+                  <div style="margin-top:0.15rem;">
+                     <span v-if="tamaño_maximo_archivo">
+                        <b style="color: red;">Este archivo supero el limite permitido</b>
+                     </span>
+                  </div>
                 </div>
+                <div v-if="accion != 'Mostrar'">
                 <b-form-group
                     :state="validar_declaracion_jurada"
                     invalid-feedback="Debe Aceptar los Términos y Condiciones"               
@@ -205,6 +211,7 @@
                     "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
                   </b-alert>
                 </b-form-group>
+                </div>
             </b-card-body>
           </b-row>
           <b-row>
@@ -244,6 +251,7 @@ export default {
       estudio_id: null,
       accion: "",
       grados: [],
+      tamaño_maximo_archivo:false,
       optionsInstitucion: [],
       flag_update_label_estudio:false,
       estudioForm:{
@@ -281,6 +289,7 @@ export default {
       state_registro: false,
       has_file: false,
       is_loading: false,
+      flag_is_escalafon: false,
     };
   },
   created() {    
@@ -358,6 +367,8 @@ export default {
       if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
     },
     verNombreArchivo(event) {
+      // console.log("tamaño es ",event.target.files[0].size);
+      this.tamaño_maximo_archivo = (event.target.files[0].size > 2000000)?true:false; 
       this.$forceUpdate();
       this.files.file_doc = event.target.files[0];
       this.files.status_doc =  true;
@@ -380,6 +391,8 @@ export default {
           if(response.data.status){
             this.estudio_id = response.data.estudio_id;
             if(this.files.file_doc != null) this.has_file = true;
+            this.flag_is_escalafon = true;
+            this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";  
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
@@ -427,6 +440,8 @@ export default {
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
+          this.flag_is_escalafon = true;
+          this.$emit('flag_is_escalafon', this.flag_is_escalafon)
           this.show_mensaje(response.data.mensaje, response.data.status);
         })
         .catch((error) => {
