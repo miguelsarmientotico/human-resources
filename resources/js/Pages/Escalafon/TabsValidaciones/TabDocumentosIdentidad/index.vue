@@ -34,7 +34,7 @@
         <b-col>
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Documentos de Identidad</span>
+              <span class="p-2 text-white d-block bg-primary">Documentos de Identidad</span>
             </b-col>
           </b-row>
           <div class="card-header" role="tablist">
@@ -72,7 +72,7 @@
                       <div v-else>
                         No Existe Ningunga informacion anterior que coincida con este elemento
                       </div>
-                      <b-row class="border-top border-dark">
+                      <b-row class="border-top border-primary">
                         <h3 class="mx-auto mt-4">Informacion Nueva</h3>
                       </b-row>
                       <b-row class="mb-2">
