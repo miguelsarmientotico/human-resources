@@ -80,7 +80,6 @@ class HistorialController extends Controller
 
     try {
       DB::beginTransaction();
-      Log::info($request);
 
       $historial = new Historial;
       $historial->tipo_periodo_id = $request->tipo_periodo_id;
@@ -102,9 +101,7 @@ class HistorialController extends Controller
 
       if($historial->tipo_periodo->descripcion == 'LICENCIA'){
         $contrato = InformacionRol::find($request->informacion_rol_id)->rol_informacion_documento_legajo;
-        Log::info($contrato);
         $diferencia = $contrato->meses_trabajados - $request->dias_evento;
-        Log::info($diferencia);
         if($diferencia < 0){
           $vacaciones = Vacaciones::where('fecha_inicio', '>', $request->fecha_inicio)->latest()->first();
           if($vacaciones){
