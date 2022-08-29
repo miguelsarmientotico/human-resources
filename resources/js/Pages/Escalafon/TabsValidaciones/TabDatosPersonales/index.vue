@@ -34,7 +34,7 @@
         <b-col>
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Datos Personales del Trabajador</span>
+              <span class="p-2 text-white d-block bg-primary">Datos Personales del Trabajador</span>
             </b-col>
           </b-row>
           <div class="card-header">
@@ -142,7 +142,7 @@
 
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Numeros de Telefono</span>
+              <span class="p-2 text-white d-block bg-primary">Numeros de Telefono</span>
             </b-col>
           </b-row>
 
@@ -205,7 +205,7 @@
         <b-col>
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Visor de Informacion</span>
+              <span class="p-2 text-white d-block bg-primary">Visor de Informacion</span>
             </b-col>
           </b-row>
           <div class="card-header" role="tablist">
