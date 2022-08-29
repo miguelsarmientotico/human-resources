@@ -33,37 +33,37 @@
               <center class="m-4"><img class="m-4 circle responsive-img" style="width: 60px; height: 60px" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
               <center>
                 <p ><b>
-                    Nombres:</b></br> {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+                    Nombres:</b><br> {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Correo Institucional: </b>
-                  </br>{{persona.correo_institucional}}
+                  <br>{{persona.correo_institucional}}
                 </p>
               </center>
               <center v-if="documento_identidad">
                 <p>
                   <b>Documento Identidad: </b>
-                  </br>{{documento_identidad.numero_documento}}
+                  <br>{{documento_identidad.numero_documento}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Nacionalidad: </b>
-                  </br>{{persona.nacionalidad}}
+                  <br>{{persona.nacionalidad}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Fecha de Nacimiento: </b>
-                  </br>{{persona.fecha_nacimiento}} 
+                  <br>{{persona.fecha_nacimiento}} 
                 </p>
               </center>
               <center>
                 <p>
                   <b>Celular: </b>
-                  </br>{{persona.celular}} 
+                  <br>{{persona.celular}} 
                 </p>
               </center>
             </div>
@@ -258,7 +258,6 @@ export default {
       catch(error){
       }
       this.institucionForm.dias_evento = moment(this.institucionForm.fecha_fin).add(1, 'days').diff(moment(this.institucionForm.fecha_inicio), 'days');
-      console.log("registrar",this.institucionForm);
       this.$inertia.post(route("escalafon.historiales.store"), this.institucionForm);
     },
     actualizar() {
