@@ -17,7 +17,7 @@
         <!-- <h5 style="color: #64001D;">Datos del estudio</h5> -->
             <b-row>
               <b-col cols="4">
-                <b-form-group label-size="sm" id="input-group-19" label="Nivel Estudios:" label-for="input-2"
+                <b-form-group label-size="sm" id="input-group-19" label="Nivel de Estudios:" label-for="input-2"
                 :state="validar_grado"
                 class="label"
                 invalid-feedback="Debe seleccionar el grado académico"
@@ -37,7 +37,7 @@
                 </b-form-group>
               </b-col>
               <b-col >
-                <b-form-group label-size="sm" id="input-group-20" label="Descripcion Grado:" label-for="input-2"
+                <b-form-group label-size="sm" id="input-group-20" label="Descripcion del Estudio Realizado:" label-for="input-2"
                 :state="validar_descripcionG"
                 class="label"
                 invalid-feedback="Debe ingresar la descripción"

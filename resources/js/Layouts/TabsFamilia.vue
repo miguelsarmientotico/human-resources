@@ -252,7 +252,6 @@
             <b-row>
               <b-col>
                 <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18"
-                :state="validar_grupoS"
                 class="label"
                 invalid-feedback="Debe seleccionar el grupo sanguineo del trabajador"  
                 >
@@ -289,7 +288,7 @@
             </b-row>
             <b-row>
               <b-col>
-                <b-form-group label="Es trabajador UNSA?" label-for="input-11"
+                <b-form-group label="Labora en la UNSA?" label-for="input-11"
                   :state="validar_es_unsa"
                   class="label"
                   invalid-feedback="Debe confirmar la pregunta"        
@@ -316,7 +315,21 @@
                     </b-form-radio>
                 </b-form-group>
               </b-col>
-              <b-col></b-col>
+              <b-col>
+                  <b-form-group id="input-group-14" label="D.N.I.:" label-for="input-14"
+                    class="label"
+                  >
+                      <b-form-input
+                        v-model="familiarForm.number_dni"
+                        :readonly="accion == 'Mostrar' || accion == 'Crear'"
+                        placeholder="Ingrese número D.N.I."
+                        autocomplete="off"
+                        :formatter="formatter_minus"
+                        trim
+                        class="input"
+                      ></b-form-input>
+                  </b-form-group>
+              </b-col>
             </b-row>
             <hr>
             <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 1.75rem;"
@@ -567,6 +580,7 @@ export default {
         estado_civil: "N/D",
         es_unsa: null,
         desclaracion_jurada:null,
+        number_dni:null,
       },
       form_nacimiento: {
         ubigeo_id: null,
@@ -643,6 +657,7 @@ export default {
         estado_civil: this.info_familiar.estado_civil,
         grupo_sanguineo: this.info_familiar.grupo_sanguineo,
         es_unsa: this.info_familiar.trabajador_unsa,
+        number_dni: this.info_familiar.numero_documento,
       };
       this.form_nacimiento = {
         ubigeo_id: this.info_familiar.ubigeo_id,
@@ -762,9 +777,9 @@ export default {
         return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
       return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
     },
-    validar_grupoS(){
-      return (this.state_registro && this.familiarForm.grupo_sanguineo == null) ?  false : true;
-    },
+    // validar_grupoS(){
+    //   return (this.state_registro && this.familiarForm.grupo_sanguineo == null) ?  false : true;
+    // },
   },
   watch: {
     "form.departamentoN" (val) {
@@ -824,7 +839,7 @@ export default {
         this.validar_sexo == null || this.validar_sexo == false ||
         this.validar_es_unsa == null || this.validar_es_unsa == false ||
         this.validar_nacionalidad == false ||
-        this.validar_grupoS == false || this.validar_grupoS == null ||
+        // this.validar_grupoS == false || this.validar_grupoS == null ||
         this.validar_fechaN == null || this.validar_fechaN == false 
         // this.validar_EstadoC == null || this.validar_EstadoC == false
         )
@@ -907,6 +922,7 @@ export default {
                 this.familiarForm.apellido_paterno = response.data.data.apellido_paterno;
                 this.familiarForm.apellido_materno = response.data.data.apellido_materno;
                 this.familiarForm.nacionalidad = "PERU";
+                this.familiarForm.number_dni = dni;
                 // if(response.data.data.sexo == "MASCULINO") this.legajoForm.sexo = "Masculino";
                 response.data.data.sexo == "MASCULINO" ? this.familiarForm.sexo = "Masculino" : this.familiarForm.sexo = "Femenino"
                 this.familiarForm.fecha_nacimiento = `${response.data.data.fecha_nacimiento}`;

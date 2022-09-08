@@ -171,6 +171,11 @@ class TrabajadorController extends Controller
         $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
         // dd($direccion_familiares->toArray());
         foreach( $direccion_familiares as $i => $df ) {
+            $info_numero_dni = TempDocumentoIdentidad::where('persona_id', $df->persona_id)->first();
+            if($info_numero_dni != null){
+                $info_familiares[$i]->numero_documento = $info_numero_dni->numero_documento;
+            }
+            
             $numero_familiares = TempInfoNumero::where('persona_id', $df->persona_id)->first();
 
             $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
@@ -1504,7 +1509,8 @@ class TrabajadorController extends Controller
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
             $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
-            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->grupo_sanguineo = ($request->form_familiar["grupo_sanguineo"] == null) ? 'N/D' : $request->form_familiar["grupo_sanguineo"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->update();
             // dd($request->numeroForm);
@@ -1593,7 +1599,8 @@ class TrabajadorController extends Controller
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
             $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
-            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->grupo_sanguineo = ($request->form_familiar["grupo_sanguineo"] == null) ? 'N/D' : $request->form_familiar["grupo_sanguineo"];
             $familiar->save();
             // dd($request->numeroForm);
             if($request->numeroForm["id"] == null){
@@ -1625,6 +1632,13 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->temp_persona_id = $temp_person->id; 
 
             $info_direccion_nacimiento->save();
+
+            $info_numero_dni = new TempDocumentoIdentidad;
+            $info_numero_dni->tipo_documento_id = 1;
+            $info_numero_dni->numero_documento = $request->form_familiar["number_dni"];
+            $info_numero_dni->persona_id = $familiar->id;
+            $info_numero_dni->save();
+            \Log::info("Familiar DocumentoIdentidad Creado".$info_numero_dni);
 
             $tipo_familiar = new TempInfoFamiliar;
             $tipo_familiar->info_validacion_id = $info_validacion->id;
