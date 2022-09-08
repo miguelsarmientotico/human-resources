@@ -161,19 +161,22 @@ export default {
     };
   },
   created() {
-    this.buscarTipoDiscapacidad();
+    
     if(!this.info_discapacidad || !this.info_discapacidad.id){
       this.accion = "Crear";
     }
     else{
+      
       this.discapacidadForm = {
         tipo_discapacidad_id: this.info_discapacidad.tipo_discapacidad_id,
         tipo_documento_legajo_id: 3,
         persona_id: this.persona_id,
       };
+      console.log("la discapacidad es "+ this.discapacidadForm.tipo_discapacidad_id);
       this.accion = "Mostrar";
       this.has_file = this.info_discapacidad.documento_legajo_id ? true : false;
     }
+    this.buscarTipoDiscapacidad();
     this.is_loading = true;
   },
   computed: {
@@ -315,14 +318,35 @@ export default {
     },
     async buscarTipoDiscapacidad() {
       let me = this;
-      await axios
-        .get(`api/disc_tipos/tipo-discapacidades`)
-        .then(function (response) {
-          me.tipo_discapacidades = response.data;
-        })
-        .catch(function (error) {
-          console.log(error);
-        });
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let formData = new FormData();
+      const json = JSON.stringify(this.discapacidadForm);
+      console.log(json);
+      formData.append("discapacidadForm", json);
+        console.log("discapcidad seleccionada",);
+      if(this.rol != 5){
+        await axios
+          .post(`api/disc_tipos/tipo-discapacidades`,formData,config)
+          .then(function (response) {
+            me.tipo_discapacidades = response.data;
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+      }else{
+        await axios
+          .post(`api/disc_tipos/temp_tipo-discapacidades`,formData,config)
+          .then(function (response) {
+            me.tipo_discapacidades = response.data;
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+      }
     },
     showDocument() {
       let id_discapacidad =  this.discapacidad_id == null ? this.info_discapacidad.id : this.discapacidad_id;

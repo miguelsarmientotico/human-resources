@@ -387,9 +387,18 @@ export default {
     },
     async buscarIdioTipo() {
       let me = this;
+
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let formData = new FormData();
+      const json = JSON.stringify(this.idiomaForm);
+      formData.append("idiomaForm", json);
       if(this.rol != 5){
         await axios
-          .get(`api/idio_tipos/tipo-idiomas`)
+          .post(`api/idio_tipos/tipo-idiomas`,formData,config)
           .then(function (response) {
             me.tipo_idiomas = response.data;
           })

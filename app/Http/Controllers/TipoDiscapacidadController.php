@@ -4,14 +4,52 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\TipoDiscapacidad;
+use App\Models\InfoDiscapacidad;
+use App\Models\TempInfoDiscapacidad;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
 class TipoDiscapacidadController extends Controller
 {
-  public function buscarDiscTipo()
+  public function buscarDiscTipo(Request $request)
   {
-      $tipo_disc = TipoDiscapacidad::select('id as value', 'descripcion as text')->get(); 
+      $newData = $request->all();
+      
+      $form = json_decode($newData['discapacidadForm']);
+      // \Log::info("seleccion discapacidad ".$form->tipo_discapacidad_id);
+      // \Log::info("id  persona ".$form->persona_id);
+
+      $discapacidad_seleccionado = InfoDiscapacidad::select('tipo_discapacidades.id  as value')
+      ->join("tipo_discapacidades","tipo_discapacidades.id","info_discapacidades.tipo_discapacidad_id")
+      ->where("persona_id","=",$form->persona_id)
+      ->where("tipo_discapacidades.id","!=",$form->tipo_discapacidad_id)
+      ->get();
+      $tipo_disc = TipoDiscapacidad::select('id as value', 'descripcion as text')
+      ->whereNotIn('id',$discapacidad_seleccionado)->get();
+      
+      return $tipo_disc;
+  }
+  public function buscarDiscTipoTemp(Request $request)
+  {
+      $newData = $request->all();
+      
+      $form = json_decode($newData['discapacidadForm']);
+      // \Log::info("seleccion discapacidad  temp".$form->tipo_discapacidad_id);
+      // \Log::info("id  persona temp ".$form->persona_id);
+
+      $discapacidad_seleccionado_temp = TempInfoDiscapacidad::select('tipo_discapacidad_id as value')
+      // ->join("tipo_discapacidades","tipo_discapacidades.id","temp_info_discapacidades.tipo_discapacidad_id")
+      ->where('temp_info_discapacidades.temp_persona_id',"=",$form->persona_id)
+      ->where('tipo_discapacidad_id',"!=",$form->tipo_discapacidad_id)
+      ->get();
+
+      $tipo_disc = TipoDiscapacidad::select('id as value', 'descripcion as text')
+      ->whereNotIn('id',$discapacidad_seleccionado_temp)->get();
+
+      // \Log::info("discapacidad_seleccionado_temp :".$discapacidad_seleccionado_temp );
+      // \Log::info("tipo discapacidad :".$tipo_disc);
+
+      
       return $tipo_disc;
   }
     //
