@@ -1397,7 +1397,8 @@ class TrabajadorController extends Controller
             $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
-            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            // $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? null : $form->validado_sunedu;
             $registro_estudio->persona_id = $person->id;
             $registro_estudio->temp_persona_id = $temp_person->id;
             $registro_estudio->save();
@@ -1472,7 +1473,8 @@ class TrabajadorController extends Controller
             $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
-            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            // $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? null : $form->validado_sunedu;
             $registro_estudio->persona_id = $person->id;
             $registro_estudio->temp_persona_id = $temp_person->id;
             $registro_estudio->update();

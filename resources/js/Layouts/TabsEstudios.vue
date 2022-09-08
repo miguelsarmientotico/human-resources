@@ -113,10 +113,9 @@
                 </b-form-group>
               </b-col>
             </b-row>
-            <b-row>
+            <b-row v-if="this.flag_mostrar_sunedu == true">
               <b-col>
                 <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2"
-                :state="validar_sunedu"
                 class="label"
                 invalid-feedback="Debe seleccionar SI/NO"                
                 >
@@ -290,6 +289,7 @@ export default {
       has_file: false,
       is_loading: false,
       flag_is_escalafon: false,
+      flag_mostrar_sunedu: null,
     };
   },
   created() {    
@@ -312,8 +312,17 @@ export default {
     }
     this.is_loading = true;
   },
+  watch: {
+    "estudioForm.grado_id" (val){
+      if(val == 1 || val == 2 ||val == 3 || val == 4)
+        this.flag_mostrar_sunedu = false;
+      else  
+        this.flag_mostrar_sunedu = true;
+    }
+  },
   computed: {
     validar_grado() {
+      console.log("this.estudioForm.grado_id", this.estudioForm.grado_id);
       return (this.state_registro && this.estudioForm.grado_id == null) ?  false : true;
     },
     validar_descripcionG() {
@@ -321,9 +330,9 @@ export default {
         return (this.estudioForm.descripcion_grado == null) ? false : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length <= 100;
       return (this.estudioForm.descripcion_grado == null) ? null : this.estudioForm.descripcion_grado.length > 0 && this.estudioForm.descripcion_grado.length <= 100;
     },
-    validar_sunedu() {
-      return (this.state_registro && this.estudioForm.validado_sunedu == null) ?  false : true;
-    },
+    // validar_sunedu() {
+    //   return (this.state_registro && this.estudioForm.validado_sunedu == null) ?  false : true;
+    // },
     validar_institucion() {
       return (this.state_registro && this.estudioForm.institucion_id == null) ?  false : true;
     },
@@ -338,7 +347,8 @@ export default {
     validar(){
       this.state_registro = true;
 
-      if(this.validar_grado == false || this.validar_descripcionG == false || this.validar_sunedu == false ||
+      if(this.validar_grado == false || this.validar_descripcionG == false || 
+        //  this.validar_sunedu == false ||
          this.validar_institucion == false || this.validar_fechaO == false || this.validar_declaracion_jurada == false)
         return;
       
