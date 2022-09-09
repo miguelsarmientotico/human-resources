@@ -1575,6 +1575,8 @@ class TrabajadorController extends Controller
             "form_nacimiento.referencia" => 'max:250',
             // "numeroForm" => "required",
         ]);
+
+        dd($request->toArray());
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
@@ -1739,6 +1741,7 @@ class TrabajadorController extends Controller
             $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
             // $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
             // dd($tipo_familiar->toArray());
+            $tipo_familiar->relacion_trabajador = $request->form_familiar["relacion_trabajador"];
             $tipo_familiar->save();
             \Log::info("Relacion Contacto Creada".$tipo_familiar);
 
@@ -1764,6 +1767,7 @@ class TrabajadorController extends Controller
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
 
+        // dd($request->toArray());
 
         try {
             \DB::beginTransaction();
@@ -1810,9 +1814,9 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
             $info_direccion_nacimiento->update();
 
-            // $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
-            // $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
-            // $tipo_familiar->update();
+            $tipo_familiar = TempInfoFamiliar::where('familiar_persona_id', $familiar->id)->first();
+            $tipo_familiar->relacion_trabajador = $request->form_familiar["relacion_trabajador"];
+            $tipo_familiar->update();
 
             \DB::commit();
             $msg = "Contacto actualizado exitosamente!";
