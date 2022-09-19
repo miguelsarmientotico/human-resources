@@ -63,12 +63,14 @@ class InformacionRolController extends Controller
 
   public function createSpecific(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
   {
-    $rol_informacion_documento_legajo->load('persona');
+    $rol_informacion_documento_legajo->load('persona', 'tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
     return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('rol_informacion_documento_legajo'));
   }
   public function showSpecific(InformacionRol $informacion_role ){
     $informacion_role->load('rol_informacion_documento_legajo.persona');
-    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('informacion_role'));
+    $rol_informacion_documento_legajo =$informacion_role->rol_informacion_documento_legajo;
+    $rol_informacion_documento_legajo->load('persona', 'tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
+    return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('informacion_role', 'rol_informacion_documento_legajo'));
   }
 
   public function create()

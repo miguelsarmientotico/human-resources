@@ -36,7 +36,7 @@
             <b-col>
               <b-row class="text-center">
                 <b-col>
-                  <span class="p-2 text-white d-block bg-dark">Direccion de Nacimiento</span>
+                  <span class="p-2 text-white d-block bg-primary">Direccion de Nacimiento</span>
                 </b-col>
               </b-row>
               <div v-if="tempDireccionN.ubigeo_id" class="card-header">
@@ -141,7 +141,7 @@
             <b-col>
               <b-row class="text-center">
                 <b-col>
-                  <span class="p-2 text-white d-block bg-dark">Direccion del Domicilio Actual</span>
+                  <span class="p-2 text-white d-block bg-primary">Direccion del Domicilio Actual</span>
                 </b-col>
               </b-row>
               <div v-if="tempDireccionU.ubigeo_id" class="card-header">
@@ -252,7 +252,7 @@
             <b-col>
               <b-row class="text-center">
                 <b-col>
-                  <span class="p-2 text-white d-block bg-dark">Direccion que registra en su DNI</span>
+                  <span class="p-2 text-white d-block bg-primary">Direccion que registra en su DNI</span>
                 </b-col>
               </b-row>
               <div v-if="tempDireccionD.ubigeo_id" class="card-header">
@@ -357,14 +357,14 @@
         <b-col>
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Informacion Anterior</span>
+              <span class="p-2 text-white d-block bg-primary">Informacion Anterior</span>
             </b-col>
           </b-row>
           <b-row>
             <b-col>
               <b-row class="text-center">
                 <b-col>
-                  <span class="p-2 text-white d-block bg-dark">Direccion de Nacimiento</span>
+                  <span class="p-2 text-white d-block bg-primary">Direccion de Nacimiento</span>
                 </b-col>
               </b-row>
               <div v-if="direccion_N" class="card-header">
@@ -392,7 +392,7 @@
             <b-col>
               <b-row class="text-center">
                 <b-col>
-                  <span class="p-2 text-white d-block bg-dark">Direccion del Domicilio Actual</span>
+                  <span class="p-2 text-white d-block bg-primary">Direccion del Domicilio Actual</span>
                 </b-col>
               </b-row>
               <div v-if="direccion_U" class="card-header">
@@ -434,7 +434,7 @@
             <b-col>
               <b-row class="text-center">
                 <b-col>
-                  <span class="p-2 text-white d-block bg-dark">Direccion que registra en su DNI</span>
+                  <span class="p-2 text-white d-block bg-primary">Direccion que registra en su DNI</span>
                 </b-col>
               </b-row>
               <div v-if="direccion_D" class="card-header">

@@ -68,6 +68,58 @@
               </center>
             </div>
           </div>
+          <div class="mx-auto card w-100">
+            <div class="col picture mx-auto mb-2 w-100">
+              <center>
+                <p>
+                  <b>Codigo: </b>
+                  </br>{{!informacion_role.rol_informacion_documento_legajo?"N/D":informacion_role.rol_informacion_documento_legajo.codigo}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Estado: </b>
+                  </br>{{!informacion_role.rol_informacion_documento_legajo?"N/D":informacion_role.rol_informacion_documento_legajo.estado}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Tipo de Trabajador: </b>
+                  </br>{{!informacion_role.rol_informacion_documento_legajo?"N/D":informacion_role.rol_informacion_documento_legajo.tipo_trabajador.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Condicion de Trabajador: </b>
+                  </br>{{!informacion_role.rol_informacion_documento_legajo?"N/D":informacion_role.rol_informacion_documento_legajo.condicion_trabajador.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Categoria de Trabajador: </b>
+                  </br>{{!informacion_role.rol_informacion_documento_legajo?"N/D":informacion_role.rol_informacion_documento_legajo.categoria_trabajador.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Dependencia del Trabajador: </b>
+                  </br>{{!informacion_role.rol_informacion_documento_legajo?"N/D":informacion_role.rol_informacion_documento_legajo.dependencia.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Ubicacion del Trabajador: </b>
+                  </br>{{!informacion_role.rol_informacion_documento_legajo?"N/D":informacion_role.rol_informacion_documento_legajo.ubicacion.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Es Jefe: </b>
+                  </br>{{!informacion_role.rol_informacion_documento_legajo?"N/D":informacion_role.rol_informacion_documento_legajo.es_jefe}}
+                </p>
+              </center>
+            </div>
+          </div>
         </div>
         <div class="card-body">
           <div>
