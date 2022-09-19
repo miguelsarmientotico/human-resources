@@ -144,6 +144,8 @@ export default {
 
             this.accion = "Mostrar";
         }
+        console.log("usuario", this.usuario);
+
     },
     methods: {
         registrar() {
