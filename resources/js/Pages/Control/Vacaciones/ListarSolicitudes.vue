@@ -17,11 +17,21 @@
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
           class="float-right btn btn-success"
-          v-if="vacacione.dias_acumulados > 0 || vacacione.estado === 'Aceptado'"
+          v-if="vacacione.dias_acumulados > 0 || vacacione.estado !== 'Aceptado'"
           :href="route('control.vacaciones.crear_solicitud', vacacione.id)"
         >
           Nuevo
         </inertia-link>
+        <b-button
+          class="float-right btn btn-warning"
+          style="margin-right:20px"
+          title="Enviar a Revisión"
+          v-if="vacacione.estado === 'Observado'"
+          :disabled="vacacione.dias_acumulados > 0 || vacacione.num_sabados < 4 || vacacione.num_domingos < 4"
+          @click="actualizar()"
+        >
+          Enviar a Revisión
+        </b-button>
       </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
@@ -235,6 +245,9 @@ export default {
         return previas || [];
       });
     },
+    actualizar() {
+      this.$inertia.put(route("control.vacaciones.update", [this.vacacione.id]));
+    },
     // eliminar(item) {
     //   this.$bvModal
     //     .msgBoxConfirm("¿Esta seguro de querer desactivar este Grado?", {
@@ -271,7 +284,7 @@ export default {
     // },
     onFiltered(filteredItems) {
       // this.totalRows = filteredItems.length;
-      this.currentPage = 1;
+      // this.currentPage = 1;
     },
   },
 };

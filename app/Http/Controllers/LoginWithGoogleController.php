@@ -10,6 +10,7 @@ use App\Models\ModelRoles;
 use App\Models\AccesoGoogle;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ValidacioneController;
+use Illuminate\Support\Facades\Log;
 use App\Models\TempPersona;
 use Exception;
 
@@ -29,8 +30,9 @@ class LoginWithGoogleController extends Controller
             // $user = Socialite::driver('google')->user(); 
             $google_user = Socialite::driver('google')->stateless()->user();
             $finduser = User::where('email', $google_user->email)->first();
+
             //dd($finduser);
-            // \Log::info($finduser);
+            // Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
                 /*$qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
@@ -72,7 +74,6 @@ class LoginWithGoogleController extends Controller
                 // auth()->user()->info_validaciones = 12;
                 
                 Auth::login($finduser);
-                 \Log::info(Auth::login($finduser));
                 return redirect()->intended('admin/dashboard');
             }else{
                
