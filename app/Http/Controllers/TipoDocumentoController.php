@@ -6,16 +6,34 @@ use Illuminate\Http\Request;
 use App\Models\TipoDocumento;
 use App\Models\TempDocumentoIdentidad;
 use App\Models\TempPersona;
+use App\Models\DocumentoIdentidad;
 use App\Models\Persona;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
 class TipoDocumentoController extends Controller
 {
-  public function buscarDocuTipo()
+  public function buscarDocuTipo(Request $request)
   {
-      $tipo_docs = TipoDocumento::select('id as value', 'descripcion as text')->get();
+      $newData = $request->all();
+   
+      $form = json_decode($newData['documentoForm']);
+      // \Log::info("seleccion documento ".$form->tipo_documento_id);
+      // \Log::info("id  persona ".$form->persona_id);
 
+      // select tipo_documentos.id ,tipo_documentos.descripcion from documento_identidades 
+      // inner join tipo_documentos on  tipo_documentos.id = documento_identidades.tipo_documento_id
+      // where persona_id = 8159 and tipo_documentos.id !=1
+
+      $documento_seleccionado = DocumentoIdentidad::select('tipo_documentos.id as value')
+      ->join("tipo_documentos","tipo_documentos.id","documento_identidades.tipo_documento_id")
+      ->where("persona_id","=",$form->persona_id)
+      ->where("tipo_documentos.id","!=",$form->tipo_documento_id)
+      ->get();
+      \Log::info("documentos seleccionados ".$documento_seleccionado);
+
+      $tipo_docs = TipoDocumento::select('id as value', 'descripcion as text')
+      ->whereNotIn('id',$documento_seleccionado)->get();
       return $tipo_docs;
   }
   public function buscaGeneralDocuTipo(TipoDocumento $documento)

@@ -68,7 +68,7 @@
                     placeholder="Ingrese nombre"
                     autocomplete="off"
                     @keypress="isText($event)"
-                    :readonly="accion == 'Mostrar'"
+                    :readonly="accion == 'Mostrar' || this.status_encontrado == false"
                     :formatter="formatter"
                     required
                     trim
@@ -86,7 +86,7 @@
                     class="input"
                     v-model="legajoForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
-                    :readonly="accion == 'Mostrar'"
+                    :readonly="accion == 'Mostrar' || this.status_encontrado == false"
                     @keypress="isText($event)"
                     :formatter="formatter"
                     required
@@ -109,7 +109,7 @@
                     :formatter="formatter"
                     class="input"
                     placeholder="Ingrese apellido materno"
-                    :readonly="accion == 'Mostrar'"
+                    :readonly="accion == 'Mostrar' || this.status_encontrado == false"
                     @keypress="isText($event)"
                     autocomplete="off"
                     trim
@@ -130,9 +130,9 @@
                     style="border-radius:8px;"
                     label="text"
                     value="value"
-                    :reduce="(pais) => pais.value"
+                    :reduce="(cargo) => cargo.value"
                     placeholder="Búsqueda por nombre de país"
-                    :disabled="accion == 'Mostrar'"
+                    :disabled="accion == 'Mostrar' || this.status_encontrado == false"
                     trim
                   />
                 </b-form-group>
@@ -147,7 +147,7 @@
                 >
                     <b-form-radio
                       v-model="legajoForm.sexo"
-                      :disabled="accion == 'Mostrar'"
+                      :disabled="accion == 'Mostrar' || this.status_encontrado == false"
                       value="Masculino"
                       trim
                       style="color: #3b3342;"
@@ -157,7 +157,7 @@
                     </b-form-radio>
                     <b-form-radio
                       v-model="legajoForm.sexo"
-                      :disabled="accion == 'Mostrar'"
+                      :disabled="accion == 'Mostrar' || this.status_encontrado == false"
                       value="Femenino"
                       style="color: #3b3342;
                        font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
@@ -177,7 +177,7 @@
                     v-model="legajoForm.fecha_nacimiento"
                     type="date"
                     class="input"
-                    :disabled="accion == 'Mostrar'"
+                    :disabled="accion == 'Mostrar' || this.status_encontrado == false"
                     placeholder="Ingrese ó seleccione fecha de nacimiento"
                     autocomplete="off"
                     id="datepicker-dateformat2"
@@ -513,6 +513,7 @@ export default {
     // console.log("mi rol2" , this.rol);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
+      // this.accion = "Mostrar";
       this.flag_buscar_dni = true;
     } else {
       this.legajoForm = {
@@ -761,12 +762,15 @@ export default {
           //console.log("response: ");
           //console.log(response);
           if (response.data) {
+            console.log("response", response);            
             if (!response.data.success) {
-              this.status_encontrado = false;
+              this.$nextTick(() => {
+                this.status_encontrado = true;
+              });
             } else {
-              this.status_encontrado = true;
               // console.log("ENCONTRADO:", response.data);
               this.$nextTick(() => {
+                this.status_encontrado = false;
                 this.legajoForm.nombres = response.data.data.nombres;              
                 this.legajoForm.apellido_paterno = response.data.data.apellido_paterno;
                 this.legajoForm.apellido_materno = response.data.data.apellido_materno;
@@ -779,11 +783,10 @@ export default {
             /*console.log("getNameFromApisPeru");
             console.log("this.status_encontrado: ");
             console.log(this.status_encontrado);*/
-            
           }
         })
         .catch((error) => {
-          this.status_encontrado = false;
+          // this.status_encontrado = false;
           /*console.log(error);
           console.log("getNameFromApisPeru");
           console.log("this.status_encontrado: ");

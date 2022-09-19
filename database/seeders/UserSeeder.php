@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        User::create([
+       /* User::create([
             'name' => 'Jean Vargas',
             'email' => 'jvargasbe@unsa.edu.pe',
             'password' => '123',
@@ -58,11 +58,11 @@ class UserSeeder extends Seeder
             'google_id' => '114812855776111313122',
             'created_at' => now(),
             'updated_at' => now(),
-        ]);
+        ]);*/
 
         User::create([
-            'name' => 'Fernando Bejarano',
-            'email' => 'fbejarano@unsa.edu.pe',
+            'name' => 'Administrador de Sistema',
+            'email' => 'sisinscripcionadm@unsa.edu.pe',
             'password' => '1234',
             'google_id' => '102706962031638550009',
             'created_at' => now(),
@@ -84,7 +84,7 @@ class UserSeeder extends Seeder
         //     'updated_at' => now(),
         // ]);
 
-        $jean = User::find(1);
+       /* $jean = User::find(1);
         $jean->assignRole('Superadmin');
 
         $luis = User::find(2);
@@ -97,7 +97,7 @@ class UserSeeder extends Seeder
         $miguel->assignRole('Superadmin');
 
         $robert = User::find(5);
-        $robert->assignRole('Superadmin');
+        $robert->assignRole('Superadmin');*/
 
         $fernando = User::find(6);
         $fernando->assignRole('Superadmin');

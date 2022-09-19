@@ -99,10 +99,18 @@ class ReporteController extends Controller
         }
               
             $listnodefinidos=collect([]);
+            // \Log::info("Lista no definidas :".$listnodefinidos);
              $query3=$query2->shift(); 
-             $listnodefinidos->push($query3->pull('Femenino')+$query3->pull('0'));
+             
+            \Log::info("query2 :".$query2);
+            //  $listnodefinidos->push($query3->pull('Femenino')+$query3->pull('0'));
+             $listnodefinidos=collect([]);
+            // \Log::info("Lista no definidas".$listnodefinidos);
+            //  \log:Info
              $personas_edad_nodefinidos_dataset = $listnodefinidos;
              $personas_edad_masculino_dataset = $query2->pluck('0')->all();
+            //  dd($personas_edad_masculino_dataset);
+            //  \Log::info("masculinos :".$personas_edad_masculino_dataset);
              $personas_edad_femenino_dataset = $query2->pluck('Femenino')->all();
              $personas_edad_labels = $query2->pluck('1')->all();
 
@@ -116,7 +124,7 @@ class ReporteController extends Controller
             'personas_edad_masculino_dataset' => $personas_edad_masculino_dataset,
             'personas_edad_femenino_dataset' => $personas_edad_femenino_dataset,
             'personas_edad_labels' => $personas_edad_labels,
-            'personas_edad_nodefinidos_dataset' => $personas_edad_nodefinidos_dataset,
+           'personas_edad_nodefinidos_dataset' => $personas_edad_nodefinidos_dataset,
 
         ]);
     }

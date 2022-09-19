@@ -241,11 +241,17 @@
                     </div>
                   </div>
                 </div>
-                <div style="margin-top:0.15rem;">
-                    <span v-if="tamaño_maximo_archivo">
-                      <b style="color: red;">Este archivo supero el limite permitido</b>
-                    </span>
-                </div>
+                <!-- <div class="w-8 border-r px-1">
+                    <div v-if="tamaño_maximo_archivo == false">
+                      <b style="color: red;">El archivo supera el limite de tamaño permitido</b>
+                    </div>
+                </div> -->
+              </div>
+              <div v-if="this.es_pdf == false">
+                <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
+              </div>              
+              <div v-if="this.tamaño_maximo_archivo == false">
+                <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
               </div>
               <div v-if="accion != 'Mostrar'">
               <b-form-group
@@ -301,7 +307,8 @@ export default {
       titleDocumento:"",
       tipo_documentos_filtro: [],
       tipo_documentos: [],
-      tamaño_maximo_archivo:false,
+      tamaño_maximo_archivo:null,
+      es_pdf:null,
       flag_update_label_documento:false,
       flag_doc_llenos:false,
       tipo_documento_temp: [],
@@ -431,10 +438,13 @@ export default {
       if (!/^[0-9]+$/.test(event.key) || event.key === '.') return event.preventDefault();    
     },
     verNombreArchivo(event) {
-      this.tamaño_maximo_archivo = (event.target.files[0].size > 2000000)?true:false; 
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.files.status_doc =  true;
+      this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
+      this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
+      if(this.es_pdf && this.tamaño_maximo_archivo){
+        this.$forceUpdate();
+        this.files.file_doc = event.target.files[0];
+        this.files.status_doc =  true;
+      }
     },
     registrar(){
       const config = {
@@ -556,10 +566,20 @@ export default {
         this.files.file_doc = null;
     },
     async buscarDocuTipo() {
+
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+    let formData = new FormData();
+    const json = JSON.stringify(this.documentoForm);
+    formData.append("documentoForm", json);
     console.log("soy2",this.documentoForm.tipo_documento_id);
     if(this.rol != 5){
       await axios
-        .get(`api/docu_tipos/tipo-documentos`)
+        .post(`api/docu_tipos/tipo-documentos`,formData,config)
         .then(response => {
           this.tipo_documentos = response.data;
           // this.is_loading = true;
