@@ -13,9 +13,22 @@
         header="Información del Familiar"
         header-bg-variant="secondary"
         header-text-variant="white"
-    >
+    >   
+    <b-row>
+      <b-col cols="8">
         <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Datos Personales del {{ tipo }}</h5>
+      </b-col>
+      <b-col class="text-right" cols="3">
+        <h5 style="margin-top:0.2rem; font-size: 12px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+         variant="secondary">Es Cónyuge?:</h5>
+      </b-col >
+      <b-col class="text-right" cols="1">
+         <b-form-checkbox switch size="sm"
+          style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+          variant="secondary"></b-form-checkbox>
+      </b-col>
+    </b-row>
             <b-row v-if="this.flag_buscar_dni == true">
               <b-col>
                 <b-alert show variant="dark">
@@ -693,7 +706,8 @@ export default {
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
-    this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
+    // this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
+    this.tipo = this.tipo_familiar == 1 ? "Conviviente" : "Hijo/Hija";
     this.is_loading = true;
   },
   computed: {
