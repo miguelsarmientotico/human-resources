@@ -33,13 +33,12 @@ class LoginWithGoogleController extends Controller
             // \Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
-                $qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
+                /*$qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
                 if(!$qryTempPersona && $google_user->email!='sisinscripcionadm@unsa.edu.pe'){
                     $finduser2 = Persona::where('correo_institucional', $google_user->email)->first();
-
+                    
                     $automatizacion = new AutomatizacionController;
                     $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
-
                     $temporalController = new TemporalesController;
                     $temp_persona_id = $temporalController->CrearTempPersona($finduser2,$info_validaciones[0]->info_validacion_id);
                     $temporalController->CrearTempNumeros($finduser2,$info_validaciones[0]->info_validacion_id,$temp_persona_id);
@@ -49,7 +48,8 @@ class LoginWithGoogleController extends Controller
                     $temporalController->CreateTempEstudios($finduser2,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
                     $temporalController->CreateTempFamiliares($finduser2,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
                     $temporalController->CreateTempVacunaciones($finduser2,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
-                }
+                    
+                }*/
 
                 if(!$finduser->google_id){
                     $finduser->google_id = $google_user->id;
@@ -58,7 +58,7 @@ class LoginWithGoogleController extends Controller
                 // auth()->user()->info_validaciones = 12;
                 
                 Auth::login($finduser);
-                // \Log::info(auth()->user()->id);
+                 \Log::info(Auth::login($finduser));
                 return redirect()->intended('admin/dashboard');
             }else{
                

@@ -155,7 +155,7 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
   
 });
 
-Route::group(['middleware' => ['role:Trabajador']], function () {
+Route::group(['middleware' => ['role:Superadmin']], function () {
   Route::name('admin.')->prefix('admin')->group(function () {
     Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
   });
@@ -228,7 +228,7 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
   });
 });
 
-Route::group(['middleware' => ['role:Escalafon']], function () {
+Route::group(['middleware' => ['role:Superadmin']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
@@ -673,7 +673,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     });
   });
 });
-Route::group(['middleware' => ['role:Escalafon']], function () {
+Route::group(['middleware' => ['role:Superadmin']], function () {
   Route::name('control.')->prefix('control')->group(function () {
     //Mis Previas
     Route::get('/previa_vacaciones/iniciar', function () {

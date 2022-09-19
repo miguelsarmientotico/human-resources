@@ -116,7 +116,7 @@ class ReporteController extends Controller
             'personas_edad_masculino_dataset' => $personas_edad_masculino_dataset,
             'personas_edad_femenino_dataset' => $personas_edad_femenino_dataset,
             'personas_edad_labels' => $personas_edad_labels,
-            'personas_edad_nodefinidos_dataset' => $personas_edad_nodefinidos_dataset,
+           'personas_edad_nodefinidos_dataset' => $personas_edad_nodefinidos_dataset,
 
         ]);
     }
