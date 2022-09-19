@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\Archivo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class ArchivoController extends Controller
 {
@@ -49,36 +51,34 @@ class ArchivoController extends Controller
     return Inertia::render('Escalafon/Archivos/NuevoMostrar', compact('archivo'));
   }
 
-  public function store(Request $request)
+  public function store($request)
   {
-    $input = $request->validate([
-      'nombre' => 'required',
-      'mime' => 'required',
-      'path' => 'required',
-      'ext' => 'required',
-    ]);
+    $user_id = auth()->user()->id;
 
-    $archivo = new Archivo;
-    $archivo->nombre = $request->nombre;
-    $archivo->mime = $request->mime;
-    $archivo->path = $request->path;
-    $archivo->ext = $request->ext;
+    $archivo_save = new Archivo;
+    $archivo_save->nombre = $request->nombre;
+    $archivo_save->mime = $request->mime;
+    $archivo_save->path = $request->path;
+    $archivo_save->extension = $request->extension;
+    $archivo_save->estado = $request->estado;
+    $archivo_save->user_id = $user_id;
+    $archivo_save->uploaded_at = now();
 
-    if ($archivo->save()) {
+    if ($archivo_save->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
     $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
     $historial_t = array(
       "nombre_tabla" => "archivos",
       "statement" => "insert",
-      "element" => $archivo,
+      "element" => $archivo_save,
     );
     $historial_usuario->store(json_decode(json_encode($historial_t)));
 
-    return redirect()->route('escalafon.archivos.index')->with($result);
+    return $archivo_save;
+    //return redirect()->route('escalafon.archivos.index')->with($result);
   }
 
   public function update(Request $request, Archivo $archivo)
@@ -151,5 +151,56 @@ class ArchivoController extends Controller
     }        
 
     return redirect()->back()->with($result);
+  }
+
+  public function getNombreArchivo($documento_legajo, $descripcion, $num_doc)
+  {
+    return strtolower($this->eliminar_acentos($documento_legajo . '_' . $descripcion . '_' . $num_doc . '_' . now()->format('Y-M-D_H:m:s') . '.pdf'));
+  }
+  function eliminar_acentos($cadena)
+  {
+    //Reemplazamos la A y a
+    $cadena = str_replace(
+      array('Á', 'À', 'Â', 'Ä', 'á', 'à', 'ä', 'â', 'ª'),
+      array('A', 'A', 'A', 'A', 'a', 'a', 'a', 'a', 'a'),
+      $cadena
+    );
+
+    //Reemplazamos la E y e
+    $cadena = str_replace(
+      array('É', 'È', 'Ê', 'Ë', 'é', 'è', 'ë', 'ê'),
+      array('E', 'E', 'E', 'E', 'e', 'e', 'e', 'e'),
+      $cadena
+    );
+
+    //Reemplazamos la I y i
+    $cadena = str_replace(
+      array('Í', 'Ì', 'Ï', 'Î', 'í', 'ì', 'ï', 'î'),
+      array('I', 'I', 'I', 'I', 'i', 'i', 'i', 'i'),
+      $cadena
+    );
+
+    //Reemplazamos la O y o
+    $cadena = str_replace(
+      array('Ó', 'Ò', 'Ö', 'Ô', 'ó', 'ò', 'ö', 'ô'),
+      array('O', 'O', 'O', 'O', 'o', 'o', 'o', 'o'),
+      $cadena
+    );
+
+    //Reemplazamos la U y u
+    $cadena = str_replace(
+      array('Ú', 'Ù', 'Û', 'Ü', 'ú', 'ù', 'ü', 'û'),
+      array('U', 'U', 'U', 'U', 'u', 'u', 'u', 'u'),
+      $cadena
+    );
+
+    //Reemplazamos la N, n, C y c
+    $cadena = str_replace(
+      array('Ñ', 'ñ', 'Ç', 'ç'),
+      array('N', 'n', 'C', 'c'),
+      $cadena
+    );
+
+    return $cadena;
   }
 }

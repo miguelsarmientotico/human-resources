@@ -427,6 +427,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->get();
     $persona = Persona::select('*' )
       ->where('id',$rol_informacion_documento_legajo->persona_id)
+      ->with('documento_identidades.tipo_documento')
       ->first();
     $documento_identidad = DocumentoIdentidad::select('*' )
       ->where('persona_id',$persona->id)

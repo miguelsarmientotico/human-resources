@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class DeleteSexoEstadoCivilToTempPersonasTable extends Migration
+class RenameRolToDocumentoLegajosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,8 @@ class DeleteSexoEstadoCivilToTempPersonasTable extends Migration
      */
     public function up()
     {
-        Schema::table('temp_personas', function (Blueprint $table) {
-          $table->dropColumn('sexo');
-          $table->dropColumn('estado_civil');
+        Schema::table('documento_legajos', function (Blueprint $table) {
+            $table->renameColumn('rol_informacion_documento_legajo', 'rol_informacion_documento_legajo_id', '');
         });
     }
 
@@ -26,7 +25,7 @@ class DeleteSexoEstadoCivilToTempPersonasTable extends Migration
      */
     public function down()
     {
-        Schema::table('temp_personas', function (Blueprint $table) {
+        Schema::table('documento_legajos', function (Blueprint $table) {
             //
         });
     }
