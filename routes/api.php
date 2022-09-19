@@ -50,7 +50,7 @@ Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
 });
 
 Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
-    Route::get('/tipo-documentos', [TipoDocumentoController::class, 'buscarDocuTipo']);
+    Route::post('/tipo-documentos', [TipoDocumentoController::class, 'buscarDocuTipo']);
 });
 Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
     Route::post('/tipo-documentos_temp/{persona}', [TipoDocumentoController::class, 'buscarDocuTipoTemp']);
@@ -64,7 +64,7 @@ Route::name('vacu_tipos.')->prefix('vacu_tipos')->group(function () {
 });
 
 Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
-    Route::get('/tipo-idiomas', [IdiomaController::class, 'buscarIdioTipo']);
+    Route::post('/tipo-idiomas', [IdiomaController::class, 'buscarIdioTipo']);
 });
 
 Route::name('idio_tipos')->prefix('idio_tipos')->group(function () {
@@ -76,7 +76,10 @@ Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
 });
 
 Route::name('disc_tipos.')->prefix('disc_tipos')->group(function () {
-    Route::get('/tipo-discapacidades', [TipoDiscapacidadController::class, 'buscarDiscTipo']);
+    Route::post('/tipo-discapacidades', [TipoDiscapacidadController::class, 'buscarDiscTipo']);
+});
+Route::name('disc_tipos.')->prefix('disc_tipos')->group(function () {
+    Route::post('/temp_tipo-discapacidades', [TipoDiscapacidadController::class, 'buscarDiscTipoTemp']);
 });
 
 Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {

@@ -566,10 +566,20 @@ export default {
         this.files.file_doc = null;
     },
     async buscarDocuTipo() {
+
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+
+    let formData = new FormData();
+    const json = JSON.stringify(this.documentoForm);
+    formData.append("documentoForm", json);
     console.log("soy2",this.documentoForm.tipo_documento_id);
     if(this.rol != 5){
       await axios
-        .get(`api/docu_tipos/tipo-documentos`)
+        .post(`api/docu_tipos/tipo-documentos`,formData,config)
         .then(response => {
           this.tipo_documentos = response.data;
           // this.is_loading = true;

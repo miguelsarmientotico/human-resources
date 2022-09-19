@@ -130,7 +130,7 @@
                     style="border-radius:8px;"
                     label="text"
                     value="value"
-                    :reduce="(pais) => pais.value"
+                    :reduce="(cargo) => cargo.value"
                     placeholder="Búsqueda por nombre de país"
                     :disabled="accion == 'Mostrar' || this.status_encontrado == false"
                     trim

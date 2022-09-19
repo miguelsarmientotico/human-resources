@@ -34,7 +34,7 @@
         <b-col>
           <b-row class="text-center">
             <b-col>
-              <span class="p-2 text-white d-block bg-dark">Documentos de Identidad</span>
+              <span class="p-2 text-white d-block bg-primary">Datos de vacunacion</span>
             </b-col>
           </b-row>
           <div class="card-header" role="tablist">
@@ -193,7 +193,7 @@ export default {
       optionVacuna:[],
       // ejemplo para los selects
       optionNDosis: [
-        { value: "1  ", text: "Primera" },
+        { value: "1", text: "Primera" },
         { value: "2", text: "Segunda" },
         { value: "3", text: "Tercera" },
         { value: "4", text: "Cuarta" },

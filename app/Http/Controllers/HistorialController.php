@@ -69,6 +69,7 @@ class HistorialController extends Controller
   {
     $informacion_role = InformacionRol::find($request->informacion_rol_id);
     $tipo_periodo = TipoPeriodo::find($request->tipo_periodo_id);
+    dd($request->file);
 
     $input = $request->validate([
       'tipo_periodo_id' => 'required',
@@ -79,7 +80,6 @@ class HistorialController extends Controller
 
     try {
       DB::beginTransaction();
-      Log::info($request);
 
       $historial = new Historial;
       $historial->tipo_periodo_id = $request->tipo_periodo_id;
@@ -101,9 +101,7 @@ class HistorialController extends Controller
 
       if($historial->tipo_periodo->descripcion == 'LICENCIA'){
         $contrato = InformacionRol::find($request->informacion_rol_id)->rol_informacion_documento_legajo;
-        Log::info($contrato);
         $diferencia = $contrato->meses_trabajados - $request->dias_evento;
-        Log::info($diferencia);
         if($diferencia < 0){
           $vacaciones = Vacaciones::where('fecha_inicio', '>', $request->fecha_inicio)->latest()->first();
           if($vacaciones){
@@ -262,7 +260,13 @@ class HistorialController extends Controller
   public function historialinformacionrolcreate(InformacionRol $informacion_role)
   {
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    $informacion_role = InformacionRol::where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)->where('estado', true)->first();
+    $informacion_role = InformacionRol::
+      where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)
+      ->where('estado', true)
+      ->with('rol_informacion_documento_legajo')
+      ->first();
+    $informacion_role->rol_informacion_documento_legajo
+    ->load('persona', 'tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
     $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*')
       ->where('id', $informacion_role->rol_informacion_documento_legajo_id)
       ->first();
@@ -282,7 +286,10 @@ class HistorialController extends Controller
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
     $informacion_role = InformacionRol::select('*')
       ->where('id', $historiale->informacion_rol_id)
+      ->with('rol_informacion_documento_legajo')
       ->first();
+    $informacion_role->rol_informacion_documento_legajo
+    ->load('persona', 'tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
     $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*')
       ->where('id', $informacion_role->rol_informacion_documento_legajo_id)
       ->first();

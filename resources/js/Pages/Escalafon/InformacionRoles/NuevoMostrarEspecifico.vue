@@ -4,16 +4,17 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.grados.index')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.personales.index')">Lista de Legajos</inertia-link>
+            <inertia-link :href="route('escalafon.personales.index')">Lista de Personas</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            </li>
-          <li class="breadcrumb-item active">
+            <inertia-link :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)">
+              Puesto Laboral - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+            </inertia-link>
           </li>
-          <li class="breadcrumb-item active">Creando Historial</li>
+          <li class="breadcrumb-item active">Creando Informacion Rol</li>
         </ol>
       </div>
 
@@ -55,6 +56,58 @@
                 <p>
                   <b>Celular: </b>
                   </br>{{persona.celular}} 
+                </p>
+              </center>
+            </div>
+          </div>
+          <div class="mx-auto card w-100">
+            <div class="col picture mx-auto mb-2 w-100">
+              <center>
+                <p>
+                  <b>Codigo: </b>
+                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.codigo}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Estado: </b>
+                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.estado}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Tipo de Trabajador: </b>
+                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.tipo_trabajador.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Condicion de Trabajador: </b>
+                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.condicion_trabajador.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Categoria de Trabajador: </b>
+                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.categoria_trabajador.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Dependencia del Trabajador: </b>
+                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.dependencia.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Ubicacion del Trabajador: </b>
+                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.ubicacion.nombre}}
+                </p>
+              </center>
+              <center>
+                <p>
+                  <b>Es Jefe: </b>
+                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.es_jefe}}
                 </p>
               </center>
             </div>

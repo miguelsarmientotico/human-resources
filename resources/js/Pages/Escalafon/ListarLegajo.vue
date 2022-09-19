@@ -149,7 +149,7 @@
               class="btn btn-primary btn-sm"
               :href="route('escalafon.rolinformaciondocumentolegajopersona', row.item.id)"
             >
-              Roles
+              Puesto Laboral
             </inertia-link>
           </template>
           <template v-slot:row-details="row">

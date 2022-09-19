@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\TempPersona;
 use App\Models\TempInfoIdioma;
 use App\Models\Idioma;
+use App\Models\InfoIdioma;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,9 +14,29 @@ class IdiomaController extends Controller
 {
 
   
-  public function buscarIdioTipo()
+  public function buscarIdioTipo(Request $request)
   {
-      $tipo_idio = Idioma::select('id as value', 'descripcion as text')->get(); 
+      $newData = $request->all();
+    
+      $form = json_decode($newData['idiomaForm']);
+      \Log::info("seleccion idioma ".$form->idioma_id);
+      \Log::info("id  persona ".$form->persona_id);
+
+
+      // select idiomas.id ,idiomas.descripcion  from info_idiomas
+      // inner join idiomas on  idiomas.id = info_idiomas.idioma_id
+      // where persona_id=8159 
+      $idioma_seleccionado = InfoIdioma::select('idiomas.id  as value')
+      ->join("idiomas","idiomas.id","info_idiomas.idioma_id")
+      ->where("persona_id","=",$form->persona_id)
+      ->where("idiomas.id","!=",$form->idioma_id)
+      ->get();
+      // \Log::info("documentos seleccionados ".$documento_seleccionado);
+
+      // $tipo_docs = TipoDocumento::select('id as value', 'descripcion as text')
+      // ->whereNotIn('id',$documento_seleccionado)->get();
+      $tipo_idio = Idioma::select('id as value', 'descripcion as text')
+      ->whereNotIn('id',$idioma_seleccionado)->get();
       return $tipo_idio;
   }
   public function buscarGeneralIdioTipo(Idioma $idioma)
