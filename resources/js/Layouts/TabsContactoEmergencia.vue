@@ -37,9 +37,7 @@
               ></b-form-input>
           </b-form-group>
         </b-col>
-      </b-row>
-      <b-row>
-         <b-col>
+        <b-col>
               <b-form-group id="input-group-8" label="Apellido Paterno:" label-for="input-8"
               :state="validar_apellidoP"
               class="label"
@@ -58,6 +56,8 @@
                   ></b-form-input>
               </b-form-group>
         </b-col>
+      </b-row>
+      <b-row>
          <b-col>
             <b-form-group id="input-group-9" label="Apellido Materno:" label-for="input-9"
             :state="validar_apellidoM"
@@ -67,6 +67,23 @@
                 <b-form-input
                 id="input-9"
                 v-model="familiarForm.apellido_materno"
+                :formatter="formatter"
+                class="input"
+                placeholder="Ingrese apellido materno"
+                :readonly="accion == 'Mostrar'"
+                @keypress="isText($event)"
+                autocomplete="off"
+                trim
+                ></b-form-input>
+            </b-form-group>
+          </b-col>
+          <b-col>
+            <b-form-group id="input-group-9" label="Que relación tiene con el trabajador(a)?:" label-for="input-9"
+            class="label"
+            >
+                <b-form-input
+                id="input-9"
+                v-model="familiarForm.relacion_trabajador"
                 :formatter="formatter"
                 class="input"
                 placeholder="Ingrese apellido materno"
@@ -310,6 +327,7 @@ export default {
     return {
       accion: "",
       familiarForm: {
+        id:null,
         nombres: null,
         apellido_paterno: null,
         apellido_materno: null,
@@ -323,6 +341,7 @@ export default {
         estado_civil: "N/D",
         es_unsa: null,
         desclaracion_jurada:null,
+        relacion_trabajador:null,
       },
       form: {
         paisN: "PERU",
@@ -366,9 +385,11 @@ export default {
       this.accion = "Crear";
     } else {
       this.familiarForm = {
+        id: this.info_contacto[0].id,
         nombres: this.info_contacto[0].nombres,
         apellido_paterno: this.info_contacto[0].apellido_paterno,
         apellido_materno: this.info_contacto[0].apellido_materno,
+        relacion_trabajador: this.info_contacto[0].relacion_trabajador,
       };
       this.form_nacimiento = {
         ubigeo_id: this.info_contacto[0].ubigeo_id,

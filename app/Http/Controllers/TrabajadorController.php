@@ -171,6 +171,11 @@ class TrabajadorController extends Controller
         $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
         // dd($direccion_familiares->toArray());
         foreach( $direccion_familiares as $i => $df ) {
+            $info_numero_dni = TempDocumentoIdentidad::where('persona_id', $df->persona_id)->first();
+            if($info_numero_dni != null){
+                $info_familiares[$i]->numero_documento = $info_numero_dni->numero_documento;
+            }
+            
             $numero_familiares = TempInfoNumero::where('persona_id', $df->persona_id)->first();
 
             $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
@@ -1549,7 +1554,8 @@ class TrabajadorController extends Controller
             $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
-            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            // $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? null : $form->validado_sunedu;
             $registro_estudio->persona_id = $person->id;
             $registro_estudio->temp_persona_id = $temp_person->id;
             $registro_estudio->save();
@@ -1636,7 +1642,8 @@ class TrabajadorController extends Controller
             $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
-            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            // $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? null : $form->validado_sunedu;
             $registro_estudio->persona_id = $person->id;
             $registro_estudio->temp_persona_id = $temp_person->id;
             $registro_estudio->update();
@@ -1685,7 +1692,8 @@ class TrabajadorController extends Controller
             $familiar->sexo = $request->form_familiar["sexo"];
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
             $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
-            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->grupo_sanguineo = ($request->form_familiar["grupo_sanguineo"] == null) ? 'N/D' : $request->form_familiar["grupo_sanguineo"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
             $familiar->update();
             // dd($request->numeroForm);
@@ -1761,6 +1769,8 @@ class TrabajadorController extends Controller
             "form_nacimiento.referencia" => 'max:250',
             // "numeroForm" => "required",
         ]);
+
+        dd($request->toArray());
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
@@ -1787,7 +1797,8 @@ class TrabajadorController extends Controller
             $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
             $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
-            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->grupo_sanguineo = ($request->form_familiar["grupo_sanguineo"] == null) ? 'N/D' : $request->form_familiar["grupo_sanguineo"];
             $familiar->save();
             // dd($request->numeroForm);
             if($request->numeroForm["id"] == null){
@@ -1819,6 +1830,13 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->temp_persona_id = $temp_person->id; 
 
             $info_direccion_nacimiento->save();
+
+            $info_numero_dni = new TempDocumentoIdentidad;
+            $info_numero_dni->tipo_documento_id = 1;
+            $info_numero_dni->numero_documento = $request->form_familiar["number_dni"];
+            $info_numero_dni->persona_id = $familiar->id;
+            $info_numero_dni->save();
+            \Log::info("Familiar DocumentoIdentidad Creado".$info_numero_dni);
 
             $tipo_familiar = new TempInfoFamiliar;
             $tipo_familiar->info_validacion_id = $info_validacion->id;
@@ -1929,6 +1947,7 @@ class TrabajadorController extends Controller
             $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
             // $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
             // dd($tipo_familiar->toArray());
+            $tipo_familiar->relacion_trabajador = $request->form_familiar["relacion_trabajador"];
             $tipo_familiar->save();
             \Log::info("Relacion Contacto Creada".$tipo_familiar);
 
@@ -1954,6 +1973,7 @@ class TrabajadorController extends Controller
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
 
+        // dd($request->toArray());
 
         try {
             \DB::beginTransaction();
@@ -2000,9 +2020,9 @@ class TrabajadorController extends Controller
             $info_direccion_nacimiento->temp_persona_id = $temp_person->id;
             $info_direccion_nacimiento->update();
 
-            // $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
-            // $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
-            // $tipo_familiar->update();
+            $tipo_familiar = TempInfoFamiliar::where('familiar_persona_id', $familiar->id)->first();
+            $tipo_familiar->relacion_trabajador = $request->form_familiar["relacion_trabajador"];
+            $tipo_familiar->update();
 
             \DB::commit();
             $msg = "Contacto actualizado exitosamente!";

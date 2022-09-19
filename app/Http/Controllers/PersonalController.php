@@ -125,6 +125,11 @@ class PersonalController extends Controller
         $direccion_familiares = InfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
 
         foreach( $direccion_familiares as $i => $df ) {
+            $info_numero_dni = DocumentoIdentidad::where('persona_id', $df->persona_id)->first();
+            if($info_numero_dni != null){
+                $info_familiares[$i]->numero_documento = $info_numero_dni->numero_documento;
+            }
+
             $numero_familiares = InfoNumeros::where('persona_id', $df->persona_id)->first();
             // dd($direccion_familiares->toArray());
             $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
@@ -1125,7 +1130,9 @@ class PersonalController extends Controller
             $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
-            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            // $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? null : $form->validado_sunedu;
+
             $registro_estudio->persona_id = $form->persona_id;
             $registro_estudio->save();
 
@@ -1198,7 +1205,8 @@ class PersonalController extends Controller
             $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
-            $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            // $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? null : $form->validado_sunedu;
             $registro_estudio->persona_id = $form->persona_id;
             $registro_estudio->update();
 
@@ -1235,8 +1243,9 @@ class PersonalController extends Controller
             $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
+            // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->estado_civil = $request->form_familiar["estado_civil"];
-            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->grupo_sanguineo = ($request->form_familiar["grupo_sanguineo"] == null) ? 'N/D' : $request->form_familiar["grupo_sanguineo"];
             $familiar->save();
             \Log::info("Familiar Creado".$familiar);
             if($request->numeroForm["id"] == null){
@@ -1260,6 +1269,13 @@ class PersonalController extends Controller
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->save();
             \Log::info("Familiar Direccion Creado".$info_direccion_nacimiento);
+
+            $info_numero_dni = new DocumentoIdentidad;
+            $info_numero_dni->tipo_documento_id = 1;
+            $info_numero_dni->numero_documento = $request->form_familiar["number_dni"];
+            $info_numero_dni->persona_id = $familiar->id;
+            $info_numero_dni->save();
+            \Log::info("Familiar DocumentoIdentidad Creado".$info_numero_dni);
 
             $tipo_familiar = new Familia;
             $tipo_familiar->titular_persona_id = $request->form_nacimiento["persona_id"];
@@ -1452,8 +1468,10 @@ class PersonalController extends Controller
             $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
-            $familiar->estado_civil = $request->form_familiar["estado_civil"];
-            $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            // $familiar->estado_civil = $request->form_familiar["estado_civil"];
+            // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
+            $familiar->grupo_sanguineo = ($request->form_familiar["grupo_sanguineo"] == null) ? 'N/D' : $request->form_familiar["grupo_sanguineo"];
+
             $familiar->update();
 
             if($request->numeroForm["id"] != null){
