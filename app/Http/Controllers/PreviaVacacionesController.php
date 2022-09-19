@@ -288,7 +288,8 @@ class PreviaVacacionesController extends Controller
                 ->whereHas('vacaciones', function($query){
                     $query->whereIn('estado', ['Pendiente', 'Aceptado']);
                         // ->where('num_sabados', '>=', 4)
-                        // ->where('num_domingos', '>=', 4);
+                        // ->where('num_domingos', '>=', 4)
+                        // ->where('dias_acumulados', 0);
                 })
                 ->get();
 
@@ -304,6 +305,7 @@ class PreviaVacacionesController extends Controller
                     $query->whereIn('estado', ['Pendiente', 'Aceptado']);
                     // ->where('num_sabados', '>=', 4)
                     // ->where('num_domingos', '>=', 4);
+                    // ->where('dias_acumulados', 0);
                 })
                 ->get();
 

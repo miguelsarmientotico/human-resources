@@ -10,6 +10,7 @@ use App\Models\ModelRoles;
 use App\Models\AccesoGoogle;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ValidacioneController;
+use Illuminate\Support\Facades\Log;
 use App\Models\TempPersona;
 use Exception;
 
@@ -29,26 +30,28 @@ class LoginWithGoogleController extends Controller
             // $user = Socialite::driver('google')->user(); 
             $google_user = Socialite::driver('google')->stateless()->user();
             $finduser = User::where('email', $google_user->email)->first();
+
             //dd($finduser);
-            // \Log::info($finduser);
+            // Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
                 $qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
                 if(!$qryTempPersona && $google_user->email!='sisinscripcionadm@unsa.edu.pe'){
                     $finduser2 = Persona::where('correo_institucional', $google_user->email)->first();
 
-                    $automatizacion = new AutomatizacionController;
-                    $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+                    // $automatizacion = new AutomatizacionController;
+                    // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+                    // Log::info($finduser2);
 
-                    $temporalController = new TemporalesController;
-                    $temp_persona_id = $temporalController->CrearTempPersona($finduser2,$info_validaciones[0]->info_validacion_id);
-                    $temporalController->CrearTempNumeros($finduser2,$info_validaciones[0]->info_validacion_id,$temp_persona_id);
-                    $temporalController->CrearTempDocumentoIdentidad($finduser2,$info_validaciones[1]->info_validacion_id,$temp_persona_id);
-                    $temporalController->CrearTempUbicacion($finduser2,$info_validaciones[2]->info_validacion_id,$temp_persona_id);
-                    $temporalController->CreateTempDiscapacidadesIdiomas($finduser2,$info_validaciones[3]->info_validacion_id,$temp_persona_id);
-                    $temporalController->CreateTempEstudios($finduser2,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
-                    $temporalController->CreateTempFamiliares($finduser2,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
-                    $temporalController->CreateTempVacunaciones($finduser2,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
+                    // $temporalController = new TemporalesController;
+                    // $temp_persona_id = $temporalController->CrearTempPersona($finduser2,$info_validaciones[0]->info_validacion_id);
+                    // $temporalController->CrearTempNumeros($finduser2,$info_validaciones[0]->info_validacion_id,$temp_persona_id);
+                    // $temporalController->CrearTempDocumentoIdentidad($finduser2,$info_validaciones[1]->info_validacion_id,$temp_persona_id);
+                    // $temporalController->CrearTempUbicacion($finduser2,$info_validaciones[2]->info_validacion_id,$temp_persona_id);
+                    // $temporalController->CreateTempDiscapacidadesIdiomas($finduser2,$info_validaciones[3]->info_validacion_id,$temp_persona_id);
+                    // $temporalController->CreateTempEstudios($finduser2,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
+                    // $temporalController->CreateTempFamiliares($finduser2,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
+                    // $temporalController->CreateTempVacunaciones($finduser2,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
                 }
 
                 if(!$finduser->google_id){
@@ -56,9 +59,10 @@ class LoginWithGoogleController extends Controller
                     $finduser->save();
                 }
                 // auth()->user()->info_validaciones = 12;
+                Log::info(Auth::login($finduser));
                 
-                Auth::login($finduser);
                 // \Log::info(auth()->user()->id);
+                // Log::info($finduser);
                 return redirect()->intended('admin/dashboard');
             }else{
                
