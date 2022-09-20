@@ -4,13 +4,13 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.ubigeos.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.ubicaciones.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.ubigeos.index')">Lista de ubigeos</inertia-link>
+            <inertia-link :href="route('escalafon.ubicaciones.index')">Lista de ubicaciones</inertia-link>
           </li>
           <li class="breadcrumb-item active">
-            {{ accion }} ubigeo
+            {{ accion }} ubicación
           </li>
         </ol>
       </div>
