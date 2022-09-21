@@ -134,13 +134,9 @@ Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleC
 
 Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
-Route::name('admin.')->prefix('admin')->group(function () {
-  Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
-});
-
-Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
+Route::middleware(['auth:sanctum', 'verified'])->get('admin/dashboard', function () {
   return Inertia::render('Dashboard');
-})->name('dashboard');
+})->name('admin.dashboard');
 
 Route::name('admin.')->prefix('admin')->group(function () {
   Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
@@ -150,17 +146,10 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
   });
-
-  Route::name('admin.')->prefix('admin')->group(function () {
-    Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
-  });
   
 });
 
 Route::group(['middleware' => ['role:Superadmin']], function () {
-  Route::name('admin.')->prefix('admin')->group(function () {
-    Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
-  });
   
   Route::name('trabajador.')->prefix('trabajador')->group(function () {
     Route::get('/datos-personales', [TrabajadorController::class, 'show'])->name('datos-personales.index');
