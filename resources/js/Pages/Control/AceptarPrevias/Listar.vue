@@ -11,6 +11,57 @@
           </li>
         </ol>
       </div>
+      <div class="pr-1 mt-3 mr-3">
+        <b-row>
+          <b-col md="3" offset-md="4">
+            <b-form-group  
+              label="Fecha Inicio:"
+              label-for="input-1"
+              label-cols-sm="4"
+              label-align-sm="right"
+              label-size="sm">
+                <b-form-input
+                  id="input-1"
+                  v-model="fecha_inicio"
+                  placeholder="Fecha de Inicio"
+                  autocomplete="off"
+                  type="date"
+                  size="sm"
+                ></b-form-input>
+            </b-form-group>
+          </b-col>
+          <b-col md="3">
+            <b-form-group  
+              label="Fecha Fin:"
+              label-for="input-1"
+              label-cols-sm="4"
+              label-align-sm="right"
+              label-size="sm">
+                <b-form-input
+                  id="input-1"
+                  v-model="fecha_fin"
+                  placeholder="Fecha de Fin"
+                  autocomplete="off"
+                  type="date"
+                  size="sm"
+                ></b-form-input>
+            </b-form-group>
+          </b-col>
+          <b-col>
+            <b-button
+              class="float-right"
+              v-if="calendarOptions.events.length"
+              :disabled="!fecha_inicio || !fecha_fin"
+              variant="success"
+              title="excel"
+              size="sm"
+              @click="reporteExcel()"
+              >
+              Descargar Excel <b-icon icon="file-earmark-excel-fill"></b-icon>
+            </b-button>
+          </b-col>
+        </b-row>
+      </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
           {{ $page.props.successMessage }}</b-alert
@@ -151,6 +202,8 @@ export default {
       editorOption: {
         placeholder: 'Ingrese la observación de la previa'
       },
+      fecha_inicio: null,
+      fecha_fin: null,
     };
   },
   filters: {
@@ -230,6 +283,21 @@ export default {
     },
     onEditorReady(quill) {
       //console.log('editor ready!', quill)
+    },
+    reporteExcel(){
+      axios.get(route("control.aceptar_previas.exportar"),{params:{
+        'fecha_inicio': this.fecha_inicio,
+        'fecha_fin': this.fecha_fin
+      },
+      responseType: 'blob'})
+      .then((response) => {
+        const url = window.URL.createObjectURL(new Blob([response.data]));
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'reporte_vacaciones.xlsx');
+        document.body.appendChild(link);
+        link.click();
+    });
     },
   },
 };

@@ -21,6 +21,7 @@ class TempInfoFamiliar extends Model
         'tipo_familiar_id',
         '$temp_persona_id',
         'trabajador_unsa',
+        'relacion_trabajador',
     ];
 
     public function titular_persona(){

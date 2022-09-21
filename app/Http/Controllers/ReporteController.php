@@ -17,6 +17,7 @@ use App\Exports\IngresantesExport;
 use App\Exports\RegularizacionExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 
 class ReporteController extends Controller
 {
