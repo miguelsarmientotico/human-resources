@@ -50,16 +50,12 @@ class DocumentoLegajoController extends Controller
     return Inertia::render('Escalafon/DocumentoLegajos/NuevoMostrar', compact('documento_legajo'));
   }
 
-  public function store(Request $request)
+  public function store($request)
   {
-    $input = $request->validate([
-      'archivo_id' => 'required',
-      'tipo_documento_legajo_id' => 'required',
-    ]);
-
     $documento_legajo = new DocumentoLegajo;
     $documento_legajo->archivo_id = $request->archivo_id;
     $documento_legajo->tipo_documento_legajo_id = $request->tipo_documento_legajo_id;
+    $documento_legajo->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
     if ($documento_legajo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
@@ -74,6 +70,7 @@ class DocumentoLegajoController extends Controller
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
+    return $documento_legajo;
 
     /*
     $historial_usuario = new HistorialUsuarioController;
@@ -85,7 +82,7 @@ class DocumentoLegajoController extends Controller
     );
     $historial_usuario->store(json_decode(json_encode($historial_t)));
     */
-    return redirect()->route('admin.documento_legajos.index')->with($result);
+    //return redirect()->route('admin.documento_legajos.index')->with($result);
   }
 
   public function update(Request $request, DocumentoLegajo $documento_legajo)

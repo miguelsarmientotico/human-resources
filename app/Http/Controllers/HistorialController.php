@@ -13,6 +13,7 @@ use App\Models\TipoDocumentoLegajo;
 use App\Models\Persona;
 use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\InformacionRol;
+use App\Models\Archivo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -30,7 +31,13 @@ class HistorialController extends Controller
     ->where('estado', true)
     ->first();
     $query = Historial::where('informacion_rol_id', $informacion_role->id)
-      ->orderBy('id', 'ASC');
+      ->with('documento_legajo.archivo')
+      ->orderBy('id', 'ASC')
+      ->whereDate('fecha_inicio','<', $request->fecha_inicio)
+      //->where(Carbon::parse('fecha_inicio')->gte(Carbon::parse($request->fecha_fin)))
+      //->get()
+      //->append( 'day_count' )
+      ;
 
     $sortby = $request->sortby;
 
@@ -40,8 +47,7 @@ class HistorialController extends Controller
     } else {
       $query = $query->withTrashed();
     }
-
-    return $query->paginate($request->size);
+    return $query->paginate($request->size)->append('day_count');
   }
 
   public function show(Historial $historial)
@@ -69,7 +75,11 @@ class HistorialController extends Controller
   {
     $informacion_role = InformacionRol::find($request->informacion_rol_id);
     $tipo_periodo = TipoPeriodo::find($request->tipo_periodo_id);
-    dd($request->file);
+    $tipo_documento_legajo = TipoDocumentoLegajo::find($request->tipo_documento_legajo_id);
+
+    $informacion_role->load('rol_informacion_documento_legajo.persona');
+
+    $persona = $informacion_role->rol_informacion_documento_legajo->persona;
 
     $input = $request->validate([
       'tipo_periodo_id' => 'required',
@@ -80,7 +90,7 @@ class HistorialController extends Controller
 
     try {
       DB::beginTransaction();
-
+      Log::info($request);
       $historial = new Historial;
       $historial->tipo_periodo_id = $request->tipo_periodo_id;
       $historial->fecha_inicio = $request->fecha_inicio;
@@ -88,6 +98,36 @@ class HistorialController extends Controller
       $historial->informacion_rol_id = $request->informacion_rol_id;
       //$historial->documento_legajo_id = strval(2);
       //$historial->documento_legajo_id = strval($documento_legajo->id);
+      $archivo_controller = new ArchivoController;
+      $name = $archivo_controller->getNombreArchivo($tipo_documento_legajo->nombre, $tipo_periodo->descripcion, $persona->id);
+      $archivo_t = new Request();
+      $archivo_t = array(
+        "nombre" => $name,
+        "extension" => "pdf",
+        "mime" => "application/pdf",
+        "estado" => "f",
+        "path" => $persona->path.'/'.$name,
+      );
+      //$archivo_t = array(
+        //"nombre" => $name,
+        //"extension" => "pdf",
+        //"mime" => "application/pdf",
+        //"estado" => "f",
+        //"path" => $persona->path.'/'.$name,
+      //);
+      //$archivo = $archivo_controller->store(json_decode(json_encode($archivo_t)));
+      $archivo = $archivo_controller->store(json_decode(json_encode($archivo_t)));
+      $file = $request->file('file');
+      $file->move(\Storage::path($persona->path), $name);
+
+      $documento_legajo_controller = new DocumentoLegajoController;
+      $documento_legajo_t = array(
+        "archivo_id" => $archivo->id,
+        "tipo_documento_legajo_id" => $tipo_documento_legajo->id,
+        "rol_informacion_documento_legajo_id" => $informacion_role->rol_informacion_documento_legajo_id,
+      );
+      $documento_legajo = $documento_legajo_controller->store(json_decode(json_encode($documento_legajo_t)));
+      $historial->documento_legajo_id = $documento_legajo->id;
 
       if ($historial->save()) {
         $historial_usuario = new HistorialUsuarioController;
@@ -355,6 +395,9 @@ class HistorialController extends Controller
 
   public function getNombreArchivo($documento_legajo, $descripcion, $num_doc)
   {
+    dd($documento_legajo);
+    dd($descripcion);
+    dd($num_doc);
     return strtolower($this->eliminar_acentos($documento_legajo . '_' . $descripcion . '_' . $num_doc . '_' . now()->format('Y-M-D_H:m:s') . '.pdf'));
   }
 

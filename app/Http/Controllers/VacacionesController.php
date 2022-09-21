@@ -101,9 +101,20 @@ class VacacionesController extends Controller
      * @param  \App\Models\Vacacione  $vacacione
      * @return \Illuminate\Http\Response
      */
-    public function update(UpdateVacacioneRequest $request, Vacaciones $vacacione)
+    public function update(Request $request, Vacaciones $vacacione)
     {
-        //
+        try {
+            $vacacione->estado = "Pendiente";
+            $vacacione->update();
+
+            $result = ['successMessage' => 'Vacaciones enviadas a revisión con éxito'];
+        } catch (\Exception $e) {
+            $result = ['errorMessage' => 'No se pudo actualizar las Vacaciones'];
+            Log::error('VacacionesController@update, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());   
+        
+        }
+        return redirect()->route('control.vacaciones.show', $vacacione->id)->with($result);
+        // return redirect()->route('control.previa_vacaciones.iniciar')->with($result);
     }
 
     /**

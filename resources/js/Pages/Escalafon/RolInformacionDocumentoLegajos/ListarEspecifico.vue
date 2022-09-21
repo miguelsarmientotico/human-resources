@@ -51,8 +51,15 @@
                 <p>
                   <b>Celular: </b>
                   </br>{{persona.celular}} 
+                  </br>
                 </p>
               </center>
+                <inertia-link
+                  class="float-right btn btn-success mx-auto"
+                  :href="route('escalafon.rolinformaciondocumentolegajopersonacreate',persona)"
+                >
+                  Historial de Eventos
+                </inertia-link>
             </div>
           </div>
         </div>

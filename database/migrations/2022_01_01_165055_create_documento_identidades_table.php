@@ -18,8 +18,8 @@ class CreateDocumentoIdentidadesTable extends Migration
             $table->unsignedTinyInteger('tipo_documento_id')->comment("Identificador de tipo de documento");
             $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment("Identificador de documento legajo");
 
-            $table->string('numero_documento', 15)->comment("Numero del documento");
-            $table->boolean('servicio_militar')->default(false)->comment("Si realizo servicio militar");
+            $table->string('numero_documento', 15)->nullable()->comment("Numero del documento");
+            $table->boolean('servicio_militar')->nullable()->default(false)->comment("Si realizo servicio militar");
             $table->string('arma_militar', 50)->nullable()->comment("Arma militar que maneja");
             $table->string('clase_militar', 50)->nullable()->comment("Clase militar a la que pertenece");
             $table->string('grado_militar', 50)->nullable()->comment("Grado militar obtenido");

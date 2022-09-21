@@ -18,6 +18,6 @@ class PreviaVacaciones extends Model
 
     public function vacaciones()
     {        
-        return $this->belongsTo(Vacaciones::class, 'vacaciones_id')->withTrashed(); 
+        return $this->belongsTo(Vacaciones::class, 'vacaciones_id'); 
     }
 }

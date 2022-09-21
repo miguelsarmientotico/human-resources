@@ -1,7 +1,7 @@
 <?php
 
 namespace Database\Seeders;
-
+use App\Models\TipoTrabajador;
 use Illuminate\Database\Seeder;
 
 class TipoTrabajadoreSeeder extends Seeder
@@ -13,6 +13,17 @@ class TipoTrabajadoreSeeder extends Seeder
      */
     public function run()
     {
-        //
+        TipoTrabajador::create([
+            'nombre' => 'ADMINISTRATIVO',
+            'descripcion' => 'ADMINISTRATIVO',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        TipoTrabajador::create([
+            'nombre' => 'DOCENTE',
+            'descripcion' => 'DOCENTE',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 }
