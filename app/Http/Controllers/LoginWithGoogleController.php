@@ -35,26 +35,14 @@ class LoginWithGoogleController extends Controller
             // Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
-                /*$qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
-                if(!$qryTempPersona && $google_user->email!='sisinscripcionadm@unsa.edu.pe'){
+                $qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
+                if(!$qryTempPersona){
                     $finduser2 = Persona::where('correo_institucional', $google_user->email)->first();
-
-                    //$automatizacion = new AutomatizacionController;
-                    //$info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
-
-                    //$temporalController = new TemporalesController;
-                    //$temp_persona_id = $temporalController->CrearTempPersona($finduser2,$info_validaciones[0]->info_validacion_id);
-                    //$temporalController->CrearTempNumeros($finduser2,$info_validaciones[0]->info_validacion_id,$temp_persona_id);
-                    //$temporalController->CrearTempDocumentoIdentidad($finduser2,$info_validaciones[1]->info_validacion_id,$temp_persona_id);
-                    //$temporalController->CrearTempUbicacion($finduser2,$info_validaciones[2]->info_validacion_id,$temp_persona_id);
-                    //$temporalController->CreateTempDiscapacidadesIdiomas($finduser2,$info_validaciones[3]->info_validacion_id,$temp_persona_id);
-                    //$temporalController->CreateTempEstudios($finduser2,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
-                    //$temporalController->CreateTempFamiliares($finduser2,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
-                    //$temporalController->CreateTempVacunaciones($finduser2,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
-                }
-                    
+                    // \Log::info("persona".$finduser2);
+                    // \Log::info("entre".$finduser);
                     $automatizacion = new AutomatizacionController;
                     $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+                    \Log::info("info_validacion _parte1 ".$info_validaciones);
                     $temporalController = new TemporalesController;
                     $temp_persona_id = $temporalController->CrearTempPersona($finduser2,$info_validaciones[0]->info_validacion_id);
                     $temporalController->CrearTempNumeros($finduser2,$info_validaciones[0]->info_validacion_id,$temp_persona_id);
@@ -64,8 +52,7 @@ class LoginWithGoogleController extends Controller
                     $temporalController->CreateTempEstudios($finduser2,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
                     $temporalController->CreateTempFamiliares($finduser2,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
                     $temporalController->CreateTempVacunaciones($finduser2,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
-                    
-                }*/
+                }
 
                 if(!$finduser->google_id){
                     $finduser->google_id = $google_user->id;
@@ -81,7 +68,7 @@ class LoginWithGoogleController extends Controller
                     $finduser = Persona::where('correo_institucional', $google_user->email)->first();
                     if($finduser){
                         $list_roles=collect([]);
-                        $list_roles->push(5);
+                        $list_roles->push(2);
                         $usuario = new User();
                         $usuario->name = $google_user->name;
                         $usuario->password = "12345678";
@@ -112,7 +99,6 @@ class LoginWithGoogleController extends Controller
                             $temporalController->CreateTempEstudios($finduser,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
                             $temporalController->CreateTempFamiliares($finduser,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
                             $temporalController->CreateTempVacunaciones($finduser,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
-
                             $query2 =collect();
                             // \Log::info($info_validaciones);
                             Auth::login($finduser2);

@@ -37,6 +37,8 @@ use function Psy\debug;
 class TemporalesController extends Controller
 {
   public function CrearTempPersona(Persona $finduser,$info_validacion_id){
+    \Log::info("Usuario_Persona".$finduser);
+    \Log::info("Info_validacion_parte2".$info_validacion_id);
     if($finduser){
         $temp_personas =  new TempPersona();
         $temp_personas->info_validacion_id =  $info_validacion_id;
@@ -51,8 +53,10 @@ class TemporalesController extends Controller
         $temp_personas->correo_principal = $finduser->correo_principal;
         $temp_personas->grupo_sanguineo = trim($finduser->grupo_sanguineo);
         $temp_personas->path = $finduser->path;
-        $temp_personas->sexo = $finduser->sexo;
-        $temp_personas->estado_civil = $finduser->estado_civil;
+        // $temp_personas->sexo = $finduser->sexo;
+        $temp_personas->sexo = "Masculino";
+        // $temp_personas->estado_civil = $finduser->estado_civil;
+        $temp_personas->estado_civil = "Soltero";
         if($temp_personas->save())
           \Log::info("Persona Creada");
     }
