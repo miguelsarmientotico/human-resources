@@ -398,6 +398,14 @@ export default {
               show: this.$permissions.can([{ name: 'Revisar Vacaciones' }]),
               path: route("control.aceptar_previas.iniciar"),
             },
+            {
+               name: "Registro Papeletas de Salida",
+               path: route("control.papeletas.index"),
+            },
+            {
+              name: "Revisar Papeletas",
+              path: route("control.aceptar_papeletas.iniciar"),
+            },
           ],
           icon: "uil-user",
         },

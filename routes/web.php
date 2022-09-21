@@ -85,6 +85,7 @@ use App\Http\Controllers\BiometricoTempController;
 use App\Http\Controllers\TempInfoDireccioneController;
 use App\Http\Controllers\PreviaVacacionesController;
 use App\Http\Controllers\VacacionesController;
+use App\Http\Controllers\PapeletaController;
 
 /*
  * Tab de Validaciones Controllers
@@ -671,7 +672,14 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
       Route::get('/biometricos/manual', [BiometricoTempController::class, 'manual'])->name('biometricos.manual');
       Route::resource('biometricos', BiometricoTempController::class);
 
-      
+      //Papeletas de salida
+      Route::post('/papeletas/{papeleta}/restaurar', [PapeletaController::class, 'restore'])->name('papeletas.restore');
+      Route::resource('papeletas', PapeletaController::class);
+      //Aceptar Papeletas
+      Route::get('/aceptar_papeletas/iniciar', function () {
+        return Inertia::render('Control/AceptarPapeletas/Listar');
+      })->name('aceptar_papeletas.iniciar');
+
     });
   });
 });
