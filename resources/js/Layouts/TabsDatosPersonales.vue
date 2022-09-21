@@ -509,7 +509,6 @@ export default {
   },
   created() {
     this.loadPaises();
-    // console.log("info_numeros", this.info_numeros);
     // console.log("mi rol2" , this.rol);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
