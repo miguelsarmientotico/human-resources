@@ -492,14 +492,14 @@ export default {
           // { value: 'B', text: 'B' },
           // { value: 'AB', text: 'AB' },
           // { value: 'O', text: 'O' },
-          { value: 'O-', text: 'O-' },
-          { value: 'O+', text: 'O+' },
-          { value: 'A-', text: 'A-' },
-          { value: 'A+', text: 'A+' },
-          { value: 'B-', text: 'B-' },
-          { value: 'B+', text: 'B+' },
-          { value: 'AB-', text: 'AB-' },
-          { value: 'AB+', text: 'AB+' },
+          { value: 'O-', text: 'O-'},
+          { value: 'O+', text: 'O+'},
+          { value: 'A-', text: 'A-'},
+          { value: 'A+', text: 'A+'},
+          { value: 'B-', text: 'B-'},
+          { value: 'B+', text: 'B+'},
+          { value: 'AB-', text: 'AB-'},
+          { value: 'AB+', text: 'AB+'},
           { value: 'N/D', text: 'N/D'}
       ],
       state_registro: false,
@@ -509,7 +509,6 @@ export default {
   },
   created() {
     this.loadPaises();
-    // console.log("info_numeros", this.info_numeros);
     // console.log("mi rol2" , this.rol);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
