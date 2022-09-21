@@ -135,7 +135,7 @@ Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleC
 Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
 Route::name('admin.')->prefix('admin')->group(function () {
-  Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+  Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
 });
 
 Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {

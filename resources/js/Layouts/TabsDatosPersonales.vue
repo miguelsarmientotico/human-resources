@@ -516,6 +516,8 @@ export default {
       // this.accion = "Mostrar";
       this.flag_buscar_dni = true;
     } else {
+      console.log("este es this.personal");
+      console.log(this.personal.grupo_sanguineo);
       this.legajoForm = {
         nombres: this.personal.nombres,
         apellido_paterno: this.personal.apellido_paterno,
