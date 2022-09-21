@@ -38,6 +38,7 @@ use App\Models\ModelRoles;
 use App\Models\Validacione;
 use App\Models\TipoValidacion;
 use App\Models\User;
+use App\Models\Rol;
 use Inertia\Inertia;
 
 class TrabajadorController extends Controller 
@@ -70,13 +71,24 @@ class TrabajadorController extends Controller
 
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
         $finduser2 = user::where('email',auth()->user()->email)->first();
-        $user_rol= ModelRoles::where('model_id',$finduser2->id)->get();
+
+    //     select roles.name from model_has_roles
+    //     inner join roles on model_has_roles.role_id = roles.id
+    //      where model_id=1
+
+        $user_rol= ModelRoles::select("roles.name")
+        ->join('roles','model_has_roles.role_id','=','roles.id')
+        ->where('model_id',$finduser2->id)->get();
+        //  \Log::info( "mi rol" .$user_rol);
+
         // \Log::info( "mi rol" .$user_rol);
         foreach($user_rol as $ur){
-            if($ur->role_id === 2 || $ur->role_id === 5){
+              if($ur->name === "Superadmin" || $ur->name === "Trabajador"){
                 $rol = 5;
             }
+
         }
+       
         // $rol =$user_rol->role_id;
         $id_persona= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
         ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
