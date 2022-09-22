@@ -223,7 +223,11 @@ class PersonalController extends Controller
                         $registro_numero->numero = $data->numero;
                         $registro_numero->descripcion = $data->descripcion;
                         $registro_numero->estado = $data->estado;
-                        $registro_numero->save();
+                        if($registro_numero->save()){
+                            \Log::info("Actualizado");
+                        }else{
+                            \Log::info("No Actualizado");
+                        }
                     }
                 }
                 \DB::commit();
@@ -702,7 +706,6 @@ class PersonalController extends Controller
         ]);
         $newData = $request->all();
         $form = json_decode($newData['numeroForm']);
-
         try{
             \DB::beginTransaction();
             // dd($form);
