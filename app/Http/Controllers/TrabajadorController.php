@@ -214,7 +214,7 @@ class TrabajadorController extends Controller
         $info_contacto = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
             ->select('temp_info_familiares.*', 'p.*')
             ->where('temp_info_familiares.titular_persona_id', $finduser->id)
-            ->where('temp_info_familiares.tipo_familiar_id', '=', 9)
+            ->where('temp_info_familiares.tipo_familiar_id', '=', 4)
             ->orderBy('temp_info_familiares.id', 'ASC')
             ->get();
         
@@ -1931,6 +1931,7 @@ class TrabajadorController extends Controller
                 $registro_numero->numero = $request->numeroForm["numero"];
                 $registro_numero->descripcion = $request->numeroForm["descripcion"];
                 $registro_numero->estado_numero = $request->numeroForm["estado"];
+                $registro_numero->temp_persona_id = $temp_person->id;
                 $registro_numero->save();
                 \Log::info("Contacto Telefono Creado".$registro_numero);
             }

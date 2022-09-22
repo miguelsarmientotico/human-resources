@@ -86,7 +86,7 @@
                 v-model="familiarForm.relacion_trabajador"
                 :formatter="formatter"
                 class="input"
-                placeholder="Ingrese apellido materno"
+                placeholder="Ingrese relación con el trabajador"
                 :readonly="accion == 'Mostrar'"
                 @keypress="isText($event)"
                 autocomplete="off"
@@ -583,7 +583,7 @@ export default {
       let formulario = {
         form_nacimiento: this.form_nacimiento,
         form_familiar: this.familiarForm,
-        tipo_familiar: 9,
+        tipo_familiar: 4,
         numeroForm: this.numeroForm[0],
       };
       if(this.rol != 5){
@@ -620,7 +620,7 @@ export default {
       let formulario = {
         form_nacimiento: this.form_nacimiento,
         form_familiar: this.familiarForm,
-        tipo_familiar: 9,
+        tipo_familiar: 4,
         numeroForm: this.numeroForm[0],
       };
     if(this.rol != 5){
