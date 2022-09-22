@@ -36,8 +36,6 @@ class LoginWithGoogleController extends Controller
                 $qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
                 if(!$qryTempPersona){
                     $finduser2 = Persona::where('correo_institucional', $google_user->email)->first();
-                    // \Log::info("persona".$finduser2);
-                    // \Log::info("entre".$finduser);
                     $automatizacion = new AutomatizacionController;
                     $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
                     \Log::info("info_validacion _parte1 ".$info_validaciones);
@@ -51,15 +49,13 @@ class LoginWithGoogleController extends Controller
                     $temporalController->CreateTempFamiliares($finduser2,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
                     $temporalController->CreateTempVacunaciones($finduser2,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
                 }
+                
 
                 if(!$finduser->google_id){
                     $finduser->google_id = $google_user->id;
                     $finduser->save();
                 }
-                // auth()->user()->info_validaciones = 12;
-                
                 Auth::login($finduser);
-                // \Log::info(auth()->user()->id);
                 return redirect()->intended('admin/dashboard');
             }else{
                
@@ -72,8 +68,7 @@ class LoginWithGoogleController extends Controller
                         $usuario->name = $google_user->name;
                         $usuario->password = "12345678";
                         $usuario->email =$google_user->email;
-                       
-                        //$usuario->password = bcrypt($request->password);
+
                         $usuario->syncRoles($list_roles);
                         
                         if($usuario->save()){
@@ -100,6 +95,7 @@ class LoginWithGoogleController extends Controller
                             $temporalController->CreateTempVacunaciones($finduser,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
                             $query2 =collect();
                             // \Log::info($info_validaciones);
+
                             Auth::login($finduser2);
                             // auth()->user()->info_validaciones = $info_validaciones;
                             // \Log::info(auth()->user()->info_validaciones);
@@ -109,7 +105,7 @@ class LoginWithGoogleController extends Controller
                         \Session::flash('errorLoginMessage', "Lo sentimos, esta aplicación es solo para personal registrado en el Sistema de Recursos Humanos");
                         return redirect()->to('acceso-admin');
                     }
-                  
+                   
                
                     
                 } catch (\Exception $e) {
