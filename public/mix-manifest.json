@@ -1,12 +1,12 @@
 {
-    "/js/app.js": "/js/app.js",
-    "/assets/css/app-dark.css": "/assets/css/app-dark.css",
-    "/assets/css/app.css": "/assets/css/app.css",
-    "/assets/css/icons.css": "/assets/css/icons.css",
-    "/assets/css/bootstrap.css": "/assets/css/bootstrap.css",
-    "/css/app.css": "/css/app.css",
-    "/assets/css/bootstrap.min.css": "/assets/css/bootstrap.min.css",
-    "/assets/css/icons.min.css": "/assets/css/icons.min.css",
-    "/assets/css/app.min.css": "/assets/css/app.min.css",
-    "/assets/css/app-dark.min.css": "/assets/css/app-dark.min.css"
+    "/js/app.js": "/js/app.js?id=f932d17a5b65744f9448",
+    "/assets/css/app-dark.css": "/assets/css/app-dark.css?id=01bf39531a1c17772dde",
+    "/assets/css/app.css": "/assets/css/app.css?id=18343bb17e2c71ef788b",
+    "/assets/css/icons.css": "/assets/css/icons.css?id=c0d8325efbf2b3ac590e",
+    "/assets/css/bootstrap.css": "/assets/css/bootstrap.css?id=1fc05ad848afb1e345e4",
+    "/css/app.css": "/css/app.css?id=58958efccf9859d76c12",
+    "/assets/css/bootstrap.min.css": "/assets/css/bootstrap.min.css?id=1fc05ad848afb1e345e4",
+    "/assets/css/icons.min.css": "/assets/css/icons.min.css?id=c0d8325efbf2b3ac590e",
+    "/assets/css/app.min.css": "/assets/css/app.min.css?id=18343bb17e2c71ef788b",
+    "/assets/css/app-dark.min.css": "/assets/css/app-dark.min.css?id=01bf39531a1c17772dde"
 }

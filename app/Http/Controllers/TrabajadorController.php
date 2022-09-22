@@ -2064,7 +2064,7 @@ class TrabajadorController extends Controller
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
                 
-                $tipo_documento_legajo = TipoDocumentoLegajo::find(8);;
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(7);;
                 $file = $request->file('documento');
                 $persona = Persona::find($person->id);
                 // dd($form->toArray());
@@ -2113,7 +2113,7 @@ class TrabajadorController extends Controller
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
-                $tipo_documento_legajo = TipoDocumentoLegajo::find(8);;
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(7);;
                 $file = $request->file('documento');
                 $persona = Persona::find($person->id);
                 // dd($form);
@@ -2172,10 +2172,10 @@ class TrabajadorController extends Controller
             $documento_legajo = null;
             if($request->hasfile('documento')){
                 $this->validate($request, [
-                    'documento' => 'file|mimes:jpg|max:2048',
+                    'documento' => 'file|mimes:pdf|max:2048',
                 ]);
                 
-                $tipo_documento_legajo = TipoDocumentoLegajo::find(9);;
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(8);;
                 $file = $request->file('documento');
                 $persona = Persona::find($person->id);
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $form);
@@ -2220,9 +2220,12 @@ class TrabajadorController extends Controller
             $documento_legajo = null;
             if($request->hasfile('documento')){
                 $this->validate($request, [
-                    'documento' => 'file|mimes:jpg|max:2048',
+                    'documento' => 'file|mimes:pdf|max:2048',
                 ]);
-                $tipo_documento_legajo = TipoDocumentoLegajo::find(9);;
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(8);;
+
+                \Log::info("tipo_documento_legajo".$tipo_documento_legajo);
+
                 $file = $request->file('documento');
                 $persona = Persona::find($person->id);
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $form);
@@ -2283,7 +2286,7 @@ class TrabajadorController extends Controller
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
                 
-                $tipo_documento_legajo = TipoDocumentoLegajo::find(10);;
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(9);;
                 $file = $request->file('documento');
                 $persona = Persona::find($person->id);
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $form);
@@ -2331,7 +2334,7 @@ class TrabajadorController extends Controller
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
-                $tipo_documento_legajo = TipoDocumentoLegajo::find(10);;
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(9);;
                 $file = $request->file('documento');
                 $persona = Persona::find($person->id);
                 // dd($form);

@@ -1277,6 +1277,7 @@ class PersonalController extends Controller
             $info_numero_dni->tipo_documento_id = 1;
             $info_numero_dni->numero_documento = $request->form_familiar["number_dni"];
             $info_numero_dni->persona_id = $familiar->id;
+            $info_numero_dni->es_principal = false;
             $info_numero_dni->save();
             \Log::info("Familiar DocumentoIdentidad Creado".$info_numero_dni);
 
