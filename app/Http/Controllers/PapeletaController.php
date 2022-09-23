@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\Papeleta;
+use App\Models\RolInformacionDocumentoLegajo;
+use App\Models\DocumentoIdentidad;
+use App\Models\InformacionRol;
 
 class PapeletaController extends Controller
 {
@@ -56,14 +59,29 @@ class PapeletaController extends Controller
             'informacion_rol_id' => 'required',
         ]); */
         $papeleta = new Papeleta;
-        $papeleta->fecha_hora = $request->fecha . ' ' . $request->hora;
-        $papeleta->estado = $request->estado;
+        $papeleta->tipo_papeleta_id = $request->tipo_papeleta_id;
+        $papeleta->fecha = $request->fecha;
+        $papeleta->hora_salida = $request->hora_salida;
+        $papeleta->hora_retorno_propuesto = $request->hora_retorno_propuesto;
+        $papeleta->estado = 'Pendiente';
         $papeleta->user_id = \Auth::id();
-        $papeleta->informacion_rol_id = $request->informacion_rol_id;
+        $papeleta->rol_informacion_documento_legajo_id = InformacionRol::find($request->informacion_rol_id)->rol_informacion_documento_legajo_id;
+
+        //$papeleta->dependencia_origen_id = $request->dependencia_origen_id;
+        if($request->tipo_papeleta_id == 2 || $request->tipo_papeleta_id == 3){
+            $papeleta->dependencia_destino_id = null;
+            $papeleta->destino = $request->destino;
+        }else{
+            $papeleta->dependencia_destino_id = $request->dependencia_destino_id;
+            $papeleta->destino = null;
+        }
+        $papeleta->asunto = $request->asunto;
+        //$papeleta->observaciones = $request->observaciones;
+        
         if ($papeleta->save()) {
-            $result = ['successMessage' => 'Verificación creado con éxito'];
+            $result = ['successMessage' => 'Papeleta de salida creado con éxito'];
         } else {
-        $result = ['errorMessage' => 'No se pudo registrar la verificación'];
+        $result = ['errorMessage' => 'No se pudo registrar la papeleta de salida'];
         }
         return redirect()->route('control.papeletas.index')->with($result);
         
@@ -77,7 +95,7 @@ class PapeletaController extends Controller
      */
     public function show($papeleta)
     {
-        $papeleta = Papeleta::with('informacion_rol:id,rol_informacion_documento_legajo_id')->where('id', $papeleta)->first();
+        $papeleta = Papeleta::where('id', $papeleta)->first();
         $numero_documento = null;
         $info_rol = array();
         if($papeleta->informacion_rol && $papeleta->informacion_rol->rol_informacion_documento_legajo_id){
@@ -91,6 +109,13 @@ class PapeletaController extends Controller
                 $info_rol[0]['text'] = $rol_informacion_documento_legajo->categoria_trabajador->nombre . " - " . 
                                                 $rol_informacion_documento_legajo->dependencia->nombre; 
             }
+        }
+        if($papeleta->rol_informacion_documento_legajo_id){
+            $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::with('persona')->where('id',$papeleta->rol_informacion_documento_legajo_id)->first();
+            $aux =  InformacionRol::where('rol_informacion_documento_legajo_id',$papeleta->rol_informacion_documento_legajo_id)->first();
+            $papeleta->rol_informacion_documento_legajo_id = $aux->id;
+            $info_rol = $aux;
+            $documento_identidad = DocumentoIdentidad::select('id', 'persona_id', 'numero_documento')->where('persona_id', $rol_informacion_documento_legajo->persona->id)->orderBy('tipo_documento_id')->first();
         }
         
         return Inertia::render('Control/Papeletas/NuevoMostrar', compact('papeleta', 'numero_documento', 'info_rol'));
@@ -115,10 +140,24 @@ class PapeletaController extends Controller
      */
     public function update(Request $request, Papeleta $papeleta)
     {
-        $papeleta->fecha_hora = $request->fecha . ' ' . $request->hora;
-        $papeleta->estado = $request->estado;
+        $papeleta->tipo_papeleta_id = $request->tipo_papeleta_id;
+        $papeleta->fecha = $request->fecha;
+        $papeleta->hora_salida = $request->hora_salida;
+        $papeleta->hora_retorno_propuesto = $request->hora_retorno_propuesto;
+        $papeleta->estado = 'Pendiente';
         $papeleta->user_id = \Auth::id();
-        $papeleta->informacion_rol_id = $request->informacion_rol_id;
+        $papeleta->rol_informacion_documento_legajo_id = InformacionRol::find($request->informacion_rol_id)->rol_informacion_documento_legajo_id;
+        //$papeleta->dependencia_origen_id = $request->dependencia_origen_id;
+        if($request->tipo_papeleta_id == 2 || $request->tipo_papeleta_id == 3){
+            $papeleta->dependencia_destino_id = null;
+            $papeleta->destino = $request->destino;
+        }else{
+            $papeleta->dependencia_destino_id = $request->dependencia_destino_id;
+            $papeleta->destino = null;
+        }
+        $papeleta->asunto = $request->asunto;
+        //$papeleta->observaciones = $request->observaciones;
+
         if ($papeleta->update()) {
         $result = ['successMessage' => 'Actualizado con éxito'];
         } else {

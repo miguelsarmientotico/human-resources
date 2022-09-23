@@ -86,6 +86,7 @@ use App\Http\Controllers\TempInfoDireccioneController;
 use App\Http\Controllers\PreviaVacacionesController;
 use App\Http\Controllers\VacacionesController;
 use App\Http\Controllers\PapeletaController;
+use App\Http\Controllers\TipoPapeletaController;
 
 /*
  * Tab de Validaciones Controllers
@@ -663,15 +664,15 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
       Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
       Route::resource('verificaciones', VerificacionController::class);
       //API
-      
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
+      Route::get('/get_dependencias', [DependenciaController::class, 'get_dependencias'])->name('get_dependencias');
+      Route::get('/get_tipos_papeleta', [TipoPapeletaController::class, 'get_tipos_papeleta'])->name('get_tipos_papeleta');
       //Biometrico Temp
       Route::post('/biometricos/procesar', [BiometricoTempController::class , 'procesar'])->name('biometricos.procesar');
       Route::post('/biometricos/upload', [BiometricoTempController::class , 'uploadBiometricoTemp'])->name('biometricos.upload');
       Route::post('/biometricos/{biometrico}/restaurar', [BiometricoTempController::class, 'restore'])->name('biometricos.restore');
       Route::get('/biometricos/manual', [BiometricoTempController::class, 'manual'])->name('biometricos.manual');
       Route::resource('biometricos', BiometricoTempController::class);
-
       //Papeletas de salida
       Route::post('/papeletas/{papeleta}/restaurar', [PapeletaController::class, 'restore'])->name('papeletas.restore');
       Route::resource('papeletas', PapeletaController::class);

@@ -7,24 +7,61 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.verificaciones.index')">Lista de verificaciones</inertia-link>
+            <inertia-link :href="route('control.papeletas.index')">Lista de papeletas</inertia-link>
           </li>
           <li class="breadcrumb-item active">
-            {{ accion }} verificación
+            {{ accion }} papeleta
           </li>
         </ol>
       </div>
-      <div class="pr-1 mt-3 mr-3">
-        <b-button
-          class="float-right btn btn-secondary"
-          @click="habilitar_scan"
-        >
-          Scanear <b-icon icon="upc-scan" aria-hidden="true"></b-icon>
-        </b-button>
-      </div>
       <div class="card-body">
-        <StreamBarcodeReader v-if="scan" @decode="onDecode"></StreamBarcodeReader>
         <b-form>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-2" label="Tipo de Papeleta:" label-for="input-2">
+                <b-form-select 
+                  id="input-9" 
+                  v-model="form.tipo_papeleta_id"
+                  :options="tipos_papeleta"
+                  :disabled="accion == 'Mostrar'"
+                >
+                </b-form-select>
+                <div v-if="$page.props.errors.tipo_papeleta_id" class="text-danger">
+                  {{ $page.props.errors.tipo_papeleta_id }}
+                </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-2" label="DNI:" label-for="input-2">
+                <b-form-input
+                  id="input-2"
+                  v-model="dni"
+                  placeholder="Número de DNI"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.dni" class="text-danger">
+                  {{ $page.props.errors.dni }}
+                </div>                               
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col>
+              <b-form-group id="input-group-2" label="Contrato actual:" label-for="input-2">
+                <b-form-select 
+                  id="input-9" 
+                  v-model="form.informacion_rol_id"
+                  :options="informacion_roles"
+                  :disabled="accion == 'Mostrar'"
+                >
+                </b-form-select>
+                <div v-if="$page.props.errors.informacion_rol_id" class="text-danger">
+                  {{ $page.props.errors.informacion_rol_id }}
+                </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
           <b-row>
             <b-col>
               <b-form-group id="input-group-1" label="Fecha de Registro:" label-for="input-1" label-align="left" style="margin: 0 auto; margin-bottom:1rem; text-align:left">
@@ -55,76 +92,155 @@
               </b-form-group>
             </b-col>
             <b-col>
-              <b-form-group id="input-group-1" label="Hora:" label-for="example-input" label-align="left" style="text-align:left">
+              <b-form-group id="input-group-1" label="Hora de Salida:" label-for="example-input" label-align="left" style="text-align:left">
                 <b-input-group class="mb-3">
                   <b-form-input
-                    id="hora-input"
-                    v-model="form.hora"
+                    id="hora_salida-input"
+                    v-model="form.hora_salida"
                     type="text"
                     placeholder="HH:mm:ss"
                     :disabled="accion == 'Mostrar'"
                   ></b-form-input>
                   <b-input-group-append>
                   <b-form-timepicker
-                    v-model="form.hora"
+                    v-model="form.hora_salida"
                     button-only
                     right
                     show-seconds
                     locale="en"
                     :disabled="accion == 'Mostrar'"
-                    aria-controls="hora-input"
+                    aria-controls="hora_salida-input"
                     ></b-form-timepicker>
                   </b-input-group-append>
                 </b-input-group>
-                <div v-if="$page.props.errors.hora" class="text-danger">
-                  {{ $page.props.errors.hora }}
+                <div v-if="$page.props.errors.hora_salida" class="text-danger">
+                  {{ $page.props.errors.hora_salida }}
+                </div>
+              </b-form-group>
+            </b-col>
+            <b-col>
+              <b-form-group id="input-group-1" label="Hora de Retorno:" label-for="example-input" label-align="left" style="text-align:left">
+                <b-input-group class="mb-3">
+                  <b-form-input
+                    id="hora_retorno_propuesto-input"
+                    v-model="form.hora_retorno_propuesto"
+                    type="text"
+                    placeholder="HH:mm:ss"
+                    :disabled="accion == 'Mostrar'"
+                  ></b-form-input>
+                  <b-input-group-append>
+                  <b-form-timepicker
+                    v-model="form.hora_retorno_propuesto"
+                    button-only
+                    right
+                    show-seconds
+                    locale="en"
+                    :disabled="accion == 'Mostrar'"
+                    aria-controls="hora_retorno_propuesto-input"
+                    ></b-form-timepicker>
+                  </b-input-group-append>
+                </b-input-group>
+                <div v-if="$page.props.errors.hora_retorno_propuesto" class="text-danger">
+                  {{ $page.props.errors.hora_retorno_propuesto }}
+                </div>
+              </b-form-group>
+            </b-col>
+          </b-row>
+          <b-row>
+           <!--  <b-col>
+              <b-form-group id="input-group-2" label="Dependencia Origen:" label-for="input-6">
+                <b-form-select 
+                  id="input-6"
+                  v-model="form.dependencia_origen_id"
+                  :options="dependencias"
+                  :disabled="accion == 'Mostrar'"
+                  required
+                >
+                </b-form-select>
+                <div v-if="$page.props.errors.dependencia_origen_id" class="text-danger">
+                  {{ $page.props.errors.dependencia_origen_id }}
+                </div>
+              </b-form-group>
+            </b-col> -->
+            <b-col v-if="form.tipo_papeleta_id == 2 || form.tipo_papeleta_id == 3 ">
+              <b-form-group id="input-group-2" label="Dependencia de Destino:" label-for="input-2">
+                <b-form-input
+                  id="input-2"
+                  v-model="form.destino"
+                  :min="5" :max="64"
+                  placeholder="Describa lugar de destino"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.destino" class="text-danger">
+                  {{ $page.props.errors.destino }}
+                </div>                               
+              </b-form-group>
+            </b-col>
+            <b-col v-else>
+              <b-form-group id="input-group-2" label="Lugar Destino:" label-for="input-6">
+                <v-select 
+                  id="input-6"
+                  v-model="form.dependencia_destino_id"
+                  :options="dependencias"
+                  :disabled="accion == 'Mostrar'"
+                  class="style-chooser"
+                  :reduce="dependencia => dependencia.value"  
+                  :get-option-label= "dependencia => dependencia.text" 
+                  placeholder="-- Seleccionar dependencia de destino --"
+                  required
+                >
+                  <template #search="{attributes, events}">
+                      <input
+                          class="vs__search"
+                          :required="!form.dependencia_destino_id"
+                          v-bind="attributes"
+                          v-on="events"
+                      />
+                  </template>
+                  <template slot="no-options">
+                      Opción no encontrada...
+                  </template>
+                </v-select>
+                <div v-if="$page.props.errors.dependencia_destino_id" class="text-danger">
+                  {{ $page.props.errors.dependencia_destino_id }}
                 </div>
               </b-form-group>
             </b-col>
           </b-row>
           <b-row>
             <b-col>
-              <b-form-group id="input-group-2" label="Estado:" label-for="input-2">
-                <b-form-select 
-                  id="input-9" 
-                  v-model="form.estado"
-                  :options="estados"
-                  :disabled="accion == 'Mostrar'"
-                  required
-                >
-                </b-form-select>
-                <div v-if="$page.props.errors.estado" class="text-danger">
-                  {{ $page.props.errors.estado }}
-                </div>
-              </b-form-group>
-            </b-col>
-            <b-col>
-              <b-form-group id="input-group-2" label="DNI:" label-for="input-2">
+              <b-form-group id="input-group-2" label="Asunto:" label-for="input-2">
                 <b-form-input
                   id="input-2"
-                  v-model="dni"
-                  placeholder="Número de DNI"
+                  v-model="form.asunto"
+                  :min="8" :max="9"
+                  placeholder="Describa el asunto"
                   autocomplete="off"
                   :readonly="accion == 'Mostrar'"
                 ></b-form-input>
-                <div v-if="$page.props.errors.dni" class="text-danger">
-                  {{ $page.props.errors.dni }}
+                <div v-if="$page.props.errors.asunto" class="text-danger">
+                  {{ $page.props.errors.asunto }}
                 </div>                               
               </b-form-group>
             </b-col>
+            <!-- <b-col>
+              <b-form-group id="input-group-2" label="Observaciones:" label-for="input-2">
+                <b-form-input
+                  id="input-2"
+                  v-model="form.observaciones"
+                  :min="8" :max="9"
+                  placeholder="Describa observaciones"
+                  autocomplete="off"
+                  :readonly="accion == 'Mostrar'"
+                ></b-form-input>
+                <div v-if="$page.props.errors.observaciones" class="text-danger">
+                  {{ $page.props.errors.observaciones }}
+                </div>                               
+              </b-form-group>
+            </b-col> -->
           </b-row>
-          <b-form-group id="input-group-2" label="Informacion Rol:" label-for="input-2">
-            <b-form-select 
-              id="input-9" 
-              v-model="form.informacion_rol_id"
-              :options="informacion_roles"
-              :disabled="accion == 'Mostrar'"
-            >
-            </b-form-select>
-            <div v-if="$page.props.errors.informacion_rol_id" class="text-danger">
-              {{ $page.props.errors.informacion_rol_id }}
-            </div>
-          </b-form-group>
+          
           <b-button
             v-if="accion == 'Crear'"
             @click="registrar"
@@ -153,15 +269,12 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
-import { StreamBarcodeReader } from "vue-barcode-reader";
-//const StreamBarcodeReader = require('vue-barcode-reader');
 import moment from 'moment';
 export default {
-  name: "verificaciones.mostrar",
-  props: ["verificacion", "numero_documento", "info_rol"],
+  name: "papeletas.mostrar",
+  props: ["papeleta", "numero_documento", "info_rol"],
   components: {
     AdminLayout,
-    StreamBarcodeReader
   },
   data() {
     return {
@@ -171,32 +284,42 @@ export default {
       },
       dni: null,
       informacion_roles: [],
+      dependencias: [],
       estados:  
         [
           { value: null, text: '-- Seleccione --', disabled: true },
           { value: 'Presente', text: 'Presente' },
           { value: 'Ausente', text: 'Ausente' },
         ],
+        tipos_papeleta:  
+        [],
       scan: false,
     };
   },
   created() {
-    this.isMobile();
-    if (!this.verificacion || !this.verificacion.id) {
+    this.getTiposPapeleta();
+    this.getDependencias();
+    if (!this.papeleta || !this.papeleta.id) {
       var date = new Date().toLocaleString("en-US", {timeZone: "America/Lima"});
       this.form.fecha = moment(date).format("YYYY-MM-DD");
-      this.form.hora = moment(date).format("HH:mm:ss");
+      //this.form.hora_salida = moment(date).format("HH:mm:ss");
+      //this.form.hora_retorno_propuesto = moment(date).format("HH:mm:ss");
       this.accion = "Crear";
     } else {
       this.dni = this.numero_documento;
-      this.informacion_roles = this.info_rol;
+      //this.informacion_roles = this.info_rol;
       this.form = {
-        id: this.verificacion.id,
-        fecha: this.verificacion.fecha_hora.substring(0,10),
-        hora: this.verificacion.fecha_hora.substring(11,19),
-        estado: this.verificacion.estado,
-        //user_id: this.verificacion.user_id,
-        informacion_rol_id: this.verificacion.informacion_rol_id,
+        id: this.papeleta.id,
+        tipo_papeleta_id: this.papeleta.tipo_papeleta_id,
+        informacion_rol_id: this.papeleta.rol_informacion_documento_legajo_id,
+        fecha: this.papeleta.fecha,
+        hora_salida: this.papeleta.hora_salida,
+        hora_retorno_propuesto: this.papeleta.hora_retorno_propuesto,
+        //dependencia_origen_id: this.papeleta.dependencia_origen_id,
+        dependencia_destino_id: this.papeleta.dependencia_destino_id,
+        destino: this.papeleta.destino,
+        asunto: this.papeleta.asunto,
+        observaciones: this.papeleta.observaciones
       };
       this.accion = "Mostrar";
     }
@@ -206,7 +329,9 @@ export default {
       if(value.toString().length > 7){
         axios.get(`/control/informacion_roles/${this.dni}`)
           .then((response) => {
-            this.informacion_roles = response.data;
+            if(response.data !=''){
+              this.informacion_roles = response.data;
+            }
             if(this.informacion_roles.length == 1) {
               this.form.informacion_rol_id = response.data[0].value;
             }
@@ -216,10 +341,10 @@ export default {
   },
   methods: {
     registrar() {
-      this.$inertia.post(route("control.verificaciones.store"), this.form);
+      this.$inertia.post(route("control.papeletas.store"), this.form);
     },
     actualizar() {
-      this.$inertia.put(route("control.verificaciones.update", [this.verificacion.id]), this.form);
+      this.$inertia.put(route("control.papeletas.update", [this.papeleta.id]), this.form);
     },
     onContext(ctx) {
       // The date formatted in the locale, or the `label-no-date-selected` string
@@ -227,35 +352,24 @@ export default {
       // The following will be an empty string until a valid date is entered
       this.selected = ctx.selectedYMD
     },
-    onDecode (result) {
-      this.dni = result;
-      this.form.estado = 'Presente';
-      this.scan = false;
+    getTiposPapeleta(){
+      axios.get(`/control/get_tipos_papeleta`)
+        .then((response) => {
+          if(response.data !=''){
+            this.tipos_papeleta = response.data;
+          }
+        });
     },
-    habilitar_scan(){
-      if(this.scan == true){
-        this.scan = false;
-      } else {
-        this.scan = true;
-      }
-    },
-    isMobile(){
-      let details = navigator.userAgent;
-  
-        /* Creating a regular expression 
-        containing some mobile devices keywords 
-        to search it in details string*/
-        let regexp = /android|iphone|kindle|ipad/i;
-  
-        /* Using test() method to search regexp in details
-        it returns boolean value*/
-        let isMobileDevice = regexp.test(details);
-  
-        if (isMobileDevice) {
-            this.scan = true;//document.write("You are using a Mobile Device");
-        } else {
-            this.scan = false;//document.write("You are using Desktop");
-        }
+    getDependencias(){
+      axios.get(`/control/get_dependencias`)
+        .then((response) => {
+          if(response.data !=''){
+            this.dependencias = response.data;
+          }
+          /* if(this.informacion_roles.length == 1) {
+            this.form.informacion_rol_id = response.data[0].value;
+          } */
+        });
     }
   }
 };
