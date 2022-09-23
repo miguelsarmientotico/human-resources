@@ -25,6 +25,7 @@
       </b-col >
       <b-col class="text-right" cols="1">
          <b-form-checkbox switch size="sm"
+          v-model="switch_conyuge"
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           variant="secondary"></b-form-checkbox>
       </b-col>
@@ -525,6 +526,64 @@
                 </b-col>
               </b-row>
             </div>
+            <div v-if="this.tipo_familiar == 1 && this.switch_conyuge == true">
+              <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
+              <b-col cols="12" class="text-center"  style=" background-color: #74788D;">
+                <div show variant="dark"><label for="duration" style="color: white;font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 0.5rem; !important"
+                  >Partida de Matrimonio</label></div>
+              </b-col>
+              <b-col cols="12">
+                <b-card-body class="text-center tw-justify-items-center mt-0 mb-0 ml3 mr3 pt-0 pb-0 pl3 pr3">
+                <div
+                    class="border border-secondary rounded text-secondary m-3 p-3"
+                    style="border-width: 3px !important"
+                  >
+                  <div v-if="has_file"
+                    class="m-0 text-light rounded container" style="text-align: center !important;">
+                    <b-button
+                      style="background-color:#311b92; width: 300px;"
+                      size="sm"
+                      @click="showDocument()"
+                      title="Ver documento"
+                    >
+                      <span style="font-size:14px;">Ver Documento</span>
+                      <i class="fa fa-eye" style="color:white !important;"></i>
+                    </b-button>
+                  </div>
+                    <div class="w-8 border-r px-1">
+                      <div class="container">
+                        <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
+                          Ningún archivo seleccionado
+                        </div>
+                        <div v-else class="m-2">
+                          <b>Archivo cargado:</b> {{ files.file_doc.name }}
+                        </div>
+                        <div
+                            class="text-center text-light rounded container"
+                            :style="accion == 'Crear' || accion == 'Editar' ? 
+                            'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'"
+                          >
+                            <label>
+                              <span
+                                v-if="files.status_doc == null || files.status_doc == false"
+                                >Click para subir archivo
+                              </span>
+                              <span v-else>Click para cambiar archivo</span>
+                              <input
+                                @change="verNombreArchivo($event)"
+                                type="file"
+                                class="sr-only"
+                                :disabled="accion == 'Mostrar'"
+                              />
+                            </label>
+                          </div>
+                      </div>
+                    </div>
+                  </div>  
+                  </b-card-body>
+              </b-col>
+            </b-row>
+            </div>
             <div v-if="accion != 'Mostrar'">
             <b-form-group
               :state="validar_declaracion_jurada"
@@ -573,6 +632,12 @@ export default {
   },
   data() {
     return {
+      has_file: true,
+      files: {
+        status_doc: null,
+        file_doc: null,
+      },
+      switch_conyuge: false,
       flag_buscar_dni: false,
       status_encontrado: false,
       num_dni:null,
@@ -710,6 +775,9 @@ export default {
     this.tipo = this.tipo_familiar == 1 ? "Conviviente" : "Hijo/Hija";
     this.is_loading = true;
   },
+  beforeUpdate() {
+    console.log("switch_conyuge:", this.switch_conyuge);
+  },
   computed: {
     validar_nombre() {
       if(this.state_registro)
@@ -827,6 +895,14 @@ export default {
     },
   },
   methods: {
+    verNombreArchivo(event) {
+      this.$forceUpdate();
+      this.files.file_doc = event.target.files[0];
+      this.files.status_doc =  true;
+    },
+    showDocument() {
+
+    },
     v_telefono(idx){
       if(this.state_registro)
         return (this.numeroForm[idx].numero == null) ? false : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
@@ -1005,9 +1081,27 @@ export default {
         tipo_familiar: this.tipo_familiar,
         numeroForm: this.numeroForm[0],
       };
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+
+      const json1 = JSON.stringify(this.form_nacimiento);
+      formData.append("form_nacimiento", json1);
+      const json2 = JSON.stringify(this.familiarForm);
+      formData.append("familiarForm", json2);
+      const json3 = JSON.stringify(this.tipo_familiar);
+      formData.append("tipo_familiar", json3);
+      const json4 = JSON.stringify(this.numeroForm[0]);
+      formData.append("numeroForm", json4);
+      
+
       if(this.rol != 5){
           axios
-          .post("escalafon/registrar-familiar", formulario)
+          .post("escalafon/registrar-familiar", formData, config)
           .then(response => {
             if(response.data.status){
               this.familia_id = response.data.familia_id;
