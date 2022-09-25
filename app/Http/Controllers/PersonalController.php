@@ -1272,8 +1272,8 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = new InfoDireccion;
             $info_direccion_nacimiento->ubigeo_id = $form_nacimiento->ubigeo_id;
-            $info_direccion_nacimiento->direccion = $form_nacimiento->direccion;
-            $info_direccion_nacimiento->referencia = $form_nacimiento->referencia;
+            // $info_direccion_nacimiento->direccion = ($form_nacimiento->direccion == null) ? 'N/D' : $form_nacimiento->direccion;
+            // $info_direccion_nacimiento->referencia = ($form_nacimiento->referencia == null) ? 'N/D' : $form_nacimiento->referencia;
             $info_direccion_nacimiento->tipo = $form_nacimiento->tipo;
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->save();
@@ -1540,8 +1540,10 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
             $info_direccion_nacimiento->ubigeo_id = $form_nacimiento->ubigeo_id;
-            $info_direccion_nacimiento->direccion = $form_nacimiento->direccion;
-            $info_direccion_nacimiento->referencia = $form_nacimiento->referencia;
+            // $info_direccion_nacimiento->direccion = $form_nacimiento->direccion;
+            // $info_direccion_nacimiento->referencia = $form_nacimiento->referencia;
+            // $info_direccion_nacimiento->direccion = ($form_nacimiento->direccion == null) ? 'N/D' : $form_nacimiento->direccion;
+            // $info_direccion_nacimiento->referencia = ($form_nacimiento->referencia == null) ? 'N/D' : $form_nacimiento->referencia;
             $info_direccion_nacimiento->tipo = $form_nacimiento->tipo;
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->update();

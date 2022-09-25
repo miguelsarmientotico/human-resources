@@ -384,6 +384,8 @@
                     </b-form-select>
                 </b-form-group>
               </b-col>
+            </b-row>
+            <b-row>
               <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-23" label="Provincia:" label-for="input-23"
                 :state="validar_provinciaN"
@@ -402,9 +404,7 @@
                     </b-form-select>
                 </b-form-group>
               </b-col>
-            </b-row>
-            <b-row>
-              <b-col v-if="form.paisN == 'PERU'"  cols="4">
+              <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-24" label="Distrito:" label-for="input-24"
                 :state="validar_distritoN"
                  class="label"
@@ -422,7 +422,7 @@
                     </b-form-select>
                 </b-form-group>
               </b-col>
-              <b-col>
+              <!-- <b-col>
                 <b-form-group id="input-group-25" label="Dirección:" label-for="input-25"
                 :state="validar_direccionN"
                 invalid-feedback="Indique dirección"
@@ -456,7 +456,7 @@
                     trim
                     ></b-form-input>
                 </b-form-group>
-              </b-col>
+              </b-col> -->
             </b-row>
 
             <!-- AQUI VA EL FORMULARIO DE LOS TELEFONOS -->
@@ -662,8 +662,8 @@ export default {
       },
       form_nacimiento: {
         ubigeo_id: null,
-        direccion: null,
-        referencia: null,
+        // direccion: null,
+        // referencia: null,
         tipo: 'N',
         persona_id: this.persona_id,
       },
@@ -739,8 +739,8 @@ export default {
       };
       this.form_nacimiento = {
         ubigeo_id: this.info_familiar.ubigeo_id,
-        direccion: this.info_familiar.direccion,
-        referencia: this.info_familiar.referencia,
+        // direccion: this.info_familiar.direccion,
+        // referencia: this.info_familiar.referencia,
         tipo: 'N',
         persona_id: this.persona_id,
       }
@@ -942,8 +942,8 @@ export default {
           return;
       }
 
-      if(this.validar_direccionN == false || this.validar_referenciaN == false)
-          return;
+      // if(this.validar_direccionN == false || this.validar_referenciaN == false)
+      //     return;
 
       if(this.accion == "Crear")
         this.registrar();
