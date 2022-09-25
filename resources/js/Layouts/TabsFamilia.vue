@@ -767,7 +767,8 @@ export default {
       this.form.departamentoN = this.info_familiar.departamento;
       this.form.provinciaN = this.info_familiar.provincia;
 
-
+      console.log("this.hasfile", this.has_file);
+      if(this.has_file == true) this.switch_conyuge = true;
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
@@ -901,7 +902,8 @@ export default {
       this.files.status_doc =  true;
     },
     showDocument() {
-
+      window.open(process.env.MIX_APP_URL + `api/pm/show/${this.persona_id}`,
+          "_blanck");
     },
     v_telefono(idx){
       if(this.state_registro)
@@ -1138,9 +1140,26 @@ export default {
         tipo_familiar: this.tipo_familiar,
         numeroForm: this.numeroForm[0],
       };
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let formData = new FormData();
+      formData.append("documento", this.files.file_doc);
+
+      const json1 = JSON.stringify(this.form_nacimiento);
+      formData.append("form_nacimiento", json1);
+      const json2 = JSON.stringify(this.familiarForm);
+      formData.append("familiarForm", json2);
+      const json3 = JSON.stringify(this.tipo_familiar);
+      formData.append("tipo_familiar", json3);
+      const json4 = JSON.stringify(this.numeroForm[0]);
+      formData.append("numeroForm", json4);
+
     if(this.rol != 5){
       axios
-        .post(route("escalafon.actualizar_familiar", id_familia), formulario)
+        .post(route("escalafon.actualizar_familiar", id_familia), formData)
         .then(response => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);

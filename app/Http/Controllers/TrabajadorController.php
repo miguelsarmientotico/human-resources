@@ -2065,7 +2065,7 @@ class TrabajadorController extends Controller
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
                 
-                $tipo_documento_legajo = TipoDocumentoLegajo::find(7);;
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(7);
                 $file = $request->file('documento');
                 $persona = Persona::find($person->id);
                 // dd($form->toArray());
