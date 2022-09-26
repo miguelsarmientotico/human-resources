@@ -9,4 +9,14 @@ class Papeleta extends Model
 {
     use HasFactory;
     protected $table = 'papeleta';
+    public $timestamps = true;
+
+    public function contrato()
+    {        
+        return $this->belongsTo(RolInformacionDocumentoLegajo::class, 'rol_informacion_documento_legajo_id')->withTrashed(); 
+    }
+
+    public function dependencia_destino(){
+        return $this->belongsTo(Dependencia::class, 'dependencia_destino_id', 'id');
+    }
 }
