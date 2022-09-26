@@ -3,7 +3,7 @@
     <b-card no-body>
       <b-tabs card lazy>
 
-        <b-tab title="Cónyuge">
+        <b-tab title="Conviviente">
           <tabs-familia
             :state="actualizarLabelTab"
             :info_familiar="info_conyugue_temp"

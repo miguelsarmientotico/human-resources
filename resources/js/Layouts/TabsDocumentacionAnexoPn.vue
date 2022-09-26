@@ -196,10 +196,12 @@ export default {
             if (this.files.file_doc != null) this.has_file = true;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
+            this.$forceUpdate();
           }
         })
         .catch((error) => {
           console.log("Error:" + error);
+          this.$forceUpdate();
         });
     },
     show_mensaje(mensaje, status) {
@@ -234,6 +236,7 @@ export default {
           if (this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.$forceUpdate();ks
         })
         .catch((error) => {
           this.$forceUpdate();

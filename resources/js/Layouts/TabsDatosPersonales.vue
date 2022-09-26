@@ -659,6 +659,7 @@ export default {
       this.numeroForm.push({
         id: null,
         numero: null,
+        persona_id: this.personal.id == null ? null : this.personal.id,
         descripcion: null,
         estado: null,
       });

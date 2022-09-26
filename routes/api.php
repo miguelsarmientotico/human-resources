@@ -146,3 +146,6 @@ Route::name('documentos_general.')->prefix('documentos_general')->group(function
 Route::name('pn.')->prefix('pn')->group(function () {
     Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Pn'])->name('show');
 });
+Route::name('pm.')->prefix('pm')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Pm'])->name('show');
+});
