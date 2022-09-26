@@ -23,8 +23,8 @@ class AutomatizacionController extends Controller
     $validacione = $this->CreateValidacion($finduser);
     $this->CreateUserValidacionAtencion($user, $validacione);
     $temporales =  array(
-      "datos_personales",
-      "documentos_identidad",
+      "datos_personales", 
+      "documentos_identidad", 
       "datos_ubicacion",
       "idiomas_discapacidades",
       "estudios_realizados",
