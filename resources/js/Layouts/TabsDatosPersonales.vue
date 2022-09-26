@@ -471,7 +471,6 @@ export default {
           id: null,
           numero: null,
           descripcion: null,
-          persona_id: this.personal.id == null ? null : this.personal.id,
           estado: null,
         },
       ],

@@ -118,7 +118,7 @@ class PersonalController extends Controller
         $info_familiares = Familia::join('personas as p', 'p.id', 'familiares.familiar_persona_id')
             ->select('familiares.*', 'p.*')
             ->where('familiares.titular_persona_id', $personal->id)
-            ->where('familiares.tipo_familiar_id', '!=', 9)
+            ->where('familiares.tipo_familiar_id', '!=', 4)
             ->orderBy('familiares.id', 'ASC')
             ->get();
 
@@ -1227,67 +1227,103 @@ class PersonalController extends Controller
     public function registrarFamiliar(Request $request){
 
         $this->validate($request, [
-            "form_nacimiento.ubigeo_id" => 'required',
-            "form_nacimiento.direccion" => 'required|max:250',
-            "form_nacimiento.referencia" => 'max:250',
-            // "numeroForm" => "required",
+            // "form_nacimiento.ubigeo_id" => 'required',
+            // "form_nacimiento.direccion" => 'required|max:250',
+            // "form_nacimiento.referencia" => 'max:250',
+            // // "numeroForm" => "required",
         ]);
+        $newData = $request->all();
+        $form_nacimiento = json_decode($newData['form_nacimiento']);
+        $familiarForm = json_decode($newData['familiarForm']);
+        // $tipo_familiar = json_decode($newData['tipo_familiar']);
+        $numeroForm = json_decode($newData['numeroForm']);
         try {
             \DB::beginTransaction();
             // dd($request->numeroForm[0]);
 
             $familiar = new Persona;
-            $familiar->nombres = $request->form_familiar["nombres"];
-            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
-            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
-            $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
-            $familiar->sexo = $request->form_familiar["sexo"];
-            $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
+            $familiar->nombres = $familiarForm->nombres;
+            $familiar->apellido_paterno = $familiarForm->apellido_paterno;
+            $familiar->apellido_materno = $familiarForm->apellido_materno;
+            $familiar->nacionalidad = $familiarForm->nacionalidad;
+            $familiar->sexo = $familiarForm->sexo;
+            $familiar->fecha_nacimiento = $familiarForm->fecha_nacimiento;
+            $familiar->correo_principal = ($familiarForm->correo_principal == null) ? 'N/D' : $familiarForm->correo_principal;
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
             // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
-            $familiar->estado_civil = $request->form_familiar["estado_civil"];
-            $familiar->grupo_sanguineo = ($request->form_familiar["grupo_sanguineo"] == null) ? 'N/D' : $request->form_familiar["grupo_sanguineo"];
+            $familiar->estado_civil = $familiarForm->estado_civil;
+            $familiar->grupo_sanguineo = ($familiarForm->grupo_sanguineo == null) ? 'N/D' : $familiarForm->grupo_sanguineo;
             $familiar->save();
             \Log::info("Familiar Creado".$familiar);
-            if($request->numeroForm["id"] == null){
+           
+            if($numeroForm->id == null){
                 $registro_numero = new InfoNumeros;
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = ($request->numeroForm["numero"] == null) ? 'N/D' : $request->numeroForm["numero"];
+                $registro_numero->numero = ($numeroForm->numero == null) ? 'N/D' : $numeroForm->numero;
                 // $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = ($request->numeroForm["descripcion"] == null) ? 'N/D' : $request->numeroForm["descripcion"];
+                $registro_numero->descripcion = ($numeroForm->descripcion == null) ? 'N/D' : $numeroForm->descripcion;
                 // $registro_numero->descripcion = $request->numeroForm["descripcion"];
                 // $registro_numero->estado = $request->numeroForm["estado"];
-                $registro_numero->estado = ($request->numeroForm["estado"] == null) ? null : $request->numeroForm["estado"];
+                $registro_numero->estado = ($numeroForm->estado == null) ? null : $numeroForm->estado;
                 $registro_numero->save();
                 \Log::info("Familiar Telefono Creado".$registro_numero);
             }
 
             $info_direccion_nacimiento = new InfoDireccion;
-            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->ubigeo_id = $form_nacimiento->ubigeo_id;
+            // $info_direccion_nacimiento->direccion = ($form_nacimiento->direccion == null) ? 'N/D' : $form_nacimiento->direccion;
+            // $info_direccion_nacimiento->referencia = ($form_nacimiento->referencia == null) ? 'N/D' : $form_nacimiento->referencia;
+            $info_direccion_nacimiento->tipo = $form_nacimiento->tipo;
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->save();
             \Log::info("Familiar Direccion Creado".$info_direccion_nacimiento);
 
             $info_numero_dni = new DocumentoIdentidad;
             $info_numero_dni->tipo_documento_id = 1;
-            $info_numero_dni->numero_documento = $request->form_familiar["number_dni"];
+            $info_numero_dni->numero_documento = $familiarForm->number_dni;
             $info_numero_dni->persona_id = $familiar->id;
+            $info_numero_dni->es_principal = false;
             $info_numero_dni->save();
             \Log::info("Familiar DocumentoIdentidad Creado".$info_numero_dni);
 
             $tipo_familiar = new Familia;
-            $tipo_familiar->titular_persona_id = $request->form_nacimiento["persona_id"];
+            $tipo_familiar->titular_persona_id = $form_nacimiento->persona_id;
             $tipo_familiar->familiar_persona_id = $familiar->id;
-            $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
-            $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
+            $tipo_familiar->tipo_familiar_id = $newData['tipo_familiar'];
+            $tipo_familiar->trabajador_unsa = $familiarForm->es_unsa;
             // dd($tipo_familiar->toArray());
             $tipo_familiar->save();
             \Log::info("Relacion Familiar Creada".$tipo_familiar);
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(10);
+                $file = $request->file('documento');
+                $persona = Persona::find($form_nacimiento->persona_id);
+                // dd($form->toArray());
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $persona->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+                \Log::info("PARTIDA MATRIMONIO GUARDADO EXITOSAMENTE");
+            }
 
             \DB::commit();
             $msg = "Familiar registrado exitosamente!";
@@ -1455,60 +1491,106 @@ class PersonalController extends Controller
     public function actualizarFamiliar(Request $request, Persona $familiar){
 
         $this->validate($request, [
-            "form_nacimiento.ubigeo_id" => 'required',
-            "form_nacimiento.direccion" => 'max:250',
-            "form_nacimiento.referencia" => 'max:250',
+            // "form_nacimiento.ubigeo_id" => 'required',
+            // "form_nacimiento.direccion" => 'max:250',
+            // "form_nacimiento.referencia" => 'max:250',
         ]);
+        $newData = $request->all();
+        $form_nacimiento = json_decode($newData['form_nacimiento']);
+        $familiarForm = json_decode($newData['familiarForm']);
+        $numeroForm = json_decode($newData['numeroForm']);
+
         try {
             \DB::beginTransaction();
 
-            $familiar->nombres = $request->form_familiar["nombres"];
-            $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
-            $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
-            $familiar->nacionalidad = $request->form_familiar["nacionalidad"];
-            $familiar->sexo = $request->form_familiar["sexo"];
-            $familiar->fecha_nacimiento = $request->form_familiar["fecha_nacimiento"];
-            $familiar->correo_principal = ($request->form_familiar["correo_principal"] == null) ? 'N/D' : $request->form_familiar["correo_principal"];
+            $familiar->nombres = $familiarForm->nombres;
+            $familiar->apellido_paterno = $familiarForm->apellido_paterno;
+            $familiar->apellido_materno = $familiarForm->apellido_materno;
+            $familiar->nacionalidad = $familiarForm->nacionalidad;
+            $familiar->sexo = $familiarForm->sexo;
+            $familiar->fecha_nacimiento = $familiarForm->fecha_nacimiento;
+            $familiar->correo_principal = ($familiarForm->correo_principal == null) ? 'N/D' : $familiarForm->correo_principal;
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
             // $familiar->estado_civil = $request->form_familiar["estado_civil"];
             // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
-            $familiar->grupo_sanguineo = ($request->form_familiar["grupo_sanguineo"] == null) ? 'N/D' : $request->form_familiar["grupo_sanguineo"];
+            $familiar->grupo_sanguineo = ($familiarForm->grupo_sanguineo == null) ? 'N/D' : $familiarForm->grupo_sanguineo;
 
             $familiar->update();
 
-            if($request->numeroForm["id"] != null){
-                $registro_numero = InfoNumeros::find($request->numeroForm["id"]); 
+            if($numeroForm->id != null){
+                $registro_numero = InfoNumeros::find($numeroForm->id); 
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = $request->numeroForm["descripcion"];
-                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->numero = $numeroForm->numero;
+                $registro_numero->descripcion = $numeroForm->descripcion;
+                $registro_numero->estado = $numeroForm->estado;
                 $registro_numero->update();
                 \Log::info("Familiar Telefono Actualizado".$registro_numero);
             }
 
-            if($request->numeroForm["id"] == null){
+            if($numeroForm->id == null){
                 $registro_numero = new InfoNumeros;
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = $request->numeroForm["descripcion"];
-                $registro_numero->estado = $request->numeroForm["estado"];
+                $registro_numero->numero = $numeroForm->numero;
+                $registro_numero->descripcion = $numeroForm->descripcion;
+                $registro_numero->estado = $numeroForm->estado;
                 $registro_numero->save();
                 \Log::info("Familiar Telefono Creado".$registro_numero);
             }
 
             $info_direccion_nacimiento = InfoDireccion::where('persona_id', $familiar->id)->first();
-            $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
-            $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
-            $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
+            $info_direccion_nacimiento->ubigeo_id = $form_nacimiento->ubigeo_id;
+            // $info_direccion_nacimiento->direccion = $form_nacimiento->direccion;
+            // $info_direccion_nacimiento->referencia = $form_nacimiento->referencia;
+            // $info_direccion_nacimiento->direccion = ($form_nacimiento->direccion == null) ? 'N/D' : $form_nacimiento->direccion;
+            // $info_direccion_nacimiento->referencia = ($form_nacimiento->referencia == null) ? 'N/D' : $form_nacimiento->referencia;
+            $info_direccion_nacimiento->tipo = $form_nacimiento->tipo;
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->update();
 
             $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
-            $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
+            $tipo_familiar->trabajador_unsa = $familiarForm->es_unsa;
             $tipo_familiar->update();
 
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(10);;
+                $file = $request->file('documento');
+                $persona = Persona::find($form_nacimiento->persona_id);
+                // dd($form);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $persona->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+                \Log::info("PARTIDA MATRIMONIO ACTUALIZADO EXITOSAMENTE");
+            };
             \DB::commit();
             $msg = "Familiar actualizado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
@@ -1816,6 +1898,25 @@ class PersonalController extends Controller
             ]);
         } catch (\Exception $e) {
             \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Pm($id)
+    {
+        try {
+            $info_pm = Archivo::where('path','ilike','%partida matrimonio_%'.'%_'.$id.'_%')
+            ->select('archivos.*')
+            ->orderBy('archivos.id', 'DESC')
+            ->first();
+            $path = \Storage::path($info_pm->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Pm, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "Ocurrió un error al descargar el documento";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }

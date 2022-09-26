@@ -221,11 +221,17 @@
                 </div>
               </div>
             </div>
-            <div style="margin-top:0.15rem;">
+            <!-- <div style="margin-top:0.15rem;">
                 <span v-if="tamaño_maximo_archivo">
                   <b style="color: red;">Este archivo supero el limite permitido</b>
                 </span>
-            </div>
+            </div> -->
+          </div>
+          <div v-if="this.es_pdf == false">
+            <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
+          </div>              
+          <div v-if="this.tamaño_maximo_archivo == false">
+            <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
           </div>
           <b-form-group
               :state="validar_declaracion_jurada"
@@ -322,7 +328,8 @@ export default {
       flag_fabricante_lote: null,
       flag_lugar_direccion: null,
       is_loading: false,
-      tamaño_maximo_archivo:false,
+      tamaño_maximo_archivo:null,
+      es_pdf:null,
     };
   },
   created() {
@@ -432,10 +439,13 @@ export default {
     },
 
     verNombreArchivo(event) {
-      this.tamaño_maximo_archivo = (event.target.files[0].size > 2000000)?true:false; 
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.files.status_doc = true;
+      this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
+      this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
+      if(this.es_pdf && this.tamaño_maximo_archivo){
+        this.$forceUpdate();
+        this.files.file_doc = event.target.files[0];
+        this.files.status_doc =  true;
+      }
     },
     limpiar() {},
     registrar() {
