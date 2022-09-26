@@ -241,12 +241,14 @@ class InformacionRolController extends Controller
       foreach ($informacion_roles as $indice => $info_rol) {
         $info_roles[$indice]['value'] = $info_rol->id;
         $info_roles[$indice]['text'] = $info_rol->rol_informacion_documento_legajo->categoria_trabajador->nombre . " - " . 
-                                        $info_rol->rol_informacion_documento_legajo->dependencia->nombre;            
+                                        $info_rol->rol_informacion_documento_legajo->dependencia->nombre;
+        //$info_roles[$indice]['dep'] = $info_rol->rol_informacion_documento_legajo->dependencia_id;
       }
       return $info_roles;
     }
     return null;
   }
+  
   public function activarInformacionRol(InformacionRol $informacion_role) {
     $informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)
       ->get();
