@@ -1,6 +1,5 @@
 <?php
 
-use App\Exports\VacacionesExport;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -104,7 +103,6 @@ use App\Http\Controllers\EmisoreController;
 use App\Http\Controllers\DocumentoEmisoreController;
 use App\Http\Controllers\TipoDocumentoEmisoreController;
 use App\Http\Controllers\UserEmisoreController;
-use Maatwebsite\Excel\Facades\Excel;
 
 /*
 |--------------------------------------------------------------------------
@@ -134,9 +132,13 @@ Route::get('/google/callback', [LoginWithGoogleController::class, 'handleGoogleC
 
 Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
-Route::middleware(['auth:sanctum', 'verified'])->get('admin/dashboard', function () {
+Route::name('admin.')->prefix('admin')->group(function () {
+  Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+});
+
+Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
   return Inertia::render('Dashboard');
-})->name('admin.dashboard');
+})->name('dashboard');
 
 Route::name('admin.')->prefix('admin')->group(function () {
   Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
@@ -146,10 +148,17 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
   });
+
+  Route::name('admin.')->prefix('admin')->group(function () {
+    Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
+  });
   
 });
 
-Route::group(['middleware' => ['role:Superadmin']], function () {
+Route::group(['middleware' => ['role:Trabajador']], function () {
+  Route::name('admin.')->prefix('admin')->group(function () {
+    Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
+  });
   
   Route::name('trabajador.')->prefix('trabajador')->group(function () {
     Route::get('/datos-personales', [TrabajadorController::class, 'show'])->name('datos-personales.index');
@@ -219,7 +228,7 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
   });
 });
 
-Route::group(['middleware' => ['role:Superadmin']], function () {
+Route::group(['middleware' => ['role:Escalafon']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
@@ -645,13 +654,11 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
       Route::post('/configuracion_control/actualizar', [ConfiguracionControlController::class, 'update'])->name('configuracion_control.update');
       //Asistencias
       Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('asistencias.restore');
-      Route::post('/actualizar-asistencia/{asistencia}', [AsistenciaController::class, 'update'])->name('actualizar_asistencia');
       Route::resource('asistencias', AsistenciaController::class);
       //Verificacion
       Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
       Route::resource('verificaciones', VerificacionController::class);
-      //API
-      
+      //
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
       //Biometrico Temp
       Route::post('/biometricos/procesar', [BiometricoTempController::class , 'procesar'])->name('biometricos.procesar');
@@ -664,7 +671,7 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
     });
   });
 });
-Route::group(['middleware' => ['role:Superadmin']], function () {
+Route::group(['middleware' => ['role:Escalafon']], function () {
   Route::name('control.')->prefix('control')->group(function () {
     //Mis Previas
     Route::get('/previa_vacaciones/iniciar', function () {
@@ -685,9 +692,6 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
     Route::get('/aceptar_previas/iniciar', function () {
       return Inertia::render('Control/AceptarPrevias/Listar');
     })->name('aceptar_previas.iniciar');
-    Route::get('/reportes/exportarExcel', function () {
-      return Excel::download(new VacacionesExport, 'vacaciones.xlsx');
-  })->name('aceptar_previas.exportar');
     Route::get('/aceptar_previas', [PreviaVacacionesController::class, 'listarPreviasDependencia'])->name('aceptar_previas.listar');
     // Route::get('/aceptar_previas/{previa}', [PreviaVacacionesController::class, 'mostrarPrevia'])->name('aceptar_previas.mostrar');    
     Route::post('/aceptar_previa/{previa}', [PreviaVacacionesController::class, 'aceptarPrevia'])->name('aceptar_previas.aceptar');
@@ -711,7 +715,3 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
     // Route::get('/contrato_actual', [VacacionesController::class, 'contratoActual'])->name('vacaciones.contrato_actual'); 
   });
 });
-
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
