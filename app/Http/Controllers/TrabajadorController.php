@@ -54,7 +54,7 @@ class TrabajadorController extends Controller
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',2)->first();
+        ->where('tipo_validacion_id',1)->first();
 
         // \Log::info($info_validacion);
         // \Log::info($info_validacion->id);
