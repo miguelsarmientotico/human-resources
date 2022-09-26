@@ -52,12 +52,14 @@ class PapeletaController extends Controller
     public function store(Request $request)
     {
         
-        /* $request->validate([
-            'hora_inicio' => 'required',
-            'hora_fin' => 'required',
+        $request->validate([
+            'tipo_papeleta_id' => 'required',
+            'rol_informacion_documento_legajo_id' => 'required',
             'fecha' => 'required',
-            'informacion_rol_id' => 'required',
-        ]); */
+            'hora_salida' => 'required|date_format:H:i:s',
+            'hora_retorno_propuesto' => 'required|date_format:H:i:s|after:hora_salida',
+            'asunto' => 'required'
+        ]);
         $papeleta = new Papeleta;
         $papeleta->tipo_papeleta_id = $request->tipo_papeleta_id;
         $papeleta->fecha = $request->fecha;
@@ -65,7 +67,7 @@ class PapeletaController extends Controller
         $papeleta->hora_retorno_propuesto = $request->hora_retorno_propuesto;
         $papeleta->estado = 'Pendiente';
         $papeleta->user_id = \Auth::id();
-        $papeleta->rol_informacion_documento_legajo_id = InformacionRol::find($request->informacion_rol_id)->rol_informacion_documento_legajo_id;
+        $papeleta->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
         //$papeleta->dependencia_origen_id = $request->dependencia_origen_id;
         if($request->tipo_papeleta_id == 2 || $request->tipo_papeleta_id == 3){
@@ -97,28 +99,16 @@ class PapeletaController extends Controller
     {
         $papeleta = Papeleta::where('id', $papeleta)->first();
         $numero_documento = null;
-        $info_rol = array();
-        if($papeleta->informacion_rol && $papeleta->informacion_rol->rol_informacion_documento_legajo_id){
-            $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::with('persona')->where('id', $papeleta->informacion_rol->rol_informacion_documento_legajo_id)->first();
-            if($rol_informacion_documento_legajo->persona && $rol_informacion_documento_legajo->persona->id){
-                $documento_identidad = DocumentoIdentidad::select('id', 'persona_id', 'numero_documento')->where('persona_id', $rol_informacion_documento_legajo->persona->id)->orderBy('tipo_documento_id')->first();
-                if($documento_identidad && $documento_identidad->numero_documento){
-                    $numero_documento = $documento_identidad->numero_documento;
-                }
-                $info_rol[0]['value'] = $papeleta->informacion_rol_id;
-                $info_rol[0]['text'] = $rol_informacion_documento_legajo->categoria_trabajador->nombre . " - " . 
-                                                $rol_informacion_documento_legajo->dependencia->nombre; 
-            }
-        }
+        $rol_info_doc_legajos = array();
         if($papeleta->rol_informacion_documento_legajo_id){
-            $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::with('persona')->where('id',$papeleta->rol_informacion_documento_legajo_id)->first();
-            $aux =  InformacionRol::where('rol_informacion_documento_legajo_id',$papeleta->rol_informacion_documento_legajo_id)->first();
-            $papeleta->rol_informacion_documento_legajo_id = $aux->id;
-            $info_rol = $aux;
-            $documento_identidad = DocumentoIdentidad::select('id', 'persona_id', 'numero_documento')->where('persona_id', $rol_informacion_documento_legajo->persona->id)->orderBy('tipo_documento_id')->first();
+            $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::with('persona','categoria_trabajador', 'dependencia')->where('id',$papeleta->rol_informacion_documento_legajo_id)->first();
+            $rol_info_doc_legajos[0]['value'] = $papeleta->rol_informacion_documento_legajo_id;
+            $rol_info_doc_legajos[0]['text'] = $rol_informacion_documento_legajo->categoria_trabajador->nombre . " - " . 
+                                                $rol_informacion_documento_legajo->dependencia->nombre; 
+            $numero_documento = DocumentoIdentidad::select('id', 'persona_id', 'numero_documento')->where('persona_id', $rol_informacion_documento_legajo->persona->id)->where('es_principal', true)->first()->numero_documento;
         }
         
-        return Inertia::render('Control/Papeletas/NuevoMostrar', compact('papeleta', 'numero_documento', 'info_rol'));
+        return Inertia::render('Control/Papeletas/NuevoMostrar', compact('papeleta', 'numero_documento', 'rol_info_doc_legajos'));
     }
 
     /**
@@ -140,13 +130,21 @@ class PapeletaController extends Controller
      */
     public function update(Request $request, Papeleta $papeleta)
     {
+        $request->validate([
+            'tipo_papeleta_id' => 'required',
+            'rol_informacion_documento_legajo_id' => 'required',
+            'fecha' => 'required',
+            'hora_salida' => 'required|date_format:H:i:s',
+            'hora_retorno_propuesto' => 'required|date_format:H:i:s|after:hora_salida',
+            'asunto' => 'required'
+        ]);
         $papeleta->tipo_papeleta_id = $request->tipo_papeleta_id;
         $papeleta->fecha = $request->fecha;
         $papeleta->hora_salida = $request->hora_salida;
         $papeleta->hora_retorno_propuesto = $request->hora_retorno_propuesto;
         $papeleta->estado = 'Pendiente';
         $papeleta->user_id = \Auth::id();
-        $papeleta->rol_informacion_documento_legajo_id = InformacionRol::find($request->informacion_rol_id)->rol_informacion_documento_legajo_id;
+        $papeleta->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
         //$papeleta->dependencia_origen_id = $request->dependencia_origen_id;
         if($request->tipo_papeleta_id == 2 || $request->tipo_papeleta_id == 3){
             $papeleta->dependencia_destino_id = null;

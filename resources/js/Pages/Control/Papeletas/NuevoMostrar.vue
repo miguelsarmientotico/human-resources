@@ -51,13 +51,13 @@
               <b-form-group id="input-group-2" label="Contrato actual:" label-for="input-2">
                 <b-form-select 
                   id="input-9" 
-                  v-model="form.informacion_rol_id"
-                  :options="informacion_roles"
+                  v-model="form.rol_informacion_documento_legajo_id"
+                  :options="rol_informacion_documento_legajos"
                   :disabled="accion == 'Mostrar'"
                 >
                 </b-form-select>
-                <div v-if="$page.props.errors.informacion_rol_id" class="text-danger">
-                  {{ $page.props.errors.informacion_rol_id }}
+                <div v-if="$page.props.errors.rol_informacion_documento_legajo_id" class="text-danger">
+                  {{ $page.props.errors.rol_informacion_documento_legajo_id }}
                 </div>
               </b-form-group>
             </b-col>
@@ -70,7 +70,7 @@
                     id="example-input"
                     v-model="form.fecha"
                     type="text"
-                    :disabled="accion == 'Mostrar'"
+                    :disabled="true"
                     placeholder="YYYY-MM-DD"
                     autocomplete="off"
                   ></b-form-input>
@@ -79,7 +79,7 @@
                       v-model="form.fecha"
                       button-only
                       right
-                      :disabled="accion == 'Mostrar'"
+                      :disabled="true"
                       locale="en-US"
                       aria-controls="example-input"
                       @context="onContext"
@@ -119,7 +119,7 @@
               </b-form-group>
             </b-col>
             <b-col>
-              <b-form-group id="input-group-1" label="Hora de Retorno:" label-for="example-input" label-align="left" style="text-align:left">
+              <b-form-group id="input-group-1" label="Hora de Retorno Propuesto:" label-for="example-input" label-align="left" style="text-align:left">
                 <b-input-group class="mb-3">
                   <b-form-input
                     id="hora_retorno_propuesto-input"
@@ -252,6 +252,7 @@
             v-else-if="accion == 'Mostrar'"
             @click="accion = 'Editar'"
             variant="warning"
+            :disabled="papeleta.estado == 'Aceptado'"
           >Editar</b-button
         >
           <b-button
@@ -272,7 +273,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 import moment from 'moment';
 export default {
   name: "papeletas.mostrar",
-  props: ["papeleta", "numero_documento", "info_rol"],
+  props: ["papeleta", "numero_documento", "rol_info_doc_legajos"],
   components: {
     AdminLayout,
   },
@@ -280,10 +281,10 @@ export default {
     return {
       accion: "",
       form: {
-        informacion_rol_id: null,
+        rol_informacion_documento_legajo_id: null,
       },
       dni: null,
-      informacion_roles: [],
+      rol_informacion_documento_legajos: [],
       dependencias: [],
       estados:  
         [
@@ -307,11 +308,11 @@ export default {
       this.accion = "Crear";
     } else {
       this.dni = this.numero_documento;
-      //this.informacion_roles = this.info_rol;
+      this.rol_informacion_documento_legajos = this.rol_info_doc_legajos;
       this.form = {
         id: this.papeleta.id,
         tipo_papeleta_id: this.papeleta.tipo_papeleta_id,
-        informacion_rol_id: this.papeleta.rol_informacion_documento_legajo_id,
+        rol_informacion_documento_legajo_id: this.papeleta.rol_informacion_documento_legajo_id,
         fecha: this.papeleta.fecha,
         hora_salida: this.papeleta.hora_salida,
         hora_retorno_propuesto: this.papeleta.hora_retorno_propuesto,
@@ -327,13 +328,13 @@ export default {
   watch: {
     dni: function(value) {
       if(value.toString().length > 7){
-        axios.get(`/control/informacion_roles/${this.dni}`)
+        axios.get(`/control/rol_informacion_documento_legajos/${this.dni}`)
           .then((response) => {
             if(response.data !=''){
-              this.informacion_roles = response.data;
+              this.rol_informacion_documento_legajos = response.data;
             }
-            if(this.informacion_roles.length == 1) {
-              this.form.informacion_rol_id = response.data[0].value;
+            if(response.data.length == 1) {
+              this.form.rol_informacion_documento_legajo_id = response.data[0].value;
             }
         });
       }
@@ -366,8 +367,8 @@ export default {
           if(response.data !=''){
             this.dependencias = response.data;
           }
-          /* if(this.informacion_roles.length == 1) {
-            this.form.informacion_rol_id = response.data[0].value;
+          /* if(this.rol_informacion_documento_legajos.length == 1) {
+            this.form.rol_informacion_documento_legajo_id = response.data[0].value;
           } */
         });
     }

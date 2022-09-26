@@ -665,6 +665,7 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
       Route::resource('verificaciones', VerificacionController::class);
       //API
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
+      Route::get('/rol_informacion_documento_legajos/{dni}', [RolInformacionDocumentoLegajoController::class, 'rol_informacion_documento_legajos'])->name('rol_informacion_documento_legajos');
       Route::get('/get_dependencias', [DependenciaController::class, 'get_dependencias'])->name('get_dependencias');
       Route::get('/get_tipos_papeleta', [TipoPapeletaController::class, 'get_tipos_papeleta'])->name('get_tipos_papeleta');
       //Biometrico Temp
