@@ -17,7 +17,7 @@ class CreateTempInfoDiscapacidadesTable extends Migration
       $table->tinyIncrements('id')->comment('Identificador Informacion de la Validacion');
       $table->unsignedTinyInteger('info_validacion_id')->comment('Identificador de la Info Validacion');
       $table->string('observaciones', 50)->comment("Nacionalidad de la persona");
-      $table->string('estado', 2)->comment("Nacionalidad de la persona");
+      $table->string('estado', 10)->comment("Nacionalidad de la persona");
       $table->unsignedTinyInteger('tipo_discapacidad_id')->comment('Identificador de tipo de discapacidad del personal');
       $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Identificador de discapacidades');
       $table->unsignedTinyInteger('persona_id')->comment('Identificador de persona');

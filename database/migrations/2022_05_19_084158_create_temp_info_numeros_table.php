@@ -17,7 +17,7 @@ class CreateTempInfoNumerosTable extends Migration
       $table->tinyIncrements('id')->comment('Identificador Temporal Informacion de la Numeros');
       $table->unsignedTinyInteger('info_validacion_id')->comment('Identificador de la Info Validacion');
       $table->string('observaciones', 50)->comment("Nacionalidad de la persona");
-      $table->string('estado', 2)->comment("Nacionalidad de la persona");
+      $table->string('estado', 10)->comment("Nacionalidad de la persona");
       $table->unsignedTinyInteger('persona_id')->comment('Identificador de la Persona');
       $table->char('numero', 15)->nullable()->comment("Numero de celular y/o telefono de la persona");
       $table->string('descripcion', 35)->nullable()->comment("Descripcion del celular y/o telefono de la persona");
