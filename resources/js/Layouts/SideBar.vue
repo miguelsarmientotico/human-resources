@@ -406,6 +406,10 @@ export default {
               name: "Revisar Papeletas",
               path: route("control.aceptar_papeletas.iniciar"),
             },
+            {
+              name: "Papeletas de Retorno",
+              path: route("control.papeletas_retorno.iniciar"),
+            },
           ],
           icon: "uil-user",
         },
