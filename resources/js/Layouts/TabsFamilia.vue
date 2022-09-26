@@ -19,11 +19,11 @@
         <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Datos Personales del {{ tipo }}</h5>
       </b-col>
-      <b-col class="text-right" cols="3">
+      <b-col class="text-right" cols="3" v-if="this.rol != 5">
         <h5 style="margin-top:0.2rem; font-size: 12px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Es Cónyuge?:</h5>
       </b-col >
-      <b-col class="text-right" cols="1">
+      <b-col class="text-right" cols="1" v-if="this.rol != 5">
          <b-form-checkbox switch size="sm"
           v-model="switch_conyuge"
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
@@ -768,7 +768,7 @@ export default {
       this.form.provinciaN = this.info_familiar.provincia;
 
       console.log("this.hasfile", this.has_file);
-      if(this.has_file == true) this.switch_conyuge = true;
+      if(this.has_file == true && this.rol != 5) this.switch_conyuge = true;
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
@@ -777,7 +777,7 @@ export default {
     this.is_loading = true;
   },
   beforeUpdate() {
-    console.log("switch_conyuge:", this.switch_conyuge);
+    // console.log("switch_conyuge:", this.switch_conyuge);
   },
   computed: {
     validar_nombre() {
@@ -1116,7 +1116,7 @@ export default {
           });            
       }else {
           axios
-          .post("trabajador/registrar-familiar", formulario)
+          .post("trabajador/registrar-familiar", formData)
           .then(response => {
             if(response.data.status){
               this.familia_id = response.data.familia_id;
@@ -1169,7 +1169,7 @@ export default {
         });
     }else{
       axios
-        .post(route("trabajador.actualizar_familiar", id_familia), formulario)
+        .post(route("trabajador.actualizar_familiar", id_familia), formData)
         .then(response => {
           this.accion = "Mostrar";
           this.flag_update_label_familiar = true;
