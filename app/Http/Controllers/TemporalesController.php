@@ -53,8 +53,8 @@ class TemporalesController extends Controller
         $temp_personas->correo_principal = $finduser->correo_principal;
         $temp_personas->grupo_sanguineo = trim($finduser->grupo_sanguineo);
         $temp_personas->path = $finduser->path;
-        // $temp_personas->sexo = $finduser->sexo;
-        $temp_personas->sexo = "Masculino";
+        $temp_personas->sexo = $finduser->sexo;
+        // $temp_personas->sexo = "Masculino";
         // $temp_personas->estado_civil = $finduser->estado_civil;
         $temp_personas->estado_civil = "Soltero";
         if($temp_personas->save())
