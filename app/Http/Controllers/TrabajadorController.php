@@ -177,7 +177,7 @@ class TrabajadorController extends Controller
         $info_familiares = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
             ->select('temp_info_familiares.*', 'p.*')
             ->where('temp_info_familiares.titular_persona_id', $finduser->id)
-            ->where('temp_info_familiares.tipo_familiar_id', '!=', 9)
+            ->where('temp_info_familiares.tipo_familiar_id', '!=', 4)
             ->orderBy('temp_info_familiares.id', 'ASC')
             ->get();
         $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();

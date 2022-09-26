@@ -118,7 +118,7 @@ class PersonalController extends Controller
         $info_familiares = Familia::join('personas as p', 'p.id', 'familiares.familiar_persona_id')
             ->select('familiares.*', 'p.*')
             ->where('familiares.titular_persona_id', $personal->id)
-            ->where('familiares.tipo_familiar_id', '!=', 9)
+            ->where('familiares.tipo_familiar_id', '!=', 4)
             ->orderBy('familiares.id', 'ASC')
             ->get();
 
