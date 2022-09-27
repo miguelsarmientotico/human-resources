@@ -172,7 +172,7 @@
                   class="btn btn-primary btn-sm"
                   :href="route('escalafon.historial_rol_show', row.item.id )"
                 >
-                  <b-icon icon="eye"></b-icon>
+                  <b-icon icon="card-list"></b-icon>
                 </inertia-link>
                 <inertia-link
                   v-if="!row.item.deleted_at"
