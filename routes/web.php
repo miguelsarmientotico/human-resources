@@ -84,6 +84,8 @@ use App\Http\Controllers\BiometricoTempController;
 use App\Http\Controllers\TempInfoDireccioneController;
 use App\Http\Controllers\PreviaVacacionesController;
 use App\Http\Controllers\VacacionesController;
+use App\Http\Controllers\PapeletaController;
+use App\Http\Controllers\TipoPapeletaController;
 
 /*
  * Tab de Validaciones Controllers
@@ -313,6 +315,12 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/historialinformacionrolcreate/{informacion_role}', [HistorialController::class, 'historialinformacionrolcreate'])->name('historialinformacionrolcreate');
     Route::get('/historialinformacionrolshow/{historiale}', [HistorialController::class, 'historialinformacionrolshow'])->name('historialinformacionrolshow');
     Route::put('/historialinformacionrolupdate/{historiale}', [HistorialController::class, 'historialinformacionrolupdate'])->name('historialinformacionrolupdate');
+
+    Route::get('/historial_rol_show/{rol_informacion_documento_legajo}', [HistorialController::class, 'historialrolshow'])->name('historial_rol_show');
+    Route::get('/historial_rol_index', [HistorialController::class, 'historialrolindex'])->name('historial_rol_index');
+
+    Route::get('/historial_puesto_laboral_show/{persona}', [HistorialController::class, 'historialpuestolaboralshow'])->name('historial_puesto_laboral_show');
+    Route::get('/historial_puesto_laboral_index', [HistorialController::class, 'historialpuestolaboralindex'])->name('historial_puesto_laboral_index');
 
     Route::post('/ingresos/{ingreso}/restaurar', [IngresoController::class, 'restore'])->name('ingresos.restore');
     Route::resource('ingresos', IngresoController::class);
@@ -658,16 +666,34 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
       //Verificacion
       Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
       Route::resource('verificaciones', VerificacionController::class);
-      //
+      //API
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
+      Route::get('/rol_informacion_documento_legajos/{dni}', [RolInformacionDocumentoLegajoController::class, 'rol_informacion_documento_legajos'])->name('rol_informacion_documento_legajos');
+      Route::get('/get_dependencias', [DependenciaController::class, 'get_dependencias'])->name('get_dependencias');
+      Route::get('/get_tipos_papeleta', [TipoPapeletaController::class, 'get_tipos_papeleta'])->name('get_tipos_papeleta');
+      //Tipos de Papeleta CRUD
+      Route::post('/tipos_papeleta/{tipos_papeletum}/restaurar', [TipoPapeletaController::class, 'restore'])->name('tipos_papeleta.restore');
+      Route::resource('tipos_papeleta', TipoPapeletaController::class);
       //Biometrico Temp
       Route::post('/biometricos/procesar', [BiometricoTempController::class , 'procesar'])->name('biometricos.procesar');
       Route::post('/biometricos/upload', [BiometricoTempController::class , 'uploadBiometricoTemp'])->name('biometricos.upload');
       Route::post('/biometricos/{biometrico}/restaurar', [BiometricoTempController::class, 'restore'])->name('biometricos.restore');
       Route::get('/biometricos/manual', [BiometricoTempController::class, 'manual'])->name('biometricos.manual');
       Route::resource('biometricos', BiometricoTempController::class);
-
-      
+      //Papeletas de salida
+      Route::post('/papeletas/{papeleta}/restaurar', [PapeletaController::class, 'restore'])->name('papeletas.restore');
+      Route::resource('papeletas', PapeletaController::class);
+      //Aceptar Papeletas
+      Route::get('/aceptar_papeletas/iniciar', function () {
+        return Inertia::render('Control/AceptarPapeletas/Listar');
+      })->name('aceptar_papeletas.iniciar');
+      Route::get('/aceptar_papeletas', [PapeletaController::class, 'listarPapeletas'])->name('aceptar_papeletas.listar');
+      Route::post('/actualizar_papeleta/{papeleta}', [PapeletaController::class, 'actualizarPapeleta'])->name('papeleta.actualizar');
+      Route::get('/papeletas_retorno/iniciar', function () {
+        return Inertia::render('Control/AceptarPapeletas/PapeletasRetorno');
+      })->name('papeletas_retorno.iniciar');
+      Route::get('/papeletas_retorno', [PapeletaController::class, 'listarPapeletasRetorno'])->name('papeletas_retorno.listar');
+      Route::post('/retorno_papeleta/{papeleta}', [PapeletaController::class, 'retornoPapeleta'])->name('papeleta.retorno');
     });
   });
 });

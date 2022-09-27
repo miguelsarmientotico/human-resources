@@ -129,6 +129,15 @@
                           </option>
                         </b-form-select>
                       </b-form-group>
+                      <b-form-group id="input-group-2" label="Seleccionar Puesto Laboral:" label-for="input-2">
+                        <v-select v-model="formRolInformacion.tipo_puesto_laboral_id" :options="tipo_puesto_laborales"
+                          label="nombre" value="id" :reduce="(tipo_trabajadore) => tipo_trabajadore.id"
+                          placeholder="Búsqueda por Tipo de Trabajador" :disabled="accionRol == 'Mostrar'"
+                          class="mt-0 input" size="lg" style="border-radius:8px;" trim />
+                        <div v-if="errors.rol.value" class="text-danger">
+                          {{ errors.rol.message }}
+                        </div>
+                      </b-form-group>
                       <b-form-group id="input-group-2" label="Seleccionar Tipo de Trabajador:" label-for="input-2">
                         <v-select v-model="formRolInformacion.tipo_trabajador_id" :options="tipo_trabajadores"
                           label="nombre" value="id" :reduce="(tipo_trabajadore) => tipo_trabajadore.id"
@@ -158,7 +167,7 @@
                       </b-form-group>
                       <b-form-group id="input-group-2" label="Dependencia del Trabajador:" label-for="input-2">
                         <v-select v-model="formRolInformacion.dependencia_id" :options="dependenciasOrdenadas" label="nombre"
-                          value="id" :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Dependencias"
+                          value="id" :reduce="(dependencia) => dependencia.id" placeholder="Búsqueda por Dependencias"
                           :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
                         <div v-if="errors.rol.value" class="text-danger">
                           {{ errors.rol.message }}
@@ -197,144 +206,6 @@
                         Actualizar
                       </b-button>
                     </b-form>
-                  </b-tab>
-                  <b-tab title="Eventos Laborales Generales" :disabled="tabHistoriales">
-                    <div class="card">
-                      <div class="pr-1 mt-3 mr-3">
-                        <inertia-link class="float-right btn btn-success" v-if="informacion_role"
-                          :href="route('escalafon.historialinformacionrolcreate', informacion_role)">
-                          Nuevo
-                        </inertia-link>
-                      </div>
-                      <div class="card-body">
-                        <b-alert show variant="success" v-if="$page.props.successMessage">
-                          {{ $page.props.successMessage }}</b-alert>
-                        <b-alert show variant="danger" v-if="$page.props.errorMessage">
-                          {{ $page.props.errorMessage }}
-                        </b-alert>
-                        <b-row>
-                          <b-col sm="12" md="4" lg="4" class="my-1">
-                            <b-form-group label="Registros por página: " label-cols-sm="6" label-align-sm="right"
-                              label-size="sm" label-for="perPageSelect" class="mb-0">
-                              <b-form-select v-model="perPage" id="perPageSelect" size="sm" :options="pageOptions">
-                              </b-form-select>
-                            </b-form-group>
-                          </b-col>
-                        </b-row>
-                        <b-card>
-                          <b-row>
-                            <b-col lg="6" class="my-1">
-                              <b-form-group
-                                label="Tipo de Evento"
-                                label-for="sort-by-select"
-                                label-cols-sm="3"
-                                label-align-sm="right"
-                                label-size="sm"
-                                class="mb-0"
-                                v-slot="{ ariaDescribedby }"
-                              >
-                                <v-select multiple v-model="temp_search_eventos.tipo_eventos" :options="tipo_periodos"  :reduce="tipo_periodo => tipo_periodo.descripcion" label="descripcion" />
-                              </b-form-group>
-                            </b-col>
-                          </b-row>
-                          <b-row>
-                            <b-col lg="6" class="my-1">
-                              <b-form-group label="fecha_inicio: " label-cols-sm="3" label-align-sm="right" label-size="sm"
-                                label-for="filterInput" class="mb-0">
-                                <b-input-group size="sm">
-                                  <input type="date" v-model="temp_search_eventos.fecha_inicio"/>
-                                </b-input-group>
-                              </b-form-group>
-                            </b-col>
-                            <b-col lg="6" class="my-1">
-                              <b-form-group label="fecha_fin: " label-cols-sm="3" label-align-sm="right" label-size="sm"
-                                label-for="filterInput" class="mb-0">
-                                <b-input-group size="sm">
-                                  <input type="date" v-model="temp_search_eventos.fecha_fin"/>
-                                </b-input-group>
-                              </b-form-group>
-                            </b-col>
-                          </b-row>
-                          <b-row class="my-4">
-                            <b-col>
-                              <div class="row justify-content-center ">
-                                <b-button @click="buscarEventos">Buscar</b-button>
-                              </div>
-                            </b-col>
-                            <b-col>
-                              <div class="row justify-content-center ">
-                                <b-button >Limpiar</b-button>
-                              </div>
-                            </b-col>
-                            <b-col>
-                              <div class="row justify-content-center ">
-                                <b-button >Exportar PDF</b-button>
-                              </div>
-                            </b-col>
-                          </b-row>
-                        </b-card>
-                        <b-table 
-                          ref="tbl_eventos" 
-                          show-empty 
-                          striped 
-                          hover 
-                          bordered 
-                          small 
-                          responsive 
-                          stacked="md"
-                          :items="myProviderEventos" 
-                          :fields="fieldsHistorial" 
-                          :current-page="currentPage" 
-                          :per-page="perPage"
-                          :filter="search_eventos" 
-                          :sort-by:sync="sortBy" 
-                          :sort-desc:sync="sortDesc" 
-                          :sort-direction="sortDirection"
-                          @filtered="onFiltered" 
-                          empty-text="No hay legajos para mostrar"
-                          empty-filtered-text="No hay legajos que coincidan con su búsqueda.">
-                          <template v-slot:cell(tipo_periodo_id)="data">
-                            {{getTipoPeriodo(data.item.tipo_periodo_id)}}
-                          </template>
-                          <template v-slot:cell(condicion)="row">
-                            <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
-                            <b-badge v-else variant="secondary">Inactivo</b-badge>
-                          </template>
-                          <template v-slot:cell(acciones)="row">
-                            <inertia-link class="btn btn-success btn-sm">
-                              <b-icon icon="file-arrow-down-fill" v-on:click="showDocumentEspecific(row.item.documento_legajo)"></b-icon>
-                            </inertia-link>
-                            <inertia-link v-if="!row.item.deleted_at" class="btn btn-primary btn-sm"
-                              :href="route('escalafon.historialinformacionrolshow', row.item.id)">
-                              <b-icon icon="eye" v-on:click="showDocumentEspecific(row.item.documento_legajo)"></b-icon>
-                            </inertia-link>
-                            <b-button v-if="!row.item.deleted_at" variant="danger" size="sm" title="Eliminar"
-                              @click="eliminarHistorial(row.item)">
-                              <b-icon icon="trash"></b-icon>
-                            </b-button>
-                            <b-button v-else variant="success" size="sm" title="Restaurar"
-                              @click="restaurarHistorial(row.item)">
-                              <b-icon icon="check"></b-icon>
-                            </b-button>
-                          </template>
-                        </b-table>
-                        <b-table-simple hover small caption-top responsive>
-                          <b-tfoot>
-                            <b-tr>
-                              <b-td colspan="7" variant="secondary" class="text-right">
-                                Total de Dias: <b>5</b>
-                              </b-td>
-                            </b-tr>
-                          </b-tfoot>
-                        </b-table-simple>
-                        <b-row>
-                          <b-col offset-md="8" md="4" class="my-1">
-                            <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill"
-                              size="sm" class="my-0"></b-pagination>
-                          </b-col>
-                        </b-row>
-                      </div>
-                    </div>
                   </b-tab>
                   <b-tab title="Informacion" :disabled="tabInfo">
                     <div v-if="!tabInfo">
@@ -452,7 +323,7 @@
                                 class="mb-0"
                                 v-slot="{ ariaDescribedby }"
                               >
-                                <v-select multiple v-model="temp_search_eventos.tipo_eventos" :options="tipo_periodos"  :reduce="tipo_periodo => tipo_periodo.descripcion" label="descripcion" />
+                                <v-select multiple v-model="temp_search_eventos.tipo_eventos" :options="tipo_periodos"  :reduce="tipo_periodo => tipo_periodo.id" label="descripcion" />
                               </b-form-group>
                             </b-col>
                           </b-row>
@@ -809,6 +680,7 @@ export default {
     "rol_informacion_documento_legajo", 
     "cargo_laborales", 
     "tipo_categorias",
+    "tipo_puesto_laborales",
     "informacion_role",
     'historiales',
     'ingresos',
@@ -1157,8 +1029,10 @@ export default {
     // console.log("documento_patrimonio_conceptos",this.documento_patrimonio_conceptos);
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
+    console.log("tipo_puesto_laborales",this.tipo_puesto_laborales);
     
     this.dependenciasOrdenadas = this.ordenarDependencias();
+    //console.log(this.dependenciasOrdenadas);
     this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
 
     //console.log("rol filtrado", this.rolesfiltrado);
@@ -1195,11 +1069,13 @@ export default {
         ubicacion: {nombte: "ninguno"},
         persona_id: this.persona.id,
         tipo_trabajador_id: null,
+        tipo_puesto_laboral_id: null,
         condicion_trabajador_id: null,
         categoria_trabajador_id: null,
         dependencia_id: null,
         ubicacion_id: null,
         documento_patrimonio_concepto:null,
+        es_jefe: false,
         estado: 'A'
       };
       this.formInformacionRol = {
@@ -1219,6 +1095,7 @@ export default {
         estado: this.rol_informacion_documento_legajo.estado,
         persona_id: this.rol_informacion_documento_legajo.persona_id,
         tipo_trabajador_id: this.rol_informacion_documento_legajo.tipo_trabajador_id,
+        tipo_puesto_laboral_id: this.rol_informacion_documento_legajo.tipo_puesto_laboral_id,
         condicion_trabajador_id: this.rol_informacion_documento_legajo.condicion_trabajador_id,
         categoria_trabajador_id: this.rol_informacion_documento_legajo.categoria_trabajador_id,
         dependencia_id: this.rol_informacion_documento_legajo.dependencia_id,
@@ -1475,7 +1352,8 @@ export default {
       let dependenciasRes = [];
       const dependenciasTemp = this.dependencias.filter(element => element.parent_id===null);
       for(let i = 0;i<dependenciasTemp.length; i++){
-        dependenciasRes.push(`${i+1}. ${dependenciasTemp[i].nombre}`);
+        dependenciasTemp[i].nombre = `${i+1}. ${dependenciasTemp[i].nombre}`;
+        dependenciasRes.push(dependenciasTemp[i]);
         let dependenciast = this.dependencias.filter(element => element.parent_id===dependenciasTemp[i].id);
         for(let j = 0;j<dependenciast.length; j++){
           dependenciast[j].nombre = `${i+1}.${j+1}. ${dependenciast[j].nombre}`;
@@ -1547,8 +1425,11 @@ export default {
         return;
       }
       await this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
-      this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo; this.tabRol = true;
-      this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo; this.tabRol = true;
+      debugger;
+      this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo; 
+      this.tabRol = true;
+      this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo; 
+      this.tabRol = true;
       this.tabInfo = false;
     },
     async registrarInformacionRol() {

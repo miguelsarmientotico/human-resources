@@ -33,12 +33,34 @@ class HistorialController extends Controller
     $query = Historial::where('informacion_rol_id', $informacion_role->id)
       ->with('documento_legajo.archivo')
       ->orderBy('id', 'ASC')
-      ->whereDate('fecha_inicio','<', $request->fecha_inicio)
+      //->whereDate('fecha_inicio','<', $request->fecha_inicio)
       //->where(Carbon::parse('fecha_inicio')->gte(Carbon::parse($request->fecha_fin)))
       //->get()
       //->append( 'day_count' )
       ;
 
+    if ($request->fecha_inicio){
+      $query = $query->whereDate('fecha_inicio','>=', $request->fecha_inicio);
+    }
+    if ($request->fecha_fin){
+      $query = $query->whereDate('fecha_fin','<=', $request->fecha_fin);
+    }
+    if ($request->tipo_eventos){
+      $array_tipo_eventos = explode(",", $request->tipo_eventos);
+      $array_tipo_eventos = array_map(function($tipo){
+        return (int)$tipo;
+      }, $array_tipo_eventos);
+
+      foreach ($array_tipo_eventos as $index => $value) {
+        if($index == 0){
+          $query = $query->where('tipo_periodo_id', $value);
+        }
+        else{
+          $query = $query->orWhere('tipo_periodo_id', $value);
+        }
+      }
+      //$query = $query->where('tipo_evento_id', $request->tipo_evento_id);
+    }
     $sortby = $request->sortby;
 
     if ($sortby && !empty($sortby)) {
@@ -352,6 +374,148 @@ class HistorialController extends Controller
     */
     return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale', 'persona', 'documento_identidad', 'tipo_documento_legajos'));
   }
+
+  public function historialrolshow(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo ){
+    $rol_informacion_documento_legajo->load('persona');
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/MostrarRolHistoriales', 
+      compact(
+        'tipo_periodos',
+        'rol_informacion_documento_legajo'
+      ));
+  }
+
+  public function historialrolindex(Request $request){
+    //dd($request);
+    $informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', $request->rol_informacion_documento_legajo_id)->get();
+    $query = Historial::select('*');
+    foreach($informacion_roles as $index=>$informacion_rol){
+      if($index == 0 ){
+        $query = $query->where('informacion_rol_id', $informacion_rol->id);
+      }
+      else{
+        $query = $query->orWhere('informacion_rol_id', $informacion_rol->id);
+      }
+    }
+    //dd(count($informacion_roles));
+    if(count($query->get()) === 0){
+      $query = null;
+    }
+    else{
+      $query = $query->orderBy('id', 'ASC');
+
+      if ($request->fecha_inicio){
+        $query = $query->whereDate('fecha_inicio','>=', $request->fecha_inicio);
+      }
+      if ($request->fecha_fin){
+        $query = $query->whereDate('fecha_fin','<=', $request->fecha_fin);
+      }
+      if ($request->tipo_eventos){
+        $array_tipo_eventos = explode(",", $request->tipo_eventos);
+        $array_tipo_eventos = array_map(function($tipo){
+          return (int)$tipo;
+        }, $array_tipo_eventos);
+
+        foreach ($array_tipo_eventos as $index => $value) {
+          if($index == 0){
+            $query = $query->where('tipo_periodo_id', $value);
+          }
+          else{
+            $query = $query->orWhere('tipo_periodo_id', $value);
+          }
+        }
+        //$query = $query->where('tipo_evento_id', $request->tipo_evento_id);
+      }
+
+      $sortby = $request->sortby;
+
+      if ($sortby && !empty($sortby)) {
+        $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+        $query = $query->orderBy($sortby, $sortdirection);
+      } else {
+        $query = $query->withTrashed();
+      }
+      return $query->paginate($request->size)->append('day_count');
+    }
+    return null;
+  }
+
+  public function historialpuestolaboralshow(Persona $persona ){
+    $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
+
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/MostrarPuestoLaboralHistoriales', 
+      compact(
+        'tipo_periodos',
+        'persona'
+      ));
+  }
+
+  public function historialpuestolaboralindex(Request $request){
+    //dd($request);
+    $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::where('persona_id', $request->persona_id)->get();
+    $informacion_roles = InformacionRol::select('*');
+    foreach($rol_informacion_documento_legajos as $index=>$rol_informacion_documento_legajo){
+      if($index == 0 ){
+        $informacion_roles = $informacion_roles->where('rol_informacion_documento_legajo_id', $rol_informacion_documento_legajo->id);
+      }
+      else{
+        $informacion_roles = $informacion_roles->orWhere('rol_informacion_documento_legajo_id', $rol_informacion_documento_legajo->id);
+      }
+    }
+    //$informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', $request->rol_informacion_documento_legajo_id)->get();
+    $query = Historial::select('*');
+    foreach($informacion_roles as $index=>$informacion_rol){
+      if($index == 0 ){
+        $query = $query->where('informacion_rol_id', $informacion_rol->id);
+      }
+      else{
+        $query = $query->orWhere('informacion_rol_id', $informacion_rol->id);
+      }
+    }
+    //dd(count($informacion_roles));
+    if(count($informacion_roles->get()) === 0){
+      $query = null;
+    }
+    else{
+      $query = $query->orderBy('id', 'ASC');
+
+      if ($request->fecha_inicio){
+        $query = $query->whereDate('fecha_inicio','>=', $request->fecha_inicio);
+      }
+      if ($request->fecha_fin){
+        $query = $query->whereDate('fecha_fin','<=', $request->fecha_fin);
+      }
+      if ($request->tipo_eventos){
+        $array_tipo_eventos = explode(",", $request->tipo_eventos);
+        $array_tipo_eventos = array_map(function($tipo){
+          return (int)$tipo;
+        }, $array_tipo_eventos);
+
+        foreach ($array_tipo_eventos as $index => $value) {
+          if($index == 0){
+            $query = $query->where('tipo_periodo_id', $value);
+          }
+          else{
+            $query = $query->orWhere('tipo_periodo_id', $value);
+          }
+        }
+        //$query = $query->where('tipo_evento_id', $request->tipo_evento_id);
+      }
+
+      $sortby = $request->sortby;
+
+      if ($sortby && !empty($sortby)) {
+        $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+        $query = $query->orderBy($sortby, $sortdirection);
+      } else {
+        $query = $query->withTrashed();
+      }
+      return $query->paginate($request->size)->append('day_count');
+    }
+    return null;
+  }
+
   public function historialinformacionrolupdate(Historial $historiale, Request $request)
   {
 

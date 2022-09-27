@@ -204,4 +204,8 @@ class DependenciaController extends Controller
     */
     return redirect()->back()->with($result);
   }
+
+  public function get_dependencias() {
+    return Dependencia::select('id as value', 'nombre as text')->get();
+  }
 }
