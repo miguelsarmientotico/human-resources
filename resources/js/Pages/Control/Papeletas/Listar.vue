@@ -88,9 +88,6 @@
           empty-text="No hay papeletas para mostrar"
           empty-filtered-text="No hay papeletas que coincidan con su búsqueda."
         >
-          <template v-slot:cell(fecha_hora)="row">
-              {{ row.item.fecha_hora | fecha_hora }}
-          </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
@@ -158,8 +155,14 @@ export default {
           class: "text-center",
         },
         {
-          key: "fecha_hora",
-          label: "Fecha y hora",
+          key: "fecha",
+          label: "Fecha",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "hora_salida",
+          label: "Hora de Salida",
           class: "text-center",
           sortable: true,
         },
@@ -214,8 +217,8 @@ export default {
     },
     eliminar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
-          title: "Desactivar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer desactivar esta papeleta de salida?", {
+          title: "Desactivar papeleta de Salida",
           okVariant: "danger",
           okTitle: "SI",
           cancelTitle: "NO",
@@ -230,8 +233,8 @@ export default {
     },
     async restaurar(item) {
       this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar este Legajo?", {
-          title: "Restaurar Legajo",
+        .msgBoxConfirm("¿Esta seguro de querer restaurar esta papeleta de salida?", {
+          title: "Restaurar papeleta de Salida",
           okVariant: "primary",
           okTitle: "SI",
           cancelTitle: "NO",
