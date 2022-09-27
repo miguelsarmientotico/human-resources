@@ -316,6 +316,12 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
     Route::get('/historialinformacionrolshow/{historiale}', [HistorialController::class, 'historialinformacionrolshow'])->name('historialinformacionrolshow');
     Route::put('/historialinformacionrolupdate/{historiale}', [HistorialController::class, 'historialinformacionrolupdate'])->name('historialinformacionrolupdate');
 
+    Route::get('/historial_rol_show/{rol_informacion_documento_legajo}', [HistorialController::class, 'historialrolshow'])->name('historial_rol_show');
+    Route::get('/historial_rol_index', [HistorialController::class, 'historialrolindex'])->name('historial_rol_index');
+
+    Route::get('/historial_puesto_laboral_show/{persona}', [HistorialController::class, 'historialpuestolaboralshow'])->name('historial_puesto_laboral_show');
+    Route::get('/historial_puesto_laboral_index', [HistorialController::class, 'historialpuestolaboralindex'])->name('historial_puesto_laboral_index');
+
     Route::post('/ingresos/{ingreso}/restaurar', [IngresoController::class, 'restore'])->name('ingresos.restore');
     Route::resource('ingresos', IngresoController::class);
 

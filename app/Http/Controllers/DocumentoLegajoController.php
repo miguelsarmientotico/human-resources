@@ -59,14 +59,14 @@ class DocumentoLegajoController extends Controller
 
     if ($documento_legajo->save()) {
       $result = ['successMessage' => 'Usuario creada con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "documento_legajos",
-      "statement" => "insert",
-      "element" => $documento_legajo,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "documento_legajos",
+        "statement" => "insert",
+        "element" => $documento_legajo,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }

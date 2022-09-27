@@ -21,6 +21,7 @@
         "laravel/sanctum": "^2.6",
         "laravel/socialite": "^5.2",
         "laravel/tinker": "^2.0",
+        "laravel/ui": "^2.3",
         "maatwebsite/excel": "^3.1",
         "mauricesvay/php-facedetection": "^0.1.0",
         "nesbot/carbon": "^2.57",
