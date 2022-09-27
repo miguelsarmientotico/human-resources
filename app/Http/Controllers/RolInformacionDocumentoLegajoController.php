@@ -14,6 +14,7 @@ use App\Models\Reconocimiento;
 use App\Models\Rol;
 use App\Models\InformacionRol;
 use App\Models\TipoPeriodo;
+use App\Models\TipoPuestoLaborale;
 use App\Models\PatrimonioConceptoInformacionRol;
 use App\Models\Ubicacion;
 use App\Models\Dependencia;
@@ -137,6 +138,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $rol_informacion_documento_legajo->codigo = $request->codigo;
     $rol_informacion_documento_legajo->estado = $request->estado;
     $rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
+    $rol_informacion_documento_legajo->tipo_puesto_laboral_id = $request->tipo_puesto_laboral_id;
     $rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
     $rol_informacion_documento_legajo->categoria_trabajador_id = $request->categoria_trabajador_id;
     $rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
@@ -526,6 +528,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $documento_patrimonio_conceptos = DocumentoPatrimonioConcepto::where('id', $patrimonio_concepto[0]->documento_patrimonio_concepto_id)->first();
     // \Log::info("documento_patrimonio_conceptos".$documento_patrimonio_conceptos);
     $tipo_movimiento = TipoMovimiento::select('id as value', 'descripcion as text')->get();
+    $tipo_puesto_laborales = TipoPuestoLaborale::select('*')->get();
 
     if($informacion_role==null){
       return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
@@ -535,6 +538,7 @@ class RolInformacionDocumentoLegajoController extends Controller
           'rol_usuarios', 
           'roles',
           'tipo_categorias',
+          'tipo_puesto_laborales',
           'persona',
           'documento_identidad',
           'tipo_periodos',
@@ -577,6 +581,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         'tipo_categorias',
         'persona',
         'tipo_trabajadores',
+        'tipo_puesto_laborales',
         'condicion_trabajadores',
         'categoria_trabajadores',
         'dependencias',
@@ -612,11 +617,11 @@ class RolInformacionDocumentoLegajoController extends Controller
       'ubicacion_id' => 'required',
       'es_jefe' => 'required',
     ]);
-    //dd($request);
     $rol_informacion_documento_legajo = new RolInformacionDocumentoLegajo;
     $rol_informacion_documento_legajo->codigo = $request->codigo;
     $rol_informacion_documento_legajo->estado = $request->estado;
     $rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
+    $rol_informacion_documento_legajo->tipo_personal_laboral_id = $request->tipo_personal_laboral_id;
     $rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
     $rol_informacion_documento_legajo->categoria_trabajador_id = $request->categoria_trabajador_id;
     $rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
@@ -658,8 +663,10 @@ class RolInformacionDocumentoLegajoController extends Controller
       "element" => $rol_informacion_documento_legajo,
     );
     $historial_usuario->store(json_decode(json_encode($historial_t)));
+    $persona = Persona::where("id", $rol_informacion_documento_legajo->persona_id)->first();
 
-    return redirect()->back()->with($result);
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersona',compact('persona'))->with($result);
+    //return redirect()->back()->with($result);
 
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }

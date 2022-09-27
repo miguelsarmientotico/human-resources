@@ -56,7 +56,7 @@
               </center>
                 <inertia-link
                   class="float-right btn btn-success mx-auto"
-                  :href="route('escalafon.rolinformaciondocumentolegajopersonacreate',persona)"
+                  :href="route('escalafon.historial_puesto_laboral_show',persona)"
                 >
                   Historial de Eventos
                 </inertia-link>
@@ -167,6 +167,13 @@
                 <b-badge >{{getEstado(data)}}</b-badge>
               </template>
               <template v-slot:cell(acciones)="row">
+                <inertia-link
+                  v-if="!row.item.deleted_at"
+                  class="btn btn-primary btn-sm"
+                  :href="route('escalafon.historial_rol_show', row.item.id )"
+                >
+                  <b-icon icon="eye"></b-icon>
+                </inertia-link>
                 <inertia-link
                   v-if="!row.item.deleted_at"
                   class="btn btn-primary btn-sm"

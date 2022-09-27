@@ -27,7 +27,7 @@ class CreateTempPersonasTable extends Migration
       $table->date('fecha_nacimiento')->nullable()->comment("Fecha de nacimiento");
       $table->string('correo_institucional', 50)->nullable()->comment("Correo institucional de la persona");
       $table->string('correo_principal', 50)->nullable()->comment("Correo principal de la persona");
-      $table->char('grupo_sanguineo', 4)->nullable()->comment("Grupo sanguineo de la persona");
+      $table->string('grupo_sanguineo', 4)->nullable()->comment("Grupo sanguineo de la persona");
       $table->string('path', 255)->nullable()->comment('ruta de almacenamiento de archivos');
       $table->timestamps();
       $table->softDeletes();
