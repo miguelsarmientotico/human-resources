@@ -369,6 +369,10 @@ export default {
               path: route("control.configuracion_control.show"),
             },
             {
+              name: "Tipos de Papeleta",
+              path: route("control.tipos_papeleta.index"),
+            },
+            {
               name: "Cargar Biometricos",
               path: route("control.biometricos.index"),
             },
