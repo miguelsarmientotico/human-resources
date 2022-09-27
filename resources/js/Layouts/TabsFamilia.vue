@@ -19,11 +19,11 @@
         <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Datos Personales del {{ tipo }}</h5>
       </b-col>
-      <b-col class="text-right" cols="3" v-if="this.rol != 5">
+      <b-col class="text-right" cols="3">
         <h5 style="margin-top:0.2rem; font-size: 12px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Es Cónyuge?:</h5>
       </b-col >
-      <b-col class="text-right" cols="1" v-if="this.rol != 5">
+      <b-col class="text-right" cols="1">
          <b-form-checkbox switch size="sm"
           v-model="switch_conyuge"
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
@@ -584,6 +584,12 @@
               </b-col>
             </b-row>
             </div>
+            <div v-if="this.es_pdf == false">
+              <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
+            </div>              
+            <div v-if="this.tamaño_maximo_archivo == false">
+              <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
+            </div>
             <div v-if="accion != 'Mostrar'">
             <b-form-group
               :state="validar_declaracion_jurada"
@@ -637,6 +643,8 @@ export default {
         status_doc: null,
         file_doc: null,
       },
+      tamaño_maximo_archivo:null,
+      es_pdf:null,
       switch_conyuge: false,
       flag_buscar_dni: false,
       status_encontrado: false,
@@ -768,7 +776,7 @@ export default {
       this.form.provinciaN = this.info_familiar.provincia;
 
       console.log("this.hasfile", this.has_file);
-      if(this.has_file == true && this.rol != 5) this.switch_conyuge = true;
+      if(this.has_file == true) this.switch_conyuge = true;
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
@@ -897,13 +905,22 @@ export default {
   },
   methods: {
     verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.files.status_doc =  true;
+      this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
+      this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
+      if(this.es_pdf && this.tamaño_maximo_archivo){
+        this.$forceUpdate();
+        this.files.file_doc = event.target.files[0];
+        this.files.status_doc =  true;
+      }
     },
     showDocument() {
-      window.open(process.env.MIX_APP_URL + `api/pm/show/${this.persona_id}`,
+      if(this.rol!=5){
+        window.open(process.env.MIX_APP_URL + `api/pm/show/${this.persona_id}`,
           "_blanck");
+      }else{
+        window.open(process.env.MIX_APP_URL + `api/pm_trabajador/show/${this.persona_id}`,
+          "_blanck");
+      }
     },
     v_telefono(idx){
       if(this.state_registro)

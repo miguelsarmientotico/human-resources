@@ -165,15 +165,15 @@ export default {
         papeletas.forEach(papeleta => {
           papeleta.start = papeleta.fecha + "T" + papeleta.hora_salida;
           papeleta.end = papeleta.fecha + "T" + papeleta.hora_retorno_propuesto;
-          // papeleta.title = papeleta.estado.toUpperCase() + ': ' + papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
-          // papeleta.contrato.persona.nombres;
+          papeleta.title = papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
+          papeleta.contrato.persona.nombres;
           if(papeleta.jefe_retorno_id === null){
-            papeleta.title = 'Pendiente: ' + papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
-            papeleta.contrato.persona.nombres;
+            // papeleta.title = 'Pendiente: ' + papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
+            // papeleta.contrato.persona.nombres;
             papeleta.color = 'orange';  
           }else{
-            papeleta.title = 'Aceptado: ' + papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
-            papeleta.contrato.persona.nombres;
+            // papeleta.title = 'Aceptado: ' + papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
+            // papeleta.contrato.persona.nombres;
             papeleta.color = 'green';  
           }     
         });

@@ -1775,6 +1775,45 @@ class TrabajadorController extends Controller
             $info_validacion->update();
             // end         
 
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(10);;
+                $file = $request->file('documento');
+                $persona = Persona::find($form_nacimiento->persona_id);
+                // dd($form);
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $persona->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+                \Log::info("PARTIDA MATRIMONIO ACTUALIZADO EXITOSAMENTE");
+            };
+
             \DB::commit();
             $msg = "Familiar actualizado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
@@ -1892,6 +1931,35 @@ class TrabajadorController extends Controller
             $info_validacion->estado_id=2;
             $info_validacion->update();
             // end         
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]);
+                
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(10);
+                $file = $request->file('documento');
+                $persona = Persona::find($form_nacimiento->persona_id);
+                // dd($form->toArray());
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $persona->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+                \Log::info("PARTIDA MATRIMONIO GUARDADO EXITOSAMENTE");
+            }
             
             \DB::commit();
             $msg = "Familiar registrado exitosamente!";
@@ -2464,6 +2532,25 @@ class TrabajadorController extends Controller
             ]);
         } catch (\Exception $e) {
             \Log::warning('verInfo_Cv, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Pm($id)
+    {
+        try {
+            $info_pm = Archivo::where('path','ilike','%partida matrimonio_%'.'%_'.$id.'_%')
+            ->select('archivos.*')
+            ->orderBy('archivos.id', 'DESC')
+            ->first();
+            $path = \Storage::path($info_pm->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Pm, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "Ocurrió un error al descargar el documento";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
