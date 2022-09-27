@@ -811,4 +811,20 @@ class RolInformacionDocumentoLegajoController extends Controller
     //return redirect()->back()->with($result);
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
+
+  public function rol_informacion_documento_legajos($dni) {
+    $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $dni)->first();
+    if($documento_identidad!=null) {
+      $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::with('categoria_trabajador', 'dependencia')
+                                    ->where('persona_id',  $documento_identidad->persona->id)->get();
+      
+      $rol_infos = array();
+      foreach ($rol_informacion_documento_legajos as $indice => $rol_info) {
+        $rol_infos[$indice]['value'] = $rol_info->id;
+        $rol_infos[$indice]['text'] = $rol_info->categoria_trabajador->nombre . " - " . $rol_info->dependencia->nombre;
+      }
+      return $rol_infos;
+    }
+    return null;
+  }
 }

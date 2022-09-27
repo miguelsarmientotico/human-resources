@@ -272,9 +272,9 @@ class PreviaVacacionesController extends Controller
     public function listarPreviasDependencia(Request $request)
     {
         $contrato_jefe = $this->contratoActual(true);
-        $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
-
+        
         if($contrato_jefe){
+            $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
             $previas_dependencia = PreviaVacaciones::with('vacaciones.previas')->with(['vacaciones.contrato.persona.documento_identidades.tipo_documento'=> function($query){
                 $query->where('descripcion', 'DNI');
                 }])
