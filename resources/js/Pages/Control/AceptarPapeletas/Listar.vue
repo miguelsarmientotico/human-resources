@@ -192,7 +192,7 @@ export default {
         papeletas.forEach(papeleta => {
           papeleta.start = papeleta.fecha + "T" + papeleta.hora_salida;
           papeleta.end = papeleta.fecha + "T" + papeleta.hora_retorno_propuesto;
-          papeleta.title = papeleta.estado.toUpperCase() + ': ' + papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
+          papeleta.title = papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
           papeleta.contrato.persona.nombres;
           if(papeleta.estado === 'Pendiente'){
             papeleta.color = 'orange';    
