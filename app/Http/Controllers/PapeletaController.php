@@ -7,6 +7,7 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use App\Models\Papeleta;
+use App\Models\Dependencia;
 use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\DocumentoIdentidad;
 use App\Models\InformacionRol;
@@ -252,52 +253,36 @@ class PapeletaController extends Controller
     {
         $contrato_jefe = $this->contratoActual(true);
         
-        // if($contrato_jefe){
-            // $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
-            // $previas_dependencia = PreviaVacaciones::with('vacaciones.previas')->with(['vacaciones.contrato.persona.documento_identidades.tipo_documento'=> function($query){
-            //     $query->where('descripcion', 'DNI');
-            //     }])
-            //     ->select('fecha_inicio as start', 'fecha_fin as end', 'id', 'vacaciones_id')
-            //     ->whereHas('vacaciones.contrato', function($query) use($contrato_jefe) {
-            //         $query->where('dependencia_id', $contrato_jefe->dependencia_id)
-            //             ->when($contrato_jefe->dependencia->parent, function ($query) use($contrato_jefe){
-            //                 return $query->where('id', '<>', $contrato_jefe->id);
-            //             });
-            //     })
-            //     ->whereHas('vacaciones', function($query){
-            //         $query->whereIn('estado', ['Pendiente', 'Aceptado']);
-            //             // ->where('num_sabados', '>=', 4)
-            //             // ->where('num_domingos', '>=', 4)
-            //             // ->where('dias_acumulados', 0);
-            //     })
-            //     ->get();
-
-            // $previas_sub_dependencia = PreviaVacaciones::with('vacaciones.previas')->with(['vacaciones.contrato.persona.documento_identidades.tipo_documento'=> function($query){
-            //     $query->where('descripcion', 'DNI');
-            //     }])
-            //     ->select('fecha_inicio as start', 'fecha_fin as end', 'id', 'vacaciones_id')
-            //     ->whereHas('vacaciones.contrato', function($query) use($sub_dependencias) {
-            //         $query->whereIn('dependencia_id', $sub_dependencias)
-            //             ->where('es_jefe', true);
-            //     })
-            //     ->whereHas('vacaciones', function($query){
-            //         $query->whereIn('estado', ['Pendiente', 'Aceptado']);
-            //         // ->where('num_sabados', '>=', 4)
-            //         // ->where('num_domingos', '>=', 4);
-            //         // ->where('dias_acumulados', 0);
-            //     })
-            //     ->get();
-
-            // //$previas = array_merge((array)$previas_dependencia, (array)$previas_sub_dependencia);
-            // $merged = $previas_dependencia->merge($previas_sub_dependencia);
-            // $papeletas = $merged->all();
-        // }else{
-        //     $papeletas = array();
-        // }
-
-        $papeletas = Papeleta::with('contrato.persona', 'dependencia_destino')
+        if($contrato_jefe){
+            $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
+            $papeletas_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino')
                     ->whereIn('estado', ['Pendiente', 'Aceptado'])
+                    ->whereHas('contrato', function($query) use($contrato_jefe) {
+                        $query->where('dependencia_id', $contrato_jefe->dependencia_id)
+                            ->when($contrato_jefe->dependencia->parent, function ($query) use($contrato_jefe){
+                                return $query->where('id', '<>', $contrato_jefe->id);
+                            });
+                    })
                     ->get();
+
+            $papeletas_sub_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino')
+                    ->whereIn('estado', ['Pendiente', 'Aceptado'])
+                    ->whereHas('contrato', function($query) use($sub_dependencias) {
+                        $query->whereIn('dependencia_id', $sub_dependencias)
+                            ->where('es_jefe', true);
+                    })
+                    ->get();
+
+            //$previas = array_merge((array)$previas_dependencia, (array)$previas_sub_dependencia);
+            $merged = $papeletas_dependencia->merge($papeletas_sub_dependencia);
+            $papeletas = $merged->all();
+        }else{
+            $papeletas = array();
+        }
+
+        // $papeletas = Papeleta::with('contrato.persona', 'dependencia_destino')
+        //             ->whereIn('estado', ['Pendiente', 'Aceptado'])
+        //             ->get();
 
         return $papeletas;
     }
@@ -308,7 +293,7 @@ class PapeletaController extends Controller
         
         if($contrato_jefe){
             $papeletas = Papeleta::with('contrato.persona', 'dependencia_destino')
-                    // ->where('dependencia_destino_id', $contrato_jefe->dependencia_id)
+                    ->where('dependencia_destino_id', $contrato_jefe->dependencia_id)
                     ->where('estado', 'Aceptado')
                     ->whereNotNull('jefe_id')
                     ->get();
