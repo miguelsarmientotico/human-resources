@@ -1029,6 +1029,7 @@ export default {
     // console.log("documento_patrimonio_conceptos",this.documento_patrimonio_conceptos);
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
+    console.log("tipo_puesto_laborales",this.tipo_puesto_laborales);
     
     this.dependenciasOrdenadas = this.ordenarDependencias();
     //console.log(this.dependenciasOrdenadas);

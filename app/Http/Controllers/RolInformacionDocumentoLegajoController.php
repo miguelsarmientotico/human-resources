@@ -395,11 +395,13 @@ class RolInformacionDocumentoLegajoController extends Controller
     $documento_patrimonio_concepto = DocumentoPatrimonioConcepto::select('*')
     // ->orderBy('descripcion', 'ASC')
     ->get();
+    $tipo_puesto_laborales = TipoPuestoLaborale::select('*')->get();
     // dd($persona);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_usuarios', 
         'tipo_categorias',
+        'tipo_puesto_laborales',
         'roles',
         'tipo_trabajadores',
         'condicion_trabajadores',
@@ -572,6 +574,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       // ->orderBy('descripcion', 'ASC')
       // ->get();
     // \Log::info( $documento_patrimonio_concepto);
+    //dd($tipo_puesto_laborales);
     return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/NuevoMostrarEspecificoDetalle', 
       compact(
         'rol_informacion_documento_legajo',
@@ -621,7 +624,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     $rol_informacion_documento_legajo->codigo = $request->codigo;
     $rol_informacion_documento_legajo->estado = $request->estado;
     $rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
-    $rol_informacion_documento_legajo->tipo_personal_laboral_id = $request->tipo_personal_laboral_id;
+    $rol_informacion_documento_legajo->tipo_puesto_laboral_id = $request->tipo_puesto_laboral_id;
     $rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
     $rol_informacion_documento_legajo->categoria_trabajador_id = $request->categoria_trabajador_id;
     $rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
