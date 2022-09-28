@@ -1350,18 +1350,27 @@ export default {
 
     ordenarDependencias() {
       let dependenciasRes = [];
-      const dependenciasTemp = this.dependencias.filter(element => element.parent_id===null);
-      for(let i = 0;i<dependenciasTemp.length; i++){
-        dependenciasTemp[i].nombre = `${i+1}. ${dependenciasTemp[i].nombre}`;
-        dependenciasRes.push(dependenciasTemp[i]);
-        let dependenciast = this.dependencias.filter(element => element.parent_id===dependenciasTemp[i].id);
-        for(let j = 0;j<dependenciast.length; j++){
-          dependenciast[j].nombre = `${i+1}.${j+1}. ${dependenciast[j].nombre}`;
-          dependenciasRes.push(dependenciast[j]);
-        }
-      }
-      return dependenciasRes;
+      //const dependenciasTemp = this.dependencias.filter(element => element.parent_id===null);
+      //for(let i = 0;i<dependenciasTemp.length; i++){
+        //dependenciasTemp[i].nombre = `${i+1}. ${dependenciasTemp[i].nombre}`;
+        //dependenciasRes.push(dependenciasTemp[i]);
+        //let dependenciast = this.dependencias.filter(element => element.parent_id===dependenciasTemp[i].id);
+        //this.dependenciasAnidadas(dependenciast);
+      //}
+      //return dependenciasRes;
+      return this.dependencias;
     },
+
+    dependenciasAnidadas(dependenciast) {
+      debugger;
+      for(let j = 0;j<dependenciast.length; j++){
+        dependenciast[j].nombre = `${i+1}.${j+1}. ${dependenciast[j].nombre}`;
+        dependenciasRes.push(dependenciast[j]);
+        let dependenciasTemp = this.dependencias.filter(element => element.parent_id===dependenciast[j].id);
+        !dependenciasTemp?null:this.dependenciasAnidadas(dependenciasTemp);
+      }
+    },
+    
     filterCondicionTrabajadores() {
       return this.condicion_trabajadores.filter(condicion_trabajadore => condicion_trabajadore.tipo_trabajador_id===this.formRolInformacion.tipo_trabajador_id);
       //const item = this.tipo_reconocimientos.find(element => element.id === tipo_reconocimiento_id);

@@ -22,7 +22,7 @@ class LoginWithGoogleController extends Controller
         return Socialite::driver('google')->with(['hd' => 'unsa.edu.pe'])->redirect();
     }
 
-    public function handleGoogleCallback()
+   
     {
         try {
 
