@@ -221,7 +221,7 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
               <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
@@ -301,10 +301,10 @@ export default {
   },
   created() {    
     this.buscarTipoGrados();
-    this.buscarInstTipo();
     if(!this.info_estudio || !this.info_estudio.id){
       this.accion = "Crear";
     } else {
+      this.buscarInstTipo();
       this.estudioForm = {
         grado_id: this.info_estudio.grado_id,
         descripcion_grado: this.info_estudio.escuela_grado,
@@ -325,6 +325,9 @@ export default {
         this.flag_mostrar_sunedu = false;
       else  
         this.flag_mostrar_sunedu = true;
+    },
+    "estudioForm.grado_id" (val){
+      this.buscarInstTipoId(val);
     }
   },
   computed: {
@@ -520,8 +523,23 @@ export default {
     },
     async buscarInstTipo() {
       let me = this;
+      me.optionsInstitucion = [];
       await axios
         .get(`api/inst_tipos/tipo-instituciones`)
+        .then(function (response) {
+          me.optionsInstitucion = response.data;
+          me.is_loading = true;
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
+    },
+    async buscarInstTipoId(id) {
+      let me = this;
+      me.optionsInstitucion = [];
+      await axios
+        // .get(`api/inst_tipos/tipo-instituciones`)
+        .get(`api/inst_tipos/${id}/tipo-instituciones`)
         .then(function (response) {
           me.optionsInstitucion = response.data;
           me.is_loading = true;

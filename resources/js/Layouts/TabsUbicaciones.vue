@@ -445,7 +445,7 @@
         </div>
         <b-row>
           <b-col class="text-center">
-            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+            <!-- <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button> -->
             <b-button v-if="accion == 'Crear'" @click="validar()" variant="success" squared
             >
               Registrar
@@ -909,7 +909,7 @@ export default {
       };
     if(this.rol!=5){
         axios
-        .post(route("trabajador.actualizar_direccion", this.persona_id), formulario)
+        .post(route("escalafon.actualizar_direccion", this.persona_id), formulario)
         .then((response) => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);

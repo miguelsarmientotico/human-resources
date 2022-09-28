@@ -15,6 +15,38 @@ class InstitucionController extends Controller
   {
       $tipo_inst = Institucion::select('id as value', 'descripcion as text')->get(); 
       return $tipo_inst;
+  } 
+
+  public function buscarInstTipoId($id)
+  {
+    $inst = Institucion::select('id as value', 'descripcion as text')
+    ->when($id == 1, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '<=' ,3);
+     })
+     ->when($id == 2, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '<=' ,3);
+     })
+     ->when($id == 3, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '<=' ,3);
+     })
+     ->when($id == 4, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '<=' ,3);
+     })
+     ->when($id == 5, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '>' ,3);
+     })
+     ->when($id == 6, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '>' ,3);
+     })
+     ->when($id == 7, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '>' ,3);
+     })
+     ->when($id == 8, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '>' ,3);
+     })
+     ->get();
+    // ->where('tipo_institucion_id', $id)->get();
+    return $inst;
   }
 
   public function index(Request $request)
