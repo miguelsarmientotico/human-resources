@@ -1,7 +1,7 @@
 <?php
 
 namespace Database\Seeders;
-
+use App\Models\TipoPuestoLaborale;
 use Illuminate\Database\Seeder;
 
 class TipoPuestoLaboraleSeeder extends Seeder

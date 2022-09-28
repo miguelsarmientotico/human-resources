@@ -1350,24 +1350,24 @@ export default {
 
     ordenarDependencias() {
       let dependenciasRes = [];
-      //const dependenciasTemp = this.dependencias.filter(element => element.parent_id===null);
-      //for(let i = 0;i<dependenciasTemp.length; i++){
-        //dependenciasTemp[i].nombre = `${i+1}. ${dependenciasTemp[i].nombre}`;
-        //dependenciasRes.push(dependenciasTemp[i]);
-        //let dependenciast = this.dependencias.filter(element => element.parent_id===dependenciasTemp[i].id);
-        //this.dependenciasAnidadas(dependenciast);
-      //}
-      //return dependenciasRes;
-      return this.dependencias;
+      const dependenciasTemp = this.dependencias.filter(element => element.parent_id===null);
+      for(let i = 0;i<dependenciasTemp.length; i++){
+        dependenciasTemp[i].nombre = `${i+1}. ${dependenciasTemp[i].nombre}`;
+        dependenciasRes.push(dependenciasTemp[i]);
+        let dependenciast = this.dependencias.filter(element => element.parent_id===dependenciasTemp[i].id);
+        dependenciast.length!==0?this.dependenciasAnidadas(`${i+1}.`,dependenciasRes, dependenciast):null;
+      }
+      return dependenciasRes;
+      //return this.dependencias;
     },
 
-    dependenciasAnidadas(dependenciast) {
-      debugger;
+    dependenciasAnidadas(orden, dependenciasRes, dependenciast) {
+      //debugger;
       for(let j = 0;j<dependenciast.length; j++){
-        dependenciast[j].nombre = `${i+1}.${j+1}. ${dependenciast[j].nombre}`;
+        dependenciast[j].nombre = `${orden}${j+1}. ${dependenciast[j].nombre}`;
         dependenciasRes.push(dependenciast[j]);
         let dependenciasTemp = this.dependencias.filter(element => element.parent_id===dependenciast[j].id);
-        !dependenciasTemp?null:this.dependenciasAnidadas(dependenciasTemp);
+        dependenciasTemp.length!==0?this.dependenciasAnidadas(`${orden}${j+1}.`,dependenciasRes, dependenciasTemp):null;
       }
     },
     
