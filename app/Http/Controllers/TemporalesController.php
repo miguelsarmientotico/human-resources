@@ -55,8 +55,8 @@ class TemporalesController extends Controller
         $temp_personas->path = $finduser->path;
         $temp_personas->sexo = $finduser->sexo;
         // $temp_personas->sexo = "Masculino";
-        // $temp_personas->estado_civil = $finduser->estado_civil;
-        $temp_personas->estado_civil = "Soltero";
+        $temp_personas->estado_civil = $finduser->estado_civil;
+        // $temp_personas->estado_civil = "Soltero";
         if($temp_personas->save())
           \Log::info("Persona Creada");
     }
