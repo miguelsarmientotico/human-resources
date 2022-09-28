@@ -8,6 +8,7 @@ use App\Models\TipoInstitucion;
 use App\Models\Ubigeo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class InstitucionController extends Controller
 {
@@ -19,7 +20,8 @@ class InstitucionController extends Controller
 
   public function buscarInstTipoId($id)
   {
-    $inst = Institucion::select('id as value', 'descripcion as text')
+    // $inst = Institucion::select('id as value', 'descripcion as text', 'ubigeo_id')
+    $inst = Institucion::select('id as value', DB::raw("CONCAT(descripcion, ' - ', ubigeo_id) as text"))
     ->when($id == 1, function ($q) use ($id) {
       return $q->where('tipo_institucion_id', '<=' ,3);
      })
@@ -41,7 +43,7 @@ class InstitucionController extends Controller
      ->when($id == 7, function ($q) use ($id) {
       return $q->where('tipo_institucion_id', '>' ,3);
      })
-     ->when($id == 8, function ($q) use ($id) {
+     ->when($id >= 8, function ($q) use ($id) {
       return $q->where('tipo_institucion_id', '>' ,3);
      })
      ->get();
