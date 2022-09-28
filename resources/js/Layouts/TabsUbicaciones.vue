@@ -445,7 +445,7 @@
         </div>
         <b-row>
           <b-col class="text-center">
-            <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button>
+            <!-- <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button> -->
             <b-button v-if="accion == 'Crear'" @click="validar()" variant="success" squared
             >
               Registrar
