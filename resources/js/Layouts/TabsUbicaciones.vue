@@ -907,9 +907,10 @@ export default {
         //id_ubicacion: this.direcciones_id[1],
         //id_dni: this.direcciones_id[2],
       };
+      //asdas
     if(this.rol!=5){
         axios
-        .post(route("trabajador.actualizar_direccion", this.persona_id), formulario)
+        .post(route("escalafon.actualizar_direccion", this.persona_id), formulario)
         .then((response) => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
