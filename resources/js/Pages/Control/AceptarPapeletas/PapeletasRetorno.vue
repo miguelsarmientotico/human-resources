@@ -28,7 +28,7 @@
           scrollable
           >
           <b v-if="papeleta">
-              Papeleta de retorno desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + 
+              Papeleta de retorno del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + 
               papeleta.contrato.persona.apellido_materno + ', ' + papeleta.contrato.persona.nombres}}
           </b>
           <br>
@@ -124,7 +124,7 @@ export default {
         events: [],
         eventClick: function(view) {
           this.papeleta = this.calendarOptions.events.find(event => event.id == view.event._def.publicId);
-          if(this.papeleta.jefe_retorno_id === null){
+          if(this.papeleta.jefe_retorno_id === null && this.papeleta.fecha === moment().format('YYYY-MM-DD')){
             this.hora_retorno = moment().format('HH:mm'); 
             this.modalShow = true;
           }
@@ -164,14 +164,16 @@ export default {
         const papeletas = response.data;
         papeletas.forEach(papeleta => {
           papeleta.start = papeleta.fecha + "T" + papeleta.hora_salida;
-          papeleta.end = papeleta.fecha + "T" + papeleta.hora_retorno_propuesto;
+          // papeleta.end = papeleta.fecha + "T" + papeleta.hora_retorno_propuesto;
           papeleta.title = papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
           papeleta.contrato.persona.nombres;
           if(papeleta.jefe_retorno_id === null){
+            papeleta.end = papeleta.fecha + "T" + papeleta.hora_retorno_propuesto;
             // papeleta.title = 'Pendiente: ' + papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
             // papeleta.contrato.persona.nombres;
             papeleta.color = 'orange';  
           }else{
+            papeleta.end = papeleta.fecha + "T" + papeleta.hora_retorno;
             // papeleta.title = 'Aceptado: ' + papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
             // papeleta.contrato.persona.nombres;
             papeleta.color = 'green';  

@@ -23,4 +23,8 @@ class Papeleta extends Model
     public function dependencia_destino(){
         return $this->belongsTo(Dependencia::class, 'dependencia_destino_id', 'id');
     }
+
+    public function tipo_papeleta(){
+        return $this->belongsTo(TipoPapeleta::class, 'tipo_papeleta_id', 'id')->withTrashed(); 
+    }
 }
