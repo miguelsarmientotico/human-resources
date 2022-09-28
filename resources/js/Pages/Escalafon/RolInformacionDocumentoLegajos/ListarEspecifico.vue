@@ -251,7 +251,7 @@ export default {
       totalRows: 1,
       currentPage: 1,
       perPage: 15,
-      pageOptions: [30, 50, 100],
+      pageOptions: [15, 30, 50, 100],
       sortBy: null,
       sortDesc: false,
       sortDirection: "asc",
