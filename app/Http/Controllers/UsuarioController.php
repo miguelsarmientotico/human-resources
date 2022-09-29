@@ -134,6 +134,8 @@ class UsuarioController extends Controller
      */
     public function update(Request $request, User $usuario)
     {
+        Log::info("entre");
+        Log::info($request);
         try {
             $usuario->name = $request->name;
             $usuario->email = $request->email;

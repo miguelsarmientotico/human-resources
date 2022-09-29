@@ -154,10 +154,30 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
   Route::name('admin.')->prefix('admin')->group(function () {
     Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
   });
+
+  Route::name('trabajador.')->prefix('trabajador')->group(function () {
+    Route::get('/reportes', [ReporteController::class, 'showDashboard'])->name('dashboard');
+  });
+
+  // Route::name('escalafon.')->prefix('escalafon')->group(function () {
+  //   Route::get('/reportes', [ReporteController::class, 'showDashboard'])->name('dashboard');
+  // });
   
 });
+// Route::group(['middleware' => ['role:Visitante']], function () {
+//   Route::name('escalafon.')->prefix('escalafon')->group(function () {
+//     Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
+//   });
 
-Route::group(['middleware' => ['role:Trabajador']], function () {
+//   Route::name('admin.')->prefix('admin')->group(function () {
+//     Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
+//   });
+  
+// });
+
+
+
+Route::group(['middleware' => ['role:Trabajador|Visitante']], function () {
   Route::name('admin.')->prefix('admin')->group(function () {
     Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
   });
@@ -230,7 +250,7 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
   });
 });
 
-Route::group(['middleware' => ['role:Escalafon']], function () {
+Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
@@ -655,7 +675,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
   });
-  Route::group(['middleware' => ['role:Escalafon']], function () {
+  Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
     Route::name('control.')->prefix('control')->group(function () {
       //Configuracion
       Route::get('/configuracion_control', [ConfiguracionControlController::class, 'show'])->name('configuracion_control.show');
