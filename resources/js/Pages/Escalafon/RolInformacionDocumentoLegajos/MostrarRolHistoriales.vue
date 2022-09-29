@@ -747,7 +747,6 @@ export default {
         return;
       }
       await this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
-      debugger;
       this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo; 
       this.tabRol = true;
       this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo; 
@@ -813,7 +812,6 @@ export default {
         });
     },
      showDocumentEspecific(documento_legajo) {
-      debugger;
       
       if(documento_legajo===null){
         window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);

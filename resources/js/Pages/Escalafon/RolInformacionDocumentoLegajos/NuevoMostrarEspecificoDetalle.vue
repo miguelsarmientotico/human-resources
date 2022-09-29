@@ -405,7 +405,7 @@
                             </inertia-link>
                             <inertia-link v-if="!row.item.deleted_at" class="btn btn-primary btn-sm"
                               :href="route('escalafon.historialinformacionrolshow', row.item.id)">
-                              <b-icon icon="eye" v-on:click="showDocumentEspecific(row.item.documento_legajo)"></b-icon>
+                              <b-icon icon="eye" ></b-icon>
                             </inertia-link>
                             <b-button v-if="!row.item.deleted_at" variant="danger" size="sm" title="Eliminar"
                               @click="eliminarHistorial(row.item)">
@@ -1468,7 +1468,6 @@ export default {
         return;
       }
       await this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
-      debugger;
       this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo; 
       this.tabRol = true;
       this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo; 
@@ -1534,7 +1533,6 @@ export default {
         });
     },
      showDocumentEspecific(documento_legajo) {
-      debugger;
       
       if(documento_legajo===null){
         window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
