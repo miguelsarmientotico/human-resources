@@ -34,39 +34,30 @@ class HistorialesExport implements FromCollection
 
     public function collection()
     {
-        $query = Historial::join('postulantes', 'postulantes.id', '=', 'inscripciones.postulante_id')
-        ->where('inscripciones.proceso_fase_id', $this->proceso_fase_id)
-        ->where('inscripciones.estado', config('admision.estado_inscripcion.ingresante'));
+        $query = Historial::select('*');
+        if($this->persona !== null){
+
+        }
+        if($this->rol_informacion_documento_legajo !== null){
+
+        }
+        if($this->informacion_rol !== null){
+
+        }
+        if($this->informacion_rol === null && $this->rol_informacion_documento_legajo === null && $this->persona === null){
+            $query = null;
+        }
+        if($this->fecha_inicio !== null){
+
+        }
+        if($this->fecha_fin !== null){
+
+        }
+        if($this->tipo_eventos !== null){
+
+        }
 
         $inscritos = $query->get();
-        
-        foreach ($inscritos as $key => $inscripcion) {
-            
-            $ingresante_anterior = IngresanteAnterior::with('escuela')
-            ->where('nrex', $inscripcion->nrex)
-            //->where('apn', $inscripcion->apn)
-            ->where('fnac', $inscripcion->fnac)
-            ->where('sex', $inscripcion->sexo)
-            ->where('aing', $inscripcion->aing)
-            ->first();
-            
-            $inscripcion->programa_estudios=$inscripcion->escuela->nesc;
-            $inscripcion->regu = $ingresante_anterior->regu;
-            $inscripcion->nues = $ingresante_anterior->nues;
-            $inscripcion->n_nues = $ingresante_anterior->n_nues;
-            $inscripcion->espe = $ingresante_anterior->espe;
-            $inscripcion->n_espe = $ingresante_anterior->n_espe;
-            $inscripcion->cui = $ingresante_anterior->cui;
-            $inscripcion->nota = $ingresante_anterior->nota;
-            $inscripcion->mail = $ingresante_anterior->mail;
-
-            if($inscripcion->especialidad){
-                $inscripcion->especialidad_n=$inscripcion->especialidad->nomesp;
-            }else{
-                $inscripcion->numesp=null;
-            }
-        }
-        //\Log::debug(["query_counter"=>$query->count()]);
         
         return $inscritos;
 

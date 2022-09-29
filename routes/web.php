@@ -303,6 +303,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::post('/historiales/{historial}/restaurar', [HistorialController::class, 'restore'])->name('historiales.restore');
     Route::resource('historiales', HistorialController::class);
+    Route::get('/historiales/export', [HistorialController::class, 'exportHistorial'])->name('historiales.export');
 
     Route::get('/historialrol/{rol_informacion_documento_legajo}', [HistorialController::class, 'historialrol'])->name('historialrol');
 
