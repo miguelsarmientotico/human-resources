@@ -400,9 +400,9 @@
                             <b-badge v-else variant="secondary">Inactivo</b-badge>
                           </template>
                           <template v-slot:cell(acciones)="row">
-                            <inertia-link class="btn btn-success btn-sm">
-                              <b-icon icon="file-arrow-down-fill" v-on:click="showDocumentEspecific(row.item.documento_legajo)"></b-icon>
-                            </inertia-link>
+                            <b-button :href="showDocumentEspecific(row.item.documento_legajo)">
+                              <b-icon icon="file-arrow-down-fill"></b-icon>
+                            </b-button>
                             <inertia-link v-if="!row.item.deleted_at" class="btn btn-primary btn-sm"
                               :href="route('escalafon.historialinformacionrolshow', row.item.id)">
                               <b-icon icon="eye" ></b-icon>
@@ -1535,12 +1535,12 @@ export default {
      showDocumentEspecific(documento_legajo) {
       
       if(documento_legajo===null){
-        window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
-        //return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
+        //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
+        return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
 
       }
-      window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`);
-      //return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
+      //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`);
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
     },
     async restaurarHistorial(item) {
       this.$bvModal
