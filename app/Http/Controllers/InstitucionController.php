@@ -21,7 +21,8 @@ class InstitucionController extends Controller
   public function buscarInstTipoId($id)
   {
     // $inst = Institucion::select('id as value', 'descripcion as text', 'ubigeo_id')
-    $inst = Institucion::select('id as value', DB::raw("CONCAT(descripcion, ' - ', ubigeo_id) as text"))
+    $inst = Institucion::select('instituciones.id as value', DB::raw("CONCAT(instituciones.descripcion, ' - ', ubigeos.description) as text"))
+    ->join('ubigeos', 'ubigeos.id', 'instituciones.ubigeo_id')
     ->when($id == 1, function ($q) use ($id) {
       return $q->where('tipo_institucion_id', '<=' ,3);
      })
