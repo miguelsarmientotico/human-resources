@@ -358,7 +358,16 @@
                             </b-col>
                             <b-col>
                               <div class="row justify-content-center ">
-                                <b-button >Exportar PDF</b-button>
+                                <b-button @click="exportExcel()">
+                                Descargar Excel
+                                </b-button>
+                                <download-excel
+                                  :data="data"
+                                  :fields="getFields()"
+                                  ref="generator"
+                                  :name="(name = getName())"
+                                  style="display: none"
+                                > Descargar Excel</download-excel>
                               </div>
                             </b-col>
                           </b-row>
@@ -391,12 +400,12 @@
                             <b-badge v-else variant="secondary">Inactivo</b-badge>
                           </template>
                           <template v-slot:cell(acciones)="row">
-                            <inertia-link class="btn btn-success btn-sm">
-                              <b-icon icon="file-arrow-down-fill" v-on:click="showDocumentEspecific(row.item.documento_legajo)"></b-icon>
-                            </inertia-link>
+                            <b-button :href="showDocumentEspecific(row.item.documento_legajo)">
+                              <b-icon icon="file-arrow-down-fill"></b-icon>
+                            </b-button>
                             <inertia-link v-if="!row.item.deleted_at" class="btn btn-primary btn-sm"
                               :href="route('escalafon.historialinformacionrolshow', row.item.id)">
-                              <b-icon icon="eye" v-on:click="showDocumentEspecific(row.item.documento_legajo)"></b-icon>
+                              <b-icon icon="eye" ></b-icon>
                             </inertia-link>
                             <b-button v-if="!row.item.deleted_at" variant="danger" size="sm" title="Eliminar"
                               @click="eliminarHistorial(row.item)">
@@ -670,6 +679,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import JsonExcel from "vue-json-excel";
 
 export default {
   name: "ubigeos.mostrar",
@@ -704,7 +714,8 @@ export default {
     "documento_patrimonio_concepto_planillas"
   ],
   components: {
-    AdminLayout
+    AdminLayout,
+    downloadExcel: JsonExcel
   },
   data() {
     return {
@@ -759,6 +770,7 @@ export default {
         { key: "acciones", label: "ACCIONES", class: "text-center" },
       ],
       roleUpdatelist:[],
+      data: [],
       index: 1,
       totalRows: 1,
       currentPage: 1,
@@ -1140,6 +1152,28 @@ export default {
     },
   },
   methods: {
+    getName() {
+      return (
+        "historial.xls"
+      );
+    },
+    getFields(){
+      var fieldsHistorial = {
+        id: "id",
+        tipo_periodo_id: "tipo_periodo.descripcion",
+        fecha_inicio: "fecha_inicio",
+        fecha_fin: "fecha_fin",
+        day_count: "day_count",
+      };
+      return fieldsHistorial;
+    },
+    exportExcel() {
+      if (this.data.length > 0) {
+        this.$refs.generator.generate();
+      } else {
+        alert("No existen filas para generar el excel");
+      }
+    },
     calcularMonto(lista_patrimonio_concepto){
       this.monto_pago_total = 0;
       for(let i of lista_patrimonio_concepto){
@@ -1324,7 +1358,7 @@ export default {
 
       return promise.then((response) => {
         const tipo_periodos = response.data;
-        //this.totalRows = response.data.total;
+        this.data = response.data;
         return tipo_periodos || [];
       });
     },
@@ -1434,7 +1468,6 @@ export default {
         return;
       }
       await this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
-      debugger;
       this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo; 
       this.tabRol = true;
       this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo; 
@@ -1500,15 +1533,14 @@ export default {
         });
     },
      showDocumentEspecific(documento_legajo) {
-      debugger;
       
       if(documento_legajo===null){
-        window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
-        //return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
+        //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
+        return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
 
       }
-      window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`);
-      //return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
+      //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`);
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
     },
     async restaurarHistorial(item) {
       this.$bvModal
