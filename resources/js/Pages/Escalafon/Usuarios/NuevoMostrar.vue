@@ -60,7 +60,7 @@
                     </b-form-group>
                     <b-form-group
                         id="input-group-4"
-                        label="Roles:"
+                        label="Roles2:"
                         label-for="checkboxes"
                     >
                         <b-col cols="6">

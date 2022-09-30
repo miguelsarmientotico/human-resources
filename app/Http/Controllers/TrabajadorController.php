@@ -85,7 +85,10 @@ class TrabajadorController extends Controller
         foreach($user_rol as $ur){
               if($ur->name === "Superadmin" || $ur->name === "Trabajador"){
                 $rol = 5;
-            }
+              }
+              if($ur->name === "Visitante"){
+                $rol = 'visitante';
+              }
 
         }
        
@@ -288,7 +291,8 @@ class TrabajadorController extends Controller
         $info_foto = ($info_foto != null) ? $info_foto : null;
         $info_pn = ($info_pn != null) ? $info_pn : null;
 
-        return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol','info_cv','info_foto','info_pn','info_contacto'));
+        if($rol!='visitante')
+            return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol','info_cv','info_foto','info_pn','info_contacto'));
     }
     public function actualizarDocumentos()
     {

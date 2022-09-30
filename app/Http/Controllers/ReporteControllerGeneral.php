@@ -726,12 +726,13 @@ public function listarVacunaPersona(Request $request){
              // \Log::info($personal);
              $listaTemp=collect([]);
              $personal= new Persona();
-             $temporal = TemporalPersona::select('id','dni','correo')->get();
+            //  $temporal = TemporalPersona::select('id','dni','correo')->get();
+             $temporal = Persona::select('*')->get();
          
              try{
                  foreach ($temporal as $key => $detalle) {
-                     $x = (object) array('dni'=>trim($detalle->dni),
-                                         'correo'=>trim($detalle->correo));
+                     $x = (object) array('nombres'=>trim($detalle->nombres),
+                                         'apellido_paterno'=>trim($detalle->apellido_paterno));
                      // $listaTemp->push($x);
                      $listPersona = Persona::select('personas.*','documento_identidades.numero_documento')
                      ->join('documento_identidades','personas.id','=', 

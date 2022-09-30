@@ -35,9 +35,12 @@ class LoginWithGoogleController extends Controller
             // Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
-                
+                $user_rol= ModelRoles::select("roles.name")
+                ->join('roles','model_has_roles.role_id','=','roles.id')
+                ->where('model_id',$finduser->id)
+                ->where('roles.name','Visitante')->first();
                 $qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
-                if(!$qryTempPersona){
+                if(!$qryTempPersona && !$user_rol){
                     $finduser2 = Persona::where('correo_institucional', $google_user->email)->first();
                     $automatizacion = new AutomatizacionController;
                     $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
