@@ -28,7 +28,7 @@
           scrollable
           >
           <b v-if="papeleta">
-              Papeleta de salida desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + 
+              Papeleta de salida del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + 
               papeleta.contrato.persona.apellido_materno + ', ' + papeleta.contrato.persona.nombres}} hacia "{{papeleta.dependencia_destino ? papeleta.dependencia_destino.nombre : papeleta.destino}}"
           </b>
           <br>
@@ -152,7 +152,7 @@ export default {
         ],
         eventClick: function(view) {
           this.papeleta = this.calendarOptions.events.find(event => event.id == view.event._def.publicId);
-          if(this.papeleta.estado === 'Pendiente'){
+          if(this.papeleta.estado === 'Pendiente' && this.papeleta.fecha === moment().format('YYYY-MM-DD')){
             this.modalShow = true;
           }
         }.bind(this)

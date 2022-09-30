@@ -233,7 +233,8 @@
           <div v-if="this.tamaño_maximo_archivo == false">
             <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
           </div>
-          <b-form-group
+          <div v-if="accion != 'Mostrar'">
+            <b-form-group
               :state="validar_declaracion_jurada"
               invalid-feedback="Debe Aceptar los Términos y Condiciones"               
           >
@@ -243,17 +244,18 @@
               "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
             </b-alert>
           </b-form-group>
+          </div>
         </b-card-body>
       </b-row>
       <b-row class="text-center">
         <b-col>
-          <b-button
+          <!-- <b-button
             squared
             v-if="accion == 'Crear' || accion == 'Editar'"
             variant="danger"
             @click="limpiar"
             >Limpiar</b-button
-          >
+          > -->
           <b-button
             squared
             v-if="accion == 'Crear'"
