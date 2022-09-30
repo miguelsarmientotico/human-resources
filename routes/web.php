@@ -717,7 +717,8 @@ Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
     });
   });
 });
-Route::group(['middleware' => ['role:Escalafon']], function () {
+
+Route::group(['middleware' => ['role:Escalafon|Trabajador']], function () {
   Route::name('control.')->prefix('control')->group(function () {
     //Mis Previas
     Route::get('/previa_vacaciones/iniciar', function () {
