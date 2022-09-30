@@ -252,7 +252,6 @@ class PapeletaController extends Controller
     public function listarPapeletas(Request $request)
     {
         $contrato_jefe = $this->contratoActual(true);
-        
         if($contrato_jefe){
             $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
             $papeletas_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
@@ -385,8 +384,8 @@ class PapeletaController extends Controller
     public function llegadaPapeleta(Request $request, Papeleta $papeleta)
     {
         try {
-                $papeleta->hora_retorno = $request->hora_retorno;
-                $papeleta->jefe_llegada_id = Auth::id();
+            $papeleta->hora_retorno = $request->hora_retorno;
+            $papeleta->jefe_llegada_id = Auth::id();
             $papeleta->update();
 
             $result = ['successMessage' => 'Papeleta actualizada con Éxito','error' => false];

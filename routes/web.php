@@ -720,7 +720,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
         return Inertia::render('Control/AceptarPapeletas/PapeletasLlegada');
       })->name('papeletas_llegada.iniciar');
       Route::get('/papeletas_llegada', [PapeletaController::class, 'listarPapeletasLlegada'])->name('papeletas_llegada.listar');
-      Route::post('/papeleta_llegada/{papeleta}', [PapeletaController::class, 'retornoPapeleta'])->name('papeleta.llegada');
+      Route::post('/papeleta_llegada/{papeleta}', [PapeletaController::class, 'llegadaPapeleta'])->name('papeleta.llegada');
     });
   });
 });
