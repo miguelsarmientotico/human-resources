@@ -420,6 +420,10 @@ export default {
               name: "Papeletas de Retorno",
               path: route("control.papeletas_retorno.iniciar"),
             },
+            {
+              name: "Papeletas de Llegada",
+              path: route("control.papeletas_llegada.iniciar"),
+            },
           ],
           icon: "uil-user",
         },
