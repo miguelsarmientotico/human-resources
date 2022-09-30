@@ -252,7 +252,6 @@ class PapeletaController extends Controller
     public function listarPapeletas(Request $request)
     {
         $contrato_jefe = $this->contratoActual(true);
-        
         if($contrato_jefe){
             $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
             $papeletas_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
@@ -287,7 +286,25 @@ class PapeletaController extends Controller
         return $papeletas;
     }
 
+    //listado en dependencia destino
     public function listarPapeletasRetorno(Request $request)
+    {
+        $contrato_jefe = $this->contratoActual(true);
+        
+        if($contrato_jefe){
+            $papeletas = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
+                    ->where('dependencia_destino_id', $contrato_jefe->dependencia_id)
+                    ->where('estado', 'Aceptado')
+                    ->whereNotNull('jefe_id')
+                    ->get();
+        }else{
+            $papeletas = array();
+        }
+
+        return $papeletas;
+    }
+
+    public function listarPapeletasLlegada(Request $request)
     {
         $contrato_jefe = $this->contratoActual(true);
         
@@ -295,7 +312,7 @@ class PapeletaController extends Controller
             $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
             $papeletas_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
                     ->whereIn('estado', ['Aceptado'])
-                    ->whereNotNull('jefe_id')
+                    ->whereNotNull('jefe_retorno_id')
                     ->whereHas('contrato', function($query) use($contrato_jefe) {
                         $query->where('dependencia_id', $contrato_jefe->dependencia_id)
                             ->when($contrato_jefe->dependencia->parent, function ($query) use($contrato_jefe){
@@ -306,7 +323,7 @@ class PapeletaController extends Controller
 
             $papeletas_sub_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
                     ->whereIn('estado', ['Aceptado'])
-                    ->whereNotNull('jefe_id')
+                    ->whereNotNull('jefe_retorno_id')
                     ->whereHas('contrato', function($query) use($sub_dependencias) {
                         $query->whereIn('dependencia_id', $sub_dependencias)
                             ->where('es_jefe', true);
@@ -315,12 +332,6 @@ class PapeletaController extends Controller
 
             $merged = $papeletas_dependencia->merge($papeletas_sub_dependencia);
             $papeletas = $merged->all();
-            
-            // $papeletas = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
-            //         ->where('dependencia_destino_id', $contrato_jefe->dependencia_id)
-            //         ->where('estado', 'Aceptado')
-            //         ->whereNotNull('jefe_id')
-            //         ->get();
         }else{
             $papeletas = array();
         }
@@ -357,13 +368,29 @@ class PapeletaController extends Controller
     public function retornoPapeleta(Request $request, Papeleta $papeleta)
     {
         try {
-            $papeleta->hora_retorno = $request->hora_retorno;
+            // $papeleta->hora_retorno = $request->hora_retorno;
             $papeleta->jefe_retorno_id = Auth::id();
             $papeleta->update();
 
             $result = ['successMessage' => 'Papeleta actualizada con Éxito','error' => false];
         } catch (\Throwable $e) {
             Log::warning('PapeletaController@retornoPapeleta, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta','error' => true];
+        }
+        
+        return $result;
+    }
+
+    public function llegadaPapeleta(Request $request, Papeleta $papeleta)
+    {
+        try {
+            $papeleta->hora_retorno = $request->hora_retorno;
+            $papeleta->jefe_llegada_id = Auth::id();
+            $papeleta->update();
+
+            $result = ['successMessage' => 'Papeleta actualizada con Éxito','error' => false];
+        } catch (\Throwable $e) {
+            Log::warning('PapeletaController@llegadaPapeleta, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $result = ['errorMessage' => 'No se pudo actualizar la Papeleta','error' => true];
         }
         

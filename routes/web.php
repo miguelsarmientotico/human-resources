@@ -716,6 +716,11 @@ Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
       })->name('papeletas_retorno.iniciar');
       Route::get('/papeletas_retorno', [PapeletaController::class, 'listarPapeletasRetorno'])->name('papeletas_retorno.listar');
       Route::post('/retorno_papeleta/{papeleta}', [PapeletaController::class, 'retornoPapeleta'])->name('papeleta.retorno');
+      Route::get('/papeletas_llegada/iniciar', function () {
+        return Inertia::render('Control/AceptarPapeletas/PapeletasLlegada');
+      })->name('papeletas_llegada.iniciar');
+      Route::get('/papeletas_llegada', [PapeletaController::class, 'listarPapeletasLlegada'])->name('papeletas_llegada.listar');
+      Route::post('/papeleta_llegada/{papeleta}', [PapeletaController::class, 'llegadaPapeleta'])->name('papeleta.llegada');
     });
   });
 });
