@@ -17,6 +17,9 @@ class PersonaController extends Controller
     }
 
     $query = Persona::where('apellido_paterno', 'like', '%' . $request->filter . '%')
+    ->where('apellido_paterno', 'like', '%' . $request->filter . '%')
+    ->where('apellido_materno', 'like', '%' . $request->filter . '%')
+    ->where('nombres', 'like', '%' . $request->filter . '%')
       ->orderBy('id', 'ASC');
 
     $sortby = $request->sortby;

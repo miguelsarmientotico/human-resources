@@ -36,6 +36,9 @@ class PersonalController extends Controller
             return Inertia::render('Escalafon/ListarLegajo');
         }
         $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%')
+                ->orWhere('apellido_paterno', 'ilike', '%' . $request->filter . '%')
+                ->orWhere('apellido_materno', 'ilike', '%' . $request->filter . '%')
+                ->orWhere('documento_identidades.numero_documento', 'ilike', '%' . $request->filter . '%')
             ->leftJoin('documento_identidades', function ($join) {
                 $join->on('documento_identidades.persona_id', 'personas.id')
                 ->where('documento_identidades.es_principal', true);
