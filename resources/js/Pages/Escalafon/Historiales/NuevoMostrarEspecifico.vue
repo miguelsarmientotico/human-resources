@@ -42,10 +42,10 @@
                   <br>{{persona.correo_institucional}}
                 </p>
               </center>
-              <center v-if="documento_identidad">
+              <center v-if="persona.documento_identidad">
                 <p>
                   <b>Documento Identidad: </b>
-                  <br>{{documento_identidad.numero_documento}}
+                  <br>{{persona.documento_identidad.numero_documento}}
                 </p>
               </center>
               <center>
@@ -216,6 +216,11 @@
                         {{ $page.props.errors.descripcion }}
                       </div>
                     </b-form-group>
+                    <b-form-group id="input-group-2" label="Documento Subido Previamente:" label-for="input-2">
+                      <b-button :href="showDocumentEspecific(historiale.documento_legajo)" variant="success">
+                        Ver
+                      </b-button>
+                    </b-form-group>
                     <div class="my-3">
                     </div>
                     <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
@@ -295,12 +300,20 @@ export default {
         tipo_periodo_id: this.historiale.tipo_periodo_id,
         fecha_inicio: this.historiale.fecha_inicio,
         fecha_fin: this.historiale.fecha_fin,
-        informacion_rol_id: this.historiale.informacion_rol_id
+        informacion_rol_id: this.historiale.informacion_rol_id,
+        tipo_documento_legajo_id: this.historiale.documento_legajo.tipo_documento_legajo_id
       };
       this.accion = "Mostrar";
     }
   },
   methods: {
+    showDocumentEspecific(documento_legajo) {
+      // console.log();
+      if (documento_legajo === null) {
+        return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
+      }
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
+    },
     registrar() {
       try{
         if(this.institucionForm.informacion_rol_id===null){
@@ -313,9 +326,9 @@ export default {
       this.$inertia.post(route("escalafon.historiales.store"), this.institucionForm);
     },
     actualizar() {
-      // debugger;
+       debugger;
       // console.log("this.legajoForm:", this.legajoForm);
-      this.$inertia.put(route("escalafon.historialinformacionrolupdate", [this.historiale.id]), this.institucionForm);
+      this.$inertia.post(route("escalafon.historialinformacionrolupdate", [this.historiale.id]), {...this.institucionForm});
     },
     cancelar() {
       this.$inertia.get(route("escalafon.historiales.index"));

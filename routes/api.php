@@ -87,6 +87,7 @@ Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {
 });
 Route::name('inst_tipos.')->prefix('inst_tipos')->group(function () {
     Route::get('/tipo-instituciones', [InstitucionController::class, 'buscarInstTipo']);
+    Route::get('/{id}/tipo-instituciones', [InstitucionController::class, 'buscarInstTipoId'])->name('tipo-instituciones');
 });
 
 Route::name('ubig_tipos.')->prefix('ubig_tipos')->group(function () {

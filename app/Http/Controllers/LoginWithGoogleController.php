@@ -31,10 +31,11 @@ class LoginWithGoogleController extends Controller
             $google_user = Socialite::driver('google')->stateless()->user();
             $finduser = User::where('email', $google_user->email)->first();
 
-            //dd($finduser);
+            // dd($finduser);
             // Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
+                
                 $qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
                 if(!$qryTempPersona){
                     $finduser2 = Persona::where('correo_institucional', $google_user->email)->first();

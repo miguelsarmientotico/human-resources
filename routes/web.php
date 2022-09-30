@@ -303,6 +303,7 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
 
     Route::post('/historiales/{historial}/restaurar', [HistorialController::class, 'restore'])->name('historiales.restore');
     Route::resource('historiales', HistorialController::class);
+    Route::get('/historiales/export', [HistorialController::class, 'exportHistorial'])->name('historiales.export');
 
     Route::get('/historialrol/{rol_informacion_documento_legajo}', [HistorialController::class, 'historialrol'])->name('historialrol');
 
@@ -314,7 +315,8 @@ Route::group(['middleware' => ['role:Escalafon']], function () {
     Route::get('/historialinformacionrol/{informacion_role}', [HistorialController::class, 'historialinformacionrol'])->name('historialinformacionrol');
     Route::get('/historialinformacionrolcreate/{informacion_role}', [HistorialController::class, 'historialinformacionrolcreate'])->name('historialinformacionrolcreate');
     Route::get('/historialinformacionrolshow/{historiale}', [HistorialController::class, 'historialinformacionrolshow'])->name('historialinformacionrolshow');
-    Route::put('/historialinformacionrolupdate/{historiale}', [HistorialController::class, 'historialinformacionrolupdate'])->name('historialinformacionrolupdate');
+    Route::post('/historialinformacionrolupdate/{historiale}', [HistorialController::class, 'historialinformacionrolupdate'])->name('historialinformacionrolupdate');
+    //Route::post('/historialinformacionrolupdate/{historiale}', [HistorialController::class, 'historialinformacionrolupdate'])->name('historialinformacionrolupdate');
 
     Route::get('/historial_rol_show/{rol_informacion_documento_legajo}', [HistorialController::class, 'historialrolshow'])->name('historial_rol_show');
     Route::get('/historial_rol_index', [HistorialController::class, 'historialrolindex'])->name('historial_rol_index');

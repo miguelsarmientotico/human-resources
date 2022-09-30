@@ -269,7 +269,7 @@
         </b-row>
         <b-row>
           <b-col class="text-center">
-            <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+            <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
             <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
             >
               Registrar

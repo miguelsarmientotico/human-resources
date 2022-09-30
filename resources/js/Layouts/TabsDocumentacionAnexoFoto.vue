@@ -76,6 +76,12 @@
                 </div>
               </div>
             </div>
+          <div v-if="this.es_pdf == false">
+            <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
+          </div>              
+          <div v-if="this.tamaño_maximo_archivo == false">
+            <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
+          </div>
           <div v-if="accion != 'Mostrar'">          
             <b-form-group
                 :state="validar_declaracion_jurada"
@@ -91,13 +97,13 @@
         </b-row>
         <b-row>
           <b-col class="text-center">
-            <b-button
+            <!-- <b-button
               squared
               v-if="accion == 'Crear' || accion == 'Editar'"
               variant="danger"
               @click="limpiar"
               >Limpiar</b-button
-            >
+            > -->
             <b-button
               squared
               v-if="accion == 'Crear'"
@@ -136,6 +142,8 @@ export default {
   },
   data() {
     return {
+      tamaño_maximo_archivo:null,
+      es_pdf:null,
       id_archivo: null,
       accion: "",
       has_file: false,
@@ -249,9 +257,13 @@ export default {
       );
     },
     verNombreArchivo(event) {
-      this.$forceUpdate();
-      this.files.file_doc = event.target.files[0];
-      this.files.status_doc = true;
+      this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
+      this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
+      if(this.es_pdf && this.tamaño_maximo_archivo){
+        this.$forceUpdate();
+        this.files.file_doc = event.target.files[0];
+        this.files.status_doc =  true;
+      }
     },
     limpiar() {},
   },
