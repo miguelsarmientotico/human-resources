@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Rol extends Model
+class Rol extends Role
 {
     use HasFactory,SoftDeletes;
     protected $table = 'roles';
