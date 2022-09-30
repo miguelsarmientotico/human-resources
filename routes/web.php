@@ -675,7 +675,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
     Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
   });
-  Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
+  Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function () {
     Route::name('control.')->prefix('control')->group(function () {
       //Configuracion
       Route::get('/configuracion_control', [ConfiguracionControlController::class, 'show'])->name('configuracion_control.show');
