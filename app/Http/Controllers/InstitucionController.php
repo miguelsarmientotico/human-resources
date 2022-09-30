@@ -8,6 +8,7 @@ use App\Models\TipoInstitucion;
 use App\Models\Ubigeo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class InstitucionController extends Controller
 {
@@ -15,6 +16,40 @@ class InstitucionController extends Controller
   {
       $tipo_inst = Institucion::select('id as value', 'descripcion as text')->get(); 
       return $tipo_inst;
+  } 
+
+  public function buscarInstTipoId($id)
+  {
+    // $inst = Institucion::select('id as value', 'descripcion as text', 'ubigeo_id')
+    $inst = Institucion::select('instituciones.id as value', DB::raw("CONCAT(instituciones.descripcion, ' - ', ubigeos.description) as text"))
+    ->join('ubigeos', 'ubigeos.id', 'instituciones.ubigeo_id')
+    ->when($id == 1, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '<=' ,3);
+     })
+     ->when($id == 2, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '<=' ,3);
+     })
+     ->when($id == 3, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '<=' ,3);
+     })
+     ->when($id == 4, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '<=' ,3);
+     })
+     ->when($id == 5, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '>' ,3);
+     })
+     ->when($id == 6, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '>' ,3);
+     })
+     ->when($id == 7, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '>' ,3);
+     })
+     ->when($id >= 8, function ($q) use ($id) {
+      return $q->where('tipo_institucion_id', '>' ,3);
+     })
+     ->get();
+    // ->where('tipo_institucion_id', $id)->get();
+    return $inst;
   }
 
   public function index(Request $request)

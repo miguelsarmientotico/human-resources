@@ -221,7 +221,7 @@
           </b-row>
           <b-row>
             <b-col class="text-center">
-              <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+              <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
               <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
               >
                 Registrar
@@ -301,10 +301,10 @@ export default {
   },
   created() {    
     this.buscarTipoGrados();
-    this.buscarInstTipo();
     if(!this.info_estudio || !this.info_estudio.id){
       this.accion = "Crear";
     } else {
+      this.buscarInstTipo();
       this.estudioForm = {
         grado_id: this.info_estudio.grado_id,
         descripcion_grado: this.info_estudio.escuela_grado,
@@ -321,11 +321,16 @@ export default {
   },
   watch: {
     "estudioForm.grado_id" (val){
+      this.estudioForm.institucion_id = "";
       if(val == 1 || val == 2 ||val == 3 || val == 4)
         this.flag_mostrar_sunedu = false;
       else  
         this.flag_mostrar_sunedu = true;
-    }
+      // this.optionsInstitucion = [];
+      this.buscarInstTipoId(val);
+    },
+    // "estudioForm.grado_id" (val){
+    // }
   },
   computed: {
     validar_grado() {
@@ -509,6 +514,7 @@ export default {
     },
     async buscarTipoGrados() {
       let me = this;
+      this.optionsInstitucion = [];
       await axios
         .get(`api/grad_tipos/tipo-grados`)
         .then(function (response) {
@@ -520,8 +526,23 @@ export default {
     },
     async buscarInstTipo() {
       let me = this;
+      me.optionsInstitucion = [];
       await axios
         .get(`api/inst_tipos/tipo-instituciones`)
+        .then(function (response) {
+          me.optionsInstitucion = response.data;
+          me.is_loading = true;
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
+    },
+    async buscarInstTipoId(id) {
+      let me = this;
+      me.optionsInstitucion = [];
+      await axios
+        // .get(`api/inst_tipos/tipo-instituciones`)
+        .get(`api/inst_tipos/${id}/tipo-instituciones`)
         .then(function (response) {
           me.optionsInstitucion = response.data;
           me.is_loading = true;

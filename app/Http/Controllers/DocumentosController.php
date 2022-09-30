@@ -11,10 +11,10 @@ class DocumentosController extends Controller
   public function verDocumento($id)
   {
     try {
-        \Log::warning($id);
+      \Log::warning($id);
       if($id==='null') {
         \Log::warning('existe documento+identidad');
-        $path = \Storage::path('2022/test.pdf');
+        $path = \Storage::path('public/null.pdf');
         \Log::warning($path);
         $content = file_get_contents($path, true);
         \Log::warning($content);
@@ -23,9 +23,9 @@ class DocumentosController extends Controller
         ]);
       }
       
-    $archivo= Archivo::select('*')
-      ->where('id', $id)
-      ->first();
+      $archivo= Archivo::select('*')
+        ->where('id', $id)
+        ->first();
       \Log::warning("el path si existe");
       $path = \Storage::path($archivo->path);
       $content = file_get_contents($path, true);
@@ -33,9 +33,16 @@ class DocumentosController extends Controller
         'Content-Type' => mime_content_type($path)
       ]);
     } catch (\Exception $e) {
-      \Log::warning('verDocumento: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-      $msg = "Ocurrió un error al descargar el documento";
-      return response()->json(['status' => false, 'mensaje' => $msg]);
+      $path = \Storage::path('public/error.pdf');
+      \Log::warning($path);
+      $content = file_get_contents($path, true);
+      \Log::warning($content);
+      return response($content)->withHeaders([
+        'Content-Type' => mime_content_type($path)
+      ]);
+      //\Log::warning('verDocumento: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+      //$msg = "Ocurrió un error al descargar el documento";
+      //return response()->json(['status' => false, 'mensaje' => $msg]);
     }
   }
 

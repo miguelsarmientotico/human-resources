@@ -255,7 +255,7 @@ class PapeletaController extends Controller
         
         if($contrato_jefe){
             $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
-            $papeletas_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino')
+            $papeletas_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
                     ->whereIn('estado', ['Pendiente', 'Aceptado'])
                     ->whereHas('contrato', function($query) use($contrato_jefe) {
                         $query->where('dependencia_id', $contrato_jefe->dependencia_id)
@@ -265,7 +265,7 @@ class PapeletaController extends Controller
                     })
                     ->get();
 
-            $papeletas_sub_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino')
+            $papeletas_sub_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
                     ->whereIn('estado', ['Pendiente', 'Aceptado'])
                     ->whereHas('contrato', function($query) use($sub_dependencias) {
                         $query->whereIn('dependencia_id', $sub_dependencias)
@@ -292,11 +292,35 @@ class PapeletaController extends Controller
         $contrato_jefe = $this->contratoActual(true);
         
         if($contrato_jefe){
-            $papeletas = Papeleta::with('contrato.persona', 'dependencia_destino')
-                    ->where('dependencia_destino_id', $contrato_jefe->dependencia_id)
-                    ->where('estado', 'Aceptado')
+            $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
+            $papeletas_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
+                    ->whereIn('estado', ['Aceptado'])
                     ->whereNotNull('jefe_id')
+                    ->whereHas('contrato', function($query) use($contrato_jefe) {
+                        $query->where('dependencia_id', $contrato_jefe->dependencia_id)
+                            ->when($contrato_jefe->dependencia->parent, function ($query) use($contrato_jefe){
+                                return $query->where('id', '<>', $contrato_jefe->id);
+                            });
+                    })
                     ->get();
+
+            $papeletas_sub_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
+                    ->whereIn('estado', ['Aceptado'])
+                    ->whereNotNull('jefe_id')
+                    ->whereHas('contrato', function($query) use($sub_dependencias) {
+                        $query->whereIn('dependencia_id', $sub_dependencias)
+                            ->where('es_jefe', true);
+                    })
+                    ->get();
+
+            $merged = $papeletas_dependencia->merge($papeletas_sub_dependencia);
+            $papeletas = $merged->all();
+            
+            // $papeletas = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
+            //         ->where('dependencia_destino_id', $contrato_jefe->dependencia_id)
+            //         ->where('estado', 'Aceptado')
+            //         ->whereNotNull('jefe_id')
+            //         ->get();
         }else{
             $papeletas = array();
         }

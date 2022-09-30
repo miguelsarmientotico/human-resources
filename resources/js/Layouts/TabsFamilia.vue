@@ -19,12 +19,13 @@
         <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Datos Personales del {{ tipo }}</h5>
       </b-col>
-      <b-col class="text-right" cols="3">
+      <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="3">
         <h5 style="margin-top:0.2rem; font-size: 12px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Es Cónyuge?:</h5>
       </b-col >
-      <b-col class="text-right" cols="1">
+      <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="1">
          <b-form-checkbox switch size="sm"
+          :disabled="this.tipo_familiar != 1"
           v-model="switch_conyuge"
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           variant="secondary"></b-form-checkbox>
@@ -605,7 +606,7 @@
             </div>
             <b-row>
               <b-col class="text-center">
-                <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button>
+                <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
                 <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
                 >
                   Registrar

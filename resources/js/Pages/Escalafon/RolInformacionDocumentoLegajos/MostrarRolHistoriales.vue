@@ -131,7 +131,16 @@
                             </b-col>
                             <b-col>
                               <div class="row justify-content-center ">
-                                <b-button >Exportar PDF</b-button>
+                                <b-button @click="exportExcel()">
+                                Descargar Excel
+                                </b-button>
+                                <download-excel
+                                  :data="data"
+                                  :fields="(fields = getFields())"
+                                  ref="generator"
+                                  :name="(name = getName())"
+                                  style="display: none"
+                                > Descargar Excel</download-excel>
                               </div>
                             </b-col>
                           </b-row>
@@ -211,6 +220,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import JsonExcel from "vue-json-excel";
 
 export default {
   name: "ubigeos.mostrar",
@@ -241,7 +251,8 @@ export default {
     "documento_patrimonio_concepto_planillas"
   ],
   components: {
-    AdminLayout
+    AdminLayout,
+    downloadExcel: JsonExcel
   },
   data() {
     return {
@@ -280,6 +291,7 @@ export default {
         { key: "condicion", label: "Condicion", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
+      data: [],
       index: 1,
       totalRows: 1,
       currentPage: 1,
@@ -468,6 +480,28 @@ export default {
     },
   },
   methods: {
+    getName() {
+      return (
+        "historial.xls"
+      );
+    },
+    getFields(){
+      var fieldsHistorial = {
+        id: "id",
+        tipo_periodo_id: "tipo_periodo.descripcion",
+        fecha_inicio: "fecha_inicio",
+        fecha_fin: "fecha_fin",
+        day_count: "day_count",
+      };
+      return fieldsHistorial;
+    },
+    exportExcel() {
+      if (this.data.length > 0) {
+        this.$refs.generator.generate();
+      } else {
+        alert("No existen filas para generar el excel");
+      }
+    },
     calcularMonto(lista_patrimonio_concepto){
       this.monto_pago_total = 0;
       for(let i of lista_patrimonio_concepto){
@@ -634,6 +668,7 @@ export default {
 
       return promise.then((response) => {
         const tipo_periodos = response.data;
+        this.data = response.data;
         //this.totalRows = response.data.total;
         return tipo_periodos || [];
       });
@@ -712,7 +747,6 @@ export default {
         return;
       }
       await this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
-      debugger;
       this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo; 
       this.tabRol = true;
       this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo; 
@@ -778,7 +812,6 @@ export default {
         });
     },
      showDocumentEspecific(documento_legajo) {
-      debugger;
       
       if(documento_legajo===null){
         window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
