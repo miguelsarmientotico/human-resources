@@ -1119,7 +1119,7 @@ export default {
       this.accionRol = "Mostrar";
       //console.log("formRolInformacion", this.informacion_role);
       if(!this.informacion_role){
-        this.tabRol=true;
+        this.tabRol=false;
         this.tabInfo=false;
         this.tabHistoriales=true;
         this.tabReconocimientos=true;
