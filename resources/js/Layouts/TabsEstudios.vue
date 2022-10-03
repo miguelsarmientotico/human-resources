@@ -321,14 +321,16 @@ export default {
   },
   watch: {
     "estudioForm.grado_id" (val){
+      this.estudioForm.institucion_id = "";
       if(val == 1 || val == 2 ||val == 3 || val == 4)
         this.flag_mostrar_sunedu = false;
       else  
         this.flag_mostrar_sunedu = true;
-    },
-    "estudioForm.grado_id" (val){
+      // this.optionsInstitucion = [];
       this.buscarInstTipoId(val);
-    }
+    },
+    // "estudioForm.grado_id" (val){
+    // }
   },
   computed: {
     validar_grado() {
@@ -512,6 +514,7 @@ export default {
     },
     async buscarTipoGrados() {
       let me = this;
+      this.optionsInstitucion = [];
       await axios
         .get(`api/grad_tipos/tipo-grados`)
         .then(function (response) {

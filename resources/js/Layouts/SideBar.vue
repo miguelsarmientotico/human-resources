@@ -362,10 +362,14 @@ export default {
           show: this.$permissions.can([
                   {name: 'Listar Control'},
                   {name: 'Programar Vacaciones'},
-                  {name: 'Revisar Vacaciones'}]),
+                  {name: 'Revisar Vacaciones'},
+                  // {name: 'Registro PapeletasSalida'}
+                ]),
+                  
           children: [
             {
               name: "Configuración",
+              // show: this.$permissions.can([{ name: 'Asistencia Vacaciones' }]),
               path: route("control.configuracion_control.show"),
             },
             {
@@ -382,6 +386,7 @@ export default {
             },
             {
               name: "Asistencias",
+              show: this.$permissions.can([{ name: 'Asistencia Vacaciones' }]),
               path: route("control.asistencias.index"),
             },
             {
@@ -404,6 +409,7 @@ export default {
             },
             {
                name: "Registro Papeletas de Salida",
+              //  show: this.$permissions.can([{ name: 'Registro PapeletasSalida' }]),
                path: route("control.papeletas.index"),
             },
             {
