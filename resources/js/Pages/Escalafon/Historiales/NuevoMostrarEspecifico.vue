@@ -216,11 +216,13 @@
                         {{ $page.props.errors.descripcion }}
                       </div>
                     </b-form-group>
-                    <b-form-group id="input-group-2" label="Documento Subido Previamente:" label-for="input-2">
-                      <b-button :href="showDocumentEspecific(historiale.documento_legajo)" variant="success">
-                        Ver
-                      </b-button>
-                    </b-form-group>
+                    <div v-if="historiale">
+                      <b-form-group id="input-group-2" label="Documento Subido Previamente:" label-for="input-2">
+                        <b-button :href="showDocumentEspecific(historiale.documento_legajo)" variant="success">
+                          Ver
+                        </b-button>
+                      </b-form-group>
+                    </div>
                     <div class="my-3">
                     </div>
                     <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
@@ -301,7 +303,7 @@ export default {
         fecha_inicio: this.historiale.fecha_inicio,
         fecha_fin: this.historiale.fecha_fin,
         informacion_rol_id: this.historiale.informacion_rol_id,
-        tipo_documento_legajo_id: this.historiale.documento_legajo.tipo_documento_legajo_id
+        //tipo_documento_legajo_id: this.historiale.documento_legajo.tipo_documento_legajo_id
       };
       this.accion = "Mostrar";
     }
