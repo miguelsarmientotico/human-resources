@@ -178,7 +178,7 @@ export default {
       index: 1,
       totalRows: 1,
       currentPage: 1,
-      perPage: 15,
+      perPage: 30,
       pageOptions: [30, 50, 100],
       sortBy: null,
       sortDesc: false,

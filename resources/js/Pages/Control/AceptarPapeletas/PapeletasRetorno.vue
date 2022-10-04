@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.papeletas_retorno.iniciar')">Papeletas de Retorno</inertia-link>
+            <inertia-link :href="route('control.papeletas_retorno.iniciar')">Registro en Destino</inertia-link>
           </li>
         </ol>
       </div>
