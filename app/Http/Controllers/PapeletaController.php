@@ -20,7 +20,8 @@ class PapeletaController extends Controller
             return Inertia::render('Control/Papeletas/Listar');
           }
       
-          $query = Papeleta::where('id', 'like', '%' . $request->filter . '%')
+          $query = Papeleta::where('user_id', \Auth::id())
+            ->where('id', 'like', '%' . $request->filter . '%')
             ->orderBy('id', 'DESC');
       
           $sortby = $request->sortby;
