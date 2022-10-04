@@ -413,15 +413,15 @@ export default {
                path: route("control.papeletas.index"),
             },
             {
-              name: "Revisar Papeletas",
+              name: "Autorizar Salida",
               path: route("control.aceptar_papeletas.iniciar"),
             },
             {
-              name: "Papeletas de Retorno",
+              name: "Registro en Destino",
               path: route("control.papeletas_retorno.iniciar"),
             },
             {
-              name: "Papeletas de Llegada",
+              name: "Retorno a Oficina",
               path: route("control.papeletas_llegada.iniciar"),
             },
           ],
