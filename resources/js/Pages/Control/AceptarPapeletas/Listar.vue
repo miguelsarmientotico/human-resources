@@ -23,13 +23,14 @@
           v-model="modalShow"  
           id="aceptacion-papeleta"
           ref="modal"
-          title="Aceptación de Papeleta"
+          title="Autorizar salida"
           hide-footer
           scrollable
           >
           <b v-if="papeleta">
-              Papeleta de salida del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + 
-              papeleta.contrato.persona.apellido_materno + ', ' + papeleta.contrato.persona.nombres}} hacia "{{papeleta.dependencia_destino ? papeleta.dependencia_destino.nombre : papeleta.destino}}"
+              Autorización de salida solicitada del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} horas, 
+              perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
+              papeleta.contrato.persona.nombres}} hacia "{{papeleta.dependencia_destino ? papeleta.dependencia_destino.nombre : papeleta.destino}}"
           </b>
           <br>
           <b v-if="papeleta">
