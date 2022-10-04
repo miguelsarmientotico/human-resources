@@ -23,13 +23,14 @@
           v-model="modalShow"  
           id="modal-papeleta"
           ref="modal"
-          title="Papeleta de llegada"
+          title="Retorno a Oficina"
           hide-footer
           scrollable
           >
           <b v-if="papeleta">
-              Papeleta de llegada del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + 
-              papeleta.contrato.persona.apellido_materno + ', ' + papeleta.contrato.persona.nombres}}
+              Papeleta de llegada del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} horas, 
+              perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
+              papeleta.contrato.persona.nombres}} desde "{{papeleta.dependencia_destino ? papeleta.dependencia_destino.nombre : papeleta.destino}}"
           </b>
           <br>
           <b v-if="papeleta">

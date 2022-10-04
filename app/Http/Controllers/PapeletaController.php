@@ -350,6 +350,9 @@ class PapeletaController extends Controller
             //     $vacaciones->user_id = Auth::id();
             // }
             $papeleta->jefe_id = Auth::id();
+            if($papeleta->dependencia_destino_id == null){
+                $papeleta->jefe_retorno_id = Auth::id();
+            }
             $papeleta->update();
 
             if($request->estado == 'Aceptado'){
