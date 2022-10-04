@@ -369,16 +369,7 @@
               </b-row>
               <div v-if="direccion_N" class="card-header">
                 <b-form>
-                  <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
-                    {{direccion_N.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent.description}}
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
-                    {{direccion_N.ubigeo_info.ubigeo_parent.ubigeo_parent.description}}
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
-                    {{direccion_N.ubigeo_info.ubigeo_parent.description}}
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Localidad:" label-for="input-2">
                     {{direccion_N.ubigeo_info.description}}
                   </b-form-group>
                 </b-form>
@@ -397,16 +388,7 @@
               </b-row>
               <div v-if="direccion_U" class="card-header">
                 <b-form>
-                  <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
-                    {{direccion_U.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent.description}}
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
-                    {{direccion_U.ubigeo_info.ubigeo_parent.ubigeo_parent.description}}
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
-                    {{direccion_U.ubigeo_info.ubigeo_parent.description}}
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Localidad:" label-for="input-2">
                     {{direccion_U.ubigeo_info.description}}
                   </b-form-group>
                   <b-row>
@@ -439,16 +421,7 @@
               </b-row>
               <div v-if="direccion_D" class="card-header">
                 <b-form>
-                  <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
-                    {{direccion_D.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent.description}}
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
-                    {{direccion_D.ubigeo_info.ubigeo_parent.ubigeo_parent.description}}
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
-                    {{direccion_D.ubigeo_info.ubigeo_parent.description}}
-                  </b-form-group>
-                  <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Localidad:" label-for="input-2">
                     {{direccion_D.ubigeo_info.description}}
                   </b-form-group>
                   <b-row>
@@ -639,20 +612,32 @@ export default {
         }
         if (nacionalidadU.flag_upda) {
           const ubigeoDistrito = this.ubigeos.find(element => element.id === this.tempDireccionU.ubigeo_id);
-          console.log('ubigeo distrito', ubigeoDistrito);
-          const ubigeoProvincia = this.ubigeos.find(element => element.id === ubigeoDistrito.parent_id);
-          console.log('ubigeo provincia', ubigeoProvincia);
-          const ubigeoDepartamento = this.ubigeos.find(element => element.id === ubigeoProvincia.parent_id);
-          console.log('ubigeo departamento', ubigeoDepartamento);
-          const ubigeoPais = this.ubigeos.find(element => element.id === ubigeoDepartamento.parent_id);
-          console.log('ubigeo distrito', ubigeoPais);
-          this.ubigeoLocalDomicilio = {
-            distrito: ubigeoDistrito.id,
-            provincia: ubigeoProvincia.id,
-            departamento: ubigeoDepartamento.id,
-            pais: ubigeoPais.id,
+          if(ubigeoDistrito.parent_id===null){
+            this.ubigeoLocalDomicilio = {
+              distrito: null,
+              provincia: null,
+              departamento: null,
+              pais: ubigeoDistrito.id,
+            }
+            this.tempDireccionU.status = false;
           }
-          this.tempDireccionU.status = false;
+          else{
+            console.log('ubigeo distrito', ubigeoDistrito);
+            const ubigeoProvincia = this.ubigeos.find(element => element.id === ubigeoDistrito.parent_id);
+            console.log('ubigeo provincia', ubigeoProvincia);
+            const ubigeoDepartamento = this.ubigeos.find(element => element.id === ubigeoProvincia.parent_id);
+            console.log('ubigeo departamento', ubigeoDepartamento);
+            const ubigeoPais = this.ubigeos.find(element => element.id === ubigeoDepartamento.parent_id);
+            console.log('ubigeo distrito', ubigeoPais);
+            this.ubigeoLocalDomicilio = {
+              distrito: ubigeoDistrito.id,
+              provincia: ubigeoProvincia.id,
+              departamento: ubigeoDepartamento.id,
+              pais: ubigeoPais.id,
+            }
+            this.tempDireccionU.status = false;
+
+            }
         }
         else {
           console.log('pais');
