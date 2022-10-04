@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\DocumentoIdentidad;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Persona;
 
 class DocumentoIdentidadController extends Controller
 {
@@ -216,5 +217,10 @@ class DocumentoIdentidadController extends Controller
     $historial_usuario->store(json_decode(json_encode($historial_t)));
     */
     return redirect()->back()->with($result);
+  }
+
+  public function get_numero_documento(){
+    $persona=Persona::where('correo_institucional', \Auth::user()->email)->first();
+    return DocumentoIdentidad::where('persona_id',$persona->id)->where('es_principal', true)->first()->numero_documento;
   }
 }
