@@ -21,7 +21,7 @@ class PapeletaController extends Controller
           }
       
           $query = Papeleta::where('id', 'like', '%' . $request->filter . '%')
-            ->orderBy('id', 'ASC');
+            ->orderBy('id', 'DESC');
       
           $sortby = $request->sortby;
       

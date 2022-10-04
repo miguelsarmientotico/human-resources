@@ -136,15 +136,12 @@ Route::get('refreshtokens', [UsuarioController::class, 'refreshCsrfToken']);
 
 Route::name('admin.')->prefix('admin')->group(function () {
   Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
+  Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
 });
 
 Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
   return Inertia::render('Dashboard');
 })->name('dashboard');
-
-Route::name('admin.')->prefix('admin')->group(function () {
-  Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
-});
 
 Route::group(['middleware' => ['role:Superadmin']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
@@ -158,26 +155,9 @@ Route::group(['middleware' => ['role:Superadmin']], function () {
   Route::name('trabajador.')->prefix('trabajador')->group(function () {
     Route::get('/reportes', [ReporteController::class, 'showDashboard'])->name('dashboard');
   });
-
-  // Route::name('escalafon.')->prefix('escalafon')->group(function () {
-  //   Route::get('/reportes', [ReporteController::class, 'showDashboard'])->name('dashboard');
-  // });
-  
 });
-// Route::group(['middleware' => ['role:Visitante']], function () {
-//   Route::name('escalafon.')->prefix('escalafon')->group(function () {
-//     Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
-//   });
 
-//   Route::name('admin.')->prefix('admin')->group(function () {
-//     Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
-//   });
-  
-// });
-
-
-
-Route::group(['middleware' => ['role:Trabajador|Visitante']], function () {
+Route::group(['middleware' => ['role:Trabajador']], function () {
   Route::name('admin.')->prefix('admin')->group(function () {
     Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
   });
@@ -190,7 +170,6 @@ Route::group(['middleware' => ['role:Trabajador|Visitante']], function () {
     Route::post('/actualizar-numero', [TrabajadorController::class, 'actualizarNumero'])->name('actualizar_numero');
     Route::post('/registrar-documento', [TrabajadorController::class, 'registrarDocumento'])->name('registrar_documento');
     Route::post('/actualizar-documento/{documento_identidad}', [TrabajadorController::class, 'actualizarDocumento'])->name('actualizar_documento');
-
     // CONSULTA ESTUDIOS PERSONA
     Route::get('consulta-estudios/{persona}', [TrabajadorController::class, 'getEstudios'])->name('consulta-estudios');
     // CONSULTA UBICACIONES PERSONA
@@ -240,7 +219,6 @@ Route::group(['middleware' => ['role:Trabajador|Visitante']], function () {
     Route::get('/actualizar-estudios-general', [TrabajadorController::class, 'actualizarEstudios'])->name('actualizar_estudios_general');
      // ACTUALIZANDO FAMILIARES GENERAL
     Route::get('/actualizar-familiares-general', [TrabajadorController::class, 'actualizarFamiliares'])->name('actualizar_familiares_general');
-    
     // ACTUALIZANDO CV
     Route::post('/actualizar-cv', [TrabajadorController::class, 'actualizarCv'])->name('actualizar_cv');
     // ACTUALIZANDO FOTO
@@ -250,12 +228,11 @@ Route::group(['middleware' => ['role:Trabajador|Visitante']], function () {
   });
 });
 
-Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
+Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
     Route::resource('personales', PersonalController::class)->parameters(['personales' => 'personal']);
-
     //CONSULTA PATRIMONIO DETALLE
     Route::get('mi-patrimonios/{ingreso}', [PatrimonioConceptoController::class, 'getPatrimonioDetalle'])->name('consulta-patrimonios');
     //CONSULTA PERSONA DETALLE
@@ -271,7 +248,6 @@ Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
     Route::get('consulta-familiar/{persona}', [PersonalController::class, 'getFamiliar'])->name('consulta-familiar');
     // CONSULTA DISCAPACIDADES
     Route::get('consulta-discapacidad/{persona}', [PersonalController::class, 'getDiscapacidad'])->name('consulta-discapacidad');
-        
     // AGREGANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
     Route::post('/registrar-documento', [PersonalController::class, 'registrarDocumento'])->name('registrar_documento');
     // AGREGANDO IDIOMAS CON ARCHIVOS
@@ -677,7 +653,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
     Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
   });
-  Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function () {
+  Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::name('control.')->prefix('control')->group(function () {
       //Configuracion
       Route::get('/configuracion_control', [ConfiguracionControlController::class, 'show'])->name('configuracion_control.show');
@@ -689,6 +665,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante']], function () {
       Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
       Route::resource('verificaciones', VerificacionController::class);
       //API
+      Route::get('/get_numero_documento', [DocumentoIdentidadController::class, 'get_numero_documento'])->name('get_numero_documento');
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
       Route::get('/rol_informacion_documento_legajos/{dni}', [RolInformacionDocumentoLegajoController::class, 'rol_informacion_documento_legajos'])->name('rol_informacion_documento_legajos');
       Route::get('/get_dependencias', [DependenciaController::class, 'get_dependencias'])->name('get_dependencias');

@@ -129,7 +129,6 @@ class TipoPapeletaController extends Controller
 
     public function restore($tipos_papeletum) 
     {
-        \Log::info($tipos_papeletum);
         try {
             $tipos_papeletum = TipoPapeleta::withTrashed()->findOrFail($tipos_papeletum);
             $tipos_papeletum->restore();

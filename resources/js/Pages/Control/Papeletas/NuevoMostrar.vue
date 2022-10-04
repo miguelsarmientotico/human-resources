@@ -38,7 +38,7 @@
                   v-model="dni"
                   placeholder="Número de DNI"
                   autocomplete="off"
-                  :readonly="accion == 'Mostrar'"
+                  readonly
                 ></b-form-input>
                 <div v-if="$page.props.errors.dni" class="text-danger">
                   {{ $page.props.errors.dni }}
@@ -106,7 +106,6 @@
                     v-model="form.hora_salida"
                     button-only
                     right
-                    show-seconds
                     locale="en"
                     :disabled="accion == 'Mostrar'"
                     aria-controls="hora_salida-input"
@@ -133,7 +132,6 @@
                     v-model="form.hora_retorno_propuesto"
                     button-only
                     right
-                    show-seconds
                     locale="en"
                     :disabled="accion == 'Mostrar'"
                     aria-controls="hora_retorno_propuesto-input"
@@ -299,6 +297,7 @@ export default {
   },
   created() {
     this.getTiposPapeleta();
+    this.getNumeroDocumento();
     this.getDependencias();
     if (!this.papeleta || !this.papeleta.id) {
       var date = new Date().toLocaleString("en-US", {timeZone: "America/Lima"});
@@ -366,6 +365,17 @@ export default {
         .then((response) => {
           if(response.data !=''){
             this.dependencias = response.data;
+          }
+          /* if(this.rol_informacion_documento_legajos.length == 1) {
+            this.form.rol_informacion_documento_legajo_id = response.data[0].value;
+          } */
+        });
+    },
+    getNumeroDocumento(){
+      axios.get(`/control/get_numero_documento`)
+        .then((response) => {
+          if(response.data !=''){
+            this.dni = response.data;
           }
           /* if(this.rol_informacion_documento_legajos.length == 1) {
             this.form.rol_informacion_documento_legajo_id = response.data[0].value;
