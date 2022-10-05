@@ -449,7 +449,7 @@ export default {
     return {
       flag_buscar_dni: false,
       // num_dni:null,
-      status_encontrado: false,
+      status_encontrado: true,
       persona_id: null,
       accion: "",
       legajoForm: {
@@ -765,12 +765,12 @@ export default {
             console.log("response", response);            
             if (!response.data.success) {
               this.$nextTick(() => {
-                this.status_encontrado = true;
+                // this.status_encontrado = true;
               });
             } else {
               // console.log("ENCONTRADO:", response.data);
               this.$nextTick(() => {
-                this.status_encontrado = false;
+                // this.status_encontrado = false;
                 this.legajoForm.nombres = response.data.data.nombres;              
                 this.legajoForm.apellido_paterno = response.data.data.apellido_paterno;
                 this.legajoForm.apellido_materno = response.data.data.apellido_materno;
