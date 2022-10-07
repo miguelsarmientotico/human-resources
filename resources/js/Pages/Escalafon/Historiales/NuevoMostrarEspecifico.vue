@@ -294,7 +294,6 @@ export default {
     };
   },
   created() {
-    
     if (!this.historiale || !this.historiale.id) {
       this.accion = "Crear";
     } else {
