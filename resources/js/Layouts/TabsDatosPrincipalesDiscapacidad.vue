@@ -1,0 +1,164 @@
+<template>
+  <div>
+    <b-card no-body>
+      <b-tabs card lazy>
+        <b-tab :title="info_discapacidad_1 ? info_discapacidad_1.descripcion : 'Discapacidad 1'">
+          <tabs-discapacidades 
+            :state="actualizarLabelTab"
+            :info_discapacidad="info_discapacidad_1"
+            :persona_id="persona_id"
+            :rol="rol"
+            @child-tabIndex="changeTabIndex"
+            @flag_update_label_discapacidad="flag_update_label_discapacidad=$event"
+            @flag_is_escalafon="flag_is_escalafon=$event"
+            >
+          </tabs-discapacidades>
+        </b-tab>
+
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Discapacidad ' + (i + 1)">
+          <div class="row">
+            <div class="col text-right mb-3">
+              <b-button
+                v-if="i >= info_discapacidades.length && tabs.length <= i"
+                size="sm"
+                variant="danger"
+                @click="closeTab(i)"
+              >Cerrar pestaña</b-button>
+            </div>
+          </div>
+          <tabs-discapacidades 
+            :state="actualizarLabelTab"
+            :info_discapacidad="info_discapacidad_data[i]"
+            :persona_id="persona_id"
+            :rol="rol"
+            @child-tabIndex="changeTabIndex"
+            @flag_update_label_discapacidad="flag_update_label_discapacidad=$event"
+            @flag_is_escalafon="flag_is_escalafon=$event"
+          ></tabs-discapacidades>
+        </b-tab>
+
+        <template v-slot:tabs-end>
+          <b-nav-item role="presentation" @click.prevent="newTab" href="#">
+            Nueva discapacidad <b-icon icon="plus-square"></b-icon>
+          </b-nav-item>
+        </template>
+
+      </b-tabs>
+    </b-card>
+  </div>
+</template>
+
+<script>
+import TabsDiscapacidades from "./TabsDiscapacidades";
+
+export default {
+  name: "tabs-datos-principales-discapacidad",
+  props: {
+     persona_id: Number,
+     info_discapacidades: Array,
+     rol: Number,
+  },
+  components: {
+    TabsDiscapacidades,
+  },
+  data() {
+    return {
+      tabs: [],
+      flag_update_label_discapacidad:false,
+      flag_is_escalafon:false,
+      tabCounter: 1,
+      info_discapacidad_1: null,
+      info_discapacidad_data: [],
+      info_discapacidad_temp:[],
+      titles: new Array(this.info_discapacidades.length),
+    };
+  },
+  created() {
+    //console.log("info_discapacidades", this.info_discapacidades);
+    this.info_discapacidad_temp= this.info_discapacidades;
+    // this.info_discapacidad_secundarios_temp = this.info_documento_secundarios;
+    for (let i = 1; i < this.info_discapacidad_temp.length; i++){
+      this.tabs.push(this.tabCounter++);
+      this.titles[i] = this.info_discapacidad_temp[i].descripcion;
+    }
+    if(this.info_discapacidad_temp.length){
+      this.info_discapacidad_1 = this.info_discapacidad_temp[0];
+      this.info_discapacidad_data = this.info_discapacidad_temp.slice(0);
+    }
+  },
+  computed: {
+    actualizarLabelTab() {
+        if(this.flag_update_label_discapacidad){
+          try{
+            axios
+                .get(route("trabajador.actualizar_discapacidades_general"))
+                .then(element=> {
+                this.info_discapacidad_temp.length = 0;
+                this.info_discapacidad_1 = null;
+                this.info_discapacidad_data.length = 0;
+        
+                this.titles.length = 0;
+                // this.tabCounter = 1;
+                this.info_discapacidad_1= element.data[0];
+                this.info_discapacidad_data = element.data.slice(0);
+                for (let i = 1; i < this.info_discapacidad_data.length; i++){
+                    // this.tabs.push(this.tabCounter++);
+                    this.titles[i] = this.info_discapacidad_data[i].descripcion;
+                }
+                // for (let i = 1; i < this.info_documento_secundarios_temp.length; i++){
+                //   this.titles[i] = this.info_documento_secundarios_temp[i].descripcion;
+                // }
+            })
+            .catch(error => {
+              console.log(error);
+            });
+          }catch(error ) {
+              console.log(error);
+          }
+       
+       }
+       if(this.flag_is_escalafon){
+        try{
+            axios
+                .get(route("escalafon.actualizar_discapacidades_general"))
+                .then(element=> {
+                this.info_discapacidad_temp.length = 0;
+                this.info_discapacidad_1 = null;
+                this.info_discapacidad_data.length = 0;
+        
+                this.titles.length = 0;
+                // this.tabCounter = 1;
+                this.info_discapacidad_1= element.data[0];
+                this.info_discapacidad_data = element.data.slice(0);
+                for (let i = 1; i < this.info_discapacidad_data.length; i++){
+                    // this.tabs.push(this.tabCounter++);
+                    this.titles[i] = this.info_discapacidad_data[i].descripcion;
+                }
+            })
+            .catch(error => {
+              console.log(error);
+            });
+        }catch(error ) {
+              console.log(error);
+        }
+       }
+       this.flag_update_label_discapacidad = false;
+       this.flag_is_escalafon = false;
+       
+       return this.flag_update_label_discapacidad;
+    },
+  },
+  methods: {
+    closeTab(x) {
+      this.tabs.splice(x - 1, 1);
+      this.tabCounter--;
+    },
+    newTab() {
+      this.tabs.push(this.tabCounter++);
+    },
+    changeTabIndex: function (value) {
+      this.$emit("child-tabIndex", value);
+    },
+  },
+};
+</script>

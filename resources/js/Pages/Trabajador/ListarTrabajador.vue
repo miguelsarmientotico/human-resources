@@ -1,0 +1,435 @@
+<template>
+  <admin-layout>
+    <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('trabajador.datos-personales.index')"
+              >Trabajador</inertia-link
+            >
+          </li>
+          <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
+        </ol>
+      </div>
+      <div class="card-body">
+        <div>
+          <b-card no-body>
+            <!-- <div> -->
+              <!-- <div class="text-center mb-3 d-flex justify-content-center">
+                <b-spinner
+                  v-for="variant in variants"
+                  :variant="variant"
+                  :key="variant"
+                  type="grow"
+                ></b-spinner>
+              </div> -->
+
+             <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+                <b-spinner
+                  v-for="variant in variants"
+                  :variant="variant"
+                  :key="variant"
+                  size="lg"
+                ></b-spinner>
+              </div>
+            </div> -->
+            <b-tabs pills card vertical>
+              <b-tab
+                :active="step == 1"
+                title="Datos Personales"
+                title-item-class="mytab"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA DATOS PERSONALES</h1> -->
+                      <tabs-datos-personales
+                        :personal="personal"
+                        :info_numeros="info_numeros"
+                        :rol="rol"
+                        @persona_id="persona_id = $event"
+                        @sgte="sgte = $event"
+                      >
+                      </tabs-datos-personales>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab
+                :active="step == 2"
+                :disabled="persona_id == null"
+                title="Documentos de Identidad"
+                title-item-class="mytab"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
+                      <tabs-doc-identidades
+                        :info_documento_principal="info_documento_principal"
+                        :info_documento_secundarios="info_documento_secundarios"
+                        :persona_id="persona_id"
+                        :rol="rol"
+                        :key="documento_key"
+                      >
+                      </tabs-doc-identidades>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab
+                :disabled="persona_id == null"
+                title="Datos Ubicaciones"
+                title-item-class="mytab"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS LAS UBICACIONES</h1> -->
+                      <tabs-ubicaciones
+                        :ubicaciones="ubicaciones"
+                        :persona_id="persona_id"
+                        :rol="rol"
+                        :key="ubicacion_key"
+                      >
+                      </tabs-ubicaciones>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab
+                :disabled="persona_id == null"
+                title="Idiomas/Discapacidades"
+                title-item-class="mytab"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS IDIOMAS Y DISCAPACIDADES</h1> -->
+                      <tabs-datos-principales-idioma
+                        :info_idioma_principal="info_idioma_principal"
+                        :info_idioma_secundarios="info_idioma_secundarios"
+                        :rol="rol"
+                        :persona_id="persona_id"
+                        :key="idioma_key"
+                      >
+                      </tabs-datos-principales-idioma>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-datos-principales-discapacidad
+                        :info_discapacidades="info_discapacidades"
+                        :persona_id="persona_id"
+                        :rol="rol"
+                        :key="discapacidad_key"
+                      >
+                      </tabs-datos-principales-discapacidad>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab
+                :disabled="persona_id == null"
+                title="Estudios Realizados"
+                title-item-class="mytab"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
+                      <tabs-estudios-realizado
+                        :info_estudios="info_estudios"
+                        :persona_id="persona_id"
+                        :rol="rol"
+                        :key="estudio_key"
+                      >
+                      </tabs-estudios-realizado>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab
+                :disabled="persona_id == null"
+                title="Datos Familiares"
+                title-item-class="mytab"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS DATOS FAMILIARES</h1> -->
+                      <tabs-familiares
+                        :info_conyugue="info_conyugue"
+                        :info_hijos="info_hijos"
+                        :persona_id="persona_id"
+                        :rol="rol"
+                        :key="familia_key"
+                      >
+                      </tabs-familiares>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab
+                :disabled="persona_id == null"
+                title="Datos Vacunación"
+                title-item-class="mytab"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS DATOS VACUNACION</h1> -->
+                      <tabs-vacunaciones
+                        :persona_id="persona_id"
+                        :info_vacunas="info_vacunas"
+                        :rol="rol"
+                        :key="vacuna_key"
+                      >
+                      </tabs-vacunaciones>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab title="Contacto de Emergencia" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
+                      <tabs-contacto-emergencia
+                        :persona_id="persona_id"
+                        :info_contacto="info_contacto"
+                        :rol="rol"
+                      >
+                      </tabs-contacto-emergencia>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab title="Anexos" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- CARD PARA DOCUMENTOS ANEXADOS -->
+                      <tabs-documentacion-anexo-cv
+                        :persona_id="persona_id"
+                        :info_cv="info_cv"
+                      >
+                      </tabs-documentacion-anexo-cv>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- TAB PARA LA FOTO -->
+                      <tabs-documentacion-anexo-foto
+                        :persona_id="persona_id"
+                        :info_foto="info_foto"
+                      ></tabs-documentacion-anexo-foto>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- TAB PARA LA PARTIDA DE NACIMIENTO -->
+                      <tabs-documentacion-anexo-pn
+                        :persona_id="persona_id"
+                        :info_pn="info_pn"
+                      ></tabs-documentacion-anexo-pn>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
+                  <b-card-text>
+                    <b-container fluid>
+                      <b-alert variant="secondary" show>
+                        <tabs-datos-medicos
+                          :persona_id="persona_id"
+                          :info_datos_medicos="info_datos_medicos"
+                        >
+                        </tabs-datos-medicos>
+                      </b-alert>
+                    </b-container>
+                  </b-card-text>
+                </b-tab>                 -->
+            </b-tabs>
+          </b-card>
+        </div>
+      </div>
+      <!-- <h1>WELCOME TO THE SECRET SHOP</h1> -->
+    </div>
+  </admin-layout>
+</template>
+<script>
+import AdminLayout from "@/Layouts/AdminLayout";
+import TabsFamilia from "@/Layouts/TabsFamilia";
+import TabsDocIdentidades from "@/Layouts/TabsDocIdentidades";
+import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
+import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
+import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
+import TabsFamiliares from "@/Layouts/TabsFamiliares";
+import TabsDatosPersonales from "@/Layouts/TabsDatosPersonales";
+import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
+import TabsVacunaciones from "@/Layouts/TabsVacunaciones";
+import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
+import TabsContactoEmergencia from "@/Layouts/TabsContactoEmergencia";
+import TabsDocumentacionAnexo from "@/Layouts/TabsDocumentacionAnexo";
+import TabsDocumentacionAnexoCv from "@/Layouts/TabsDocumentacionAnexoCv";
+import TabsDocumentacionAnexoFoto from "@/Layouts/TabsDocumentacionAnexoFoto";
+import TabsDocumentacionAnexoPn from "@/Layouts/TabsDocumentacionAnexoPn";
+export default {
+  name: "trabajador.datos-personales.index",
+  props: [
+    "personal",
+    "info_documentos",
+    "ubicaciones",
+    "info_idiomas",
+    "info_estudios",
+    "info_familiares",
+    "info_discapacidades",
+    "info_vacunas",
+    "info_numeros",
+    "info_datos_medicos",
+    "rol",
+    "info_cv",
+    "info_foto",
+    "info_pn",
+    "info_contacto",
+  ],
+  components: {
+    AdminLayout,
+    TabsFamilia,
+    TabsDatosPrincipalesIdioma,
+    TabsDocIdentidades,
+    TabsDatosPrincipalesDiscapacidad,
+    TabsEstudiosRealizado,
+    TabsFamiliares,
+    TabsDatosPersonales,
+    TabsUbicaciones,
+    TabsVacunaciones,
+    TabsDatosMedicos,
+    TabsContactoEmergencia,
+    TabsDocumentacionAnexo,
+    TabsDocumentacionAnexoCv,
+    TabsDocumentacionAnexoFoto,
+    TabsDocumentacionAnexoPn,
+  },
+  data() {
+    return {
+      variants: [
+        // "primary",
+        // "secondary",
+        // "danger",
+        "warning",
+        // "success",
+        // "info",
+        // "light",
+        // "dark",
+      ],
+      accion: "",
+      persona_id: this.personal == null ? null : this.personal.id,
+      sgte: false,
+      step: 1,
+      num_dni: null,
+      status_encontrado: null,
+
+      info_documento_principal: null,
+      info_documento_secundarios: [],
+      info_idioma_principal: null,
+      info_idioma_secundarios: [],
+      info_conyugue: null,
+      info_hijos: [],
+
+      //KEYS DE RENDERIZADO
+      documento_key: 0,
+      ubicacion_key: 0,
+      idioma_key: 0,
+      discapacidad_key: 0,
+      estudio_key: 0,
+      familia_key: 0,
+      vacuna_key: 0,
+
+      is_loading: false,
+    };
+  },
+  created() {
+    // console.log("info_numeros", this.info_numeros);
+    // console.log("mi rol", this.rol);
+    // console.log("La persona es " + this.personal.nombres);
+
+    if (this.info_documentos.length) {
+      this.info_documento_principal = this.info_documentos[0];
+      this.info_documento_secundarios = this.info_documentos.slice(0);
+    }
+
+    if (this.info_idiomas.length) {
+      this.info_idioma_principal = this.info_idiomas[0];
+      this.info_idioma_secundarios = this.info_idiomas.slice(0);
+    }
+
+    if (this.info_familiares.length) {
+      this.info_conyugue = this.info_familiares[0];
+      this.info_hijos = this.info_familiares.slice(0);
+    }
+
+    // for (let i of this.info_familiares) {
+    //   if (i.tipo_familiar_id == 9) this.info_contacto = i;
+    // }
+    // setTimeout(() => this.is_loading = true, 500);
+  },
+  beforeUpdate() {
+    if (this.sgte && this.persona_id != null) {
+      this.step++;
+      this.documento_key++;
+      this.ubicacion_key++;
+      this.idioma_key++;
+      this.discapacidad_key++;
+      this.estudio_key++;
+      this.familia_key++;
+      this.vacuna_key++;
+    }
+  },
+};
+</script>
+<style scoped>
+::v-deep .nav-pills .mytab .nav-link:not(.active) {
+  background-color: #f6f6f6 !important;
+}
+
+::v-deep .nav-pills .mytab .nav-link {
+  background-color: #64001d !important;
+}
+
+.tab-content > .tab-pane {
+  border: 1px solid;
+  border-left: 0px none;
+  border-color: #f6f6f6;
+}
+.btn-secondary {
+  color: white !important;
+  background-color: #64001d !important;
+  border-color: #380000 !important;
+  margin-top: 1.75rem !important;
+}
+
+/* ESTILO STEPPER */
+.card-style {
+  width: 90%;
+  margin: 0 auto;
+}
+</style>

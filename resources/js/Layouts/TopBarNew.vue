@@ -26,7 +26,7 @@
                         <b-nav-item-dropdown right>
                         <!-- Using 'button-content' slot -->
                         <template #button-content>
-                            <em class="text-secondary">{{ $page.props.user.firstname }}
+                            <em class="text-secondary">{{ $page.props.user.name }}
                         {{ $page.props.user.fathername }}</em>
                         </template>
                         <b-dropdown-item href="#">Profile</b-dropdown-item>

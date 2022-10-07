@@ -2,6 +2,30 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+//use App\Http\Controllers\UbigeoController;
+use App\Http\Controllers\ColegioController;
+use App\Http\Controllers\EscuelaController;
+use App\Http\Controllers\EspecialidadController;
+use App\Http\Controllers\InstrumentoController;
+use App\Http\Controllers\PostulanteController;
+use App\Http\Controllers\TipoDocController;
+use App\Http\Controllers\InscripcionController;
+use App\Http\Controllers\DocuTipoController;
+use App\Http\Controllers\ProcesoFaseController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\BancoBcpController;
+use App\Http\Controllers\FileController;
+use App\Http\Controllers\UniversidadController;
+use App\Http\Controllers\TipoDocumentoController;
+use App\Http\Controllers\IdiomaController;
+use App\Http\Controllers\TipoDiscapacidadController;
+use App\Http\Controllers\GradoController;
+use App\Http\Controllers\InstitucionController;
+use App\Http\Controllers\UbigeoController;
+use App\Http\Controllers\PersonalController;
+use App\Http\Controllers\TipoVacunaController;
+use App\Http\Controllers\TrabajadorController;
+use App\Http\Controllers\DocumentosController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,6 +38,118 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+// });
+
+Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
+    Route::get('/paises', [UbigeoController::class, 'getPaises'])->name('paises');
+    Route::get('/departamentos', [UbigeoController::class, 'getDepartamentos'])->name('departamentos');
+    Route::get('/{dpto}/provincias', [UbigeoController::class, 'getProvincias'])->name('provincias');
+    Route::get('/{prov}/distritos', [UbigeoController::class, 'getDistritos'])->name('distritos');
+});
+
+Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
+    Route::post('/tipo-documentos', [TipoDocumentoController::class, 'buscarDocuTipo']);
+});
+Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
+    Route::post('/tipo-documentos_temp/{persona}', [TipoDocumentoController::class, 'buscarDocuTipoTemp']);
+});
+Route::name('docu_tipos.')->prefix('docu_tipos')->group(function () {
+    Route::post('/tipo-documentos_general_busqueda/{documento}', [TipoDocumentoController::class, 'buscaGeneralDocuTipo']);
+});
+// LLENAR EL SELECT DE TIPO DE VACUNAS
+Route::name('vacu_tipos.')->prefix('vacu_tipos')->group(function () {
+    Route::get('/tipo-vacunas', [TipoVacunaController::class, 'buscarVacuTipo']);
+});
+
+Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
+    Route::post('/tipo-idiomas', [IdiomaController::class, 'buscarIdioTipo']);
+});
+
+Route::name('idio_tipos')->prefix('idio_tipos')->group(function () {
+    Route::post('/tipo-idiomas_general_busqueda/{idioma}', [IdiomaController::class, 'buscarGeneralIdioTipo']);
+});
+
+Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
+    Route::post('/tipo-idioma_temp/{persona}', [IdiomaController::class, 'buscarIdiomaTipoTemp']);
+});
+
+Route::name('disc_tipos.')->prefix('disc_tipos')->group(function () {
+    Route::post('/tipo-discapacidades', [TipoDiscapacidadController::class, 'buscarDiscTipo']);
+});
+Route::name('disc_tipos.')->prefix('disc_tipos')->group(function () {
+    Route::post('/temp_tipo-discapacidades', [TipoDiscapacidadController::class, 'buscarDiscTipoTemp']);
+});
+
+Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {
+    Route::get('/tipo-grados', [GradoController::class, 'buscarGradTipo']);
+});
+Route::name('inst_tipos.')->prefix('inst_tipos')->group(function () {
+    Route::get('/tipo-instituciones', [InstitucionController::class, 'buscarInstTipo']);
+    Route::get('/{id}/tipo-instituciones', [InstitucionController::class, 'buscarInstTipoId'])->name('tipo-instituciones');
+});
+
+Route::name('ubig_tipos.')->prefix('ubig_tipos')->group(function () {
+    Route::get('/tipo-ubigeos', [UbigeoController::class, 'buscarUbigTipo']);
+});
+
+Route::name('documentos.')->prefix('documentos')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verDocumento_DocumentoIdentidad'])->name('show');
+});
+Route::name('documentos_trabajador.')->prefix('documentos_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verDocumento_DocumentoIdentidad'])->name('show');
+});
+
+Route::name('idiomas.')->prefix('idiomas')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Idioma'])->name('show');
+});
+Route::name('idiomas_trabajador.')->prefix('idiomas_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Idioma'])->name('show');
+});
+
+Route::name('discapacidades.')->prefix('discapacidades')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Discapacidad'])->name('show');
+});
+Route::name('discapacidades_trabajador.')->prefix('discapacidades_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Discapacidad'])->name('show');
+});
+
+Route::name('estudios.')->prefix('estudios')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Estudio'])->name('show');
+});
+Route::name('estudios_trabajador.')->prefix('estudios_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Estudio'])->name('show');
+});
+
+Route::name('vacunas.')->prefix('vacunas')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Vacuna'])->name('show');
+});
+Route::name('vacunas_trabajador.')->prefix('vacunas_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Vacuna'])->name('show');
+});
+
+Route::name('info_medica.')->prefix('info_medica')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Medica'])->name('show');
+});
+Route::name('info_medica_trabajador.')->prefix('info_medica_trabajador')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Medica'])->name('show');
+});
+Route::name('cv.')->prefix('cv')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Cv'])->name('show');
+});
+Route::name('foto.')->prefix('foto')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Foto'])->name('show');
+});
+Route::name('documentos_general.')->prefix('documentos_general')->group(function () {
+    Route::get('/show/{path}', [DocumentosController::class, 'verDocumento'])->name('show');
+});
+Route::name('pn.')->prefix('pn')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Pn'])->name('show');
+});
+Route::name('pm.')->prefix('pm')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Pm'])->name('show');
+});
+Route::name('pm_trabajador.')->prefix('pm_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Pm'])->name('show');
 });

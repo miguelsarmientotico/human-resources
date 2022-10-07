@@ -1,11 +1,13 @@
+<!-- :href="route('admin.dashboard')" -->
+<!-- v-if="$permissions.can([{ name: 'Listar Dashboard' }])"-->
 <template>
   <div class="vertical-menu">
     <!-- LOGO -->
     <div class="navbar-brand-box">
-      <a href="#" class="mb-4 d-block auth-logo">
+      <a href="#" class="mt-3 d-block auth-logo">
         <img
           class="tw-object-contain tw-h-20 tw-w-full md:tw-object-scale-down"
-          src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/sisadmision/sisadmision_morado_transparente.png"
+          src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/recursoshumanos/recursoshumanos_dorado_negro_recorte"
           alt="sisadmision"
           height="40"
         />
@@ -16,24 +18,63 @@
       <div id="sidebar-menu">
         <ul class="metismenu list-unstyled" id="side-menu">
           <li class="menu-title">Menu</li>
-          <li :class="{ 'mm-active': path == 'dashboard' }">
+
+          <li v-for="(tab, index) in menu" :key="tab.name">
+            <inertia-link
+              :href="tab.path"
+              :class="{ 'mm-active': path == tab.name }"
+              v-if="!tab.children"
+            >
+              <i :class="tab.icon" style="color:white;"></i>
+              <span style="color:white;">{{ tab.name | capitalize }}</span>
+            </inertia-link>
+            <!-- <template v-else> -->
+            <template v-else-if="tab.show">
+              <a
+                href="javascript: void(0);"
+                class="has-arrow waves-effect"
+                style="color:white;"
+                @click="mostrarMenu(index)"
+                :class="{ 'mm-active': false }"
+              >
+                <i :class="tab.icon" style="color:white;"></i>
+                <span style="color:white;">{{ tab.name | capitalize }}</span>
+              </a>
+              <ul
+                class="sub-menu"
+                aria-expanded="false"
+                v-show="show_menus[index]"
+              >
+                <li
+                  v-for="subtab in tab.children"
+                  :key="subtab.name"
+                  :class="{ 'mm-active': path == subtab.name }"
+                >
+                  <inertia-link
+                    :href="subtab.path"
+                    style="color:white;"
+                    :class="{ active: path == subtab.name }"
+                    v-if="subtab.show === undefined || subtab.show"
+                  >
+                    {{ subtab.name | capitalize }}
+                  </inertia-link>
+                </li>
+              </ul>
+            </template>
+          </li>
+
+          <!-- <li :class="{ 'mm-active': path == 'dashboard' }">
             <inertia-link
               :class="{ active: path == 'dashboard' }"
               :href="route('admin.dashboard')"
               v-if="$permissions.can([{ name: 'Listar Dashboard' }])"
             >
-              <i class="uil-home-alt"></i>
-              <span>Dashboard</span>
+              <i class="uil-home-alt" style="color:white;"></i>
+              <span style="color:white;">Dashboard</span>
             </inertia-link>
-          </li>
+          </li> -->
+          <!--
           <li
-            v-if="
-              $permissions.can([
-                { name: 'Listar Validaciones' },
-                { name: 'Listar Busqueda' },
-                { name: 'Listar Distribucion-Retenciones' },
-              ])
-            "
           >
             <a
               href="javascript: void(0);"
@@ -41,831 +82,53 @@
               @click="mostrarMenu(0)"
               :class="{
                 'mm-active':
-                  path == 'validaciones' ||
-                  path == 'busqueda' ||
-                  path == 'distribucion-atenciones',
+                path == 'usuarios' 
               }"
             >
               <i class="uil-window-section"></i>
-              <span>Operaciones</span>
+              <span>Administracion</span>
             </a>
             <ul class="sub-menu" aria-expanded="false" v-show="show_menus[0]">
-              <li :class="{ 'mm-active': path == 'validaciones' }">
+              <li :class="{ 'mm-active': path == 'usuarios' }">
                 <inertia-link
-                  :href="route('operador.validaciones')"
-                  :class="{ active: path == 'validaciones' }"
-                  v-if="$permissions.can([{ name: 'Listar Validaciones' }])"
-                >
-                  Validaciones
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'descuentos' }">
-                <inertia-link
-                  :href="route('operador.descuentos.show')"
-                  :class="{ active: path == 'descuentos' }"
-                  v-if="$permissions.can([{ name: 'Mostrar Descuentos' }])"
-                >
-                  Descuentos
-                </inertia-link>
-              </li>
-              <li
-                :class="{
-                  'mm-active': path == 'distribucion-atenciones',
-                }"
-              >
-                <inertia-link
-                  :href="route('operador.distribucion_atenciones')"
-                  :class="{
-                    active: path == 'distribucion-atenciones',
-                  }"
-                  v-if="
-                    $permissions.can([
-                      {
-                        name: 'Listar Distribucion-Atenciones',
-                      },
-                    ])
-                  "
-                >
-                  Distribucion de atenciones
-                </inertia-link>
-              </li>
-            </ul>
-          </li>
-          <li
-            v-if="
-              $permissions.can([
-                { name: 'Supervisar Postulantes' },
-                { name: 'Supervisar Inscripciones' },
-              ])
-            "
-          >
-            <a
-              href="javascript: void(0);"
-              class="has-arrow waves-effect"
-              @click="mostrarMenu(1)"
-              :class="{
-                'mm-active':
-                  path == 'validaciones' ||
-                  path == 'busqueda' ||
-                  path == 'distribucion-retenciones',
-              }"
-            >
-              <i class="uil-window-section"></i>
-              <span>Supervisión</span>
-            </a>
-            <ul class="sub-menu" aria-expanded="false" v-show="show_menus[1]">
-              <li :class="{ 'mm-active': path == 'viewbusqueda' }">
-                <inertia-link
-                  :href="route('supervision.busquedageneral')"
-                  :class="{ active: path == 'viewbusqueda' }"
-                  v-if="$permissions.can([{ name: 'Supervisar Postulantes' }])"
-                >
-                  Busqueda General
-                </inertia-link>
-              </li>
-              <li
-                :class="{ 'mm-active': path == 'solicitud-modificacion-datos' }"
-              >
-                <inertia-link
-                  :href="route('operador.solicitudes')"
-                  :class="{
-                    active: path == 'solicitud-modificacion-datos',
-                  }"
-                  v-if="$permissions.can([{ name: 'Supervisar Postulantes' }])"
-                >
-                  Solicitudes de modificación de datos
-                </inertia-link>
-              </li>
-            </ul>
-          </li>
-          <li
-            v-if="
-              $permissions.can([
-                { name: 'Listar Atendidos' },
-                { name: 'Listar Registrados' },
-                { name: 'Listar Postulantes' },
-                { name: 'Listar PreInscritos' },
-                { name: 'Listar Inscritos' },
-                { name: 'Listar Generales' },
-              ])
-            "
-          >
-            <a
-              href="javascript: void(0);"
-              class="has-arrow waves-effect"
-              @click="mostrarMenu(2)"
-              :class="{
-                'mm-active':
-                  path == 'viewbusqueda' ||
-                  path == 'inscritos' ||
-                  path == 'generales',
-              }"
-            >
-              <i class="uil-window-section"></i>
-              <span>Reportes</span>
-            </a>
-            <ul class="sub-menu" aria-expanded="false" v-show="show_menus[2]">
-              <!-- <li :class="{ 'mm-active': path == 'viewbusqueda' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewbusqueda')"
-                  :class="{ active: path == 'viewbusqueda' }"
-                  v-if="$permissions.can([{ name: 'Listar Atendidos' }])"
-                >
-                  Busqueda General
-                </inertia-link>
-              </li> -->
-              <li :class="{ 'mm-active': path == 'viewatendidos' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewatendidos')"
-                  :class="{ active: path == 'viewatendidos' }"
-                  v-if="$permissions.can([{ name: 'Listar Atendidos' }])"
-                >
-                  Atendidos
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewregistrados' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewregistrados')"
-                  :class="{ active: path == 'viewregistrados' }"
-                  v-if="$permissions.can([{ name: 'Listar Colegios' }])"
+                  :href="route('admin.usuarios')"
+                  :class="{ active: path == 'usuarios' }"
                 >
                   Usuarios
                 </inertia-link>
               </li>
-              <li :class="{ 'mm-active': path == 'viewpostulantes' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewpostulantes')"
-                  :class="{ active: path == 'viewpostulantes' }"
-                  v-if="$permissions.can([{ name: 'Supervisar Postulantes' }])"
-                >
-                  Registrados
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewpreinscritos' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewpreinscritos')"
-                  :class="{ active: path == 'viewpreinscritos' }"
-                  v-if="$permissions.can([{ name: 'Supervisar Postulantes' }])"
-                >
-                  Pre - Inscritos
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewinscritos' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewinscritos')"
-                  :class="{ active: path == 'viewinscritos' }"
-                  v-if="$permissions.can([{ name: 'Supervisar Postulantes' }])"
-                >
-                  Inscritos
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewingresantes' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewingresantes')"
-                  :class="{ active: path == 'viewingresantes' }"
-                  v-if="$permissions.can([{ name: 'Listar Inscritos' }])"
-                >
-                  Ingresantes
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewgenerales' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewgenerales')"
-                  :class="{ active: path == 'viewgenerales' }"
-                  v-if="$permissions.can([{ name: 'Listar Generales' }])"
-                >
-                  Generales
-                </inertia-link>
-              </li>
             </ul>
           </li>
-          <li
-            v-if="
-              $permissions.can([
-                //{ name: 'Listar Usuarios' },
-                { name: 'Listar Roles' },
-                { name: 'Listar Operadores' },
-                { name: 'Listar Colegios' },
-                { name: 'Listar Ubigeos' },
-                { name: 'Listar Modalidades' },
-                { name: 'Listar Fases' },
-                { name: 'Listar Procesos' },
-                { name: 'Listar Escuelas' },
-                { name: 'Listar Especialidades' },
-                { name: 'Listar Instrumentos' },
-                { name: 'Listar Documentacion-Proceso' },
-                { name: 'Listar Tipo-Documento' },
-                { name: 'Listar Tipo-Extraordinario' },
-                { name: 'Listar Tipo-Solicitud' },
-                { name: 'Listar Conceptos' },
-                { name: 'Listar Concepto-Montos' },
-
-                { name: 'Listar Turnos' },
-                { name: 'Listar Areas' },
-                { name: 'Listar Pabellones' },
-                { name: 'Listar Sedes' },
-                { name: 'Listar Aulas' },
-              ])
-            "
-          >
-            <a
-              href="javascript: void(0);"
-              class="has-arrow waves-effect"
-              @click="mostrarMenu([3])"
-              :class="{
-                'mm-active':
-                  //path == 'usuarios' ||
-                  path == 'roles' ||
-                  path == 'operadores' ||
-                  path == 'colegios' ||
-                  path == 'ubigeos' ||
-                  path == 'modalidades' ||
-                  path == 'fases' ||
-                  path == 'procesos' ||
-                  path == 'escuelas' ||
-                  path == 'especialidades' ||
-                  path == 'instrumentos' ||
-                  path == 'documentacion-proceso' ||
-                  path == 'tipo-documento' ||
-                  path == 'tipo-extraordinario' ||
-                  path == 'tipo-solicitud' ||
-                  path == 'conceptos' ||
-                  path == 'concepto-montos' ||
-                  path == 'turnos' ||
-                  path == 'areas' ||
-                  path == 'pabellones' ||
-                  path == 'sedes' ||
-                  path == 'aulas' ||
-                  path == 'universidades',
-              }"
+          <li :class="{ 'mm-active': path == 'legajos' }">
+            <inertia-link
+              :class="{ active: path == 'legajos' }"
+              :href="route('escalafon.legajos')"
             >
-              <i class="uil-window-section"></i>
-              <span>Mantenimiento</span>
-            </a>
-            <ul class="sub-menu" aria-expanded="false" v-show="show_menus[3]">
-              <li :class="{ 'mm-active': path == 'roles' }">
-                <inertia-link
-                  :href="route('admin.roles.index')"
-                  :class="{ active: path == 'roles' }"
-                  v-if="$permissions.can([{ name: 'Listar Roles' }])"
-                >
-                  Roles
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'instrumentos' }">
-                <inertia-link
-                  :href="route('admin.instrumentos.index')"
-                  :class="{ active: path == 'instrumentos' }"
-                  v-if="$permissions.can([{ name: 'Listar Instrumentos' }])"
-                >
-                  Instrumentos
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'roles' }">
-                <inertia-link
-                  :href="route('admin.correcionfotos.index')"
-                  :class="{ active: path == 'roles' }"
-                  v-if="$permissions.can([{ name: 'Listar Roles' }])"
-                >
-                  Correcion de Fotos
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'modalidades' }">
-                <inertia-link
-                  :href="route('admin.admision_escuelas.index')"
-                  :class="{ active: path == 'modalidades' }"
-                  v-if="$permissions.can([{ name: 'Listar Modalidades' }])"
-                >
-                  Admisión Escuelas
-                </inertia-link>
-              </li>
-              <li
-                :class="{
-                  'mm-active': path == 'especialidades',
-                }"
-              >
-                <inertia-link
-                  :href="route('admin.especialidades.index')"
-                  :class="{
-                    active: path == 'especialidades',
-                  }"
-                  v-if="$permissions.can([{ name: 'Listar Especialidades' }])"
-                >
-                  Especialidades
-                </inertia-link>
-              </li>
-              <li 
-                v-if="
-                  $permissions.can([
-                    { name: 'Listar Sedes' },
-                    { name: 'Listar Areas' },
-                    { name: 'Listar Pabellones' },
-                    { name: 'Listar Aulas' },
-                    { name: 'Listar Turnos' },
-                  ])
-                "
-              >
-                <a
-                  href="javascript: void(0);"
-                  class="has-arrow waves-effect"
-                  @click="showMenuEspecific([3,4])"
-                  :class="{
-                    'mm-active':
-                      path == 'sedes' ||
-                      path == 'areas' ||
-                      path == 'pabellones' ||
-                      path == 'aulas' ||
-                      path == 'turnos',
-                  }"
-                >
-                  <span>Aula</span>
-                </a>
-                <ul class="sub-menu" aria-expanded="false" v-show="show_menus[4]">
-                  <li :class="{ 'mm-active': path == 'sedes' }">
-                    <inertia-link
-                      :href="route('admin.sedes.index')"
-                      :class="{ active: path == 'sedes' }"
-                      v-if="$permissions.can([{ name: 'Listar Sedes' }])"
-                    >
-                      Sedes
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'areas' }">
-                    <inertia-link
-                      :href="route('admin.areas.index')"
-                      :class="{ active: path == 'areas' }"
-                      v-if="$permissions.can([{ name: 'Listar Areas' }])"
-                    >
-                      Areas
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'pabellones' }">
-                    <inertia-link
-                      :href="route('admin.pabellones.index')"
-                      :class="{ active: path == 'pabellones' }"
-                      v-if="$permissions.can([{ name: 'Listar Pabellones' }])"
-                    >
-                      Pabellones
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'aulas' }">
-                    <inertia-link
-                      :href="route('admin.aulas.index')"
-                      :class="{ active: path == 'aulas' }"
-                      v-if="$permissions.can([{ name: 'Listar Sedes' }])"
-                    >
-                      Aulas
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'turnos' }">
-                    <inertia-link
-                      :href="route('admin.turnos.index')"
-                      :class="{ active: path == 'turnos' }"
-                      v-if="$permissions.can([{ name: 'Listar Turnos' }])"
-                    >
-                      Turnos
-                    </inertia-link>
-                  </li>
-                </ul>
-              </li>
-
-              <li 
-                v-if="
-                  $permissions.can([
-                    { name: 'Listar Operadores' }, 
-                    { name: 'Listar Procesos' }, 
-                    { name: 'Listar Fases' }, 
-                    { name: 'Listar Modalidades' }, 
-                    { name: 'Listar Escuelas' }
-                  ])
-                "
-              >
-                <a
-                  href="javascript: void(0);"
-                  class="has-arrow waves-effect"
-                  @click="showMenuEspecific([3,5])"
-                  :class="{
-                    'mm-active':
-                      path == 'operadores' ||
-                      path == 'procesos' ||
-                      path == 'fases' ||
-                      path == 'modalidades' ||
-                      path == 'escuelas',
-                  }"
-                >
-                  <span>Modalidades</span>
-                </a>
-                <ul class="sub-menu" aria-expanded="false" v-show="show_menus[5]">
-                  <li :class="{ 'mm-active': path == 'operadores' }">
-                    <inertia-link
-                      :href="route('admin.operadores.index')"
-                      :class="{ active: path == 'operadores' }"
-                      v-if="$permissions.can([{ name: 'Listar Operadores' }])"
-                    >
-                      Operadores
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'procesos' }">
-                    <inertia-link
-                      :href="route('admin.procesos.index')"
-                      :class="{ active: path == 'procesos' }"
-                      v-if="$permissions.can([{ name: 'Listar Procesos' }])"
-                    >
-                      Procesos
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'fases' }">
-                    <inertia-link
-                      :href="route('admin.fases.index')"
-                      :class="{ active: path == 'fases' }"
-                      v-if="$permissions.can([{ name: 'Listar Fases' }])"
-                    >
-                      Fases
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'modalidades' }">
-                    <inertia-link
-                      :href="route('admin.proceso_fases.index')"
-                      :class="{ active: path == 'modalidades' }"
-                      v-if="$permissions.can([{ name: 'Listar Modalidades' }])"
-                    >
-                      Modalidades
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'modalidades' }">
-                    <inertia-link
-                      :href="route('admin.proceso_fase_aulas.index')"
-                      :class="{ active: path == 'modalidades' }"
-                      v-if="$permissions.can([{ name: 'Listar Modalidades' }])"
-                    >
-                      Proceso Fase Aulas
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'escuelas' }">
-                    <inertia-link
-                      :href="route('admin.escuelas.index')"
-                      :class="{ active: path == 'escuelas' }"
-                      v-if="$permissions.can([{ name: 'Listar Escuelas' }])"
-                    >
-                      Escuelas
-                    </inertia-link>
-                  </li>
-                </ul>
-              </li>
-
-              <li 
-                v-if="
-                  $permissions.can([
-                    { name: 'Listar Documentacion-Proceso'},
-                    { name: 'Listar Tipo-Documento' },
-                    { name: 'Listar Tipo-Extraordinario'},
-                    { name: 'Listar Sedes'}
-                  ])
-                "
-              >
-                <a
-                  href="javascript: void(0);"
-                  class="has-arrow waves-effect"
-                  @click="showMenuEspecific([3,6])"
-                  :class="{
-                    'mm-active':
-                      path == 'documentacion-proceso' ||
-                      path == 'tipo-documento' ||
-                      path == 'tipo-extraordinario' ||
-                      path == 'tipo-solicitud'
-                  }"
-                >
-                  <span>Documentos</span>
-                </a>
-                <ul class="sub-menu" aria-expanded="false" v-show="show_menus[6]">
-                  <li
-                    :class="{
-                      'mm-active': path == 'documentacion-proceso',
-                    }"
-                  >
-                    <inertia-link
-                      :href="route('admin.documentacion_procesos.index')"
-                      :class="{
-                        active: path == 'documentacion-proceso',
-                      }"
-                      v-if="
-                        $permissions.can([
-                          {
-                            name: 'Listar Documentacion-Proceso',
-                          },
-                        ])
-                      "
-                    >
-                      Documentacion por Proceso
-                    </inertia-link>
-                  </li>
-                  <li
-                    :class="{
-                      'mm-active': path == 'tipo-documento',
-                    }"
-                  >
-                    <inertia-link
-                      :href="route('admin.tipo_docs.index')"
-                      :class="{
-                        active: path == 'tipo-documento',
-                      }"
-                      v-if="$permissions.can([{ name: 'Listar Tipo-Documento' }])"
-                    >
-                      Tipos de Documento
-                    </inertia-link>
-                  </li>
-                  <li
-                    :class="{
-                      'mm-active': path == 'tipo-extraordinario',
-                    }"
-                  >
-                    <inertia-link
-                      :href="route('admin.tipo_extraordinarios.index')"
-                      :class="{
-                        active: path == 'tipo-extraordinario',
-                      }"
-                      v-if="
-                        $permissions.can([
-                          {
-                            name: 'Listar Tipo-Extraordinario',
-                          },
-                        ])
-                      "
-                    >
-                      Tipos de Extraordinario
-                    </inertia-link>
-                  </li>
-                  <li
-                    :class="{
-                      'mm-active': path == 'tipo-solicitud',
-                    }"
-                  >
-                    <inertia-link
-                      :href="route('admin.tipo_solicitudes.index')"
-                      :class="{
-                        active: path == 'tipo-solicitud',
-                      }"
-                      v-if="
-                        $permissions.can([
-                          {
-                            name: 'Listar Sedes',
-                          },
-                        ])
-                      "
-                    >
-                      Tipos de Solicitud
-                    </inertia-link>
-                  </li>
-                </ul>
-              </li>
-
-              <li 
-                v-if="
-                  $permissions.can([
-                    { name: 'Listar Conceptos' },
-                    { name: 'Listar Concepto-Montos' }
-                  ])
-                "
-              >
-                <a
-                  href="javascript: void(0);"
-                  class="has-arrow waves-effect"
-                  @click="showMenuEspecific([3,7])"
-                  :class="{
-                    'mm-active':
-                      path == 'conceptos' ||
-                      path == 'conceptos-montos'
-                  }"
-                >
-                  <span>Pagos</span>
-                </a>
-                <ul class="sub-menu" aria-expanded="false" v-show="show_menus[7]">
-                  <li :class="{ 'mm-active': path == 'conceptos' }">
-                    <inertia-link
-                      :href="route('admin.conceptos.index')"
-                      :class="{ active: path == 'conceptos' }"
-                      v-if="$permissions.can([{ name: 'Listar Conceptos' }])"
-                    >
-                      Conceptos
-                    </inertia-link>
-                  </li>
-                  <!---->
-                  <li
-                    :class="{
-                      'mm-active': path == 'conceptos-montos',
-                    }"
-                  >
-                    <inertia-link
-                      :href="route('admin.concepto_montos.index')"
-                      :class="{
-                        active: path == 'conceptos-montos',
-                      }"
-                      v-if="$permissions.can([{ name: 'Listar Concepto-Montos' }])"
-                    >
-                      Concepto de Montos
-                    </inertia-link>
-                  </li>
-                </ul>
-              </li>
-              <li 
-                v-if="
-                  $permissions.can([
-                    { name: 'Listar Sedes' },
-                    { name: 'Listar Colegios' },
-                    { name: 'Listar Ubigeos' }
-                  ])
-                "
-              >
-                <a
-                  href="javascript: void(0);"
-                  class="has-arrow waves-effect"
-                  @click="showMenuEspecific([3,8])"
-                  :class="{
-                    'mm-active':
-                      path == 'universidades' ||
-                      path == 'colegios' ||
-                      path == 'ubigeos'
-                  }"
-                >
-                  <span>Instituciones</span>
-                </a>
-                <ul class="sub-menu" aria-expanded="false" v-show="show_menus[8]">
-                  <li :class="{ 'mm-active': path == 'universidades' }">
-                    <inertia-link
-                      :href="route('admin.universidades.index')"
-                      :class="{ active: path == 'universidades' }"
-                      v-if="$permissions.can([{ name: 'Listar Sedes' }])"
-                    >
-                      Universidades
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'colegios' }">
-                    <inertia-link
-                      :href="route('admin.colegios.index')"
-                      :class="{ active: path == 'colegios' }"
-                      v-if="$permissions.can([{ name: 'Listar Colegios' }])"
-                    >
-                      Colegios
-                    </inertia-link>
-                  </li>
-                  <li :class="{ 'mm-active': path == 'ubigeos' }">
-                    <inertia-link
-                      :href="route('admin.ubigeos.index')"
-                      :class="{ active: path == 'ubigeos' }"
-                      v-if="$permissions.can([{ name: 'Listar Ubigeos' }])"
-                    >
-                      Ubigeos
-                    </inertia-link>
-                  </li>
-                </ul>
-              </li>
-              <!--Postulantes-->
-              <!--
-              <li :class="{ 'mm-active': path == 'turnos' }">
-                <inertia-link
-                  :href="route('admin.turnos.index')"
-                  :class="{ active: path == 'turnos' }"
-                  v-if="$permissions.can([{ name: 'Listar Turnos' }])"
-                >
-                  Turnos
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'areas' }">
-                <inertia-link
-                  :href="route('admin.areas.index')"
-                  :class="{ active: path == 'areas' }"
-                  v-if="$permissions.can([{ name: 'Listar Areas' }])"
-                >
-                  Areas
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'pabellones' }">
-                <inertia-link
-                  :href="route('admin.pabellones.index')"
-                  :class="{ active: path == 'pabellones' }"
-                  v-if="$permissions.can([{ name: 'Listar Pabellones' }])"
-                >
-                  Pabellones
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'sedes' }">
-                <inertia-link
-                  :href="route('admin.sedes.index')"
-                  :class="{ active: path == 'sedes' }"
-                  v-if="$permissions.can([{ name: 'Listar Sedes' }])"
-                >
-                  Sedes
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'aulas' }">
-                <inertia-link
-                  :href="route('admin.aulas.index')"
-                  :class="{ active: path == 'aulas' }"
-                  v-if="$permissions.can([{ name: 'Listar Sedes' }])"
-                >
-                  Aulas
-                </inertia-link>
-              </li>
-              -->
-            </ul>
-          </li>
-          <li v-if="false">
-            <a
-              href="javascript: void(0);"
-              class="has-arrow waves-effect"
-              @click="mostrarMenu(2)"
-              :class="{
-                'mm-active':
-                  path == 'viewbusqueda' ||
-                  path == 'inscritos' ||
-                  path == 'generales',
-              }"
-            >
-              <i class="uil-window-section"></i>
-              <span>Aulas</span>
-            </a>
-            <ul class="sub-menu" aria-expanded="false" v-show="show_menus[2]">
-              <!-- <li :class="{ 'mm-active': path == 'viewbusqueda' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewbusqueda')"
-                  :class="{ active: path == 'viewbusqueda' }"
-                  v-if="$permissions.can([{ name: 'Listar Atendidos' }])"
-                >
-                  Busqueda General
-                </inertia-link>
-              </li> -->
-              <li :class="{ 'mm-active': path == 'viewatendidos' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewatendidos')"
-                  :class="{ active: path == 'viewatendidos' }"
-                  v-if="$permissions.can([{ name: 'Listar Atendidos' }])"
-                >
-                  Atendidos
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewregistrados' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewregistrados')"
-                  :class="{ active: path == 'viewregistrados' }"
-                  v-if="$permissions.can([{ name: 'Listar Colegios' }])"
-                >
-                  Registrados
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewpostulantes' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewpostulantes')"
-                  :class="{ active: path == 'viewpostulantes' }"
-                  v-if="$permissions.can([{ name: 'Listar Colegios' }])"
-                >
-                  Postulantes
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewpreinscritos' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewpreinscritos')"
-                  :class="{ active: path == 'viewpreinscritos' }"
-                  v-if="$permissions.can([{ name: 'Listar Inscritos' }])"
-                >
-                  Pre - Inscritos
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewinscritos' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewinscritos')"
-                  :class="{ active: path == 'viewinscritos' }"
-                  v-if="$permissions.can([{ name: 'Listar Inscritos' }])"
-                >
-                  Inscritos
-                </inertia-link>
-              </li>
-              <li :class="{ 'mm-active': path == 'viewgenerales' }">
-                <inertia-link
-                  :href="route('operador.reportes.viewgenerales')"
-                  :class="{ active: path == 'viewgenerales' }"
-                  v-if="$permissions.can([{ name: 'Listar Generales' }])"
-                >
-                  Generales
-                </inertia-link>
-              </li>
-            </ul>
-          </li>
+              <i class="uil-home-alt" style="color:white;"></i>
+              <span style="color:white;">Escalafón</span>
+            </inertia-link>
+          </li>-->
         </ul>
       </div>
     </div>
   </div>
 </template>
 <script>
+const variablestatica ="hola";
 export default {
   data() {
     return {
       app_url: this.$root.app_url,
-      show_menus: [false, false, false, false, false, false, false, false, false, false, false, false, false],
+      show_menus: [false, false, false, false, false],
       show_sidebar: true,
+      variablestatica:variablestatica,
+      contratoActual: '',
     };
   },
   computed: {
+    
     path() {
+      // console.log("Anterior" ,this.variablestatica);
       return window.location.pathname.split("/")[4];
     },
     menu() {
@@ -875,154 +138,359 @@ export default {
           icon: "uil-home-alt",
           children: null,
           path: route("admin.dashboard"), // Si no tiene children debe tener rutas
+          show: this.$permissions.can([{ name: 'Listar Inicio' }]),
         },
         {
-          name: "operaciones",
+          name: "administracion",
+          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
           children: [
             {
-              name: "validaciones",
-              path: route("operador.validaciones"),
+              name: "Permisos",
+              path: route("escalafon.permissions.index"),
             },
             {
-              name: "busqueda",
-              path: route("operador.busqueda"),
+              name: "Usuarios ",
+              path: route("escalafon.usuarios.index"), 
+              
             },
             {
-              name: "distribucion de atenciones",
-              path: route("operador.distribucion_atenciones"),
+              name: "Roles",
+              path: route("escalafon.roles.index"),
+            },
+          ],
+          icon: "uil-user-square",
+        },
+        {
+          name: "escalafon",
+          show: this.$permissions.can([{ name: 'Listar Escalafon' }]),
+          children: [
+            {
+              name: "Legajos",
+              path: route("escalafon.personales.index"),
             },
             {
-              name: "descuentos",
+              name: "Busqueda de Personas",
+              path: route("escalafon.busqueda.index"),
+            },
+          ],
+          icon: "uil-books",
+        },
+        {
+          name: "validaciones",
+          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+          children: [
+            {
+              name: "Por Atender",
+              path: route("escalafon.validaciones.specific", 1),
+            },
+            {
+              name: "Observados",
+              path: route("escalafon.validaciones.specific", 3),
+            },
+            {
+              name: "Atendidos",
+              path: route("escalafon.validaciones.specific", 2),
+            },
+          ],
+          icon: "uil-user-square",
+        },
+        {
+          name: "configuración",
+          show: this.$permissions.can([{ name: 'Listar Configuracion' }]),
+          children: [
+            //{
+            //name: "Roles de Usuario",
+            //path: route("escalafon.rol_usuarios.index"),
+            //},
+            {
+              name: "Tipo de Grados",
+              path: route("escalafon.grados.index"),
+            },
+            {
+              name: "Tipo de Idiomas",
+              path: route("escalafon.idiomas.index"),
+            },
+            {
+              name: "Tipo de Discapacidades",
+              path: route("escalafon.tipo_discapacidades.index"),
+            },
+            {
+              name: "Tipo Documento Legajos",
+              path: route("escalafon.tipo_documento_legajos.index"),
+            },
+            {
+              name: "Tipo de Documentos Identidad",
+              path: route("escalafon.tipo_documentos.index"),
+            },
+            {
+              name: "Tipo de Familiares",
+              path: route("escalafon.tipo_familias.index"),
+            },
+            {
+              name: "Tipo de Reconocimientos",
+              path: route("escalafon.tipo_reconocimientos.index"),
+            },
+            {
+              name: "Tipo de Eventos Laborales",
+              path: route("escalafon.tipo_periodos.index"),
+            },
+            {
+              name: "Tipo de Categorias",
+              path: route("escalafon.tipo_categorias.index"),
+            },
+            {
+              name: "Tipos de Trabajador",
+              path: route("escalafon.tipo_trabajadores.index"),
+            },
+            {
+              name: "Condiciones de Trabajador",
+              path: route("escalafon.condicion_trabajadores.index"),
+            },
+            {
+              name: "Categorias de Trabajador",
+              path: route("escalafon.categoria_trabajadores.index"),
+            },
+            {
+              name: "Leyes de Ingreso",
+              path: route("escalafon.ley_ingresos.index"),
+            },
+            {
+              name: "Tipos de Ingreso",
+              path: route("escalafon.tipo_ingresos.index"),
+            },
+            {
+              name: "Dependencias",
+              path: route("escalafon.dependencias.index"),
+            },
+            {
+              name: "Ubicaciones",
+              path: route("escalafon.ubicaciones.index"),
+            },
+            {
+              name: "Ubigeos",
+              path: route("escalafon.ubigeos.index"),
+            },
+            {
+              name: "Tipo de Instituciones",
+              path: route("escalafon.tipo_instituciones.index"),
+            },
+            {
+              name: "Instituciones",
+              path: route("escalafon.instituciones.index"),
+            },
+            {
+              name: "Tipo de Validacion",
+              path: route("escalafon.tipo_validaciones.index"),
+            },
+          ],
+          icon: "uil-cog",
+
+        },
+        /*{
+          name: "infomacion complementaria",
+          show: this.$permissions.can([{ name: 'Listar InformacionComplementaria' }]),
+          children: [
+            //{
+            //name: "Documentos Legajos",
+            //path: route("escalafon.documento_legajos.index"),
+            //},
+            //{
+            //name: "Cargos Laborales",
+            //path: route("escalafon.cargo_laborales.index"),
+            //},
+              //{
+              //name: "Rol Informacion Documento Legajos",
+              //path: route("escalafon.rol_informacion_documento_legajos.index"),
+              //},
+              //{
+              //name: "Documentos de Identidad",
+              //path: route("escalafon.documento_identidades.index"),
+              //},
+              //{
+              //name: "Info de Idiomas",
+              //path: route("escalafon.info_idiomas.index"),
+              //},
+              //{
+              //name: "Estudios",
+              //path: route("escalafon.estudios.index"),
+              //},
+            {
+              name: "Instituciones",
+              path: route("escalafon.instituciones.index"),
+            },
+          ],
+          icon: "uil-home-alt",
+
+        },*/
+       /* {
+          name: "operador",
+          show: this.$permissions.can([{ name: 'Listar Reportes' }]),
+          children: [
+            {
+              name: "Reporte",
+               //path: route("escalafon.reportes"),
               path: "#",
             },
           ],
-          icon: "fas fa-cubes",
+          icon: "uil-phone-alt",
+
+        },*/
+        {
+          name: "Reportes",
+          show: this.$permissions.can([{ name: 'Listar Reportes' }]),
+          children: [
+            {
+              name: "Reporte",
+              path: route("escalafon.reportes"),
+            },
+          ],
+          icon: "uil-file-check-alt",
         },
         {
-          name: "reportes",
+          name: "Trabajador",
+          show: this.$permissions.can([{ name: 'Listar Trabajador' }]),
           children: [
             {
-              name: "Atendidos",
-              path: route("operador.reportes.viewatendidos"),
-            },
-            {
-              name: "Pre-Inscritos",
-              path: route("operador.reportes.viewpreinscritos"),
-            },
-            {
-              name: "Inscritos",
-              path: route("operador.reportes.viewinscritos"),
-            },
-            {
-              name: "Generales",
-              path: route("operador.reportes.viewgenerales"),
+              name: "Datos Personales",
+              path: route("trabajador.datos-personales.index"),
             },
           ],
-          icon: "fas fa-paste",
+          icon: "uil-user",
         },
-      ];
-
-      if (this.$page.props.user.is_admin) {
-        menu.push({
-          name: "mantenimiento",
+        {
+          name: "Control",
+          show: this.$permissions.can([
+                  {name: 'Listar Control'},
+                  {name: 'Programar Vacaciones'},
+                  {name: 'Revisar Vacaciones'},
+                  // {name: 'Registro PapeletasSalida'}
+                ]),
+                  
           children: [
             {
-              name: "usuarios",
-              path: route("admin.usuarios.index"),
+              name: "Configuración",
+              // show: this.$permissions.can([{ name: 'Asistencia Vacaciones' }]),
+              path: route("control.configuracion_control.show"),
             },
             {
-              name: "roles",
-              path: route("admin.roles.index"),
+              name: "Tipos de Papeleta",
+              path: route("control.tipos_papeleta.index"),
             },
             {
-              name: "operadores",
-              path: route("admin.operadores.index"),
+              name: "Cargar Biometricos",
+              path: route("control.biometricos.index"),
             },
             {
-              name: "colegios",
-              path: route("admin.colegios.index"),
+              name: "Registro Manual Biometricos",
+              path: route("control.biometricos.manual"),
             },
             {
-              name: "ubigeos",
-              path: route("admin.ubigeos.index"),
+              name: "Asistencias",
+              show: this.$permissions.can([{ name: 'Asistencia Vacaciones' }]),
+              path: route("control.asistencias.index"),
             },
             {
-              name: "modalidades",
-              path: route("admin.proceso_fases.index"),
+              name: "Programar Vacaciones",
+              show: this.contratoActual !== '' && this.$permissions.can([{ name: 'Programar Vacaciones' }]),
+              path: route("control.vacaciones.iniciar"),
+            },
+            // {
+            //   name: "Registro Vacaciones",
+            //   path: route("control.registro_previas.iniciar"),
+            // },
+            {
+              name: "Verificaciones",
+              path: route("control.verificaciones.index"),
             },
             {
-              name: "fases",
-              path: route("admin.fases.index"),
+              name: "Revisar Vacaciones",
+              show: this.$permissions.can([{ name: 'Revisar Vacaciones' }]),
+              path: route("control.aceptar_previas.iniciar"),
             },
             {
-              name: "procesos",
-              path: route("admin.procesos.index"),
+               name: "Registro Papeletas de Salida",
+              //  show: this.$permissions.can([{ name: 'Registro PapeletasSalida' }]),
+               path: route("control.papeletas.index"),
             },
             {
-              name: "escuelas",
-              path: route("admin.escuelas.index"),
+              name: "Autorizar Salida",
+              path: route("control.aceptar_papeletas.iniciar"),
             },
             {
-              name: "especialidades",
-              path: route("admin.especialidades.index"),
+              name: "Registro en Destino",
+              path: route("control.papeletas_retorno.iniciar"),
             },
             {
-              name: "instrumentos",
-              path: route("admin.instrumentos.index"),
-            },
-            {
-              name: "documentacion por proceso",
-              path: route("admin.documentacion_procesos.index"),
-            },
-            /*{
-              name: 'documentos de identidad',
-              path: route('admin.docu_tipos.index')
-            },*/
-            {
-              name: "Tipos de documentos",
-              path: route("admin.tipo_docs.index"),
-            },
-            {
-              name: "Tipo de extraordinario",
-              path: route("admin.tipo_extraordinarios.index"),
-            },
-            {
-              name: "Tipo de solicitud",
-              path: route("admin.tipo_solicitudes.index"),
-            },
-            {
-              name: "Conceptos",
-              path: route("admin.conceptos.index"),
-            },
-            {
-              name: "Concepto montos",
-              path: route("admin.concepto_montos.index"),
-            },
-            {
-              name: "Turnos",
-              path: route("admin.turnos.index"),
-            },
-            {
-              name: "Areas",
-              path: route("admin.areas.index"),
-            },
-            {
-              name: "Pabellones",
-              path: route("admin.pabellones.index"),
-            },
-            {
-              name: "Sedes",
-              path: route("admin.sedes.index"),
-            },
-            {
-              name: "Aulas",
-              path: route("admin.aulas.index"),
+              name: "Retorno a Oficina",
+              path: route("control.papeletas_llegada.iniciar"),
             },
           ],
-          icon: "fas fa-tools",
-        });
-      }
-
+          icon: "uil-user",
+        },
+        {
+          name: "Emision De Documentos",
+          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+          children: [
+            {
+              name: "Asignacion de Permisos de Emision",
+              path: route("escalafon.user_emisores.index"),
+            },
+            {
+              name: "Emision ",
+              path: route("escalafon.emisores.index"), 
+              
+            },
+            {
+              name: "Documentos Emisor ",
+              path: route("escalafon.documento_emisores.index"), 
+              
+            },
+            {
+              name: "Tipo Documentos Emisor ",
+              path: route("escalafon.tipo_documento_emisores.index"), 
+              
+            },
+          ],
+          icon: "uil-user-square",
+        }, 
+        
+        // {
+        //   name: "Pensiones",
+        //   icon: "uil-home-alt",
+        //   children: null,
+        //   path: "#", // Si no tiene children debe tener rutas
+        // },
+        // {
+        //   name: "Planillas",
+        //   icon: "uil-home-alt",
+        //   children: null,
+        //   path: "#", // Si no tiene children debe tener rutas
+        // },
+        // {
+        //   name: "Conserjeria",
+        //   icon: "uil-home-alt",
+        //   children: null,
+        //   path: "#", // Si no tiene children debe tener rutas
+        // },
+        // {
+        //   name: "PAD",
+        //   icon: "uil-home-alt",
+        //   children: null,
+        //   path: "#", // Si no tiene children debe tener rutas
+        // },
+        // {
+        //   name: "Capacitaciones",
+        //   icon: "uil-home-alt",
+        //   children: null,
+        //   path: "#", // Si no tiene children debe tener rutas
+        // },
+        // {
+        //   name: "Control",
+        //   icon: "uil-home-alt",
+        //   children: null,
+        //   path: "#", // Si no tiene children debe tener rutas
+        // },
+      ];
       return menu;
     },
   },
@@ -1044,24 +512,25 @@ export default {
       "ubigeos",
       "aulas",
     ];
-    this.show_menus[3] = mantenimiento_tabs.includes(this.path);
+    this.show_menus[2] = mantenimiento_tabs.includes(this.path);
+    this.obtenerContrato();
   },
   methods: {
-    showMenuEspecific(elements){
+    /*showMenuEspecific(elements){
       elements.map((valor)=>{
-        if(valor===elements[elements.length-1]){
-          this.$set(this.show_menus, valor, !this.show_menus[valor]);
-        }
-        //this.show_menus[valor]=true;
-        //this.$set(this.show_menus, valor, !this.show_menus[valor]);
-        //this.$set(this.show_menus, valor, true);
-        //this.$set(this.show_menus, valor, true);
-      });
-      //this.sh
-    },
+      if(valor===elements[elements.length-1]){
+      this.$set(this.show_menus, valor, !this.show_menus[valor]);
+      }
+             //this.show_menus[valor]=true;
+             //this.$set(this.show_menus, valor, !this.show_menus[valor]);
+             //this.$set(this.show_menus, valor, true);
+             //this.$set(this.show_menus, valor, true);
+             });
+             //this.sh
+             },*/
     mostrarMenu(orden) {
       this.$set(this.show_menus, orden, !this.show_menus[orden]);
-
+      this.variablestatica = orden;
       for (let index = 0; index < this.show_menus.length; index++) {
         if (index == orden) {
           continue;
@@ -1079,6 +548,13 @@ export default {
         sitebody.classList.add("vertical-collpsed");
       }
     },
+    async obtenerContrato(){
+      await axios.get(`control/contrato_actual`).then(response => {
+        this.contratoActual = response.data;
+      }).catch (function(error) {
+          console.log(error);
+      });
+    }
   },
 };
 </script>
@@ -1086,8 +562,14 @@ export default {
 <style>
 .vertical-menu {
   overflow-y: auto;
+  background-color:#64001D;
 }
 .vertical-collpsed .vertical-menu {
   overflow-y: unset !important;
+  background-color:#64001D;
 }
+.navbar-brand-box{
+  background-color:#64001D;
+}
+
 </style>

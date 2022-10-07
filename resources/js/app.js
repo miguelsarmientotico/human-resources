@@ -3,27 +3,58 @@ require('./bootstrap');
 // Import modules...
 import Vue from 'vue';
 import { App as InertiaApp, plugin as InertiaPlugin } from '@inertiajs/inertia-vue';
-import PortalVue from 'portal-vue';
+import { InertiaProgress } from '@inertiajs/progress';
+import { ValidationProvider, extend, localize } from 'vee-validate';
+import { ValidationObserver} from 'vee-validate';
+import * as rules from "vee-validate/dist/rules";
+//import { messages } from 'vee-validate/dist/locale/es.json';
+import es from 'vee-validate/dist/locale/es.json';
+import vSelect from 'vue-select'
+Vue.component('v-select', vSelect)
+import 'vue-select/dist/vue-select.css';
 
+const app = document.getElementById('app');
+Vue.mixin({ methods: { route } });
+Vue.use(InertiaPlugin);
 
 import { BootstrapVue, IconsPlugin } from 'bootstrap-vue'
 
-// Import Bootstrap an BootstrapVue CSS files (order is important)
-import 'bootstrap/dist/css/bootstrap.css'
-import 'bootstrap-vue/dist/bootstrap-vue.css'
-
-// Make BootstrapVue available throughout your project
 Vue.use(BootstrapVue)
-// Optionally install the BootstrapVue icon components plugin
 Vue.use(IconsPlugin)
 
-Vue.mixin({ methods: { route } });
-Vue.use(InertiaPlugin);
-Vue.use(PortalVue);
+import Permissions from "./Plugins/Permissions";
+Vue.use(Permissions);
 
-const app = document.getElementById('app');
+Vue.filter("capitalize", function (value) {
+    if (!value)
+        return '';
+    value = value.toString();
+    return value.charAt(0).toUpperCase() + value.slice(1);
+});
+
+// Install VeeValidate rules and localization
+Object.keys(rules).forEach(rule => {
+    extend(rule, rules[rule]);
+});
+
+localize('es', es);
+
+// Add a rule.
+extend('secret', {
+    validate: value => value === 'example',
+    message: 'This is not the magic word'
+});
+
+// Register it globally
+Vue.component('ValidationProvider', ValidationProvider);
+Vue.component('ValidationObserver', ValidationObserver);
+
+import config from "./config"
 
 new Vue({
+    data: {
+        app_url: config.APP_URL
+    },
     render: (h) =>
         h(InertiaApp, {
             props: {
@@ -32,3 +63,5 @@ new Vue({
             },
         }),
 }).$mount(app);
+
+InertiaProgress.init({ color: '#4B5563' });

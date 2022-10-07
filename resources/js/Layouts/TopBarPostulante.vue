@@ -33,11 +33,11 @@
             <img
               class="rounded-circle header-profile-user"
               src="https://i.pinimg.com/564x/c0/fc/f1/c0fcf164efd9a75a5f7d8065d4365451.jpg"
-              :alt="$page.props.user.firstname"
+              :alt="$page.props.user.name"
             />
             <span
               class="d-none text-white d-xl-inline-block ml-1 font-weight-medium font-size-15"
-              >{{ $page.props.user.full_name }}</span
+              >{{ $page.props.user.name }}</span
             >
             <i
               class="uil-angle-down text-white d-none d-xl-inline-block font-size-15"

@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Persona extends Model
+{
+    use HasFactory,SoftDeletes;
+    protected $table = 'personas';
+    public $timestamps = true;
+
+    protected $fillable = [
+        'id',
+        'nombres',
+        'apellido_paterno',
+        'apellido_materno',
+        // 'info_direccion_id',
+        'nacionalidad',
+        'sexo',
+        'correo_institucional',
+        'correo_principal',
+        'estado_civil',    
+        'grupo_sanguineo',
+        'fecha_nacimiento',
+    ];
+
+    public function user(){
+        return $this->hasOne(User::class, 'email', 'correo_institucional');
+    }
+
+    public function documento_identidades(){
+        return $this->hasMany(DocumentoIdentidad::class, 'persona_id');
+    }
+}
