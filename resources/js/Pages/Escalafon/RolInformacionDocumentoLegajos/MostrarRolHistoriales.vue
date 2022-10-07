@@ -194,7 +194,6 @@
                           <b-tfoot>
                             <b-tr>
                               <b-td colspan="7" variant="secondary" class="text-right">
-                                Total de Dias: <b>5</b>
                               </b-td>
                             </b-tr>
                           </b-tfoot>
