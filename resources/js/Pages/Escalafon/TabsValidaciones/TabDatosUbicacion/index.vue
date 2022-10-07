@@ -256,6 +256,7 @@
                 </b-col>
               </b-row>
               <div v-if="tempDireccionD.ubigeo_id" class="card-header">
+                {{ubigeoLocalDNI}}
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
                     <b-form-select id="input-10" v-model="ubigeoLocalDNI.pais" disabled>
@@ -367,9 +368,18 @@
                   <span class="p-2 text-white d-block bg-primary">Direccion de Nacimiento</span>
                 </b-col>
               </b-row>
-              <div v-if="direccion_N" class="card-header">
+              <div v-if="direccion_N && direccion_N.ubigeo_info && direccion_N.ubigeo_info.ubigeo_parent && direccion_N.ubigeo_info.ubigeo_parent.ubigeo_parent && direccion_N.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent" class="card-header">
                 <b-form>
-                  <b-form-group id="input-group-2" label="Localidad:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
+                    {{direccion_N.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent.description}}
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
+                    {{direccion_N.ubigeo_info.ubigeo_parent.ubigeo_parent.description}}
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
+                    {{direccion_N.ubigeo_info.ubigeo_parent.description}}
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
                     {{direccion_N.ubigeo_info.description}}
                   </b-form-group>
                 </b-form>
@@ -386,9 +396,18 @@
                   <span class="p-2 text-white d-block bg-primary">Direccion del Domicilio Actual</span>
                 </b-col>
               </b-row>
-              <div v-if="direccion_U" class="card-header">
+              <div v-if="direccion_U && direccion_U.ubigeo_info && direccion_U.ubigeo_info.ubigeo_parent && direccion_U.ubigeo_info.ubigeo_parent.ubigeo_parent && direccion_U.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent" class="card-header">
                 <b-form>
-                  <b-form-group id="input-group-2" label="Localidad:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
+                    {{direccion_U.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent.description}}
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
+                    {{direccion_U.ubigeo_info.ubigeo_parent.ubigeo_parent.description}}
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
+                    {{direccion_U.ubigeo_info.ubigeo_parent.description}}
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
                     {{direccion_U.ubigeo_info.description}}
                   </b-form-group>
                   <b-row>
@@ -419,9 +438,18 @@
                   <span class="p-2 text-white d-block bg-primary">Direccion que registra en su DNI</span>
                 </b-col>
               </b-row>
-              <div v-if="direccion_D" class="card-header">
+              <div v-if="direccion_D && direccion_D.ubigeo_info && direccion_D.ubigeo_info.ubigeo_parent && direccion_D.ubigeo_info.ubigeo_parent.ubigeo_parent && direccion_D.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent" class="card-header">
                 <b-form>
-                  <b-form-group id="input-group-2" label="Localidad:" label-for="input-2">
+                  <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
+                    {{direccion_D.ubigeo_info.ubigeo_parent.ubigeo_parent.ubigeo_parent.description}}
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
+                    {{direccion_D.ubigeo_info.ubigeo_parent.ubigeo_parent.description}}
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Provincia:" label-for="input-2">
+                    {{direccion_D.ubigeo_info.ubigeo_parent.description}}
+                  </b-form-group>
+                  <b-form-group id="input-group-2" label="Distrito:" label-for="input-2">
                     {{direccion_D.ubigeo_info.description}}
                   </b-form-group>
                   <b-row>
@@ -440,7 +468,7 @@
                   </b-row>
                 </b-form>
               </div>
-              <div>
+              <div v-else>
                 No existen datos registrados
               </div>
             </b-col>
@@ -453,6 +481,9 @@
         <b-col>
           <div class="card-header">
             <b-row class="text-center">
+              <b-col>
+                <b-button variant="warning">Editar</b-button>
+              </b-col>
               <b-col>
                 <b-button variant="success" @click="completo">Completo</b-button>
               </b-col>
@@ -471,7 +502,6 @@
 import ValidacionLayout from "@/Layouts/ValidacionLayout";
 import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
-
 export default {
   name: "escalafon.dependencias.show",
   props: ["validacion", "info_validacion", "info_validaciones", "temp_direccion_N", "temp_direccion_U", "temp_direccion_D", "ubigeos", "direccion_N", "direccion_U", "direccion_D"],
@@ -491,7 +521,6 @@ export default {
       institucionForm: {
         parent_id: null,
       },
-
       // ejemplo para los selects
       selected: null,
       options: [
@@ -527,7 +556,6 @@ export default {
         tipo: 'N',
         persona_id: this.persona_id,
       },
-
       form_direccion: {
         ubigeo_id: null,
         direccion: null,
@@ -535,7 +563,6 @@ export default {
         tipo: 'U',
         persona_id: this.persona_id,
       },
-
       form_dni: {
         ubigeo_id: null,
         direccion: null,
@@ -547,25 +574,20 @@ export default {
         paisN: "PERU",
         departamentoN: null,
         provinciaN: null,
-
         paisDA: "PERU",
         departamentoDA: null,
         provinciaDA: null,
-
         paisDNI: "PERU",
         departamentoDNI: null,
         provinciaDNI: null,
       },
       optionPais: [],
-
       optionDepartamentoN: [],
       optionDepartamentoDA: [],
       optionDepartamentoDNI: [],
-
       optionProvinciaN: [],
       optionProvinciaDA: [],
       optionProvinciaDNI: [],
-
       optionDistritoN: [],
       optionDistritoDA: [],
       optionDistritoDNI: [],
@@ -574,7 +596,6 @@ export default {
       tempDireccionU: {},
       tempDireccionD: {},
     };
-
   },
   created() {
     if (!this.temp_direccion_N || !this.temp_direccion_U || !this.temp_direccion_D) {
@@ -612,32 +633,20 @@ export default {
         }
         if (nacionalidadU.flag_upda) {
           const ubigeoDistrito = this.ubigeos.find(element => element.id === this.tempDireccionU.ubigeo_id);
-          if(ubigeoDistrito.parent_id===null){
-            this.ubigeoLocalDomicilio = {
-              distrito: null,
-              provincia: null,
-              departamento: null,
-              pais: ubigeoDistrito.id,
-            }
-            this.tempDireccionU.status = false;
+          console.log('ubigeo distrito', ubigeoDistrito);
+          const ubigeoProvincia = this.ubigeos.find(element => element.id === ubigeoDistrito.parent_id);
+          console.log('ubigeo provincia', ubigeoProvincia);
+          const ubigeoDepartamento = this.ubigeos.find(element => element.id === ubigeoProvincia.parent_id);
+          console.log('ubigeo departamento', ubigeoDepartamento);
+          const ubigeoPais = this.ubigeos.find(element => element.id === ubigeoDepartamento.parent_id);
+          console.log('ubigeo distrito', ubigeoPais);
+          this.ubigeoLocalDomicilio = {
+            distrito: ubigeoDistrito.id,
+            provincia: ubigeoProvincia.id,
+            departamento: ubigeoDepartamento.id,
+            pais: ubigeoPais.id,
           }
-          else{
-            console.log('ubigeo distrito', ubigeoDistrito);
-            const ubigeoProvincia = this.ubigeos.find(element => element.id === ubigeoDistrito.parent_id);
-            console.log('ubigeo provincia', ubigeoProvincia);
-            const ubigeoDepartamento = this.ubigeos.find(element => element.id === ubigeoProvincia.parent_id);
-            console.log('ubigeo departamento', ubigeoDepartamento);
-            const ubigeoPais = this.ubigeos.find(element => element.id === ubigeoDepartamento.parent_id);
-            console.log('ubigeo distrito', ubigeoPais);
-            this.ubigeoLocalDomicilio = {
-              distrito: ubigeoDistrito.id,
-              provincia: ubigeoProvincia.id,
-              departamento: ubigeoDepartamento.id,
-              pais: ubigeoPais.id,
-            }
-            this.tempDireccionU.status = false;
-
-            }
+          this.tempDireccionU.status = false;
         }
         else {
           console.log('pais');
@@ -676,7 +685,6 @@ export default {
       this.accionU = "Mostrar";
       this.accionD = "Mostrar";
     }
-
   },
   watch: {
     "form.departamentoN"(val) {
@@ -788,7 +796,6 @@ export default {
         return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
       return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
     },
-
     // DIRECCION ACTUAL
     validar_departamentoDA() {
       return (this.state_registro && this.form.departamentoDA == null) ? false : true;
@@ -809,7 +816,6 @@ export default {
         return (this.form_direccion.referencia == null) ? false : this.form_direccion.referencia.length > 0 && this.form_direccion.referencia.length < 251;
       return (this.form_direccion.referencia == null) ? null : this.form_direccion.referencia.length > 0 && this.form_direccion.referencia.length < 251;
     },
-
     // DNI
     validar_departamentoDNI() {
       return (this.state_registro && this.form.departamentoDNI == null) ? false : true;
@@ -860,27 +866,22 @@ export default {
     },
     validar() {
       this.state_registro = true;
-
       if (this.form.paisN == 'PERU') {
         if (this.validar_departamentoN == false || this.validar_provinciaN == false || this.validar_distritoN == false)
           return;
       }
-
       if (this.form.paisDA == 'PERU') {
         if (this.validar_departamentoDA == false || this.validar_provinciaDA == false || this.validar_distritoDA == false)
           return;
       }
-
       if (this.form.paisDNI == 'PERU') {
         if (this.validar_departamentoDNI == false || this.validar_provinciaDNI == false || this.validar_distritoDNI == false)
           return;
       }
-
       if (this.validar_direccionN == false || this.validar_referenciaN == false ||
         this.validar_direccionDA == false || this.validar_referenciaDA == false ||
         this.validar_direccionDNI == false || this.validar_referenciaDNI == false)
         return;
-
       if (this.accion == "Crear")
         this.registrar();
       else if (this.accion == "Editar")
@@ -1003,18 +1004,15 @@ export default {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
   },
-
 };
 </script>
 <style scoped>
 ::v-deep .nav-pills .mytab .nav-link:not(.active) {
   background-color: #F6F6F6 !important;
 }
-
 ::v-deep .nav-pills .mytab .nav-link {
   background-color: #64001D !important;
 }
-
 .tab-content>.tab-pane {
   border: 1px solid;
   border-left: 0px none;
