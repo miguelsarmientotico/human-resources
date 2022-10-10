@@ -43,7 +43,7 @@ class TemporalesController extends Controller
         $temp_personas =  new TempPersona();
         $temp_personas->info_validacion_id =  $info_validacion_id;
         $temp_personas->observaciones = "undefined";
-        $temp_personas->estado = "N/D";
+        $temp_personas->estado = "ND";
         $temp_personas->nombres = $finduser->nombres;
         $temp_personas->apellido_paterno = $finduser->apellido_paterno;
         $temp_personas->apellido_materno = $finduser->apellido_materno;
@@ -71,7 +71,7 @@ class TemporalesController extends Controller
           $temp_numero =  new TempInfoNumero();
           $temp_numero->info_validacion_id =  $info_validacion_id;
           $temp_numero->observaciones = "undefined";
-          $temp_numero->estado = "N/D";
+          $temp_numero->estado = "ND";
           $temp_numero->persona_id = $numero_persona->persona_id;
           $temp_numero->numero = $numero_persona->numero;
           $temp_numero->descripcion = $numero_persona->descripcion;
@@ -91,7 +91,7 @@ class TemporalesController extends Controller
             $temp_documento = new TempDocumentoIdentidad();
             $temp_documento->info_validacion_id = $info_validacion_id;
             $temp_documento->observaciones="undefined";
-            $temp_documento->estado = "N/D";
+            $temp_documento->estado = "ND";
             $temp_documento->tipo_documento_id =$documento_persona->tipo_documento_id;
             $temp_documento->numero_documento = $documento_persona->numero_documento;
             $temp_documento->servicio_militar = $documento_persona->servicio_militar;
@@ -118,7 +118,7 @@ class TemporalesController extends Controller
             $temp_direccion = new TempInfoDireccion();
             $temp_direccion->info_validacion_id = $info_validacion_id;
             $temp_direccion->observaciones="undefined";
-            $temp_direccion->estado = "N/D";
+            $temp_direccion->estado = "ND";
             $temp_direccion->ubigeo_id = $ubicacion->ubigeo_id;
             $temp_direccion->direccion = $ubicacion->direccion;
             $temp_direccion->referencia = $ubicacion->referencia;
@@ -141,7 +141,7 @@ class TemporalesController extends Controller
             $temp_idioma = new TempInfoIdioma();
             $temp_idioma->info_validacion_id = $info_validacion_id;
             $temp_idioma->observaciones="undefined";
-            $temp_idioma->estado = "N/D";
+            $temp_idioma->estado = "ND";
             $temp_idioma->idioma_id = $idioma->idioma_id;
             $temp_idioma->es_principal = $idioma->es_principal;
             $temp_idioma->nivel_conversacion = $idioma->nivel_conversacion;
@@ -161,7 +161,7 @@ class TemporalesController extends Controller
             $temp_discapacidade = new TempInfoDiscapacidad();
             $temp_discapacidade->info_validacion_id = $info_validacion_id;
             $temp_discapacidade->observaciones="undefined";
-            $temp_discapacidade->estado = "N/D";
+            $temp_discapacidade->estado = "ND";
             $temp_discapacidade->tipo_discapacidad_id = $discapacidade->tipo_discapacidad_id;
             $temp_discapacidade->documento_legajo_id = $discapacidade->documento_legajo_id;
             $temp_discapacidade->persona_id = $discapacidade->persona_id;
@@ -181,7 +181,7 @@ class TemporalesController extends Controller
             $temp_estudios = new TempEstudio();
             $temp_estudios->info_validacion_id = $info_validacion_id;
             $temp_estudios->observaciones="undefined";
-            $temp_estudios->estado = "N/D";
+            $temp_estudios->estado = "ND";
             $temp_estudios->grado_id = $estudios->grado_id;
             $temp_estudios->persona_id = $estudios->persona_id;
             $temp_estudios->escuela_grado = $estudios->escuela_grado;
@@ -207,7 +207,7 @@ class TemporalesController extends Controller
         $temp_persona_familia = new TempPersona();
         $temp_persona_familia->info_validacion_id =  $info_validacion_id;
         $temp_persona_familia->observaciones = "undefined";
-        $temp_persona_familia->estado = "N/D";
+        $temp_persona_familia->estado = "ND";
         $temp_persona_familia->nombres  = $persona_familia->nombres;
         $temp_persona_familia->apellido_paterno = $persona_familia->apellido_paterno;
         $temp_persona_familia->apellido_materno = $persona_familia->apellido_materno;
@@ -229,7 +229,7 @@ class TemporalesController extends Controller
             $temp_persona_familiar_direccion = new TempInfoDireccion();
             $temp_persona_familiar_direccion->info_validacion_id = $info_validacion_id;
             $temp_persona_familiar_direccion->observaciones ="undefined";
-            $temp_persona_familiar_direccion->estado ="N/D";
+            $temp_persona_familiar_direccion->estado ="ND";
             $temp_persona_familiar_direccion->ubigeo_id = $persona_familiar_ubicacion->ubigeo_id;
             $temp_persona_familiar_direccion->direccion = $persona_familiar_ubicacion->direccion;
             $temp_persona_familiar_direccion->referencia = $persona_familiar_ubicacion->referencia;
@@ -242,7 +242,7 @@ class TemporalesController extends Controller
             $temp_info_familia = new TempInfoFamiliar();
             $temp_info_familia->info_validacion_id = $info_validacion_id;
             $temp_info_familia->observaciones = "undefined";
-            $temp_info_familia->estado = "N/D";
+            $temp_info_familia->estado = "ND";
             $temp_info_familia->titular_persona_id = $finduser->id;
             $temp_info_familia->familiar_persona_id = $temp_persona_familia->id;
             $temp_info_familia->tipo_familiar_id = $familia->tipo_familiar_id;
@@ -268,7 +268,7 @@ class TemporalesController extends Controller
             $temp_vacuna = new TempInfoVacuna();
             $temp_vacuna->info_validacion_id = $info_validacion_id;
             $temp_vacuna->observaciones="undefined";
-            $temp_vacuna->estado = "N/D";
+            $temp_vacuna->estado = "ND";
             $temp_vacuna->tipo_vacuna_id = $vacuna->tipo_vacuna_id;
             $temp_vacuna->persona_id = $vacuna->persona_id;
             $temp_vacuna->fecha_vacuna = $vacuna->fecha_vacuna;

@@ -59,49 +59,49 @@
                 <p>
                   <b>Codigo: </b>
                   </br>
-                  {{!formRolInformacion?"N/D":formRolInformacion.codigo}}
+                  {{!formRolInformacion?"ND":formRolInformacion.codigo}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Estado: </b>
-                  </br>{{!formRolInformacion?"N/D":formRolInformacion.estado}}
+                  </br>{{!formRolInformacion?"ND":formRolInformacion.estado}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Tipo de Trabajador: </b>
-                  </br>{{!formRolInformacion?"N/D":formRolInformacion.tipo_trabajador.nombre}}
+                  </br>{{!formRolInformacion?"ND":formRolInformacion.tipo_trabajador.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Condicion de Trabajador: </b>
-                  </br>{{!formRolInformacion?"N/D":formRolInformacion.condicion_trabajador.nombre}}
+                  </br>{{!formRolInformacion?"ND":formRolInformacion.condicion_trabajador.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Categoria de Trabajador: </b>
-                  </br>{{!formRolInformacion?"N/D":formRolInformacion.categoria_trabajador.nombre}}
+                  </br>{{!formRolInformacion?"ND":formRolInformacion.categoria_trabajador.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Dependencia del Trabajador: </b>
-                  </br>{{!formRolInformacion?"N/D":formRolInformacion.dependencia.nombre}}
+                  </br>{{!formRolInformacion?"ND":formRolInformacion.dependencia.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Ubicacion del Trabajador: </b>
-                  </br>{{!formRolInformacion?"N/D":formRolInformacion.ubicacion.nombre}}
+                  </br>{{!formRolInformacion?"ND":formRolInformacion.ubicacion.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Es Jefe: </b>
-                  </br>{{!formRolInformacion?"N/D":formRolInformacion.es_jefe}}
+                  </br>{{!formRolInformacion?"ND":formRolInformacion.es_jefe}}
                 </p>
               </center>
             </div>

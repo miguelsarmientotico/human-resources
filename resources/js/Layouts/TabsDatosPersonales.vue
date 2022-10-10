@@ -481,7 +481,7 @@ export default {
           { value: 'Viudo', text: 'VIUDO' },
           { value: 'Divorciado', text: 'DIVORCIADO' },
           { value: 'Conviviente', text: 'CONVIVIENTE' },
-          { value: 'N/D', text: 'N/D'},
+          { value: 'ND', text: 'ND'},
       ],
       optionEstadoTelefono: [
           { value: true, text: 'ACTIVO' },
@@ -500,7 +500,7 @@ export default {
           { value: 'B+', text: 'B+'},
           { value: 'AB-', text: 'AB-'},
           { value: 'AB+', text: 'AB+'},
-          { value: 'N/D', text: 'N/D'}
+          { value: 'ND', text: 'ND'}
       ],
       state_registro: false,
       idx: 0,

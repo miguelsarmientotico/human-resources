@@ -551,8 +551,8 @@ export default {
       },
       form_nacimiento: {
         ubigeo_id: null,
-        direccion: "N/D",
-        referencia: "N/D",
+        direccion: "ND",
+        referencia: "ND",
         tipo: 'N',
         persona_id: this.persona_id,
       },

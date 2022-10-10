@@ -193,7 +193,7 @@ export default {
         grupo_sanguineo: null,
         telefono: null,
         celular: null,
-        estado_civil: "N/D",
+        estado_civil: "ND",
         es_unsa: null,
         desclaracion_jurada: null,
         paisN: null,

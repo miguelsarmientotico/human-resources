@@ -1133,22 +1133,22 @@ export default {
       contador_dependencia_femenino_dataset:[],
       selected: 'NA',
       sexo: [
-        { text: "N/D",value: 'NA'  },
+        { text: "ND",value: 'NA'  },
         { text: "Masculino",value: 'Masculino'  },
         { text: "Femenino",value: 'Femenino'  },
       ],
       es_principal: [
-        { text: "N/D",value: 'NA'  },
+        { text: "ND",value: 'NA'  },
         { text: "Si",value: true  },
         { text: "No",value: false  },
       ],
       estado_civil:[
-        { value: 'NA', text: "N/D" },
+        { value: 'NA', text: "ND" },
         { value: 'S', text: "Soltero" },
         { value: 'C', text: "Casado" },
       ],
       grupo_sanguineo:[
-        { value: 'NA', text: "N/D" },
+        { value: 'NA', text: "ND" },
         { value: 'B', text: "B" },
         { value: 'B%2B', text: "B+" },
         { value: 'O', text: "O" },
@@ -1160,7 +1160,7 @@ export default {
 
       ],
       nivelEscritura: [
-        { value: 'NA', text: "N/D" },
+        { value: 'NA', text: "ND" },
         { value: 'BÁSICO', text: "BÁSICO" },
         { value: 'INTERMEDIO', text: "INTERMEDIO" },
         { value: 'AVANZADO', text: "AVANZADO" },
@@ -1185,7 +1185,7 @@ export default {
            { value: 'M', text: "MATEMATICAS" },
       ],
      signo:[
-        { value: 'NA', text: "N/D" },
+        { value: 'NA', text: "ND" },
         { value: '=', text: "=" },
         { value: '<', text: "<" },
         { value: '<=', text: "<=" },
@@ -1201,13 +1201,13 @@ export default {
         valor:" "
       },
       filterGrados: {
-        grado:{value:'NA',text:'N/D'},
-        institucion:{value:'NA',text:'N/D'},
-        tipo_instituciones:{value:'NA',text:'N/D'},
-        fecha_obtencion:"N/D"
+        grado:{value:'NA',text:'ND'},
+        institucion:{value:'NA',text:'ND'},
+        tipo_instituciones:{value:'NA',text:'ND'},
+        fecha_obtencion:"ND"
       },
        filterIdioma: {
-        idioma:{value:'NA',text:'N/D'},
+        idioma:{value:'NA',text:'ND'},
         nivel_escritura:'NA',
         nivel_conversacion:'NA',
         esprincipal:'NA'
@@ -1220,8 +1220,8 @@ export default {
         fabricante_vacuna:'NA'
       },
       filterHistorialMedico:{
-        fecha_examen:'N/D',
-        fecha_inicio_descanso:'N/D',
+        fecha_examen:'ND',
+        fecha_inicio_descanso:'ND',
         fecha_fin_descanso:'NA'
       },
       filterContadorPersona:{
@@ -1230,11 +1230,11 @@ export default {
         valor_amplitud:10
       },
       filterContadorPersonaDependencia:{
-        dependencia:{value:'NA',text:'N/D'},
-        ubicacion:{value:'NA',text:'N/D'},
-        tipo_trabajador:{value:'NA',text:'N/D'},
-        condicion_trabajador:{value:'NA',text:'N/D'},
-        categoria_trabajador:{value:'NA',text:'N/D'},
+        dependencia:{value:'NA',text:'ND'},
+        ubicacion:{value:'NA',text:'ND'},
+        tipo_trabajador:{value:'NA',text:'ND'},
+        condicion_trabajador:{value:'NA',text:'ND'},
+        categoria_trabajador:{value:'NA',text:'ND'},
 
       },
 
@@ -1242,17 +1242,17 @@ export default {
 
       },
       list_numerodosis: [
-        { value: 'NA',text:"N/D" },
+        { value: 'NA',text:"ND" },
         { value: '1', text: "1" },
         { value: '2', text: "2" },
         { value: '3', text: "3" },
       ],
       list_tipo_vacuna: [
-        { value: 'NA', text: "N/D" },
+        { value: 'NA', text: "ND" },
         { value: 'COVID-19', text: "COVID-19" },
       ],
        list_fabricante_vacuna: [
-        { value: 'NA', text: "N/D" },
+        { value: 'NA', text: "ND" },
         { value: 'ASTRAZENECA', text: "ASTRAZENECA" },
         { value: 'PFIZER', text: "PFIZER" },
         { value: 'SINOPHARM', text: "SINOPHARM" },
@@ -1297,15 +1297,15 @@ export default {
   created() {
     this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna,this.fieldsContadorPersona,this.fieldsContadorDependenciaPersona ,this.fieldsContadorNoResgitradosPersona],
     this.items = [];
-    this.grados.unshift({value:'NA',text:'N/D'});
-    this.institucion.unshift({value:'NA',text:'N/D'});
-    this.tipo_instituciones.unshift({value:'NA',text:'N/D'});
-    this.idiomas.unshift({value:'NA',text:'N/D'});
-    this.dependencias.unshift({value:'NA',text:'N/D'});
-    this.ubicacion_dependencia.unshift({value:'NA',text:'N/D'});
-    this.tipo_trabajadores.unshift({value:'NA',text:'N/D'});
-    this.condicion_trabajadores.unshift({value:'NA',text:'N/D'});
-    this.categoria_trabajador.unshift({value:'NA',text:'N/D'});
+    this.grados.unshift({value:'NA',text:'ND'});
+    this.institucion.unshift({value:'NA',text:'ND'});
+    this.tipo_instituciones.unshift({value:'NA',text:'ND'});
+    this.idiomas.unshift({value:'NA',text:'ND'});
+    this.dependencias.unshift({value:'NA',text:'ND'});
+    this.ubicacion_dependencia.unshift({value:'NA',text:'ND'});
+    this.tipo_trabajadores.unshift({value:'NA',text:'ND'});
+    this.condicion_trabajadores.unshift({value:'NA',text:'ND'});
+    this.categoria_trabajador.unshift({value:'NA',text:'ND'});
     this.filterVacuna.fecha_vacuna = 'NA';
   
 
@@ -1358,7 +1358,7 @@ export default {
       let chartData = {
         datasets: [
           {
-            label: "N/D",
+            label: "ND",
             data: data1,
             backgroundColor: '#123bd1',
             // labels: this.personas_contador_labels,

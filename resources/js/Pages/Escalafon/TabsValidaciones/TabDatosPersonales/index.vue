@@ -327,7 +327,7 @@ export default {
           { value: 'B-', text: 'B-' },
           { value: 'AB+', text: 'AB+' },
           { value: 'AB-', text: 'AB-' },
-          { value: 'N/D', text: 'N/D' },
+          { value: 'ND', text: 'ND' },
       ],
       optionEstadoCivil: [
           { value: 'Soltero', text: 'Soltero' },
