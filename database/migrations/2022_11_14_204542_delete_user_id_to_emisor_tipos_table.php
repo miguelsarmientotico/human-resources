@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class DeleteDiasLaboralesToPreviaVacacionesTable extends Migration
+class DeleteUserIdToEmisorTiposTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class DeleteDiasLaboralesToPreviaVacacionesTable extends Migration
      */
     public function up()
     {
-        Schema::table('previa_vacaciones', function (Blueprint $table) {
-          $table->dropColumn('dias_laborados');
+        Schema::table('emisor_tipos', function (Blueprint $table) {
+          $table->dropColumn('usuario_id');
         });
     }
 
@@ -25,7 +25,7 @@ class DeleteDiasLaboralesToPreviaVacacionesTable extends Migration
      */
     public function down()
     {
-        Schema::table('previa_vacaciones', function (Blueprint $table) {
+        Schema::table('emisor_tipos', function (Blueprint $table) {
             //
         });
     }

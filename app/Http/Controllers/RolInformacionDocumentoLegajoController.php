@@ -649,11 +649,11 @@ class RolInformacionDocumentoLegajoController extends Controller
         $patrimonio_concepto_informes_roles->save();
         // \Log::info("Creado".$patrimonio_concepto_informes_roles);
       }
-      $result = ['successMessage' => [
-        'rol_informacion_documento_legajo' => $rol_informacion_documento_legajo,
-        'tipo' => 1,
-        'message' => 'Rol Creado con Exito'
-      ]];
+      $result = ['successMessage' => 'Rol Creado con Exito'
+        //'rol_informacion_documento_legajo' => $rol_informacion_documento_legajo,
+        //'tipo' => 1,
+        //'message' => 'Rol Creado con Exito'
+      ];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }
