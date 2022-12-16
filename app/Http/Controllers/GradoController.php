@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Grado;
+use App\Models\GradoAcademico;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -12,6 +13,12 @@ class GradoController extends Controller
   public function buscarGradTipo()
   {
       $tipo_grad = Grado::select('id as value', 'descripcion as text')->get(); 
+      return $tipo_grad;
+  }
+  public function buscarGradAcademicoTipo()
+  {
+      $tipo_grad = GradoAcademico::select('id as value', 'descripcion as text')->get(); 
+      \Log::info("grado  academico".$tipo_grad);
       return $tipo_grad;
   }
     //

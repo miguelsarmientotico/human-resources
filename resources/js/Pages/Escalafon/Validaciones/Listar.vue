@@ -6,8 +6,14 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.validaciones.specific', 1)">Inicio</inertia-link>
           </li>
-          <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Lista de Validaciones</inertia-link>
+          <li v-if="validacion_estado == 1" class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Lista de Validaciones Por Atender</inertia-link>
+          </li>
+          <li v-if="validacion_estado == 3" class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.validaciones.specific', 3)">Lista de Validaciones Observados</inertia-link>
+          </li>
+          <li v-if="validacion_estado == 2" class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.validaciones.specific', 2)">Lista de Validaciones Atendidos</inertia-link>
           </li>
         </ol>
       </div>
@@ -70,7 +76,7 @@
           small
           responsive
           stacked="md"
-          :items="validaciones"
+          :items="myProvider"
           :fields="fields"
           :current-page="currentPage"
           :per-page="perPage"
@@ -141,7 +147,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.validaciones.index",
-  props:['validaciones'],
+  props:['validaciones', 'validacion_estado'],
   components: {
     AdminLayout,
   },
@@ -172,6 +178,7 @@ export default {
   },
   created() {
     console.log("validaciones",this.validaciones);
+    console.log("validacion_estado",this.validacion_estado);
   },
   methods: {
 
@@ -184,7 +191,7 @@ export default {
     },
     myProvider(ctx) {
 
-      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage;
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&estado_validacion=" + this.validacion_estado;
 
       if (ctx.filter !== "" && ctx.filter !== null) {
         params += "&filter=" + ctx.filter;

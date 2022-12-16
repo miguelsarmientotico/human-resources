@@ -323,11 +323,42 @@
                     <label for="duration" style="font-size: 13px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
                     variant="secondary"><b>Número de celular y/o teléfono de contacto #{{i+1}}</b></label>
                   </b-col>
-                  <b-col class="text-right" v-if="info_numeros != undefined">
-                    <b-button v-if="i >= info_numeros.length" style="background-color:white; border-color:white" @click="remove(i)" size="sm">
+                  <!-- <div v-if="accion == 'Crear'">
+                    <b-col class="text-right" v-if="info_numeros != undefined">
+                      <b-button v-if="i >= info_numeros.length" style="background-color:white; border-color:white" @click="remove(i)" size="sm">
+                        <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
+                      </b-button>
+                    </b-col> 
+                  </div>
+                  <div v-else> -->
+                    <b-col
+                     class="text-right">
+                      <!-- <b-button 
+                      v-if="accion == 'Mostrar' || accion == 'Editar' "
+                      :disabled="accion == 'Mostrar'"
+                      @click="remove_number(i)" style="background-color:white; border-color:white;" size="sm"> 
                       <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                    </b-button>
-                </b-col>
+                      </b-button> -->
+                      <b-button 
+                      v-if=" i < length_info_numero"
+                      :disabled="accion == 'Mostrar'"
+                      @click="remove_number(i)" style="background-color:white; border-color:white;" size="sm"> 
+                      <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
+                      </b-button>
+
+                      <!-- <b-button 
+                      v-if="accion == 'Crear'" 
+                      style="background-color:white; border-color:white" @click="remove(i)" size="sm">
+                        <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
+                      </b-button> -->
+                      <b-button 
+                      v-if=" i >= length_info_numero"
+                      style="background-color:white; border-color:white" @click="remove(i)" size="sm">
+                        <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
+                      </b-button>
+                    </b-col>
+                  <!-- </div>                          -->
+                  
               </b-row>
               <b-row>
                 <b-col cols="3">
@@ -368,13 +399,11 @@
                 </b-col>
                 <b-col cols="3">
                     <b-form-group label="Estado:" class="label"
-                    :state="v_estado(i)"
-                    invalid-feedback="Debe seleccionar un estado"
                     >
                       <b-form-select
                       v-model.trim="input.estado"
                       class="input mt-0"
-                      :disabled="accion == 'Mostrar'"
+                      :disabled="flag_false == 'false'"
                       :options="optionEstadoTelefono"
                       trim
                       >
@@ -446,7 +475,8 @@ export default {
     rol: Number,
   },
   data() {
-    return {
+    return { 
+      flag_false: "false",
       flag_buscar_dni: false,
       // num_dni:null,
       status_encontrado: true,
@@ -471,7 +501,9 @@ export default {
           id: null,
           numero: null,
           descripcion: null,
-          estado: null,
+          // persona_id: this.personal.id == null ? null : this.personal.id,
+          persona_id: null,
+          estado: true,
         },
       ],
       optionPais: [],
@@ -505,11 +537,13 @@ export default {
       state_registro: false,
       idx: 0,
       is_loading: false,
+      length_info_numero: 0,
     };
   },
   created() {
     this.loadPaises();
-    // console.log("mi rol2" , this.rol);
+    if(this.info_numeros != undefined) this.length_info_numero = this.info_numeros.length   
+    // console.log("length_info_numero" , this.length_info_numero);
     if (!this.personal || !this.personal.id) {
       this.accion = "Crear";
       // this.accion = "Mostrar";
@@ -650,24 +684,83 @@ export default {
       return (this.numeroForm[idx].descripcion == null) ? null : this.numeroForm[idx].descripcion.length > 3 && this.numeroForm[idx].descripcion.length <= 50;
     },
 
-    v_estado(idx){
-      return (this.state_registro && this.numeroForm[idx].estado == null) ?  false : true;
-    },
+    // v_estado(idx){
+    //   return (this.state_registro && this.numeroForm[idx].estado == null) ?  false : true;
+    // },
 
     add() {
       this.idx++;
       this.numeroForm.push({
         id: null,
         numero: null,
-        persona_id: this.personal.id == null ? null : this.personal.id,
+        // persona_id: this.personal.id != null ? this.personal.id : null,
+        persona_id: null,
         descripcion: null,
-        estado: null,
+        estado: true,
       });
     },
 
     remove(index){
       this.idx--;
       this.numeroForm.splice(index, 1)
+    },
+    remove_number(index){
+      // this.idx--;
+      // this.numeroForm.splice(index, 1)
+      this.$bvModal.msgBoxConfirm('¿Está seguro que desea eliminar este número de contacto?', {
+          title: 'Confirmación',
+          size: 'sm',
+          buttonSize: 'sm',
+          headerBgVariant: 'primary',
+          okVariant: 'primary',
+          okTitle: 'SI',
+          cancelTitle: 'NO',
+          footerClass: 'p-2',
+          hideHeaderClose: false,
+          centered: true
+        })
+        .then(value => {
+          // console.log("datos a eliminar", index);
+          // console.log("datos a eliminar", value);
+          console.log("datos a eliminar", this.numeroForm[index]);
+
+          if(value == true){
+            let formData = new FormData();
+            const json = JSON.stringify(this.numeroForm[index]);
+            formData.append("numeroForm", json);
+            // console.log("datos a eliminar", this.numeroForm[index]);
+            if(this.rol!=5){
+              // PARA ROL ESCALAFON
+              axios
+              .post(route("escalafon.eliminar_numero"), formData)
+              .then((response) => {
+                this.show_mensaje(response.data.mensaje, response.data.status);
+                location.reload();
+              })
+              .catch((error) => {
+                this.$forceUpdate();
+                console.log("Error: " + error);
+              });
+            }else{
+              // PARA ROL TRABAJADOR
+              axios
+              .post(route("trabajador.eliminar_numero"), formData)
+              .then((response) => {
+                this.show_mensaje(response.data.mensaje, response.data.status);
+                location.reload();
+              })
+              .catch((error) => {
+                this.$forceUpdate();
+                console.log("Error: " + error);
+              });
+            }
+
+          }
+          })
+          .catch(err => {
+            // An error occurred
+          })
+
     },
 
     validar(){
@@ -688,8 +781,8 @@ export default {
       for(let i=0; i<this.numeroForm.length; i++){
         if(
           this.v_telefono(i) == false || this.v_telefono(i) == null ||
-          this.v_descricion(i) == false || this.v_descricion(i) == null ||
-          this.v_estado(i) == false || this.v_estado(i) == null
+          this.v_descricion(i) == false || this.v_descricion(i) == null 
+          // this.v_estado(i) == false || this.v_estado(i) == null
           )
         return;
       }
@@ -862,7 +955,11 @@ export default {
     actualizar_numero(){
       let formData = new FormData();
       const json = JSON.stringify(this.numeroForm);
+      const json1 = JSON.stringify(this.personal);
+      
       formData.append("numeroForm", json);
+      formData.append("personal", json1);
+      
       if(this.rol!=5){
       axios
         .post(route("escalafon.actualizar_numero"), formData)

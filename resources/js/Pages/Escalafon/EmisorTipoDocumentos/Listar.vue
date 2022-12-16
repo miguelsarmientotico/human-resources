@@ -1,13 +1,13 @@
 <template>
-  <admin-layout>
+  <documentos-layout>
     <div class="card">
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_documento_emisores.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_documento_emisores.index')">Lista de Documentos Emisores</inertia-link>
           </li>
         </ol>
       </div>
@@ -68,7 +68,7 @@
           </b-col>
         </b-row>
         <b-table
-          ref="tbl_dependencias"
+          ref="tbl_tipo_documento_emisores"
           show-empty
           striped
           hover
@@ -137,16 +137,16 @@
         </b-row>
       </div>
     </div>
-  </admin-layout>
+  </documentos-layout>
 </template>
 
 <script>
-import AdminLayout from "@/Layouts/AdminLayout";
+import DocumentosLayout from "@/Layouts/DocumentosLayout";
 export default {
-  name: "escalafon.dependencias.index",
-  props:['dependencias'],
+  name: "escalafon.tipo_documento_emisores.index",
+  props:['tipo_documento_emisores'],
   components: {
-    AdminLayout,
+    DocumentosLayout,
   },
   data() {
     return {
@@ -186,11 +186,11 @@ export default {
   methods: {
 
     getElementTable(parent_id) {
-      const item = this.dependencias.find(element => element.id === parent_id);
+      const item = this.tipo_documento_emisores.find(element => element.id === parent_id);
       return typeof(item) === 'undefined' ? "": item.nombre;
     },
     refreshTable() {
-      this.$refs.tbl_dependencias.refresh();
+      this.$refs.tbl_tipo_documento_emisores.refresh();
     },
     myProvider(ctx) {
 
@@ -223,7 +223,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.dependencias.destroy", [item.id])).then(()=>{
+            this.$inertia.delete(route("escalafon.tipo_documento_emisores.destroy", [item.id])).then(()=>{
               this.refreshTable();
             });
           }
@@ -240,7 +240,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.dependencias.restore", [item.id])).then(()=> {
+            this.$inertia.post(route("escalafon.tipo_documento_emisores.restore", [item.id])).then(()=> {
               this.refreshTable();
             });
           }

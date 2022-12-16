@@ -33,7 +33,6 @@ class DependenciaController extends Controller
   }  
 
   public function show(Dependencia $dependencia){
-    //dd($dependencia);
     $dependencias = Dependencia::select('id', 'nombre')->get();
     $historial_usuario = new HistorialUsuarioController;
     $historial = new Request;

@@ -25,6 +25,8 @@ use App\Models\TempInfoIdioma;
 use App\Models\TempInfoVacuna;
 use App\Models\TempDireccionFamiliar;
 use App\Models\TempInfoNumero;
+use App\Models\TempGradoEstudio;
+use App\Models\GradoEstudios;
 use App\Models\DocumentoIdentidad;
 use App\Models\InfoNumeros;
 use App\Models\UsersValidacionesAtencion;
@@ -193,6 +195,29 @@ class TemporalesController extends Controller
             // $temp_estudios->save();
             if($temp_estudios->save())
               \Log::info("Estudio Creado");
+        }
+    }
+  }
+
+  public function CreateTempGradosAcademicos(Persona $finduser, $info_validacion_id,$temp_persona_id){
+    $list_estudios= GradoEstudios::where('persona_id',$finduser->id)->get();
+    if($list_estudios->count()!=0){
+        foreach ($list_estudios as $key => $estudios){
+            $temp_estudios = new TempGradoEstudio();
+            $temp_estudios->info_validacion_id = $info_validacion_id;
+            $temp_estudios->observaciones="undefined";
+            $temp_estudios->estado = "ND";
+            $temp_estudios->grado_id = $estudios->grado_id;
+            $temp_estudios->persona_id = $estudios->persona_id;
+            $temp_estudios->escuela_grado = $estudios->escuela_grado;
+            $temp_estudios->institucion_id = $estudios->institucion_id;
+            $temp_estudios->fecha_obtencion = $estudios->fecha_obtencion;
+            $temp_estudios->validado_sunedu = $estudios->validado_sunedu;
+            $temp_estudios->documento_legajo_id = $estudios->documento_legajo_id;
+            $temp_estudios->temp_persona_id = $temp_persona_id;
+            // $temp_estudios->save();
+            if($temp_estudios->save())
+              \Log::info("Grados Academicos Creado");
         }
     }
   }

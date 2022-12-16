@@ -11,44 +11,47 @@
           </li>
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)">
-              Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              Puestos Laborales - {{ persona.apellido_paterno }} {{ persona.apellido_materno }}, {{ persona.nombres }}
             </inertia-link>
           </li>
-          <li class="breadcrumb-item active">Creando Rol</li>
+          <li class="breadcrumb-item active">Eventos Laborales Por Puesto Laboral</li>
         </ol>
       </div>
       <div class="color-font p-4 d-flex">
         <div class="d-flex flex-column ml-2 w-20 p-2">
           <div class="mx-auto card w-100">
             <div class="col picture mx-auto mb-2 w-100">
-              <center class="m-4"><img class="m-4 circle responsive-img" style="width: 60px; height: 60px" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
+              <center class="m-4"><img class="m-4 circle responsive-img" style="width: 60px; height: 60px"
+                  src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1">
+              </center>
               <center>
-                <p ><b>
-                    Nombres:</b></br> {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+                <p><b>
+                    Nombres:</b></br> {{ persona.apellido_paterno }} {{ persona.apellido_materno }}, {{ persona.nombres
+                    }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Correo Institucional: </b>
-                  </br>{{persona.correo_institucional}}
+                  </br>{{ persona.correo_institucional }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Nacionalidad: </b>
-                  </br>{{persona.nacionalidad}}
+                  </br>{{ persona.nacionalidad }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Fecha de Nacimiento: </b>
-                  </br>{{persona.fecha_nacimiento}} 
+                  </br>{{ persona.fecha_nacimiento }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Celular: </b>
-                  </br>{{persona.celular}} 
+                  </br>{{ persona.celular }}
                 </p>
               </center>
             </div>
@@ -59,49 +62,49 @@
                 <p>
                   <b>Codigo: </b>
                   </br>
-                  {{!formRolInformacion?"ND":formRolInformacion.codigo}}
+                  {{ !formRolInformacion ? "ND" : formRolInformacion.codigo }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Estado: </b>
-                  </br>{{!formRolInformacion?"ND":formRolInformacion.estado}}
+                  </br>{{ !formRolInformacion ? "ND" : formRolInformacion.estado }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Tipo de Trabajador: </b>
-                  </br>{{!formRolInformacion?"ND":formRolInformacion.tipo_trabajador.nombre}}
+                  </br>{{ !formRolInformacion ? "ND" : formRolInformacion.tipo_trabajador.nombre }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Condicion de Trabajador: </b>
-                  </br>{{!formRolInformacion?"ND":formRolInformacion.condicion_trabajador.nombre}}
+                  </br>{{ !formRolInformacion ? "ND" : formRolInformacion.condicion_trabajador.nombre }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Categoria de Trabajador: </b>
-                  </br>{{!formRolInformacion?"ND":formRolInformacion.categoria_trabajador.nombre}}
+                  </br>{{ !formRolInformacion ? "ND" : formRolInformacion.categoria_trabajador.nombre }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Dependencia del Trabajador: </b>
-                  </br>{{!formRolInformacion?"ND":formRolInformacion.dependencia.nombre}}
+                  </br>{{ !formRolInformacion ? "ND" : formRolInformacion.dependencia.nombre }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Ubicacion del Trabajador: </b>
-                  </br>{{!formRolInformacion?"ND":formRolInformacion.ubicacion.nombre}}
+                  </br>{{ !formRolInformacion ? "ND" : formRolInformacion.ubicacion.nombre }}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Es Jefe: </b>
-                  </br>{{!formRolInformacion?"ND":formRolInformacion.es_jefe}}
+                  </br>{{ !formRolInformacion ? "ND" : formRolInformacion.es_jefe }}
                 </p>
               </center>
             </div>
@@ -115,15 +118,17 @@
                   <b-tab title="Puesto Laboral" :disabled="tabRol">
                     <b-form>
                       <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
-                        <b-form-input id="input-2" v-model="formRolInformacion.codigo" placeholder="Codigo del Trabajador"
-                          autocomplete="off" :readonly="accionRol == 'Mostrar'" :formatter="formatter12"></b-form-input>
+                        <b-form-input id="input-2" v-model="formRolInformacion.codigo"
+                          placeholder="Codigo del Trabajador" autocomplete="off" :readonly="accionRol == 'Mostrar'"
+                          :formatter="formatter12"></b-form-input>
                         <div v-if="errors.codigo.value" class="text-danger">
                           {{ errors.codigo.message }}
                         </div>
                       </b-form-group>
-                      <b-form-group v-if="accionRol==='Mostrar'|| accionRol==='Editar'" id="input-group-2" label="Estado:"
-                        label-for="input-2">
-                        <b-form-select id="input-9" v-model="formRolInformacion.estado" :disabled="accionRol == 'Mostrar'">
+                      <b-form-group v-if="accionRol === 'Mostrar' || accionRol === 'Editar'" id="input-group-2"
+                        label="Estado:" label-for="input-2">
+                        <b-form-select id="input-9" v-model="formRolInformacion.estado"
+                          :disabled="accionRol == 'Mostrar'">
                           <option v-for="estado in estados" :key="estado.key" :value="estado.key">
                             {{ estado.name }}
                           </option>
@@ -147,43 +152,53 @@
                           {{ errors.rol.message }}
                         </div>
                       </b-form-group>
-                      <b-form-group id="input-group-2" label="Seleccionar Condicion del Trabajador:" label-for="input-2">
+                      <b-form-group id="input-group-2" label="Seleccionar Condicion del Trabajador:"
+                        label-for="input-2">
                         <v-select v-model="formRolInformacion.condicion_trabajador_id"
                           :options="filterCondicionTrabajadores()" label="nombre" value="id"
                           :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Condicion del trabajador"
-                          :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
+                          :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;"
+                          trim />
                         <div v-if="errors.rol.value" class="text-danger">
                           {{ errors.rol.message }}
                         </div>
                       </b-form-group>
-                      <b-form-group id="input-group-2" label="Seleccionar Categoria del Trabajador:" label-for="input-2">
+                      <b-form-group id="input-group-2" label="Seleccionar Categoria del Trabajador:"
+                        label-for="input-2">
                         <v-select v-model="formRolInformacion.categoria_trabajador_id"
                           :options="filterCategoriaTrabajadores()" label="nombre" value="id"
                           :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Categoria del Trabajador"
-                          :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
+                          :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;"
+                          trim />
                         <div v-if="errors.rol.value" class="text-danger">
                           {{ errors.rol.message }}
                         </div>
                       </b-form-group>
                       <b-form-group id="input-group-2" label="Dependencia del Trabajador:" label-for="input-2">
-                        <v-select v-model="formRolInformacion.dependencia_id" :options="dependenciasOrdenadas" label="nombre"
-                          value="id" :reduce="(dependencia) => dependencia.id" placeholder="Búsqueda por Dependencias"
-                          :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
+                        <v-select v-model="formRolInformacion.dependencia_id" :options="dependenciasOrdenadas"
+                          label="nombre" value="id" :reduce="(dependencia) => dependencia.id"
+                          placeholder="Búsqueda por Dependencias" :disabled="accionRol == 'Mostrar'" class="mt-0 input"
+                          size="lg" style="border-radius:8px;" trim />
                         <div v-if="errors.rol.value" class="text-danger">
                           {{ errors.rol.message }}
                         </div>
                       </b-form-group>
+
                       <b-form-group id="input-group-2" label="Ubicacion del Trabajador:" label-for="input-2">
-                        <v-select v-model="formRolInformacion.ubicacion_id" :options="ubicaciones" label="nombre" value="id"
-                          :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Ubicacion"
-                          :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
+                        <v-select v-model="formRolInformacion.ubicacion_id" :options="ubicaciones" label="nombre"
+                          value="id" :reduce="(categoria) => categoria.id" placeholder="Búsqueda por Ubicacion"
+                          :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;"
+                          trim />
                         <div v-if="errors.rol.value" class="text-danger">
                           {{ errors.rol.message }}
                         </div>
                       </b-form-group>
+
+
+
                       <b-form-group id="input-group-2" v-slot="{ isJefe }">
-                        <b-form-checkbox id="checkbox-1" v-model="formRolInformacion.es_jefe" name="checkbox-1" value=true
-                          unchecked-value=false|null :disabled="accionRol == 'Mostrar'">
+                        <b-form-checkbox id="checkbox-1" v-model="formRolInformacion.es_jefe" name="checkbox-1"
+                          value=true unchecked-value=false|null :disabled="accionRol == 'Mostrar'">
                           Es Jefe
                         </b-form-checkbox>
                       </b-form-group>
@@ -192,11 +207,54 @@
                         <v-select v-model="formRolInformacion.documento_patrimonio_concepto"
                           :options="documento_patrimonio_concepto" label="descripcion" value="id"
                           :reduce="(categoria) => categoria.id" placeholder="Búsqueda documento patrimonio concepto"
-                          :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;" trim />
+                          :disabled="accionRol == 'Mostrar'" class="mt-0 input" size="lg" style="border-radius:8px;"
+                          trim />
                         <div v-if="errors.rol.value" class="text-danger">
                           {{ errors.rol.message }}
                         </div>
                       </b-form-group>
+                      <b-card title="Ubicacion Actual" tag="article" class="mb-2">
+                        <div>
+                          <b-row>
+                            <b-col>
+                              <b-form-group id="input-group-2" label="Ubicacion Actual del Trabajador:"
+                                label-for="input-2">
+                                <v-select v-model="formRolInformacion.ubicacion_id" :options="ubicaciones"
+                                  label="nombre" value="id" :reduce="(categoria) => categoria.id"
+                                  placeholder="Búsqueda por Ubicacion" :disabled="accionRol == 'Mostrar'"
+                                  class="mt-0 input" size="lg" style="border-radius:8px;" trim />
+                                <div v-if="errors.rol.value" class="text-danger">
+                                  {{ errors.rol.message }}
+                                </div>
+                              </b-form-group>
+                            </b-col>
+                            <b-col>
+
+                              <b-form-group id="input-group-2" label="Dependencia Actual del Trabajador:"
+                                label-for="input-2">
+
+                                <v-select v-model="formRolInformacion.dependencia_id" :options="dependenciasOrdenadas"
+                                  label="nombre" value="id" :reduce="(dependencia) => dependencia.id"
+                                  placeholder="Búsqueda por Dependencias" :disabled="accionRol == 'Mostrar'" class="mt-0 input"
+                                  size="lg" style="border-radius:8px;" trim />
+                                <div v-if="errors.rol.value" class="text-danger">
+                                  {{ errors.rol.message }}
+                                </div>
+                              </b-form-group>
+                            </b-col>
+                          </b-row>
+                        </div>
+                        <div>
+                          <b-button block v-b-toggle.ubicaciones variant="outline-secondary">Ver Ubicaciones</b-button>
+                          <b-collapse id="ubicaciones" class="mt-2">
+                            <b-card>
+                              <b-table striped hover :items="itemsUbicacion">
+                              </b-table>
+                            </b-card>
+                          </b-collapse>
+                        </div>
+                      </b-card>
+
                       <b-button v-if="accionRol == 'Crear'" @click="registrar" variant="success">
                         Siguiente
                       </b-button>
@@ -207,7 +265,7 @@
                       </b-button>
                     </b-form>
                   </b-tab>
-                  <b-tab title="Informacion" :disabled="tabInfo">
+                  <b-tab title="Detalles de Contratos" :disabled="tabInfo">
                     <div v-if="!tabInfo">
                       <div class="card">
                         <div class="pr-1 mt-3 mr-3">
@@ -246,10 +304,11 @@
                           <b-table ref="tbl_informacion" show-empty striped hover bordered small responsive stacked="md"
                             :items="myProviderInformacionRoles" :fields="fieldsInformacion" :current-page="currentPage"
                             :per-page="perPage" :filter="filter" :sort-by:sync="sortBy" :sort-desc:sync="sortDesc"
-                            :sort-direction="sortDirection" @filtered="onFiltered" empty-text="No hay legajos para mostrar"
+                            :sort-direction="sortDirection" @filtered="onFiltered"
+                            empty-text="No hay legajos para mostrar"
                             empty-filtered-text="No hay legajos que coincidan con su búsqueda.">
                             <template v-slot:cell(tipo_periodo_id)="data">
-                              {{getTipoPeriodo(data.item.tipo_periodo_id)}}
+                              {{ getTipoPeriodo(data.item.tipo_periodo_id) }}
                             </template>
                             <template v-slot:cell(estado)="row">
                               <b-badge v-if="row.item.estado" variant="success">Activo</b-badge>
@@ -280,15 +339,15 @@
                           </b-table>
                           <b-row>
                             <b-col offset-md="8" md="4" class="my-1">
-                              <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill"
-                                size="sm" class="my-0"></b-pagination>
+                              <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage"
+                                align="fill" size="sm" class="my-0"></b-pagination>
                             </b-col>
                           </b-row>
                         </div>
                       </div>
                     </div>
                   </b-tab>
-                  <b-tab title="Eventos Laborales Especificos" :disabled="tabHistoriales">
+                  <b-tab title="Eventos Laborales Por Contrato" :disabled="tabHistoriales">
                     <div class="card">
                       <div class="pr-1 mt-3 mr-3">
                         <inertia-link class="float-right btn btn-success" v-if="informacion_role"
@@ -314,25 +373,19 @@
                         <b-card>
                           <b-row>
                             <b-col lg="6" class="my-1">
-                              <b-form-group
-                                label="Tipo de Evento"
-                                label-for="sort-by-select"
-                                label-cols-sm="3"
-                                label-align-sm="right"
-                                label-size="sm"
-                                class="mb-0"
-                                v-slot="{ ariaDescribedby }"
-                              >
-                                <v-select multiple v-model="temp_search_eventos.tipo_eventos" :options="tipo_periodos"  :reduce="tipo_periodo => tipo_periodo.id" label="descripcion" />
+                              <b-form-group label="Tipo de Evento" label-for="sort-by-select" label-cols-sm="3"
+                                label-align-sm="right" label-size="sm" class="mb-0" v-slot="{ ariaDescribedby }">
+                                <v-select multiple v-model="temp_search_eventos.tipo_eventos" :options="tipo_periodos"
+                                  :reduce="tipo_periodo => tipo_periodo.id" label="descripcion" />
                               </b-form-group>
                             </b-col>
                           </b-row>
                           <b-row>
                             <b-col lg="6" class="my-1">
-                              <b-form-group label="fecha_inicio: " label-cols-sm="3" label-align-sm="right" label-size="sm"
-                                label-for="filterInput" class="mb-0">
+                              <b-form-group label="fecha_inicio: " label-cols-sm="3" label-align-sm="right"
+                                label-size="sm" label-for="filterInput" class="mb-0">
                                 <b-input-group size="sm">
-                                  <input type="date" v-model="temp_search_eventos.fecha_inicio"/>
+                                  <input type="date" v-model="temp_search_eventos.fecha_inicio" />
                                 </b-input-group>
                               </b-form-group>
                             </b-col>
@@ -340,7 +393,7 @@
                               <b-form-group label="fecha_fin: " label-cols-sm="3" label-align-sm="right" label-size="sm"
                                 label-for="filterInput" class="mb-0">
                                 <b-input-group size="sm">
-                                  <input type="date" v-model="temp_search_eventos.fecha_fin"/>
+                                  <input type="date" v-model="temp_search_eventos.fecha_fin" />
                                 </b-input-group>
                               </b-form-group>
                             </b-col>
@@ -353,47 +406,28 @@
                             </b-col>
                             <b-col>
                               <div class="row justify-content-center ">
-                                <b-button >Limpiar</b-button>
+                                <b-button>Limpiar</b-button>
                               </div>
                             </b-col>
                             <b-col>
                               <div class="row justify-content-center ">
                                 <b-button @click="exportExcel()">
-                                Descargar Excel
+                                  Descargar Excel
                                 </b-button>
-                                <download-excel
-                                  :data="data"
-                                  :fields="getFields()"
-                                  ref="generator"
-                                  :name="(name = getName())"
-                                  style="display: none"
-                                > Descargar Excel</download-excel>
+                                <download-excel :data="data" :fields="getFields()" ref="generator"
+                                  :name="(name = getName())" style="display: none"> Descargar Excel</download-excel>
                               </div>
                             </b-col>
                           </b-row>
                         </b-card>
-                        <b-table 
-                          ref="tbl_eventos" 
-                          show-empty 
-                          striped 
-                          hover 
-                          bordered 
-                          small 
-                          responsive 
-                          stacked="md"
-                          :items="myProviderEventos" 
-                          :fields="fieldsHistorial" 
-                          :current-page="currentPage" 
-                          :per-page="perPage"
-                          :filter="search_eventos" 
-                          :sort-by:sync="sortBy" 
-                          :sort-desc:sync="sortDesc" 
-                          :sort-direction="sortDirection"
-                          @filtered="onFiltered" 
+                        <b-table ref="tbl_eventos" show-empty striped hover bordered small responsive stacked="md"
+                          :items="myProviderEventos" :fields="fieldsHistorial" :current-page="currentPage"
+                          :per-page="perPage" :filter="search_eventos" :sort-by:sync="sortBy" :sort-desc:sync="sortDesc"
+                          :sort-direction="sortDirection" @filtered="onFiltered"
                           empty-text="No hay legajos para mostrar"
                           empty-filtered-text="No hay legajos que coincidan con su búsqueda.">
                           <template v-slot:cell(tipo_periodo_id)="data">
-                            {{getTipoPeriodo(data.item.tipo_periodo_id)}}
+                            {{ getTipoPeriodo(data.item.tipo_periodo_id) }}
                           </template>
                           <template v-slot:cell(condicion)="row">
                             <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
@@ -405,7 +439,7 @@
                             </b-button>
                             <inertia-link v-if="!row.item.deleted_at" class="btn btn-primary btn-sm"
                               :href="route('escalafon.historialinformacionrolshow', row.item.id)">
-                              <b-icon icon="eye" ></b-icon>
+                              <b-icon icon="eye"></b-icon>
                             </inertia-link>
                             <b-button v-if="!row.item.deleted_at" variant="danger" size="sm" title="Eliminar"
                               @click="eliminarHistorial(row.item)">
@@ -471,11 +505,12 @@
                         </b-row>
                         <b-table ref="tbl_personas" show-empty striped hover bordered small responsive stacked="md"
                           :items="ingresos" :fields="fieldsIngreso" :current-page="currentPage" :per-page="perPage"
-                          :filter="filter" :sort-by:sync="sortBy" :sort-desc:sync="sortDesc" :sort-direction="sortDirection"
-                          @filtered="onFiltered" empty-text="No hay legajos para mostrar"
+                          :filter="filter" :sort-by:sync="sortBy" :sort-desc:sync="sortDesc"
+                          :sort-direction="sortDirection" @filtered="onFiltered"
+                          empty-text="No hay legajos para mostrar"
                           empty-filtered-text="No hay legajos que coincidan con su búsqueda.">
                           <template v-slot:cell(tipo_ingreso_id)="data">
-                            {{data.item.tipo_ingreso.descripcion}}
+                            {{ data.item.tipo_ingreso.descripcion }}
                           </template>
                           <template v-slot:cell(condicion)="row">
                             <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
@@ -520,15 +555,19 @@
 
                               <b-col cols="9" class="text-left">
                                 <p style="margin-top:0.25rem;" class="text-left"><b>CONCEPTO: </b> <span
-                                    v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_concepto_select.descripcion}}</span>
+                                    v-if="documento_patrimonio_conceptos != null">{{
+                                        documento_patrimonio_concepto_select.descripcion
+                                    }}</span>
                                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                  <b>ENLACE: </b><span
-                                    v-if="documento_patrimonio_conceptos != null">{{documento_patrimonio_concepto_select.enlace_documento}}</span>
+                                  <b>ENLACE: </b><span v-if="documento_patrimonio_conceptos != null">{{
+                                      documento_patrimonio_concepto_select.enlace_documento
+                                  }}</span>
                                 </p>
                               </b-col>
 
                               <b-col cols="3" class="text-right">
-                                <b-button pill size="sm" v-b-toggle="'collapse-2'" variant="success" class="text-center">
+                                <b-button pill size="sm" v-b-toggle="'collapse-2'" variant="success"
+                                  class="text-center">
                                   <b-icon icon="plus-circle-fill" size="sm" variant="light"></b-icon>
                                   <b>Añadir a Lista</b>
                                 </b-button>
@@ -538,9 +577,9 @@
                               <b-col class="pb-0">
                                 <b-collapse id="collapse-2">
                                   <b-card border-variant="dark" header-border-variant="dark"
-                                    header="Concepto Patrimonio a Añadir" header-text-variant="white" header-tag="header"
-                                    header-bg-variant="darkred" body-bg-variant="light" body-border-variant="dark"
-                                    body-text-variant="dark" align="left">
+                                    header="Concepto Patrimonio a Añadir" header-text-variant="white"
+                                    header-tag="header" header-bg-variant="darkred" body-bg-variant="light"
+                                    body-border-variant="dark" body-text-variant="dark" align="left">
                                     <b-card-text>
                                       <!-- Lorem ipsum dolor sit amet, consectetur adipiscing elit. -->
                                       <b-row class="pb-0">
@@ -612,13 +651,14 @@
                                         <b-col>
                                           <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger"
                                             @click="limpiar" squared>Limpiar</b-button>
-                                          <b-button v-if="accion == 'Crear'" @click="registrarPlanilla()" variant="success"
-                                            squared>
+                                          <b-button v-if="accion == 'Crear'" @click="registrarPlanilla()"
+                                            variant="success" squared>
                                             Registrar
                                           </b-button>
-                                          <b-button v-if="accion == 'Mostrar'" @click="accion = 'Editar'" variant="warning"
-                                            squared>Editar</b-button>
-                                          <b-button v-if="accion == 'Editar'" @click="validar()" variant="success" squared>
+                                          <b-button v-if="accion == 'Mostrar'" @click="accion = 'Editar'"
+                                            variant="warning" squared>Editar</b-button>
+                                          <b-button v-if="accion == 'Editar'" @click="validar()" variant="success"
+                                            squared>
                                             Actualizar</b-button>
                                         </b-col>
                                       </b-row>
@@ -641,7 +681,7 @@
                                     <b>TOTAL:</b>
                                   </td>
                                   <td class="bg-light text-dark"> S/.
-                                    {{monto_pago_total.toFixed(2)}}
+                                    {{ monto_pago_total.toFixed(2) }}
                                   </td>
                                 </tr>
                               </template>
@@ -686,8 +726,8 @@ export default {
     "roles",
     "rol_usuarios",
     "persona",
-    "rol_informacion_documento_legajo", 
-    "cargo_laborales", 
+    "rol_informacion_documento_legajo",
+    "cargo_laborales",
     "tipo_categorias",
     "tipo_puesto_laborales",
     "informacion_role",
@@ -719,15 +759,22 @@ export default {
   data() {
     return {
       accion: "",
-      patrimonioForm:{
-          id: null,
-          // descripcion: null,
-          // monto: null,
-          // razon: null,
-          rol_informacion_documento_legajo_id:null,
-          documento_patrimonio_concepto: null, 
-          select_id:null,
-          seleccionado_descripcion:null,       
+      fieldsUbicacion: ['Ubicacion', 'Dependencia', 'Acciones'],
+      itemsUbicacion: [
+        { ubicacion: 'casa verde', dependencia: 'ouis'},
+        { ubicacion: 'escalafon', dependencia: 'ouis'},
+        { ubicacion: 'rectorado', dependencia: 'ouis'},
+        { ubicacion: 'bliblioteca', dependencia: 'ouis'},
+      ],
+      patrimonioForm: {
+        id: null,
+        // descripcion: null,
+        // monto: null,
+        // razon: null,
+        rol_informacion_documento_legajo_id: null,
+        documento_patrimonio_concepto: null,
+        select_id: null,
+        seleccionado_descripcion: null,
       },
       fields: [
         {
@@ -768,7 +815,7 @@ export default {
         },
         { key: "acciones", label: "ACCIONES", class: "text-center" },
       ],
-      roleUpdatelist:[],
+      roleUpdatelist: [],
       data: [],
       index: 1,
       totalRows: 1,
@@ -940,10 +987,10 @@ export default {
       accion: "",
       accionRol: "",
       accionInfo: "",
-      formRolInformacion:{
+      formRolInformacion: {
         estado: 'A'
       },
-      formInformacionRol:{
+      formInformacionRol: {
       },
       ubigeost: [],
       tabState: true,
@@ -951,7 +998,7 @@ export default {
       tabInfo: true,
       tabHistoriales: false,
       tabReconocimientos: false,
-      errors:{
+      errors: {
         rol: {
           message: 'No se asigno ningun rol',
           value: false,
@@ -1040,11 +1087,11 @@ export default {
     // console.log("documento_patrimonio_conceptos",this.documento_patrimonio_conceptos);
     //console.log("categorias",this.categoria_trabajadores);
     //console.log("dependencias",this.dependencias);
-    console.log("tipo_puesto_laborales",this.tipo_puesto_laborales);
-    
+    console.log("tipo_puesto_laborales", this.tipo_puesto_laborales);
+
     this.dependenciasOrdenadas = this.ordenarDependencias();
     //console.log(this.dependenciasOrdenadas);
-    this.rolesfiltrado = this.roles.filter((rol)=>rol.tipo_rol_id===null);
+    this.rolesfiltrado = this.roles.filter((rol) => rol.tipo_rol_id === null);
 
     //console.log("rol filtrado", this.rolesfiltrado);
     //console.log("rol informacion documento legajo", this.rol_informacion_documento_legajo);
@@ -1056,28 +1103,28 @@ export default {
     //console.log("person", this.persona);
     //console.log("accion rol",this.rol_informacion_documento_legajo);
 
-    console.log("patrimonio concepto",this.lista_patrimonio_concepto);
-    if(this.lista_patrimonio_concepto){
-      if(this.lista_patrimonio_concepto.length>0){
-        this.calcularMonto(this.lista_patrimonio_concepto); 
+    console.log("patrimonio concepto", this.lista_patrimonio_concepto);
+    if (this.lista_patrimonio_concepto) {
+      if (this.lista_patrimonio_concepto.length > 0) {
+        this.calcularMonto(this.lista_patrimonio_concepto);
       }
     }
-    
 
-    if(this.$page.props.successMessage){
+
+    if (this.$page.props.successMessage) {
       this.tabIndex++;
       //console.log("data", this.$page.props);
     }
     if (!this.rol_informacion_documento_legajo || !this.rol_informacion_documento_legajo.id) {
       this.accionRol = "Crear";
-      console.log("creacion",this.accionRol);
+      console.log("creacion", this.accionRol);
       this.accionInfo = "Crear";
       this.formRolInformacion = {
-        tipo_trabajador: {nombte: "ninguno"},
-        condicion_trabajador: {nombte: "ninguno"},
-        categoria_trabajador: {nombte: "ninguno"},
-        dependencia: {nombte: "ninguno"},
-        ubicacion: {nombte: "ninguno"},
+        tipo_trabajador: { nombte: "ninguno" },
+        condicion_trabajador: { nombte: "ninguno" },
+        categoria_trabajador: { nombte: "ninguno" },
+        dependencia: { nombte: "ninguno" },
+        ubicacion: { nombte: "ninguno" },
         persona_id: this.persona.id,
         tipo_trabajador_id: null,
         tipo_puesto_laboral_id: null,
@@ -1085,17 +1132,17 @@ export default {
         categoria_trabajador_id: null,
         dependencia_id: null,
         ubicacion_id: null,
-        documento_patrimonio_concepto:null,
+        documento_patrimonio_concepto: null,
         es_jefe: false,
         estado: 'A'
       };
       this.formInformacionRol = {
       }
-      this.tabRol=false;
-      this.tabInfo=true;
-      this.tabHistoriales=true;
-      this.tabReconocimientos=true;
-    } 
+      this.tabRol = false;
+      this.tabInfo = true;
+      this.tabHistoriales = true;
+      this.tabReconocimientos = true;
+    }
     else {
       //console.log("si existe el puesto");
       console.log(this.documento_patrimonio_concepto);
@@ -1112,24 +1159,24 @@ export default {
         dependencia_id: this.rol_informacion_documento_legajo.dependencia_id,
         ubicacion_id: this.rol_informacion_documento_legajo.ubicacion_id,
         es_jefe: this.rol_informacion_documento_legajo.es_jefe,
-        documento_patrimonio_concepto :this.documento_patrimonio_concepto_select,
+        documento_patrimonio_concepto: this.documento_patrimonio_concepto_select,
       };
       this.formInformacionRol = {};
       this.accionRol = "Mostrar";
       //console.log("formRolInformacion", this.informacion_role);
-      if(!this.informacion_role){
-        this.tabRol=false;
-        this.tabInfo=false;
-        this.tabHistoriales=true;
-        this.tabReconocimientos=true;
+      if (!this.informacion_role) {
+        this.tabRol = false;
+        this.tabInfo = false;
+        this.tabHistoriales = true;
+        this.tabReconocimientos = true;
         this.formInformacionRol = {
           ...this.formInformacionRol,
           rol_informacion_documento_legajo_id: this.rol_informacion_documento_legajo.id,
           estado: 'A',
         };
-        this.accionInfo= "Crear";
+        this.accionInfo = "Crear";
       }
-      else{
+      else {
         this.formInformacionRol = {
           horas_semanales: this.informacion_role.horas_semanales,
           fecha_inicio: this.informacion_role.fecha_inicio,
@@ -1138,16 +1185,16 @@ export default {
           rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id
         };
         this.accionInfo = "Mostrar";
-        this.tabRol=false
-        this.tabInfo=false
+        this.tabRol = false
+        this.tabInfo = false
       }
     }
     //console.log("acction", this.accion);
     //debugger;
   },
-   computed: {
+  computed: {
     actualizarDrop(valor) {
-       this.documento_patrimonio_concepto_planillas = valor;
+      this.documento_patrimonio_concepto_planillas = valor;
     },
   },
   methods: {
@@ -1156,7 +1203,7 @@ export default {
         "historial.xls"
       );
     },
-    getFields(){
+    getFields() {
       var fieldsHistorial = {
         id: "id",
         tipo_periodo_id: "tipo_periodo.descripcion",
@@ -1173,20 +1220,20 @@ export default {
         alert("No existen filas para generar el excel");
       }
     },
-    calcularMonto(lista_patrimonio_concepto){
+    calcularMonto(lista_patrimonio_concepto) {
       this.monto_pago_total = 0;
-      for(let i of lista_patrimonio_concepto){
-        if(i.razon == -1){
+      for (let i of lista_patrimonio_concepto) {
+        if (i.razon == -1) {
           this.monto_pago_total -= Number(i.monto);
         }
-        if(i.razon == 1){
+        if (i.razon == 1) {
           this.monto_pago_total += Number(i.monto);
         }
       }
     },
-    limpiar(){},
-    validar(){},
-    registrarPlanilla(){
+    limpiar() { },
+    validar() { },
+    registrarPlanilla() {
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -1197,9 +1244,9 @@ export default {
       this.patrimonioForm.rol_informacion_documento_legajo_id = this.patrimonio_concepto_informacion_rol.rol_informacion_documento_legajo_id;
       this.patrimonioForm.select_id = this.documento_patrimonio_concepto_select
       // this.patrimonioForm.documento_patrimonio_concepto
-      
+
       const json = JSON.stringify(this.patrimonioForm);
-      
+
       formData.append("patrimonioForm", json);
       axios
         .post("escalafon/rol_informacion_documento_legajo_patrimonio_concepto_create", formData, config)
@@ -1208,7 +1255,7 @@ export default {
           this.lista_patrimonio_concepto = response.data.lista_patrimonio_concepto;
           this.documento_patrimonio_concepto_planillas = response.data.documento_patrimonio_concepto_planillas;
           this.patrimonioForm.documento_patrimonio_concepto = 0;
-          this.calcularMonto(this.lista_patrimonio_concepto); 
+          this.calcularMonto(this.lista_patrimonio_concepto);
           this.refreshTable();
         })
         .catch((error) => {
@@ -1231,20 +1278,20 @@ export default {
             let formData = new FormData();
             const json = JSON.stringify(this.documento_patrimonio_concepto_planillas);
             formData.append("listaDocPatriConcepto", json);
-            console.log("lista drop",this.documento_patrimonio_concepto_planillas);
-         
+            console.log("lista drop", this.documento_patrimonio_concepto_planillas);
+
             axios
-              .post(route("escalafon.rol_informacion_documento_legajo_patrimonio_concepto_lista",item.id),formData)
+              .post(route("escalafon.rol_informacion_documento_legajo_patrimonio_concepto_lista", item.id), formData)
               .then((response) => {
-            
+
                 this.lista_patrimonio_concepto = response.data.lista_patrimonio_concepto;
                 this.documento_patrimonio_concepto_planillas.length = 0;
-                console.log("Arreglo",this.documento_patrimonio_concepto_planillas);
-                console.log("Arreglo 2 ",response.data.documento_patrimonio_seleccion_actual);
+                console.log("Arreglo", this.documento_patrimonio_concepto_planillas);
+                console.log("Arreglo 2 ", response.data.documento_patrimonio_seleccion_actual);
                 this.documento_patrimonio_concepto_planillas = response.data.documento_patrimonio_seleccion_actual;
-                console.log("Arreglo 3 ",this.documento_patrimonio_concepto_planillas);
-                console.log("selector",response.data.documento_patrimonio_seleccion_actual);
-                console.log("Lista",this.documento_patrimonio_concepto_planillas);
+                console.log("Arreglo 3 ", this.documento_patrimonio_concepto_planillas);
+                console.log("selector", response.data.documento_patrimonio_seleccion_actual);
+                console.log("Lista", this.documento_patrimonio_concepto_planillas);
 
                 // response.data.documento_patrimonio_seleccion_actual.forEach(element2 => {
                 //      let nuevo = this.documento_patrimonio_concepto_planillas.find(element => element.id == element2.id);
@@ -1253,13 +1300,13 @@ export default {
                 //      }
                 // });
                 // this.documento_patrimonio_concepto_planillas.push(response.data.documento_patrimonio_seleccion_actual);
-                this.calcularMonto(this.lista_patrimonio_concepto); 
-                  // this.calcularMonto(response.data.lista_patrimonio_concepto); 
+                this.calcularMonto(this.lista_patrimonio_concepto);
+                // this.calcularMonto(response.data.lista_patrimonio_concepto); 
               })
               .catch((error) => {
                 console.log(error);
               })
-        
+
             // this.refreshTable();
             // console.log("este es",this.$page.props.listaPatrimonio);
             // this.calcularMonto(this.$page.props.listaPatrimonio);
@@ -1328,7 +1375,7 @@ export default {
         return tipo_periodos || [];
       });
     },
-    buscarEventos(){
+    buscarEventos() {
       this.search_eventos.fecha_inicio = this.temp_search_eventos.fecha_inicio;
       this.search_eventos.fecha_fin = this.temp_search_eventos.fecha_fin;
       this.search_eventos.tipo_eventos = this.temp_search_eventos.tipo_eventos;
@@ -1341,11 +1388,11 @@ export default {
       }
 
       if (ctx.filter.tipo_eventos !== [] && ctx.filter.tipo_eventos !== null) {
-        params += "&tipo_eventos=" + ctx.filter.tipo_eventos.toString() ;
+        params += "&tipo_eventos=" + ctx.filter.tipo_eventos.toString();
       }
 
       if (ctx.filter.fecha_inicio !== "" && ctx.filter.fecha_inicio !== null) {
-        params += "&fecha_inicio=" + ctx.filter.fecha_inicio ;
+        params += "&fecha_inicio=" + ctx.filter.fecha_inicio;
       }
 
       if (ctx.filter.fecha_fin !== "" && ctx.filter.fecha_fin !== null) {
@@ -1383,12 +1430,12 @@ export default {
 
     ordenarDependencias() {
       let dependenciasRes = [];
-      const dependenciasTemp = this.dependencias.filter(element => element.parent_id===null);
-      for(let i = 0;i<dependenciasTemp.length; i++){
-        dependenciasTemp[i].nombre = `${i+1}. ${dependenciasTemp[i].nombre}`;
+      const dependenciasTemp = this.dependencias.filter(element => element.parent_id === null);
+      for (let i = 0; i < dependenciasTemp.length; i++) {
+        dependenciasTemp[i].nombre = `${i + 1}. ${dependenciasTemp[i].nombre}`;
         dependenciasRes.push(dependenciasTemp[i]);
-        let dependenciast = this.dependencias.filter(element => element.parent_id===dependenciasTemp[i].id);
-        dependenciast.length!==0?this.dependenciasAnidadas(`${i+1}.`,dependenciasRes, dependenciast):null;
+        let dependenciast = this.dependencias.filter(element => element.parent_id === dependenciasTemp[i].id);
+        dependenciast.length !== 0 ? this.dependenciasAnidadas(`${i + 1}.`, dependenciasRes, dependenciast) : null;
       }
       return dependenciasRes;
       //return this.dependencias;
@@ -1396,95 +1443,95 @@ export default {
 
     dependenciasAnidadas(orden, dependenciasRes, dependenciast) {
       //debugger;
-      for(let j = 0;j<dependenciast.length; j++){
-        dependenciast[j].nombre = `${orden}${j+1}. ${dependenciast[j].nombre}`;
+      for (let j = 0; j < dependenciast.length; j++) {
+        dependenciast[j].nombre = `${orden}${j + 1}. ${dependenciast[j].nombre}`;
         dependenciasRes.push(dependenciast[j]);
-        let dependenciasTemp = this.dependencias.filter(element => element.parent_id===dependenciast[j].id);
-        dependenciasTemp.length!==0?this.dependenciasAnidadas(`${orden}${j+1}.`,dependenciasRes, dependenciasTemp):null;
+        let dependenciasTemp = this.dependencias.filter(element => element.parent_id === dependenciast[j].id);
+        dependenciasTemp.length !== 0 ? this.dependenciasAnidadas(`${orden}${j + 1}.`, dependenciasRes, dependenciasTemp) : null;
       }
     },
-    
+
     filterCondicionTrabajadores() {
-      return this.condicion_trabajadores.filter(condicion_trabajadore => condicion_trabajadore.tipo_trabajador_id===this.formRolInformacion.tipo_trabajador_id);
+      return this.condicion_trabajadores.filter(condicion_trabajadore => condicion_trabajadore.tipo_trabajador_id === this.formRolInformacion.tipo_trabajador_id);
       //const item = this.tipo_reconocimientos.find(element => element.id === tipo_reconocimiento_id);
       //return typeof(item) === 'undefined' ? "": item.descripcion;
     },
     filterCategoriaTrabajadores() {
-      return this.categoria_trabajadores.filter(categoria_trabajadore => categoria_trabajadore.condicion_trabajador_id===this.formRolInformacion.condicion_trabajador_id);
+      return this.categoria_trabajadores.filter(categoria_trabajadore => categoria_trabajadore.condicion_trabajador_id === this.formRolInformacion.condicion_trabajador_id);
       //const item = this.tipo_reconocimientos.find(element => element.id === tipo_reconocimiento_id);
       //return typeof(item) === 'undefined' ? "": item.descripcion;
     },
     getTipoReconocimiento(tipo_reconocimiento_id) {
       const item = this.tipo_reconocimientos.find(element => element.id === tipo_reconocimiento_id);
-      return typeof(item) === 'undefined' ? "": item.descripcion;
+      return typeof (item) === 'undefined' ? "" : item.descripcion;
     },
     getTipoPeriodo(tipo_periodo_id) {
       const item = this.tipo_periodos.find(element => element.id === tipo_periodo_id);
-      return typeof(item) === 'undefined' ? "": item.descripcion;
+      return typeof (item) === 'undefined' ? "" : item.descripcion;
     },
-    rolTitulo (id) {
-      if(!id){
+    rolTitulo(id) {
+      if (!id) {
         return '';
       }
       //console.log("filtereddd",this.rolesfiltrado.find((rol)=>rol.id===id));
-      return this.rolesfiltrado.find((rol)=>rol.id===id).name;
+      return this.rolesfiltrado.find((rol) => rol.id === id).name;
     },
-    rolTab () {
+    rolTab() {
       //console.log("data", this.$page.props);
-      if(this.accionRol==="Mostrar"||this.accionRol==="Editar"){
+      if (this.accionRol === "Mostrar" || this.accionRol === "Editar") {
         this.tabRol = false;
       }
     },
-    informacionTab () {
-      if(this.accionInfo==="Mostrar"||this.accionInfo==="Editar"){
+    informacionTab() {
+      if (this.accionInfo === "Mostrar" || this.accionInfo === "Editar") {
         this.tabInfo = false;
       }
       //console.log("data", this.$page.props);
     },
-    formatter (value) {
+    formatter(value) {
       return value.toUpperCase();
     },
-    formatternumber (value) {
-      return this.formatter(value).substring(0,3);
+    formatternumber(value) {
+      return this.formatter(value).substring(0, 3);
     },
-    formatter3 (value) {
-      return this.formatter(value).substring(0,3);
+    formatter3(value) {
+      return this.formatter(value).substring(0, 3);
     },
-    formatter2 (value) {
-      return this.formatter(value).substring(0,2);
+    formatter2(value) {
+      return this.formatter(value).substring(0, 2);
     },
-    formatter6 (value) {
-      return this.formatter(value).substring(0,6);
+    formatter6(value) {
+      return this.formatter(value).substring(0, 6);
     },
-    formatter12 (value) {
-      return this.formatter(value).substring(0,12);
+    formatter12(value) {
+      return this.formatter(value).substring(0, 12);
     },
     async registrar() {
       //console.log('rol informacion',this.formRolInformacion);
       //console.log(!!this.formRolInformacion.rol_id);
-      if(!this.formRolInformacion.codigo){
-        this.errors.codigo.value=true;
+      if (!this.formRolInformacion.codigo) {
+        this.errors.codigo.value = true;
         return;
       }
       await this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
-      this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo; 
+      this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo;
       this.tabRol = true;
-      this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo; 
+      this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo;
       this.tabRol = true;
       this.tabInfo = false;
     },
     async registrarInformacionRol() {
       //console.log('form', this.formInformacionRol);
-      if(!this.formInformacionRol.horas_semanales){
-        this.errors.horas.value=true;
+      if (!this.formInformacionRol.horas_semanales) {
+        this.errors.horas.value = true;
         return;
       }
-      if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
+      if (!this.formInformacionRol.rol_informacion_documento_legajo_id) {
         this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
       }
       //console.log('form', this.formInformacionRol);
-      if(!this.formInformacionRol.observacion){
-        this.errors.observacion.value=true;
+      if (!this.formInformacionRol.observacion) {
+        this.errors.observacion.value = true;
         return;
       }
       //console.log("informacion",this.formInformacionRol);
@@ -1501,18 +1548,18 @@ export default {
       // ];
       this.roleUpdatelist.push(this.rol_informacion_documento_legajo);
       this.roleUpdatelist.push(this.formRolInformacion.documento_patrimonio_concepto);
-    //  var json1 = JSON.stringify(this.roleUpdatelist);
+      //  var json1 = JSON.stringify(this.roleUpdatelist);
       // console.log(json1);
       // console.log("envioo ",this.roleUpdatelist);
       this.$inertia.put(route("escalafon.rolupdate", [this.rol_informacion_documento_legajo.id]), this.roleUpdatelist);
       this.$inertia.put(route("escalafon.rol_informacion_documento_legajos.update", [this.rol_informacion_documento_legajo.id]), this.formRolInformacion);
       //  this.$inertia.put(route("escalafon.rolupdate", [this.rol_informacion_documento_legajo.id]), this.formRolInformacion);
-      this.accionRol="Mostrar";
+      this.accionRol = "Mostrar";
     },
     actualizarInfo() {
       //console.log("registro", this.formInformacionRol);
       this.$inertia.put(route("escalafon.rolinformacionupdate", [this.informacion_role.id]), this.formInformacionRol);
-      this.accionInfo="Mostrar";
+      this.accionInfo = "Mostrar";
     },
     eliminarHistorial(item) {
       this.$bvModal
@@ -1531,9 +1578,9 @@ export default {
           }
         });
     },
-     showDocumentEspecific(documento_legajo) {
-      
-      if(documento_legajo===null){
+    showDocumentEspecific(documento_legajo) {
+
+      if (documento_legajo === null) {
         //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
 
@@ -1602,7 +1649,6 @@ export default {
 };
 </script>
 <style>
-
 body {
   font-family: 'Saira Semi Condensed', sans-serif;
 }

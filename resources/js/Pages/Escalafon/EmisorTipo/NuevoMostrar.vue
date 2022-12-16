@@ -4,12 +4,12 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.emisores.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
+            <inertia-link :href="route('escalafon.emisores.index')">Lista de Emisores</inertia-link>
           </li>
-          <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
+          <li class="breadcrumb-item active">{{ accion }} Emisor</li>
         </ol>
       </div>
       <div class="card-body">
@@ -18,20 +18,20 @@
             <b-form-input
               id="input-2"
               v-model="institucionForm.nombre"
-              placeholder="Descripcion"
+              placeholder="Nombre"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
               :formatter="formatter"
             ></b-form-input>
-            <div v-if="$page.props.errors.descripcion" class="text-danger">
-              {{ $page.props.errors.descripcion }}
+            <div v-if="$page.props.errors.nombre" class="text-danger">
+              {{ $page.props.errors.nombre }}
             </div>
           </b-form-group>
           <b-form-group id="input-group-2" label="Descripcion:" label-for="input-2">
             <b-form-input
               id="input-2"
-              v-model="institucionForm.acronimo"
-              placeholder="Acronimo"
+              v-model="institucionForm.descripcion"
+              placeholder="Descripcion"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
               :formatter="formatter"
@@ -64,8 +64,8 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
-  name: "escalafon.dependencias.show",
-  props: ["dependencia","dependencias"],
+  name: "escalafon.emisores.show",
+  props: ["emisor"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -79,7 +79,6 @@ export default {
     return {
       accion: "",
       institucionForm: {
-        parent_id: null,
       },
 
       // ejemplo para los selects
@@ -91,14 +90,12 @@ export default {
     };
   },
   created() {
-    if (!this.dependencia || !this.dependencia.id) {
+    if (!this.emisor || !this.emisor.id) {
       this.accion = "Crear";
     } else {
       this.institucionForm = {
-        nombre: this.dependencia.nombre,
-        parent_id: this.dependencia.parent_id,
-        acronimo: this.dependencia.acronimo,
-        short: this.dependencia.short,
+        nombre: this.emisor.nombre,
+        descripcion: this.emisor.descripcion,
       };
 
       this.accion = "Mostrar";
@@ -112,15 +109,15 @@ export default {
       return value.toUpperCase();
     },
     registrar() {
-      this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
+      this.$inertia.post(route("escalafon.emisores.store"), this.institucionForm);
     },
     actualizar() {
       // debugger;
       console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.emisores.update", [this.emisor.id]), this.institucionForm);
     },
     cancelar() {
-      this.$inertia.get(route("escalafon.dependencias.index"));
+      this.$inertia.get(route("escalafon.emisores.index"));
     }
   },
 };

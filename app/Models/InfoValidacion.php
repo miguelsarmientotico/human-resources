@@ -14,7 +14,8 @@ class InfoValidacion extends Model
 
     protected $fillable = [
       "tipo_validacion_id",
-      "validacion_id"
+      "validacion_id",
+      "estado_id",
     ];
 
     public function tipo_validacion(){

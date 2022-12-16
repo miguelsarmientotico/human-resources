@@ -9,7 +9,7 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.personales.index')">Lista de Personas</inertia-link>
           </li>
-          <li class="breadcrumb-item active">Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}</li>
+          <li class="breadcrumb-item active">Puestos Laborales - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}</li>
         </ol>
       </div>
       <div class="color-font p-4 d-flex">
@@ -58,7 +58,7 @@
                   class="float-right btn btn-success mx-auto"
                   :href="route('escalafon.historial_puesto_laboral_show',persona)"
                 >
-                  Historial de Eventos
+                  Historial de la persona
                 </inertia-link>
             </div>
           </div>
@@ -150,8 +150,8 @@
               <template v-slot:cell(categoria_trabajador)="data">
                 {{getCategoriaTrabajador(data.item.categoria_trabajador)}}
               </template>
-              <template v-slot:cell(rol)="data">
-                {{getRole(data.item.rol)}}
+              <template v-slot:cell(tipo_puesto_laboral)="data">
+                {{getTipoPuestoLaboral(data.item.tipo_puesto_laboral)}}
               </template>
               <template v-slot:cell(condicion)="row">
                 <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
@@ -169,10 +169,10 @@
               <template v-slot:cell(acciones)="row">
                 <inertia-link
                   v-if="!row.item.deleted_at"
-                  class="btn btn-primary btn-sm"
+                  class="btn btn-info btn-sm"
                   :href="route('escalafon.historial_rol_show', row.item.id )"
                 >
-                  <b-icon icon="card-list"></b-icon>
+                  <b-icon icon="clock-history"></b-icon>
                 </inertia-link>
                 <inertia-link
                   v-if="!row.item.deleted_at"
@@ -241,7 +241,7 @@ export default {
         { key: "tipo_trabajador", label: "Tipo de Trabajador", class: "text-center", sortable: true },
         { key: "condicion_trabajador", label: "Condicion de Trabajador", class: "text-center", sortable: true },
         { key: "categoria_trabajador", label: "Categoria de Trabajador", class: "text-center", sortable: true },
-        { key: "rol", label: "Rol en el Sistema", class: "text-center", sortable: true },
+        { key: "tipo_puesto_laboral", label: "Puesto de Trabajo", class: "text-center", sortable: true },
         { key: "fecha_inicio", label: "Fecha de Inicio", class: "text-center", sortable: true },
         { key: "fecha_fin", label: "Fecha de Finalizacion", class: "text-center", sortable: true },
         { key: "estado", label: "Estado", class: "text-center", sortable: true },
@@ -269,8 +269,7 @@ export default {
       return informacion_rol.item.informacion_rol?.fecha_fin?(informacion_rol.item.informacion_rol.fecha_fin).substring(0,10):null;
     },
     getEstado(informacion_rol){
-      //console.log("informacion rol",informacion_rol.item.informacion_rol.estado);
-      switch(informacion_rol.item.informacion_rol?.estado){
+      switch(informacion_rol.item.estado){
         case 'A': return 'Activo';
         case 'I': return 'Inactivo';
         case 'R': return 'Retirado';
@@ -288,8 +287,8 @@ export default {
     getCategoriaTrabajador(categoria_trabajador){
       return categoria_trabajador.nombre;
     },
-    getRole(rol){
-      return !rol?'Ninguno':rol.name;
+    getTipoPuestoLaboral(tipo_puesto_laboral){
+      return !tipo_puesto_laboral?'Ninguno':tipo_puesto_laboral.nombre;
     },
     refreshTable() {
       this.$refs.tbl_personas.refresh();

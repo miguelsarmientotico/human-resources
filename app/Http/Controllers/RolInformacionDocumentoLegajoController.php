@@ -47,6 +47,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->with('tipo_trabajador')
       ->with('condicion_trabajador')
       ->with('categoria_trabajador')
+      ->with('tipo_puesto_laboral')
       ->with('dependencia')
       ->with('ubicacion')
       ->where('persona_id', $request->persona_id)
@@ -649,11 +650,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         $patrimonio_concepto_informes_roles->save();
         // \Log::info("Creado".$patrimonio_concepto_informes_roles);
       }
-      $result = ['successMessage' => [
-        'rol_informacion_documento_legajo' => $rol_informacion_documento_legajo,
-        'tipo' => 1,
-        'message' => 'Rol Creado con Exito'
-      ]];
+      $result = ['successMessage' => 'Puesto Laboral Creado con Exito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }

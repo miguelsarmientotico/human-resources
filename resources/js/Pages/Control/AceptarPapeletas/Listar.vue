@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')" v-if="$permissions.can([{ name: 'Listar Inicio' }])">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.aceptar_papeletas.iniciar')">Autorizar Salida</inertia-link>
+            <inertia-link :href="route('control.aceptar_papeletas.iniciar')" v-if="$permissions.can([{ name: 'Autorizar Papeleta' }])">Autorizar Salida</inertia-link>
           </li>
         </ol>
       </div>
@@ -30,7 +30,8 @@
           <b v-if="papeleta">
               Autorización de salida solicitada del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} horas, 
               perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
-              papeleta.contrato.persona.nombres}} hacia "{{papeleta.dependencia_destino ? papeleta.dependencia_destino.nombre : papeleta.destino}}"
+              papeleta.contrato.persona.nombres}} {{papeleta.dependencia_destino ? 'hacia ' + papeleta.dependencia_destino.nombre : (papeleta.destino ? 
+              'hacia ' + papeleta.destino : '')}}
           </b>
           <br>
           <b v-if="papeleta">
@@ -153,7 +154,7 @@ export default {
         ],
         eventClick: function(view) {
           this.papeleta = this.calendarOptions.events.find(event => event.id == view.event._def.publicId);
-          if(this.papeleta.estado === 'Pendiente' && this.papeleta.fecha === moment().format('YYYY-MM-DD')){
+          if(this.papeleta.estado === 'Pendiente' && this.papeleta.fecha === moment().format('YYYY-MM-DD')  && this.$permissions.can([{ name: 'Autorizar Papeleta' }])){
             this.modalShow = true;
           }
         }.bind(this)

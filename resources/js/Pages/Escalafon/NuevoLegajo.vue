@@ -111,6 +111,7 @@
                       <tabs-estudios-realizado 
                         :info_estudios="info_estudios"
                         :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos"
                         :key="estudio_key"
                         >
                       </tabs-estudios-realizado>
@@ -118,6 +119,24 @@
                   </b-container>
                 </b-card-text>  
               </b-tab>
+
+              <b-tab :disabled="persona_id == null" title="Grados Estudios" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-grados-estudios-realizado 
+                        :info_estudios="info_estudios_academicos"
+                        :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_academicos_ubigeos"
+                        :key="estudio_key"
+                        >
+                      </tabs-grados-estudios-realizado>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>  
+              </b-tab>
+
+            
 
               <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
@@ -261,7 +280,7 @@ import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 import TabsVacunaciones from "@/Layouts/TabsVacunaciones";
 import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 import TabsContactoEmergencia from "@/Layouts/TabsContactoEmergencia";
-
+import TabsGradosEstudiosRealizado from "@/Layouts/TabsGradosEstudiosRealizado";
 
 export default {
   name: "escalafon.legajos.show",
@@ -275,7 +294,12 @@ export default {
     "info_discapacidades", 
     "info_vacunas", 
     "info_numeros", 
-    "info_datos_medicos"],
+    "info_datos_medicos",
+    "institucion_ubigeos",
+    "info_estudios_academicos",
+    "institucion_academicos_ubigeos",
+
+  ],
   components: {
     AdminLayout,
     TabsFamilia,
@@ -289,6 +313,7 @@ export default {
     TabsVacunaciones,
     TabsDatosMedicos,
     TabsContactoEmergencia,
+    TabsGradosEstudiosRealizado,
   },
   data() {
     return {
@@ -322,6 +347,9 @@ export default {
     };
   },
   created() {
+    // console.log("info_numeros", this.info_numeros);
+    // console.log("this.info_numeros" , this.info_numeros.length);
+    // if(this.info_numeros.length = 0) this.info_numeros = [];
     if(this.info_documentos.length){
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);

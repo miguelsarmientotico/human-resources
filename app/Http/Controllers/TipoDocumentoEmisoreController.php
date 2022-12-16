@@ -52,9 +52,33 @@ class TipoDocumentoEmisoreController extends Controller
      * @param  \App\Http\Requests\StoreTipoDocumentoEmisoreRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreTipoDocumentoEmisoreRequest $request)
+    public function store(Request $request)
     {
-        //
+        $input = $request->validate([
+            'nombre' => 'required',
+            'controlador' => 'required',
+        ]);
+
+        $tipo_documento_emisor = new TipoDocumentoEmisore;
+        $tipo_documento_emisor->nombre = $request->nombre;
+        $tipo_documento_emisor->controlador = $request->controlador;
+
+        if ($tipo_documento_emisor->save()) {
+            $result = ['successMessage' => 'Dependencia creada con éxito'];
+        } else {
+            $result = ['errorMessage' => 'No se pudo crear el Dependencia'];
+        }
+
+        //$historial_usuario = new HistorialUsuarioController;
+        //$historial = new Request;
+        //$historial_t = array(
+        //"nombre_tabla" => "dependencias",
+        //"statement" => "insert",
+        //"element" => $dependencia,
+        //);
+        //$historial_usuario->store(json_decode(json_encode($historial_t)));
+
+        return redirect()->route('escalafon.tipo_documento_emisores.index')->with($result);
     }
 
     /**

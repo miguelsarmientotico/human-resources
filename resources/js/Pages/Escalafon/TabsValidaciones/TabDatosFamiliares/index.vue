@@ -50,6 +50,9 @@
         </b-row>
       </div>
     </div>
+    <b-card bg-variant="default" header="Observaciones" class="text-center">
+      <b-card-text>{{tempObservacion.observacion}}</b-card-text>
+    </b-card>
 
     <div class="card">
       <b-row>
@@ -597,6 +600,7 @@ export default {
         route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]),
         this.tempObservacion
       );
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     completo() {
       this.$inertia.put(

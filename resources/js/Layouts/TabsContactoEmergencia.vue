@@ -496,6 +496,22 @@ export default {
     },
   },
   methods: {
+    v_telefono(idx){
+      if(this.state_registro)
+        return (this.numeroForm[idx].numero == null) ? false : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
+      return (this.numeroForm[idx].numero == null) ? null : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
+    },
+
+    v_descricion(idx){
+      if(this.state_registro)
+        return (this.numeroForm[idx].descripcion == null) ? false : this.numeroForm[idx].descripcion.length > 3 && this.numeroForm[idx].descripcion.length <= 50;
+      return (this.numeroForm[idx].descripcion == null) ? null : this.numeroForm[idx].descripcion.length > 3 && this.numeroForm[idx].descripcion.length <= 50;
+    },
+
+    v_estado(idx){
+      return (this.state_registro && this.numeroForm[idx].estado == null) ?  false : true;
+    },
+
     validar(){
       this.state_registro = true;
 
@@ -511,25 +527,20 @@ export default {
       }
     if(this.validar_direccionN == false || this.validar_referenciaN == false)
         return;
+
+        
+    for(let i=0; i<this.numeroForm.length; i++){
+      if(
+        this.v_telefono(i) == false || this.v_telefono(i) == null ||
+        this.v_descricion(i) == false || this.v_descricion(i) == null ||
+        this.v_estado(i) == false || this.v_estado(i) == null
+        )
+      return;
+    }
     if(this.accion == "Crear")
         this.registrar();
     else if(this.accion == "Editar")
         this.actualizar();
-    },
-    v_telefono(idx){
-      if(this.state_registro)
-        return (this.numeroForm[idx].numero == null) ? false : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
-      return (this.numeroForm[idx].numero == null) ? null : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
-    },
-
-    v_descricion(idx){
-      if(this.state_registro)
-        return (this.numeroForm[idx].descripcion == null) ? false : this.numeroForm[idx].descripcion.length > 3 && this.numeroForm[idx].descripcion.length <= 50;
-      return (this.numeroForm[idx].descripcion == null) ? null : this.numeroForm[idx].descripcion.length > 3 && this.numeroForm[idx].descripcion.length <= 50;
-    },
-
-    v_estado(idx){
-      return (this.state_registro && this.numeroForm[idx].estado == null) ?  false : true;
     },
     isText (event) {
       if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();

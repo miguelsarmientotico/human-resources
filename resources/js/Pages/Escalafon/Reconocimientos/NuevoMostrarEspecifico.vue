@@ -13,10 +13,10 @@
             <inertia-link 
               :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)"
             >
-              Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              Puestos Laborales - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
             </inertia-link>
           </li>
-          <li class="breadcrumb-item">Creando Rol</li>
+          <li class="breadcrumb-item">Creando Puesto Laboral</li>
           <li class="breadcrumb-item active">Creando Reconocimiento</li>
         </ol>
       </div>

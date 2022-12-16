@@ -20,6 +20,7 @@ class RolInformacionDocumentoLegajo extends Model
         'tipo_trabajador_id',
         'condicion_trabajador_id',
         'categoria_trabajador_id',
+        'tipo_puesto_laboral_id',
         'dependencia_id',
         'ubicacion_id',
         'ley_id',
@@ -37,6 +38,9 @@ class RolInformacionDocumentoLegajo extends Model
     }
     public function categoria_trabajador(){
         return $this->belongsTo(CategoriaTrabajador::class, 'categoria_trabajador_id', 'id');
+    }
+    public function tipo_puesto_laboral(){
+        return $this->belongsTo(TipoPuestoLaborale::class, 'tipo_puesto_laboral_id', 'id');
     }
     public function dependencia(){
         return $this->belongsTo(Dependencia::class, 'dependencia_id', 'id');

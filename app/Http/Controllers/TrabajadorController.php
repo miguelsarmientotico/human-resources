@@ -13,6 +13,7 @@ use App\Models\TempEstudio;
 use App\Models\TempInfoVacuna;
 use App\Models\TempInfoNumero;
 use App\Models\TempFamiliar;
+use App\Models\Institucion;
 use App\Models\TempInfoMedico;
 use App\Models\TempInfoDiscapacidad;
 use App\Models\TipoDocumentoLegajo;
@@ -39,6 +40,8 @@ use App\Models\Validacione;
 use App\Models\TipoValidacion;
 use App\Models\User;
 use App\Models\Rol;
+use App\Models\GradoAcademico;
+use App\Models\TempGradoEstudio;
 use Inertia\Inertia;
 
 class TrabajadorController extends Controller 
@@ -126,6 +129,7 @@ class TrabajadorController extends Controller
 
         $info_numeros = TempInfoNumero::select('temp_info_numeros.*')
             ->where('temp_info_numeros.persona_id', $finduser->id)
+            ->where('temp_info_numeros.estado_numero', true)
             ->orderBy('temp_info_numeros.id', 'ASC')
             ->get();
         $info_documentos = TempDocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'temp_documento_identidades.tipo_documento_id')
@@ -159,10 +163,78 @@ class TrabajadorController extends Controller
 
         $info_estudios = TempEstudio::join('grados as g', 'g.id', 'temp_info_estudios.grado_id')
             ->join('instituciones as i', 'i.id', 'temp_info_estudios.institucion_id')
-            ->select('temp_info_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+            ->select('temp_info_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion', 'i.ubigeo_id')
             ->where('temp_info_estudios.persona_id', $finduser->id)
             ->orderBy('temp_info_estudios.id', 'ASC')
             ->get();
+
+        $institucion_ubigeos=collect([]);
+
+        foreach($info_estudios as $i => $ie){
+
+            $institucion_ubigeos_temp = Institucion::where('instituciones.id', $ie->institucion_id)
+            ->join('temp_info_estudios as e', 'e.institucion_id', 'instituciones.id')
+            ->with('ubigeo_info.ubigeo_parent.ubigeo_parent')
+            ->orderBy('e.institucion_id', 'ASC')
+            ->first();
+
+            // dd($institucion_ubigeos_temp->ubigeo_info->id);
+            if($institucion_ubigeos_temp->ubigeo_info == null){
+                $x = (object) array( 'id'=>$institucion_ubigeos_temp->id,
+                'descripcion'=>$institucion_ubigeos_temp->descripcion, 
+                //  'ubigeo_id'=>$institucion_ubigeos_temp->ubigeo_id, 
+                'distrito'=> 'N/D',
+                'provincia'=> 'N/D',
+                'departamento'=> 'N/D');
+            }else{
+                $x = (object) array( 'id'=>$institucion_ubigeos_temp->id,
+                'descripcion'=>$institucion_ubigeos_temp->descripcion, 
+                //  'ubigeo_id'=>$institucion_ubigeos_temp->ubigeo_id, 
+                'distrito'=>$institucion_ubigeos_temp->ubigeo_info->id,
+                'provincia'=>$institucion_ubigeos_temp->ubigeo_info->ubigeo_parent->id,
+                'departamento'=>$institucion_ubigeos_temp->ubigeo_info->ubigeo_parent->ubigeo_parent->id);
+            }
+            $institucion_ubigeos->push($x);
+        }
+
+        //_______
+
+        $info_grado_estudios = TempGradoEstudio::join('grados as g', 'g.id', 'temp_info_grado_estudios.grado_id')
+        ->join('instituciones as i', 'i.id', 'temp_info_grado_estudios.institucion_id')
+        ->select('temp_info_grado_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion', 'i.ubigeo_id')
+        ->where('temp_info_grado_estudios.persona_id', $finduser->id)
+        ->orderBy('temp_info_grado_estudios.id', 'ASC')
+        ->get();
+
+    $institucion_ubigeos_grados_academicos=collect([]);
+
+    foreach($info_grado_estudios as $i => $ie){
+
+        $institucion_ubigeos_temp = Institucion::where('instituciones.id', $ie->institucion_id)
+        ->join('temp_info_grado_estudios as e', 'e.institucion_id', 'instituciones.id')
+        ->with('ubigeo_info.ubigeo_parent.ubigeo_parent')
+        ->orderBy('e.institucion_id', 'ASC')
+        ->first();
+
+        // dd($institucion_ubigeos_temp->ubigeo_info->id);
+        if($institucion_ubigeos_temp->ubigeo_info == null){
+            $x = (object) array( 'id'=>$institucion_ubigeos_temp->id,
+            'descripcion'=>$institucion_ubigeos_temp->descripcion, 
+            //  'ubigeo_id'=>$institucion_ubigeos_temp->ubigeo_id, 
+            'distrito'=> 'N/D',
+            'provincia'=> 'N/D',
+            'departamento'=> 'N/D');
+        }else{
+            $x = (object) array( 'id'=>$institucion_ubigeos_temp->id,
+            'descripcion'=>$institucion_ubigeos_temp->descripcion, 
+            //  'ubigeo_id'=>$institucion_ubigeos_temp->ubigeo_id, 
+            'distrito'=>$institucion_ubigeos_temp->ubigeo_info->id,
+            'provincia'=>$institucion_ubigeos_temp->ubigeo_info->ubigeo_parent->id,
+            'departamento'=>$institucion_ubigeos_temp->ubigeo_info->ubigeo_parent->ubigeo_parent->id);
+        }
+        $institucion_ubigeos_grados_academicos->push($x);
+    }
+        //____
 
         $info_vacunas = TempInfoVacuna::join('tipo_vacunas as tv', 'tv.id', 'temp_info_vacunas.tipo_vacuna_id')
             ->select('temp_info_vacunas.*', 'tv.descripcion')
@@ -282,6 +354,7 @@ class TrabajadorController extends Controller
         $ubicaciones = ($ubicaciones->count()!=0) ? $ubicaciones : [];
         $info_idiomas = ($info_idiomas->count()!=0) ? $info_idiomas : [];
         $info_estudios = ($info_estudios->count()!=0) ? $info_estudios : [];
+        $info_grado_estudios = ($info_grado_estudios->count()!=0) ? $info_grado_estudios : [];
         $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
         $info_contacto = ($info_contacto->count()!=0) ? $info_contacto : [];
         $info_discapacidades = ($info_discapacidades->count()!=0) ? $info_discapacidades : [];
@@ -290,9 +363,10 @@ class TrabajadorController extends Controller
         $info_cv = ($info_cv != null) ? $info_cv : null;
         $info_foto = ($info_foto != null) ? $info_foto : null;
         $info_pn = ($info_pn != null) ? $info_pn : null;
+        $institucion_ubigeos = ($institucion_ubigeos->count()!=0) ? $institucion_ubigeos : [];
 
         if($rol!='visitante')
-            return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol','info_cv','info_foto','info_pn','info_contacto'));
+            return Inertia::render('Trabajador/ListarTrabajador', compact('personal','info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos','rol','info_cv','info_foto','info_pn','info_contacto','institucion_ubigeos','info_grado_estudios','institucion_ubigeos_grados_academicos'));
     }
     public function actualizarDocumentos()
     {
@@ -335,6 +409,17 @@ class TrabajadorController extends Controller
         ->select('temp_info_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
         ->where('temp_info_estudios.persona_id', $finduser->id)
         ->orderBy('temp_info_estudios.id', 'ASC')
+        ->get();
+        return $info_estudios;
+    }
+    public function actualizarGradoEstudios()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_estudios = TempGradoEstudio::join('grado_academicos as g', 'g.id', 'temp_info_grado_estudios.grado_id')
+        ->join('instituciones as i', 'i.id', 'temp_info_grado_estudios.institucion_id')
+        ->select('temp_info_grado_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+        ->where('temp_info_grado_estudios.persona_id', $finduser->id)
+        ->orderBy('temp_info_grado_estudios.id', 'ASC')
         ->get();
         return $info_estudios;
     }
@@ -515,6 +600,29 @@ class TrabajadorController extends Controller
             $msg = "No se pudo actualizar los Datos Personales";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
+    }
+
+    public function eliminarNumero(Request $request){
+        $this->validate($request, [
+            'numeroForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['numeroForm']);
+        try{
+            \DB::beginTransaction();
+            $registro_numero = TempInfoNumero::find($form->id);  
+            $registro_numero->estado_numero = false;
+            $registro_numero->update();
+            \DB::commit();
+            $msg = "Número eliminado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('eliminarNumeros, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo eliminar el número.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+           
     }
 
     public function actualizarNumero(Request $request){
@@ -1534,9 +1642,9 @@ class TrabajadorController extends Controller
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
-                $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:2048',
-                ]);  
+                // $this->validate($request, [
+                //     'documento' => 'file|mimes:pdf|max:2048',
+                // ]);  
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $grado = Grado::find($form->grado_id);
@@ -1600,6 +1708,107 @@ class TrabajadorController extends Controller
         }
     }
 
+
+    public function registrarGradosEstudio(Request $request)
+    {
+        // \Log::info("Ingrese Robert");
+        $this->validate($request, [
+            'estudioForm' => 'required',
+        ]);
+        \Log::info("ingrese".$request);
+        $newData = $request->all();
+        $form = json_decode($newData['estudioForm']);
+        // dd($newData);
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',5)->first();
+        // $finduser = User::where('email', auth()->user()->email)->first();
+        // $automatizacion = new AutomatizacionController;
+        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+        \Log::info("ingrese".json_encode($form));
+        // dd($form);
+        try {
+            \Log::info("ingrese2");
+            // \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                // $this->validate($request, [
+                //     'documento' => 'file|mimes:pdf|max:2048',
+                // ]);  
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $grado = GradoAcademico::find($form->grado_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
+                $persona = Persona::find($person->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+            // \Log::info("formulario activo ". $form);
+            
+            $registro_estudio = new TempGradoEstudio;
+            $registro_estudio->info_validacion_id = $info_validacion->id;
+            $registro_estudio->observaciones="undefined";
+            $registro_estudio->estado = "ND";
+            $registro_estudio->grado_id = $form->grado_id;
+            //$registro_estudio->grado_id = 1;
+            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->escuela_grado = $form->descripcion_grado;
+            $registro_estudio->institucion_id = $form->institucion_id;
+            $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
+            // $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? null : $form->validado_sunedu;
+            $registro_estudio->persona_id = $person->id;
+            $registro_estudio->temp_persona_id = $temp_person->id;
+            $registro_estudio->save();
+               //::::::::::::::::::::::::::::: Actualizacion de validaciones 
+            //    $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+            //    $validacion = Validacione::where('persona_id',$person->id)->first();
+            //    $validacion->estado_validacion_id=1;
+            //    $validacion->update();
+   
+            //    $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+            //    ->where('tipo_validacion_id',5)
+            //    ->first();
+            //    $info_validacion->estado_id=2;
+            //    $info_validacion->update();
+               // :::::::::::::::::::::::::::::end
+
+            \DB::commit();
+            $msg = "Estudio Academicos registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarGradosEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pude registrar el Grado Academico.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
+        }
+    }
+
+
+
+
     public function actualizarEstudio(Request $request, TempEstudio $registro_estudio)
     {
         $this->validate($request, [
@@ -1615,9 +1824,9 @@ class TrabajadorController extends Controller
             $documento_legajo = null;
 
             if($request->hasfile('documento')){
-                $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:2048',
-                ]); 
+                // $this->validate($request, [
+                //     'documento' => 'file|mimes:pdf|max:2048',
+                // ]); 
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $grado = Grado::find($form->grado_id);
@@ -1684,6 +1893,94 @@ class TrabajadorController extends Controller
             \DB::rollBack();
             \Log::warning('actualizarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo actualizar el Estudio.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function actualizarGradoEstudio(Request $request, TempGradoEstudio $registro_estudio)
+    {
+        $this->validate($request, [
+            'estudioForm' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['estudioForm']);
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                // $this->validate($request, [
+                //     'documento' => 'file|mimes:pdf|max:2048',
+                // ]); 
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $grado = GradoAcademico::find($form->grado_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
+                $persona = Persona::find($person->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+
+            $registro_estudio->grado_id = $form->grado_id;
+            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->escuela_grado = $form->descripcion_grado;
+            $registro_estudio->institucion_id = $form->institucion_id;
+            $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
+            // $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? null : $form->validado_sunedu;
+            $registro_estudio->persona_id = $person->id;
+            $registro_estudio->temp_persona_id = $temp_person->id;
+            $registro_estudio->update();
+              // Actualizacion de validaciones 
+            //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+            //   $validacion = Validacione::where('persona_id',$person->id)->first();
+            //   $validacion->estado_validacion_id=1;
+            //   $validacion->update();
+  
+            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+            //   ->where('tipo_validacion_id',5)
+            //   ->first();
+            //   $info_validacion->estado_id=2;
+            //   $info_validacion->update();
+              // end
+
+            \DB::commit();
+            $msg = "Grados de estudios actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el grado de estudio.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
     }
@@ -2631,10 +2928,13 @@ class TrabajadorController extends Controller
             $archivo =  $estudio->documento_legajo->archivo;
 
             $path = \Storage::path($archivo->path);
-            $content = file_get_contents($path, true);
+            $content = file_get_contents($path);
+             \Log::info($path);
+          //  return response($content);
             return response($content)->withHeaders([
-                'Content-Type' => mime_content_type($path)
+                'Content-Type' => mime_content_type("/var/www/html/rrhh_test/storage/app/2022/1/estudios_primaria completa_87_2022-nov-wed_08:11:45.pdf")
             ]);
+            // return $archivo->path;
         } catch (\Exception $e) {
             \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "Ocurrió un error al descargar el documento";

@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_documento_emisores.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
+            <inertia-link :href="route('escalafon.tipo_documento_emisores.index')">Lista de tipo_documento_emisores</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
         </ol>
@@ -34,7 +34,6 @@
               placeholder="Controlador"
               autocomplete="off"
               :readonly="accion == 'Mostrar'"
-              :formatter="formatter"
             ></b-form-input>
             <div v-if="$page.props.errors.descripcion" class="text-danger">
               {{ $page.props.errors.descripcion }}
@@ -64,8 +63,8 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
-  name: "escalafon.dependencias.show",
-  props: ["dependencia","dependencias"],
+  name: "escalafon.tipo_documento_emisores.show",
+  props: ["tipo_documento_emisor","tipo_documento_emisores"],
   components: {
     AdminLayout,
     TableCargoLaboral,
@@ -95,10 +94,8 @@ export default {
       this.accion = "Crear";
     } else {
       this.institucionForm = {
-        nombre: this.dependencia.nombre,
-        parent_id: this.dependencia.parent_id,
-        acronimo: this.dependencia.acronimo,
-        short: this.dependencia.short,
+        nombre: this.tipo_documento_emisor.nombre,
+        controladore: this.tipo_documento_emisor.controlador,
       };
 
       this.accion = "Mostrar";
@@ -112,15 +109,15 @@ export default {
       return value.toUpperCase();
     },
     registrar() {
-      this.$inertia.post(route("escalafon.dependencias.store"), this.institucionForm);
+      this.$inertia.post(route("escalafon.tipo_documento_emisores.store"), this.institucionForm);
     },
     actualizar() {
       // debugger;
       console.log("this.legajoForm:", this.institucionForm);
-      this.$inertia.put(route("escalafon.dependencias.update", [this.dependencia.id]), this.institucionForm);
+      this.$inertia.put(route("escalafon.tipo_documento_emisores.update", [this.dependencia.id]), this.institucionForm);
     },
     cancelar() {
-      this.$inertia.get(route("escalafon.dependencias.index"));
+      this.$inertia.get(route("escalafon.tipo_documento_emisores.index"));
     }
   },
 };

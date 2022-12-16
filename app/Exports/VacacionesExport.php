@@ -17,9 +17,16 @@ class VacacionesExport implements FromView
     /**
     * @return \Illuminate\Support\Collection
     */
-    public function view(Request $request): View
+
+    protected $request;
+
+    function __construct($request) {
+        $this->request = $request;
+    }
+
+    public function view(): View
     {   
-        Log::info($request);
+        $request = $this->request;
         $persona = Auth::user()->persona;
         $contrato_jefe = RolInformacionDocumentoLegajo::with('dependencia.parent')->with('dependencia.sub_dependencias')
                         ->where('persona_id', $persona->id)
@@ -30,7 +37,7 @@ class VacacionesExport implements FromView
 
         $previas_dependencia = Vacaciones::with(['previas'=> function($query) use($request){
                 $query->where('fecha_inicio', '<=', $request->fecha_fin)
-                    ->where('fecha_fin', '>=', $request->inicio);
+                    ->where('fecha_fin', '>=', $request->fecha_inicio);
             }])
             ->with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
                 $query->where('descripcion', 'DNI');
@@ -50,7 +57,7 @@ class VacacionesExport implements FromView
 
             $previas_sub_dependencia = Vacaciones::with(['previas'=> function($query) use($request){
                     $query->where('fecha_inicio', '<=', $request->fecha_fin)
-                        ->where('fecha_fin', '>=', $request->inicio);
+                        ->where('fecha_fin', '>=', $request->fecha_inicio);
                 }])
                 ->with(['contrato.persona.documento_identidades.tipo_documento'=> function($query){
                     $query->where('descripcion', 'DNI');

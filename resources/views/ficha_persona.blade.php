@@ -256,7 +256,7 @@
                         {
                             echo'<tr>
                                 <td scope="row">'.$i.'</td>';
-                            echo'<td>'.$r->cargo.'</td>';
+                            // echo'<td>'.$r->cargo.'</td>';
                             echo'<td>'.$r->periodo.'</td>';
                             echo'<td>'.$r->fecha_inicio.'</td>';
                             echo'<td>'.$r->fecha_fin.'</td>';

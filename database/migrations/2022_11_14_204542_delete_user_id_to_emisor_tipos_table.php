@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class RenameRolToDocumentoLegajosTable extends Migration
+class DeleteUserIdToEmisorTiposTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class RenameRolToDocumentoLegajosTable extends Migration
      */
     public function up()
     {
-        Schema::table('documento_legajos', function (Blueprint $table) {
-            $table->renameColumn('rol_informacion_documento_legajo', 'rol_informacion_documento_legajo_id', '');
+        Schema::table('emisor_tipos', function (Blueprint $table) {
+          $table->dropColumn('usuario_id');
         });
     }
 
@@ -25,7 +25,7 @@ class RenameRolToDocumentoLegajosTable extends Migration
      */
     public function down()
     {
-        Schema::table('documento_legajos', function (Blueprint $table) {
+        Schema::table('emisor_tipos', function (Blueprint $table) {
             //
         });
     }

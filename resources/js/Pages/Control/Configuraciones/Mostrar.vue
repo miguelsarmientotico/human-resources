@@ -3,7 +3,7 @@
         <nav aria-label="breadcrumb" class="breadcrumb d-flex justify-content-between" >
             <ol class="breadcrumb">
                 <li class="breadcrumb-item ml-auto">                    
-                    <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+                    <inertia-link :href="route('admin.dashboard')" v-if="$permissions.can([{ name: 'Listar Inicio' }])">Inicio</inertia-link>
                 </li>
                 <li class="breadcrumb-item active">{{ accion }} configuración</li>
             </ol>
@@ -35,14 +35,14 @@
                     </b-row>
                     
                     <b-button
-                        v-if="accion == 'Mostrar'"
+                        v-if="accion == 'Mostrar' && $permissions.can([{ name: 'Editar Configuración_Control' }])"
                         @click="accion = 'Editar'"
                         variant="warning"
                     >
                         Editar
                     </b-button>
                     <b-button
-                        v-else-if="accion == 'Editar'"
+                        v-else-if="accion == 'Editar' && $permissions.can([{ name: 'Editar Configuración_Control' }])"
                         @click="actualizar"
                         variant="success"
                     >

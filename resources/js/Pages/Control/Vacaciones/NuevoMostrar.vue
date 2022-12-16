@@ -4,13 +4,13 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')" v-if="$permissions.can([{ name: 'Listar Inicio' }])">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.vacaciones.iniciar')">Programar Vacaciones</inertia-link>
+            <inertia-link :href="route('control.vacaciones.iniciar')" v-if="$permissions.can([{ name: 'Programar Vacaciones' }])">Programar Vacaciones</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.vacaciones.show', vacacion.id)">Solicitudes</inertia-link>
+            <inertia-link :href="route('control.vacaciones.show', vacacion.id)" v-if="$permissions.can([{ name: 'Solicitudes Vacaciones' }])">Solicitudes</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Vacación</li>
         </ol>
@@ -46,16 +46,16 @@
               {{ $page.props.errors.fecha_inicio }}
             </div>
           </b-form-group>
-          <b-button v-if="accion == 'Crear'" @click="registrar" variant="success">
+          <b-button v-if="accion == 'Crear' && $permissions.can([{ name: 'Crear Vacaciones' }])" @click="registrar" variant="success">
             Registrar
           </b-button>
           <b-button
-            v-else-if="accion == 'Mostrar' && vacacion.estado !== 'Aceptado'"
+            v-else-if="accion == 'Mostrar' && vacacion.estado !== 'Aceptado' && $permissions.can([{ name: 'Editar Vacaciones' }])"
             @click="accion = 'Editar'"
             variant="warning"
           >Editar</b-button
         >
-          <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+          <b-button v-else-if="accion == 'Editar' && $permissions.can([{ name: 'Editar Vacaciones' }])" @click="actualizar" variant="success">
             Actualizar
           </b-button>
         </b-form>
@@ -93,12 +93,14 @@ export default {
   },
   computed: {
     min_fecha_inicio () {
+      //mayor entre fecha actual y fecha de incio de vacaciones
       return moment().add(1, 'days').format('YYYY-MM-DD');
     },
     // min_fecha_fin () {
     //   return moment(this.formData.fecha_inicio).add(this.vacacion.dias_acumulados - 1, 'days').format("YYYY-MM-DD");
     // },
     max_fecha_fin () {
+      //menor entre calculo y fecha final de vacaciones
       return moment(this.formData.fecha_inicio).add(this.cantidad_dias + this.vacacion.dias_acumulados - 1, 'days').format("YYYY-MM-DD");
     },
   }, 

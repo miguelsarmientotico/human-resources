@@ -90,7 +90,7 @@
               class="btn btn-primary btn-sm"
               :href="route('escalafon.rolinformaciondocumentolegajopersona', row.item.id)"
             >
-              Roles
+              Puestos Laborales
             </inertia-link>
           </template>
          </b-table>

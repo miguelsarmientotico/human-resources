@@ -17,6 +17,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Validator;
 
 class AsistenciaController extends Controller
 {
@@ -67,16 +68,29 @@ class AsistenciaController extends Controller
      */
     public function store(Request $request)
     {
-        $newData = $request->all();
-        $form = json_decode($newData['from']);
-        $form->validate([
+        // $newData = $request->all();
+        $form = json_decode($request->from, true);
+        // \Log::info($form);
+        $validator = Validator::make($form, [
             'hora_inicio' => 'required',
             'fecha' => 'required',
             'estado' => 'required',
             'informacion_rol_id' => 'required',
             'justificacion' => 'required'
         ]);
-
+        // $form->validate([
+        //     'hora_inicio' => 'required',
+        //     'fecha' => 'required',
+        //     'estado' => 'required',
+        //     'informacion_rol_id' => 'required',
+        //     'justificacion' => 'required'
+        // ]);
+        \Log::info($form);
+        if ($validator->fails()) {
+            return redirect()->back()
+                        ->withErrors($validator)
+                        ->withInput();
+        }
         $asistencia = new Asistencia;
         $asistencia->hora_inicio = $form->hora_inicio;
         $asistencia->hora_fin = $form->hora_fin;
@@ -91,10 +105,10 @@ class AsistenciaController extends Controller
             if($form->justificacion){
                 $justificacion = new Justificacion();
                 $justificacion->descripcion = $form->justificacion;
-                $justificacion->asistencia_id = $form->id;
+                //$justificacion->asistencia_id = $form->id;
 
                 if($request->hasfile('documento')){
-                    $this->validate($request, [
+                    $request->validate([
                         'documento' => 'file|mimes:pdf|max:2048',
                     ]);
     
@@ -124,18 +138,19 @@ class AsistenciaController extends Controller
 
                     $justificacion->documento_legajos_id = $documento_legajo->id;
                 }
-                $justificacion->save();
-                
+                $asistencia->save();
+                \Log::info($asistencia);
             }
-            $asistencia->update();
+            $justificacion->asistencia_id=$asistencia->id;
+            $justificacion->save();
             \DB::commit();
-            $msg = "Asistencia modificada exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg, 'asistencia_id' => $asistencia->id]);
+            $result = ['successMessage' => 'Asistencia agregada exitosamente!'];
+            // return response()->json(['status' => true, 'mensaje' => $msg, 'asistencia_id' => $asistencia->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('AsistenciaController, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $msg = "No se pudo modificar la asistencia.";
-            return response()->json(['status' => false, 'mensaje' => $msg, 'asistencia_id' => null]);
+            $result = ['successMessage' => 'No se pudo agregar la asistencia.'];
+            // return response()->json(['status' => false, 'mensaje' => $msg, 'asistencia_id' => null]);
         }
 
         return redirect()->route('control.asistencias.index')->with($result);
@@ -187,7 +202,7 @@ class AsistenciaController extends Controller
      * @param  \App\Models\Asistencia  $asistencia
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Asistencia $asistencia)
+    public function update(StoreAsistenciaRequest $request, Asistencia $asistencia)
     {
         $newData = $request->all();
         $form = json_decode($newData['from']);
@@ -242,13 +257,13 @@ class AsistenciaController extends Controller
             }
             $asistencia->update();
             \DB::commit();
-            $msg = "Asistencia modificada exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg, 'asistencia_id' => $asistencia->id]);
+            $result = ['successMessage' => 'Asistencia modificada exitosamente!'];
+            // return response()->json(['status' => true, 'mensaje' => $msg, 'asistencia_id' => $asistencia->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('AsistenciaController, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $msg = "No se pudo modificar la asistencia.";
-            return response()->json(['status' => false, 'mensaje' => $msg, 'asistencia_id' => null]);
+            $result = ['successMessage' => 'No se pudo modificar la asistencia.'];
+            // return response()->json(['status' => false, 'mensaje' => $msg, 'asistencia_id' => null]);
         }
 
         return redirect()->route('control.asistencias.index')->with($result);

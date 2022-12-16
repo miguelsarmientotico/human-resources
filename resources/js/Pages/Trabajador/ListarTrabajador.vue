@@ -147,10 +147,33 @@
                       <tabs-estudios-realizado
                         :info_estudios="info_estudios"
                         :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos"
                         :rol="rol"
                         :key="estudio_key"
                       >
                       </tabs-estudios-realizado>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab
+                :disabled="persona_id == null"
+                title="Grados Realizados"
+                title-item-class="mytab"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
+                      <tabs-grados-estudios-realizado
+                        :info_estudios="info_grado_estudios"
+                        :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos_grados_academicos"
+                        :rol="rol"
+                        :key="estudio_key"
+                      >
+                      </tabs-grados-estudios-realizado>
                     </b-alert>
                   </b-container>
                 </b-card-text>
@@ -280,6 +303,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 import TabsFamilia from "@/Layouts/TabsFamilia";
 import TabsDocIdentidades from "@/Layouts/TabsDocIdentidades";
 import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
+import TabsGradosEstudiosRealizado from "@/Layouts/TabsGradosEstudiosRealizado";
 import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
 import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
 import TabsFamiliares from "@/Layouts/TabsFamiliares";
@@ -310,6 +334,9 @@ export default {
     "info_foto",
     "info_pn",
     "info_contacto",
+    "institucion_ubigeos",
+    "info_grado_estudios",
+    "institucion_ubigeos_grados_academicos",
   ],
   components: {
     AdminLayout,
@@ -328,6 +355,7 @@ export default {
     TabsDocumentacionAnexoCv,
     TabsDocumentacionAnexoFoto,
     TabsDocumentacionAnexoPn,
+    TabsGradosEstudiosRealizado,
   },
   data() {
     return {

@@ -413,6 +413,17 @@ export default {
       //   this.flag_lugar_direccion == false || this.flag_lugar_direccion == null 
       //   )
       //     return;
+      for(let i=0; i<this.vacunaForm.length; i++){
+        if(
+          this.v_tipo_vacuna(i) == false || this.v_tipo_vacuna(i) == null ||
+          this.v_numero_dosis(i) == false || this.v_numero_dosis(i) == null ||
+          this.v_fecha(i) == false || this.v_fecha(i) == null ||
+          this.v_fabricante_lote(i) == false || this.v_fabricante_lote(i) == null ||
+          this.v_lugar_vacuna(i) == false || this.v_lugar_vacuna(i) == null 
+          )
+        return;
+      }
+
       if( this.validar_declaracion_jurada == false)
         return;
       if(this.accion == "Crear")

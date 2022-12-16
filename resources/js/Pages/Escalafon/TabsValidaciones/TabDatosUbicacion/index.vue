@@ -29,6 +29,9 @@
         </b-row>
       </div>
     </div>
+    <b-card bg-variant="default" header="Observaciones" class="text-center">
+      <b-card-text>{{tempObservacion.observacion}}</b-card-text>
+    </b-card>
     <div class="card">
       <b-row>
         <b-col>
@@ -256,7 +259,6 @@
                 </b-col>
               </b-row>
               <div v-if="tempDireccionD.ubigeo_id" class="card-header">
-                {{ubigeoLocalDNI}}
                 <b-form>
                   <b-form-group id="input-group-2" label="Pais:" label-for="input-2">
                     <b-form-select id="input-10" v-model="ubigeoLocalDNI.pais" disabled>
@@ -604,6 +606,9 @@ export default {
       this.tempDireccionN = { ...this.temp_direccion_N };
       this.tempDireccionU = { ...this.temp_direccion_U };
       this.tempDireccionD = { ...this.temp_direccion_D };
+      console.log('Direccion N', this.tempDireccionN);
+      console.log('Direccion U', this.tempDireccionU);
+      console.log('Direccion D', this.tempDireccionD);
       const nacionalidadN = this.ubigeos.find(element => element.id === this.tempDireccionN.ubigeo_id);
       const nacionalidadU = this.ubigeos.find(element => element.id === this.tempDireccionU.ubigeo_id);
       const nacionalidadD = this.ubigeos.find(element => element.id === this.tempDireccionD.ubigeo_id);
@@ -996,6 +1001,7 @@ export default {
     cambiar_observacion() {
       console.log("observacionessss");
       this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);

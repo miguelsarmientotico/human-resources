@@ -29,6 +29,9 @@
         </b-row>
       </div>
     </div>
+    <b-card bg-variant="default" header="Observaciones" class="text-center">
+      <b-card-text>{{tempObservacion.observacion}}</b-card-text>
+    </b-card>
     <div class="card">
       <div class="card-header" role="tablist">
         <b-card no-body class="mb-1" v-for="(temp_idioma, index) in tempInfoIdiomas" :key="index">
@@ -305,6 +308,7 @@ export default {
     cambiar_observacion() {
       console.log("observacionessss");
       this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);

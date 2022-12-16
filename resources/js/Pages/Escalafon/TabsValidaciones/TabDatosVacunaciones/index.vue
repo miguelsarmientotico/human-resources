@@ -29,6 +29,9 @@
         </b-row>
       </div>
     </div>
+    <b-card bg-variant="default" header="Observaciones" class="text-center">
+      <b-card-text>{{tempObservacion.observacion}}</b-card-text>
+    </b-card>
     <div class="card">
       <b-row>
         <b-col>

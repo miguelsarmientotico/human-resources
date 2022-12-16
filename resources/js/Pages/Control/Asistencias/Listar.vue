@@ -7,17 +7,18 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.asistencias.index')">Lista de Asistencias</inertia-link>
+            <inertia-link :href="route('control.asistencias.index')" v-if="$permissions.can([{ name: 'Listar Asistencias' }])">Lista de Asistencias</inertia-link>
           </li>
         </ol>
       </div>
       <div class="pr-1 mt-3 mr-3">
-        <inertia-link
+        <!-- <inertia-link
+          v-if="$permissions.can([{ name: 'Crear Asistencias' }])"
           class="float-right btn btn-success"
           :href="route('control.asistencias.create')"
         >
           Nuevo
-        </inertia-link>
+        </inertia-link> -->
       </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
@@ -102,14 +103,14 @@
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && $permissions.can([{ name: 'Mostrar Asistencias' }])"
               class="btn btn-primary btn-sm"
               :href="route('control.asistencias.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
             <b-button
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && $permissions.can([{ name: 'Eliminar Asistencias' }])"
               variant="danger"
               size="sm"
               title="Eliminar"
@@ -118,7 +119,7 @@
               <b-icon icon="trash"></b-icon>
             </b-button>
             <b-button
-              v-else
+              v-else-if="$permissions.can([{ name: 'Restaurar Asistencias' }])"
               variant="success"
               size="sm"
               title="Restaurar"
@@ -197,7 +198,7 @@ export default {
       index: 1,
       totalRows: 1,
       currentPage: 1,
-      perPage: 15,
+      perPage: 30,
       pageOptions: [30, 50, 100],
       sortBy: null,
       sortDesc: false,

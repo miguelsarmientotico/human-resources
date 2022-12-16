@@ -7,6 +7,7 @@
             :state="actualizarLabelTab"
             :info_estudio="info_estudio_1"
             :persona_id="persona_id"
+            :institucion_ubigeos="institucion_ubigeos[0]"
             :rol="rol"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_estudio="flag_update_label_estudio=$event"
@@ -30,6 +31,7 @@
             :state="actualizarLabelTab"
             :info_estudio="info_estudio_data[i]"
             :persona_id="persona_id"
+            :institucion_ubigeos="institucion_ubigeos[i]"
             :rol="rol"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_estudio="flag_update_label_estudio=$event"
@@ -59,6 +61,7 @@ export default {
   props: {
     persona_id: Number,
     info_estudios: Array,
+    institucion_ubigeos: Array,
     rol: Number,
   },
   data() {

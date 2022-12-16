@@ -34,8 +34,9 @@ use App\Models\CondicionTrabajador;
 use App\Models\CategoriaTrabajador;
 use App\Models\TemporalPersona;
 use App\Models\Persona;
-
-
+use App\Models\DocumentoIdentidad;
+use App\Models\TempDocumento;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class ReporteControllerGeneral extends Controller
@@ -723,82 +724,108 @@ public function listarVacunaPersona(Request $request){
 
     public function getReporteListarNoRegistrados(Request $request)
     {
-             // \Log::info($personal);
+             \Log::info("AQUII2");
              $listaTemp=collect([]);
              $personal= new Persona();
             //  $temporal = TemporalPersona::select('id','dni','correo')->get();
-             $temporal = Persona::select('*')->get();
-         
-             try{
-                 foreach ($temporal as $key => $detalle) {
-                     $x = (object) array('nombres'=>trim($detalle->nombres),
-                                         'apellido_paterno'=>trim($detalle->apellido_paterno));
-                     // $listaTemp->push($x);
-                     $listPersona = Persona::select('personas.*','documento_identidades.numero_documento')
-                     ->join('documento_identidades','personas.id','=', 
-                     'documento_identidades.persona_id')
-                     ->where('documento_identidades.numero_documento','=', $x->dni)
-                     ->get();
-                     // $listPersonas = Persona::select('personas.*')   
-                     // ->where('fecha_nacimiento','=', $listPersona[0]->fecha_nacimiento)
-                     // ->get();
-                     if($listPersona->count()!=0){
-                     foreach ((object)$listPersona as $key => $per) {
-                         
-                         try{
-                             // \DB::beginTransaction();
-                             $personal =  $per;
-                             // $persona = new Persona();
-                             // $per->id = $per->id;
-                             // $per->nombres = $per->nombres;
-                             // $per->apellido_paterno = $per->apellido_paterno;
-                             // $per->apellido_materno = $per->apellido_materno;
-                             // $per->nacionalidad = $per->nacionalidad;
-                             // $per->sexo = $per->sexo;
-                             // $per->fecha_nacimiento = $per->fecha_nacimiento;
-                             $personal->correo_institucional =$x->correo;
-                             $personal->correo_principal=$x->correo;
-                             // $per->estado_civil = $per->estado_civil;
-                             // $per->grupo_sanguineo = $per->grupo_sanguineo;
-                             // $per->path = $per->path;
-                             // $per->created_at = now();
-                             // $per->updated_at = now();
-                             // $per->deleted_at = $per->deleted_at;
-                             // $personal->update();
-                             // \Log::info($personal);
-                          
-                     }catch(\Exception $e){
-                         \DB::rollBack();
-                         \Log::info("No se actualizo");
-                         \Log::warning('PersonalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
-                         $msg = "No se pudo actualizar el Personal.";
-                         return response()->json(['status' => false, 'mensaje' => $msg]);
-                     }   
-     
-                     }
-                 }else{
-             
-                     $n = (object) array('id'=>trim($detalle->id),'dni'=>trim($detalle->dni),
-                                      'correo'=>trim($detalle->correo));
-                    
-                     $listaTemp->push($n);
-                  
-     
-                 }
+             //$temporal_persona = Persona::select('*')->get();
 
-                 }
+             // Actualizar los documentos de Identidad :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+            //  $temporal_documento = DocumentoIdentidad::select('*')
+            // //  ->where("numero_documento","45634296")               
+            //  ->get();
+            //  try{
+            //      foreach ($temporal_documento  as $key => $detalle) {
+                  
+            //         $users   = Http ::get('https://apiperu.dev/api/dni/'.$detalle->numero_documento.'?api_token=cead8aaca89d237f5f2c0dc3c844b0df13146051e15fbb2fc883fcc79069290f');
+                    
+            //         if($users['success']){
+            //             $apellidos_completo = explode(",", $users['data']['nombre_completo'])[0];
+            //             $nombre_completo = explode(",",$users['data']['nombre_completo'])[1];
+
+            //             $temporal_persona = Persona::select('personas.*')
+            //             ->join("documento_identidades","personas.id","documento_identidades.persona_id") 
+            //             ->where('documento_identidades.numero_documento','=',$detalle->numero_documento)
+            //             ->first();
+
+            //             \Log::info("Numero DNI :".$users['data']['numero']);
+            //             \Log::info("Antes :".$temporal_persona);
+            //             $temporal_persona->nombres = ltrim($nombre_completo);
+            //             $temporal_persona->apellido_paterno = ltrim(explode(" ",$apellidos_completo)[0]);
+            //             $temporal_persona->apellido_materno = ltrim(explode(" ",$apellidos_completo)[1]);
+            //             $temporal_persona->update();
+            //             \Log::info("Actualizado :".$temporal_persona);
+            //             //\Log::info("Actualizado");
+            //         }else{
+
+            //             \Log::info("DNI no encontrado".$detalle->numero_documento);
+            //         }
+           
+
+            //      }
+            //   }catch(\Exception $e){
+     
+            //   }
+
+            // ACTUALIZAR LOS CORREOS UNSA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+            $temp_documento = TempDocumento::select('*')
+            // ->where("dni","45634296")
+            ->get();
+
+            //\Log::info("Lista de Documento :".$temp_documento);
+            //  ->where("numero_documento","45634296")               
+             try{
+                 foreach ($temp_documento  as $key => $detalle) {
+                   // \Log::info("Lista de Documento :".$temp_documento->);
+                  // $users   = Http ::get('https://apiperu.dev/api/dni/'.$detalle->numero_documento.'?api_token=cead8aaca89d237f5f2c0dc3c844b0df13146051e15fbb2fc883fcc79069290f');
+                    
+                  // \Log::info("Numero DNI :".$detalle->dni);
+                        $temporal_persona = Persona::select('personas.*')
+                        ->join("documento_identidades","personas.id","documento_identidades.persona_id") 
+                        ->where('documento_identidades.numero_documento','=',$detalle->dni)
+                        ->first();
+
+                        // \Log::info("Numero DNI :".$users['data']['numero']);
+                        // \Log::info("Antes :".$temporal_persona);
+                        // $temporal_persona->nombres = ltrim($nombre_completo);
+                        // $temporal_persona->apellido_paterno = ltrim(explode(" ",$apellidos_completo)[0]);
+                        // $temporal_persona->apellido_materno = ltrim(explode(" ",$apellidos_completo)[1]);
+                        if($temporal_persona){
+                            \Log::info("usuario:".$temporal_persona->nombres." ".$temporal_persona->apellido_paterno." ".$temporal_persona->apellido_materno);
+                            \Log::info("antes:".$temporal_persona->correo_institucional);
+                            $temporal_persona->correo_institucional = $detalle->correo;
+                            $temporal_persona->correo_principal = $detalle->correo;
+                            \Log::info("despues:".$temporal_persona->correo_institucional);
+                            $temporal_persona->update();
+                        }else{
+                            \Log::info("No encontrado");
+
+                        }
+
+
+                       
+                        //$temporal_persona->update();
+                        \Log::info("Actualizado :".$temporal_persona);
+                        //\Log::info("Actualizado");
+                   
+           
+
+                }
               }catch(\Exception $e){
      
               }
      
+
+
+
               
 
-            if($listaTemp){
-                return $listaTemp;
-            }
-            else{
-                return [];
-            }
+            // if($listaTemp){
+            //     return $listaTemp;
+            // }
+            // else{
+            //     return [];
+            // }
             //   \Log::info($listaTemp);
        
     }

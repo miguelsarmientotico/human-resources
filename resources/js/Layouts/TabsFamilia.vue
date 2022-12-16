@@ -25,7 +25,7 @@
       </b-col >
       <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="1">
          <b-form-checkbox switch size="sm"
-          :disabled="this.tipo_familiar != 1"
+          :disabled="this.tipo_familiar != 1 || accion == 'Mostrar'"
           v-model="switch_conyuge"
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           variant="secondary"></b-form-checkbox>
@@ -639,7 +639,7 @@ export default {
   },
   data() {
     return {
-      has_file: true,
+      has_file: false,
       files: {
         status_doc: null,
         file_doc: null,
@@ -775,12 +775,14 @@ export default {
       this.form.paisN = this.info_familiar.pais;
       this.form.departamentoN = this.info_familiar.departamento;
       this.form.provinciaN = this.info_familiar.provincia;
-
-      console.log("this.hasfile", this.has_file);
-      if(this.has_file == true) this.switch_conyuge = true;
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
+    // console.log("this.files.file_doc", process.env.MIX_APP_URL + `api/pm/show/${this.persona_id}`);
+    // if(process.env.MIX_APP_URL + `api/pm_trabajador/show/${this.persona_id}` ||
+    //    process.env.MIX_APP_URL + `api/pm/show/${this.persona_id}` != '') 
+    //   this.switch_conyuge = true;
+    // else this.switch_conyuge = false;
     // this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
     this.tipo = this.tipo_familiar == 1 ? "Conviviente" : "Hijo/Hija";
     this.is_loading = true;
@@ -916,10 +918,10 @@ export default {
     },
     showDocument() {
       if(this.rol!=5){
-        window.open(process.env.MIX_APP_URL + `api/pm/show/${this.persona_id}`,
+        window.open(process.env.MIX_APP_URL + `api/pm/show/${this.info_familiar.id}`,
           "_blanck");
       }else{
-        window.open(process.env.MIX_APP_URL + `api/pm_trabajador/show/${this.persona_id}`,
+        window.open(process.env.MIX_APP_URL + `api/pm_trabajador/show/${this.info_familiar.id}`,
           "_blanck");
       }
     },

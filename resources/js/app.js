@@ -12,6 +12,12 @@ import es from 'vee-validate/dist/locale/es.json';
 import vSelect from 'vue-select'
 Vue.component('v-select', vSelect)
 import 'vue-select/dist/vue-select.css';
+import * as VueGoogleMaps from "vue2-google-maps";
+Vue.use(VueGoogleMaps, {
+    load: {
+      key: "AIzaSyDp3Ud3SixagW8bJOwtosy5bBMB5JRNS_k"
+    },
+  });
 
 const app = document.getElementById('app');
 Vue.mixin({ methods: { route } });

@@ -4,7 +4,7 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')"  v-if="$permissions.can([{ name: 'Listar Inicio' }])">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
             <inertia-link :href="route('control.papeletas.index')">Lista de papeletas</inertia-link>
@@ -13,6 +13,7 @@
       </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
+          v-if="$permissions.can([{ name: 'Crear Papeleta' }])"
           class="float-right btn btn-success"
           :href="route('control.papeletas.create')"
         >
@@ -94,14 +95,14 @@
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && $permissions.can([{ name: 'Mostrar Papeleta' }])"
               class="btn btn-primary btn-sm"
               :href="route('control.papeletas.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
             <b-button
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && $permissions.can([{ name: 'Eliminar Papeleta' }])"
               variant="danger"
               size="sm"
               title="Eliminar"
@@ -110,14 +111,19 @@
               <b-icon icon="trash"></b-icon>
             </b-button>
             <b-button
-              v-else
+              v-if="row.item.estado === 'Aceptado' && row.item.jefe_retorno_id === null"
               variant="success"
               size="sm"
-              title="Restaurar"
-              @click="restaurar(row.item)"
+              title="Guardar Ubicación"
+              @click="modal_guardar(row.item)"
             >
-              <b-icon icon="check"></b-icon>
+              <b-icon icon="vector-pen"></b-icon>
             </b-button>
+            <b-modal  size="lg" title="Guardar Ubicación" ref="guardar_ubicacion"  centered ok-title="Guardar" @ok="obtenerUbicacion()">
+              <div class="text-center">
+                <h5>Estas seguro de querer guardar tu ubicación?, esta acción no se podrá anular.</h5>
+              </div>
+            </b-modal>
           </template>
          </b-table>
         <b-row>
@@ -140,6 +146,8 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 import moment from 'moment';
+const axios = require("axios");
+
 export default {
   name: "control.papeletas.index",
   components: {
@@ -184,6 +192,9 @@ export default {
       sortDesc: false,
       sortDirection: "asc",
       filter: null,
+      latitud: null,
+      longitud: null,
+      papeleta_id: null,
     };
   },
   filters: {
@@ -231,25 +242,61 @@ export default {
           }
         });
     },
-    async restaurar(item) {
-      this.$bvModal
-        .msgBoxConfirm("¿Esta seguro de querer restaurar esta papeleta de salida?", {
-          title: "Restaurar papeleta de Salida",
-          okVariant: "primary",
-          okTitle: "SI",
-          cancelTitle: "NO",
-          centered: true,
-        })
-        .then((value) => {
-          if (value) {
-            this.$inertia.post(route("control.papeletas.restore", [item.id]));
-            this.refreshTable();
-          }
-        });
+    // async restaurar(item) {
+    //   this.$bvModal
+    //     .msgBoxConfirm("¿Esta seguro de querer restaurar esta papeleta de salida?", {
+    //       title: "Restaurar papeleta de Salida",
+    //       okVariant: "primary",
+    //       okTitle: "SI",
+    //       cancelTitle: "NO",
+    //       centered: true,
+    //     })
+    //     .then((value) => {
+    //       if (value) {
+    //         this.$inertia.post(route("control.papeletas.restore", [item.id]));
+    //         this.refreshTable();
+    //       }
+    //     });
+    // },
+    modal_guardar(item) {
+      this.papeleta_id = item.id;
+      this.$refs['guardar_ubicacion'].show()
     },
+    obtenerUbicacion(){
+      if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(this.guardarUbicacion);
+      }else{
+        console.log("Geolocation is not supported.");
+      }
+      
+    },
+    guardarUbicacion(position) {	
+      this.latitud = position.coords.latitude;
+      this.longitud = position.coords.longitude;
+      axios.post(route('control.papeletas.guardar_ubicacion', this.papeleta_id), {
+        'latitud':this.latitud,
+        'longitud':this.longitud
+      }).then((resp)=>{
+        if(!resp.data.error){
+            this.makeToast('success', true, resp.data.successMessage)
+            this.refreshTable();
+        }else{
+            this.makeToast('danger', true, resp.data.errorMessage)
+        }
+      });
+	  },
     onFiltered(filteredItems) {
       this.totalRows = filteredItems.length;
       this.currentPage = 1;
+    },
+    makeToast(variant = null, append = false, mensaje) {
+      this.$bvToast.toast(mensaje, {
+        title: `Guardar Ubicación`,
+        toaster: 'b-toaster-bottom-right',
+        solid: true,
+        variant: variant,
+        appendToast: append
+      })
     },
   },
 };

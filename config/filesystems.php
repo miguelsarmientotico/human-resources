@@ -64,48 +64,6 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
         ],
-        'sisadmision' => [
-            'driver' => 'local',
-            'root' => '/home/sisadmision/postulantes',
-            'permissions' => [              // Son necesarias para subir, encriptar y mostrar archivos. Usuarios: www-data, desarrollo, root | Grupo: www-data
-                'file' => [
-                    'public' => 0664,
-                    'private' => 0600,
-                ],
-                'dir' => [
-                    'public' => 0775,
-                    'private' => 0775,
-                ],
-            ],
-        ],
-        'sisadmision_test' => [
-            'driver' => 'local',
-            'root' => '/home/sisadmision_test/postulantes',
-            'permissions' => [              // Son necesarias para subir, encriptar y mostrar archivos. Usuarios: www-data, desarrollo, root | Grupo: www-data
-                'file' => [
-                    'public' => 0664,
-                    'private' => 0600,
-                ],
-                'dir' => [
-                    'public' => 0775,
-                    'private' => 0775,
-                ],
-            ],
-        ],
-        'sisadmision_traslados' => [
-            'driver' => 'local',
-            'root' => '/home/sisadmision_traslados/postulantes',
-            'permissions' => [              // Son necesarias para subir, encriptar y mostrar archivos. Usuarios: www-data, desarrollo, root | Grupo: www-data
-                'file' => [
-                    'public' => 0664,
-                    'private' => 0600,
-                ],
-                'dir' => [
-                    'public' => 0775,
-                    'private' => 0775,
-                ],
-            ],
-        ],
     ],
 
     /*

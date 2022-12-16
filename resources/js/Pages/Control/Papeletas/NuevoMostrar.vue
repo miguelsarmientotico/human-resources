@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.papeletas.index')">Lista de papeletas</inertia-link>
+            <inertia-link :href="route('control.papeletas.index')" v-if="$permissions.can([{ name: 'Listar Papeleta' }])">Lista de papeletas</inertia-link>
           </li>
           <li class="breadcrumb-item active">
             {{ accion }} papeleta
@@ -98,7 +98,8 @@
                     id="hora_salida-input"
                     v-model="form.hora_salida"
                     type="text"
-                    placeholder="HH:mm:ss"
+                    placeholder="HH:mm"
+                    :formatter="formatter"
                     :disabled="accion == 'Mostrar'"
                   ></b-form-input>
                   <b-input-group-append>
@@ -124,7 +125,8 @@
                     id="hora_retorno_propuesto-input"
                     v-model="form.hora_retorno_propuesto"
                     type="text"
-                    placeholder="HH:mm:ss"
+                    placeholder="HH:mm"
+                    :formatter="formatter"
                     :disabled="accion == 'Mostrar'"
                   ></b-form-input>
                   <b-input-group-append>
@@ -160,8 +162,8 @@
                 </div>
               </b-form-group>
             </b-col> -->
-            <b-col v-if="form.tipo_papeleta_id == 2 || form.tipo_papeleta_id == 3 ">
-              <b-form-group id="input-group-2" label="Dependencia de Destino:" label-for="input-2">
+            <b-col v-if="form.tipo_papeleta_id == 3 ">
+              <b-form-group id="input-group-2" label="Lugar de Destino:" label-for="input-2">
                 <b-form-input
                   id="input-2"
                   v-model="form.destino"
@@ -175,8 +177,8 @@
                 </div>                               
               </b-form-group>
             </b-col>
-            <b-col v-else>
-              <b-form-group id="input-group-2" label="Lugar Destino:" label-for="input-6">
+            <b-col v-else-if="form.tipo_papeleta_id != 2">
+              <b-form-group id="input-group-2" label="Dependencia de Destino:" label-for="input-6">
                 <v-select 
                   id="input-6"
                   v-model="form.dependencia_destino_id"
@@ -240,21 +242,21 @@
           </b-row>
           
           <b-button
-            v-if="accion == 'Crear'"
+            v-if="accion == 'Crear' && $permissions.can([{ name: 'Crear Papeleta' }])"
             @click="registrar"
             variant="success"
           >
             Registrar
           </b-button>
           <b-button
-            v-else-if="accion == 'Mostrar'"
+            v-else-if="accion == 'Mostrar' && $permissions.can([{ name: 'Editar Papeleta' }])"
             @click="accion = 'Editar'"
             variant="warning"
             :disabled="papeleta.estado == 'Aceptado'"
           >Editar</b-button
         >
           <b-button
-            v-else-if="accion == 'Editar'"
+            v-else-if="accion == 'Editar' && $permissions.can([{ name: 'Editar Papeleta' }])"
             @click="actualizar"
             variant="success"
           >
@@ -302,8 +304,8 @@ export default {
     if (!this.papeleta || !this.papeleta.id) {
       var date = new Date().toLocaleString("en-US", {timeZone: "America/Lima"});
       this.form.fecha = moment(date).format("YYYY-MM-DD");
-      //this.form.hora_salida = moment(date).format("HH:mm:ss");
-      //this.form.hora_retorno_propuesto = moment(date).format("HH:mm:ss");
+      //this.form.hora_salida = this.form.hora_salida.substring(1, 5);
+      //this.form.hora_retorno_propuesto = this.form.hora_retorno_propuesto.substring(1, 5);
       this.accion = "Crear";
     } else {
       this.dni = this.numero_documento;
@@ -381,6 +383,9 @@ export default {
             this.form.rol_informacion_documento_legajo_id = response.data[0].value;
           } */
         });
+    },
+    formatter(value) {
+      return value.substring(0, 5);
     }
   }
 };

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Persona;
+use App\Models\DocumentoIdentidad;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -240,4 +241,10 @@ class PersonaController extends Controller
     */
     return redirect()->back()->with($result);
   }
+  
+  public function get_persona($dni){
+    $doc = DocumentoIdentidad::where('numero_documento', $dni)->first();
+    return Persona::find($doc->persona_id);
+  }
+
 }

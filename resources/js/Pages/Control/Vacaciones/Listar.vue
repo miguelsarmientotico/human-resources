@@ -4,7 +4,7 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')" v-if="$permissions.can([{ name: 'Listar Inicio' }])">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item active">
             Programar Vacaciones
@@ -99,6 +99,7 @@
             <inertia-link
               class="btn btn-primary btn-sm"
               :href="route('control.vacaciones.show', row.item.id)"
+              v-if="$permissions.can([{ name: 'Solicitudes Vacaciones' }])"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
