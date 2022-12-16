@@ -12,7 +12,7 @@ class SetHoraInicioToAsistencias extends Migration
      * @return void
      */
     public function up()
-     {
+    {
         Schema::table('asistencias', function (Blueprint $table) {
             $table->dropColumn('hora_inicio');
         });

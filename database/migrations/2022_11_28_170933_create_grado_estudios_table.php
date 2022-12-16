@@ -28,7 +28,7 @@ class CreateGradoEstudiosTable extends Migration
             $table->softDeletes();
             
             $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
-            $table->foreign('grado_id')->references('id')->on('grados')->onUpdate('cascade');
+            $table->foreign('grado_id')->references('id')->on('grado_academicos')->onUpdate('cascade');
             $table->foreign('institucion_id')->references('id')->on('instituciones')->onUpdate('cascade');
             $table->foreign('documento_legajo_id')->references('id')->on('documento_legajos')->onUpdate('cascade');
         });
