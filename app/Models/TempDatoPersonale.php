@@ -13,7 +13,7 @@ class TempDatoPersonale extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'validacion_id',
+        'info_validacion_id',
         'observaciones',
         'estado',
         'tipo_validacion_id',

@@ -24,7 +24,6 @@ class Ubigeo extends Model
         'parent_id',
         'created_at',
         'updated_at',
-        'deleted_at',
     ];
 
     public function ubigeo_parent()

@@ -484,9 +484,6 @@
           <div class="card-header">
             <b-row class="text-center">
               <b-col>
-                <b-button variant="warning">Editar</b-button>
-              </b-col>
-              <b-col>
                 <b-button variant="success" @click="completo">Completo</b-button>
               </b-col>
               <b-col>
@@ -600,6 +597,7 @@ export default {
     };
   },
   created() {
+      this.tempObservacion.observacion = this.info_validacion.observacion;
     if (!this.temp_direccion_N || !this.temp_direccion_U || !this.temp_direccion_D) {
       this.accion = "Crear";
     } else {
@@ -1000,8 +998,11 @@ export default {
     },
     cambiar_observacion() {
       console.log("observacionessss");
-      this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+            this.tempObservacion.id=this.info_validacion.id;
+      axios.post(route("escalafon.cambiar_observacion"), this.tempObservacion);
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
+      //this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+      //this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);

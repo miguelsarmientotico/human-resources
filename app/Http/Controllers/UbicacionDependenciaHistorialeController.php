@@ -2,168 +2,161 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreUbicacionDependenciaHistorialeRequest;
-use App\Http\Requests\UpdateUbicacionDependenciaHistorialeRequest;
+use Illuminate\Http\Request;
 use App\Models\UbicacionDependenciaHistoriale;
+use App\Models\RolInformacionDocumentoLegajo;
+use App\Models\Dependencia;
+use App\Models\Ubicacion;
+use Inertia\Inertia;
+use Illuminate\Support\Facades\Hash;
 
 class UbicacionDependenciaHistorialeController extends Controller
 {
-	/**
-	 * Display a listing of the resource.
-	 *
-	 * @return \Illuminate\Http\Response
-	 */
-	public function index()
-	{
-		//
-	}
+  public function index(Request $request)
+  {
+    $query = UbicacionDependenciaHistoriale::where('rol_informacion_documento_legajo_id', $request->rol_informacion_documento_legajo_id) 
+      ->orderBy('id', 'ASC');
+    return $query->paginate($request->size);
+  }  
 
-	/**
-	 * Show the form for creating a new resource.
-	 *
-	 * @return \Illuminate\Http\Response
-	 */
-	public function create()
-	{
-		//
-	}
+  public function show(UbicacionDependenciaHistoriale $ubicacion_dependencia_historiale){
+    $ubicacion_dependencia_historiales = UbicacionDependenciaHistoriale::select('*')->get();
+    return Inertia::render('Escalafon/UbicacionDependenciaHistoriales/NuevoMostrar', compact('ubicacion_dependencia_historiale','ubicacion_dependencia_historiales'));
+  }
 
-	/**
-	 * Store a newly created resource in storage.
-	 *
-	 * @param  \App\Http\Requests\StoreUbicacionDependenciaHistorialeRequest  $request
-	 * @return \Illuminate\Http\Response
-	 */
+  public function create()
+  {
+    $ubicacion_dependencia_historiale = null;
+    $ubicacion_dependencia_historiales = UbicacionDependenciaHistoriale::select('*')->get();
+    return Inertia::render('Escalafon/UbicacionDependenciaHistoriales/NuevoMostrar', compact('ubicacion_dependencia_historiale', 'ubicacion_dependencia_historiales'));
+  }
+  public function createForRol(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
+  {
+    $dependencias = Dependencia::select('*')->get();
+    $ubicaciones = Ubicacion::select('*')->get();
+    return Inertia::render('Escalafon/UbicacionDependenciaHistoriales/NuevoMostrar', compact('rol_informacion_documento_legajo', 'dependencias', 'ubicaciones'));
+  }
 
-	public function store(Request $request)
-	{
-		$input = $request->validate([
-				'fecha_inicio' => 'required',
-				'fecha_fin' => 'required',
-				'ubicacion_id' => 'required',
-				'dependencia_id' => 'required',
-				'estado' => 'required',
-				'rol_informacion_documento_legajo_id' => 'required',
-		]);
-		$ubicacion_dependencia_historial = new UbicacionDependenciaHistoriale;
-		$ubicacion_dependencia_historial->fecha_inicio = $request->fecha_inicio;
-		$ubicacion_dependencia_historial->fecha_fin = $request->fecha_fin;
-		$ubicacion_dependencia_historial->ubicacion_id = $request->ubicacion_id;
-		$ubicacion_dependencia_historial->dependencia_id = $request->dependencia_id;
-		$ubicacion_dependencia_historial->estado = $request->estado;
-		$ubicacion_dependencia_historial->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
+  public function store(Request $request)
+  {
 
-		if ($ubicacion_dependencia_historial->save()) {
-			$result = ['successMessage' => 'Usuario creada con éxito'];
-		} else {
-			$result = ['errorMessage' => 'No se pudo crear el usuario'];
-		}
-		/*
-		   $historial_usuario = new HistorialUsuarioController;
-		   $historial = new Request;
-		   $historial_t = array(
-		   "nombre_tabla" => "rol_informacion_documento_legajos",
-		   "statement" => "insert",
-		   "element" => $rol_informacion_documento_legajo,
-		   );
-		   $historial_usuario->store(json_decode(json_encode($historial_t)));
-		 */
-		return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
-	}
+    $input = $request->validate([
+      'dependencia_id' => 'required',
+      'ubicacion_id' => 'required',
+      'fecha_inicio' => 'required',
+    ]);
 
-	/**
-	 * Display the specified resource.
-	 *
-	 * @param  \App\Models\UbicacionDependenciaHistoriale  $ubicacionDependenciaHistoriale
-	 * @return \Illuminate\Http\Response
-	 */
-	public function show(UbicacionDependenciaHistoriale $ubicacionDependenciaHistoriale)
-	{
-		//
-	}
+    $ubicacion_dependencia_historiale = new UbicacionDependenciaHistoriale;
+    $ubicacion_dependencia_historiale->dependencia_id = $request->dependencia_id;
+    $ubicacion_dependencia_historiale->ubicacion_id = $request->ubicacion_id;
+    $ubicacion_dependencia_historiale->fecha_inicio = $request->fecha_inicio;
+    $ubicacion_dependencia_historiale->fecha_fin = $request->fecha_fin;
+    $ubicacion_dependencia_historiale->estado = true;
+    $ubicacion_dependencia_historiale->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
-	/**
-	 * Show the form for editing the specified resource.
-	 *
-	 * @param  \App\Models\UbicacionDependenciaHistoriale  $ubicacionDependenciaHistoriale
-	 * @return \Illuminate\Http\Response
-	 */
-	public function edit(UbicacionDependenciaHistoriale $ubicacionDependenciaHistoriale)
-	{
-		//
-	}
+    if ($ubicacion_dependencia_historiale->save()) {
+      $result = ['successMessage' => 'ubicacion creada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear la  Ubicacion'];
+    }
 
-	/**
-	 * Update the specified resource in storage.
-	 *
-	 * @param  \App\Http\Requests\UpdateUbicacionDependenciaHistorialeRequest  $request
-	 * @param  \App\Models\UbicacionDependenciaHistoriale  $ubicacionDependenciaHistoriale
-	 * @return \Illuminate\Http\Response
-	 */
-	public function update(Request $request, RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
-	{
-		$input = $request->validate([
-				'persona_id' => 'required',
-				'codigo' => 'required',
-				'estado' => 'required',
-				'tipo_trabajador_id' => 'required',
-				'condicion_trabajador_id' => 'required',
-				'categoria_trabajador_id' => 'required',
-				'dependencia_id' => 'required',
-				'ubicacion_id' => 'required',
-				'es_jefe' => 'required',
-		]);
-		$rol_informacion_documento_legajo->codigo = $request->codigo;
-		$rol_informacion_documento_legajo->estado = $request->estado;
-		$rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
-		$rol_informacion_documento_legajo->tipo_puesto_laboral_id = $request->tipo_puesto_laboral_id;
-		$rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
-		$rol_informacion_documento_legajo->categoria_trabajador_id = $request->categoria_trabajador_id;
-		$rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
-		$rol_informacion_documento_legajo->ubicacion_id = $request->ubicacion_id;
-		$rol_informacion_documento_legajo->persona_id = $request->persona_id;
-		$rol_informacion_documento_legajo->es_jefe = $request->es_jefe;
-		if ($rol_informacion_documento_legajo->update()) {
-			$result = ['successMessage' => 'Actualizado con éxito'];
-		} else {
-			$result = ['errorMessage' => 'No se pudo actualizar'];
-		}
-		/*
-		   $historial_usuario = new HistorialUsuarioController;
-		   $historial = new Request;
-		   $historial_t = array(
-		   "nombre_tabla" => "rol_informacion_documento_legajos",
-		   "statement" => "insert",
-		   "element" => $rol_informacion_documento_legajo,
-		   );
-		   $historial_usuario->store(json_decode(json_encode($historial_t)));
-		 */
+    $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::where('id', $request->rol_informacion_documento_legajo_id)->first();
 
-		return redirect()->back()->with($result);
-		//return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
-	}
+    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', compact('rol_informacion_documento_legajo'))->with($result);
+  }
 
+  public function update(Request $request, UbicacionDependenciaHistoriale $ubicacion_dependencia_historiale)
+  {
+    $input = $request->validate([
+      'dependencia_id' => 'required',
+      'ubicacion_id' => 'required',
+      'fecha_inicio' => 'required',
+    ]);
 
-	/**
-	 * Remove the specified resource from storage.
-	 *
-	 * @param  \App\Models\UbicacionDependenciaHistoriale  $ubicacionDependenciaHistoriale
-	 * @return \Illuminate\Http\Response
-	 */
+    $ubicacion_dependencia_historiale = new UbicacionDependenciaHistoriale;
+    $ubicacion_dependencia_historiale->dependencia_id = $request->dependencia_id;
+    $ubicacion_dependencia_historiale->ubicacion_id = $request->ubicacion_id;
+    $ubicacion_dependencia_historiale->fecha_inicio = $request->fecha_inicio;
+    $ubicacion_dependencia_historiale->fecha_fin = $request->fecha_fin;
+    $ubicacion_dependencia_historiale->estado = true;
+    $ubicacion_dependencia_historiale->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
-	public function destroy(PatrimonioConceptoInformacionRol $concepto){
-		// \Log::info("Ley a eliminar".$concepto);
-		// dd($leye);
-		$id = $concepto->rol_informacion_documento_legajo_id;
-		if ($concepto->delete()) {
+    dd($ubicacion_dependencia_historiale);
+    if ($ubicacion_dependencia_historiale->update()) {
+      $result = ['successMessage' => 'Actualizado con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo actualizar'];
+    }
 
-			$result = ['successMessage' => 'eliminado con exito'];
-		} else {
-			$result = ['errorMessage' => 'No se pudo eliminar Patrimonio Concepto'];
-		}
+    return redirect()->route('escalafon.ubicacion_dependencia_historiales.index')->with($result);
+  }
 
-		return redirect()->back()->with($result);
-	}
+  public function destroy(Dependencia $dependencia){
+    if ($dependencia->delete()) {
+      $result = ['successMessage' => 'Dependencia eliminada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+    }
 
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "dependencias",
+      "statement" => "destroy",
+      "element" => $dependencia,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
+    return redirect()->back()->with($result);
+  }
 
+  public function restore($id) 
+  {                   
+    try {
+      $dependencia = Dependencia::withTrashed()->findOrFail($id);
+      $dependencia->restore();
+      $result = ['successMessage' => 'Dependencia restaurada con éxito'];
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "dependencias",
+        "statement" => "restore",
+        "element" => $dependencia,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
+    }
+    catch(\Exception $e) {
+      $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];           
+    }        
+
+    /*
+    $historial_usuario = new HistorialUsuarioController;
+    $historial = new Request;
+    $historial_t = array(
+      "nombre_tabla" => "rol_informacion_documento_legajos",
+      "statement" => "insert",
+      "element" => $rol_informacion_documento_legajo,
+    );
+    $historial_usuario->store(json_decode(json_encode($historial_t)));
+    */
+    return redirect()->back()->with($result);
+  }
+
+  public function get_dependencias() {
+    return Dependencia::select('id as value', 'nombre as text')->get();
+  }
+
+  /**Request id */
+  public function get_sub_dependencias(Request $request){
+    return Dependencia::select('id as value', 'nombre as text')->where('parent_id', $request->id)->get();
+  }
 }

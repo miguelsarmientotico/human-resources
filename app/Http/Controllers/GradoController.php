@@ -5,21 +5,110 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Grado;
 use App\Models\GradoAcademico;
+use App\Models\GradoEstudios;
+use App\Models\Estudio;
+use App\Models\TempEstudio;
+use App\Models\TempGradoEstudio;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
 class GradoController extends Controller
 {
-  public function buscarGradTipo()
+  public function buscarGrados(Request $request)
   {
-      $tipo_grad = Grado::select('id as value', 'descripcion as text')->get(); 
-      return $tipo_grad;
+   
+
+      $tipo_grado = Grado::select('descripcion as value', 'descripcion as text')
+      ->where("id","<",12) 
+      ->where("id","!=",11)
+      ->where("id","!=",10)
+      ->where("id","!=",7)->get();
+      \Log::info("El tipo de grado es ".$tipo_grado);
+      return $tipo_grado;
   }
-  public function buscarGradAcademicoTipo()
+  public function buscarGradTipo(Request $request)
   {
-      $tipo_grad = GradoAcademico::select('id as value', 'descripcion as text')->get(); 
-      \Log::info("grado  academico".$tipo_grad);
-      return $tipo_grad;
+      // $tipo_grad = Grado::select('id as value', 'descripcion as text')
+      // ->where("id","<=",6)
+      // ->get(); 
+      // return $tipo_grad;
+
+      $newData = $request->all();
+      
+      $form = json_decode($newData['estudioForm']);
+
+
+      $grado_seleccionado = Estudio::select('grados.id  as value')
+      ->join("grados","grados.id","estudios.grado_id")
+      ->where("estudios.persona_id","=",$form->persona_id)  
+      ->where("grados.id","!=",$form->grado_id)
+      ->get();
+
+      $tipo_grado = Grado::select('id as value', 'descripcion as text')
+      ->where("id","<",12) 
+      ->where("id","!=",11)
+      ->where("id","!=",10)
+      ->where("id","!=",7)->get();
+      //  ->whereNotIn('id',$grado_seleccionado)->get();
+      
+      return $tipo_grado;
+  }
+
+  public function buscarGradTipoTemp(Request $request)
+  {
+    $newData = $request->all();
+      
+    $form = json_decode($newData['estudioForm']);
+    $estudio_seleccionado_temp = TempEstudio::select('grado_id as value')
+    ->where('temp_info_estudios.temp_persona_id',"=",$form->persona_id)
+    ->where('grado_id',"!=",$form->grado_id)
+    ->get();
+    $tipo_disc = Grado::select('id as value', 'descripcion as text')
+    ->where("id","<",12) 
+    ->where("id","!=",11)
+    ->where("id","!=",10)
+    ->where("id","!=",7)->get();
+    // ->whereNotIn('id',$estudio_seleccionado_temp)->get();
+    return $tipo_disc;
+  }
+
+  public function buscarGradAcademicoTipo(Request $request)
+  {
+    // \Log::info("entreee");
+    $newData = $request->all();
+      
+    $form = json_decode($newData['estudioForm']);
+
+
+    $grado_seleccionado = GradoEstudios::select('grados.id  as value')
+    ->join("grados","grados.id","grado_estudios.grado_id")
+    ->where("grado_estudios.persona_id","=",$form->persona_id)  
+    ->where("grados.id","!=",$form->grado_id)
+    ->get();
+    \Log::info($grado_seleccionado);
+    $tipo_grado = Grado::select('id as value', 'descripcion as text')
+    ->where("id",">=",7)
+    ->where("id","!=",8)
+    ->where("id","!=",9)->get();
+    // ->whereNotIn('id',$grado_seleccionado)->get();
+    
+    return $tipo_grado;
+  }
+  public function buscarGradAcademicoTipoTemp(Request $request)
+  {
+    $newData = $request->all();
+      
+    $form = json_decode($newData['estudioForm']);
+    $estudio_seleccionado_temp = TempGradoEstudio::select('grado_id as value')
+    ->where('temp_info_grado_estudios.temp_persona_id',"=",$form->persona_id)
+    ->where('grado_id',"!=",$form->grado_id)
+    ->get();
+    $tipo_disc = GradoAcademico::select('id as value', 'descripcion as text')
+    ->where("id",">=",7)
+    ->where("id","!=",8)
+    ->where("id","!=",9)->get();
+    // ->whereNotIn('id',$estudio_seleccionado_temp)->get();
+    return $tipo_disc;
   }
     //
   public function index(Request $request)

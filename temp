@@ -93,10 +93,6 @@
 2022_05_19_110204_update_info_validacion_observacion_estado_to_temp_info_estudios_table.php
 2022_05_19_110207_update_info_validacion_observacion_estado_to_temp_info_numeros_table.php
 2022_05_27_193229_create_temp_direccion_familiares_table.php
-<<<<<<< HEAD
-2022_05_29_203640_add_temp_persona_familiares_softdelete.php
-=======
->>>>>>> 22df760c48a0ffcf9e56c9a904e16dfd4c29e231
 2022_05_29_215756_update_sexo_estado_civil_grupo_sanguineo_temp_personas_familiares_table.php
 2022_05_29_220437_add_sexo_estado_civil_grupo_sanguineo_temp_personas_familiares_table.php
 2022_05_30_092808_modify_familiar_persona_id_to_temp_info_familiares_table.php
@@ -123,10 +119,6 @@
 2022_07_11_083517_create_vacaciones_table.php
 2022_07_11_083735_add_ley_to_rol_informacion_documento_legajos_table.php
 2022_07_12_130211_update_hora_fin_nullable_to_asistencias_table.php
-<<<<<<< HEAD
-2022_07_12_130250_delete_dias_laborales_to_previa_vacaciones_table.php
-=======
->>>>>>> 22df760c48a0ffcf9e56c9a904e16dfd4c29e231
 2022_07_13_090520_update_text_to_historial_usuarios_table.php
 2022_07_13_114431_create_tipo_documento_patrimonio_conceptos_table.php
 2022_07_13_114714_add_nivel_to_documento_patrimonio_conceptos_table.php
@@ -158,10 +150,6 @@
 2022_08_22_092234_create_biometrico.php
 2022_08_22_092249_set_tipo_trabajador_to_biometrico_temp.php
 2022_08_23_230421_create_justificacion.php
-<<<<<<< HEAD
-2022_08_31_083756_rename_rol_to_documento_legajos_table.php
-=======
->>>>>>> 22df760c48a0ffcf9e56c9a904e16dfd4c29e231
 2022_09_20_075350_create_tipo_papeleta_table.php
 2022_09_20_081208_create_papeleta_table.php
 2022_09_26_105435_create_tipo_puesto_laborales_table.php
@@ -175,13 +163,8 @@
 2022_11_10_190734_create_emisor_users_table.php
 2022_11_14_204542_delete_user_id_to_emisor_tipos_table.php
 2022_11_17_072732_create_documento_demos_table.php
-<<<<<<< HEAD
-2022_11_28_170933_create_grado_estudios_table.php
-2022_11_28_175141_create_grado_academicos_table.php
-=======
 2022_11_28_170141_create_grado_academicos_table.php
 2022_11_28_170933_create_grado_estudios_table.php
->>>>>>> 22df760c48a0ffcf9e56c9a904e16dfd4c29e231
 2022_11_29_001434_create_temp_info_grado_estudios_table.php
 2022_12_01_083323_create_ubicacion_dependencia_historiales_table.php
 2022_12_05_213647_add_latitud_longitud_to_papeleta_table.php

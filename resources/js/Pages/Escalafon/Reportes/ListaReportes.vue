@@ -20,7 +20,7 @@
     <!-- User Interface controls -->
     <b-row>
      
-      <b-col lg="6" class="my-1" v-if="modalidad.categoria == 1">
+      <b-col lg="6" class="my-1" v-if="modalidad.categoria == 1 || modalidad.categoria == 9">
         <b-form-group
               label="Estado Civil"
               label-for="initial-sort-select"
@@ -55,7 +55,7 @@
             </b-form-group>
       </b-col>
   
-      <b-col sm="5" md="6" class="my-1" v-if="modalidad.categoria == 1">
+      <b-col sm="5" md="6" class="my-1" v-if="modalidad.categoria == 1 || modalidad.categoria == 9">
             <b-form-group   v-model="sortDirection"
               label-cols-sm="3"
               label-align-sm="right"
@@ -131,6 +131,30 @@
                 </b-form-group>
          
       </b-col>
+      <b-col lg="6" class="my-1" v-if="modalidad.categoria == 9">
+
+        <b-form-group  
+        label="Titular"
+        label-for="initial-sort-select"
+        label-cols-sm="3"
+        label-align-sm="right"
+        label-size="sm"
+        class="mb-0"     
+          >
+            <v-select
+              size="lg"
+              v-model="filterCargaFamiliar.persona"
+              :options="persona_titular"
+              class="input"
+              style="border-radius:8px;"
+              label="text"
+              value="value"
+              placeholder="Titular Persona"
+              trim
+              :clearable="false"
+            />
+          </b-form-group>
+    </b-col>
         <b-col lg="6" class="my-1" v-if="modalidad.categoria == 2">
 
             <b-form-group  
@@ -574,8 +598,6 @@
   
     </b-row>
   
-
-    <!-- Main table element -->
         <b-card-group deck>
     
 
@@ -628,11 +650,11 @@
     </b-card-group>
     <b-row>
       <b-col  lg="6" class="my-1">
-          <b-button class="btn-warning" v-if="modalidad.categoria == 1 || modalidad.categoria == 2|| modalidad.categoria == 6" @click="exportReporte">Descargar Excel</b-button>
+          <b-button class="btn-warning" v-if="modalidad.categoria == 1 || modalidad.categoria == 2|| modalidad.categoria == 6 || modalidad.categoria == 9" @click="exportReporte">Descargar Excel</b-button>
       </b-col>   
       <b-col  lg="6" class="my-1">
            <b-button  v-if="modalidad.categoria == 0|| modalidad.categoria == 1 || modalidad.categoria == 2 || 
-           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5 || modalidad.categoria == 6 || modalidad.categoria == 7 || modalidad.categoria == 8" class="btn-success" @click="filterTable()">Buscar</b-button>
+           modalidad.categoria == 3 || modalidad.categoria == 4 || modalidad.categoria == 5 || modalidad.categoria == 6 || modalidad.categoria == 7 || modalidad.categoria == 8 || modalidad.categoria == 9" class="btn-success" @click="filterTable()">Buscar</b-button>
       </b-col>
     </b-row>
     <b-container fluid>
@@ -658,44 +680,14 @@
         @filtered="onFiltered"
         
       >
-
-        <!-- <template #cell(name)="row">
-          {{ row.value.first }} {{ row.value.last}} {{ row.value.nombres}}
-        </template> -->
-
-        <!-- <template #cell(index)="data">
-          {{ data.index + 1 }}
-        </template> -->
-        <!-- <template #cell(actions2)="row">
-            <div class="text-center text-danger my-2">
-              {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
-            <b-spinner class="align-middle"></b-spinner>
-            <strong>Loading...</strong>
-          </div>
-        </template> -->
         <template #cell(actions)="row">
-          <!-- <b-button size="sm" v-if="modalidad.categoria != 7" @click="info(row.item, row.index, $event.target)" class="mr-1">
-            Info modal
-          </b-button> -->
           <b-button v-if="modalidad.categoria == 7" size="sm" @click="info2(row.item, row.index, $event.target)" class="mr-1">
             Info modal
           </b-button>
           <b-button size="sm" v-if="modalidad.categoria != 7" @click="row.toggleDetails">
             {{ row.detailsShowing ? 'Hide' : 'Show' }} Details
           </b-button>
-           <!-- <div class="text-center text-danger my-2">
-            <b-spinner class="align-middle"></b-spinner>
-            <strong>Loading...</strong>
-          </div> -->
         </template>
-
-        <!-- <template  #cell(actions)="row">
-          <div class="text-center text-danger my-2">
-            <b-spinner class="align-middle"></b-spinner>
-            <strong>Loading...</strong>
-          </div>
-          
-        </template> -->
 
         <template #row-details="row">
           <b-card>
@@ -733,18 +725,10 @@
               <td>{{value.edad}}</td>
             </tr>
           </table>
-          <!-- <li v-for="(value, key) in infoModal.content" :key="key">
-            
-            {{ key+1 }}: {{ value }}</li> -->
         </div>
          <li v-if="modalidad.categoria != 7">{{infoModal.content}}</li>
       </b-modal>
            </b-card>
-       <!-- <div v-if="modalidad.categoria == 7">
-    
-      </div> -->
-
-
       </b-col>
         <b-col  v-if="modalidad.categoria == 6" >
         
@@ -765,6 +749,25 @@
        
      
         </b-col>
+        <b-col cols="5" v-if="modalidad.categoria == 9" >
+          <div v-if="modalidad.categoria == 9">
+            <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                  Cantidad de Personas con campos pendientes
+                </h6>
+              </b-col>
+            </b-row>
+            <BarChart 
+              :height="350"
+              ref="barChart"
+              :chart-data="redBarChartfamiliar.chartData"
+            >
+            </BarChart >
+          </b-card>
+        </div>
+        </b-col>
         <b-col cols="7" v-if="modalidad.categoria == 7 || modalidad.categoria == 0" >
        <div v-if="modalidad.categoria == 7" >
           <b-card header-classes="bg-transparent">
@@ -783,7 +786,7 @@
             </HorizontalBar>
           </b-card>
        </div>
-        <div v-if="modalidad.categoria == 0">
+        <div v-if="modalidad.categoria == 0 ">
             <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
               <b-col>
@@ -800,148 +803,10 @@
             </BarChart >
           </b-card>
         </div>
-        
-       
-     
         </b-col>
         </b-row>
      </b-container>
   </b-container>
-
-    
-       
-  
-
-      <!-- <b-table-simple
-        hover
-        small
-        caption-top
-        responsive
-        bordered
-        class="p-4 w-50"
-      >
-        <caption>
-          Universidad Nacional de San Agustin
-        </caption>
-        <b-thead head-variant="dark">
-          <b-tr >
-            <b-th colspan="2" class="text-center"
-              >Reportes generales de Recursos Humanos</b-th
-            >
-          </b-tr>
-          <b-tr>
-            <b-th class="text-left">Reporte</b-th>
-            <b-th class="text-center">Descarga</b-th>
-          </b-tr>
-        </b-thead>
-        <b-tbody style="border: 2px solid #555555">
-
-          <b-tr v-if="modalidad.categoria == 1" >
-            <b-td class="text-left">Reportes Generales de Rrhh</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteCCRelacionados"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-
-           <b-tr v-if="modalidad.categoria == 1">
-            <b-td class="text-left">Reporte Rrhh y Coordinadores</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteCCoordinador"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-
-           <b-tr v-if="modalidad.categoria == 2">
-            <b-td class="text-left">Reporte Personas Varones</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteVarones"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-          <b-tr v-if="modalidad.categoria == 2">
-            <b-td class="text-left">Reporte Personas Mujeres</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteMujeres"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-          <b-tr v-if="modalidad.categoria == 2">
-            <b-td class="text-left">Reporte Personas Solteras</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteSolteros"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-           <b-tr v-if="modalidad.categoria == 2">
-            <b-td class="text-left">Reporte Personas Casadas</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteCasados"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-          <b-tr v-if="modalidad.categoria == 2">
-          <b-td class="text-left">Reporte Personas Grupo Sanguineo B</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteGrupoSanguineoB"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-
-          <b-tr v-if="modalidad.categoria == 1">
-            <b-td class="text-left">Reporte Rrhh Cargo Laboral</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteCargoLaboral"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-
-          <b-tr v-if="modalidad.categoria == 3">
-            <b-td class="text-left">Reporte Rrhh Grado Bachiller</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteGradoBachiller"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-
-             <b-tr v-if="modalidad.categoria == 4">
-            <b-td class="text-left">Reporte Rrhh Dependencia General</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteDependenciaGeneral"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-
-          <b-tr v-if="modalidad.categoria == 5">
-            <b-td class="text-left">reporte de cantidad personas grupos sanguineos</b-td>
-            <b-td class="text-center"
-              ><b-button variant="outline-success" @click="getReporteGerencialGrupoSanguineo"
-                ><i class="fas fa-file-excel fa-2x" variant="success"></i
-              ></b-button>
-            </b-td>
-          </b-tr>
-
-        </b-tbody>
-        <b-tfoot>
-          <download-excel
-            :data="reportData"
-            :fields="(fields = getFields())"
-            ref="generator"
-            :name="(name = getName())"
-            style="display: none"
-          ></download-excel>
-        </b-tfoot>
-      </b-table-simple> -->
     </div>
   </admin-layout>
 </template>
@@ -955,7 +820,7 @@ import HorizontalBar from "@/Components/Graficos/HorizontalBar.js";
 export default {
   name: "operador.reportes.generales",
   props: ["grados", "institucion","tipo_instituciones","idiomas","dependencias","ubicacion_dependencia","ubicacion_dependencia",
-  "tipo_trabajadores","condicion_trabajadores","categoria_trabajador"],
+  "tipo_trabajadores","condicion_trabajadores","categoria_trabajador","persona_titular"],
   components: {
     AdminLayout,
     downloadExcel: JsonExcel,
@@ -1008,6 +873,29 @@ export default {
         extraOptions: chartConfigs.lineChartOptionsBlue,
       },
       redBarChartIndef: {
+        chartData: {
+          labels: [],
+          datasets: [
+            {
+              label: "Cantidad",
+              data: [],
+            },
+            
+          ],
+        },
+        options:  {
+          plugins: {
+              legend: {
+                  display: true,
+                  labels: {
+                      color: 'rgb(255, 99, 132)'
+                  }
+              }
+          }
+        },
+        extraOptions: chartConfigs.lineChartOptionsBlue,
+      },
+      redBarChartfamiliar: {
         chartData: {
           labels: [],
           datasets: [
@@ -1101,6 +989,14 @@ export default {
           { key: 'correo', label: 'correo'},
           { key: 'dni', label: 'dni'},
         ],
+        fieldsCargaFamiliar: [
+          { key: 'familiar', label: 'Nombre'},
+          { key: 'apellido_paterno', label: 'Apellidos Paterno'},
+          { key: 'apellido_materno', label: 'Apellido Materno'},
+          { key: 'sexo', label: 'Sexo'},
+          { key: 'estado_civil', label: 'Estado Civil'},
+        ],
+
 
         fieldsTotal :[],
         totalRows: 1,
@@ -1176,7 +1072,7 @@ export default {
         { value: 6, text: "Reporte Contador Persona Edad" },
         { value: 7, text: "Reporte Contador Dependencia Edad" },
         { value: 8, text: "Reporte correos activos no asignados"},
-        // { value: 4, text: "Reporte Gerencial" }
+        { value: 9, text: "Reporte Carga Familiar"},
       ],
       escuelas:[
            { value: 'N.A', text: "N.A" },
@@ -1206,6 +1102,10 @@ export default {
         tipo_instituciones:{value:'NA',text:'ND'},
         fecha_obtencion:"ND"
       },
+      filterCargaFamiliar:{
+        persona:{value:'NA',text:'ND'},
+      },
+       selecFamiliar : null,
        filterIdioma: {
         idioma:{value:'NA',text:'ND'},
         nivel_escritura:'NA',
@@ -1280,7 +1180,6 @@ export default {
         : "";
     },
     sortOptions() {
-        // Create an options list from our fields
         return this.fieldsTotal[this.modalidad.categoria]
           .filter(f => f.sortable)
           .map(f => {
@@ -1289,13 +1188,12 @@ export default {
       }
   },
   mounted() {
-      // Set the initial number of items
-      //  this.initredBarChart();
+
       this.totalRows = this.items.length
        console.log("categoria :", this.modalidad.proceso_id);
   },
   created() {
-    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna,this.fieldsContadorPersona,this.fieldsContadorDependenciaPersona ,this.fieldsContadorNoResgitradosPersona],
+    this.fieldsTotal = [this.fields0,this.fields,this.fieldsGrados,this.fieldsIdiomas,this.fieldsVacunas,this.fieldsHistorialVacuna,this.fieldsContadorPersona,this.fieldsContadorDependenciaPersona ,this.fieldsContadorNoResgitradosPersona,this.fieldsCargaFamiliar],
     this.items = [];
     this.grados.unshift({value:'NA',text:'ND'});
     this.institucion.unshift({value:'NA',text:'ND'});
@@ -1306,28 +1204,9 @@ export default {
     this.tipo_trabajadores.unshift({value:'NA',text:'ND'});
     this.condicion_trabajadores.unshift({value:'NA',text:'ND'});
     this.categoria_trabajador.unshift({value:'NA',text:'ND'});
+    this.grados.unshift({value:'NA',text:'ND'});
+    this.persona_titular.unshift({value:'NA',text:'ND'});
     this.filterVacuna.fecha_vacuna = 'NA';
-  
-
-    // this.filterContadorPersonaDependencia.dependencia.value = 'NA';
-    // this.filterContadorPersonaDependencia.ubicacion.value='NA';
-    // this.tipo_instituciones.unshift({value:'NA',text:'NA'})
-    // if(this.filterGrados.institucion.value='undefined')this.filterGrados.institucion.value='NA'
-    // this.filterGrados.tipo_institucion.value ='NA'
-    //this.grados.reverse();
-
-
-
-   
-    // this.fieldsTotal.push(this.fields);
-    // this.fieldsTotal.push(this.fields2);
-    // console.log("aaaa ",this.fieldsTotal);
-    // var today = new Date();
-    // today.setHours(today.getHours() - 5);
-    // var dateString = today.toISOString().split("T")[0];
-    // this.filename = "Reporte_general_contabilidad" + dateString + ".xls";
-    // this.filter.fechaInicio = dateString;
-    // this.filter.sexo = dateString;
   },
 
   methods: {
@@ -1341,18 +1220,35 @@ export default {
             label: "Masculinos",
             data: personas_contador,
             backgroundColor: '#123bd1',
-            // labels: this.personas_contador_labels,
           },
           {
             label: "Femeninos",
             data: personas_contador2,
             backgroundColor: '#0ae338',
-            // labels: this.personas_contador_labels,
           },
         ],
         labels: this.personas_contador_labels,
       };
       this.redBarChart.chartData = chartData;
+    },
+    
+    initredBarChartFamiliar(data1,data2,label_data) {
+      let chartData = {
+        datasets: [
+          {
+            label: "Femeninos",
+            data: data1,
+            backgroundColor: '#0ae338',
+          },
+          {
+            label: "Masculinos",
+            data: data2,
+            backgroundColor: '#bb2ab2',
+           },
+        ],
+        labels: label_data,
+      };
+      this.redBarChartfamiliar.chartData = chartData;
     },
     initredBarChartIndef(data1,data2,data3,label_data) {
       let chartData = {
@@ -1361,19 +1257,16 @@ export default {
             label: "ND",
             data: data1,
             backgroundColor: '#123bd1',
-            // labels: this.personas_contador_labels,
           },
           {
             label: "Femeninos",
             data: data2,
             backgroundColor: '#0ae338',
-            // labels: this.personas_contador_labels,
           },
           {
             label: "Masculinos",
             data: data3,
             backgroundColor: '#bb2ab2',
-            // labels: this.personas_contador_labels,
            },
         ],
         labels: label_data,
@@ -1418,7 +1311,6 @@ export default {
             this.contador_no_definidos_data1=[]
             this.contador_no_definidos_data2=[]
             this.contador_no_definidos_data3=[]
-            // this.contador_no_definidos_data4=[]
             this.labels_no_definido_data=[]
             this.labels_no_definido_data.push('Dependencia');
             this.labels_no_definido_data.push('Ubicación'); 
@@ -1445,7 +1337,6 @@ export default {
           
             console.log(this.labels_no_definido_data);
              break;
-            //  this.items = response.data
            };
 
           case 1 :  {
@@ -1465,7 +1356,6 @@ export default {
              this.items = response.data;
              this.totalRows = this.items.length
              break;
-            //  this.items = response.data
            };
           case 2 : {
             console.log("entre 2");
@@ -1518,7 +1408,6 @@ export default {
               break;
           }
              case 5 : {
-              //  debugger;
               if(this.filterHistorialMedico.fecha_examen.length == 0) this.filterHistorialMedico.fecha_examen ='NA'
               if(this.filterHistorialMedico.fecha_inicio_descanso == 0) this.filterHistorialMedico.fecha_inicio_descanso= 'NA'
               if(this.filterHistorialMedico.fecha_fin_descanso == 0) this.filterHistorialMedico.fecha_fin_descanso= 'NA'
@@ -1553,7 +1442,6 @@ export default {
               this.personas_contador_labels=[];
               this.personas_contador_dataset=[];
               this.items.forEach(element => {
-                // console.log(element[0]);
                 this.personas_contador_labels.push(element[1]);
                 this.personas_contador_dataset.push(element[0]);
                 this.personas_contador_dataset2.push(element['Femenino']);
@@ -1566,7 +1454,6 @@ export default {
           }
 
             case 7 : {
-              //  debugger;
               let params =
               "?signo="+
               this.filter2.signo+
@@ -1604,14 +1491,10 @@ export default {
               });
              this.initredBarChart(this.personas_contador_dataset ,this.personas_contador_dataset2);
               console.log(this.items);
-              // console.log("Masculino" ,this.contador_dependencia_masculino_dataset);
-              // console.log("Femenino" ,this.contador_dependencia_femenino_dataset);
-              // console.log("Labels" ,this.contador_dependencia_labels);
               this.totalRows = this.items.length
               break;
           }
            case 8 : {
-              //  debugger;
               let params =
               "?signo="+
               this.filter2.signo+
@@ -1630,29 +1513,45 @@ export default {
               const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-noregistrados-personas${params}`
             )
             
-              this.items = response.data;
-            //   this.personas_contador_dataset=[];
-            //   this.personas_contador_dataset2=[];
-            //   this.personas_contador_labels=[];
-            //   this.items.forEach(element => {
-                   
-            //         if(element.sexo =='Masculino'){
-            //           this.$m=element.nombre;
-            //           this.personas_contador_dataset.push(element.numero);
-            //         }else if(element.sexo =='Femenino'){
-            //           this.$f1=element.nombre;
-            //           this.personas_contador_dataset2.push(element.numero);
-            //         } 
-            //         if(this.$m ==this.$f1){
-            //           this.personas_contador_labels.push(element.nombre);
-            //         }
-            //   });
-            //  this.initredBarChart(this.personas_contador_dataset ,this.personas_contador_dataset2);
-            //   console.log(this.items);
-              // console.log("Masculino" ,this.contador_dependencia_masculino_dataset);
-              // console.log("Femenino" ,this.contador_dependencia_femenino_dataset);
-              // console.log("Labels" ,this.contador_dependencia_labels);
+              this.items = response.data;  
               this.totalRows = this.items.length
+              break;
+          }
+          case 9 : {
+              console.log("Soy 9");
+              let params =
+              "?tipo_sexo=" +
+              this.filter2.sexo +
+              "&tipo_estado_civil="+
+              this.filter2.estado_civil+
+              "&persona_titular="+
+              this.filterCargaFamiliar.persona.value
+              const response = await axios.get(process.env.MIX_APP_URL+`escalafon/reportes-general/listar-carga-familiar${params}`)
+              this.items = response.data;  
+              this.totalRows = this.items.length;
+              var nro_varon = 0;
+              var nro_mujer = 0;
+              this.contador_no_definidos_data1=[]
+              this.contador_no_definidos_data2=[]
+              this.labels_no_definido_data=[]
+              this.labels_no_definido_data.push('Femenino');
+              this.labels_no_definido_data.push('Masculino'); 
+              this.items.forEach(element => {
+                if(element.sexo == "Femenino"){
+                  nro_mujer++;
+                }
+                if(element.sexo == "Masculino"){
+                   nro_varon++;
+                }
+              });
+                this.contador_no_definidos_data1.push(nro_mujer);
+                this.contador_no_definidos_data1.push(nro_varon);
+                //this.contador_no_definidos_data2.push(nro_varon);
+                console.log(this.contador_no_definidos_data1);
+                console.log(this.contador_no_definidos_data2);
+               
+             
+              this.initredBarChartFamiliar(this.contador_no_definidos_data1,this.contador_no_definidos_data2,this.labels_no_definido_data);
               break;
           }
            default:
@@ -1696,7 +1595,6 @@ export default {
              this.lista_personas.push(this.persona);
             })
 
-        // console.log(this.items);
         this.infoModal.title = `Row index: ${index}`
         this.infoModal.content = this.lista_personas
         this.$root.$emit('bv::show::modal', this.infoModal.id, button)
@@ -1706,7 +1604,6 @@ export default {
         this.infoModal.content = ''
       },
       onFiltered(filteredItems) {
-        // Trigger pagination to update the number of buttons/pages due to filtering
         this.totalRows = filteredItems.length
         this.currentPage = 1
       },
@@ -1801,6 +1698,17 @@ export default {
             window.open(process.env.MIX_APP_URL+`escalafon/reportes-general/general-contador-personas/export${params}`, "_blank");
             break;
         }
+        case 9 :{
+          let params =
+              "?tipo_sexo=" +
+              this.filter2.sexo +
+              "&tipo_estado_civil="+
+              this.filter2.estado_civil+
+              "&persona_titular="+
+              this.filterCargaFamiliar.persona.value
+            window.open(process.env.MIX_APP_URL+`escalafon/reportes-general/general-familiar-personas/export${params}`, "_blank");
+            break;
+        }
          default:
       
       }
@@ -1828,9 +1736,6 @@ export default {
         this.personas_contador_dataset.length=0;
         this.personas_contador_dataset2.length=0;
         this.personas_contador_labels.legend=0;
-        // console.log(this.redBarChart.chartData);
-        // console.log("ii",event);
-     
     },
   
     onChangeSigno:function(event){

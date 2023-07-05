@@ -185,8 +185,11 @@ export default {
     },
     cambiar_observacion() {
       console.log("observacionessss");
-      this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+      this.tempObservacion.id=this.info_validacion.id;
+      axios.post(route("escalafon.cambiar_observacion"), this.tempObservacion);
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
+      //this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+      //this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);

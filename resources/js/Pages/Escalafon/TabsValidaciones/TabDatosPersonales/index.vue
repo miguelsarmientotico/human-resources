@@ -16,7 +16,7 @@
             </b-button>
             <b-modal id="modal-observacion" size="xl" centered title="Observaciones" @ok="cambiar_observacion">
               <p class="my-4">
-                <b-form-textarea id="textarea" placeholder="Descripcion de la Obsernacion..." rows="3" max-rows="6">
+                <b-form-textarea id="textarea" v-model="tempObservacion.observacion" placeholder="Descripcion de la Obsernacion..." rows="3" max-rows="6">
                 </b-form-textarea>
               </p>
             </b-modal>
@@ -310,7 +310,8 @@ export default {
     return {
       accion: "",
       tempObservacion: {
-        observacion: ""
+        observacion: "",
+        id:"",
       },
       tempPersonaForm: {
       },
@@ -357,6 +358,7 @@ export default {
     console.log("persona", this.temp_persona);
     console.log("numeros", this.temp_info_numeros);
     console.log("temp numeros", this.accionTempNumeros);
+    this.tempObservacion.observacion = this.info_validacion.observacion;
     if (!this.temp_persona || !this.temp_persona.id) {
       this.accion = "Crear";
     } else {
@@ -445,7 +447,10 @@ export default {
     },
     cambiar_observacion() {
       console.log("observacionessss");
-      this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+      //this.$inertia.post(route("escalafon.cambiar_observacion", {info_validacion: this.info_validacion.id}), this.tempObservacion);
+      this.tempObservacion.id=this.info_validacion.id;
+
+      axios.post(route("escalafon.cambiar_observacion"), this.tempObservacion);
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     completo() {

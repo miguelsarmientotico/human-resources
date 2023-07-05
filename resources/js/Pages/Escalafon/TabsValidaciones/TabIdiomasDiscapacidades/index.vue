@@ -10,14 +10,25 @@
           </b-col>
         </b-row>
         <b-row>
-          <b-col cols="auto" class="p-3 mr-auto">
+         <b-col cols="auto" class="p-3 mr-auto">
             <b-button variant="warning" v-b-modal.modal-observacion>
               Observacion <b-icon icon="plus-circle"></b-icon>
             </b-button>
-            <b-modal id="modal-observacion" size="xl" centered title="Observaciones" @ok="cambiar_observacion">
+            <b-modal
+              id="modal-observacion"
+              size="xl"
+              centered
+              title="Observaciones"
+              @ok="cambiar_observacion"
+            >
               <p class="my-4">
-                <b-form-textarea id="textarea" placeholder="Descripcion de la Obsernacion..." rows="3" max-rows="6">
-                </b-form-textarea>
+                <b-form-textarea
+                  id="textarea"
+                  v-model="tempObservacion.observacion"
+                  placeholder="Descripcion de la Obsernacion..."
+                  rows="3"
+                  max-rows="6"
+                ></b-form-textarea>
               </p>
             </b-modal>
           </b-col>
@@ -26,6 +37,7 @@
               <b-button variant="success">Salir</b-button>
             </inertia-link>
           </b-col>
+
         </b-row>
       </div>
     </div>
@@ -307,8 +319,11 @@ export default {
 
     cambiar_observacion() {
       console.log("observacionessss");
-      this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+            this.tempObservacion.id=this.info_validacion.id;
+      axios.post(route("escalafon.cambiar_observacion"), this.tempObservacion);
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
+      //this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);
+      //this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);

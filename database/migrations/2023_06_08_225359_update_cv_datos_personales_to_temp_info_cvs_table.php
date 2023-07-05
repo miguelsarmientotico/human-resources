@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class 20220101165038CreatePersonasTable extends Migration
+class UpdateCvDatosPersonalesToTempInfoCvsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,9 @@ class 20220101165038CreatePersonasTable extends Migration
      */
     public function up()
     {
-        //
+        Schema::table('temp_info_cvs', function (Blueprint $table) {
+            //
+        });
     }
 
     /**
@@ -23,6 +25,8 @@ class 20220101165038CreatePersonasTable extends Migration
      */
     public function down()
     {
-        //
+        Schema::table('temp_info_cvs', function (Blueprint $table) {
+            //
+        });
     }
 }

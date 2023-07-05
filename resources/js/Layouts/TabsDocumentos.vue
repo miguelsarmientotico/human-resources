@@ -60,18 +60,18 @@
             class="label"
             invalid-feedback="Indique la fecha de vencimiento"
             >
-              <b-form-input
-                type="date"
+              <b-form-datepicker
                 v-model="documentoForm.fecha_vencimiento"
                 :disabled="accion == 'Mostrar'"
-                placeholder="Ingrese ó seleccione fecha de vencimiento"
+                placeholder="Fijar fecha"
+                :min="min_final"
                 :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                 class="input"
                 id="datepicker-dateformat2"
                 locale="es-ES"
                 trim
                 >
-                </b-form-input>
+                </b-form-datepicker>
             </b-form-group>
           </b-col>
         </b-row>
@@ -253,6 +253,9 @@
               <div v-if="this.tamaño_maximo_archivo == false">
                 <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
               </div>
+              <div v-if="this.has_file == false">
+                <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
+              </div>
               <div v-if="accion != 'Mostrar'">
               <b-form-group
                   :state="validar_declaracion_jurada"
@@ -336,6 +339,7 @@ export default {
       state_registro: false,
       is_loading: false,
       flag_is_escalafon: false,
+      min_final: new Date(),
     };
   },
 
@@ -358,7 +362,7 @@ export default {
         tipo_documento_legajo_id: 1,
         
       };
-      console.log("soy",this.documentoForm.tipo_documento_id);
+      // console.log("soy",this.documentoForm.tipo_documento_id);
       this.has_file = this.info_documento.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
     }
@@ -406,6 +410,14 @@ export default {
       return (this.state_registro && this.documentoForm.desclaracion_jurada == null) ?  false : true;
     },
   },
+  watch: {
+    "documentoForm.fecha_vencimiento" (val){
+        if(val != null){
+          // this.min_final = new Date(`${this.documentoForm.fecha_vencimiento}`);
+          this.min_final.setDate(this.min_final.getDate() + 2);
+        }        
+    }
+  },
   methods: {
     validar(){
       this.state_registro = true;
@@ -426,10 +438,14 @@ export default {
         }
       }
       
-      if(this.accion == "Crear")
+      if(this.accion == "Crear" && this.has_file == true){
         this.registrar();
-      else if(this.accion == "Editar")
+      }
+      else console.log("Debe subir archivo");      
+      if(this.accion == "Editar" && this.has_file == true){
         this.actualizar();
+      }
+      else console.log("Debe subir archivo");
     },
     formatter (value) {
       return String(value).substring(0,15).toUpperCase();
@@ -439,11 +455,12 @@ export default {
     },
     verNombreArchivo(event) {
       this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
-      this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
+      this.tamaño_maximo_archivo = (event.target.files[0].size < 10000000) ? true : false; 
       if(this.es_pdf && this.tamaño_maximo_archivo){
         this.$forceUpdate();
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
+        this.has_file = true;
       }
     },
     registrar(){

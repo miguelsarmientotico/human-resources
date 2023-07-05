@@ -1,6 +1,7 @@
 <template>
   <div>
     <b-card no-body>
+      <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
         <b-tab :title="info_idiomas_principal_temp ? info_idiomas_principal_temp.descripcion : 'Idioma Principal'">
           <tabs-idiomas 
@@ -62,6 +63,7 @@ export default {
      info_idioma_principal: Object,
      info_idioma_secundarios: Array,
      rol: Number,
+     info_idiomas_obs: Object,
   },
   data() {
     return {
@@ -72,9 +74,11 @@ export default {
       tabCounter: 1,
       info_idiomas_principal_temp:null,
       info_idiomas_secundarios_temp:[],
+      observaciones: "S/O",
     };
   },
   created() {
+    if(this.info_idiomas_obs != null) this.observaciones = this.info_idiomas_obs.observacion;
     this.info_idiomas_principal_temp = this.info_idioma_principal;
     this.info_idiomas_secundarios_temp = this.info_idioma_secundarios;
     for (let i = 1; i < this.info_idiomas_secundarios_temp.length; i++){

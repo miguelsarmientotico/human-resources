@@ -102,19 +102,17 @@
                 class="label"
                 invalid-feedback="Fije la fecha de obtencion"  
                 >
-                  <b-form-input
-                    size="sm"
-                    type="date"
+                  <b-form-datepicker
                     v-model="estudioForm.fecha_obtencion"
                     class="mb-2 input"
                     :disabled="accion == 'Mostrar'"
-                    placeholder="Ingrese ó seleccione fecha de obtención del Grado y/o Titulo"
+                    placeholder="Fijar fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     trim
                     id="datepicker-dateformat2"
                     locale="es-ES"
                     >
-                    </b-form-input>
+                    </b-form-datepicker>
                 </b-form-group>
               </b-col>
               <b-col>
@@ -237,7 +235,10 @@
                   <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
                 </div>              
                 <div v-if="this.tamaño_maximo_archivo == false">
-                  <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
+                  <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
+                </div>
+                <div v-if="this.has_file == false">
+                  <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
                 </div>
                 <div v-if="accion != 'Mostrar'">
                 <b-form-group
@@ -344,11 +345,19 @@ export default {
       form_nacimiento: {
         ubigeo_id: null,
       },
+      state_check: null,
     };
+  },
+  beforeUpdate(){    
+    if(this.estudioForm.desclaracion_jurada == undefined || this.estudioForm.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.estudioForm.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created() {    
     this.loadDepartamentos();
-    this.buscarTipoGrados();
+    // this.buscarTipoGrados();
     // this.buscarInstTipoId(this.estudioForm.grado_id)
     console.log("institucion_ubigeos", this.institucion_ubigeos);
 
@@ -371,12 +380,13 @@ export default {
       this.form_nacimiento = {
         ubigeo_id: this.institucion_ubigeos.distrito,
       }
-
+      
       console.log("institicion", this.info_estudio);
       this.has_file = this.info_estudio.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
       // this.buscarInstTipoId(this.info_estudio.grado_id);
     }
+    this.buscarTipoGrados();
     this.is_loading = true;
   },
   // watch: {
@@ -446,8 +456,8 @@ export default {
     validar_fechaO() {
       return (this.state_registro && this.estudioForm.fecha_obtencion == null) ?  false : true;
     },
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.estudioForm.desclaracion_jurada == null) ?  false : true;
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
     },
   },
   methods: {
@@ -456,13 +466,21 @@ export default {
 
       if(this.validar_grado == false || this.validar_descripcionG == false || 
         //  this.validar_sunedu == false ||
-         this.validar_institucion == false || this.validar_fechaO == false || this.validar_declaracion_jurada == false)
+         this.validar_institucion == false || this.validar_fechaO == false)
         return;
+
+      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+        return;
+      this.estudioForm.desclaracion_jurada == null;
       
-      if(this.accion == "Crear")
+      if(this.accion == "Crear" && this.has_file == true){
         this.registrar();
-      else if(this.accion == "Editar")
+      }
+      else console.log("Debe subir archivo");      
+      if(this.accion == "Editar" && this.has_file == true){
         this.actualizar();
+      }
+      else console.log("Debe subir archivo");        
     },
     formatter (value, event) {
       // return String(value).substring(0,50).toUpperCase();
@@ -490,6 +508,7 @@ export default {
         this.$forceUpdate();
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
+        this.has_file = true;
       }
     },
     registrar(){
@@ -515,6 +534,7 @@ export default {
             this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";  
             this.show_mensaje(response.data.mensaje, response.data.status);
+            setTimeout(location.reload(), 500);
           }
         })
         .catch((error) => {
@@ -532,6 +552,7 @@ export default {
             this.$emit('flag_update_label_estudio', this.flag_update_label_estudio)
             this.accion = "Mostrar";  
             this.show_mensaje(response.data.mensaje, response.data.status);
+            setTimeout(location.reload(), 500);
           }
         })
         .catch((error) => {
@@ -563,6 +584,7 @@ export default {
           this.flag_is_escalafon = true;
           this.$emit('flag_is_escalafon', this.flag_is_escalafon)
           this.show_mensaje(response.data.mensaje, response.data.status);
+          setTimeout(location.reload(), 500);
         })
         .catch((error) => {
           this.$forceUpdate();
@@ -577,6 +599,7 @@ export default {
           this.flag_update_label_estudio = true;
           this.$emit('flag_update_label_estudio', this.flag_update_label_estudio)
           this.show_mensaje(response.data.mensaje, response.data.status);
+          setTimeout(location.reload(), 500);
         })
         .catch((error) => {
           this.$forceUpdate();
@@ -610,15 +633,35 @@ export default {
     },
     async buscarTipoGrados() {
       let me = this;
-      this.optionsInstitucion = [];
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      me.optionsInstitucion = [];
+      let formData = new FormData();
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
+      if(this.rol != 5){
       await axios
-        .get(`api/grad_tipos_academicos/tipo-grados-academicos`)
+        .post(`api/grad_tipos_academicos/tipo-grados-academicos`,formData,config)
         .then(function (response) {
           me.grados = response.data;
+          me.is_loading = true;
         })
         .catch(function (error) {
           console.log(error);
         });
+      }else{
+         await axios
+          .post(`api/grad_tipos_academicos/temp_tipo-grados-academicos`,formData,config)
+          .then(function (response) {
+            me.grados = response.data;
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+      }
     },
     async buscarInstTipo() {
       let me = this;
@@ -689,16 +732,19 @@ export default {
     async showDocument() {
       let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
       if(this.rol!=5){
-        await axios
-        .get(`api/estudios/show/${id_estudio}`)
-          .then(response => {
-            console.log(response.data);
-            window.open(process.env.MIX_APP_URL_SHOW + response.data,
-        "_blanck");
-          })
-        .catch(error => {
-          console.log(error);
-        });
+        // await axios
+        // .get(`api/estudios/show/${id_estudio}`)
+        //   .then(response => {
+        //     console.log(response.data);
+        //     window.open(process.env.MIX_APP_URL_SHOW + response.data,
+        // "_blanck");
+        //   })
+        // .catch(error => {
+        //   console.log(error);
+        // });
+        window.open(process.env.MIX_APP_URL + `api/grados/show/${id_estudio}`,
+          "_blanck"
+      );
         // window.open(process.env.MIX_APP_URL+ `api/estudios/show/${id_estudio}`,
         // "_blanck");
           // console.log("show",process.env.MIX_APP_URL_SHOW);
@@ -720,7 +766,7 @@ export default {
         //   console.log(error);
         // });
 
-         window.open(process.env.MIX_APP_URL + `api/estudios_trabajador/show/${id_estudio}`,
+         window.open(process.env.MIX_APP_URL + `api/grados_trabajador/show/${id_estudio}`,
           "_blanck"
       );
       }

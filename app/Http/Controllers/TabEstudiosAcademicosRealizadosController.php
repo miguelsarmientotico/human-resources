@@ -23,6 +23,13 @@ class TabEstudiosAcademicosRealizadosController extends Controller
 
   public function showTab(InfoValidacion $info_validacion){
 
+    //$info_validacion = InfoValidacion::select('*')
+      //->where('validacion_id', $info_validacion->validacion_id)
+      //->where('tipo_validacion_id', 8)
+      //->with('tipo_validacion')
+      //->orderBy('id', 'ASC')
+      //->first();
+
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')

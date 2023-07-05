@@ -207,4 +207,9 @@ class DependenciaController extends Controller
   public function get_dependencias() {
     return Dependencia::select('id as value', 'nombre as text')->get();
   }
+
+  /**Request id */
+  public function get_sub_dependencias(Request $request){
+    return Dependencia::select('id as value', 'nombre as text')->where('parent_id', $request->id)->get();
+  }
 }

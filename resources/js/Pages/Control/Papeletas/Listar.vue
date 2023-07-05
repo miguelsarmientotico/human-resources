@@ -275,7 +275,8 @@ export default {
       this.longitud = position.coords.longitude;
       axios.post(route('control.papeletas.guardar_ubicacion', this.papeleta_id), {
         'latitud':this.latitud,
-        'longitud':this.longitud
+        'longitud':this.longitud,
+        'hora_destino': moment().format('HH:mm'),
       }).then((resp)=>{
         if(!resp.data.error){
             this.makeToast('success', true, resp.data.successMessage)

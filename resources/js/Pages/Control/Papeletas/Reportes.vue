@@ -160,7 +160,7 @@
          </b-table>
         <b-row>
           <b-col>
-            <b-td class="text-left">Descargar Reporte</b-td>
+            <b-td class="text-left">Descargar Reporte &nbsp; &nbsp;</b-td>
             <b-td class="text-center"
               ><b-button variant="outline-success" @click="getReporte"
                 ><i class="fas fa-file-excel fa-2x" variant="success"></i

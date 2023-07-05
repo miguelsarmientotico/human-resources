@@ -271,8 +271,31 @@ class PersonalController extends Controller
         $institucion_ubigeos = ($institucion_ubigeos->count()!=0) ? $institucion_ubigeos : [];
         $info_numeros = ($info_numeros->count()!=0) ? $info_numeros : [];
 
+        $personal_obs = null;
+        $info_documentos_obs = null;
+        $ubicaciones_obs = null;
+        $info_idiomas_obs = null;
+        $info_discapacidades_obs = null;       
+        $info_estudios_obs = null;
+        $info_grado_estudios_obs = null;
+        $info_familiares_obs = null;
+        $info_contacto_obs = null;
+        $info_vacunas_obs = null;
+
+
         return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 
-        'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos', 'institucion_ubigeos','info_estudios_academicos','institucion_academicos_ubigeos'));
+        'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos', 'institucion_ubigeos','info_estudios_academicos','institucion_academicos_ubigeos',
+        'personal_obs',
+        'info_documentos_obs',
+        'ubicaciones_obs',
+        'info_idiomas_obs',
+        'info_discapacidades_obs',            
+        'info_estudios_obs',
+        'info_grado_estudios_obs',
+        'info_familiares_obs',
+        'info_contacto_obs',
+        'info_vacunas_obs'
+    ));
     }
 
     public function create()
@@ -1803,6 +1826,12 @@ class PersonalController extends Controller
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->update();
 
+            $info_numero_dni = DocumentoIdentidad::where('persona_id', $familiar->id)->first();
+            $info_numero_dni->tipo_documento_id = 1;
+            $info_numero_dni->numero_documento = $familiarForm->number_dni;
+            $info_numero_dni->persona_id = $familiar->id;
+            $info_numero_dni->update();
+
             $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
             $tipo_familiar->trabajador_unsa = $familiarForm->es_unsa;
             $tipo_familiar->update();
@@ -2145,14 +2174,35 @@ class PersonalController extends Controller
             $estudio = Estudio::find($id);
             $archivo =  $estudio->documento_legajo->archivo;
             // \Log::info("path0 :".$archivo->path);
-            // $path = \Storage::path($archivo->path);
+            $path = \Storage::path($archivo->path);
             // \Log::info("path :".$path);
-            // $content = file_get_contents($path, true);
+            $content = file_get_contents($path, true);
             // \Log::info("archivo :".$content);
             //     return response($content)->withHeaders([
             //         'Content-Type' => mime_content_type($path)
             //     ]);
-            return $archivo->path;
+            //return $archivo->path;
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type("/var/www/html/rrhh_test/storage/app/2022/1/estudios_primaria completa_87_2022-nov-wed_08:11:45.pdf")
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+    
+    public function verInfo_Grado($id)
+    {
+        \Log::info("id :".$id);
+        try {
+            $estudio = GradoEstudios::find($id);
+            $archivo =  $estudio->documento_legajo->archivo;
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type("/var/www/html/rrhh_test/storage/app/2022/1/estudios_primaria completa_87_2022-nov-wed_08:11:45.pdf")
+            ]);
         } catch (\Exception $e) {
             \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "Ocurrió un error al descargar el documento";
@@ -2228,7 +2278,7 @@ class PersonalController extends Controller
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
         $info_estudios = GradoEstudios::join('grado_academicos as g', 'g.id', 'grado_estudios.grado_id')
         ->join('instituciones as i', 'i.id', 'grado_estudios.institucion_id')
-        ->select('grado_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+        ->select('grado_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion', 'i.ubigeo_id')
         ->where('grado_estudios.persona_id', $finduser->id)
         ->orderBy('grado_estudios.id', 'ASC')
         ->get();

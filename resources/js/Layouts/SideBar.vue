@@ -39,6 +39,7 @@
               >
                 <i :class="tab.icon" style="color:white;"></i>
                 <span style="color:white;">{{ tab.name | capitalize }}</span>
+     
               </a>
               <ul
                 class="sub-menu"
@@ -56,7 +57,13 @@
                     :class="{ active: path == subtab.name }"
                     v-if="subtab.show === undefined || subtab.show"
                   >
+                  <div style="display: inline-flex;margin-right: 3px;">
                     {{ subtab.name | capitalize }}
+                    <span>&nbsp;</span>
+                    <div v-if="subtab.name === 'Portafolio' ">
+                      <b-badge pill variant="info"> Nuevo</b-badge>
+                    </div>
+                  </div>
                   </inertia-link>
                 </li>
               </ul>
@@ -179,7 +186,7 @@ export default {
         },
         {
           name: "validaciones",
-          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+          show: this.$permissions.can([{ name: 'Listar Escalafon' }]),
           children: [
             {
               name: "Por Atender",
@@ -195,6 +202,11 @@ export default {
               name: "Atendidos",
               show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
               path: route("escalafon.validaciones.specific", 2),
+            },
+            {
+              name: "Automatizaciones",
+              show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
+              path: route("escalafon.automatizacion_validaciones"),
             },
           ],
           icon: "uil-user-square",
@@ -386,6 +398,11 @@ export default {
               show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
               path: route("trabajador.datos-personales.index"),
             },
+            {
+              name: 'Portafolio',
+              show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
+              path: route("trabajador.datos-personales-otros.index"),
+            },
           ],
           icon: "uil-user",
         },
@@ -405,6 +422,8 @@ export default {
                   {name: 'Autorizar Papeleta'},
                   {name: 'Registro Papeleta'},
                   {name: 'Retorno Papeleta'},
+                  {name: 'Reporte  Papeleta'},
+                  {name: 'Reporte_Directivos Papeleta'},
                 ]),
                   
           children: [
@@ -479,54 +498,59 @@ export default {
             },
             {
               name: "Reportes de Papeletas",
-              show: this.$permissions.can([{ name: 'Listar Papeleta' }]),
+              show: this.$permissions.can([{ name: 'Reporte Papeleta' }]),
               path: route("control.reportes_papeletas.iniciar"),
+            },
+            {
+              name: "Reportes Directivos",
+              show: this.$permissions.can([{ name: 'Reporte_Directivos Papeleta' }]),
+              path: route("control.reporte_directivo.iniciar"),
             }
           ],
           icon: "uil-user",
         },
-        {
-          name: "Emision Documentos",
-          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
-          children: [
-            {
-              name: "Emision Documentos ",
-              path: route("emision_documentos.configuracion.emisor_tipos.index"), 
-            },
-          ],
-          icon: "uil-user-square",
-        }, 
-        {
-          name: "Solicitud Documentos",
-          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
-          children: [
-            {
-              name: "Por Atender",
-              path: route("emision_documentos.configuracion.emisor_tipos.index"), 
-            },
-            {
-              name: "Observados",
-              show: this.$permissions.can([{ name: 'Listar Administracion' }]),
-              path: route("emision_documentos.configuracion.emisor_tipos.index"), 
-            },
-            {
-              name: "Atendidos",
-              path: route("emision_documentos.configuracion.emisor_tipos.index"), 
-            },
-          ],
-          icon: "uil-user-square",
-        },
-        {
-          name: "Mis Solicitudes",
-          show: this.$permissions.can([{ name: 'Listar Administracion' }]),
-          children: [
-            {
-              name: "Mis Solicitudes",
-              path: route("emision_documentos.configuracion.emisor_tipos.index"), 
-            },
-          ],
-          icon: "uil-user-square",
-        }, 
+        // {
+        //   name: "Emision Documentos",
+        //   show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+        //   children: [
+        //     {
+        //       name: "Emision Documentos ",
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //     },
+        //   ],
+        //   icon: "uil-user-square",
+        // }, 
+        // {
+        //   name: "Solicitud Documentos",
+        //   show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+        //   children: [
+        //     {
+        //       name: "Por Atender",
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //     },
+        //     {
+        //       name: "Observados",
+        //       show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //     },
+        //     {
+        //       name: "Atendidos",
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //     },
+        //   ],
+        //   icon: "uil-user-square",
+        // },
+        // {
+        //   name: "Mis Solicitudes",
+        //   show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+        //   children: [
+        //     {
+        //       name: "Mis Solicitudes",
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //     },
+        //   ],
+        //   icon: "uil-user-square",
+        // }, 
         // {
         //   name: "Pensiones",
         //   icon: "uil-home-alt",
@@ -610,6 +634,11 @@ export default {
              });
              //this.sh
              },*/
+    getRenderedName(item) {
+      const div = document.createElement("div");
+      div.innerHTML = item.name;
+      return div.firstChild.outerHTML;
+    },
     mostrarMenu(orden) {
       this.$set(this.show_menus, orden, !this.show_menus[orden]);
       this.variablestatica = orden;

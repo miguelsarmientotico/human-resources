@@ -175,7 +175,9 @@ export default {
       this.currentPage = 1;
     },
     retorno_papeleta(){
-      axios.post(route('control.papeleta.retorno', this.papeleta.id))
+      axios.post(route('control.papeleta.retorno', this.papeleta.id), {
+        hora_destino: moment().format('HH:mm'),
+      })
       .then((resp)=>{
         if(!resp.data.error){
           this.makeToast('success', true, resp.data.successMessage)

@@ -23,7 +23,7 @@ class CreateTempInfoEstudiosTable extends Migration
       $table->string('escuela_grado', 100)->comment("Descripcion de la escuela del grado obtenido");
       $table->unsignedTinyInteger('institucion_id')->comment('Identificador de id de institución');
       $table->date('fecha_obtencion')->comment("Fecha de la Obtención del Grado de Estudios");
-      $table->boolean('validado_sunedu')->comment("Grado de Estudios validado por SUNEDU");
+      $table->boolean('validado_sunedu')->nullable()->comment("Grado de Estudios validado por SUNEDU");
       $table->unsignedTinyInteger('documento_legajo_id')->nullable()->comment('Identificador de estudios');
       $table->bigInteger('temp_persona_id')->comment('Identificador del temporal persona');
       $table->timestamps();

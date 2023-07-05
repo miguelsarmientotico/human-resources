@@ -94,6 +94,9 @@
           <template v-slot:cell(estado_validacion)="data">
               {{data.item.estado_validacion.nombre}} 
           </template>
+          <template v-slot:cell(updated_at)="data">
+              {{data.item.updated_at.substring(0,10)}} / {{data.item.updated_at.substring(11,19)}}
+          </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
@@ -162,13 +165,14 @@ export default {
         },
         { key: "persona", label: "Persona", class: "text-center", sortable: true },
         { key: "estado_validacion", label: "Estado de Validacion", class: "text-center", sortable: true },
+        { key: "updated_at", label: "Fecha/Hora", class: "text-center", sortable: true },
         { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
       totalRows: 1,
       currentPage: 1,
-      perPage: 15,
+      perPage: 30,
       pageOptions: [30, 50, 100],
       sortBy: null,
       sortDesc: false,

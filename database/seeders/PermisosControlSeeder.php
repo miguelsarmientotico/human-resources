@@ -72,5 +72,9 @@ class PermisosControlSeeder extends Seeder
         Permission::create(['name' => 'Autorizar Papeleta', 'guard_name' => 'sanctum']);
         Permission::create(['name' => 'Registro Papeleta', 'guard_name' => 'sanctum']);
         Permission::create(['name' => 'Retorno Papeleta', 'guard_name' => 'sanctum']);
+
+        //Reporte Papeletas
+        Permission::create(['name' => 'Reporte Papeleta', 'guard_name' => 'sanctum']);
+        Permission::create(['name' => 'Reporte_Directivos Papeleta', 'guard_name' => 'sanctum']);
     }
 }

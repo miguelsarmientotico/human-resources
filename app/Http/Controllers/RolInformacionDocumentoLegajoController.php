@@ -152,6 +152,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
     /*
+
     $historial_usuario = new HistorialUsuarioController;
     $historial = new Request;
     $historial_t = array(
@@ -499,8 +500,9 @@ class RolInformacionDocumentoLegajoController extends Controller
     // \Log::info("message".$documento_patrimonio_concepto_planillas);
  
     // \Log::info("combo".$documento_patrimonio_concepto_planillas);
+   \Log::info("rol_informacion_documento_legajo->id". $rol_informacion_documento_legajo->id);
     $patrimonio_concepto_informacion_rol = PatrimonioConceptoInformacionRol::where('rol_informacion_documento_legajo_id', $rol_informacion_documento_legajo->id)->first();
-    // \Log::info("patrimonio_concepto_informacion_rol".$patrimonio_concepto_informacion_rol);
+    //\Log::info("patrimonio_concepto_informacion_rol".$patrimonio_concepto_informacion_rol);
     $patrimonio_concepto = PatrimonioConcepto::where('id', $patrimonio_concepto_informacion_rol->patrimonio_concepto_id)->get();
     // \Log::info("patrimonio_concepto".$patrimonio_concepto);
 

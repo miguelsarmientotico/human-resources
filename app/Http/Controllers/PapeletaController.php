@@ -402,6 +402,7 @@ class PapeletaController extends Controller
         try {
             // $papeleta->hora_retorno = $request->hora_retorno;
             $papeleta->jefe_retorno_id = Auth::id();
+            $papeleta->hora_destino = $request->hora_destino;
             $papeleta->update();
 
             $user=User::find($papeleta->user_id);
@@ -424,6 +425,7 @@ class PapeletaController extends Controller
     {
         try {
             $papeleta->jefe_retorno_id = Auth::id();
+            $papeleta->hora_destino = $request->hora_destino;
             $papeleta->latitud = $request->latitud;
             $papeleta->longitud = $request->longitud;
             $papeleta->update();
@@ -469,7 +471,6 @@ class PapeletaController extends Controller
 
     public function reportes_papeletas(Request $request)
     {
-        \Log::info($request);
         if(!$request->has('page')){
             $dependencias = Dependencia::all();
             return Inertia::render('Control/Papeletas/Reportes', compact('dependencias'));
@@ -477,7 +478,9 @@ class PapeletaController extends Controller
       
           $query = Papeleta::with('user:id,name')
             ->where('tipo_papeleta_id', 2)
-            ->where('id', 'like', '%' . $request->filter . '%')
+            ->whereHas('user', function($query) use($request) {
+                    $query->where('name','ilike', '%'.$request->filter.'%');
+                })
             ->when($request->dependencia, function($query) use($request){
                 return $query->whereHas('contrato', function($query) use($request) {
                     $query->where('dependencia_id', $request->dependencia);
@@ -499,6 +502,42 @@ class PapeletaController extends Controller
     }
 
     public function reportes_papeletas_excel(Request $request){
+        return Excel::download(new PapeletasExport($request), 'papeletas.xlsx');
+    }
+
+    public function reporte_directivo(Request $request)
+    {
+        if(!$request->has('page')){
+            $dependencias = Dependencia::all();
+            return Inertia::render('Control/Papeletas/ReporteDirectivo', compact('dependencias'));
+          }
+      
+          $query = Papeleta::with('user:id,name', 'tipo_papeleta')
+            // ->where('tipo_papeleta_id', 2)//Particular
+            ->whereHas('user', function($query) use($request) {
+                    $query->where('name','ilike', '%'.$request->filter.'%');
+                })
+            ->when($request->dependencia, function($query) use($request){
+                return $query->whereHas('contrato', function($query) use($request) {
+                    $query->where('dependencia_id', $request->dependencia);
+                });
+            })
+            ->orderBy('id', 'DESC');
+      
+          $sortby = $request->sortby;
+      
+          if ($sortby && !empty($sortby)) {                        
+            $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+            $query = $query->orderBy($sortby, $sortdirection);
+          }
+          /* else {
+            $query = $query->withTrashed();
+          }  */     
+      
+          return $query->paginate($request->size);
+    }
+
+    public function reporte_directivo_excel(Request $request){
         return Excel::download(new PapeletasExport($request), 'papeletas.xlsx');
     }
 }

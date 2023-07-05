@@ -60,6 +60,10 @@ export default {
       validacion: this.info_validaciones[0],
     };
   },
+  created(){
+    debugger;
+    console.log(info_validaciones);
+  },
   computed: {
     path() {
       // console.log("Anterior" ,this.variablestatica);

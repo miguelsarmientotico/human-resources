@@ -19,6 +19,7 @@
               <b-form-input
                     v-model="infoMedicaForm.descripcion_examen"
                     :readonly="accion == 'Mostrar'"
+                    
                     size="sm"
                     :formatter="formatter"
                     autocomplete="off"

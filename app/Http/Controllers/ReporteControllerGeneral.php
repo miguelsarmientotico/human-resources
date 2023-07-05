@@ -15,6 +15,7 @@ use App\Exports\RrhhPersonasVarones;
 use App\Exports\RrhhPersonasMujeres;
 use App\Exports\RrhhCargoLaboralExport;
 use App\Exports\RrhhPersonaSoltero;
+use App\Exports\RrhhPersonaFamiliarContador;
 use App\Exports\RrhhPersonaCasados;
 use App\Exports\RrhhGrupoSanguineoB;
 use App\Exports\RrrhhGradosBachiller;
@@ -35,7 +36,11 @@ use App\Models\CategoriaTrabajador;
 use App\Models\TemporalPersona;
 use App\Models\Persona;
 use App\Models\DocumentoIdentidad;
+use App\Models\DataInfo;
+use App\Models\RolInformacionDocumentoLegajo;
+use App\Models\PatrimonioConceptoInformacionRol;
 use App\Models\TempDocumento;
+use App\Models\InformacionRol;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
@@ -64,6 +69,15 @@ class ReporteControllerGeneral extends Controller
         $tipo_trabajadores = TipoTrabajador::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
         $condicion_trabajadores = CondicionTrabajador::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
         $categoria_trabajador = CategoriaTrabajador::select('nombre as value', 'nombre as text')->orderBy('nombre','ASC')->get();
+        $persona_titular = \DB::table('personas as p1')
+        ->join('familiares as f', 'p1.id', '=', 'f.titular_persona_id')
+        ->join('personas as p2', 'f.familiar_persona_id', '=', 'p2.id')
+        ->select(\DB::raw("CONCAT(p1.nombres, ' ', p1.apellido_paterno, ' ', p1.apellido_materno) AS text"),"p1.id as value")
+        ->distinct()
+        ->get();
+        \Log::info("Mi Lista de personas es ".$persona_titular);
+        // ->orderBy('nombres','ASC')->get();
+        
 
 
         
@@ -78,6 +92,7 @@ class ReporteControllerGeneral extends Controller
             'tipo_trabajadores' => $tipo_trabajadores,
             'condicion_trabajadores' => $condicion_trabajadores,
             'categoria_trabajador' => $categoria_trabajador,
+            'persona_titular'=>$persona_titular,
         ]);
        
     }
@@ -175,7 +190,10 @@ class ReporteControllerGeneral extends Controller
     {
         return Excel::download(new RrhhPersonaContador($request->valor_maximo,$request->valor_minimo,$request->valor_amplitud), 'generalGrados.xlsx');
     }
-
+    public function exportFamiliarPersonaContador(Request $request)
+    {
+        return Excel::download(new RrhhPersonaFamiliarContador($request->tipo_sexo,$request->tipo_estado_civil,$request->persona_titular), 'generalFamiliar.xlsx');
+    }
 
     public function listarGeneralPersona(Request $request)
     {
@@ -722,11 +740,32 @@ public function listarVacunaPersona(Request $request){
 
     }
 
+    public function getReporteListaCargaFamiliar(Request $request)
+    {
+        \Log::info("La familia".$request->persona_titular);
+        $lista_familiar = \DB::table('personas as p1')
+            ->join('familiares as f', 'p1.id', '=', 'f.titular_persona_id')
+            ->join('personas as p2', 'f.familiar_persona_id', '=', 'p2.id')
+            ->select('p1.id','p1.nombres as Titular', 'p2.nombres as familiar', 'p2.apellido_paterno', 'p2.apellido_materno', 'p2.sexo', 'p2.estado_civil')
+            ->when($request->tipo_sexo != 'NA', function ($q) use ($request) {
+                return $q->where('p2.sexo', '=' ,$request->tipo_sexo);
+            })
+            ->when($request->tipo_estado_civil != 'NA', function ($q) use ($request) {
+                return $q->where('p2.estado_civil', '=' ,$request->tipo_estado_civil);
+            })
+            ->when($request->persona_titular != 'NA', function ($q) use ($request) {
+                return $q->where('p1.id', '=' ,$request->persona_titular);
+            })
+            ->get();
+        \Log::info("Mi carga Familiar es :".$lista_familiar);
+        return $lista_familiar;
+    }
+
     public function getReporteListarNoRegistrados(Request $request)
     {
-             \Log::info("AQUII2");
-             $listaTemp=collect([]);
-             $personal= new Persona();
+            //  \Log::info("AQUII2");
+            //  $listaTemp=collect([]);
+            //  $personal= new Persona();
             //  $temporal = TemporalPersona::select('id','dni','correo')->get();
              //$temporal_persona = Persona::select('*')->get();
 
@@ -767,67 +806,177 @@ public function listarVacunaPersona(Request $request){
      
             //   }
 
-            // ACTUALIZAR LOS CORREOS UNSA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-            $temp_documento = TempDocumento::select('*')
-            // ->where("dni","45634296")
-            ->get();
+            // ACTUALIZAR LOS NOMBRES , APELLIDOS y DNIs ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+            // $temp_data_info = DataInfo::select('*')
+            // ->get();                    
+            //  try{
 
-            //\Log::info("Lista de Documento :".$temp_documento);
-            //  ->where("numero_documento","45634296")               
-             try{
-                 foreach ($temp_documento  as $key => $detalle) {
-                   // \Log::info("Lista de Documento :".$temp_documento->);
-                  // $users   = Http ::get('https://apiperu.dev/api/dni/'.$detalle->numero_documento.'?api_token=cead8aaca89d237f5f2c0dc3c844b0df13146051e15fbb2fc883fcc79069290f');
-                    
-                  // \Log::info("Numero DNI :".$detalle->dni);
-                        $temporal_persona = Persona::select('personas.*')
-                        ->join("documento_identidades","personas.id","documento_identidades.persona_id") 
-                        ->where('documento_identidades.numero_documento','=',$detalle->dni)
-                        ->first();
-
-                        // \Log::info("Numero DNI :".$users['data']['numero']);
-                        // \Log::info("Antes :".$temporal_persona);
-                        // $temporal_persona->nombres = ltrim($nombre_completo);
-                        // $temporal_persona->apellido_paterno = ltrim(explode(" ",$apellidos_completo)[0]);
-                        // $temporal_persona->apellido_materno = ltrim(explode(" ",$apellidos_completo)[1]);
-                        if($temporal_persona){
-                            \Log::info("usuario:".$temporal_persona->nombres." ".$temporal_persona->apellido_paterno." ".$temporal_persona->apellido_materno);
-                            \Log::info("antes:".$temporal_persona->correo_institucional);
-                            $temporal_persona->correo_institucional = $detalle->correo;
-                            $temporal_persona->correo_principal = $detalle->correo;
-                            \Log::info("despues:".$temporal_persona->correo_institucional);
-                            $temporal_persona->update();
-                        }else{
-                            \Log::info("No encontrado");
-
-                        }
+            //     $array = array("ND");
+            //     \Log::Info($array[0]);
+            //      foreach ($temp_data_info  as $key => $detalle) {
+            //         if(!DocumentoIdentidad::select('*')->where("numero_documento", $detalle->documento_identidad)->first()){
+            //             \Log::info("ENTRO");
+            //             $personal= new Persona();
+            //             $personal->nombres = $detalle->nombres;
+            //             $personal->apellido_paterno = $detalle->apellido_paterno;
+            //             $personal->apellido_materno = $detalle->apellido_materno;
+            //             $personal->sexo = $array[0];
+            //             $personal->estado_civil = $array[0];                        
+            //             if($personal->save()){
+            //                 $documento = new DocumentoIdentidad();
+            //                 $documento->persona_id = $personal->id;
+            //                 $documento->tipo_documento_id = 1;
+            //                 $documento->numero_documento = $detalle->documento_identidad;
+            //                 $documento->es_principal = true;
+            //                 $documento->save();
+            //                 \Log::info("Completado");
+            //             }
+            //         }
+            //     }
+            //   }catch(\Exception $e){
+            //   }
+     
 
 
-                       
-                        //$temporal_persona->update();
-                        \Log::info("Actualizado :".$temporal_persona);
-                        //\Log::info("Actualizado");
-                   
+         // ACTUALIZAR LOS CORREOS UNSA ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+            
+            // $temp_data_personas = DataInfo::select('*')->get();                    
            
+            //  try{
+            //      foreach ($temp_data_personas  as $key => $detalle) {
+            //         // select personas.* from personas
+            //         //     inner join documento_identidades on  documento_identidades.persona_id = personas.id
+            //         //     where documento_identidades.numero_documento ='29281201'
+            //         // \Log::Info($detalle->nombres);
+            //         $temporal_persona = Persona::select('personas.*')
+            //         ->join('documento_identidades', 'documento_identidades.persona_id', '=','personas.id')
+            //         ->where("documento_identidades.numero_documento",$detalle->documento_identidad)->first();
+            //         // \Log::Info($temporal_persona);
+            //         if($temporal_persona){
+            //             $temporal_persona->correo_institucional = $detalle->correo_institucional;
+            //             $temporal_persona->save();
+            //             \Log::Info($temporal_persona);
+            //         }
+            //     }
+            //   }catch(\Exception $e){
+            //   }
 
-                }
-              }catch(\Exception $e){
+            // // INSERTAR LOS CARGO DE TRABAJADOR ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+            
+            // $temp_data_personas = DataInfo::select('*')->get();                    
+           
+            //  try{
+            //      foreach ($temp_data_personas  as $key => $detalle) {
+            //         $temporal_persona = DocumentoIdentidad::select('persona_id')->where('numero_documento','=',$detalle->documento_identidad)->first();
+            //         if($temporal_persona){       
+            //             try{
+            //                 $rolinformacion = new RolInformacionDocumentoLegajo();
+            //                 $rolinformacion->codigo='COD';
+            //                 $rolinformacion->estado='A';
+            //                 $rolinformacion->persona_id=$temporal_persona->persona_id;
+            //                 $rolinformacion->tipo_trabajador_id = 1;
+            //                 $condicion = CondicionTrabajador::select('id')->where('nombre','=',$detalle->condicion_usuario)->first();
+            //                 $rolinformacion->condicion_trabajador_id =$condicion->id;
+            //                 if($rolinformacion->condicion_trabajador_id == 1){
+            //                     $rolinformacion->categoria_trabajador_id = 1;
+            //                 }else if($rolinformacion->condicion_trabajador_id == 2){
+            //                     $rolinformacion->categoria_trabajador_id = 30;
+            //                 }else if($rolinformacion->condicion_trabajador_id == 3){
+            //                     $rolinformacion->categoria_trabajador_id = 31;
+            //                 }
+            //                 $rolinformacion->tipo_puesto_laboral_id = 2;
+            //                 $dependencia = Dependencia::select('id')->where('nombre','=',$detalle->dependencia_usuario)->first();
+            //                 $rolinformacion->dependencia_id =$dependencia->id;
+            //                 $ubicacion =Ubicacion::select('id')->where('nombre','=',$detalle->categoria_usuario)->first();
+            //                 $rolinformacion->ubicacion_id = $ubicacion->id;
+            //                 $rolinformacion->ley_id=1;
+            //                 $rolinformacion->save();
+            //                 \Log::info($rolinformacion);
+            //             }catch(\Exception $e){
+            //                 \Log::warning($e->getMessage().$detalle);
+            //             }
+            //         }
+                       
+                
+            //     }
+            //   }catch(\Exception $e){
+            //   }
      
-              }
+            // // INSERTAR LOS ROL Administrador ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+            
+            // $temp_data_personas = RolInformacionDocumentoLegajo::select('*')->where('tipo_trabajador_id',1)->get();                    
+           
+           
+            //     foreach ($temp_data_personas  as $key => $detalle) {
+            //         // \Log::info($detalle);
+            //         $patrimonio = PatrimonioConceptoInformacionRol::select('id')->where('rol_informacion_documento_legajo_id','=',$detalle->id)->first();
+            //        if(!$patrimonio){       
+            //            try{
+            //                $patri = new PatrimonioConceptoInformacionRol();
+            //                $patri->rol_informacion_documento_legajo_id=$detalle->id;
+            //                $patri->flag = true;
+            //                $patri->patrimonio_concepto_id=1;
+            //                $patri->save();
+            //                \Log::info($patri);
+            //            }catch(\Exception $e){
+            //                \Log::warning($e->getMessage().$detalle);
+            //            }
+            //        }
+            //    }
      
 
-
-
-              
-
-            // if($listaTemp){
-            //     return $listaTemp;
-            // }
-            // else{
-            //     return [];
-            // }
-            //   \Log::info($listaTemp);
-       
+            //   // INSERTAR LOS CARGO DE TRABAJADOR ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+            
+            // $temp_data_personas = DataInfo::select('*')->where('tipo','Docente')->get();                    
+           
+            //  try{
+            //      foreach ($temp_data_personas  as $key => $detalle) {
+            //         $temporal_persona = DocumentoIdentidad::select('persona_id')->where('numero_documento','=',$detalle->documento_identidad)->first();
+            //         if($temporal_persona){       
+            //             try{
+            //                 $rolinformacion = new RolInformacionDocumentoLegajo();
+            //                 $rolinformacion->codigo='COD'.$temporal_persona->persona_id;
+            //                 $rolinformacion->tipo_puesto_laboral_id = 27;
+            //                 $rolinformacion->tipo_trabajador_id = 2;
+            //                 $rolinformacion->estado='A';
+            //                 $rolinformacion->persona_id=$temporal_persona->persona_id;
+            //                 $condicion = CondicionTrabajador::select('id')->where('nombre','=',$detalle->condicion_usuario)->first();
+            //                 $rolinformacion->condicion_trabajador_id =$condicion->id;
+            //                 $categoria = CategoriaTrabajador::select('id')->where('nombre','=',$detalle->categoria_usuario)->first();
+            //                 $rolinformacion->categoria_trabajador_id = $categoria->id;
+            //                 $rolinformacion->dependencia_id =389;
+            //                 $rolinformacion->ubicacion_id = 5;
+            //                 $rolinformacion->ley_id=1;
+            //                 // $rolinformacion->save();
+            //                 if($rolinformacion->save()){
+            //                     $patri = new PatrimonioConceptoInformacionRol();
+            //                     $patri->rol_informacion_documento_legajo_id=$rolinformacion->id;
+            //                     $patri->flag = true;
+            //                     $patri->patrimonio_concepto_id=1;
+            //                     $patri->save();
+            //                     $informacion = new InformacionRol();
+            //                     $informacion->horas_semanales =  $detalle->correo_institucional;
+            //                     $informacion->fecha_inicio = $detalle->fecha_inicio;
+            //                     $informacion->fecha_fin = "19/01/2023";
+            //                     $informacion->observacion="detalle observación";
+            //                     $informacion->rol_informacion_documento_legajo_id = $rolinformacion->id;
+            //                     $informacion->save();
+            //                 }
+                           
+            //                 \Log::info($rolinformacion);
+            //                 \Log::info($patri);
+            //                 \Log::info($informacion);
+            //             }catch(\Exception $e){
+            //                 \Log::warning($e->getMessage().$detalle);
+            //             }
+            //         }
+                       
+                
+            //     }
+            //   }catch(\Exception $e){
+            //   }
+     
+            
     }
 
     public function getReporteConveniosCoordinadores()

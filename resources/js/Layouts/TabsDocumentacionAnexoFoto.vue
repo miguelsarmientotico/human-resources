@@ -157,7 +157,15 @@ export default {
       },
       is_loading: false,
       state_registro:false,
+      state_check: null,
     };
+  },
+  beforeUpdate(){    
+    if(this.infoDocAneFoto.desclaracion_jurada == undefined || this.infoDocAneFoto.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.infoDocAneFoto.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created() {
     // console.log("info_foto", this.info_foto);
@@ -170,8 +178,8 @@ export default {
     setTimeout(() => this.is_loading = true, 750);
   },
   computed: {
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.infoDocAneFoto.desclaracion_jurada == null) ?  false : true;
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
     },
   },
   watch: {},
@@ -180,6 +188,8 @@ export default {
       this.state_registro = true;   
       if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
         return;
+      this.infoDocAneFoto.desclaracion_jurada == null;
+
       if(this.accion == "Crear")
         this.registrar();
       else if(this.accion == "Editar")

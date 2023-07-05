@@ -193,6 +193,10 @@ export default {
       institucionForm: {
         parent_id: null,
       },
+       tempObservacion: {
+        observacion: "",
+        id:"",
+      },
       optionVacuna:[],
       // ejemplo para los selects
       optionNDosis: [
@@ -211,7 +215,8 @@ export default {
     };
   },
   created() {
-    this.tempInfoVacunaciones = [...this.temp_info_vacunaciones]
+    this.tempInfoVacunaciones = [...this.temp_info_vacunaciones];
+    this.tempObservacion.observacion = this.info_validacion.observacion;
     this.tempInfoVacunaciones.map(()=>{
       this.accionTempInfoVacunaciones.push("Mostrar");
     })

@@ -1,6 +1,7 @@
 <template>
   <div>
     <b-card no-body>
+      <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
 
         <b-tab title="Conviviente">
@@ -62,6 +63,7 @@ export default {
     info_conyugue: Object,
     info_hijos: Array,
     rol: Number,
+    info_familiares_obs: Object,
   },
   data() {
     return {
@@ -70,9 +72,11 @@ export default {
       flag_update_label_familiar:false,
       info_conyugue_temp:null,
       info_hijos_temp:[],
+      observaciones: "S/O",
     };
   },
   created() {
+    if(this.info_familiares_obs != null) this.observaciones = this.info_familiares_obs.observacion;
     this.info_conyugue_temp = this.info_conyugue;
     this.info_hijos_temp = this.info_hijos;
     for (let i = 0; i < this.info_hijos_temp.length - 1; i++) this.tabs.push(this.tabCounter++);

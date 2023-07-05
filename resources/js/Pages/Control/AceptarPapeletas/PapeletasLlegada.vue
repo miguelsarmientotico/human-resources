@@ -35,6 +35,7 @@
           </b>
           <br>
           <b v-if="papeleta">
+            Hora de llegada a destino: {{papeleta.hora_destino | hora}} <br>
             Asunto: {{papeleta.asunto}}
           </b>
           <GmapMap
@@ -163,7 +164,7 @@ export default {
       return moment(date).format("DD-MM-YYYY, hh:mm A")      
     },
     hora: function (date) {
-      return moment(date, 'HH:mm:ss').format('HH:mm');      
+      return moment(date, 'HH:mm:ss').format('HH:mm A');      
     }
   },
   created() {

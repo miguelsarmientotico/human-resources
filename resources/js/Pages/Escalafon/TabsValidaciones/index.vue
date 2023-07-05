@@ -166,7 +166,7 @@ export default {
     };
   },
   created() {
-    // console.log("persona", this.persona);
+    console.log("principal", this.info_validaciones);
   },
   methods: {
     formatter (value) {

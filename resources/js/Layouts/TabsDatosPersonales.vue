@@ -7,6 +7,7 @@
         size="lg"
       ></b-spinner>
     </div>
+    <b-alert v-if="this.rol == 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
     <b-card v-if="this.is_loading == true "
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
@@ -173,9 +174,8 @@
                 class="label"
                 invalid-feedback="Debe seleccionar la fecha de nacimiento"  
                 >
-                  <b-form-input
+                  <b-form-datepicker
                     v-model="legajoForm.fecha_nacimiento"
-                    type="date"
                     class="input"
                     :disabled="accion == 'Mostrar' || this.status_encontrado == false"
                     placeholder="Ingrese ó seleccione fecha de nacimiento"
@@ -185,7 +185,7 @@
                     locale="es-ES"
                     trim
                   >
-                  </b-form-input>
+                  </b-form-datepicker>
                 </b-form-group>
               </b-col>
             </b-row>
@@ -473,6 +473,7 @@ export default {
     personal: Object,
     info_numeros: Array,
     rol: Number,
+    personal_obs: Object,
   },
   data() {
     return { 
@@ -538,9 +539,20 @@ export default {
       idx: 0,
       is_loading: false,
       length_info_numero: 0,
+      state_check: null,   
+      observaciones: 'S/O',
     };
   },
+  beforeUpdate(){    
+    if(this.legajoForm.desclaracion_jurada == undefined || this.legajoForm.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.legajoForm.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
+  },
   created() {
+  console.log("personal_obs", this.personal_obs);
+    if(this.personal_obs != null) this.observaciones = this.personal_obs.observacion;
     this.loadPaises();
     if(this.info_numeros != undefined) this.length_info_numero = this.info_numeros.length   
     // console.log("length_info_numero" , this.length_info_numero);
@@ -613,33 +625,33 @@ export default {
     this.is_loading = true;
   },
   computed: {
-    validar_nombre() {
-      if(this.state_registro)
-        return (this.legajoForm.nombres == null) ? false : this.legajoForm.nombres.length > 1 && this.legajoForm.nombres.length <= 50;
-      return (this.legajoForm.nombres == null) ? null : this.legajoForm.nombres.length > 1 && this.legajoForm.nombres.length <= 50;
-    },
-    validar_apellidoP() {
-      if(this.state_registro)
-        return (this.legajoForm.apellido_paterno == null) ? false : this.legajoForm.apellido_paterno.length > 1 && this.legajoForm.apellido_paterno.length <= 50;
-      return (this.legajoForm.apellido_paterno == null) ? null : this.legajoForm.apellido_paterno.length > 1 && this.legajoForm.apellido_paterno.length <= 50;      
-    },
-    validar_apellidoM() {
-      if(this.state_registro)
-        return (this.legajoForm.apellido_materno == null) ? false : this.legajoForm.apellido_materno.length > 1 && this.legajoForm.apellido_materno.length <= 50;
-      return (this.legajoForm.apellido_materno == null) ? null : this.legajoForm.apellido_materno.length > 1 && this.legajoForm.apellido_materno.length <= 50;
-    },
-    validar_correoI() {
-      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)?(unsa.edu.pe)$/;
-      if(this.state_registro)
-        return (this.legajoForm.correo_institucional == null) ? false : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
-      return (this.legajoForm.correo_institucional == null) ? null : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
-    },
-    validar_correoP() {
-      const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
-      if(this.state_registro)
-        return (this.legajoForm.correo_principal == null) ? false : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
-      return (this.legajoForm.correo_principal == null) ? null : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
-    },
+     validar_nombre() {
+    //   if(this.state_registro)
+    //     return (this.legajoForm.nombres == null) ? false : this.legajoForm.nombres.length > 1 && this.legajoForm.nombres.length <= 50;
+    //   return (this.legajoForm.nombres == null) ? null : this.legajoForm.nombres.length > 1 && this.legajoForm.nombres.length <= 50;
+     },
+     validar_apellidoP() {
+    //   if(this.state_registro)
+    //     return (this.legajoForm.apellido_paterno == null) ? false : this.legajoForm.apellido_paterno.length > 1 && this.legajoForm.apellido_paterno.length <= 50;
+    //   return (this.legajoForm.apellido_paterno == null) ? null : this.legajoForm.apellido_paterno.length > 1 && this.legajoForm.apellido_paterno.length <= 50;      
+     },
+     validar_apellidoM() {
+    //   if(this.state_registro)
+    //     return (this.legajoForm.apellido_materno == null) ? false : this.legajoForm.apellido_materno.length > 1 && this.legajoForm.apellido_materno.length <= 50;
+    //   return (this.legajoForm.apellido_materno == null) ? null : this.legajoForm.apellido_materno.length > 1 && this.legajoForm.apellido_materno.length <= 50;
+     },
+     validar_correoI() {
+    //   const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)?(unsa.edu.pe)$/;
+    //   if(this.state_registro)
+    //     return (this.legajoForm.correo_institucional == null) ? false : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
+    //   return (this.legajoForm.correo_institucional == null) ? null : email_pattern.test(this.legajoForm.correo_institucional) && this.legajoForm.correo_institucional.length > 0 && this.legajoForm.correo_institucional.length <= 50;
+     },
+     validar_correoP() {
+    //   const email_pattern = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+    //   if(this.state_registro)
+    //     return (this.legajoForm.correo_principal == null) ? false : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
+    //   return (this.legajoForm.correo_principal == null) ? null : email_pattern.test(this.legajoForm.correo_principal) && this.legajoForm.correo_principal.length > 0 && this.legajoForm.correo_principal.length <= 50;
+     },
     // validar_celular() {
     //   const celular_pattern = /[0123456789]{8,}/;
     //   if(this.state_registro)
@@ -652,23 +664,23 @@ export default {
     //     return (this.numeroForm[idx].numero == null) ? false : telefono_pattern.test(this.numeroForm[idx].numero) && this.numeroForm[idx].numero.length <= 9;
     //   return (this.numeroForm[idx].numero == null) ? null : telefono_pattern.test(this.numeroForm[idx].numero) && this.numeroForm[idx].numero.length <= 9;
     // },
-    validar_sexo() {
-      return (this.state_registro && this.legajoForm.sexo == null) ?  false : true;
-    },
-    validar_nacionalidad() {
-      return (this.state_registro && this.legajoForm.nacionalidad == null) ?  false : true;
-    },
-    validar_fechaN(){
-      return (this.state_registro && this.legajoForm.fecha_nacimiento == null) ?  false : true;
-    },
-    validar_EstadoC(){
-      return (this.state_registro && this.legajoForm.estado_civil == null) ?  false : true;
-    },
-    validar_grupoS(){
-      return (this.state_registro && this.legajoForm.grupo_sanguineo == null) ?  false : true;
-    },
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.legajoForm.desclaracion_jurada == null) ?  false : true;
+     validar_sexo() {
+    //   return (this.state_registro && this.legajoForm.sexo == null) ?  false : true;
+     },
+     validar_nacionalidad() {
+    //   return (this.state_registro && this.legajoForm.nacionalidad == null) ?  false : true;
+     },
+     validar_fechaN(){
+    //   return (this.state_registro && this.legajoForm.fecha_nacimiento == null) ?  false : true;
+     },
+     validar_EstadoC(){
+    //   return (this.state_registro && this.legajoForm.estado_civil == null) ?  false : true;
+     },
+     validar_grupoS(){
+    //   return (this.state_registro && this.legajoForm.grupo_sanguineo == null) ?  false : true;
+     },
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
     },
   },
   methods: {
@@ -765,24 +777,25 @@ export default {
 
     validar(){
       this.state_registro = true;
-      if(this.validar_nombre == false || this.validar_nombre == null ||
-         this.validar_apellidoP == false || this.validar_apellidoP == null ||
-         this.validar_apellidoM == false || this.validar_apellidoM == null || 
-         this.validar_correoI == false || this.validar_correoI == null ||
-         this.validar_correoP == false || this.validar_correoP == null || 
-         this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
-         this.validar_sexo == false || this.validar_sexo == null ||
-         this.validar_nacionalidad == false || this.validar_nacionalidad == null || 
-         this.validar_fechaN == false || this.validar_fechaN == null ||
-         this.validar_EstadoC == false || this.validar_EstadoC == null || 
-         this.validar_grupoS == false || this.validar_grupoS == null)
-          return;
-
+      // if(this.validar_nombre == false || this.validar_nombre == null ||
+      //    this.validar_apellidoP == false || this.validar_apellidoP == null ||
+      //    this.validar_apellidoM == false || this.validar_apellidoM == null || 
+      //    this.validar_correoI == false || this.validar_correoI == null ||
+      //    this.validar_correoP == false || this.validar_correoP == null || 
+      //    this.validar_sexo == false || this.validar_sexo == null ||
+      //    this.validar_nacionalidad == false || this.validar_nacionalidad == null || 
+      //    this.validar_fechaN == false || this.validar_fechaN == null ||
+      //    this.validar_EstadoC == false || this.validar_EstadoC == null || 
+      //    this.validar_grupoS == false || this.validar_grupoS == null)
+      //     return;
+      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+        return;
+      this.legajoForm.desclaracion_jurada == null;
+      
       for(let i=0; i<this.numeroForm.length; i++){
         if(
           this.v_telefono(i) == false || this.v_telefono(i) == null ||
           this.v_descricion(i) == false || this.v_descricion(i) == null 
-          // this.v_estado(i) == false || this.v_estado(i) == null
           )
         return;
       }

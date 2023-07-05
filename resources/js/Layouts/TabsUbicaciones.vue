@@ -7,7 +7,7 @@
           size="lg"
         ></b-spinner>
       </div>
-
+      <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-card v-if="this.is_loading == true"
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
@@ -474,6 +474,7 @@ export default {
      persona_id: Number,
      ubicaciones: Array,
      rol: Number,
+     ubicaciones_obs: Object,
   },
   data() {
     return {
@@ -534,9 +535,19 @@ export default {
       optionDistritoDNI: [],
       state_registro: false,
       is_loading: false,
+      state_check: null,
+      observaciones: "S/O",
     };
   },
+  beforeUpdate(){    
+    if(this.form.desclaracion_jurada == undefined || this.form.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.form.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
+  },
   created() {
+    if(this.ubicaciones_obs != null) this.observaciones = this.ubicaciones_obs.observacion;
     this.loadPaises();
     this.loadDepartamentos();
     if(!this.ubicaciones.length){
@@ -741,8 +752,8 @@ export default {
         return (this.form_dni.referencia == null) ? false : this.form_dni.referencia.length > 0 && this.form_dni.referencia.length < 251;
       return (this.form_dni.referencia == null) ? null : this.form_dni.referencia.length > 0 && this.form_dni.referencia.length < 251;
     },
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.form.desclaracion_jurada == null) ?  false : true;
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
     },
   },
   methods: {
@@ -766,9 +777,11 @@ export default {
 
       if(this.validar_direccionN == false || this.validar_referenciaN == false ||
         this.validar_direccionDA == false || this.validar_referenciaDA == false ||
-        this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
         this.validar_direccionDNI == false || this.validar_referenciaDNI == false)
           return;
+      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+        return;
+      this.form.desclaracion_jurada == null;    
 
       if(this.accion == "Crear")
         this.registrar();

@@ -41,9 +41,10 @@ class TabsController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function cambiar_observacion(InfoValidacion $info_validacion, Request $request){
+  public function cambiar_observacion(Request $request){
+    \Log::info("llego al controleer");
+    $info_validacion = InfoValidacion::find($request->id);
     $info_validacion->observacion = $request->observacion;
-    //dd($info_validacion);
     if ($info_validacion->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {

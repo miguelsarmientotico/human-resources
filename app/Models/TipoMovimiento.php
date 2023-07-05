@@ -10,7 +10,7 @@ class TipoMovimiento extends Model
 {
     use HasFactory;
     protected $table = 'tipo_movimientos';
-    public $timestamps = true;
+    public $timestamps = false;
 
     protected $fillable = [
         'id',

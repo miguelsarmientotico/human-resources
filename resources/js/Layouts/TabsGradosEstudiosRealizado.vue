@@ -1,6 +1,7 @@
 <template>
     <div>
       <b-card no-body>
+        <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
         <b-tabs card lazy>
           <b-tab :title="info_estudio_1 ? info_estudio_1.escuela_grado : 'Estudio 1'">
             <tabs-grados-estudios 
@@ -48,7 +49,7 @@
         </b-tabs>
       </b-card>
     </div>
-  </template>
+</template>
   
   <script>
   import TabsGradosEstudios from "./TabsGradosEstudios";
@@ -63,6 +64,7 @@
       info_estudios: Array,
       institucion_ubigeos: Array,
       rol: Number,
+      info_grado_estudios_obs: Object,
     },
     data() {
       return {
@@ -74,10 +76,11 @@
         info_estudio_data: [],
         info_estudio_temp:[],
         titles: new Array(this.info_estudios.length),
+        observaciones: "S/O",
       };
     },
     created() {
-  
+      if(this.info_grado_estudios_obs != null) this.observaciones = this.info_grado_estudios_obs.observacion;
       this.info_estudio_temp = this.info_estudios;
       for (let i = 1; i < this.info_estudio_temp.length; i++) {
         this.tabs.push(this.tabCounter++);
