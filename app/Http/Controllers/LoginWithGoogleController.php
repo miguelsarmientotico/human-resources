@@ -18,8 +18,9 @@ class LoginWithGoogleController extends Controller
 {
     public static $roles;
     public function redirectToGoogle()
-    {        
+    {
         return Socialite::driver('google')->with(['hd' => 'unsa.edu.pe'])->redirect();
+        //return Socialite::driver('github')->redirect();
     }
 
     public function handleGoogleCallback()
@@ -27,8 +28,9 @@ class LoginWithGoogleController extends Controller
         try {
 
             // stateless() es importante porque sino hay problemas con el state de socialite
-            // $user = Socialite::driver('google')->user(); 
+            // $user = Socialite::driver('google')->user();
             $google_user = Socialite::driver('google')->stateless()->user();
+            //$google_user = Socialite::driver('github')->user();
             $finduser = User::where('email', $google_user->email)->first();
 
             // dd($finduser);
@@ -55,7 +57,7 @@ class LoginWithGoogleController extends Controller
                     $temporalController->CreateTempFamiliares($finduser2,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
                     $temporalController->CreateTempVacunaciones($finduser2,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
                 }
-                
+
 
                 if(!$finduser->google_id){
                     $finduser->google_id = $google_user->id;
@@ -64,7 +66,7 @@ class LoginWithGoogleController extends Controller
                 Auth::login($finduser);
                 return redirect()->intended('admin/dashboard');
             }else{
-               
+
                 try {
                     $finduser = Persona::where('correo_institucional', $google_user->email)->first();
                     if($finduser){
@@ -76,7 +78,7 @@ class LoginWithGoogleController extends Controller
                         $usuario->email =$google_user->email;
 
                         $usuario->syncRoles($list_roles);
-                        
+
                         if($usuario->save()){
                             $finduser2 = User::where('email', $google_user->email)->first();
 
@@ -88,7 +90,7 @@ class LoginWithGoogleController extends Controller
                             // {"nombre":"idiomas_discapacidades","info_validacion_id":322},
                             // {"nombre":"estudios_realizados","info_validacion_id":323},
                             // {"nombre":"datos_familiares","info_validacion_id":324},
-                            // {"nombre":"datos_vacunaciones","info_validacion_id":325}] 
+                            // {"nombre":"datos_vacunaciones","info_validacion_id":325}]
                             $temporalController = new TemporalesController;
                             $temp_persona_id = $temporalController->CrearTempPersona($finduser,$info_validaciones[0]->info_validacion_id);
                             \Log::info($temp_persona_id);
@@ -111,13 +113,13 @@ class LoginWithGoogleController extends Controller
                         \Session::flash('errorLoginMessage', "Lo sentimos, esta aplicación es solo para personal registrado en el Sistema de Recursos Humanos");
                         return redirect()->to('acceso-admin');
                     }
-                   
-               
-                    
+
+
+
                 } catch (\Exception $e) {
-             
+
                 }
-               
+
                 // $list_roles=collect([]);
                 // $list_roles->push(5);
                 // $usuario = new User;
@@ -127,17 +129,17 @@ class LoginWithGoogleController extends Controller
                 // $usuario ->google_id =$google_user->id;
                 // $usuario-> syncRoles($list_roles);
                 // Auth::login($usuario);
-                //return redirect()->intended('admin/dashboard');  
+                //return redirect()->intended('admin/dashboard');
                 // if($usuario->save()){
-                  
-                //     return redirect()->intended('admin/dashboard');  
+
+                //     return redirect()->intended('admin/dashboard');
                 // }
-                
+
             }
-      
+
         } catch (Exception $e) {
             \Log::warning('LoginWithGoogleController@handleGoogleCallback, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
         }
-    }   
+    }
 
 }
