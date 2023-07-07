@@ -19,8 +19,8 @@ class LoginWithGoogleController extends Controller
     public static $roles;
     public function redirectToGoogle()
     {
-        return Socialite::driver('google')->with(['hd' => 'unsa.edu.pe'])->redirect();
-        //return Socialite::driver('github')->redirect();
+        //return Socialite::driver('google')->with(['hd' => 'unsa.edu.pe'])->redirect();
+        return Socialite::driver('github')->redirect();
     }
 
     public function handleGoogleCallback()
@@ -29,8 +29,8 @@ class LoginWithGoogleController extends Controller
 
             // stateless() es importante porque sino hay problemas con el state de socialite
             // $user = Socialite::driver('google')->user();
-            $google_user = Socialite::driver('google')->stateless()->user();
-            //$google_user = Socialite::driver('github')->user();
+            //$google_user = Socialite::driver('google')->stateless()->user();
+            $google_user = Socialite::driver('github')->user();
             $finduser = User::where('email', $google_user->email)->first();
 
             // dd($finduser);

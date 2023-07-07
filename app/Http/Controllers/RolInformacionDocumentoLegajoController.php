@@ -26,6 +26,17 @@ use App\Models\DocumentoPatrimonioConcepto;
 use App\Models\LeyIngreso;
 use App\Models\PatrimonioConcepto;
 use App\Models\PatrimonioConceptosInformacionRoles;
+
+use App\Models\TrabajadorDetalle;
+use App\Models\DocenteDetalle;
+use App\Models\AdministrativoDetalle;
+use App\Models\DocenteContratado;
+use App\Models\DocenteExtraordinario;
+use App\Models\DocenteNombrado;
+use App\Models\AdministrativoNombrado;
+use App\Models\AdministrativoCas;
+use App\Models\AdministrativoPlazoFijo;
+
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\ErrorHandler\Debug;
@@ -377,6 +388,9 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
 
+    //$tipos_trabajadores = TrabajadorDetalle::with('tipo_trabajador')->get();
+    $tipos_trabajadores = TrabajadorDetalle::tipo_trabajadores();
+    dd($tipos_trabajadores);
     $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
     $condicion_trabajadores = CondicionTrabajador::select('id', 'nombre', 'tipo_trabajador_id')->get();
     $categoria_trabajadores = CategoriaTrabajador::select('id', 'nombre', 'condicion_trabajador_id')->get();

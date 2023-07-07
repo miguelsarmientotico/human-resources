@@ -1238,6 +1238,9 @@ export default {
         fecha_inicio: "",
         fecha_fin: ""
       }
+      detalle_trabajador:{
+        
+      }
     };
   },
   beforeUpdate() {
