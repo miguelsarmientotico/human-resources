@@ -39,7 +39,7 @@
               >
                 <i :class="tab.icon" style="color:white;"></i>
                 <span style="color:white;">{{ tab.name | capitalize }}</span>
-     
+
               </a>
               <ul
                 class="sub-menu"
@@ -89,7 +89,7 @@
               @click="mostrarMenu(0)"
               :class="{
                 'mm-active':
-                path == 'usuarios' 
+                path == 'usuarios'
               }"
             >
               <i class="uil-window-section"></i>
@@ -133,7 +133,7 @@ export default {
     };
   },
   computed: {
-    
+
     path() {
       // console.log("Anterior" ,this.variablestatica);
       return window.location.pathname.split("/")[4];
@@ -157,8 +157,8 @@ export default {
             },
             {
               name: "Usuarios ",
-              path: route("escalafon.usuarios.index"), 
-              
+              path: route("escalafon.usuarios.index"),
+
             },
             {
               name: "Roles",
@@ -207,6 +207,11 @@ export default {
               name: "Automatizaciones",
               show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
               path: route("escalafon.automatizacion_validaciones"),
+            },
+            {
+              name: "Automatizaciones General",
+              show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
+              path: route("escalafon.automatizacion_validacion_global"),
             },
           ],
           icon: "uil-user-square",
@@ -425,7 +430,7 @@ export default {
                   {name: 'Reporte  Papeleta'},
                   {name: 'Reporte_Directivos Papeleta'},
                 ]),
-                  
+
           children: [
             {
               name: "Configuración",
@@ -515,27 +520,27 @@ export default {
         //   children: [
         //     {
         //       name: "Emision Documentos ",
-        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"),
         //     },
         //   ],
         //   icon: "uil-user-square",
-        // }, 
+        // },
         // {
         //   name: "Solicitud Documentos",
         //   show: this.$permissions.can([{ name: 'Listar Administracion' }]),
         //   children: [
         //     {
         //       name: "Por Atender",
-        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"),
         //     },
         //     {
         //       name: "Observados",
         //       show: this.$permissions.can([{ name: 'Listar Administracion' }]),
-        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"),
         //     },
         //     {
         //       name: "Atendidos",
-        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"),
         //     },
         //   ],
         //   icon: "uil-user-square",
@@ -546,11 +551,11 @@ export default {
         //   children: [
         //     {
         //       name: "Mis Solicitudes",
-        //       path: route("emision_documentos.configuracion.emisor_tipos.index"), 
+        //       path: route("emision_documentos.configuracion.emisor_tipos.index"),
         //     },
         //   ],
         //   icon: "uil-user-square",
-        // }, 
+        // },
         // {
         //   name: "Pensiones",
         //   icon: "uil-home-alt",
@@ -618,7 +623,7 @@ export default {
         sitebody.classList.add("vertical-collpsed")
         // this.$store.dispatch("setShowSideBar", false);
     }
-    
+
     this.obtenerContrato();
   },
   methods: {

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\InfoVacuna;
 use App\Models\TempInfoVacuna;
+use App\Models\TempInfoCv;
 use Illuminate\Http\Request;
 use App\Models\Validacione;
 use App\Models\InfoValidacion;
@@ -19,7 +20,6 @@ class TabInfoCvController extends Controller
   }
 
   public function showTab(InfoValidacion $info_validacion){
-
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
@@ -31,23 +31,11 @@ class TabInfoCvController extends Controller
       ->with('persona')
       ->first();
 
-    $temp_info_vacunaciones = TempInfoVacuna::select('*')
-      ->where('info_validacion_id', $info_validacion->id)
-      ->with('documento_legajo.archivo', 'tipo_vacuna')
-      ->orderBy('id', 'ASC')
-      ->get();
+    $temp_info_cvs = TempInfoCv::where('info_validacion_id', $info_validacion->id)
+      ->with('temp_cv_exp_docencias', 'temp_cv_exp_cargos', 'temp_cv_exp_externas', 'temp_cv_exp_reconocimientos', 'temp_cv_exp_publicaciones', 'temp_cv_exp_evento_profesionales', 'temp_cv_exp_evento_sociales', 'temp_cv_exp_actividad_servicios', 'temp_cv_exp_reg_profesionales', 'temp_cv_exp_membresias')
+      ->first();
 
-    $info_vacunaciones = InfoVacuna::select('*')
-      ->where('persona_id',  $validacion->persona->id)
-      ->with('documento_legajo.archivo', 'tipo_vacuna')
-      ->orderBy('id', 'ASC')
-      ->get();
-
-    $tipo_vacunas = TipoVacuna::select('*')
-      ->orderBy('id', 'ASC')
-      ->get();
-
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosVacunaciones/index', compact('info_validacion','info_validaciones','temp_info_vacunaciones','info_vacunaciones', 'tipo_vacunas'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabCurriculums/index', compact('info_validacion','info_validaciones', 'validacion', 'temp_info_cvs'));
   }
 
   public function update(){

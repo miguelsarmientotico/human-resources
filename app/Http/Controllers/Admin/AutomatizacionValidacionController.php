@@ -30,16 +30,16 @@ class AutomatizacionValidacionController extends Controller
 
     $sortby = $request->sortby;
 
-    if ($sortby && !empty($sortby)) {                        
+    if ($sortby && !empty($sortby)) {
       $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
       $query = $query->orderBy($sortby, $sortdirection);
     }
     else {
       $query = $query->withTrashed();
-    }      
+    }
 
     return $query->paginate($request->size);
-  }  
+  }
 
   public function show(Validacion $validacion){
     //$validaciones = Validacion::select('*')->get();
@@ -117,9 +117,10 @@ class AutomatizacionValidacionController extends Controller
 
   public function update(Validacion $validacion, Request $request)
   {
+    dd($request);
     $info_validaciones_all = InfoValidacion::withTrashed()->select('*');
-    $info_validaciones = InfoValidacion::where("validacion_id", $validacion->id)->get(); 
-    $info_validaciones_trash = InfoValidacion::withTrashed()->where("validacion_id", $validacion->id)->get(); 
+    $info_validaciones = InfoValidacion::where("validacion_id", $validacion->id)->get();
+    $info_validaciones_trash = InfoValidacion::withTrashed()->where("validacion_id", $validacion->id)->get();
     $info_validaciones_a = $request->selected_tipo_validaciones;
     $info_validaciones_b = array_map(function($x){
       return $x['tipo_validacion_id'];
@@ -153,7 +154,7 @@ class AutomatizacionValidacionController extends Controller
         $info_validacion->restore();
       }
       catch(\Exception $e){
-        $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];           
+        $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];
       }
     }
     /*
@@ -168,6 +169,50 @@ class AutomatizacionValidacionController extends Controller
     */
     //return redirect()->route('escalafon.automatizacion_validaciones')->with($result);
     return redirect()->route('escalafon.automatizacion_validaciones');
+  }
+
+
+  public static function update_validacion(Validacion $validacion, Request $request)
+  {
+    $info_validaciones_all = InfoValidacion::withTrashed()->select('*');
+    $info_validaciones = InfoValidacion::where("validacion_id", $validacion->id)->get();
+    $info_validaciones_trash = InfoValidacion::withTrashed()->where("validacion_id", $validacion->id)->get();
+    $info_validaciones_a = $request->selected_tipo_validaciones;
+    $info_validaciones_b = array_map(function($x){
+      return $x['tipo_validacion_id'];
+    }, $info_validaciones->toArray());
+    $info_validaciones_c = array_map(function($x){
+      return $x['tipo_validacion_id'];
+    }, $info_validaciones_trash->toArray());
+
+    $info_validaciones_d = array_diff($info_validaciones_a, $info_validaciones_c);
+    foreach ($info_validaciones_d as $element) {
+      $info_validacion = new InfoValidacion;
+      $info_validacion->tipo_validacion_id = $element;
+      $info_validacion->validacion_id = $validacion->id;
+      $info_validacion->save();
+    }
+    $info_validaciones_e = array_diff($info_validaciones_c, $info_validaciones_a);
+    foreach ($info_validaciones_e as $element) {
+      $info_validacion = $info_validaciones_trash->where("tipo_validacion_id", $element)->first();
+      if($info_validacion->delete()){
+        $result = ['successMessage' => 'Info Validacion eliminada con éxito'];
+      }
+      else{
+        $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
+      }
+    }
+    $info_validaciones_f = array_unique(array_merge($info_validaciones_b, $info_validaciones_d));
+    $info_validaciones_g = array_diff($info_validaciones_a, $info_validaciones_f);
+    foreach ($info_validaciones_g as $element) {
+      try{
+        $info_validacion = $info_validaciones_trash->where("tipo_validacion_id", $element)->first();
+        $info_validacion->restore();
+      }
+      catch(\Exception $e){
+        $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];
+      }
+    }
   }
 
   public function destroy(Dependencia $dependencia){
@@ -198,8 +243,8 @@ class AutomatizacionValidacionController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function restore($id) 
-  {                   
+  public function restore($id)
+  {
     try {
       $dependencia = Dependencia::withTrashed()->findOrFail($id);
       $dependencia->restore();
@@ -214,8 +259,8 @@ class AutomatizacionValidacionController extends Controller
       $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     catch(\Exception $e) {
-      $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];           
-    }        
+      $result = ['errorMessage' => 'No se pudo restaurar el Dependencia'];
+    }
 
     /*
     $historial_usuario = new HistorialUsuarioController;
