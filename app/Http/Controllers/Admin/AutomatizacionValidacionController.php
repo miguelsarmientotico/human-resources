@@ -117,7 +117,6 @@ class AutomatizacionValidacionController extends Controller
 
   public function update(Validacion $validacion, Request $request)
   {
-    dd($request);
     $info_validaciones_all = InfoValidacion::withTrashed()->select('*');
     $info_validaciones = InfoValidacion::where("validacion_id", $validacion->id)->get();
     $info_validaciones_trash = InfoValidacion::withTrashed()->where("validacion_id", $validacion->id)->get();
