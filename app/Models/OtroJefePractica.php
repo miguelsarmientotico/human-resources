@@ -7,5 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class OtroJefePractica extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'otro_jefe_practicas';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'tiempo_id',
+  ];
+  public function otro_detalle(){
+    return $this->morphOne(OtroDetalle::class, 'tipo_otro');
+  }
 }

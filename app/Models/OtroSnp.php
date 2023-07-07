@@ -7,5 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class OtroSnp extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'otro_jefe_practicas';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'ingreso_id',
+  ];
+  public function otro_detalle(){
+    return $this->morphOne(OtroDetalle::class, 'tipo_otro');
+  }
 }

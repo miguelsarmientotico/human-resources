@@ -15,7 +15,10 @@ class CreateOtroJefePracticasTable extends Migration
     {
         Schema::create('otro_jefe_practicas', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('tiempo_id');
             $table->timestamps();
+            $table->softDeletes();
+            $table->foreign('tiempo_id')->references('id')->on('otro_jefe_practica_tiempos')->onUpdate('cascade');
         });
     }
 

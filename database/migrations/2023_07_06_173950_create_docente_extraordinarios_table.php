@@ -19,8 +19,8 @@ class CreateDocenteExtraordinariosTable extends Migration
             $table->unsignedInteger('tiempo_id');
             $table->timestamps();
             $table->softDeletes();
-            $table->foreign('modalidad_id')->references('id')->on('docente_extraordinario_modalidad')->onUpdate('cascade');
-            $table->foreign('tiempo_id')->references('id')->on('docente_extraordinario_tiempo')->onUpdate('cascade');
+            $table->foreign('modalidad_id')->references('id')->on('docente_extraordinario_modalidades')->onUpdate('cascade');
+            $table->foreign('tiempo_id')->references('id')->on('docente_extraordinario_tiempos')->onUpdate('cascade');
         });
     }
 

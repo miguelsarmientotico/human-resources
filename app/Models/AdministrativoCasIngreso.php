@@ -7,5 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class AdministrativoCasIngreso extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'administrativo_cas_ingresos';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'codigo',
+    'concepto',
+  ];
 }

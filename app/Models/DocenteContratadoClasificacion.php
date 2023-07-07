@@ -7,5 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class DocenteContratadoClasificacion extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'docente_contratado_clasificaciones';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'codigo',
+    'concepto',
+  ];
 }

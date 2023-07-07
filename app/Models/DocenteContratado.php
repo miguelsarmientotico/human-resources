@@ -7,5 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class DocenteContratado extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'docente_contratados';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'clasificacion_id',
+    'modalidad_id',
+  ];
+
+  public function docente_detalle(){
+    return $this->morphOne(DocenteDetalle::class, 'tipo_docente');
+  }
 }

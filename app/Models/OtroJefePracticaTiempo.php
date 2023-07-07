@@ -7,5 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class OtroJefePracticaTiempo extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'otro_jefe_practica_tiempos';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'codigo',
+    'concepto',
+  ];
 }

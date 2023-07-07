@@ -15,7 +15,10 @@ class CreateOtroSnpsTable extends Migration
     {
         Schema::create('otro_snps', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('ingreso_id');
             $table->timestamps();
+            $table->softDeletes();
+            $table->foreign('ingreso_id')->references('id')->on('otro_snp_ingresos')->onUpdate('cascade');
         });
     }
 

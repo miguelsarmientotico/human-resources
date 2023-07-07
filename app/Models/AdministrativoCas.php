@@ -7,5 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class AdministrativoCas extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'administrativo_cas';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'ingreso_id',
+  ];
+
+  public function administrativo_detalle(){
+    return $this->morphOne(AdministrativoDetalle::class, 'tipo_administrativo');
+  }
 }

@@ -7,5 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class DocenteExtraordinarioTiempo extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'docente_extraordinario_tiempos';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'codigo',
+    'concepto',
+  ];
 }

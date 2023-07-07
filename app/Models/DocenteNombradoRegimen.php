@@ -7,5 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class DocenteNombradoRegimen extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'docente_nombrado_regimenes';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'codigo',
+    'concepto',
+  ];
 }

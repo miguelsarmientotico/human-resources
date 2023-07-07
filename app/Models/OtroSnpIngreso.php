@@ -7,5 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class OtroSnpIngreso extends Model
 {
-    use HasFactory;
+  use HasFactory,SoftDeletes;
+  protected $table = 'otro_snp_ingresos';
+  public $timestamps = true;
+
+  protected $fillable = [
+    'id',
+    'codigo',
+    'concepto',
+  ];
 }
