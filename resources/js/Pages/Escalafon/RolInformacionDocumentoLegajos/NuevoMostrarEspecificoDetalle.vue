@@ -143,15 +143,451 @@
                           {{ errors.rol.message }}
                         </div>
                       </b-form-group>
-                      <b-form-group id="input-group-2" label="Seleccionar Tipo de Trabajador:" label-for="input-2">
-                        <v-select v-model="formRolInformacion.tipo_trabajador_id" :options="tipo_trabajadores"
-                          label="nombre" value="id" :reduce="(tipo_trabajadore) => tipo_trabajadore.id"
-                          placeholder="Búsqueda por Tipo de Trabajador" :disabled="accionRol == 'Mostrar'"
-                          class="mt-0 input" size="lg" style="border-radius:8px;" trim />
-                        <div v-if="errors.rol.value" class="text-danger">
-                          {{ errors.rol.message }}
-                        </div>
-                      </b-form-group>
+                      <b-card title="Detalle del Trabajador" tag="article" class="mb-2">
+                        <!--Trabajador -->
+                        <b-form-group 
+                          id="input-group-2" 
+                          label="Tipo de Trabajador:"
+                          label-for="input-2"
+                        >
+                          <v-select 
+                            v-model="trabajador_detalle_form.primer_dato" 
+                            value="trabajador_detalle_form.primer_dato"
+                            label="nombre" 
+                            placeholder="Búsqueda por Tipo de Trabajador" 
+                            :options="tipo_trabajadores"
+                            :reduce="(tipo_trabajador) => tipo_trabajador.codigo"
+                            :disabled="accionRol == 'Mostrar'"
+                            class="mt-0 input" 
+                            size="lg" 
+                            style="border-radius:8px;" 
+                            trim 
+                          />
+                          <div v-if="errors.rol.value" class="text-danger">
+                            {{ errors.rol.message }}
+                          </div>
+                        </b-form-group>
+
+                        <!--Docente -->
+                        <template v-if="trabajador_detalle_form.primer_dato==='docente'">
+                          <b-form-group 
+                            id="input-group-2" 
+                            label="Tipo de Docente:"
+                            label-for="input-2"
+                          >
+                            <v-select 
+                              v-model="trabajador_detalle_form.segundo_dato"
+                              value="trabajador_detalle_form.segundo_dato"
+                              label="nombre"
+                              placeholder="Búsqueda por Docente"
+                              :options="tipo_docentes"
+                              :reduce="(tipo_docente) => tipo_docente.codigo"
+                              :disabled="accionRol == 'Mostrar'"
+                              class="mt-0 input"
+                              size="lg"
+                              style="border-radius:8px;"
+                              trim
+                              @input="actualizarTercerDato"
+                            />
+                            <div v-if="errors.rol.value" class="text-danger">
+                              {{ errors.rol.message }}
+                            </div>
+                          </b-form-group>
+                          <!--Docente Nombrado-->
+                          <template v-if="trabajador_detalle_form.segundo_dato==='nombrado'">
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Categoria:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.categoria_id" 
+                                :options="docente_nombrado_categorias"
+                                label="concepto" 
+                                :reduce="(docente_nombrado_categoria) => docente_nombrado_categoria.id"
+                                placeholder="Búsqueda por Categorias" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Regimen:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.regimen_id" 
+                                :options="docente_nombrado_regimenes"
+                                label="concepto" 
+                                :reduce="(docente_nombrado_regimen) => docente_nombrado_regimen.id"
+                                placeholder="Búsqueda por Regimenes" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                          </template>
+                          <!--Docente Contratado-->
+                          <template v-if="trabajador_detalle_form.segundo_dato==='contratado'">
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Modalidad:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.modalidad_id" 
+                                :options="docente_contratado_modalidades"
+                                label="concepto" 
+                                :reduce="(docente_contratado_modalidad) => docente_contratado_modalidad.id"
+                                placeholder="Búsqueda por Modalidad" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Clasificacion:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.clasificacion_id" 
+                                :options="docente_contratado_clasificaciones"
+                                label="concepto" 
+                                :reduce="(docente_contratado_clasificacion) => docente_contratado_clasificacion.id"
+                                placeholder="Búsqueda por Clasificacion" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                          </template>
+                          <!--Docente Extraordinario-->
+                          <template v-if="trabajador_detalle_form.segundo_dato==='extraordinario'">
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Modalidad:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.modalidad_id" 
+                                :options="docente_extraordinario_modalidades"
+                                label="concepto" 
+                                :reduce="(docente_extraordinario_modalidad) => docente_extraordinario_modalidad.id"
+                                placeholder="Búsqueda por Modalidad" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Clasificacion:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.tiempo_id" 
+                                :options="docente_extraordinario_tiempos"
+                                label="concepto" 
+                                :reduce="(docente_extraordinario_tiempo) => docente_extraordinario_tiempo.id"
+                                placeholder="Búsqueda por Tiempo" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                          </template>
+                        </template>
+                        <!--Administrativo-->
+                        <template v-if="trabajador_detalle_form.primer_dato==='administrativo'">
+                          <b-form-group 
+                            id="input-group-2" 
+                            label="Tipo de Administrativo:"
+                            label-for="input-2"
+                          >
+                            <v-select 
+                              v-model="trabajador_detalle_form.segundo_dato"
+                              value="trabajador_detalle_form.segundo_dato"
+                              label="nombre"
+                              placeholder="Búsqueda por Administrativo"
+                              :options="tipo_administrativos"
+                              :reduce="(tipo_administrativo) => tipo_administrativo.codigo"
+                              :disabled="accionRol == 'Mostrar'"
+                              class="mt-0 input"
+                              size="lg"
+                              style="border-radius:8px;"
+                              trim
+                              @input="actualizarTercerDato"
+                            />
+                            <div v-if="errors.rol.value" class="text-danger">
+                              {{ errors.rol.message }}
+                            </div>
+                          </b-form-group>
+                          <!--Administrativo Nombrado-->
+                          <template v-if="trabajador_detalle_form.segundo_dato==='nombrado'">
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Ingreso:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id" 
+                                :options="administrativo_nombrado_ingresos"
+                                label="concepto" 
+                                :reduce="(administrativo_nombrado_ingreso) => administrativo_nombrado_ingreso.id"
+                                placeholder="Búsqueda por Ingresos" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Grupo Ocupacional:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.grupo_ocupacional_id" 
+                                :options="administrativo_nombrado_grupo_ocupacionales"
+                                label="concepto" 
+                                :reduce="(administrativo_nombrado_grupo_ocupacional) => administrativo_nombrado_grupo_ocupacional.id"
+                                placeholder="Búsqueda por Grupo Ocupacional" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Nivel Remunerativo:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.nivel_remunerativo_id" 
+                                :options="administrativo_nombrado_nivel_remunerativos"
+                                label="concepto" 
+                                :reduce="(administrativo_nombrado_nivel_remunerativo) => administrativo_nombrado_nivel_remunerativo.id"
+                                placeholder="Búsqueda por Nivel Remunerativo" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                          </template>
+                          <!--Administrativo CAS-->
+                          <template v-if="trabajador_detalle_form.segundo_dato==='cas'">
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Ingreso:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id" 
+                                :options="administrativo_cas_ingresos"
+                                label="concepto" 
+                                :reduce="(administrativo_cas_ingreso) => administrativo_cas_ingreso.id"
+                                placeholder="Búsqueda por Ingreso" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                          </template>
+                          <!--Administrativo Plazo Fijo-->
+                          <template v-if="trabajador_detalle_form.segundo_dato==='plazo_fijo'">
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Ingreso:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id" 
+                                :options="administrativo_plazo_fijo_ingresos"
+                                label="concepto" 
+                                :reduce="(administrativo_plazo_fijo_ingreso) => administrativo_plazo_fijo_ingreso.id"
+                                placeholder="Búsqueda por Ingresos" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Grupo Ocupacional:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.grupo_ocupacional_id" 
+                                :options="administrativo_plazo_fijo_grupo_ocupacionales"
+                                label="concepto" 
+                                :reduce="(administrativo_plazo_fijo_grupo_ocupacional) => administrativo_plazo_fijo_grupo_ocupacional.id"
+                                placeholder="Búsqueda por Grupo Ocupacional" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Nivel Remunerativo:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.nivel_remunerativo_id" 
+                                :options="administrativo_plazo_fijo_nivel_remunerativos"
+                                label="concepto" 
+                                :reduce="(administrativo_plazo_fijo_nivel_remunerativo) => administrativo_plazo_fijo_nivel_remunerativo.id"
+                                placeholder="Búsqueda por Nivel Remunerativo" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                          </template>
+                        </template>
+                        <!--Otro-->
+                        <template v-if="trabajador_detalle_form.primer_dato==='otro'">
+                          <b-form-group 
+                            id="input-group-2" 
+                            label="Tipo :"
+                            label-for="input-2"
+                          >
+                            <v-select 
+                              v-model="trabajador_detalle_form.segundo_dato"
+                              value="trabajador_detalle_form.segundo_dato"
+                              label="nombre"
+                              placeholder="Búsqueda"
+                              :options="tipo_otros"
+                              :reduce="(tipo_otro) => tipo_otro.codigo"
+                              :disabled="accionRol == 'Mostrar'"
+                              class="mt-0 input"
+                              size="lg"
+                              style="border-radius:8px;"
+                              trim
+                              @input="actualizarTercerDato"
+                            />
+                            <div v-if="errors.rol.value" class="text-danger">
+                              {{ errors.rol.message }}
+                            </div>
+                          </b-form-group>
+                          <!--Otro Jefe de Practica-->
+                          <template v-if="trabajador_detalle_form.segundo_dato==='jefe_practica'">
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Tiempo:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.tiempo_id" 
+                                :options="otro_jefe_practica_tiempos"
+                                label="concepto" 
+                                :reduce="(otro_jefe_practica_tiempo) => otro_jefe_practica_tiempo.id"
+                                placeholder="Búsqueda por Tiempo" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                          </template>
+                          <!--Otro SNP-->
+                          <template v-if="trabajador_detalle_form.segundo_dato==='snp'">
+                            <b-form-group 
+                              id="input-group-2" 
+                              label="Ingreso:"
+                              label-for="input-2"
+                            >
+                              <v-select 
+                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id" 
+                                :options="otro_snp_ingresos"
+                                label="concepto" 
+                                :reduce="(otro_snp_ingreso) => otro_snp_ingreso.id"
+                                placeholder="Búsqueda por Ingreso" 
+                                :disabled="accionRol == 'Mostrar'"
+                                class="mt-0 input" 
+                                size="lg" 
+                                style="border-radius:8px;" 
+                                trim 
+                              />
+                              <div v-if="errors.rol.value" class="text-danger">
+                                {{ errors.rol.message }}
+                              </div>
+                            </b-form-group>
+                          </template>
+                        </template>
+                      </b-card>
+
+                      <template v-if="trabajador_detalle_form.segundo_dato==='snp'">
                       <b-form-group id="input-group-2" label="Seleccionar Condicion del Trabajador:"
                         label-for="input-2">
                         <v-select v-model="formRolInformacion.condicion_trabajador_id"
@@ -174,6 +610,7 @@
                           {{ errors.rol.message }}
                         </div>
                       </b-form-group>
+                      </template>
                       <b-form-group id="input-group-2" label="Dependencia del Trabajador:" label-for="input-2">
                         <v-select v-model="formRolInformacion.dependencia_id" :options="dependenciasOrdenadas"
                           label="nombre" value="id" :reduce="(dependencia) => dependencia.id"
@@ -852,6 +1289,9 @@ import JsonExcel from "vue-json-excel";
 export default {
   name: "ubigeos.mostrar",
   props: [
+    'tipo_trabajadores',
+    'tipo_docentes',
+    'tipo_administrativos',
     "roles",
     "rol_usuarios",
     "persona",
@@ -864,7 +1304,6 @@ export default {
     'ingresos',
     'reconocimientos',
     'tipo_periodos',
-    'tipo_trabajadores',
     'condicion_trabajadores',
     'categoria_trabajadores',
     'dependencias',
@@ -879,7 +1318,22 @@ export default {
     "lista_patrimonio_concepto",
     "documento_patrimonio_conceptos",
     "tipo_movimiento",
-    "documento_patrimonio_concepto_planillas"
+    "documento_patrimonio_concepto_planillas",
+    "docente_nombrado_categorias",
+    "docente_nombrado_regimenes",
+    "docente_contratado_modalidades",
+    "docente_contratado_clasificaciones",
+    "docente_extraordinario_modalidades",
+    "docente_extraordinario_tiempos",
+    "administrativo_nombrado_ingresos",
+    "administrativo_nombrado_grupo_ocupacionales",
+    "administrativo_nombrado_nivel_remunerativos",
+    "administrativo_cas_ingresos",
+    "administrativo_plazo_fijo_ingresos",
+    "administrativo_plazo_fijo_grupo_ocupacionales",
+    "administrativo_plazo_fijo_nivel_remunerativos",
+    "otro_jefe_practica_tiempos",
+    "otro_snp_ingresos"
   ],
   components: {
     AdminLayout,
@@ -1237,7 +1691,13 @@ export default {
         tipo_eventos: [],
         fecha_inicio: "",
         fecha_fin: ""
-      }
+      },
+      trabajador_detalle_form: {
+        primer_dato: null,
+        segundo_dato: null,
+        tercer_dato: null
+
+      },
     };
   },
   beforeUpdate() {
@@ -1374,6 +1834,75 @@ export default {
     },
   },
   methods: {
+    actualizarTercerDato(){
+      const primer_dato = this.trabajador_detalle_form.primer_dato;
+      const segundo_dato = this.trabajador_detalle_form.segundo_dato;
+      if(primer_dato === 'docente'){
+        switch (segundo_dato){
+          case 'nombrado':
+            this.trabajador_detalle_form.tercer_dato = {
+              categoria_id: null,
+              regimen_id: null,
+            };
+            break;
+          case 'contratado':
+            this.trabajador_detalle_form.tercer_dato = {
+              modalidad_id: null,
+              clasificacion_id: null,
+            };
+            break;
+          case 'extraordinario':
+            this.trabajador_detalle_form.tercer_dato = {
+              modalidad_id: null,
+              tiempo_id: null,
+            };
+            break;
+          default:
+            break;
+        }
+      }
+      if(primer_dato === 'administrativo'){
+        switch (segundo_dato){
+          case 'nombrado':
+            this.trabajador_detalle_form.tercer_dato = {
+              ingreso_id: null,
+              grupo_ocupacional_id: null,
+              nivel_remunerativo_id: null,
+            };
+            break;
+          case 'cas':
+            this.trabajador_detalle_form.tercer_dato = {
+              ingreso_id: null,
+            };
+            break;
+          case 'plazo_fijo':
+            this.trabajador_detalle_form.tercer_dato = {
+              ingreso_id: null,
+              grupo_ocupacional_id: null,
+              nivel_remunerativo_id: null,
+            };
+            break;
+          default:
+            break;
+        }
+      }
+      if(primer_dato === 'otro'){
+        switch (segundo_dato){
+          case 'jefe_practica':
+            this.trabajador_detalle_form.tercer_dato = {
+              tiempo_id: null,
+            };
+            break;
+          case 'snp':
+            this.trabajador_detalle_form.tercer_dato = {
+              ingreso_id: null,
+            };
+            break;
+          default:
+            break;
+        }
+      }
+    },
     getName() {
       return (
         "historial.xls"
@@ -1716,7 +2245,11 @@ export default {
         this.errors.codigo.value = true;
         return;
       }
-      await this.$inertia.post(route("escalafon.rolstore"), this.formRolInformacion);
+      console.log(this.trabajador_detalle_form);
+      await this.$inertia.post(route("escalafon.rolstore"), {
+        ...this.formRolInformacion,
+        ...this.trabajador_detalle_form
+      });
       this.formRolInformacion = this.$page.props.successMessage.rol_informacion_documento_legajo;
       this.tabRol = true;
       this.rol_informacion_documento_legajo = this.$page.props.successMessage.rol_informacion_documento_legajo;
