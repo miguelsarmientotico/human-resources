@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class AdministrativoDetalle extends Model
 {
@@ -23,5 +24,23 @@ class AdministrativoDetalle extends Model
 
   public function tipo_administrativo(){
     return $this->morphTo();
+  }
+
+  public static function tipo_administrativos(){
+    $tipo_administrativos = [
+      'nombrado' => [
+        'nombre' => 'NOMBRADO',
+        'model' => 'App\Models\AdministrativoNombrado'
+      ],
+      'cas' => [
+        'nombre' => 'CAS',
+        'model' => 'App\Models\AdministrativoCas'
+      ],
+      'plazo_fijo' => [
+        'nombre' => 'PLAZO FIJO',
+        'model' => 'App\Models\AdministrativoPlazoFijo'
+      ]
+    ];
+    return $tipo_administrativos;
   }
 }

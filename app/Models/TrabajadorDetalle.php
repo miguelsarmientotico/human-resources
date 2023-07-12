@@ -23,14 +23,22 @@ class TrabajadorDetalle extends Model
   }
   public static function tipo_trabajadores(){
     $tipo_trabajadores = [
-      'docente' => [
-        'nombre' => 'docente',
-        'model' => 'App\Models\DocenteDetalle'
+      [
+        'nombre' => 'DOCENTE',
+        'codigo' => 'docente',
+        'model' => 'DocenteDetalle'
       ],
-      'administrativo' => [
-        'nombre' => 'administrativo',
-        'model' => 'App\Models\AdministrativoDetalle'
+      [
+        'nombre' => 'ADMINISTRATIVO',
+        'codigo' => 'administrativo',
+        'model' => 'AdministrativoDetalle'
+      ],
+      [
+        'nombre' => 'OTRO',
+        'codigo' => 'otro',
+        'model' => 'OtroDetalle'
       ]
+ 
     ];
     return $tipo_trabajadores;
   }

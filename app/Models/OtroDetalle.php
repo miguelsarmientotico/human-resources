@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class OtroDetalle extends Model
 {
@@ -23,5 +24,19 @@ class OtroDetalle extends Model
 
   public function tipo_otro(){
     return $this->morphTo();
+  }
+
+  public static function tipo_otros(){
+    $tipo_otros = [
+      'jefe_practica' => [
+        'nombre' => 'JEFE DE PRACTICA',
+        'model' => 'App\Models\OtroJefePractica'
+      ],
+      'snp' => [
+        'nombre' => 'SNP',
+        'model' => 'App\Models\OtroSnp'
+      ]
+    ];
+    return $tipo_otros;
   }
 }
