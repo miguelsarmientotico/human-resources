@@ -18,7 +18,7 @@
               <b-tabs pills card vertical> 
                 <!-- CV DOCENTES ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
       
-                <b-tab  title-item-class="mytab">
+                <!-- <b-tab  title-item-class="mytab">
                   <template v-slot:title>
                     <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
                     Datos Personales
@@ -35,9 +35,9 @@
                           </b-card-body>
                     </b-container>
                   </b-card-text>
-                </b-tab>
+                </b-tab> -->
 
-
+<!-- 
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
@@ -56,7 +56,7 @@
                             </b-card-body>
                     </b-container>
                   </b-card-text>
-                </b-tab>
+                </b-tab> -->
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
@@ -590,8 +590,6 @@
   export default {
     name: "trabajador.datos-personales.index",
     props: [
-      "personal",
-      "info_educacion",
       "info_exp_docencia",
       "info_cargo",
       "info_menbresia",

@@ -21,27 +21,41 @@ class TrabajadorOtrosController extends Controller
     }
     public function show(){
 
-        $info_validacion = Persona::select('info_validaciones.*')
-        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
-        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-
+      
         
         // CV DATOS PERSONALES DOCENTE
-        $personal = TempInfoCv::select('temp_cv_datos_personales.*')
-        ->join('temp_cv_datos_personales', 'temp_info_cvs.temp_cv_datos_personales_id', '=', 'temp_cv_datos_personales.id')     
-        ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
-        ->first();
+        // $personal = TempInfoCv::select('temp_cv_datos_personales.*')
+        // ->join('temp_cv_datos_personales', 'temp_info_cvs.temp_cv_datos_personales_id', '=', 'temp_cv_datos_personales.id')     
+        // ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
+        // ->first();
         
         //CV DATOS INFO EDUCACION
-        $info_educacion = TempInfoCv::select('temp_cv_estudios.*')
-        ->join('temp_cv_estudios', 'temp_cv_estudios.temp_info_cv_id', '=', 'temp_info_cvs.id')     
-        ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
-        ->orderBy('temp_cv_estudios.id', 'ASC')
-        ->get();
+        // $info_educacion = TempInfoCv::select('temp_cv_estudios.*')
+        // ->join('temp_cv_estudios', 'temp_cv_estudios.temp_info_cv_id', '=', 'temp_info_cvs.id')     
+        // ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
+        // ->orderBy('temp_cv_estudios.id', 'ASC')
+        // ->get();
+    $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',9)->first();
+    $temp_info_cvs = TempInfoCv::where('info_validacion_id','=',$info_validacion->validacion_id)->first();
 
+    $state_temp = false;
+    if(!$temp_info_cvs){
+        \Log::info("no tiene");
+        $info_cv = new TempInfoCv;
+        $info_cv->info_validacion_id = $info_validacion->validacion_id;
+        //$info_cv->save();
+        if($info_cv->save()){
+          $state_temp = true;
+        }
+    }else{
+      $state_temp = true;
+    }
 
+    if($state_temp){
         //LISTA EXPERIENCIA UNIVERSITARIA
         $info_exp_docencia = TempInfoCv::select('temp_cv_exp_docencias.*')
         ->join('temp_cv_exp_docencias', 'temp_cv_exp_docencias.temp_info_cv_id', '=', 'temp_info_cvs.id')     
@@ -114,11 +128,8 @@ class TrabajadorOtrosController extends Controller
       ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
       ->orderBy('temp_cv_exp_reg_profesionales.id', 'ASC')
       ->get();
-
-        
-
-        return Inertia::render('Trabajador/ListarTrabajadorOtros',compact('personal',
-        'info_educacion','info_exp_docencia','info_cargo','info_menbresia','info_reconocimiento','info_evento_social','info_publicacion','info_eventos','info_externa','info_servicio','info_registro'));
+        return Inertia::render('Trabajador/ListarTrabajadorOtros',compact('info_exp_docencia','info_cargo','info_menbresia','info_reconocimiento','info_evento_social','info_publicacion','info_eventos','info_externa','info_servicio','info_registro'));
+      }
     }
     
    
