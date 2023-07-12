@@ -284,7 +284,7 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-pn', [TrabajadorController::class, 'actualizarPn'])->name('actualizar_pn');
 
     // CV DATOS PERONALES
-    // Route::get('/datos-personales-otros', [TrabajadorOtrosController::class, 'show'])->name('datos-personales-otros.index');
+    Route::get('/datos-personales-otros', [TrabajadorOtrosController::class, 'show'])->name('datos-personales-otros.index');
     // Route::resource('cvpersonales', TempCvDatoPersonalController::class)->parameters(['cvpersonales' => 'cvpersonale']);
     // // CV EDUCACION
     // Route::resource('cveducaciones', TempCvEstudioController::class)->parameters(['cveducaciones' => 'cveducacion']);
