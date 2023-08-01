@@ -11,19 +11,21 @@
         </div>
         <b-card no-body>
 
-          <b-alert show>Servicio</b-alert>
-          <b-tabs content-class="mt-3"  pills card> 
+          <b-alert show>Actividades de servicio:
+(Consultor, evaluador, etc.)</b-alert>
+<b-tabs  v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
             <div v-for="(input, i) in servicioForm" :key="i">
-              <b-tab :title="`Servicio #${i+1}`" active>
+              <b-tab :title="`Actividad de servicio #${i+1}`" active>
                 <b-card-text>
               <b-col>
                   <b-row>
                         <b-col
                         class="text-right">
-                          <b-button 
+                        <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
+                          <!-- <b-button 
                           style="background-color:white; border-color:white" @click="remove(i)" size="sm">
                             <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                          </b-button>
+                          </b-button> -->
                         </b-col>
                       
                   </b-row>
@@ -32,16 +34,16 @@
 
                     <b-col cols="6">
                       <b-form-group 
-                      label="Organización"
+                      label="Institución / Organización"
                       :class="{ 'required': !input.organizacion }"
-                      :invalid-feedback="input.organizacion ? null : 'Campo Organización obligatorio'"
+                      :invalid-feedback="input.organizacion ? null : 'Campo Institución / Organización obligatorio'"
                       :state="(!input.organizacion && save) ? false : true"
                       >                     
                         <b-form-input
                         v-model="input.organizacion"
                         :readonly="accion == 'Mostrar'"
                         class="input"
-                        placeholder="Organización"
+                        placeholder="Institución / Organización"
                         autocomplete="off"
                         trim
                         ></b-form-input>
@@ -167,7 +169,7 @@
                                   
                                 </label>
                               </div>
-                              <div v-if="save && !input.status_doc" style="display: flex; justify-content: center; align-items: center;">
+                              <div v-if="save && !input.validation_file" style="display: flex; justify-content: center; align-items: center;">
                                 <p style="font-style: italic; color: red;">seleccione archivo</p>
                               </div>
                           </div>
@@ -185,9 +187,8 @@
                   <b-nav-item role="presentation"  
                   @click="add" 
                   href="#"
-                  :disabled="accion == 'Mostrar'" 
                   >
-                    Nuevo estudio <b-icon icon="plus-square"></b-icon>
+                    Nueva Actividad <b-icon icon="plus-square"></b-icon>
                   </b-nav-item>
               </template>
             </b-tabs>
@@ -227,7 +228,7 @@
                 >Editar</b-button
               >
                 <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
-                Actualizar
+                Actualizar / Registrar
               </b-button>
             </b-col>
           </b-row>
@@ -287,6 +288,8 @@
           file_doc:null,
           has_file:false,
           update_file:false,
+          validation_file:false,
+          remove :false,
         }],
         save:false,
         length_info_numero:0,
@@ -328,6 +331,16 @@
       this.servicioForm.splice(index, 1);
       this.$forceUpdate();
     },
+    onTabChange(newTab) {
+      this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
+      if(this.servicioForm[this.currentTab].id != null){
+        this.accion = "Mostrar";
+      }else{
+        this.accion = "Editar";
+      }
+      console.log('Se cambió a la pestaña:', this.currentTab);
+      // Realiza acciones adicionales según el índice de la pestaña activa (this.currentTab).
+    },
     addActualizar(){
       this.servicioForm.splice(0, 1);
       this.info_servicio.forEach(element => {
@@ -341,6 +354,8 @@
           archivo_id:element.archivo_id,
           has_file:true,
           update_file:false,
+          validation_file:true,
+          remove:false,
           }
         );
         this.files.push(
@@ -362,6 +377,8 @@
           archivo_id:null,
           update_file:false,
           has_file:false,
+          validation_file:false,
+          remove:true,
       });
       this.files.push({
           file_doc: null,
@@ -373,7 +390,7 @@
         .post(`api/grad_tipos_academicos/tipo-grados`)
         .then(response => {
           console.log("LA DATA ES",response.data);
-          debugger;
+      
           this.grados = response.data;
         })
         .catch(function (error) {
@@ -403,10 +420,11 @@
         if(!element.organizacion  || element.organizacion == ''
            || !element.descripcion || element.descripcion =='' 
            || !element.fecha_inicio || element.fecha_inicio == '' 
-           || !element.fecha_fin || element.fecha_fin == ''
+           || !element.fecha_fin || element.fecha_fin == ''||
+           !this.servicioForm[j].validation_file
            ){
-            console.log("Falta validar");
-            this.show_mensaje("Corregir en Servicio "+(j+1),false)
+            // console.log("Falta validar");
+            this.show_mensaje("Corregir Servicio "+(j+1),false)
             state =true;  
         }
         j++;
@@ -443,6 +461,7 @@
               this.servicioForm[j].id =element.id;
               this.servicioForm[j].archivo_id = element.archivo_id;
               this.servicioForm[j].update_file = false;
+              this.servicioForm[j].remove = false;
               j++;
             });
             this.$forceUpdate();
@@ -483,6 +502,7 @@
               this.servicioForm[j].id =element.id;
               this.servicioForm[j].archivo_id = element.archivo_id;
               this.servicioForm[j].update_file = false;
+              this.servicioForm[j].remove = false;
               j++;
           });
           this.show_mensaje(response.data.mensaje, response.data.status);
@@ -522,6 +542,7 @@
       this.servicioForm[i].file_doc = event.target.files[0];
       this.servicioForm[i].has_file = true;
       this.servicioForm[i].update_file = true;
+      this.servicioForm[i].validation_file = true;
       this.files[i].file_doc =  event.target.files[0];
       this.$forceUpdate();
       //this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false

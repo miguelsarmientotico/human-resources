@@ -7,7 +7,8 @@
         ></b-spinner>
       </div>
       <b-card no-body>
-        <b-tabs content-class="mt-3"  pills card> 
+        <b-alert show> Experiencia en cargos directivos / administrativos universitarios</b-alert>
+        <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in cargoForm" :key="i">
             <b-tab :title="`Cargo #${i+1}`" active>
               <b-card-text>
@@ -15,10 +16,11 @@
                 <b-row>
                       <b-col
                       class="text-right">
-                        <b-button 
+                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
+                        <!-- <b-button 
                         style="background-color:white; border-color:white" @click="remove(i)" size="sm">
                           <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button>
+                        </b-button> -->
                       </b-col>
                     
                 </b-row>
@@ -164,7 +166,7 @@
                                 
                               </label>
                             </div>
-                            <div v-if="save && !input.status_doc" style="display: flex; justify-content: center; align-items: center;">
+                            <div v-if="save && !input.validation_file" style="display: flex; justify-content: center; align-items: center;">
                               <p style="font-style: italic; color: red;">seleccione archivo</p>
                             </div>
                         </div>
@@ -182,9 +184,8 @@
                 <b-nav-item role="presentation"  
                 @click="add" 
                 href="#"
-                :disabled="accion == 'Mostrar'" 
                 >
-                  Nuevo estudio <b-icon icon="plus-square"></b-icon>
+                  Nuevo Cargo <b-icon icon="plus-square"></b-icon>
                 </b-nav-item>
             </template>
           </b-tabs>
@@ -224,7 +225,7 @@
               >Editar</b-button
             >
               <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
-              Actualizar
+                Actualizar / Registrar
             </b-button>
           </b-col>
         </b-row>
@@ -243,6 +244,7 @@ export default {
   },
   data() {
     return {
+      currentTab: 0,
       tamaño_maximo_archivo:null,
       es_pdf:null,
       id_archivo: null,
@@ -284,6 +286,8 @@ export default {
         file_doc:null,
         has_file:false,
         update_file:false,
+        validation_file:false,
+        remove :false,
       }],
       save:false,
       length_info_numero:0,
@@ -315,6 +319,16 @@ export default {
     this.cargoForm.splice(index, 1);
     this.$forceUpdate();
   },
+  onTabChange(newTab) {
+      this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
+      if(this.cargoForm[this.currentTab].id != null){
+        this.accion = "Mostrar";
+      }else{
+        this.accion = "Editar";
+      }
+      console.log('Se cambió a la pestaña:', this.currentTab);
+      // Realiza acciones adicionales según el índice de la pestaña activa (this.currentTab).
+    },
   addActualizar(){
     this.cargoForm.splice(0, 1);
     this.info_cargo.forEach(element => {
@@ -328,6 +342,8 @@ export default {
         archivo_id:element.archivo_id,
         has_file:true,
         update_file:false,
+        validation_file:true,
+        remove:false,
         }
       );
       this.files.push(
@@ -349,6 +365,8 @@ export default {
         archivo_id:null,
         update_file:false,
         has_file:false,
+        validation_file:false,
+        remove:true,
     });
     this.files.push({
         file_doc: null,
@@ -391,6 +409,7 @@ export default {
          || !element.cargo || element.cargo=='' 
          || !element.fecha_inicio || element.fecha_inicio == '' 
          || !element.fecha_fin || element.fecha_fin == ''
+         ||  !this.cargoForm[j].validation_file
          ){
           this.show_mensaje("Corregir en Cargo "+(j+1),false)
           state =true;  
@@ -429,6 +448,7 @@ export default {
             this.cargoForm[j].id =element.id;
             this.cargoForm[j].archivo_id = element.archivo_id;
             this.cargoForm[j].update_file = false;
+            this.cargoForm[j].remove = false;
             j++;
           });
           this.$forceUpdate();
@@ -469,6 +489,7 @@ export default {
             this.cargoForm[j].id =element.id;
             this.cargoForm[j].archivo_id = element.archivo_id;
             this.cargoForm[j].update_file = false;
+            this.cargoForm[j].remove = false;
             j++;
         });
         this.show_mensaje(response.data.mensaje, response.data.status);
@@ -508,6 +529,7 @@ export default {
     this.cargoForm[i].file_doc = event.target.files[0];
     this.cargoForm[i].has_file = true;
     this.cargoForm[i].update_file = true;
+    this.cargoForm[i].validation_file = true;
     this.files[i].file_doc =  event.target.files[0];
     this.$forceUpdate();
     //this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false

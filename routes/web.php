@@ -731,6 +731,9 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::resource('busqueda', BusquedaController::class);
 
     // Reportes
+
+    Route::get('/ccreportePersonas', [ReporteControllerGeneral::class, 'getReportePersonas'])->name('ccreportePersonas');
+
     Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
 
     Route::get('/ccrelacionados', [ReporteControllerGeneral::class, 'getReporteRecursosHumanosRelacionados'])->name('ccrelacionados');

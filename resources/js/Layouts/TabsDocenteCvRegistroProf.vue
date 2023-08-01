@@ -11,8 +11,9 @@
       </div>
       <b-card no-body>
 
-        <b-alert show>Registro</b-alert>
-        <b-tabs content-class="mt-3"  pills card> 
+        <b-alert show> Registro o Licencia Profesional:
+(Código de colegio profesional, código de investigador, etc.) </b-alert>
+<b-tabs  v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in registroForm" :key="i">
             <b-tab :title="`Registro #${i+1}`" active>
               <b-card-text>
@@ -20,10 +21,12 @@
                 <b-row>
                       <b-col
                       class="text-right">
-                        <b-button 
+
+                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
+                        <!-- <b-button 
                         style="background-color:white; border-color:white" @click="remove(i)" size="sm">
                           <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button>
+                        </b-button> -->
                       </b-col>
                     
                 </b-row>
@@ -31,7 +34,7 @@
                   <!--INICIOOOO-->
                   <b-col cols="6">
                     <b-form-group 
-                    label="Organización"
+                    label="Institución / Organización"
                     :class="{ 'required': !input.organizacion }"
                     :invalid-feedback="input.organizacion ? null : 'Campo Organización obligatorio'"
                     :state="(!input.organizacion && save) ? false : true"
@@ -40,7 +43,7 @@
                       v-model="input.organizacion"
                       :readonly="accion == 'Mostrar'"
                       class="input"
-                      placeholder="Organización"
+                      placeholder="Institución / Organización"
                       autocomplete="off"
                       trim
                       ></b-form-input>
@@ -78,7 +81,7 @@
                       v-model="input.estado"
                       size="sm"
                       :disabled="accion == 'Mostrar'"
-                      :options="listaDisciplina"
+                      :options="listState"
                       class="mt-0 input"
                       trim
                       >
@@ -144,7 +147,7 @@
                                 
                               </label>
                             </div>
-                            <div v-if="save && !input.status_doc" style="display: flex; justify-content: center; align-items: center;">
+                            <div v-if="save && !input.validation_file" style="display: flex; justify-content: center; align-items: center;">
                               <p style="font-style: italic; color: red;">seleccione archivo</p>
                             </div>
                         </div>
@@ -162,9 +165,9 @@
                 <b-nav-item role="presentation"  
                 @click="add" 
                 href="#"
-                :disabled="accion == 'Mostrar'" 
+              
                 >
-                  Nuevo registro <b-icon icon="plus-square"></b-icon>
+                  Nuevo Registro <b-icon icon="plus-square"></b-icon>
                 </b-nav-item>
             </template>
           </b-tabs>
@@ -204,7 +207,7 @@
               >Editar</b-button
             >
               <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
-              Actualizar
+              Actualizar / Registrar
             </b-button>
           </b-col>
         </b-row>
@@ -223,6 +226,7 @@ export default {
   },
   data() {
     return {
+      currentTab: 0,
       tamaño_maximo_archivo:null,
       es_pdf:null,
       id_archivo: null,
@@ -252,6 +256,15 @@ export default {
           text:"Segunda especialidad",
           value:"Segunda especialidad"
         }],
+      listState:[
+        {
+          text:"Hábil",
+          value:"habil"
+        },
+        {
+          text:"No Hábil",
+          value:"no habil"
+        }],
       registroForm: [
       {
         id: null,
@@ -263,6 +276,8 @@ export default {
         file_doc:null,
         has_file:false,
         update_file:false,
+        validation_file:false,
+        remove :false,
       }],
       save:false,
       length_info_numero:0,
@@ -304,6 +319,16 @@ export default {
     this.registroForm.splice(index, 1);
     this.$forceUpdate();
   },
+  onTabChange(newTab) {
+      this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
+      if(this.registroForm[this.currentTab].id != null){
+        this.accion = "Mostrar";
+      }else{
+        this.accion = "Editar";
+      }
+      console.log('Se cambió a la pestaña:', this.currentTab);
+      // Realiza acciones adicionales según el índice de la pestaña activa (this.currentTab).
+    },
   addActualizar(){
     this.registroForm.splice(0, 1);
     this.info_registro.forEach(element => {
@@ -316,6 +341,8 @@ export default {
         archivo_id:element.archivo_id,
         has_file:true,
         update_file:false,
+        validation_file:true,
+        remove:false,
         }
       );
       this.files.push(
@@ -336,6 +363,8 @@ export default {
         archivo_id:null,
         update_file:false,
         has_file:false,
+        validation_file:false,
+        remove:true,
     });
     this.files.push({
         file_doc: null,
@@ -347,7 +376,7 @@ export default {
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
         console.log("LA DATA ES",response.data);
-        debugger;
+        
         this.grados = response.data;
       })
       .catch(function (error) {
@@ -376,9 +405,10 @@ export default {
     this.registroForm.forEach(element => {
       if(!element.organizacion  || element.organizacion == ''
          || !element.nro_registro || element.nro_registro =='' 
-         || !element.estado || element.estado == '' 
+         || !element.estado || element.estado == '' ||
+         !this.registroForm[j].validation_file
          ){
-          console.log("Falta validar");
+          
           this.show_mensaje("Corregir Registro "+(j+1),false)
           state =true;  
       }
@@ -416,6 +446,7 @@ export default {
             this.registroForm[j].id =element.id;
             this.registroForm[j].archivo_id = element.archivo_id;
             this.registroForm[j].update_file = false;
+            this.registroForm[j].remove = false;
             j++;
           });
           this.$forceUpdate();
@@ -456,6 +487,7 @@ export default {
             this.registroForm[j].id =element.id;
             this.registroForm[j].archivo_id = element.archivo_id;
             this.registroForm[j].update_file = false;
+            this.registroForm[j].remove = false;
             j++;
         });
         this.show_mensaje(response.data.mensaje, response.data.status);
@@ -495,6 +527,7 @@ export default {
     this.registroForm[i].file_doc = event.target.files[0];
     this.registroForm[i].has_file = true;
     this.registroForm[i].update_file = true;
+    this.registroForm[i].validation_file = true;
     this.files[i].file_doc =  event.target.files[0];
     this.$forceUpdate();
     //this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false

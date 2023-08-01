@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 use App\Models\Persona;
 use App\Models\InfoNumeros;
 use Illuminate\Http\Request;
+use App\Models\Validacion;
 use App\Models\TempDocumentoIdentidad;
 
 use App\Http\Controllers\LoginWithGoogleController;
 use App\Models\TempPersona;
 use App\Models\TempInfoCv;
-
+use App\Models\InfoValidacion;
 use Inertia\Inertia;
 
 class TrabajadorOtrosController extends Controller 
@@ -40,9 +41,26 @@ class TrabajadorOtrosController extends Controller
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->where('personas.correo_institucional', auth()->user()->email)
         ->where('tipo_validacion_id',9)->first();
+
+    if(!$info_validacion){
+
+      $validacion = Validacion::select('validaciones.*')
+      ->join('personas','personas.id','validaciones.persona_id')
+      ->where('personas.correo_institucional','=',auth()->user()->email)
+      ->first();
+      
+        $info_validacione = new InfoValidacion;
+        $info_validacione->tipo_validacion_id = 9;
+        $info_validacione->validacion_id = $validacion->id;
+        if($info_validacione->save()){
+          \Log::info("Me guarde");
+          $info_validacion = $info_validacione;
+        }
+    }
     $temp_info_cvs = TempInfoCv::where('info_validacion_id','=',$info_validacion->validacion_id)->first();
 
     $state_temp = false;
+  
     if(!$temp_info_cvs){
         \Log::info("no tiene");
         $info_cv = new TempInfoCv;

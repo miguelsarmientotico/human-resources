@@ -63,6 +63,10 @@
                     <div v-if="subtab.name === 'Portafolio' ">
                       <b-badge pill variant="info"> Nuevo</b-badge>
                     </div>
+                    <div v-if="subtab.name === 'Reporte 2' ">
+                      <b-badge pill variant="info"> Nuevo</b-badge>
+                    </div>
+                   
                   </div>
                   </inertia-link>
                 </li>
@@ -392,7 +396,7 @@ export default {
               path: route("escalafon.reportes"),
             },
             {
-              name: "Reporte",
+              name: "Reporte 2",
               show: this.$permissions.can([{ name: 'Reporte Reporte' }]),
               path: route("escalafon.reportesv"),
             },
