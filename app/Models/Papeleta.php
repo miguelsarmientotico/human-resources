@@ -27,4 +27,8 @@ class Papeleta extends Model
     public function tipo_papeleta(){
         return $this->belongsTo(TipoPapeleta::class, 'tipo_papeleta_id', 'id')->withTrashed(); 
     }
+
+    public function user(){
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
 }

@@ -7,12 +7,13 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.biometricos.index')">Lista de Datos Biometricos</inertia-link>
+            <inertia-link :href="route('control.biometricos.index')" v-if="$permissions.can([{ name: 'Listar Registro_Biométricos' }])">Lista de Datos Biometricos</inertia-link>
           </li>
         </ol>
       </div>
       <div class="pr-1 mt-3 mr-3">
-        <inertia-link 
+        <inertia-link
+          v-if="$permissions.can([{ name: 'Crear Registro_Biométricos' }])"
           class="float-right btn btn-success"
           :href="route('control.biometricos.create')"
         >
@@ -109,7 +110,12 @@
           <template v-slot:cell(fecha_hora)="row">
               {{ row.item.fecha_hora | fecha_hora }}
           </template>
-          
+          <template v-slot:cell(documento)="row">
+            <span v-if="row.item.documento!=null">
+              {{ row.item.documento.persona.apellido_paterno }} {{ row.item.documento.persona.apellido_materno }},
+              {{ row.item.documento.persona.nombres }}
+            </span>
+          </template>
           <template v-slot:cell(tipo_trabajador)="row">
               {{ row.item.tipo_trabajador.nombre }}
           </template>
@@ -118,14 +124,14 @@
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && $permissions.can([{ name: 'Mostrar Registro_Biométricos' }])"
               class="btn btn-primary btn-sm"
               :href="route('control.biometricos.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
             <b-button
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && $permissions.can([{ name: 'Eliminar Registro_Biométricos' }])"
               variant="danger"
               size="sm"
               title="Eliminar"
@@ -185,6 +191,12 @@ export default {
           sortable: true,
         },
         {
+          key: "documento",
+          label: "Nombres",
+          class: "text-center",
+          sortable: true,
+        },
+        {
           key: "fecha_hora",
           label: "Fecha y hora",
           class: "text-center",
@@ -196,7 +208,7 @@ export default {
           class: "text-center",
           sortable: true,
         },
-        {
+        /* {
           key: "tipo_trabajador",
           label: "Trabajador",
           class: "text-center",
@@ -207,7 +219,7 @@ export default {
           label: "Biometrico",
           class: "text-center",
           sortable: true,
-        },
+        }, */
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,

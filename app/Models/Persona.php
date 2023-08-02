@@ -25,6 +25,7 @@ class Persona extends Model
         'estado_civil',    
         'grupo_sanguineo',
         'fecha_nacimiento',
+        'path',
     ];
 
     public function user(){

@@ -22,6 +22,7 @@ class AutomatizacionController extends Controller
     $finduser = Persona::where('correo_institucional', $user->email)->first();
     $validacione = $this->CreateValidacion($finduser);
     $this->CreateUserValidacionAtencion($user, $validacione);
+    //$info_validaciones = $this->AutomaticAditionInfoValidaciones($validacione,$temporales);
     $temporales =  array(
       "datos_personales", 
       "documentos_identidad", 
@@ -30,6 +31,8 @@ class AutomatizacionController extends Controller
       "estudios_realizados",
       "datos_familiares",
       "datos_vacunaciones",
+      "estudios_academicos",
+      "curriculum_vitae",
     );
     $info_validaciones = $this->AutomaticAditionInfoValidaciones($validacione, $temporales);
     return $info_validaciones;

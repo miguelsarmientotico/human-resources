@@ -19,5 +19,6 @@ class TempFamiliar extends Model
         'titular_persona_id',
         'familiar_persona_id',
         'tipo_familiar_id',
+        'tipo_familiar_id',
     ];
 }

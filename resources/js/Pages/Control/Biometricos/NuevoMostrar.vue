@@ -7,10 +7,10 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.biometricos.index')">Lista de biometricos</inertia-link>
+            <inertia-link :href="route('control.biometricos.manual')" v-if="$permissions.can([{ name: 'Listar Registro_Biométricos' }])">Lista de marcaciones de biometricos</inertia-link>
           </li>
           <li class="breadcrumb-item active">
-            {{ accion }} biometrico
+            {{ accion }} marcacion
           </li>
         </ol>
       </div>
@@ -33,16 +33,15 @@
               </b-form-group>
             </b-col>
             <b-col>
-              <b-form-group id="input-group-2" label="Tipo:" label-for="input-2">
-                <b-form-select 
+              <b-form-group id="input-group-2" label="Nombres:" label-for="input-2">
+                <b-form-input
                   id="input-9" 
-                  v-model="form.tipo"
-                  :options="tipos"
-                  :disabled="accion == 'Mostrar'"
+                  v-model="apellidos_nombres"
+                  :disabled="true"
                 >
-                </b-form-select>
-                <div v-if="$page.props.errors.tipo" class="text-danger">
-                  {{ $page.props.errors.tipo }}
+                </b-form-input>
+                <div v-if="$page.props.errors.apellidos_nombres" class="text-danger">
+                  {{ $page.props.errors.apellidos_nombres }}
                 </div>
               </b-form-group>
             </b-col>
@@ -121,7 +120,7 @@
                   id="input-2"
                   v-model="form.nombre_biometrico"
                   :min="8" :max="9"
-                  placeholder="Nomvre de biometrico"
+                  placeholder="Nombre de biometrico"
                   autocomplete="off"
                   :readonly="accion == 'Mostrar'"
                 ></b-form-input>
@@ -150,20 +149,20 @@
           </b-row>
 
           <b-button
-            v-if="accion == 'Crear'"
+            v-if="accion == 'Crear' && $permissions.can([{ name: 'Crear Registro_Biométricos' }])"
             @click="registrar"
             variant="success"
           >
             Registrar
           </b-button>
           <b-button
-            v-else-if="accion == 'Mostrar'"
+            v-else-if="accion == 'Mostrar' && $permissions.can([{ name: 'Editar Registro_Biométricos' }])"
             @click="accion = 'Editar'"
             variant="warning"
           >Editar</b-button
         >
           <b-button
-            v-else-if="accion == 'Editar'"
+            v-else-if="accion == 'Editar' && $permissions.can([{ name: 'Editar Registro_Biométricos' }])"
             @click="actualizar"
             variant="success"
           >
@@ -202,10 +201,14 @@ export default {
           { value: 1, text: 'ADMINISTRATIVO' },
           { value: 2, text: 'DOCENTE' },
         ],
+      apellidos_nombres:null
     };
   },
   created() {
     if (!this.biometrico || !this.biometrico.id) {
+      this.form={
+        numero_documento:null
+      }
       this.accion = "Crear";
     } else {
       this.form = {
@@ -217,13 +220,26 @@ export default {
         user_id: this.biometrico.user_id,
         motivo_cambio: this.biometrico.motivo_cambio,
         tipo_trabajador_id: this.biometrico.tipo_trabajador_id,
-        nombre_biometrico: this.biometrico.biometrico.nombre
+        nombre_biometrico: this.biometrico.biometrico.nombre,
       };
       this.accion = "Mostrar";
     }
   },
   watch: {
-    
+    form: function(value) {
+      console.log(value)
+      if(value.numero_documento!=null && value.form.numero_documento.length >8){
+        axios.get(`/control/peronsa/${value.form.numero_documento}`)
+          .then((response) => {
+            console.log(response.data)
+            if(response.data !=''){
+              this.apellidos_nombres=response.data.apellido_paterno+' '+response.data.apellido_materno+
+              ', '+response.data.nombres;
+            }
+            
+        });
+      }
+    },
   },
   methods: {
     registrar() {

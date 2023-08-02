@@ -37,11 +37,16 @@ class LoginWithGoogleController extends Controller
             // Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
+
+
+                // Comentar  todo la parte si se quiere ingresar sin roles
+                \Log::info("Ingrese a la migracion");
                 $user_rol= ModelRoles::select("roles.name")
                 ->join('roles','model_has_roles.role_id','=','roles.id')
                 ->where('model_id',$finduser->id)
                 ->where('roles.name','Visitante')->first();
                 $qryTempPersona = TempPersona::where('correo_institucional', $google_user->email)->first();
+
                 if(!$qryTempPersona && !$user_rol){
                     $finduser2 = Persona::where('correo_institucional', $google_user->email)->first();
                     $automatizacion = new AutomatizacionController;
@@ -56,6 +61,7 @@ class LoginWithGoogleController extends Controller
                     $temporalController->CreateTempEstudios($finduser2,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
                     $temporalController->CreateTempFamiliares($finduser2,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
                     $temporalController->CreateTempVacunaciones($finduser2,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
+                    // $temporalController->CreateTempGradosAcademicos($finduser,$info_validaciones[7]->info_validacion_id,$temp_persona_id);
                 }
 
 
@@ -91,6 +97,7 @@ class LoginWithGoogleController extends Controller
                             // {"nombre":"estudios_realizados","info_validacion_id":323},
                             // {"nombre":"datos_familiares","info_validacion_id":324},
                             // {"nombre":"datos_vacunaciones","info_validacion_id":325}]
+
                             $temporalController = new TemporalesController;
                             $temp_persona_id = $temporalController->CrearTempPersona($finduser,$info_validaciones[0]->info_validacion_id);
                             \Log::info($temp_persona_id);
@@ -101,7 +108,10 @@ class LoginWithGoogleController extends Controller
                             $temporalController->CreateTempEstudios($finduser,$info_validaciones[4]->info_validacion_id,$temp_persona_id);
                             $temporalController->CreateTempFamiliares($finduser,$info_validaciones[5]->info_validacion_id,$temp_persona_id);
                             $temporalController->CreateTempVacunaciones($finduser,$info_validaciones[6]->info_validacion_id,$temp_persona_id);
+                            $temporalController->CreateTempGradosAcademicos($finduser,$info_validaciones[7]->info_validacion_id,$temp_persona_id);
                             $query2 =collect();
+                            //::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
                             // \Log::info($info_validaciones);
 
                             Auth::login($finduser2);

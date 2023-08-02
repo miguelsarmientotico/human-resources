@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.asistencias.index')">Lista de asistencias</inertia-link>
+            <inertia-link :href="route('control.asistencias.index')" v-if="$permissions.can([{ name: 'Listar Asistencias' }])">Lista de asistencias</inertia-link>
           </li>
           <li class="breadcrumb-item active">
             {{ accion }} asistencia
@@ -154,7 +154,7 @@
             ></b-form-input>
             <div v-if="$page.props.errors.justificacion" class="text-danger">
               {{ $page.props.errors.justificacion }}
-            </div>                               
+            </div>
           </b-form-group>
 
           <b-card-body class="text-center tw-justify-items-center">
@@ -211,31 +211,30 @@
                 </div>
               </div>
               <div v-if="accion != 'Mostrar'">
-              
             </div>
           </b-card-body>
 
 
-          <b-button
-            v-if="accion == 'Crear'"
+          <!-- <b-button
+            v-if="accion == 'Crear' && $permissions.can([{ name: 'Crear Asistencias' }])"
             @click="registrar"
             variant="success"
           >
             Registrar
           </b-button>
           <b-button
-            v-else-if="accion == 'Mostrar'"
+            v-else-if="accion == 'Mostrar' && $permissions.can([{ name: 'Editar Asistencias' }])"
             @click="accion = 'Editar'"
             variant="warning"
           >Editar</b-button
         >
           <b-button
-            v-else-if="accion == 'Editar'"
+            v-else-if="accion == 'Editar' && $permissions.can([{ name: 'Editar Asistencias' }])"
             @click="actualizar"
             variant="success"
           >
             Actualizar
-          </b-button>
+          </b-button> -->
         </b-form>
 
         <!-- <div v-if="accion = 'Mostrar'" class="mt-4">
@@ -316,7 +315,13 @@ export default {
       if(value.toString().length > 7){
         axios.get(`/control/informacion_roles/${this.dni}`)
           .then((response) => {
-            this.informacion_roles = response.data;
+            if(response.data !=''){
+              this.informacion_roles = response.data;
+            }
+            if(response.data.length == 1) {
+              this.form.informacion_rol_id = response.data[0].value;
+            }
+            
         });
       }
     },
@@ -324,7 +329,7 @@ export default {
   methods: {
     registrar() {
       //this.$inertia.post(route("control.asistencias.store"), this.form);
-      let id_asistencia =  this.asistencia.id == null ? this.form.id : this.asistencia.id;
+      //let id_asistencia = (this.asistencia == null && this.asistencia.id == null)? null : this.asistencia.id;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -335,22 +340,21 @@ export default {
       formData.append("documento", this.files.file_doc);
       const json = JSON.stringify(this.form);
       formData.append("from", json);
-      axios
-        .post(route("control.asistencia.store", id_asistencia), formData, config)
-        .then((response) => {
-          if(this.files.file_doc != null) this.has_file = true;
-          this.accion = "Mostrar";
-          this.flag_update_label = true;
-          this.$emit('flag_update_label', this.flag_update_label)
-          this.show_mensaje(response.data.mensaje, response.data.status);
-        })
-        .catch((error) => {
-          this.$forceUpdate();
-          console.log("Error: " + error);
-        });
+      this.$inertia.post(route("control.asistencias.store"), formData, config);
+        // .then((response) => {
+        //   if(this.files.file_doc != null) this.has_file = true;
+        //   this.accion = "Mostrar";
+        //   this.flag_update_label = true;
+        //   this.$emit('flag_update_label', this.flag_update_label)
+        //   this.show_mensaje(response.data.mensaje, response.data.status);
+        // })
+        // .catch((error) => {
+        //   this.$forceUpdate();
+        //   console.log("Error: " + error);
+        // });
     },
     actualizar() {
-      let id_asistencia =  this.asistencia.id == null ? this.form.id : this.asistencia.id;
+      let id_asistencia =  this.asistencia === null ? this.form.id : this.asistencia.id;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -361,19 +365,18 @@ export default {
       formData.append("documento", this.files.file_doc);
       const json = JSON.stringify(this.form);
       formData.append("from", json);
-      axios
-        .post(route("control.actualizar_asistencia", id_asistencia), formData, config)
-        .then((response) => {
-          if(this.files.file_doc != null) this.has_file = true;
-          this.accion = "Mostrar";
-          this.flag_update_label = true;
-          this.$emit('flag_update_label', this.flag_update_label)
-          this.show_mensaje(response.data.mensaje, response.data.status);
-        })
-        .catch((error) => {
-          this.$forceUpdate();
-          console.log("Error: " + error);
-        });
+      this.$inertia.put(route("control.asistencias.update", id_asistencia), formData, config);
+        // .then((response) => {
+        //   if(this.files.file_doc != null) this.has_file = true;
+        //   this.accion = "Mostrar";
+        //   this.flag_update_label = true;
+        //   this.$emit('flag_update_label', this.flag_update_label)
+        //   this.show_mensaje(response.data.mensaje, response.data.status);
+        // })
+        // .catch((error) => {
+        //   this.$forceUpdate();
+        //   console.log("Error: " + error);
+        // });
       
 
     },
@@ -384,7 +387,6 @@ export default {
       this.files.status_doc =  true;
     },
     showDocument() {
-      let id_discapacidad =  this.discapacidad_id == null ? this.info_discapacidad.id : this.discapacidad_id;
       if(this.rol!=5){
         window.open(process.env.MIX_APP_URL + `api/discapacidades/show/${id_discapacidad}`,
           "_blanck"

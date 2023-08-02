@@ -115,6 +115,7 @@ class RolController extends Controller
      */
     public function update(RolUpdateRequest $request, Rol $role)
     {
+        \Log::Info($role);
         try {
             $role->name = $request->name;
             $role->syncPermissions($request->permisos_seleccionados);

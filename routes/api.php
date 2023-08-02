@@ -1,7 +1,9 @@
 <?php
-
+use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
+use App\Providers\RouteServiceProvider;
 //use App\Http\Controllers\UbigeoController;
 use App\Http\Controllers\ColegioController;
 use App\Http\Controllers\EscuelaController;
@@ -41,6 +43,9 @@ use App\Http\Controllers\DocumentosController;
 // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //     return $request->user();
 // });
+Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
+    return Inertia::render('Dashboard');
+  })->name('dashboard');
 
 Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
     Route::get('/paises', [UbigeoController::class, 'getPaises'])->name('paises');
@@ -81,13 +86,31 @@ Route::name('disc_tipos.')->prefix('disc_tipos')->group(function () {
 Route::name('disc_tipos.')->prefix('disc_tipos')->group(function () {
     Route::post('/temp_tipo-discapacidades', [TipoDiscapacidadController::class, 'buscarDiscTipoTemp']);
 });
-
+// Route::name('grados_tipos.')->prefix('grados_tipos')->group(function () {
+//     Route::post('/tipo-grados', [GradoController::class, 'buscarDiscTipo']);
+// });
+// Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {
+//     Route::get('/tipo-grados', [GradoController::class, 'buscarGradTipo']);
+// });
 Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {
-    Route::get('/tipo-grados', [GradoController::class, 'buscarGradTipo']);
+    Route::post('/tipo-grados', [GradoController::class, 'buscarGradTipo']);
 });
+Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {
+    Route::post('/temp_tipo-grados', [GradoController::class, 'buscarGradTipoTemp']);
+});
+// Route::name('grad_tipos_academicos.')->prefix('grad_tipos_academicos')->group(function () {
+//     Route::get('/tipo-grados-academicos', [GradoController::class, 'buscarGradAcademicoTipo']);
+// });
+Route::name('grad_tipos_academicos.')->prefix('grad_tipos_academicos')->group(function () {
+    Route::post('/tipo-grados-academicos', [GradoController::class, 'buscarGradAcademicoTipo']);
+});
+Route::name('grad_tipos_academicos.')->prefix('grad_tipos_academicos')->group(function () {
+    Route::post('/temp_tipo-grados-academicos', [GradoController::class, 'buscarGradAcademicoTipoTemp']);
+});
+
 Route::name('inst_tipos.')->prefix('inst_tipos')->group(function () {
     Route::get('/tipo-instituciones', [InstitucionController::class, 'buscarInstTipo']);
-    Route::get('/{id}/tipo-instituciones', [InstitucionController::class, 'buscarInstTipoId'])->name('tipo-instituciones');
+    Route::get('/{grado_id}/{ubigeo_id}/tipo-instituciones', [InstitucionController::class, 'buscarInstTipoId'])->name('tipo-instituciones');
 });
 
 Route::name('ubig_tipos.')->prefix('ubig_tipos')->group(function () {
@@ -118,10 +141,17 @@ Route::name('discapacidades_trabajador.')->prefix('discapacidades_trabajador')->
 Route::name('estudios.')->prefix('estudios')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verInfo_Estudio'])->name('show');
 });
+// Route::group(['middleware' => ['role:Escalafon|Trabajador|Superadmin']], function () {
 Route::name('estudios_trabajador.')->prefix('estudios_trabajador')->group(function () {
     Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Estudio'])->name('show');
 });
-
+Route::name('grados_trabajador.')->prefix('grados_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Grado'])->name('show');
+});
+Route::name('grados.')->prefix('grados')->group(function () {
+    Route::get('/show/{id}', [PersonalController::class, 'verInfo_Grado'])->name('show');
+});
+// });
 Route::name('vacunas.')->prefix('vacunas')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verInfo_Vacuna'])->name('show');
 });
@@ -152,4 +182,12 @@ Route::name('pm.')->prefix('pm')->group(function () {
 });
 Route::name('pm_trabajador.')->prefix('pm_trabajador')->group(function () {
     Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Pm'])->name('show');
+});
+// CV DOCENTE
+Route::name('cv_docente.')->prefix('cv_docente')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Cv_Docente'])->name('show');
+});
+//Lista Grados
+Route::name('grad_tipos_academicos.')->prefix('grad_tipos_academicos')->group(function () {
+    Route::post('/tipo-grados', [GradoController::class, 'buscarGrados']);
 });

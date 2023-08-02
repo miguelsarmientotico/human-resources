@@ -86,10 +86,18 @@ use App\Http\Controllers\PreviaVacacionesController;
 use App\Http\Controllers\VacacionesController;
 use App\Http\Controllers\PapeletaController;
 use App\Http\Controllers\TipoPapeletaController;
+use App\Http\Controllers\JustificacionController;
+use App\Http\Controllers\GradoAcademicoController;
+use App\Http\Controllers\UbicacionDependenciaHistorialeController;
+use App\Http\Controllers\ReporteControllerGeneralv;
+
 
 /*
  * Tab de Validaciones Controllers
  */
+use App\Http\Controllers\Admin\AutomatizacionValidacionController as AdminAutomatizacionValidacionController;
+use App\Http\Controllers\Admin\AutomatizacionValidacionGlobalController as AdminAutomatizacionValidacionGlobalController;
+
 use App\Http\Controllers\TabsController;
 use App\Http\Controllers\TabDatosFamiliaresController;
 use App\Http\Controllers\TabDatosPersonalesController;
@@ -97,14 +105,51 @@ use App\Http\Controllers\TabDatosUbicacionController;
 use App\Http\Controllers\TabDatosVacunacionesController;
 use App\Http\Controllers\TabDocumentosIdentidadController;
 use App\Http\Controllers\TabEstudiosRealizadosController;
+use App\Http\Controllers\TabEstudiosAcademicosRealizadosController;
 use App\Http\Controllers\TabIdiomasDiscapacidadesController;
+use App\Http\Controllers\Admin\TabInfoCvController as TabInfoCvController;
 use App\Models\Vacaciones;
 
-// Emision de Documentos Controladores
-use App\Http\Controllers\EmisoreController;
-use App\Http\Controllers\DocumentoEmisoreController;
-use App\Http\Controllers\TipoDocumentoEmisoreController;
+/*
+ * Emision de Documentos Controllers
+ */
 use App\Http\Controllers\UserEmisoreController;
+//Configuracion
+use App\Http\Controllers\EmisorTipoController;
+use App\Http\Controllers\TipoDocumentoEmitidoController;
+use App\Http\Controllers\EmisorUserController;
+use App\Http\Controllers\EmisoreController;
+use App\Http\Controllers\TipoDocumentoEmisoreController;
+use App\Http\Controllers\DocumentoEmisoreController;
+
+//Documentos
+use App\Http\Controllers\DocumentoDemoController;
+
+//Control
+use App\Exports\VacacionesExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Http\Request;
+
+//Datos Personales
+use App\Http\Controllers\TempCvDatoPersonalController;
+use App\Http\Controllers\TempCvEstudioController;
+use App\Http\Controllers\TempCvExpDocenciaController;
+use App\Http\Controllers\TempCvExpCargoController;
+use App\Http\Controllers\TempCvExpExternaController;
+use App\Http\Controllers\TempCvExpReconocimientoController;
+use App\Http\Controllers\TempCvExpEventoSocialController;
+use App\Http\Controllers\TempCvExpPublicacionController;
+use App\Http\Controllers\TempCvExpEventoProfesionalController;
+use App\Http\Controllers\TempCvExpMembresiaController;
+use App\Http\Controllers\TempCvExpActividadServicioController;
+use App\Http\Controllers\TempCvExpRegProfesionalController;
+
+
+
+//Datos Personales Otros
+use App\Http\Controllers\TrabajadorOtrosController;
+
+
 
 /*
 |--------------------------------------------------------------------------
@@ -138,36 +183,42 @@ Route::name('admin.')->prefix('admin')->group(function () {
   Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->withoutMiddleware(['admin'])->name('dashboard');
   Route::get('escalafon/reportes', [ReporteControllerGeneral::class, 'showReportes'])->withoutMiddleware(['admin'])->name('reportes');
 });
-
-Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
-  return Inertia::render('Dashboard');
-})->name('dashboard');
+//NOTE: Se produce un error en la actualizacion de rutas por el uso de dashboard
+//Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
+  //return Inertia::render('Dashboard');
+////})->name('dashboard');
 
 Route::group(['middleware' => ['role:Superadmin']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
   });
 
-  Route::name('admin.')->prefix('admin')->group(function () {
-    Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
-  });
+  //NOTE: Se produce un error en la actualizacion de rutas por el uso de dashboard
+  //Route::name('admin.')->prefix('admin')->group(function () {
+    //Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
+  //});
 
-  Route::name('trabajador.')->prefix('trabajador')->group(function () {
-    Route::get('/reportes', [ReporteController::class, 'showDashboard'])->name('dashboard');
-  });
+  //NOTE: Se produce un error en la actualizacion de rutas por el uso de dashboard
+  //Route::name('trabajador.')->prefix('trabajador')->group(function () {
+    //Route::get('/reportes', [ReporteController::class, 'showDashboard'])->name('dashboard');
+  //});
 });
 
 Route::group(['middleware' => ['role:Trabajador']], function () {
-  Route::name('admin.')->prefix('admin')->group(function () {
-    Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
-  });
-  
+  //NOTE: Se produce un error en la actualizacion de rutas por el uso de dashboard
+  //Route::name('admin.')->prefix('admin')->group(function () {
+    //Route::get('/dashboard', [ReporteController::class, 'showDashboard'])->name('dashboard');
+  //});
+
   Route::name('trabajador.')->prefix('trabajador')->group(function () {
     Route::get('/datos-personales', [TrabajadorController::class, 'show'])->name('datos-personales.index');
     Route::resource('personales', TrabajadorController::class)->parameters(['personales' => 'personal']);
 
-    // ACTUALIZAR TELEFONO -> PERSONA  
+    // ACTUALIZAR TELEFONO -> PERSONA
     Route::post('/actualizar-numero', [TrabajadorController::class, 'actualizarNumero'])->name('actualizar_numero');
+    // ELIMINAR TELEFONO -> PERSONA
+    Route::post('/eliminar-numero', [TrabajadorController::class, 'eliminarNumero'])->name('eliminar_numero');
+    //------------------------------------------------
     Route::post('/registrar-documento', [TrabajadorController::class, 'registrarDocumento'])->name('registrar_documento');
     Route::post('/actualizar-documento/{documento_identidad}', [TrabajadorController::class, 'actualizarDocumento'])->name('actualizar_documento');
     // CONSULTA ESTUDIOS PERSONA
@@ -182,11 +233,13 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/registrar-discapacidad', [TrabajadorController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
     // CONSULTA FAMILIARES PERSONA
     Route::get('consulta-familiar/{persona}', [TrabajadorController::class, 'getFamiliar'])->name('consulta-familiar');
-    // AGREGANDO DIRECCIONES  
+    // AGREGANDO DIRECCIONES
     Route::post('/registrar-direcciones', [TrabajadorController::class, 'registrarDirecciones'])->name('registrar_direcciones');
     Route::post('/actualizar-direccion/{persona}', [TrabajadorController::class, 'actualizarDireccion'])->name('actualizar_direccion');
     // AGREGANDO ESTUDIO CON ARCHIVOS
     Route::post('/registrar-estudio', [TrabajadorController::class, 'registrarEstudio'])->name('registrar_estudio');
+    // AGREGANDO ESTUDIO ACADEMICOS CON ARCHIVOS
+    Route::post('/registrar-grados-estudio', [TrabajadorController::class, 'registrarGradosEstudio'])->name('registrar_grados_estudio');
     // AGREGANDO CV
     Route::post('/registrar-cv', [TrabajadorController::class, 'registrarCv'])->name('registrar_cv');
     // AGREGANDO FOTO
@@ -195,6 +248,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/registrar-pn', [TrabajadorController::class, 'registrarPn'])->name('registrar_pn');
     // ACTUALIZANDO ESTUDIO CON ARCHIVOS
     Route::post('/actualizar-estudio/{registro_estudio}', [TrabajadorController::class, 'actualizarEstudio'])->name('actualizar_estudio');
+     // ACTUALIZANDO GRADO ESTUDIO CON ARCHIVOS
+    Route::post('/actualizar-grado-estudio/{registro_estudio}', [TrabajadorController::class, 'actualizarGradoEstudio'])->name('actualizar_grado_estudio');
     // ACTUALIZANDO IDIOMAS
     Route::post('/actualizar-idioma/{registro_idioma}', [TrabajadorController::class, 'actualizarIdioma'])->name('actualizar_idioma');
     // ACTUALIZANDO DISCAPACIDADES
@@ -217,6 +272,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::get('/actualizar-discapacidades-general', [TrabajadorController::class, 'actualizarDiscapacidades'])->name('actualizar_discapacidades_general');
      // ACTUALIZANDO ESTUDIOS GENERAL
     Route::get('/actualizar-estudios-general', [TrabajadorController::class, 'actualizarEstudios'])->name('actualizar_estudios_general');
+  // ACTUALIZANDO GRADO ESTUDIOS GENERAL
+    Route::get('/actualizar-grado-estudios-general', [TrabajadorController::class, 'actualizarGradoEstudios'])->name('actualizar_grado_estudios_general');
      // ACTUALIZANDO FAMILIARES GENERAL
     Route::get('/actualizar-familiares-general', [TrabajadorController::class, 'actualizarFamiliares'])->name('actualizar_familiares_general');
     // ACTUALIZANDO CV
@@ -225,6 +282,52 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-foto', [TrabajadorController::class, 'actualizarFoto'])->name('actualizar_foto');
     // ACTUALIZANDO PARTIDA NACIMIENTO
     Route::post('/actualizar-pn', [TrabajadorController::class, 'actualizarPn'])->name('actualizar_pn');
+
+    // CV DATOS PERONALES
+    Route::get('/datos-personales-otros', [TrabajadorOtrosController::class, 'show'])->name('datos-personales-otros.index');
+    // Route::resource('cvpersonales', TempCvDatoPersonalController::class)->parameters(['cvpersonales' => 'cvpersonale']);
+    // // CV EDUCACION
+    // Route::resource('cveducaciones', TempCvEstudioController::class)->parameters(['cveducaciones' => 'cveducacion']);
+    // Route::post('/actualizar-docente-estudio/{registro_estudio}', [TempCvEstudioController::class, 'actualizarEstudioDocente'])->name('actualizar-docente-estudio');
+    // CV EXPERIENCIA DOCENTE
+    Route::resource('cvexpdocentes', TempCvExpDocenciaController::class)->parameters(['cvexpdocentes' => 'cvexpdocente']);
+    Route::post('/actualizar-exp-docente/{registro_experiencia}', [TempCvExpDocenciaController::class, 'actualizarExperienciaDocente'])->name('actualizar-exp-docente');
+    // CV CARGO DOCENTE
+    Route::resource('cvcargodocentes', TempCvExpCargoController::class)->parameters(['cvcargodocentes' => 'cvcargodocente']);
+    Route::post('/actualizar-cargo-docente/{registro_cargo}', [TempCvExpCargoController::class, 'actualizarCargoDocente'])->name('actualizar-cargo-docente');
+    // CV MEMBRESIA
+    Route::resource('cvmembresiadocentes', TempCvExpMembresiaController::class)->parameters(['cvmembresiadocentes' => 'cvmembresiadocente']);
+    Route::post('/actualizar-membresia-docente/{registro_cargo}', [TempCvExpMembresiaController::class, 'actualizarMembresiaDocente'])->name('actualizar-membresia-docente');
+
+    // CV RECONOCIMIENTO
+    Route::resource('cvreconocimientodocentes', TempCvExpReconocimientoController::class)->parameters(['cvreconocimientodocentes' => 'cvreconocimientodocente']);
+    Route::post('/actualizar-reconocimiento-docente/{registro_cargo}', [TempCvExpReconocimientoController::class, 'actualizarReconocimientoDocente'])->name('actualizar-reconocimiento-docente');
+
+     // CV ACTIVIDAD SOCIAL
+    Route::resource('cveventosocialdocentes', TempCvExpEventoSocialController::class)->parameters(['cveventosocialdocentes' => 'cveventosocialdocente']);
+    Route::post('/actualizar-evento-social-docente/{registro_cargo}', [TempCvExpEventoSocialController::class, 'actualizarEventoSocialDocente'])->name('actualizar-evento-social-docente');
+
+    // CV PUBLICACIONES
+    Route::resource('cvpublicacionesdocentes', TempCvExpPublicacionController::class)->parameters(['cvpublicacionesdocentes' => 'cvpublicacionesdocente']);
+    Route::post('/actualizar-publicacion-docente/{registro_cargo}', [TempCvExpPublicacionController::class, 'actualizarPublicacionDocente'])->name('actualizar-publicacion-docente');
+
+    // CV EVENTOS PROFESIONALES
+    Route::resource('cveventosdocentes', TempCvExpEventoProfesionalController::class)->parameters(['cveventosdocentes' => 'cveventosdocente']);
+    Route::post('/actualizar-eventos-docente/{registro_cargo}', [TempCvExpEventoProfesionalController::class, 'actualizarEventoDocente'])->name('actualizar-eventos-docente');
+
+     // CV EXPERIENCIAS EXTERNAS
+    Route::resource('cvexperienciadocentes', TempCvExpExternaController::class)->parameters(['cvexperienciadocentes' => 'cvexperienciadocente']);
+    Route::post('/actualizar-experiencia-docente/{registro_cargo}', [TempCvExpExternaController::class, 'actualizarExperienciaDocente'])->name('actualizar-experiencia-docente');
+
+    // CV ACTIVIDADES DE SERVICIO
+    Route::resource('cvserviciodocentes', TempCvExpActividadServicioController::class)->parameters(['cvserviciodocentes' => 'cvserviciodocente']);
+    Route::post('/actualizar-servicio-docente/{registro_cargo}', [TempCvExpActividadServicioController::class, 'actualizarServicioDocente'])->name('actualizar-servicio-docente');
+
+     // CV REGISTRO PROFESIONAL
+     Route::resource('cvregistrodocentes', TempCvExpRegProfesionalController::class)->parameters(['cvregistrodocentes' => 'cvregistrodocente']);
+     Route::post('/actualizar-registro-docente/{registro_cargo}', [TempCvExpRegProfesionalController::class, 'actualizarRegistroDocente'])->name('actualizar-registro-docente');
+
+    //Route::post('/registrar-cv-personales', [CvDatoPersonalController::class, 'registrarCvPersonales'])->name('registrar_cv_personales');
   });
 });
 
@@ -256,6 +359,8 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::post('/registrar-discapacidad', [PersonalController::class, 'registrarDiscapacidad'])->name('registrar_discapacidad');
     // AGREGANDO ESTUDIO CON ARCHIVOS
     Route::post('/registrar-estudio', [PersonalController::class, 'registrarEstudio'])->name('registrar_estudio');
+    // AGREGANDO GRADO ACADEMICO ESTUDIO CON ARCHIVOS
+    Route::post('/registrar-grados-estudio', [PersonalController::class, 'registrarGradoEstudio'])->name('registrar_grado_estudio');
     // AGREGANDO DIRECCIONES
     Route::post('/registrar-direcciones', [PersonalController::class, 'registrarDirecciones'])->name('registrar_direcciones');
     // AGREGANDO FAMILIARES
@@ -269,7 +374,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     // AGREGANDO CONTACTO EMERGENCIA
     Route::post('/registrar-contacto-emergencia', [PersonalController::class, 'registrarContactoEmergencia'])->name('registrar_contacto_emergencia');
     // ACTUALIZANDO CONTACTO EMERGENCIA
-    Route::post('/actualizar-contacto-emergencia/{familiar}', [PersonalController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');    
+    Route::post('/actualizar-contacto-emergencia/{familiar}', [PersonalController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');
     // ACTUALIZANDO DOCUMENTO IDENTIDAD CON ARCHIVOS
     Route::post('/actualizar-documento/{documento_identidad}', [PersonalController::class, 'actualizarDocumento'])->name('actualizar_documento');
     // ACTUALIZANDO IDIOMAS CON ARCHIVOS
@@ -278,19 +383,26 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::post('/actualizar-discapacidad/{registro_discapacidad}', [PersonalController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
     // ACTUALIZANDO ESTUDIO CON ARCHIVOS
     Route::post('/actualizar-estudio/{registro_estudio}', [PersonalController::class, 'actualizarEstudio'])->name('actualizar_estudio');
+ // ACTUALIZANDO GRADO ESTUDIO CON ARCHIVOS
+ Route::post('/actualizar-grado-estudio/{registro_estudio}', [PersonalController::class, 'actualizarGradoEstudio'])->name('actualizar_grado_estudio');
+
     // ACTUALIZANDO DIRECCIONES
     Route::post('/actualizar-direccion/{persona}', [PersonalController::class, 'actualizarDireccion'])->name('actualizar_direccion');
     // ACTUALIZANDO FAMILIAR
     Route::post('/actualizar-familiar/{familiar}', [PersonalController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
     // ACTUALIZANDO VACUNAS
     Route::post('/actualizar-vacuna', [PersonalController::class, 'actualizarVacuna'])->name('actualizar_vacuna');
-    // ACTUALIZAR TELEFONO -> PERSONA  
+    // ACTUALIZAR TELEFONO -> PERSONA
     Route::post('/actualizar-numero', [PersonalController::class, 'actualizarNumero'])->name('actualizar_numero');
+    // ELIMINAR TELEFONO -> PERSONA
+    Route::post('/eliminar-numero', [PersonalController::class, 'eliminarNumero'])->name('eliminar_numero');
     // ACTUALIZAR DATOS MEDICOS
     Route::post('/actualizar-datos-medicos', [PersonalController::class, 'actualizarDatosMedicos'])->name('actualizar_datos_medicos');
     Route::get('/actualizar-idiomas-general', [PersonalController::class, 'actualizarIdiomas'])->name('actualizar_idiomas_general');
     Route::get('/actualizar-discapacidades-general', [PersonalController::class, 'actualizarDiscapacidades'])->name('actualizar_discapacidades_general');
     Route::get('/actualizar-estudios-general', [PersonalController::class, 'actualizarEstudios'])->name('actualizar_estudios_general');
+    Route::get('/actualizar-grado-estudios-general', [PersonalController::class, 'actualizarGradoEstudios'])->name('actualizar_grado_estudios_general');
+    Route::get('/actualizar-estudios-academicos-general', [PersonalController::class, 'actualizarEstudiosAcademicos'])->name('actualizar_estudios_academicos_general');
 
     Route::get('/actualizar-documentos-general', [PersonalController::class, 'actualizarDocumentos'])->name('actualizar_documentos_general');
 
@@ -307,7 +419,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::get('/informacionrolcreate/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolcreate'])->name('informacionrolcreate');
     Route::get('/informacionrolshow/{informacion_rol}', [InformacionRolController::class, 'informacionrolshow'])->name('informacionrolshow');
     Route::put('/informacionrolupdate/{informacion_rol}', [InformacionRolController::class, 'informacionrolupdate'])->name('informacionrolupdate');
-    
+
     Route::get('/historialinformacionrol/{informacion_role}', [HistorialController::class, 'historialinformacionrol'])->name('historialinformacionrol');
     Route::get('/historialinformacionrolcreate/{informacion_role}', [HistorialController::class, 'historialinformacionrolcreate'])->name('historialinformacionrolcreate');
     Route::get('/historialinformacionrolshow/{historiale}', [HistorialController::class, 'historialinformacionrolshow'])->name('historialinformacionrolshow');
@@ -325,7 +437,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
 
     Route::get('/ingresoinformacionrol/{informacion_role}', [IngresoController::class, 'ingresoinformacionrol'])->name('ingresoinformacionrol');
     Route::get('/ingresoinformacionrolcreate/{informacion_role}', [IngresoController::class, 'ingresoinformacionrolcreate'])->name('ingresoinformacionrolcreate');
-    
+
     Route::get('/ingresoinformacionrolshow/{ingreso}', [IngresoController::class, 'ingresoinformacionrolshow'])->name('ingresoinformacionrolshow');
     Route::put('/ingresoinformacionrolupdate/{ingreso}', [IngresoController::class, 'ingresoinformacionrolupdate'])->name('ingresoinformacionrolupdate');
 
@@ -357,11 +469,13 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::get('/rol_informacion_documento_legajo_persona_create/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonacreate'])->name('rolinformaciondocumentolegajopersonacreate');
     Route::get('/rol_informacion_documento_legajo_persona_show/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonashow'])->name('rolinformaciondocumentolegajopersonashow');
 
+    Route::get('/ubicacion_dependencia_historiales_create', [UbicacionDependenciaHistorialeController::class, 'create'])->name('ubicacion_dependencia_historiales_create');
+
     Route::post('/rol_informacion_documento_legajo_patrimonio_concepto_create', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajoPatrimonioConceptocreate'])->name('rolinformaciondocumentolegajopatrimonioconceptocreate');
     Route::delete('/eliminar_concepto/{concepto}', [RolInformacionDocumentoLegajoController::class, 'destroy'])->name('conceptoEliminar');
-   
+
     Route::post('rol_informacion_documento_legajo_patrimonio_concepto_lista/{concepto}', [RolInformacionDocumentoLegajoController::class, 'listarPatrimonioConcepto'])->name('rol_informacion_documento_legajo_patrimonio_concepto_lista');
-   
+
     // Route::post('/actualizar-contacto-emergencia/{familiar}', [TrabajadorController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');
 
     Route::post('/leyes/{leye}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('leyes.restore');
@@ -371,7 +485,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::post('/rol_informacion_documento_legajo_persona_informacionrol', [RolInformacionDocumentoLegajoController::class, 'rolinformacionstore'])->name('rolinformacionstore');
     Route::put('/rol_informacion_documento_legajo_persona_rolupdate/{rol_informacion_documento_legajo}', [RolInformacionDocumentoLegajoController::class, 'rolupdate'])->name('rolupdate');
     Route::put('/rol_informacion_documento_legajo_persona_informacionrolupdate/{informacion_role}', [RolInformacionDocumentoLegajoController::class, 'rolinformacionupdate'])->name('rolinformacionupdate');
-    
+
     Route::post('/archivos/{archivo}/restaurar', [ArchivosController::class, 'restore'])->name('archivos.restore');
     Route::resource('archivos', ArchivosController::class);
 
@@ -440,6 +554,8 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
 
     Route::post('/grados/{grado}/restaurar', [GradoController::class, 'restore'])->name('grados.restore');
     Route::resource('grados', GradoController::class);
+    Route::post('/grados_academicos/{grado}/restaurar', [GradoAcademicoController::class, 'restore'])->name('grados_academicos.restore');
+    Route::resource('grados_academicos', GradoAcademicoController::class);
 
     Route::post('/familias/{familia}/restaurar', [FamiliaController::class, 'restore'])->name('familias.restore');
     Route::resource('familias', FamiliaController::class);
@@ -460,7 +576,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::resource('ley_ingresos', LeyIngresosController::class);
     Route::resource('patrimonio_concept_info_rol', PatrimonioConceptosInformacionRolesController::class);
 
-  
+
     Route::post('/cargo_laborales/{cargo_laborale}/restaurar', [CargoLaboralController::class, 'restore'])->name('cargo_laborales.restore');
     Route::resource('cargo_laborales', CargoLaboralController::class);
 
@@ -529,15 +645,23 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
 
     Route::post('/temp_info_idiomas/{temp_info_idiomas}/restaurar', [TempInfoIdiomaController::class, 'restore'])->name('temp_info_idiomas.restore');
     Route::resource('temp_info_idiomas', TempInfoIdiomaController::class);
-    Route::put('/observaciones/{info_validacion}', [TabDatosPersonalesController::class, 'cambiar_observacion'])->name('observaciones.cambiar_observacion');
+    //Route::put('/observaciones/{info_validacion}', [TabDatosPersonalesController::class, 'cambiar_observacion'])->name('observaciones.cambiar_observacion');
 
 
     /*
     * Tabs de Validaciones
     */
+
+    Route::get('/automatizacion_validaciones', [AdminAutomatizacionValidacionController::class, 'index'])->name('automatizacion_validaciones');
+    Route::get('/automatizacion_validaciones/{validacion}', [AdminAutomatizacionValidacionController::class, 'show'])->name('automatizacion_validaciones.show');
+    Route::post('/automatizacion_validaciones/update/{validacion}', [AdminAutomatizacionValidacionController::class, 'update'])->name('automatizacion_validaciones.update');
+
+    Route::get('/automatizacion_validaciones_global', [AdminAutomatizacionValidacionGlobalController::class, 'index'])->name('automatizacion_validacion_global');
+    Route::post('/automatizacion_validaciones_global/update', [AdminAutomatizacionValidacionGlobalController::class, 'update'])->name('automatizacion_validacion_global.update');
+
     Route::get('/tabs_validaciones/{validacion}', [TabsController::class, 'show_tabs'])->name('tabs_validaciones.show_tabs');
     Route::put('/estados/{info_validacion}', [TabsController::class, 'cambiar_estado'])->name('estados.cambiar_estado');
-    Route::put('/observaciones/{info_validacion}', [TabsController::class, 'cambiar_observacion'])->name('observaciones.cambiar_observacion');
+    Route::post('cambiar_observacion', [TabsController::class, 'cambiar_observacion'])->name('cambiar_observacion');
     Route::get('/finalizar/{info_validacion}', [TabsController::class, 'finalizar'])->name('tabs_validaciones.finalizar');
     Route::get('/observar/{info_validacion}', [TabsController::class, 'observar'])->name('tabs_validaciones.observar');
 
@@ -549,12 +673,18 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
 
     Route::get('/tab_datos_vacunaciones/{info_validacion}', [TabDatosVacunacionesController::class, 'showTab'])->name('tab_datos_vacunaciones.show_tab');
     Route::get('/tab_estudios_realizados/{info_validacion}', [TabEstudiosRealizadosController::class, 'showTab'])->name('tab_estudios_realizados.show_tab');
-    // Tabs - Validación Documento Identidad 
+    Route::get('/tab_estudios_academicos_realizados/{info_validacion}', [TabEstudiosAcademicosRealizadosController::class, 'showTab'])->name('tab_estudios_academicos.show_tab');
+    // Tabs - Validación Documento Identidad
     Route::get('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'showTab'])->name('tab_documentos_identidades.show_tab');
     Route::put('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'update'])->name('tab_documentos_identidades.update');
     Route::post('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'actualizarDocumento'])->name('actualizar_documento_validacion');
 
     Route::get('/tab_idiomas_discapacidades/{info_validacion}', [TabIdiomasDiscapacidadesController::class, 'showTab'])->name('tab_idiomas_discapacidades.show_tab');
+
+    // Tabs - Curriculum Vitae
+    Route::get('/tab_info_cv/{info_validacion}', [TabInfoCvController::class, 'showTab'])->name('tab_curriculum_vitae.show_tab');
+
+
 
     // Emision de Documantos
     Route::post('/emisores/{emisore}/restaurar', [EmisoreController::class, 'restore'])->name('emisores.restore');
@@ -601,6 +731,9 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::resource('busqueda', BusquedaController::class);
 
     // Reportes
+
+    Route::get('/ccreportePersonas', [ReporteControllerGeneral::class, 'getReportePersonas'])->name('ccreportePersonas');
+
     Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
 
     Route::get('/ccrelacionados', [ReporteControllerGeneral::class, 'getReporteRecursosHumanosRelacionados'])->name('ccrelacionados');
@@ -624,7 +757,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::get('/ccreporteDependenciaGeneral', [ReporteControllerGeneral::class, 'getReporteDependenciaGeneral'])->name('ccreporteDependenciaGeneral');
 
     Route::get('/ccreporteGerencialGrupoSanguineo', [ReporteControllerGeneral::class, 'getReporteGerencialGrupoSanguineo'])->name('ccreporteGerencialGrupoSanguineo');
-    
+
     Route::get('/reportes-general/generalPersona/export', [ReporteControllerGeneral::class, 'exportGeneralPersona'])->name('reportes.exportGeneralPersona');
 
     Route::get('/reportes-general/generalGrados/export', [ReporteControllerGeneral::class, 'exportGeneralGrados'])->name('reportes.exportGeneralGrados');
@@ -636,20 +769,29 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::get('/reportes-general/listar-idioma-persona', [ReporteControllerGeneral::class, 'listarIdiomaPersona'])->name('reportes.listarIdiomaPersona');
 
     Route::get('/reportes-general/listar-vacuna-persona', [ReporteControllerGeneral::class, 'listarVacunaPersona'])->name('reportes.listarVacunaersona');
-    
+
     Route::get('/reportes-general/listar-historial-medico-persona', [ReporteControllerGeneral::class, 'listarHistorialMedico'])->name('reportes.listarHistorialMedicoPersona');
 
     Route::get('/reportes-general/listar-contador-persona', [ReporteControllerGeneral::class, 'listarContadorPersona'])->name('reportes.listarContadorPersona');
 
     Route::get('/reportes-general/general-contador-personas/export', [ReporteControllerGeneral::class, 'exportPersonaContador'])->name('reportes.generalPersonaContador');
 
+    Route::get('/reportes-general/general-familiar-personas/export', [ReporteControllerGeneral::class, 'exportFamiliarPersonaContador'])->name('reportes.generalFamiliarPersonaContador');
+
     Route::get('/reportes-general/listar-contador-dependencia-persona', [ReporteControllerGeneral::class, 'listarContadorDependenciaPersona'])->name('reportes.listarContadorDependenciaPersonas');
 
     Route::get('/reportes-general/listar-dependencia-personas', [ReporteControllerGeneral::class, 'listarDependenciaPersonas'])->name('reportes.listarDependenciaPersonas');
 
     Route::get('/reportes-general/listar-noregistrados-personas', [ReporteControllerGeneral::class, 'getReporteListarNoRegistrados'])->name('reportes.listarNoRegistradosPersonas');
-    
+
+    Route::get('/reportes-general/listar-carga-familiar', [ReporteControllerGeneral::class, 'getReporteListaCargaFamiliar'])->name('reportes.listaCargaFamiliar');
+
     Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
+
+  // REPORTES INICIALES
+
+    Route::get('/reportesv', [ReporteControllerGeneralv::class, 'index'])->name('reportesv');
+
     Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
   });
@@ -661,6 +803,11 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
       //Asistencias
       Route::post('/asistencias/{asistencia}/restaurar', [AsistenciaController::class, 'restore'])->name('asistencias.restore');
       Route::resource('asistencias', AsistenciaController::class);
+      //Justificaciones
+      //NOTE: esta ruta se repite en la linea 782
+      /////Route::post('/justificaciones/{juntificacion}/restaurar', [AsistenciaController::class, 'restore'])->name('asistencias.restore');
+      Route::post('/justificaciones/{asistencia}/update', [JustificacionController::class, 'update'])->name('justificacion.update');
+      Route::resource('justificaciones', JustificacionController::class);
       //Verificacion
       Route::post('/verificaciones/{verificacion}/restaurar', [VerificacionController::class, 'restore'])->name('verificaciones.restore');
       Route::resource('verificaciones', VerificacionController::class);
@@ -668,8 +815,10 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
       Route::get('/get_numero_documento', [DocumentoIdentidadController::class, 'get_numero_documento'])->name('get_numero_documento');
       Route::get('/informacion_roles/{dni}', [InformacionRolController::class, 'informacion_roles'])->name('informacionroles');
       Route::get('/rol_informacion_documento_legajos/{dni}', [RolInformacionDocumentoLegajoController::class, 'rol_informacion_documento_legajos'])->name('rol_informacion_documento_legajos');
+      Route::get('/persona/{dni}', [PersonaController::class, 'get_persona'])->name('get_nombres');
       Route::get('/get_dependencias', [DependenciaController::class, 'get_dependencias'])->name('get_dependencias');
       Route::get('/get_tipos_papeleta', [TipoPapeletaController::class, 'get_tipos_papeleta'])->name('get_tipos_papeleta');
+      Route::get('/get_archivo/{id}', [ArchivoController::class, 'get'])->name('get_archivo');
       //Tipos de Papeleta CRUD
       Route::post('/tipos_papeleta/{tipos_papeletum}/restaurar', [TipoPapeletaController::class, 'restore'])->name('tipos_papeleta.restore');
       Route::resource('tipos_papeleta', TipoPapeletaController::class);
@@ -681,6 +830,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
       Route::resource('biometricos', BiometricoTempController::class);
       //Papeletas de salida
       Route::post('/papeletas/{papeleta}/restaurar', [PapeletaController::class, 'restore'])->name('papeletas.restore');
+      Route::post('/papeletas/{papeleta}/guardar_ubicacion', [PapeletaController::class, 'guardarUbicacion'])->name('papeletas.guardar_ubicacion');
       Route::resource('papeletas', PapeletaController::class);
       //Aceptar Papeletas
       Route::get('/aceptar_papeletas/iniciar', function () {
@@ -698,6 +848,15 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
       })->name('papeletas_llegada.iniciar');
       Route::get('/papeletas_llegada', [PapeletaController::class, 'listarPapeletasLlegada'])->name('papeletas_llegada.listar');
       Route::post('/papeleta_llegada/{papeleta}', [PapeletaController::class, 'llegadaPapeleta'])->name('papeleta.llegada');
+      //Reportes de papeletas
+      Route::get('/reportes_papeletas', [PapeletaController::class, 'reportes_papeletas'])->name('reportes_papeletas.iniciar');
+      Route::get('/reportes_papeletas_excel', [PapeletaController::class, 'reportes_papeletas_excel'])->name('reportes_papeletas.excel');
+
+      //Reportes de papeletas
+      Route::get('/reporte_directivo', [PapeletaController::class, 'reporte_directivo'])->name('reporte_directivo.iniciar');
+      Route::get('/reportes_directivo_excel', [PapeletaController::class, 'reporte_directivo_excel'])->name('reportes_directivo.excel');
+      Route::get('/get_sub_dependencias', [DependenciaController::class, 'get_sub_dependencias'])->name('get_sub_dependencias');
+
     });
   });
 });
@@ -709,23 +868,26 @@ Route::group(['middleware' => ['role:Escalafon|Trabajador']], function () {
       return Inertia::render('Control/MisPrevias/Listar');
     })->name('previa_vacaciones.iniciar');
     Route::resource('previa_vacaciones', PreviaVacacionesController::class);
-    Route::get('/contrato_actual', [PreviaVacacionesController::class, 'contratoActual'])->name('previa_vacaciones.contrato_actual'); 
+    Route::get('/contrato_actual', [PreviaVacacionesController::class, 'contratoActual'])->name('previa_vacaciones.contrato_actual');
     //Registro de Previas
     Route::get('/registro_previas/iniciar', function () {
       return Inertia::render('Control/RegistroPrevias/Listar');
     })->name('registro_previas.iniciar');
     Route::get('/registro_previas', [PreviaVacacionesController::class, 'listarPrevias'])->name('registro_previas.listar');
-    Route::get('/registro_previas/crear', [PreviaVacacionesController::class, 'crearRegistro'])->name('registro_previas.crear'); 
+    Route::get('/registro_previas/crear', [PreviaVacacionesController::class, 'crearRegistro'])->name('registro_previas.crear');
     Route::post('/registro_previas', [PreviaVacacionesController::class, 'guardarRegistro'])->name('registro_previas.guardar');
-    Route::get('/registro_previas/{previa}', [PreviaVacacionesController::class, 'mostrarRegistro'])->name('registro_previas.mostrar');    
+    Route::get('/registro_previas/{previa}', [PreviaVacacionesController::class, 'mostrarRegistro'])->name('registro_previas.mostrar');
     Route::put('/registro_previas/{previa}', [PreviaVacacionesController::class, 'actualizarRegistro'])->name('registro_previas.actualizar');
     //Aceptar Previas
     Route::get('/aceptar_previas/iniciar', function () {
       return Inertia::render('Control/AceptarPrevias/Listar');
     })->name('aceptar_previas.iniciar');
     Route::get('/aceptar_previas', [PreviaVacacionesController::class, 'listarPreviasDependencia'])->name('aceptar_previas.listar');
-    // Route::get('/aceptar_previas/{previa}', [PreviaVacacionesController::class, 'mostrarPrevia'])->name('aceptar_previas.mostrar');    
+    // Route::get('/aceptar_previas/{previa}', [PreviaVacacionesController::class, 'mostrarPrevia'])->name('aceptar_previas.mostrar');
     Route::post('/aceptar_previa/{previa}', [PreviaVacacionesController::class, 'aceptarPrevia'])->name('aceptar_previas.aceptar');
+    Route::get('/aceptar_previa/exportarExcel', function (Request $request) {
+      return Excel::download(new VacacionesExport($request), 'solicitudes.xlsx');
+    })->name('aceptar_previas.exportar');
     // Route::post('/observar_previa/{previa}', [PreviaVacacionesController::class, 'observarPrevia'])->name('aceptar_previas.observar');
     // Route::get('/appointments', 'AppointmentController@index');
     // Route::get('/appointments/filter', 'AppointmentController@filter');
@@ -742,7 +904,45 @@ Route::group(['middleware' => ['role:Escalafon|Trabajador']], function () {
     Route::get('/vacaciones/{vacacion}/crear', [VacacionesController::class, 'crearSolicitud'])->name('vacaciones.crear_solicitud');
     Route::post('/vacaciones/{vacacion}/guardar', [VacacionesController::class, 'guardarSolicitud'])->name('vacaciones.guardar_solicitud');
     Route::get('/vacaciones/{solicitud}/mostrar', [VacacionesController::class, 'mostrarSolicitud'])->name('vacaciones.mostrar_solicitud');
-    Route::put('/vacaciones/{solicitud}/actualizar', [VacacionesController::class, 'actualizarSolicitud'])->name('vacaciones.actualizar_solicitud'); 
-    // Route::get('/contrato_actual', [VacacionesController::class, 'contratoActual'])->name('vacaciones.contrato_actual'); 
+    Route::put('/vacaciones/{solicitud}/actualizar', [VacacionesController::class, 'actualizarSolicitud'])->name('vacaciones.actualizar_solicitud');
+    // Route::get('/contrato_actual', [VacacionesController::class, 'contratoActual'])->name('vacaciones.contrato_actual');
+  });
+});
+
+//Route::group(['middleware' => ['role:Escalafon|Trabajador']], function () {
+  //Route::name('emision_documentos.')->prefix('emision_documentos')->group(function () {
+    //escalafon
+    //Route::post('/emisor_tipos/{emisor_tipo}/restaurar', [EmisorTipoController::class, 'restore'])->name('roles.restore');
+    //Route::resource('emisor_tipos', EmisorTipoController::class);
+  //});
+//});
+
+Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function () {
+  Route::name('emision_documentos.')->prefix('emision_documentos')->group(function () {
+    Route::get('/user_emisores', [UserEmisoreController::class, 'user_emisores'])->name('user_emisores');
+    /*
+    * Configuracion
+    */
+    Route::name('configuracion.')->prefix('configuracion')->group(function () {
+
+      Route::post('/emisor_tipos/{emisor_tipo}/restaurar', [EmisorTipoController::class, 'restore'])->name('emisor_tipos.restore');
+      Route::resource('emisor_tipos', EmisorTipoController::class);
+
+      Route::post('/emisor_users/{emisor_user}/restaurar', [EmisorUserController::class, 'restore'])->name('emisor_users.restore');
+      Route::resource('emisor_users', EmisorUserController::class);
+
+      Route::post('/tipo_documento_emitidos/{tipo_documento_emitido}/restaurar', [TipoDocumentoEmitidoController::class, 'restore'])->name('tipo_documento_emitidos.restore');
+      Route::resource('tipo_documento_emitidos', TipoDocumentoEmitidoController::class);
+
+    });
+    /*
+    * Emision de Documentos
+    */
+    Route::name('documentos.')->prefix('documentos')->group(function () {
+
+      Route::post('/documento_demo/{documento_demos}/restaurar', [DocumentoDemoController::class, 'restore'])->name('emisor_tipos.restore');
+      Route::resource('documento_demo', DocumentoDemoController::class);
+
+    });
   });
 });

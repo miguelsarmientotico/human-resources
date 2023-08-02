@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')" v-if="$permissions.can([{ name: 'Listar Inicio' }])">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.aceptar_previas.listar')">Revisar Vacaciones</inertia-link>
+            <inertia-link :href="route('control.aceptar_previas.listar')" v-if="$permissions.can([{ name: 'Revisar Vacaciones' }])">Revisar Vacaciones</inertia-link>
           </li>
         </ol>
       </div>
@@ -23,6 +23,7 @@
                 <b-form-input
                   id="input-1"
                   v-model="fecha_inicio"
+                  v-if="calendarOptions.events.length"
                   placeholder="Fecha de Inicio"
                   autocomplete="off"
                   type="date"
@@ -40,6 +41,7 @@
                 <b-form-input
                   id="input-1"
                   v-model="fecha_fin"
+                  v-if="calendarOptions.events.length"
                   placeholder="Fecha de Fin"
                   autocomplete="off"
                   type="date"
@@ -191,7 +193,7 @@ export default {
         events: [],
         eventClick: function(view) {
           this.previa = this.calendarOptions.events.find(event => event.id == view.event._def.publicId);
-          if(this.previa.vacaciones.estado === 'Pendiente'){
+          if(this.previa.vacaciones.estado === 'Pendiente' && this.$permissions.can([{ name: 'Revisar Vacaciones' }])){
             this.modalShow = true;
           }
         }.bind(this)

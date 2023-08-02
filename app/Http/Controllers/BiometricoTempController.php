@@ -22,7 +22,7 @@ class BiometricoTempController extends Controller
             return Inertia::render('Control/Biometricos/Listar', compact('configuracion'));
           }
       
-          $query = BiometricoTemp::with('biometrico', 'tipo_trabajador')->where('id', 'like', '%' . $request->filter . '%')
+          $query = BiometricoTemp::with('biometrico', 'tipo_trabajador', 'documento.persona')->where('id', 'like', '%' . $request->filter . '%')
             ->orderBy('id', 'ASC');
       
           $sortby = $request->sortby;
@@ -57,12 +57,11 @@ class BiometricoTempController extends Controller
             'numero_documento' => 'required|min:8',
             'hora' => 'required',
             'fecha' => 'required',
-            'tipo' => 'required',
         ]);
         $biometricoTemp = new BiometricoTemp;
         $biometricoTemp->numero_documento = $request->numero_documento;
         $biometricoTemp->fecha_hora = $request->fecha . ' ' . $request->hora;
-        $biometricoTemp->tipo = $request->tipo;
+        $biometricoTemp->tipo = 4;//$request->tipo;
         $biometricoTemp->user_id = \Auth::id();
         $biometricoTemp->motivo_cambio = $request->motivo_cambio;
         $biometricoTemp->tipo_trabajador_id = $request->tipo_trabajador_id;
@@ -286,7 +285,7 @@ class BiometricoTempController extends Controller
                     }
                     $asistencia->save();
                 }
-                $registro->delete();
+                //$registro->delete();
             }
             DB::commit();
             $result = ['successMessage' => 'Datos procesados con éxito'];
@@ -304,7 +303,7 @@ class BiometricoTempController extends Controller
             return Inertia::render('Control/Biometricos/Manual');
           }
       
-          $query = BiometricoTemp::with('tipo_trabajador', 'biometrico')->where('id', 'like', '%' . $request->filter . '%')
+          $query = BiometricoTemp::with('tipo_trabajador', 'biometrico','documento.persona')->where('id', 'like', '%' . $request->filter . '%')
             ->orderBy('id', 'ASC');
       
           $sortby = $request->sortby;

@@ -9,12 +9,14 @@
               alt=""
               height="40"
               class="logo logo-dark"
+              v-show="show_sidebar"
             />
             <!-- <img
               src="https://cdn.jsdelivr.net/gh/unsa-cdn/static/recursoshumanos/recursoshumanos_dorado_negro_recorte"
               alt=""
               height="40"
               class="logo logo-light"
+              v-show="!show_sidebar"
             /> -->
           </a>
         </div>
@@ -130,10 +132,15 @@ export default {
       show_sidebar: true,
     };
   },
+  created(){
+    let sitebody = document.body;
+    if (sitebody.clientWidth < 992) {
+        this.show_sidebar = false;
+    }
+  },
   methods: {
     mostrarMenuUsuario() {
       this.menuUsuario = !this.menuUsuario;
-      console.log(this.$page.props.user);
     },
     logout() {
       //console.log("click");
@@ -145,8 +152,10 @@ export default {
 
       if (this.show_sidebar) {
         sitebody.classList.remove("vertical-collpsed");
+        sitebody.classList.add("sidebar-enable");
       } else {
         sitebody.classList.add("vertical-collpsed");
+        sitebody.classList.remove("sidebar-enable");
       }
     },
   },

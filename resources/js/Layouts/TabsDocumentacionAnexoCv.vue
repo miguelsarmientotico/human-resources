@@ -67,7 +67,7 @@
                   <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
                 </div>              
                 <div v-if="this.tamaño_maximo_archivo == false">
-                  <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
+                  <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
                 </div>
                 <div v-if="accion != 'Mostrar'">          
                   <b-form-group
@@ -130,7 +130,15 @@ export default {
         },
         is_loading: false,
         state_registro:false,
+        state_check: null,
       }
+    },
+    beforeUpdate(){    
+      if(this.infoDocAneCV.desclaracion_jurada == undefined || this.infoDocAneCV.desclaracion_jurada == false)
+        this.state_check = false;
+      if(this.infoDocAneCV.desclaracion_jurada == true)
+        this.state_check = true;    
+      // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
     },
     created(){
       // console.log("cv", this.info_cv)
@@ -144,8 +152,8 @@ export default {
       setTimeout(() => this.is_loading = true, 750);
     },
     computed: {
-      validar_declaracion_jurada(){
-        return (this.state_registro && this.infoDocAneCV.desclaracion_jurada == null) ?  false : true;
+      validar_declaracion_jurada(){  
+        return (this.state_check == false) ?  false : true;
       },
     },
     watch: {
@@ -155,6 +163,8 @@ export default {
       this.state_registro = true;   
       if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
         return;
+      this.infoDocAneCV.desclaracion_jurada == null;
+      
       if(this.accion == "Crear")
         this.registrar();
       else if(this.accion == "Editar")

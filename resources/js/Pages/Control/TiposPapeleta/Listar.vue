@@ -13,6 +13,7 @@
       </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
+          v-if="$permissions.can([{ name: 'Crear Tipos_Papeleta' }])"
           class="float-right btn btn-success"
           :href="route('control.tipos_papeleta.create')"
         >
@@ -101,7 +102,7 @@
               <b-icon icon="eye"></b-icon>
             </inertia-link>
             <b-button
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && $permissions.can([{ name: 'Eliminar Tipos_Papeleta' }])"
               variant="danger"
               size="sm"
               title="Eliminar"
@@ -110,7 +111,7 @@
               <b-icon icon="trash"></b-icon>
             </b-button>
             <b-button
-              v-else
+              v-else-if=" $permissions.can([{ name: 'Restaurar Tipos_Papeleta' }])"
               variant="success"
               size="sm"
               title="Restaurar"

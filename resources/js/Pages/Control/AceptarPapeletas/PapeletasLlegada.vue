@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')" v-if="$permissions.can([{ name: 'Listar Inicio' }])">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.papeletas_llegada.iniciar')">Retorno a Oficina</inertia-link>
+            <inertia-link :href="route('control.papeletas_llegada.iniciar')" v-if="$permissions.can([{ name: 'Retorno Papeleta' }])">Retorno a Oficina</inertia-link>
           </li>
         </ol>
       </div>
@@ -30,12 +30,29 @@
           <b v-if="papeleta">
               Papeleta de llegada del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} horas, 
               perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + 
-              papeleta.contrato.persona.nombres}} desde "{{papeleta.dependencia_destino ? papeleta.dependencia_destino.nombre : papeleta.destino}}"
+              papeleta.contrato.persona.nombres}} {{papeleta.dependencia_destino ? 'desde "' + papeleta.dependencia_destino.nombre + '"' : (papeleta.destino ? 
+              'desde "' + papeleta.destino + '"' : '')}}
           </b>
           <br>
           <b v-if="papeleta">
+            Hora de llegada a destino: {{papeleta.hora_destino | hora}} <br>
             Asunto: {{papeleta.asunto}}
           </b>
+          <GmapMap
+            v-if="papeleta && papeleta.latitud"
+            :center="{lat:papeleta.latitud, lng:papeleta.longitud}"
+            :zoom="17"
+            map-type-id="terrain"
+            style="width: 500px; height: 200px"
+          >
+            <GmapMarker
+              key="marker"
+              v-if="papeleta && papeleta.latitud"
+              :position="{lat:papeleta.latitud, lng:papeleta.longitud}"
+              :clickable="true"
+              :draggable="false"
+            />
+          </GmapMap>
           <b-form @submit.prevent="llegada_papeleta" style="margin-top: 20px">
             <b-form-group id="input-group-1" label="Hora real de llegada:" label-for="input-1">
               <b-form-input 
@@ -125,7 +142,9 @@ export default {
         events: [],
         eventClick: function(view) {
           this.papeleta = this.calendarOptions.events.find(event => event.id == view.event._def.publicId);
-          if(this.papeleta.jefe_llegada_id === null && this.papeleta.fecha === moment().format('YYYY-MM-DD')){
+          this.papeleta.latitud = parseFloat(this.papeleta.latitud);
+          this.papeleta.longitud = parseFloat(this.papeleta.longitud);
+          if(this.papeleta.jefe_llegada_id === null && this.papeleta.fecha === moment().format('YYYY-MM-DD')  && this.$permissions.can([{ name: 'Retorno Papeleta' }])){
             this.hora_retorno = moment().format('HH:mm'); 
             this.modalShow = true;
           }
@@ -145,7 +164,7 @@ export default {
       return moment(date).format("DD-MM-YYYY, hh:mm A")      
     },
     hora: function (date) {
-      return moment(date, 'HH:mm:ss').format('HH:mm');      
+      return moment(date, 'HH:mm:ss').format('HH:mm A');      
     }
   },
   created() {

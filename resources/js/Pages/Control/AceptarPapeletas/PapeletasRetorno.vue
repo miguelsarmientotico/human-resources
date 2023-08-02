@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')" v-if="$permissions.can([{ name: 'Listar Inicio' }])">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.papeletas_retorno.iniciar')">Registro en Destino</inertia-link>
+            <inertia-link :href="route('control.papeletas_retorno.iniciar')" v-if="$permissions.can([{ name: 'Registro Papeleta' }])">Registro en Destino</inertia-link>
           </li>
         </ol>
       </div>
@@ -28,7 +28,7 @@
           scrollable
           >
           <b v-if="papeleta">
-              Registro de retorno de papeleta del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} horas, 
+              Registro en destino de papeleta del tipo {{papeleta.tipo_papeleta.nombre}} desde las {{ papeleta.hora_salida | hora}} hasta las {{papeleta.hora_retorno_propuesto | hora}} horas, 
               perteneciente a {{papeleta.contrato.persona.apellido_paterno + ' ' + papeleta.contrato.persona.apellido_materno + ', ' + papeleta.contrato.persona.nombres}}
           </b>
           <br>
@@ -42,7 +42,7 @@
                     variant="success"
                     style="margin-top:20px; margin-right:10px;"
                 >
-                    Actualizar
+                    Aceptar
                 </b-button>
                 <b-button 
                     @click="modalShow = false" 
@@ -116,7 +116,7 @@ export default {
         events: [],
         eventClick: function(view) {
           this.papeleta = this.calendarOptions.events.find(event => event.id == view.event._def.publicId);
-          if(this.papeleta.jefe_retorno_id === null && this.papeleta.fecha === moment().format('YYYY-MM-DD')){
+          if(this.papeleta.jefe_retorno_id === null && this.papeleta.fecha === moment().format('YYYY-MM-DD')  && this.$permissions.can([{ name: 'Registro Papeleta' }])){
             this.modalShow = true;
           }
         }.bind(this)
@@ -175,7 +175,9 @@ export default {
       this.currentPage = 1;
     },
     retorno_papeleta(){
-      axios.post(route('control.papeleta.retorno', this.papeleta.id))
+      axios.post(route('control.papeleta.retorno', this.papeleta.id), {
+        hora_destino: moment().format('HH:mm'),
+      })
       .then((resp)=>{
         if(!resp.data.error){
           this.makeToast('success', true, resp.data.successMessage)

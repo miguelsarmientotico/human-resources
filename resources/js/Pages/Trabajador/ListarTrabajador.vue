@@ -44,6 +44,7 @@
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA DATOS PERSONALES</h1> -->
                       <tabs-datos-personales
+                        :personal_obs="personal_obs"
                         :personal="personal"
                         :info_numeros="info_numeros"
                         :rol="rol"
@@ -69,6 +70,7 @@
                       <tabs-doc-identidades
                         :info_documento_principal="info_documento_principal"
                         :info_documento_secundarios="info_documento_secundarios"
+                        :info_documentos_obs="info_documentos_obs"
                         :persona_id="persona_id"
                         :rol="rol"
                         :key="documento_key"
@@ -93,6 +95,7 @@
                         :persona_id="persona_id"
                         :rol="rol"
                         :key="ubicacion_key"
+                        :ubicaciones_obs="ubicaciones_obs"
                       >
                       </tabs-ubicaciones>
                     </b-alert>
@@ -112,6 +115,7 @@
                       <tabs-datos-principales-idioma
                         :info_idioma_principal="info_idioma_principal"
                         :info_idioma_secundarios="info_idioma_secundarios"
+                        :info_idiomas_obs="info_idiomas_obs"
                         :rol="rol"
                         :persona_id="persona_id"
                         :key="idioma_key"
@@ -128,6 +132,7 @@
                         :persona_id="persona_id"
                         :rol="rol"
                         :key="discapacidad_key"
+                        :info_discapacidades_obs="info_discapacidades_obs"
                       >
                       </tabs-datos-principales-discapacidad>
                     </b-alert>
@@ -147,10 +152,35 @@
                       <tabs-estudios-realizado
                         :info_estudios="info_estudios"
                         :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos"
                         :rol="rol"
                         :key="estudio_key"
+                        :info_estudios_obs="info_estudios_obs"
                       >
                       </tabs-estudios-realizado>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+              <b-tab
+                :disabled="persona_id == null"
+                title="Grados Académicos"
+                title-item-class="mytab"
+              >
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
+                      <tabs-grados-estudios-realizado
+                        :info_estudios="info_grado_estudios"
+                        :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos_grados_academicos"
+                        :rol="rol"
+                        :key="estudio_key"
+                        :info_grado_estudios_obs="info_grado_estudios_obs"
+                      >
+                      </tabs-grados-estudios-realizado>
                     </b-alert>
                   </b-container>
                 </b-card-text>
@@ -168,9 +198,11 @@
                       <tabs-familiares
                         :info_conyugue="info_conyugue"
                         :info_hijos="info_hijos"
+                        :info_familiares="info_familiares"
                         :persona_id="persona_id"
                         :rol="rol"
                         :key="familia_key"
+                        :info_familiares_obs="info_familiares_obs"
                       >
                       </tabs-familiares>
                     </b-alert>
@@ -192,6 +224,7 @@
                         :info_vacunas="info_vacunas"
                         :rol="rol"
                         :key="vacuna_key"
+                        :info_vacunas_obs="info_vacunas_obs"
                       >
                       </tabs-vacunaciones>
                     </b-alert>
@@ -253,6 +286,17 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
+              <!-- CV DOCENTES ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
+              
+              <!--DATOS PERSONAES-->
+           
+
+  
+
+           
+
+        
+             
 
               <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
                   <b-card-text>
@@ -280,6 +324,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 import TabsFamilia from "@/Layouts/TabsFamilia";
 import TabsDocIdentidades from "@/Layouts/TabsDocIdentidades";
 import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
+import TabsGradosEstudiosRealizado from "@/Layouts/TabsGradosEstudiosRealizado";
 import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
 import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
 import TabsFamiliares from "@/Layouts/TabsFamiliares";
@@ -292,6 +337,18 @@ import TabsDocumentacionAnexo from "@/Layouts/TabsDocumentacionAnexo";
 import TabsDocumentacionAnexoCv from "@/Layouts/TabsDocumentacionAnexoCv";
 import TabsDocumentacionAnexoFoto from "@/Layouts/TabsDocumentacionAnexoFoto";
 import TabsDocumentacionAnexoPn from "@/Layouts/TabsDocumentacionAnexoPn";
+import TabsDocenteCvDatosPersonales from "@/Layouts/TabsDocenteCvDatosPersonales";
+import TabsDocenteCvEducacion from "@/Layouts/TabsDocenteCvEducacion";
+import TabsDocenteCvExperienciaUni from "@/Layouts/TabsDocenteCvExperienciaUni";
+import TabsDocenteCvCargos from "@/Layouts/TabsDocenteCvCargos";
+import TabsDocenteCvExperienciaExt from "@/Layouts/TabsDocenteCvExperienciaExt";
+import TabsDocenteCvRegistroProf from "@/Layouts/TabsDocenteCvRegistroProf";
+import TabsDocenteCvMenbresiaActual from "@/Layouts/TabsDocenteCvMenbresiaActual";
+import TabsDocenteCvHonores from "@/Layouts/TabsDocenteCvHonores";
+import TabsDocenteCvPublicacion from "@/Layouts/TabsDocenteCvPublicacion";
+import TabsDocenteCvInvestigacion from "@/Layouts/TabsDocenteCvInvestigacion";
+
+
 export default {
   name: "trabajador.datos-personales.index",
   props: [
@@ -310,6 +367,19 @@ export default {
     "info_foto",
     "info_pn",
     "info_contacto",
+    "institucion_ubigeos",
+    "info_grado_estudios",
+    "institucion_ubigeos_grados_academicos",
+    //OBSERVACIONES
+    "personal_obs",
+    "info_documentos_obs",
+    "ubicaciones_obs",
+    "info_idiomas_obs",
+    "info_discapacidades_obs",
+    "info_estudios_obs",
+    "info_grado_estudios_obs",
+    "info_familiares_obs",
+    "info_vacunas_obs",
   ],
   components: {
     AdminLayout,
@@ -328,6 +398,18 @@ export default {
     TabsDocumentacionAnexoCv,
     TabsDocumentacionAnexoFoto,
     TabsDocumentacionAnexoPn,
+    TabsGradosEstudiosRealizado,
+    TabsDocenteCvDatosPersonales,
+    TabsDocenteCvEducacion,
+    TabsDocenteCvExperienciaUni,
+    TabsDocenteCvCargos,
+    TabsDocenteCvExperienciaExt,
+ 
+    TabsDocenteCvRegistroProf,
+    TabsDocenteCvMenbresiaActual,
+    TabsDocenteCvHonores,
+    TabsDocenteCvPublicacion,
+    TabsDocenteCvInvestigacion
   },
   data() {
     return {
@@ -369,9 +451,7 @@ export default {
   },
   created() {
     // console.log("info_numeros", this.info_numeros);
-    // console.log("mi rol", this.rol);
-    // console.log("La persona es " + this.personal.nombres);
-
+    console.log("ID_PERSONA",this.persona_id);
     if (this.info_documentos.length) {
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);

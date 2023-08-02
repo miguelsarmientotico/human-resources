@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreUserEmisoreRequest;
 use App\Http\Requests\UpdateUserEmisoreRequest;
 use App\Models\UserEmisore;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -64,9 +65,9 @@ class UserEmisoreController extends Controller
      * @param  \App\Models\UserEmisore  $userEmisore
      * @return \Illuminate\Http\Response
      */
-    public function show(UserEmisore $userEmisore)
+    public function show(User $user)
     {
-        //
+        dd($userEmisore);
     }
 
     /**
@@ -101,5 +102,12 @@ class UserEmisoreController extends Controller
     public function destroy(UserEmisore $userEmisore)
     {
         //
+    }
+
+    public function user_emisores()
+    {
+        $user_id = auth()->user()->id;
+        $user_emisores = UserEmisore::where('user_id', $user_id);
+        return response()->json(['status'=>200, 'data'=>$user_emisores]);
     }
 }

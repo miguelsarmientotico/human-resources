@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
+            <inertia-link :href="route('admin.dashboard')" v-if="$permissions.can([{ name: 'Listar Inicio' }])">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.vacaciones.iniciar')">Programar Vacaciones</inertia-link>
+            <inertia-link :href="route('control.vacaciones.iniciar')" v-if="$permissions.can([{ name: 'Programar Vacaciones' }])">Programar Vacaciones</inertia-link>
           </li>
           <li class="breadcrumb-item active">
             Solicitudes
@@ -17,7 +17,7 @@
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
           class="float-right btn btn-success"
-          v-if="vacacione.dias_acumulados > 0 || vacacione.estado !== 'Aceptado'"
+          v-if="vacacione.dias_acumulados > 0 && vacacione.estado !== 'Aceptado' && $permissions.can([{ name: 'Crear Vacaciones' }])"
           :href="route('control.vacaciones.crear_solicitud', vacacione.id)"
         >
           Nuevo
@@ -135,7 +135,7 @@
             <inertia-link
               class="btn btn-primary btn-sm"
               :href="route('control.vacaciones.mostrar_solicitud', row.item.id)"
-              :disabled="vacacione.estado === 'Aceptado'"
+              v-if="vacacione.estado !== 'Aceptado' && $permissions.can([{ name: 'Mostrar Vacaciones' }])"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>

@@ -7,6 +7,7 @@
         size="lg"
       ></b-spinner>
     </div>
+    <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
     <b-card v-if="this.is_loading == true "
       style="
         font-size: 16px;
@@ -94,15 +95,14 @@
               label="Fecha de vacunación:" class="label" label-size="sm"
               invalid-feedback="Debe ingresar la fecha de vacunación"
               >
-              <b-form-input
-                type= "date"
+              <b-form-datepicker
                 v-model="input.fecha_vacuna"
                 :disabled="accion == 'Mostrar'"
                 size="sm"
                 class="mb-2 input"
                 id="datepicker-dateformat2"
                 locale="es-ES"
-                placeholder="Ingrese ó seleccione fecha de vacunación"
+                placeholder="Fijar fecha"
                 :date-format-options="{
                   year: 'numeric',
                   month: 'numeric',
@@ -110,7 +110,7 @@
                 }"
                 trim
               >
-              </b-form-input>
+              </b-form-datepicker>
             </b-form-group>
           </b-col>
           <b-col>
@@ -231,7 +231,10 @@
             <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
           </div>              
           <div v-if="this.tamaño_maximo_archivo == false">
-            <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
+            <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
+          </div>
+          <div v-if="this.has_file == false">
+            <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
           </div>
           <div v-if="accion != 'Mostrar'">
             <b-form-group
@@ -291,6 +294,7 @@ export default {
     persona_id: Number,
     info_vacunas: Array,
     rol: Number,
+    info_vacunas_obs: Object,
   },
   data() {
     return {
@@ -332,10 +336,21 @@ export default {
       is_loading: false,
       tamaño_maximo_archivo:null,
       es_pdf:null,
+      state_check: null,
+      observaciones: 'S/O',
     };
   },
+  beforeUpdate(){    
+    if(this.vacunaForm.desclaracion_jurada == undefined || this.vacunaForm.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.vacunaForm.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
+  },
   created() {
-    // console.log("info_vacunas", this.info_vacunas);
+    console.log("info_vacunas_obs", this.info_vacunas_obs);
+    if(this.info_vacunas_obs != null) this.observaciones = this.info_vacunas_obs.observacion;   
+    console.log("info_vacunas", this.info_vacunas);
     this.buscarTipoVacuna();
     if (!this.info_vacunas || this.info_vacunas.length == 0) {
       this.accion = "Crear";
@@ -366,16 +381,16 @@ export default {
           });
         }
       }
-      this.accion = "Mostrar";
       // console.log(this.info_vacunas[0]);
       this.has_file = this.info_vacunas[0].documento_legajo_id ? true : false;
+      this.accion = "Mostrar";
     }
     //    this.actualizar();
     this.is_loading = true;
   },
   computed: {
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.vacunaForm.desclaracion_jurada == null) ?  false : true;
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
     },
   },
   methods: {
@@ -413,12 +428,29 @@ export default {
       //   this.flag_lugar_direccion == false || this.flag_lugar_direccion == null 
       //   )
       //     return;
-      if( this.validar_declaracion_jurada == false)
+      for(let i=0; i<this.vacunaForm.length; i++){
+        if(
+          this.v_tipo_vacuna(i) == false || this.v_tipo_vacuna(i) == null ||
+          this.v_numero_dosis(i) == false || this.v_numero_dosis(i) == null ||
+          this.v_fecha(i) == false || this.v_fecha(i) == null ||
+          this.v_fabricante_lote(i) == false || this.v_fabricante_lote(i) == null ||
+          this.v_lugar_vacuna(i) == false || this.v_lugar_vacuna(i) == null 
+          )
         return;
-      if(this.accion == "Crear")
+      }
+
+      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+        return;
+      this.vacunaForm.desclaracion_jurada == null;
+
+      if(this.accion == "Crear" && this.has_file == true){
         this.registrar();
-      else if(this.accion == "Editar")
+      }
+      else console.log("Debe subir archivo");      
+      if(this.accion == "Editar" && this.has_file == true){
         this.actualizar();
+      }
+      else console.log("Debe subir archivo"); 
     },
     formatter (value) {
       return String(value).substring(0,50).toUpperCase();
@@ -447,6 +479,7 @@ export default {
         this.$forceUpdate();
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
+        this.has_file = true;
       }
     },
     limpiar() {},

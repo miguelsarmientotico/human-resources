@@ -169,6 +169,12 @@ class TipoPuestoLaboraleSeeder extends Seeder
             'created_at' => now(),
             'updated_at' => now(),
           ]);
+          TipoPuestoLaborale::create([
+            'nombre' => 'DOCENTE',
+            'descripcion' => 'DOCENTE',
+            'created_at' => now(),
+            'updated_at' => now(),
+          ]);
 
     }
 }

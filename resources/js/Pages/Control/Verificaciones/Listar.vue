@@ -7,12 +7,13 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.verificaciones.index')">Lista de Verificaciones</inertia-link>
+            <inertia-link :href="route('control.verificaciones.index')" v-if="$permissions.can([{ name: 'Listar Verificaciones' }])">Lista de Verificaciones</inertia-link>
           </li>
         </ol>
       </div>
       <div class="pr-1 mt-3 mr-3">
         <inertia-link
+        v-if="$permissions.can([{ name: 'Crear Verificaciones' }])"
           class="float-right btn btn-success"
           :href="route('control.verificaciones.create')"
         >
@@ -97,14 +98,14 @@
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && $permissions.can([{ name: 'Mostrar Verificaciones' }])"
               class="btn btn-primary btn-sm"
               :href="route('control.verificaciones.show', row.item.id)"
             >
               <b-icon icon="eye"></b-icon>
             </inertia-link>
             <b-button
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && $permissions.can([{ name: 'Eliminar Verificaciones' }])"
               variant="danger"
               size="sm"
               title="Eliminar"
@@ -113,7 +114,7 @@
               <b-icon icon="trash"></b-icon>
             </b-button>
             <b-button
-              v-else
+              v-else-if="$permissions.can([{ name: 'Restaurar Verificaciones' }])"
               variant="success"
               size="sm"
               title="Restaurar"

@@ -21,7 +21,7 @@ class Institucion extends Model
     public function tipo_institucion(){
         return $this->belongsTo(TipoInstitucion::class, 'tipo_institucion_id', 'id');
     }
-    public function ubigeo(){
+    public function ubigeo_info(){
         return $this->belongsTo(Ubigeo::class, 'ubigeo_id', 'id');
     }
 }

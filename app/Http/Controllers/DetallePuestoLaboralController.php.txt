@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreDetallePuestoLaboralRequest;
+use App\Http\Requests\UpdateDetallePuestoLaboralRequest;
+use App\Models\DetallePuestoLaboral;
+
+class DetallePuestoLaboralController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \App\Http\Requests\StoreDetallePuestoLaboralRequest  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(StoreDetallePuestoLaboralRequest $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\DetallePuestoLaboral  $detallePuestoLaboral
+     * @return \Illuminate\Http\Response
+     */
+    public function show(DetallePuestoLaboral $detallePuestoLaboral)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\DetallePuestoLaboral  $detallePuestoLaboral
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(DetallePuestoLaboral $detallePuestoLaboral)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \App\Http\Requests\UpdateDetallePuestoLaboralRequest  $request
+     * @param  \App\Models\DetallePuestoLaboral  $detallePuestoLaboral
+     * @return \Illuminate\Http\Response
+     */
+    public function update(UpdateDetallePuestoLaboralRequest $request, DetallePuestoLaboral $detallePuestoLaboral)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\DetallePuestoLaboral  $detallePuestoLaboral
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(DetallePuestoLaboral $detallePuestoLaboral)
+    {
+        //
+    }
+}

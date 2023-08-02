@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.verificaciones.index')">Lista de verificaciones</inertia-link>
+            <inertia-link :href="route('control.verificaciones.index')" v-if="$permissions.can([{ name: 'Listar Verificaciones' }])">Lista de verificaciones</inertia-link>
           </li>
           <li class="breadcrumb-item active">
             {{ accion }} verificación
@@ -126,20 +126,20 @@
             </div>
           </b-form-group>
           <b-button
-            v-if="accion == 'Crear'"
+            v-if="accion == 'Crear' && $permissions.can([{ name: 'Crear Verificaciones' }])"
             @click="registrar"
             variant="success"
           >
             Registrar
           </b-button>
           <b-button
-            v-else-if="accion == 'Mostrar'"
+            v-else-if="accion == 'Mostrar' && $permissions.can([{ name: 'Editar Verificaciones' }])"
             @click="accion = 'Editar'"
             variant="warning"
           >Editar</b-button
         >
           <b-button
-            v-else-if="accion == 'Editar'"
+            v-else-if="accion == 'Editar' && $permissions.can([{ name: 'Editar Verificaciones' }])"
             @click="actualizar"
             variant="success"
           >

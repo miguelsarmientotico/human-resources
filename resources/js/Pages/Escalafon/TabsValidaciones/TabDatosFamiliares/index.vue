@@ -50,6 +50,9 @@
         </b-row>
       </div>
     </div>
+    <b-card bg-variant="default" header="Observaciones" class="text-center">
+      <b-card-text>{{tempObservacion.observacion}}</b-card-text>
+    </b-card>
 
     <div class="card">
       <b-row>
@@ -193,7 +196,7 @@ export default {
         grupo_sanguineo: null,
         telefono: null,
         celular: null,
-        estado_civil: "N/D",
+        estado_civil: "ND",
         es_unsa: null,
         desclaracion_jurada: null,
         paisN: null,
@@ -252,7 +255,7 @@ export default {
     console.log("info_validacion", this.info_validacion);
     console.log("temp_info_familiares", this.temp_info_familiares);
     console.log("info_familiares", this.info_familiares);
-
+      this.tempObservacion.observacion = this.info_validacion.observacion;
     this.temp_info_familiares.forEach((element) => {
       this.familiarForm = {
         id: element.id,
@@ -307,7 +310,7 @@ export default {
       this.listFamiliasTemp.push(this.familiarForm);
     });
 
-    this.tempObservacion.observacion = this.info_validacion.observacion;
+    //this.tempObservacion.observacion = this.info_validacion.observacion;
     this.accion = "Mostrar";
 
     // this.form.paisN = this.info_familiar.pais;
@@ -593,10 +596,14 @@ export default {
     },
     cambiar_observacion() {
       console.log("observacionessss");
-      this.$inertia.put(
-        route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]),
-        this.tempObservacion
-      );
+            this.tempObservacion.id=this.info_validacion.id;
+      axios.post(route("escalafon.cambiar_observacion"), this.tempObservacion);
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
+      //this.$inertia.put(
+        //route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]),
+        //this.tempObservacion
+      //);
+      //this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     completo() {
       this.$inertia.put(

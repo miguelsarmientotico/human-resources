@@ -65,49 +65,49 @@
               <center>
                 <p>
                   <b>Codigo: </b>
-                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.codigo}}
+                  </br>{{!rol_informacion_documento_legajo?"ND":rol_informacion_documento_legajo.codigo}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Estado: </b>
-                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.estado}}
+                  </br>{{!rol_informacion_documento_legajo?"ND":rol_informacion_documento_legajo.estado}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Tipo de Trabajador: </b>
-                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.tipo_trabajador.nombre}}
+                  </br>{{!rol_informacion_documento_legajo?"ND":rol_informacion_documento_legajo.tipo_trabajador.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Condicion de Trabajador: </b>
-                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.condicion_trabajador.nombre}}
+                  </br>{{!rol_informacion_documento_legajo?"ND":rol_informacion_documento_legajo.condicion_trabajador.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Categoria de Trabajador: </b>
-                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.categoria_trabajador.nombre}}
+                  </br>{{!rol_informacion_documento_legajo?"ND":rol_informacion_documento_legajo.categoria_trabajador.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Dependencia del Trabajador: </b>
-                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.dependencia.nombre}}
+                  </br>{{!rol_informacion_documento_legajo?"ND":rol_informacion_documento_legajo.dependencia.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Ubicacion del Trabajador: </b>
-                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.ubicacion.nombre}}
+                  </br>{{!rol_informacion_documento_legajo?"ND":rol_informacion_documento_legajo.ubicacion.nombre}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Es Jefe: </b>
-                  </br>{{!rol_informacion_documento_legajo?"N/D":rol_informacion_documento_legajo.es_jefe}}
+                  </br>{{!rol_informacion_documento_legajo?"ND":rol_informacion_documento_legajo.es_jefe}}
                 </p>
               </center>
             </div>

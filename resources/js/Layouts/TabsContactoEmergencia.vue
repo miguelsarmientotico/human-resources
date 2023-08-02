@@ -338,7 +338,7 @@ export default {
         grupo_sanguineo: null,
         telefono: null,
         celular: null,
-        estado_civil: "N/D",
+        estado_civil: "ND",
         es_unsa: null,
         desclaracion_jurada:null,
         relacion_trabajador:null,
@@ -374,9 +374,18 @@ export default {
       state_registro: false,
       familia_id: null,
       is_loading: false,
+      state_check: null,
     }
   },
+  beforeUpdate(){    
+    if(this.familiarForm.desclaracion_jurada == undefined || this.familiarForm.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.familiarForm.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
+  },
   created() {
+    console.log("info_contacto: ", this.info_contacto);
     this.loadPaises();
     this.loadDepartamentos();
     console.log("info_contacto", this.info_contacto[0]);
@@ -460,8 +469,8 @@ export default {
         return (this.form_nacimiento.referencia == null) ? false : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
       return (this.form_nacimiento.referencia == null) ? null : this.form_nacimiento.referencia.length > 0 && this.form_nacimiento.referencia.length < 251;
     },
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.familiarForm.desclaracion_jurada == null) ?  false : true;
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
     },
   },
   watch: {
@@ -496,26 +505,6 @@ export default {
     },
   },
   methods: {
-    validar(){
-      this.state_registro = true;
-
-    if( this.validar_nombre == null || this.validar_nombre == false ||
-      this.validar_apellidoP == null || this.validar_apellidoP == false ||
-      this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
-      this.validar_apellidoM == null || this.validar_apellidoM == false )
-      return;
-
-    if(this.form.paisN == 'PERU'){
-        if(this.validar_departamentoN == false || this.validar_provinciaN == false || this.validar_distritoN == false)
-          return;
-      }
-    if(this.validar_direccionN == false || this.validar_referenciaN == false)
-        return;
-    if(this.accion == "Crear")
-        this.registrar();
-    else if(this.accion == "Editar")
-        this.actualizar();
-    },
     v_telefono(idx){
       if(this.state_registro)
         return (this.numeroForm[idx].numero == null) ? false : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
@@ -530,6 +519,41 @@ export default {
 
     v_estado(idx){
       return (this.state_registro && this.numeroForm[idx].estado == null) ?  false : true;
+    },
+
+    validar(){
+      this.state_registro = true;
+
+    if( this.validar_nombre == null || this.validar_nombre == false ||
+      this.validar_apellidoP == null || this.validar_apellidoP == false ||
+      // this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null ||
+      this.validar_apellidoM == null || this.validar_apellidoM == false )
+      return;
+
+    if(this.form.paisN == 'PERU'){
+        if(this.validar_departamentoN == false || this.validar_provinciaN == false || this.validar_distritoN == false)
+          return;
+      }
+    if(this.validar_direccionN == false || this.validar_referenciaN == false)
+        return;
+
+    if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+        return;
+    this.familiarForm.desclaracion_jurada == null;
+      
+        
+    for(let i=0; i<this.numeroForm.length; i++){
+      if(
+        this.v_telefono(i) == false || this.v_telefono(i) == null ||
+        this.v_descricion(i) == false || this.v_descricion(i) == null ||
+        this.v_estado(i) == false || this.v_estado(i) == null
+        )
+      return;
+    }
+    if(this.accion == "Crear")
+        this.registrar();
+    else if(this.accion == "Editar")
+        this.actualizar();
     },
     isText (event) {
       if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();

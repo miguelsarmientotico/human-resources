@@ -19,17 +19,17 @@
         <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Datos Personales del {{ tipo }}</h5>
       </b-col>
-      <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="3">
+      <!-- <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="3">
         <h5 style="margin-top:0.2rem; font-size: 12px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Es Cónyuge?:</h5>
-      </b-col >
-      <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="1">
+      </b-col > -->
+      <!-- <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="1">
          <b-form-checkbox switch size="sm"
-          :disabled="this.tipo_familiar != 1"
+          :disabled="this.tipo_familiar != 1 || accion == 'Mostrar'"
           v-model="switch_conyuge"
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           variant="secondary"></b-form-checkbox>
-      </b-col>
+      </b-col> -->
     </b-row>
             <b-row v-if="this.flag_buscar_dni == true">
               <b-col>
@@ -178,8 +178,7 @@
                 :state="validar_fechaN"
                 class="label"
                 invalid-feedback="Debe seleccionar la fecha de nacimiento">
-                  <b-form-input
-                    type="date"
+                  <b-form-datepicker
                     id="example-datepicker"
                     v-model="familiarForm.fecha_nacimiento"
                     :disabled="accion == 'Mostrar'"
@@ -190,10 +189,10 @@
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     trim
                   >
-                  <template v-slot:first>
+                  <!-- <template v-slot:first>
                         <option :value="null" disabled>Fije fecha de nacimiento</option>
-                  </template>
-                  </b-form-input> 
+                  </template> -->
+                  </b-form-datepicker> 
                 </b-form-group>  
               </b-col>
             </b-row>
@@ -589,7 +588,7 @@
               <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
             </div>              
             <div v-if="this.tamaño_maximo_archivo == false">
-              <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
+              <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
             </div>
             <div v-if="accion != 'Mostrar'">
             <b-form-group
@@ -639,7 +638,7 @@ export default {
   },
   data() {
     return {
-      has_file: true,
+      has_file: false,
       files: {
         status_doc: null,
         file_doc: null,
@@ -664,7 +663,7 @@ export default {
         grupo_sanguineo: null,
         telefono: null,
         celular: null,
-        estado_civil: "N/D",
+        estado_civil: "ND",
         es_unsa: null,
         desclaracion_jurada:null,
         number_dni:null,
@@ -698,7 +697,7 @@ export default {
           { value: 'Casado', text: 'CASADO' },
           { value: 'Viudo', text: 'VIUDO' },
           { value: 'Divorciado', text: 'DIVORCIADO' },
-          { value: 'N/D', text: 'N/D'},
+          { value: 'ND', text: 'ND'},
       ],
       tipo: null,
       state_registro: false,
@@ -721,9 +720,18 @@ export default {
           { value: false, text: 'INACTIVO' },
       ],
       is_loading: false,
+      state_check: null,
     };
   },
+  beforeUpdate(){    
+    if(this.familiarForm.desclaracion_jurada == undefined || this.familiarForm.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.familiarForm.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
+  },
   created() {
+    console.log("info_familiar", this.info_familiar);
     this.loadPaises();
     this.loadDepartamentos();
     console.log("info_familiar:", this.info_familiar);
@@ -775,18 +783,17 @@ export default {
       this.form.paisN = this.info_familiar.pais;
       this.form.departamentoN = this.info_familiar.departamento;
       this.form.provinciaN = this.info_familiar.provincia;
-
-      console.log("this.hasfile", this.has_file);
-      if(this.has_file == true) this.switch_conyuge = true;
       this.flag_buscar_dni = false;
       this.accion = "Mostrar";
     }
+    // console.log("this.files.file_doc", process.env.MIX_APP_URL + `api/pm/show/${this.persona_id}`);
+    // if(process.env.MIX_APP_URL + `api/pm_trabajador/show/${this.persona_id}` ||
+    //    process.env.MIX_APP_URL + `api/pm/show/${this.persona_id}` != '') 
+    //   this.switch_conyuge = true;
+    // else this.switch_conyuge = false;
     // this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
     this.tipo = this.tipo_familiar == 1 ? "Conviviente" : "Hijo/Hija";
     this.is_loading = true;
-  },
-  beforeUpdate() {
-    // console.log("switch_conyuge:", this.switch_conyuge);
   },
   computed: {
     validar_nombre() {
@@ -842,8 +849,8 @@ export default {
         return (this.familiarForm.fecha_nacimiento == null) ? false : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
       return (this.familiarForm.fecha_nacimiento == null) ? null : this.familiarForm.fecha_nacimiento.length > 0 && this.familiarForm.fecha_nacimiento.length < 251;
     },
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.familiarForm.desclaracion_jurada == null) ?  false : true;
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
     },
     // validar_EstadoC(){
     //   if(this.state_registro)
@@ -916,10 +923,10 @@ export default {
     },
     showDocument() {
       if(this.rol!=5){
-        window.open(process.env.MIX_APP_URL + `api/pm/show/${this.persona_id}`,
+        window.open(process.env.MIX_APP_URL + `api/pm/show/${this.info_familiar.id}`,
           "_blanck");
       }else{
-        window.open(process.env.MIX_APP_URL + `api/pm_trabajador/show/${this.persona_id}`,
+        window.open(process.env.MIX_APP_URL + `api/pm_trabajador/show/${this.info_familiar.id}`,
           "_blanck");
       }
     },
@@ -954,11 +961,14 @@ export default {
         // this.validar_EstadoC == null || this.validar_EstadoC == false
         )
           return;
+      this.familiarForm.desclaracion_jurada == null;
 
       if(this.form.paisN == 'PERU'){
         if(this.validar_departamentoN == false || this.validar_provinciaN == false || this.validar_distritoN == false)
           return;
       }
+  
+
 
       // if(this.validar_direccionN == false || this.validar_referenciaN == false)
       //     return;
@@ -1109,6 +1119,7 @@ export default {
       let formData = new FormData();
       formData.append("documento", this.files.file_doc);
 
+      console.log("info_familiar", formulario.tipo_familiar);
       const json1 = JSON.stringify(this.form_nacimiento);
       formData.append("form_nacimiento", json1);
       const json2 = JSON.stringify(this.familiarForm);
@@ -1166,6 +1177,7 @@ export default {
       let formData = new FormData();
       formData.append("documento", this.files.file_doc);
 
+      console.log("info_familiar", formulario.tipo_familiar);
       const json1 = JSON.stringify(this.form_nacimiento);
       formData.append("form_nacimiento", json1);
       const json2 = JSON.stringify(this.familiarForm);

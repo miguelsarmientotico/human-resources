@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-       /* User::create([
+        User::create([
             'name' => 'Jean Vargas',
             'email' => 'jvargasbe@unsa.edu.pe',
             'password' => '123',
@@ -29,15 +29,6 @@ class UserSeeder extends Seeder
             'email' => 'lpiccone@unsa.edu.pe',
             'password' => '12345678',
             'google_id' => '107000254420915502693',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-
-        User::create([
-            'name' => 'marisol',
-            'email' => 'mperezl@unsa.edu.pe',
-            'password' => '12',
-            'google_id' => '106112583105047221766',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -58,16 +49,34 @@ class UserSeeder extends Seeder
             'google_id' => '114812855776111313122',
             'created_at' => now(),
             'updated_at' => now(),
-        ]);*/
+        ]);
 
         User::create([
-            'name' => 'Administrador de Sistema',
-            'email' => 'sisinscripcionadm@unsa.edu.pe',
-            'password' => '1234',
-            'google_id' => '102706962031638550009',
+            'name' => 'Samuel Quecara Apaza',
+            'email' => 'squecaraa@unsa.edu.pe',
+            'password' => '111',
+            'google_id' => '114812855776111313122',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+
+        User::create([
+            'name' => 'Christian Valdivia Baldarrago',
+            'email' => 'cvaldivia@unsa.edu.pe',
+            'password' => '111',
+            'google_id' => '114812855776111313122',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        // User::create([
+        //     'name' => 'Administrador de Sistema',
+        //     'email' => 'sisinscripcionadm@unsa.edu.pe',
+        //     'password' => '1234',
+        //     'google_id' => '102706962031638550009',
+        //     'created_at' => now(),
+        //     'updated_at' => now(),
+        // ]);
         // Operador::create([
         //     'id' => 1,
         //     'is_admin' => true,
@@ -84,23 +93,47 @@ class UserSeeder extends Seeder
         //     'updated_at' => now(),
         // ]);
 
-       /* $jean = User::find(1);
+        $jean = User::find(1);
         $jean->assignRole('Superadmin');
+        $jean->assignRole('Escalafon');
+        $jean->assignRole('Trabajador');
+        $jean->assignRole('Visitante');
+        $jean->assignRole('Control');
 
         $luis = User::find(2);
         $luis->assignRole('Superadmin');
-
-        $marisol = User::find(3);
-        $marisol->assignRole('Superadmin');
-
-        $miguel = User::find(4);
+        $luis->assignRole('Escalafon');
+        $luis->assignRole('Trabajador');
+        $luis->assignRole('Visitante');
+        $luis->assignRole('Control');
+        
+        $miguel = User::find(3);
         $miguel->assignRole('Superadmin');
+        $miguel->assignRole('Escalafon');
+        $miguel->assignRole('Trabajador');
+        $miguel->assignRole('Visitante');
+        $miguel->assignRole('Control');
 
-        $robert = User::find(5);
-        $robert->assignRole('Superadmin');*/
+        $robert = User::find(4);
+        $robert->assignRole('Superadmin');
+        $robert->assignRole('Escalafon');
+        $robert->assignRole('Trabajador');
+        $robert->assignRole('Visitante');
+        $robert->assignRole('Control');
 
-        $fernando = User::find(6);
-        $fernando->assignRole('Superadmin');
+        $samuel = User::find(5);
+        $samuel->assignRole('Superadmin');
+        $samuel->assignRole('Escalafon');
+        $samuel->assignRole('Trabajador');
+        $samuel->assignRole('Visitante');
+        $samuel->assignRole('Control');
+
+        $christian = User::find(6);
+        $christian->assignRole('Superadmin');
+        $christian->assignRole('Escalafon');
+        $christian->assignRole('Trabajador');
+        $christian->assignRole('Visitante');
+        $christian->assignRole('Control');
      
     }
 }

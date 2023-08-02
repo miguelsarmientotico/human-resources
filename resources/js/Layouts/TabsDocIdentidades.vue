@@ -1,8 +1,8 @@
 <template>
   <div>
     <b-card no-body>
+      <b-alert v-if="this.observaciones != ''" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
-
         <b-tab :title="info_documento_principal_temp ? info_documento_principal_temp.descripcion : 'Documento Principal'">
           <tabs-documentos
             :state="actualizarLabelTab"
@@ -65,6 +65,7 @@ export default {
     info_documento_principal: Object,
     info_documento_secundarios: Array,
     rol: Number,
+    info_documentos_obs: Object,
   },
   data() {
     return {
@@ -76,10 +77,12 @@ export default {
       info_documento_principal_temp:null,
       flag_doc_llenos:false,
       info_documento_secundarios_temp:[],
-
+      observaciones: "",
     };
   },
   created() {
+    if(this.info_documentos_obs != null) this.observaciones = this.info_documentos_obs.observacion;
+
     this.info_documento_principal_temp= this.info_documento_principal;
     this.info_documento_secundarios_temp = this.info_documento_secundarios;
     for (let i = 1; i < this.info_documento_secundarios_temp.length; i++){

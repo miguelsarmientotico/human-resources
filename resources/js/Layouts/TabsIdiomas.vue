@@ -134,23 +134,27 @@
                   <div v-if="this.tamaño_maximo_archivo == false">
                     <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
                   </div>
-                  <div v-if="accion != 'Mostrar'">
-                  <b-form-group
-                    :state="validar_declaracion_jurada"
-                    invalid-feedback="Debe Aceptar los Términos y Condiciones"               
-                  >
-                    <b-alert show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
-                      <b-form-checkbox  
-                      v-model="idiomaForm.desclaracion_jurada" 
-                      size="sm" 
-                      style="font-size: 14px; font-family: 'Poppins',
-                     'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
-                     "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
-                   </b-alert>
-                  </b-form-group>
+                  <div v-if="this.has_file == false">
+                    <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
                   </div>
+                  
               </b-card-body>
             </b-row>
+          </div>
+          <div v-if="accion != 'Mostrar'" class="text-center tw-justify-items-center">
+            <b-form-group
+              :state="validar_declaracion_jurada"
+              invalid-feedback="Debe Aceptar los Términos y Condiciones"               
+            >
+              <b-alert show variant="primary" class="text-left border rounded y m-3 p-3" size="sm">
+                <b-form-checkbox  
+                v-model="idiomaForm.desclaracion_jurada" 
+                size="sm" 
+                style="font-size: 14px; font-family: 'Poppins',
+                'Arial', 'Helvetica Neue', sans-serif; display: -webkit-box; -webkit-line-clamp: 2 !important;-webkit-box-orient: horizontal;
+                "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
+              </b-alert>
+            </b-form-group>
           </div>
           <b-row>
             <b-col class="text-center">
@@ -217,7 +221,15 @@ export default {
       has_file: false,
       is_loading: false,
       flag_is_escalafon: false,
+      state_check: null,
     };
+  },
+  beforeUpdate(){    
+    if(this.idiomaForm.desclaracion_jurada == undefined || this.idiomaForm.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.idiomaForm.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created() {
     
@@ -238,6 +250,9 @@ export default {
     }
     this.buscarIdioTipo();
     this.tipo = this.principal ? "Lengua Materna" : "Adicional";
+    if(this.tipo == "Lengua Materna"){
+      this.has_file = true;
+    }
     this.is_loading = true;
   },
   computed: {
@@ -250,15 +265,13 @@ export default {
     validar_idiomaNE() {
       return (this.state_registro && this.idiomaForm.nivel_escritura == null) ?  false : true;
     },
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.idiomaForm.desclaracion_jurada == null) ?  false : true;
-    }
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
+    },
   },
   methods: {
     validar(){
       this.state_registro = true;
-      console.log("adasdasd");
-      console.log(this.principal);
       if(!this.principal){
           if(this.validar_idiomaT == false || this.validar_idiomaNC == false || this.validar_idiomaNE == false || this.validar_declaracion_jurada == false)
         return;
@@ -266,12 +279,18 @@ export default {
           if(this.validar_idiomaT == false)
         return;
       }
-    
-      
-      if(this.accion == "Crear")
+      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+        return;
+      this.idiomaForm.desclaracion_jurada == null;
+
+      if(this.accion == "Crear" && this.has_file == true){
         this.registrar();
-      else if(this.accion == "Editar")
+      }
+      else console.log("Debe subir archivo");      
+      if(this.accion == "Editar" && this.has_file == true){
         this.actualizar();
+      }
+      else console.log("Debe subir archivo");
     },
     verNombreArchivo(event) {
       this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
@@ -280,6 +299,7 @@ export default {
         this.$forceUpdate();
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
+        this.has_file = true;
       }
     },
     registrar(){

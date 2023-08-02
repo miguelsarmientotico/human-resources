@@ -13,8 +13,11 @@ class InfoValidacion extends Model
     public $timestamps = true;
 
     protected $fillable = [
+      "id",
       "tipo_validacion_id",
-      "validacion_id"
+      "validacion_id",
+      "observacion",
+      "estado_id",
     ];
 
     public function tipo_validacion(){

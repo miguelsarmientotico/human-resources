@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.tipos_papeleta.index')">Lista de papeletas</inertia-link>
+            <inertia-link :href="route('control.tipos_papeleta.index')" v-if="$permissions.can([{ name: 'Listar Tipos_Papeleta' }])">Lista de papeletas</inertia-link>
           </li>
           <li class="breadcrumb-item active">
             {{ accion }} tipo de papeleta
@@ -50,20 +50,20 @@
           </b-row>
           
           <b-button
-            v-if="accion == 'Crear'"
+            v-if="accion == 'Crear' && $permissions.can([{ name: 'Crear Tipos_Papeleta' }])"
             @click="registrar"
             variant="success"
           >
             Registrar
           </b-button>
           <b-button
-            v-else-if="accion == 'Mostrar'"
+            v-else-if="accion == 'Mostrar' && $permissions.can([{ name: 'Editar Tipos_Papeleta' }])"
             @click="accion = 'Editar'"
             variant="warning"
           >Editar</b-button
         >
           <b-button
-            v-else-if="accion == 'Editar'"
+            v-else-if="accion == 'Editar'  && $permissions.can([{ name: 'Editar Tipos_Papeleta' }])"
             @click="actualizar"
             variant="success"
           >

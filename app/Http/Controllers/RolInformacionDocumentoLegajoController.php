@@ -26,6 +26,34 @@ use App\Models\DocumentoPatrimonioConcepto;
 use App\Models\LeyIngreso;
 use App\Models\PatrimonioConcepto;
 use App\Models\PatrimonioConceptosInformacionRoles;
+
+use App\Models\TrabajadorDetalle;
+use App\Models\DocenteDetalle;
+use App\Models\AdministrativoDetalle;
+use App\Models\OtroDetalle;
+use App\Models\DocenteContratado;
+use App\Models\DocenteExtraordinario;
+use App\Models\DocenteNombrado;
+use App\Models\AdministrativoNombrado;
+use App\Models\AdministrativoCas;
+use App\Models\AdministrativoPlazoFijo;
+use App\Models\DocenteNombradoCategoria;
+use App\Models\DocenteNombradoRegimen;
+use App\Models\DocenteContratadoModalidad;
+use App\Models\DocenteContratadoClasificacion;
+use App\Models\DocenteExtraordinarioModalidad;
+use App\Models\DocenteExtraordinarioTiempo;
+use App\Models\AdministrativoNombradoIngreso;
+use App\Models\AdministrativoNombradoGrupoOcupacional;
+use App\Models\AdministrativoNombradoNivelRemunerativo;
+use App\Models\AdministrativoCasIngreso;
+use App\Models\AdministrativoPlazoFijoIngreso;
+use App\Models\AdministrativoPlazoFijoGrupoOcupacional;
+use App\Models\AdministrativoPlazoFijoNivelRemunerativo;
+use App\Models\OtroJefePracticaTiempo;
+use App\Models\OtroSnpIngreso;
+
+
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\ErrorHandler\Debug;
@@ -47,6 +75,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       ->with('tipo_trabajador')
       ->with('condicion_trabajador')
       ->with('categoria_trabajador')
+      ->with('tipo_puesto_laboral')
       ->with('dependencia')
       ->with('ubicacion')
       ->where('persona_id', $request->persona_id)
@@ -151,6 +180,7 @@ class RolInformacionDocumentoLegajoController extends Controller
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
     /*
+
     $historial_usuario = new HistorialUsuarioController;
     $historial = new Request;
     $historial_t = array(
@@ -375,9 +405,40 @@ class RolInformacionDocumentoLegajoController extends Controller
   }
   public function rolinformaciondocumentolegajopersonacreate(Persona $persona){
 
-    $tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
+    //$tipos_trabajadores = TrabajadorDetalle::with('tipo_trabajador')->get();
+    $tipo_trabajadores = TrabajadorDetalle::tipo_trabajadores();
+    $tipo_docentes = DocenteDetalle::tipo_docentes();
+    $tipo_administrativos = AdministrativoDetalle::tipo_administrativos();
+    $tipo_otros = OtroDetalle::tipo_otros();
+
+    //$tipo_trabajadores = TipoTrabajador::select('id', 'nombre')->get();
     $condicion_trabajadores = CondicionTrabajador::select('id', 'nombre', 'tipo_trabajador_id')->get();
     $categoria_trabajadores = CategoriaTrabajador::select('id', 'nombre', 'condicion_trabajador_id')->get();
+
+    $docente_nombrado_categorias = DocenteNombradoCategoria::all();
+    $docente_nombrado_regimenes = DocenteNombradoRegimen::all();
+
+    $docente_contratado_modalidades = DocenteContratadoModalidad::all();
+    $docente_contratado_clasificaciones = DocenteContratadoClasificacion::all();
+
+    $docente_extraordinario_modalidades = DocenteExtraordinarioModalidad::all();
+    $docente_extraordinario_tiempos = DocenteExtraordinarioTiempo::all();
+
+    $administrativo_nombrado_ingresos = AdministrativoNombradoIngreso::all();
+    $administrativo_nombrado_grupo_ocupacionales = AdministrativoNombradoGrupoOcupacional::all();
+    $administrativo_nombrado_nivel_remunerativos = AdministrativoNombradoNivelRemunerativo::all();
+
+    $administrativo_cas_ingresos = AdministrativoCasIngreso::all();
+
+    $administrativo_plazo_fijo_ingresos = AdministrativoPlazoFijoIngreso::all();
+    $administrativo_plazo_fijo_grupo_ocupacionales = AdministrativoPlazoFijoGrupoOcupacional::all();
+    $administrativo_plazo_fijo_nivel_remunerativos = AdministrativoPlazoFijoNivelRemunerativo::all();
+
+    $otro_jefe_practica_tiempos = OtroJefePracticaTiempo::all();
+    $otro_snp_ingresos = OtroSnpIngreso::all();
+
+
+
     $dependencias = Dependencia::select('*')->get();
     $ubicaciones = Ubicacion::select('*')
       ->orderBy('nombre', 'ASC')
@@ -403,13 +464,30 @@ class RolInformacionDocumentoLegajoController extends Controller
         'tipo_categorias',
         'tipo_puesto_laborales',
         'roles',
-        'tipo_trabajadores',
         'condicion_trabajadores',
         'categoria_trabajadores',
         'dependencias',
         'ubicaciones',
         'persona',
         'documento_patrimonio_concepto',
+        'tipo_trabajadores',
+        'tipo_docentes',
+        'tipo_administrativos',
+        'docente_nombrado_categorias',
+        'docente_nombrado_regimenes',
+        'docente_contratado_modalidades',
+        'docente_contratado_clasificaciones',
+        'docente_extraordinario_modalidades',
+        'docente_extraordinario_tiempos',
+        'administrativo_nombrado_ingresos',
+        'administrativo_nombrado_grupo_ocupacionales',
+        'administrativo_nombrado_nivel_remunerativos',
+        'administrativo_cas_ingresos',
+        'administrativo_plazo_fijo_ingresos',
+        'administrativo_plazo_fijo_grupo_ocupacionales',
+        'administrativo_plazo_fijo_nivel_remunerativos',
+        'otro_jefe_practica_tiempos',
+        'otro_snp_ingresos'
       ));
   }
   
@@ -498,8 +576,9 @@ class RolInformacionDocumentoLegajoController extends Controller
     // \Log::info("message".$documento_patrimonio_concepto_planillas);
  
     // \Log::info("combo".$documento_patrimonio_concepto_planillas);
+   \Log::info("rol_informacion_documento_legajo->id". $rol_informacion_documento_legajo->id);
     $patrimonio_concepto_informacion_rol = PatrimonioConceptoInformacionRol::where('rol_informacion_documento_legajo_id', $rol_informacion_documento_legajo->id)->first();
-    // \Log::info("patrimonio_concepto_informacion_rol".$patrimonio_concepto_informacion_rol);
+    //\Log::info("patrimonio_concepto_informacion_rol".$patrimonio_concepto_informacion_rol);
     $patrimonio_concepto = PatrimonioConcepto::where('id', $patrimonio_concepto_informacion_rol->patrimonio_concepto_id)->get();
     // \Log::info("patrimonio_concepto".$patrimonio_concepto);
 
@@ -613,25 +692,99 @@ class RolInformacionDocumentoLegajoController extends Controller
       'persona_id' => 'required',
       'codigo' => 'required',
       'estado' => 'required',
-      'tipo_trabajador_id' => 'required',
-      'condicion_trabajador_id' => 'required',
-      'categoria_trabajador_id' => 'required',
+      //'tipo_trabajador_id' => 'required',
+      //'condicion_trabajador_id' => 'required',
+      //'categoria_trabajador_id' => 'required',
       'dependencia_id' => 'required',
       'ubicacion_id' => 'required',
       'es_jefe' => 'required',
     ]);
+
+    $primer_dato = null;
+    $segundo_dato = null;
+    $tercer_dato = null;
+
+    switch($request->primer_dato){
+      case 'docente':
+        switch($request->segundo_dato){
+          case 'nombrado':
+            $tercer_dato = DocenteNombrado::create([
+              'categoria_id' => $request->tercer_dato['categoria_id'],
+              'regimen_id' => $request->tercer_dato['regimen_id'],
+            ]);
+          break;
+          case 'contratado':
+            $tercer_dato = DocenteContratado::create([
+              'clasificacion_id' => $request->tercer_dato['clasificacion_id'],
+              'modalidad_id' => $request->tercer_dato['modalidad_id']
+            ]);
+          break;
+          case 'extraordinario':
+            $tercer_dato = DocenteExtraordinario::create([
+              'modalidad_id' => $request->tercer_dato['modalidad_id'],
+              'tiempo_id' => $request->tercer_dato['tiempo_id']
+            ]);
+          break;
+        }
+        $segundo_dato = $tercer_dato->docente_detalle()->create();
+      break;
+      case 'administrativo':
+        switch($request->segundo_dato){
+          case 'nombrado':
+            $tercer_dato = AdministrativoNombrado::create([
+              'ingreso_id' => $request->tercer_dato['ingreso_id'],
+              'nivel_remunerativo_id' => $request->tercer_dato['nivel_remunerativo_id'],
+              'grupo_ocupacional_id' => $request->tercer_dato['grupo_ocupacional_id']
+            ]);
+          break;
+          case 'cas':
+            $tercer_dato = AdministrativoCas::create([
+              'ingreso_id' => $request->tercer_dato['ingreso_id']
+            ]);
+          break;
+          case 'plazo_fijo':
+            $tercer_dato = AdministrativoPlazoFijo::create([
+              'ingreso_id' => $request->tercer_dato['ingreso_id'],
+              'nivel_remunerativo_id' => $request->tercer_dato['nivel_remunerativo_id'],
+              'grupo_ocupacional_id' => $request->tercer_dato['grupo_ocupacional_id']
+            ]);
+          break;
+        }
+        $segundo_dato = $tercer_dato->administrativo_detalle()->create();
+      break;
+      case 'otro':
+        switch($request->segundo_dato){
+          case 'jefe_practica':
+            $tercer_dato = OtroJefePractica::create([
+              'tiempo_id' => $request->tercer_dato['tiempo_id']
+            ]);
+          break;
+          case 'snp':
+            $tercer_dato = OtroSnp::create([
+              'ingreso_id' => $request->tercer_dato['ingreso_id']
+            ]);
+          break;
+        }
+        $segundo_dato = $tercer_dato->otro_detalle()->create();
+      break;
+    }
+    $primer_dato = $segundo_dato->trabajador_detalle()->create();
+    //dd($primer_dato);
+
+
     $rol_informacion_documento_legajo = new RolInformacionDocumentoLegajo;
     $rol_informacion_documento_legajo->codigo = $request->codigo;
     $rol_informacion_documento_legajo->estado = $request->estado;
-    $rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
+    //$rol_informacion_documento_legajo->tipo_trabajador_id = $request->tipo_trabajador_id;
     $rol_informacion_documento_legajo->tipo_puesto_laboral_id = $request->tipo_puesto_laboral_id;
-    $rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
-    $rol_informacion_documento_legajo->categoria_trabajador_id = $request->categoria_trabajador_id;
+    //$rol_informacion_documento_legajo->condicion_trabajador_id = $request->condicion_trabajador_id;
+    //$rol_informacion_documento_legajo->categoria_trabajador_id = $request->categoria_trabajador_id;
     $rol_informacion_documento_legajo->dependencia_id = $request->dependencia_id;
     $rol_informacion_documento_legajo->ubicacion_id = $request->ubicacion_id;
     $rol_informacion_documento_legajo->persona_id = $request->persona_id;
     $rol_informacion_documento_legajo->es_jefe = $request->es_jefe;
     $rol_informacion_documento_legajo->ley_id = $request->documento_patrimonio_concepto;
+    $rol_informacion_documento_legajo->trabajador_detalle_id = $primer_dato->id;
     
     //dd($rol_informacion_documento_legajo);
 
@@ -649,11 +802,7 @@ class RolInformacionDocumentoLegajoController extends Controller
         $patrimonio_concepto_informes_roles->save();
         // \Log::info("Creado".$patrimonio_concepto_informes_roles);
       }
-      $result = ['successMessage' => [
-        'rol_informacion_documento_legajo' => $rol_informacion_documento_legajo,
-        'tipo' => 1,
-        'message' => 'Rol Creado con Exito'
-      ]];
+      $result = ['successMessage' => 'Puesto Laboral Creado con Exito'];
     } else {
       $result = ['errorMessage' => 'No se pudo crear el usuario'];
     }

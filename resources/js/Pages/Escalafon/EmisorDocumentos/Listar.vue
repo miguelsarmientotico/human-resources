@@ -4,10 +4,10 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
+            <inertia-link :href="route('escalafon.documento_emisores.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
+            <inertia-link :href="route('escalafon.documento_emisores.index')">Lista de documento_emisores</inertia-link>
           </li>
         </ol>
       </div>
@@ -68,7 +68,7 @@
           </b-col>
         </b-row>
         <b-table
-          ref="tbl_dependencias"
+          ref="tbl_documento_emisores"
           show-empty
           striped
           hover
@@ -101,26 +101,8 @@
               class="btn btn-primary btn-sm"
               :href="route('escalafon.documento_emisores.show', row.item.id)"
             >
-              <b-icon icon="eye"></b-icon>
+              <b-icon icon="download"></b-icon>
             </inertia-link>
-            <b-button
-              v-if="!row.item.deleted_at"
-              variant="danger"
-              size="sm"
-              title="Eliminar"
-              @click="eliminar(row.item)"
-            >
-              <b-icon icon="trash"></b-icon>
-            </b-button>
-            <b-button
-              v-else
-              variant="success"
-              size="sm"
-              title="Restaurar"
-              @click="restaurar(row.item)"
-            >
-              <b-icon icon="check"></b-icon>
-            </b-button>
           </template>
          </b-table>
         <b-row>
@@ -143,8 +125,8 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
-  name: "escalafon.dependencias.index",
-  props:['dependencias'],
+  name: "escalafon.documento_emisores.index",
+  props:['documento_emisores'],
   components: {
     AdminLayout,
   },
@@ -164,8 +146,8 @@ export default {
           sortable: true,
         },
         {
-          key: "nombre",
-          label: "Nombre",
+          key: "receptor_id",
+          label: "Receptor",
           class: "text-center",
           sortable: true,
         },
@@ -192,11 +174,11 @@ export default {
   methods: {
 
     getElementTable(parent_id) {
-      const item = this.dependencias.find(element => element.id === parent_id);
+      const item = this.documento_emisores.find(element => element.id === parent_id);
       return typeof(item) === 'undefined' ? "": item.nombre;
     },
     refreshTable() {
-      this.$refs.tbl_dependencias.refresh();
+      this.$refs.tbl_documento_emisores.refresh();
     },
     myProvider(ctx) {
 
@@ -229,7 +211,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.delete(route("escalafon.dependencias.destroy", [item.id])).then(()=>{
+            this.$inertia.delete(route("escalafon.documento_emisores.destroy", [item.id])).then(()=>{
               this.refreshTable();
             });
           }
@@ -246,7 +228,7 @@ export default {
         })
         .then((value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.dependencias.restore", [item.id])).then(()=> {
+            this.$inertia.post(route("escalafon.documento_emisores.restore", [item.id])).then(()=> {
               this.refreshTable();
             });
           }

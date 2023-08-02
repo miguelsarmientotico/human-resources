@@ -1,13 +1,13 @@
 <template>
   <div>
     <b-container>
-      <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+      <div v-if="is_loading == false" class="text-center d-flex justify-content-center">
         <b-spinner
           variant="danger"
           size="lg"
         ></b-spinner>
       </div>
-      <b-card v-if="this.is_loading == true "
+      <b-card v-if="is_loading == true "
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
         header="Datos del Estudio"
@@ -57,6 +57,44 @@
               </b-col>
               
             </b-row>
+            <b-row v-if=" this.estudioForm.grado_id <= 4  && this.estudioForm.grado_id != null ">
+                <b-col>
+                  <b-form-group label="Departamento:"
+                    class="label">
+                        <b-form-select 
+                          v-model="form.departamentoN" 
+                          :options="optionDepartamentoN"
+                          class="input mt-0"
+                          trim
+                          >
+                        </b-form-select>
+                    </b-form-group>
+                </b-col>
+                <b-col>
+                  <b-form-group label="Provincia:"
+                      class="label">
+                          <b-form-select 
+                            v-model="form.provinciaN" 
+                            :options="optionProvinciaN"
+                            class="input mt-0"
+                            trim
+                            >
+                          </b-form-select>
+                      </b-form-group>
+                </b-col>
+                <b-col>
+                  <b-form-group label="Distrito:"
+                      class="label">
+                          <b-form-select 
+                            v-model="form_nacimiento.ubigeo_id" 
+                            :options="optionDistritoN"
+                            class="input mt-0"
+                            trim
+                            >
+                          </b-form-select>
+                      </b-form-group>                
+                </b-col>                    
+            </b-row>
             <b-row>
               <b-col cols="4">
                 <b-form-group label-size="sm" id="input-group-21" label="Fecha de Obtención:" label-for="input-2"
@@ -64,19 +102,18 @@
                 class="label"
                 invalid-feedback="Fije la fecha de obtencion"  
                 >
-                  <b-form-input
+                  <b-form-datepicker
                     size="sm"
-                    type="date"
                     v-model="estudioForm.fecha_obtencion"
                     class="mb-2 input"
                     :disabled="accion == 'Mostrar'"
-                    placeholder="Ingrese ó seleccione fecha de obtención del Grado y/o Titulo"
+                    placeholder="Fijar fecha"
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     trim
                     id="datepicker-dateformat2"
                     locale="es-ES"
                     >
-                    </b-form-input>
+                    </b-form-datepicker>
                 </b-form-group>
               </b-col>
               <b-col>
@@ -113,38 +150,34 @@
                 </b-form-group>
               </b-col>
             </b-row>
-            <b-row v-if="this.flag_mostrar_sunedu == true">
+            <b-row v-if=" this.estudioForm.grado_id > 4 && this.estudioForm.grado_id != null ">
               <b-col>
-                <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2"
-                class="label"
-                invalid-feedback="Debe seleccionar SI/NO"                
-                >
-                  <b-form-radio
-                    v-model="estudioForm.validado_sunedu"
-                    :disabled="accion == 'Mostrar'"
-                    :value="true"
-                    trim
-                    style="color: #3b3342;"
-                    ><span style="font-weight: 100 !important;
-                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
-                      ">Si</span>
-                  </b-form-radio>
-                  <b-form-radio
-                    v-model="estudioForm.validado_sunedu"
-                    :disabled="accion == 'Mostrar'"
-                    :value="false"
-                    trim
-                    style="color: #3b3342;"
-                    ><span style="font-weight: 100 !important;
-                       font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
-                      ">No</span>
-                  </b-form-radio>
-                </b-form-group>
-              </b-col>
-              <b-col>
-              </b-col>
-              <b-col>
-              </b-col>
+              <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2"
+              class="label"
+              invalid-feedback="Debe seleccionar SI/NO"                
+              >
+                <b-form-radio
+                  v-model="estudioForm.validado_sunedu"
+                  :disabled="accion == 'Mostrar'"
+                  :value="true"
+                  trim
+                  style="color: #3b3342;"
+                  ><span style="font-weight: 100 !important;
+                      font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                    ">Si</span>
+                </b-form-radio>
+                <b-form-radio
+                  v-model="estudioForm.validado_sunedu"
+                  :disabled="accion == 'Mostrar'"
+                  :value="false"
+                  trim
+                  style="color: #3b3342;"
+                  ><span style="font-weight: 100 !important;
+                      font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
+                    ">No</span>
+                </b-form-radio>
+              </b-form-group>
+            </b-col>
             </b-row>
           <b-row v-if="accion == 'Crear' || accion == 'Editar' || has_file">
             <b-card-body class="text-center tw-justify-items-center">
@@ -203,7 +236,10 @@
                   <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
                 </div>              
                 <div v-if="this.tamaño_maximo_archivo == false">
-                  <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
+                  <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
+                </div>
+                <div v-if="this.has_file == false">
+                  <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
                 </div>
                 <div v-if="accion != 'Mostrar'">
                 <b-form-group
@@ -249,6 +285,7 @@ export default {
   props: {
     persona_id: Number,
     info_estudio: Object,
+    institucion_ubigeos: Object,
     rol: Number,
   },
   data() {
@@ -260,6 +297,7 @@ export default {
       es_pdf:null,
       optionsInstitucion: [],
       flag_update_label_estudio:false,
+      flag_is_escalafon: false,
       estudioForm:{
           grado_id: null,
           descripcion_grado: null,
@@ -295,16 +333,35 @@ export default {
       state_registro: false,
       has_file: false,
       is_loading: false,
-      flag_is_escalafon: false,
       flag_mostrar_sunedu: null,
+
+      optionDepartamentoN:[],
+      optionProvinciaN:[],
+      optionDistritoN: [],
+      form: {
+        // paisN: "PERU",
+        departamentoN: null,
+        provinciaN: null,
+      },
+      form_nacimiento: {
+        ubigeo_id: null,
+      },
+      state_check: null,
     };
   },
-  created() {    
-    this.buscarTipoGrados();
+  beforeUpdate(){    
+    if(this.estudioForm.desclaracion_jurada == undefined || this.estudioForm.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.estudioForm.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
+  },
+  created() {
+    this.loadDepartamentos();
     if(!this.info_estudio || !this.info_estudio.id){
       this.accion = "Crear";
     } else {
-      this.buscarInstTipo();
+      // debugger;
       this.estudioForm = {
         grado_id: this.info_estudio.grado_id,
         descripcion_grado: this.info_estudio.escuela_grado,
@@ -313,24 +370,51 @@ export default {
         validado_sunedu: this.info_estudio.validado_sunedu,
         tipo_documento_legajo_id: 4,
         persona_id: this.persona_id,
-      },
+      };
+      this.form.departamentoN = this.institucion_ubigeos.departamento;
+      this.form.provinciaN = this.institucion_ubigeos.provincia;
+      this.form_nacimiento = {
+        ubigeo_id: this.institucion_ubigeos.distrito,
+      }
       this.has_file = this.info_estudio.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
     }
+    this.buscarTipoGrados();
     this.is_loading = true;
   },
   watch: {
-    "estudioForm.grado_id" (val){
-      this.estudioForm.institucion_id = "";
-      if(val == 1 || val == 2 ||val == 3 || val == 4)
-        this.flag_mostrar_sunedu = false;
-      else  
-        this.flag_mostrar_sunedu = true;
-      // this.optionsInstitucion = [];
-      this.buscarInstTipoId(val);
+    
+    "form.departamentoN" (val) {
+      if (val != null) {
+        console.log("val de departamento", val);
+        this.loadProvinciasN(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form.provinciaN = null;
+          this.form_nacimiento.ubigeo_id = null;
+        }
+      }
     },
-    // "estudioForm.grado_id" (val){
-    // }
+    "form.provinciaN" (val) {
+      console.log("val de provinciaN", val);
+      if (val != null) {
+        this.loadDistritosN(val);
+        if(this.accion == 'Crear' || this.accion == 'Editar'){
+          this.form_nacimiento.ubigeo_id = null;
+        }
+      }
+    },
+    "form_nacimiento.ubigeo_id" (val) {
+      console.log("val de distrito", val);
+      if(val != null){
+        this.buscarInstTipoId(val);
+      }
+    },
+    "estudioForm.grado_id" (val){
+      console.log("val de distrito", val);
+      if(this.estudioForm.grado_id>3){
+        this.buscarInstTipoId(val);
+      }
+    },
   },
   computed: {
     validar_grado() {
@@ -351,8 +435,8 @@ export default {
     validar_fechaO() {
       return (this.state_registro && this.estudioForm.fecha_obtencion == null) ?  false : true;
     },
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.estudioForm.desclaracion_jurada == null) ?  false : true;
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
     },
   },
   methods: {
@@ -361,13 +445,20 @@ export default {
 
       if(this.validar_grado == false || this.validar_descripcionG == false || 
         //  this.validar_sunedu == false ||
-         this.validar_institucion == false || this.validar_fechaO == false || this.validar_declaracion_jurada == false)
+         this.validar_institucion == false || this.validar_fechaO == false)
+          return;
+      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
         return;
-      
-      if(this.accion == "Crear")
+      this.estudioForm.desclaracion_jurada == null;
+
+      if(this.accion == "Crear" && this.has_file == true){
         this.registrar();
-      else if(this.accion == "Editar")
+      }
+      else console.log("Debe subir archivo");      
+      if(this.accion == "Editar" && this.has_file == true){
         this.actualizar();
+      }
+      else console.log("Debe subir archivo");        
     },
     formatter (value, event) {
       // return String(value).substring(0,50).toUpperCase();
@@ -395,6 +486,7 @@ export default {
         this.$forceUpdate();
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
+        this.has_file = true;
       }
     },
     registrar(){
@@ -406,6 +498,7 @@ export default {
 
       let formData = new FormData();
       formData.append("documento", this.files.file_doc);
+      console.log("Mis documentos",this.files.file_doc);
       const json = JSON.stringify(this.estudioForm);
       formData.append("estudioForm", json);
       if(this.rol!=5){
@@ -419,6 +512,7 @@ export default {
             this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";  
             this.show_mensaje(response.data.mensaje, response.data.status);
+            setTimeout(location.reload(), 500);
           }
         })
         .catch((error) => {
@@ -436,6 +530,7 @@ export default {
             this.$emit('flag_update_label_estudio', this.flag_update_label_estudio)
             this.accion = "Mostrar";  
             this.show_mensaje(response.data.mensaje, response.data.status);
+            setTimeout(location.reload(), 500);
           }
         })
         .catch((error) => {
@@ -443,7 +538,6 @@ export default {
           console.log("Error: " + error);
         });
       }
-   
     },
     actualizar() {
       let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
@@ -454,6 +548,7 @@ export default {
       };
 
       let formData = new FormData();
+      debugger;
       formData.append("documento", this.files.file_doc);
       const json = JSON.stringify(this.estudioForm);
       formData.append("estudioForm", json);
@@ -467,6 +562,7 @@ export default {
           this.flag_is_escalafon = true;
           this.$emit('flag_is_escalafon', this.flag_is_escalafon)
           this.show_mensaje(response.data.mensaje, response.data.status);
+          setTimeout(location.reload(), 500);
         })
         .catch((error) => {
           this.$forceUpdate();
@@ -481,13 +577,13 @@ export default {
           this.flag_update_label_estudio = true;
           this.$emit('flag_update_label_estudio', this.flag_update_label_estudio)
           this.show_mensaje(response.data.mensaje, response.data.status);
+          setTimeout(location.reload(), 500);
         })
         .catch((error) => {
           this.$forceUpdate();
           console.log("Error: " + error);
         });
       }
-     
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
@@ -514,15 +610,44 @@ export default {
     },
     async buscarTipoGrados() {
       let me = this;
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
       this.optionsInstitucion = [];
-      await axios
-        .get(`api/grad_tipos/tipo-grados`)
+      let formData = new FormData();
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
+
+      if(this.rol != 5){
+        await axios
+        .post(`api/grad_tipos/tipo-grados`,formData,config)
         .then(function (response) {
           me.grados = response.data;
+          // const parsed = JSON.stringify(response.data);
+          // localStorage.setItem('grados', parsed);  
         })
         .catch(function (error) {
           console.log(error);
         });
+      }else{
+        await axios
+          .post(`api/grad_tipos/temp_tipo-grados`,formData,config)
+          .then(function (response) {
+            me.grados = response.data;
+          })
+          .catch(function (error) {
+            console.log(error);
+          });
+      }
+    // if (localStorage.getItem('grados')) {
+    //   try {
+    //     me.grados = JSON.parse(localStorage.getItem('grados'));
+    //   } catch(e) {
+    //     localStorage.removeItem('cats');
+    //   }
+    // }
     },
     async buscarInstTipo() {
       let me = this;
@@ -538,11 +663,13 @@ export default {
         });
     },
     async buscarInstTipoId(id) {
+      let grado_id = this.estudioForm.grado_id;
+      let ubigeo = (grado_id > 4) ? null : id;      
+
       let me = this;
-      me.optionsInstitucion = [];
       await axios
         // .get(`api/inst_tipos/tipo-instituciones`)
-        .get(`api/inst_tipos/${id}/tipo-instituciones`)
+        .get(`api/inst_tipos/${grado_id}/${ubigeo}/tipo-instituciones`)
         .then(function (response) {
           me.optionsInstitucion = response.data;
           me.is_loading = true;
@@ -551,16 +678,87 @@ export default {
           console.log(error);
         });
     },
-    showDocument() {
+    async loadDepartamentos() {
+      await axios
+        .get(`api/ubigeos/departamentos`)
+        .then(response => {
+          this.optionDepartamentoN = response.data;
+            // const parsed = JSON.stringify(response.data);
+            // localStorage.setItem('departamento', parsed);  
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    //     if (localStorage.getItem('departamento')) {
+    //   try {
+    //     this.optionDepartamentoN = JSON.parse(localStorage.getItem('departamento'));
+    //   } catch(e) {
+    //     localStorage.removeItem('departamento');
+    //   }
+    // }
+    },
+    async loadProvinciasN(departamento_id) {
+      if(departamento_id != 'N/D'){
+        await axios
+        .get(`api/ubigeos/${departamento_id}/provincias`)
+        .then(response => {
+          this.optionProvinciaN = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+      }
+    },
+    async loadDistritosN(provincia_id) {
+      if(provincia_id != 'N/D'){
+        await axios
+        .get(`api/ubigeos/${provincia_id}/distritos`)
+        .then(response => {
+          this.optionDistritoN = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+      }
+    },
+    async showDocument() {
       let id_estudio =  this.estudio_id == null ? this.info_estudio.id : this.estudio_id;
       if(this.rol!=5){
-         window.open(process.env.MIX_APP_URL + `api/estudios/show/${id_estudio}`,
-          "_blanck"
-      );
+        // await axios
+        // .get(`api/estudios/show/${id_estudio}`)
+        //   .then(response => {
+        //     console.log(response.data);
+        //     window.open(process.env.MIX_APP_URL_SHOW + response.data,
+        // "_blanck");
+        //   })
+        // .catch(error => {
+        //   console.log(error);
+        // });
+        window.open(process.env.MIX_APP_URL + `api/estudios/show/${id_estudio}`,
+          "_blanck");
+        // window.open(process.env.MIX_APP_URL+ `api/estudios/show/${id_estudio}`,
+        // "_blanck");
+          // console.log("show",process.env.MIX_APP_URL_SHOW);
+          // console.log(process.env.MIX_APP_URL+ `api/estudios/show/${id_estudio}`);
+          // const url = process.env.MIX_APP_URL + value;
+          // window.location.href = url;
+
       }else{
+        // await axios
+        // .get(`api/estudios_trabajador/show/${id_estudio}`)
+        //   .then(response => {
+        //     console.log(response.data);
+            
+        //      let params = '/storage/app/';
+        //     window.open(process.env.MIX_APP_URL_SHOW+encodeURIComponent(params)+response.data,
+        // "_blanck");
+        //   })
+        // .catch(error => {
+        //   console.log(error);
+        // });
+
          window.open(process.env.MIX_APP_URL + `api/estudios_trabajador/show/${id_estudio}`,
-          "_blanck"
-      );
+          "_blanck");
       }
     },
   },

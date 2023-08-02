@@ -13,20 +13,6 @@
                 {{ $page.props.errorMessage }}
             </b-alert>
             <b-form @submit.prevent="onSubmit"  @reset="onReset" v-if="show" ref="search_form">
-                <!-- <b-form-group id="input-group-1" label="Proceso Fase:" label-for="input-1">
-          <b-form-select id="input-1"  required>
-            <b-form-select-option
-            >
-            </b-form-select-option>
-            <b-form-select-option :value="null"> General </b-form-select-option>
-          </b-form-select>
-        </b-form-group> -->
-                <!-- <b-form-group id="input-group-3" label="Buscar por:" label-for="input-3">
-          <b-form-select
-            id="input-3"
-      
-          ></b-form-select>
-        </b-form-group> -->
                 <b-form-group id="input-group-3" label="Buscar por:" label-for="input-3">
                   <b-form-select
                     id="input-3"
@@ -59,8 +45,40 @@
                 </b-form-group> -->
                 <b-button type="submit" variant="primary">Buscar</b-button>
                 <b-button type="reset" variant="danger">Limpiar</b-button>
+                
             </b-form>
         </b-card>
+      <!-------------------------------------------------------TABLA-------------------------------------------------->
+
+
+      <div v-if="form.field=='allpersons'">
+        
+        <b-card border-variant="light" header="Reportes Rápidos" class="text-center">
+        
+          <b-row>
+            <b-col lg="3" class="my-1">
+            <b-tr >
+              <b-td class="text-left" >Reporte General</b-td>
+              <b-td class="text-center"
+                ><b-button variant="outline-success" @click="getReportAll" 
+                  ><i class="fas fa-file-excel fa-2x" variant="success"></i
+                ></b-button>
+              </b-td>
+            </b-tr>
+            </b-col>
+
+   
+          </b-row>
+          <div v-if="loading">
+              <div class="d-flex align-items-center mb-3">
+                <b-progress class="w-100" :max="maxLoadingTime" height="1.5rem">
+                  <b-progress-bar :value="loadingTime" :label="`${((loadingTime / maxLoadingTime) * 100).toFixed(2)}%`"></b-progress-bar>
+                </b-progress>
+              </div>
+          </div>
+        </b-card>
+    </div>
+  <div v-if="form.field!='allpersons'">
     <b-overlay
       id="overlay-table"
       :show="loadingData"
@@ -108,13 +126,6 @@
         empty-text="No hay registros para mostrar"
         @filtered="onFiltered"
       >
-        <!-- <template v-slot:cell(postulante_id)="row">
-                    <b-badge v-if="row.item.postulante_id" variant="success"
-                        >Si</b-badge
-                    >
-                    <b-badge v-else variant="secondary">No</b-badge>
-                </template> -->
-      
         <template v-slot:cell(acciones)="row">
             <inertia-link
               v-if="!row.item.deleted_at"
@@ -132,6 +143,16 @@
               >
                 <b-icon icon="cloud-download"></b-icon>
             </b-button>
+            <b-button
+                size="sm"
+                 variant="success"
+                 @click="getReporteVarones(row.item)"
+                class="mt-0 mr-2"
+              >
+              <b-icon icon="file-earmark-excel"></b-icon>
+            </b-button>
+           
+            
            <!-- <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
@@ -157,6 +178,8 @@
         </b-col>
       </b-row>
     </b-overlay>
+  </div>
+    <!--------------------------------------------FINAL TABLAAAAA----------------------------------------------->
     </admin-layout>
 </template>
 
@@ -174,6 +197,7 @@ export default {
         { value: "ndoc", text: "Documento de identidad" },
         // { value: "codigo_web", text: "Codigo web" },
         { value: "nombre_completo", text: "Apellidos y Nombres" },
+        {value:"allpersons",text:"General"}
         //{ value: "fathername", text: "Apellido paterno" },
         //{ value: "mothername", text: "Apellido materno" },
         //{ value: "firstname", text: "Nombres" },
@@ -244,9 +268,38 @@ export default {
       filter: null,
       filterOn: [],
       user_data: null,
+      loading: false,
+      loadingTime: 0,
+      maxLoadingTime: 3
     };
   },
     methods: {
+      getReportAll() {
+      // Simular una carga de consulta a la base de datos
+      this.loading = true;
+      this.loadingTime = 0;
+
+      const simulationInterval = setInterval(() => {
+        this.loadingTime++;
+        if (this.loadingTime === this.maxLoadingTime) {
+          clearInterval(simulationInterval);
+
+          // Simulación de carga completada
+          this.loading = false;
+
+          // Abrir enlace para descargar el PDF
+            window.open(route("escalafon.ccreporteVarones"), "_blank");
+          }
+        }, 1000);
+     },
+  
+      // getReportAll(){
+      // window.open(route("escalafon.ccreporteVarones"), "_blank");
+      // },
+      getReporteVarones(selecionado){
+        console.log("Selecionado",selecionado);
+      window.open(route("escalafon.ccreportePersonas",selecionado), "_blank");
+      },
       loadDocument(persona) {
         window.open(
           route("escalafon.export-pdf2", persona),

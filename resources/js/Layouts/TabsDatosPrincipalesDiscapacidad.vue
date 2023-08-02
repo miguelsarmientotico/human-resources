@@ -1,6 +1,7 @@
 <template>
   <div>
     <b-card no-body>
+    <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
         <b-tab :title="info_discapacidad_1 ? info_discapacidad_1.descripcion : 'Discapacidad 1'">
           <tabs-discapacidades 
@@ -57,6 +58,7 @@ export default {
      persona_id: Number,
      info_discapacidades: Array,
      rol: Number,
+     info_discapacidades_obs: Object,
   },
   components: {
     TabsDiscapacidades,
@@ -71,9 +73,12 @@ export default {
       info_discapacidad_data: [],
       info_discapacidad_temp:[],
       titles: new Array(this.info_discapacidades.length),
+      observaciones: "S/O",
     };
   },
   created() {
+    console.log("personal_obs", this.info_discapacidades_obs)
+    if(this.info_discapacidades_obs != null) this.observaciones = this.info_discapacidades_obs.observacion;
     //console.log("info_discapacidades", this.info_discapacidades);
     this.info_discapacidad_temp= this.info_discapacidades;
     // this.info_discapacidad_secundarios_temp = this.info_documento_secundarios;

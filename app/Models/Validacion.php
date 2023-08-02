@@ -24,4 +24,8 @@ class Validacion extends Model
     public function estado_validacion(){
         return $this->belongsTo(EstadoValidacione::class, 'estado_validacion_id', 'id');
     }
+
+    public function info_validaciones(){
+        return $this->hasMany(InfoValidacion::class);
+    }
 }

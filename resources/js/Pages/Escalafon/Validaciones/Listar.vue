@@ -6,8 +6,14 @@
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.validaciones.specific', 1)">Inicio</inertia-link>
           </li>
-          <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Lista de Validaciones</inertia-link>
+          <li v-if="validacion_estado == 1" class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Lista de Validaciones Por Atender</inertia-link>
+          </li>
+          <li v-if="validacion_estado == 3" class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.validaciones.specific', 3)">Lista de Validaciones Observados</inertia-link>
+          </li>
+          <li v-if="validacion_estado == 2" class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.validaciones.specific', 2)">Lista de Validaciones Atendidos</inertia-link>
           </li>
         </ol>
       </div>
@@ -70,7 +76,7 @@
           small
           responsive
           stacked="md"
-          :items="validaciones"
+          :items="myProvider"
           :fields="fields"
           :current-page="currentPage"
           :per-page="perPage"
@@ -87,6 +93,9 @@
           </template>
           <template v-slot:cell(estado_validacion)="data">
               {{data.item.estado_validacion.nombre}} 
+          </template>
+          <template v-slot:cell(updated_at)="data">
+              {{data.item.updated_at.substring(0,10)}} / {{data.item.updated_at.substring(11,19)}}
           </template>
           <template v-slot:cell(condicion)="row">
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
@@ -141,7 +150,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 export default {
   name: "escalafon.validaciones.index",
-  props:['validaciones'],
+  props:['validaciones', 'validacion_estado'],
   components: {
     AdminLayout,
   },
@@ -156,13 +165,14 @@ export default {
         },
         { key: "persona", label: "Persona", class: "text-center", sortable: true },
         { key: "estado_validacion", label: "Estado de Validacion", class: "text-center", sortable: true },
+        { key: "updated_at", label: "Fecha/Hora", class: "text-center", sortable: true },
         { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
       totalRows: 1,
       currentPage: 1,
-      perPage: 15,
+      perPage: 30,
       pageOptions: [30, 50, 100],
       sortBy: null,
       sortDesc: false,
@@ -172,6 +182,7 @@ export default {
   },
   created() {
     console.log("validaciones",this.validaciones);
+    console.log("validacion_estado",this.validacion_estado);
   },
   methods: {
 
@@ -184,7 +195,7 @@ export default {
     },
     myProvider(ctx) {
 
-      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage;
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&estado_validacion=" + this.validacion_estado;
 
       if (ctx.filter !== "" && ctx.filter !== null) {
         params += "&filter=" + ctx.filter;

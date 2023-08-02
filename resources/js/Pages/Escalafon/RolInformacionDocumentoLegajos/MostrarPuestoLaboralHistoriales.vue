@@ -11,10 +11,10 @@
           </li>
           <li class="breadcrumb-item">
             <inertia-link :href="route('escalafon.rolinformaciondocumentolegajopersona', persona)">
-              Roles - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
+              Puestos Laborales - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}
             </inertia-link>
           </li>
-          <li class="breadcrumb-item active">Creando Rol</li>
+          <li class="breadcrumb-item active">Historial de la Persona</li>
         </ol>
       </div>
       <div class="color-font p-4 d-flex">
@@ -61,7 +61,7 @@
             <div>
               <b-card no-body>
                 <b-tabs content-class="mt-3 m-4" v-model="tabIndex">
-                  <b-tab title="Eventos Laborales" >
+                  <b-tab title="Eventos Laborales Globales" >
                     <div class="card">
                       <div class="pr-1 mt-3 mr-3">
                         <inertia-link class="float-right btn btn-success" v-if="informacion_role"

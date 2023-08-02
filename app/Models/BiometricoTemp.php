@@ -17,4 +17,8 @@ class BiometricoTemp extends Model
     public function biometrico(){
         return $this->belongsTo(Biometrico::class, 'biometrico_id', 'id');
     }
+    
+    public function documento(){
+        return $this->belongsTo(DocumentoIdentidad::class, 'numero_documento', 'numero_documento');
+    }
 }

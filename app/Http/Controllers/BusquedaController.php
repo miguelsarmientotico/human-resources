@@ -23,7 +23,7 @@ class BusquedaController extends Controller
   public function search(Request $request)
   {
       
-      Log::info("Envio correcto");
+      // Log::info("Envio correcto");
 
       // $request->validate([
       //     'proceso_fase_id' => 'integer|nullable',

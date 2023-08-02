@@ -16,13 +16,13 @@
         <div>
           <b-card no-body>
             <b-tabs pills card vertical>
-              
               <!-- <b-tab :active="step == 1" title="Datos Personales/Documento Identidad" title-item-class="mytab"> -->
               <b-tab title="Datos Personales/Documento Identidad" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                     <tabs-datos-personales
+                      :personal_obs="personal_obs"
                       :personal="personal"
                       :info_numeros="info_numeros"
                       @persona_id="persona_id=$event"
@@ -40,6 +40,7 @@
                        :info_documento_secundarios="info_documento_secundarios"
                        :persona_id="persona_id"
                        :key="documento_key"
+                       :info_documentos_obs="info_documentos_obs"
                       >
                       </tabs-doc-identidades>
                     </b-alert>
@@ -69,7 +70,9 @@
                       <tabs-ubicaciones
                        :ubicaciones="ubicaciones"
                        :persona_id="persona_id"
-                       :key="ubicacion_key">
+                       :key="ubicacion_key"
+                       :ubicaciones_obs="ubicaciones_obs"
+                       >
                       </tabs-ubicaciones>
                     </b-alert>
                   </b-container>
@@ -85,6 +88,7 @@
                      :info_idioma_secundarios="info_idioma_secundarios"
                      :persona_id="persona_id"
                      :key="idioma_key"
+                     :info_idiomas_obs="info_idiomas_obs"
                      >
                     </tabs-datos-principales-idioma>
                     </b-alert>
@@ -97,6 +101,7 @@
                       :info_discapacidades="info_discapacidades"
                       :persona_id="persona_id"
                       :key="discapacidad_key"
+                      :info_discapacidades_obs="info_discapacidades_obs"
                       >
                     </tabs-datos-principales-discapacidad>
                     </b-alert>
@@ -111,13 +116,34 @@
                       <tabs-estudios-realizado 
                         :info_estudios="info_estudios"
                         :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos"
                         :key="estudio_key"
+                        :info_estudios_obs="info_estudios_obs"
                         >
                       </tabs-estudios-realizado>
                     </b-alert>
                   </b-container>
                 </b-card-text>  
               </b-tab>
+
+              <b-tab :disabled="persona_id == null" title="Grados Académicos" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert variant="secondary" show>
+                      <tabs-grados-estudios-realizado 
+                        :info_estudios="info_estudios_academicos"
+                        :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_academicos_ubigeos"
+                        :key="estudio_key"
+                        :info_grado_estudios_obs="info_grado_estudios_obs"
+                        >
+                      </tabs-grados-estudios-realizado>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>  
+              </b-tab>
+
+            
 
               <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
@@ -261,7 +287,7 @@ import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
 import TabsVacunaciones from "@/Layouts/TabsVacunaciones";
 import TabsDatosMedicos from "@/Layouts/TabsDatosMedicos";
 import TabsContactoEmergencia from "@/Layouts/TabsContactoEmergencia";
-
+import TabsGradosEstudiosRealizado from "@/Layouts/TabsGradosEstudiosRealizado";
 
 export default {
   name: "escalafon.legajos.show",
@@ -275,7 +301,21 @@ export default {
     "info_discapacidades", 
     "info_vacunas", 
     "info_numeros", 
-    "info_datos_medicos"],
+    "info_datos_medicos",
+    "institucion_ubigeos",
+    "info_estudios_academicos",
+    "institucion_academicos_ubigeos",
+    //OBSERVACIONES
+    "personal_obs",
+    "info_documentos_obs",
+    "ubicaciones_obs",
+    "info_idiomas_obs",
+    "info_discapacidades_obs",
+    "info_estudios_obs",
+    "info_grado_estudios_obs",
+    "info_familiares_obs",
+    "info_vacunas_obs",
+  ],
   components: {
     AdminLayout,
     TabsFamilia,
@@ -289,6 +329,7 @@ export default {
     TabsVacunaciones,
     TabsDatosMedicos,
     TabsContactoEmergencia,
+    TabsGradosEstudiosRealizado,
   },
   data() {
     return {
@@ -321,7 +362,8 @@ export default {
       vacuna_key: 0,
     };
   },
-  created() {
+  created() {   
+    // if(this.info_numeros.length = 0) this.info_numeros = [];
     if(this.info_documentos.length){
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);

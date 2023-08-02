@@ -7,7 +7,7 @@
             <inertia-link :href="route('admin.dashboard')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('control.biometricos.index')">Lista de Datos Biometricos</inertia-link>
+            <inertia-link :href="route('control.biometricos.index')" v-if="$permissions.can([{ name: 'Listar Cargar_Biométricos' }])">Lista de Datos Biometricos</inertia-link>
           </li>
         </ol>
       </div>
@@ -18,13 +18,13 @@
         >
           Nuevo
         </inertia-link> -->
-        <b-button @click="mostrarImportarAdministrativos = !mostrarImportarAdministrativos" class=" mr-2 float-right btn btn-warning">
+        <b-button v-if="$permissions.can([{ name: 'Importar Cargar_Biométricos' }])" @click="mostrarImportarAdministrativos = !mostrarImportarAdministrativos" class=" mr-2 float-right btn btn-warning">
           Importar datos de Administrativos
         </b-button>
-        <b-button @click="mostrarImportarDocentes = !mostrarImportarDocentes" class=" mr-2 float-right btn btn-info">
+        <b-button v-if="$permissions.can([{ name: 'Importar Cargar_Biométricos' }])" @click="mostrarImportarDocentes = !mostrarImportarDocentes" class=" mr-2 float-right btn btn-info">
           Importar datos de Docentes
         </b-button>
-        <b-button @click="mostrarModalProcesar = !mostrarModalProcesar" class=" mr-2 float-right btn btn-secondary">
+        <b-button v-if="$permissions.can([{ name: 'Procesar Cargar_Biométricos' }])" @click="procesar" class=" mr-2 float-right btn btn-secondary">
           Procesar
         </b-button>
         <b-modal v-model="mostrarImportarAdministrativos" @ok="subir_archivo_administrativo">
@@ -159,6 +159,12 @@
           <template v-slot:cell(biometrico)="row">
               {{ row.item.biometrico.nombre }}
           </template>
+          <template v-slot:cell(documento)="row">
+            <span v-if="row.item.documento!=null">
+              {{ row.item.documento.persona.apellido_paterno }} {{ row.item.documento.persona.apellido_materno }},
+              {{ row.item.documento.persona.nombres }}
+            </span>
+          </template>
           <!-- <template v-slot:cell(acciones)="row">
             <inertia-link
               v-if="!row.item.deleted_at"
@@ -229,6 +235,12 @@ export default {
           sortable: true,
         },
         {
+          key: "documento",
+          label: "Nombres",
+          class: "text-center",
+          sortable: true,
+        },
+        {
           key: "fecha_hora",
           label: "Fecha y hora",
           class: "text-center",
@@ -240,7 +252,7 @@ export default {
           class: "text-center",
           sortable: true,
         },
-        {
+/*         {
           key: "tipo_trabajador",
           label: "Trabajador",
           class: "text-center",
@@ -251,7 +263,7 @@ export default {
           label: "Biometrico",
           class: "text-center",
           sortable: true,
-        },
+        }, */
         //{ key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,

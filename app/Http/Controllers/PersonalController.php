@@ -26,6 +26,8 @@ use App\Models\PersonasRestore;
 use App\Models\ModelRoles;
 use App\Models\TempPersona;
 use App\Models\TempInfoNumero;
+use App\Models\GradoEstudios;
+use App\Models\GradoAcademico;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 class PersonalController extends Controller
@@ -35,22 +37,36 @@ class PersonalController extends Controller
         if(!$request->has('page')){
             return Inertia::render('Escalafon/ListarLegajo');
         }
-        $query = Persona::where('nombres', 'ilike', '%' . $request->filter . '%')
-                ->orWhere('apellido_paterno', 'ilike', '%' . $request->filter . '%')
-                ->orWhere('apellido_materno', 'ilike', '%' . $request->filter . '%')
-                ->orWhere('documento_identidades.numero_documento', 'ilike', '%' . $request->filter . '%')
+
+        // $user = User::orWhere(\DB::raw("UPPER(CONCAT(fathername, ' ', mothername,' ',firstname ))"), 'like', '%' . strtoupper($request->keywords) . '%')->first();
+        // $search = $request->filter;
+        $query = Persona::whereNotNull('path')
+                ->where(function($query2) use ($request){
+                    $query2->where('nombres', 'ilike', '%'.$request->filter.'%')
+                    ->orWhere('apellido_paterno', 'ilike', '%' . $request->filter . '%')
+                    ->orWhere('apellido_materno', 'ilike', '%' . $request->filter . '%')
+                    ->orWhere(\DB::raw("UPPER(CONCAT(apellido_paterno, ' ', apellido_materno,' ',nombres ))"), 'like', '%' . strtoupper($request->filter) . '%')
+                    ->orWhere('documento_identidades.numero_documento', 'ilike', '%' . $request->filter . '%');
+                })
+                // ->orwhere('nombres', 'ilike', '%' . $request->filter . '%')
+                // ->orWhere('apellido_paterno', 'ilike', '%' . $request->filter . '%')
+                // ->orWhere('apellido_materno', 'ilike', '%' . $request->filter . '%')
+                // ->orWhere('documento_identidades.numero_documento', 'ilike', '%' . $request->filter . '%')
+                
             ->leftJoin('documento_identidades', function ($join) {
                 $join->on('documento_identidades.persona_id', 'personas.id')
                 ->where('documento_identidades.es_principal', true);
+                //->where('documento_identidades.numero_documento','78013278');
             })
             // ->select(\DB::raw("CONCAT(personas.apellido_paterno, ' ', personas.apellido_materno,'/ ',personas.nombres) as nombre"),
             //  'documento_identidades.numero_documento as numero_documento',
             //  'personas.correo_institucional', 'personas.id', \DB::raw("CONCAT(personas.celular,' / ',personas.telefono) as telefonos"),)
              ->select(\DB::raw("CONCAT(personas.apellido_paterno, ' ', personas.apellido_materno,'/ ',personas.nombres) as nombre"),
              'documento_identidades.numero_documento as numero_documento',
-             'personas.correo_institucional', 'personas.id',)
-            ->whereNotNull('path')
-            ->orderBy('id', 'DESC');     
+             'personas.correo_institucional', 'personas.id','personas.path')
+            // ->whereNotNull('path')
+            ->orderBy('id', 'DESC');   
+          
 
         $sortby = $request->sortby;
         if ($sortby && !empty($sortby)) {                        
@@ -60,7 +76,7 @@ class PersonalController extends Controller
         else {
             $query = $query->withTrashed();
         }
-
+        \Log::info("lista personas".$request->size);
         return $query->paginate($request->size);
     }
 
@@ -80,7 +96,6 @@ class PersonalController extends Controller
 
         foreach($ubicaciones as $u)
         {
-            // dd($u);
             if($u->ubigeo_info->parent_id != null){
                 $u->distrito = $u->ubigeo_info->id;
                 $u->provincia = $u->ubigeo_info->ubigeo_parent->id;
@@ -99,10 +114,94 @@ class PersonalController extends Controller
 
         $info_estudios = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')
             ->join('instituciones as i', 'i.id', 'estudios.institucion_id')
-            ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
+            ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion', 'i.ubigeo_id')
             ->where('estudios.persona_id', $personal->id)
-            ->orderBy('estudios.id', 'ASC')
+            ->orderBy('estudios.id', 'ASC') 
             ->get();
+
+        
+        $institucion_ubigeos=collect([]);
+
+        foreach($info_estudios as $i => $ie){
+
+            $institucion_ubigeos_temp = Institucion::where('instituciones.id', $ie->institucion_id)
+            ->join('estudios as e', 'e.institucion_id', 'instituciones.id')
+            ->with('ubigeo_info.ubigeo_parent.ubigeo_parent')
+            ->orderBy('e.institucion_id', 'ASC')
+            ->first();
+
+            if($institucion_ubigeos_temp->ubigeo_info == null){
+                $x = (object) array( 'id'=>$institucion_ubigeos_temp->id,
+                'descripcion'=>$institucion_ubigeos_temp->descripcion, 
+               //  'ubigeo_id'=>$institucion_ubigeos_temp->ubigeo_id, 
+                'distrito'=> 'N/D',
+                'provincia'=> 'N/D',
+                'departamento'=> 'N/D');
+            }else{
+                $x = (object) array( 'id'=>$institucion_ubigeos_temp->id,
+                'descripcion'=>$institucion_ubigeos_temp->descripcion, 
+               //  'ubigeo_id'=>$institucion_ubigeos_temp->ubigeo_id, 
+                'distrito'=>$institucion_ubigeos_temp->ubigeo_info->id,
+                'provincia'=>$institucion_ubigeos_temp->ubigeo_info->ubigeo_parent->id,
+                'departamento'=>$institucion_ubigeos_temp->ubigeo_info->ubigeo_parent->ubigeo_parent->id);
+            }
+            $institucion_ubigeos->push($x);
+        }
+
+        \Log::info("institucion_ubigeos", $institucion_ubigeos->toArray());
+
+       //----------------------GRADOS ACADEMICOS-------------------
+
+   $info_estudios_academicos = GradoEstudios::join('grado_academicos as g', 'g.id', 'grado_estudios.grado_id')
+            ->join('instituciones as i', 'i.id', 'grado_estudios.institucion_id')
+            ->select('grado_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion', 'i.ubigeo_id')
+            ->where('grado_estudios.persona_id', $personal->id)
+            ->orderBy('grado_estudios.id', 'ASC') 
+            ->get();
+
+        
+        $institucion_academicos_ubigeos=collect([]);
+
+        foreach($info_estudios_academicos as $i => $ie){
+
+            $institucion_ubigeos_academico_temp = Institucion::where('instituciones.id', $ie->institucion_id)
+            ->join('grado_estudios as e', 'e.institucion_id', 'instituciones.id')
+            ->with('ubigeo_info.ubigeo_parent.ubigeo_parent')
+            ->orderBy('e.institucion_id', 'ASC')
+            ->first();
+
+            if($institucion_ubigeos_academico_temp->ubigeo_info == null){
+                $x = (object) array( 'id'=>$institucion_ubigeos_academico_temp->id,
+                'descripcion'=>$institucion_ubigeos_academico_temp->descripcion, 
+               //  'ubigeo_id'=>$institucion_ubigeos_temp->ubigeo_id, 
+                'distrito'=> 'N/D',
+                'provincia'=> 'N/D',
+                'departamento'=> 'N/D');
+            }else{
+                $x = (object) array( 'id'=>$institucion_ubigeos_academico_temp->id,
+                'descripcion'=>$institucion_ubigeos_academico_temp->descripcion, 
+               //  'ubigeo_id'=>$institucion_ubigeos_temp->ubigeo_id, 
+                'distrito'=>$institucion_ubigeos_academico_temp->ubigeo_info->id,
+                'provincia'=>$institucion_ubigeos_academico_temp->ubigeo_info->ubigeo_parent->id,
+                'departamento'=>$institucion_ubigeos_academico_temp->ubigeo_info->ubigeo_parent->ubigeo_parent->id);
+            }
+            $institucion_academicos_ubigeos->push($x);
+        }
+
+
+
+
+       //-----------------------------------------
+
+
+
+        // foreach($institucion_ubigeos as $u)
+        // {
+        //     $u->distrito = $u->distrito->id;
+        //     $u->provincia = $u->ubigeo_info->ubigeo_parent->id;
+        //     $u->departamento = $u->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+        // }
+
 
         $info_vacunas = InfoVacuna::join('tipo_vacunas as tv', 'tv.id', 'info_vacunas.tipo_vacuna_id')
             ->select('info_vacunas.*', 'tv.descripcion')
@@ -112,6 +211,7 @@ class PersonalController extends Controller
 
         $info_numeros = InfoNumeros::select('info_numeros.*')
             ->where('info_numeros.persona_id', $personal->id)
+            ->where('info_numeros.estado', true)
             ->orderBy('info_numeros.id', 'ASC')
             ->get();
         $info_datos_medicos = InfoMedica::select('info_medica.*')
@@ -134,7 +234,6 @@ class PersonalController extends Controller
             }
 
             $numero_familiares = InfoNumeros::where('persona_id', $df->persona_id)->first();
-            // dd($direccion_familiares->toArray());
             $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
             $info_familiares[$i]->direccion = $df->direccion;
             $info_familiares[$i]->referencia =$df->referencia;
@@ -169,8 +268,34 @@ class PersonalController extends Controller
         $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
         $info_discapacidades = ($info_discapacidades->count()!=0) ? $info_discapacidades : [];
         $info_vacunas = ($info_vacunas->count()!=0) ? $info_vacunas : [];
+        $institucion_ubigeos = ($institucion_ubigeos->count()!=0) ? $institucion_ubigeos : [];
+        $info_numeros = ($info_numeros->count()!=0) ? $info_numeros : [];
 
-        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos'));
+        $personal_obs = null;
+        $info_documentos_obs = null;
+        $ubicaciones_obs = null;
+        $info_idiomas_obs = null;
+        $info_discapacidades_obs = null;       
+        $info_estudios_obs = null;
+        $info_grado_estudios_obs = null;
+        $info_familiares_obs = null;
+        $info_contacto_obs = null;
+        $info_vacunas_obs = null;
+
+
+        return Inertia::render('Escalafon/NuevoLegajo', compact('personal', 'info_documentos', 'ubicaciones', 'info_idiomas', 
+        'info_estudios', 'info_familiares', 'info_discapacidades', 'info_vacunas', 'info_numeros', 'info_datos_medicos', 'institucion_ubigeos','info_estudios_academicos','institucion_academicos_ubigeos',
+        'personal_obs',
+        'info_documentos_obs',
+        'ubicaciones_obs',
+        'info_idiomas_obs',
+        'info_discapacidades_obs',            
+        'info_estudios_obs',
+        'info_grado_estudios_obs',
+        'info_familiares_obs',
+        'info_contacto_obs',
+        'info_vacunas_obs'
+    ));
     }
 
     public function create()
@@ -332,11 +457,11 @@ class PersonalController extends Controller
         try {
             \DB::beginTransaction();
             $documento_legajo = null;
-
+            
             if($request->hasfile('documento')){
-                $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:2048',
-                ]);
+                // $this->validate($request, [
+                //     'documento' => 'file|mimes:pdf|max:2048',
+                // ]);
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $tipo_documento = TipoDocumento::find($form->tipo_documento_id);
@@ -484,8 +609,8 @@ class PersonalController extends Controller
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->direccion = "N/D";
-            $info_direccion_nacimiento->referencia = "N/D";
+            $info_direccion_nacimiento->direccion = "ND";
+            $info_direccion_nacimiento->referencia = "ND";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_nacimiento->save();
@@ -538,8 +663,8 @@ class PersonalController extends Controller
             $info_direccion_nacimiento->ubigeo_id = $request->form_nacimiento["ubigeo_id"];
             // $info_direccion_nacimiento->direccion = $request->form_nacimiento["direccion"];
             // $info_direccion_nacimiento->referencia = $request->form_nacimiento["referencia"];
-            $info_direccion_nacimiento->direccion = "N/D";
-            $info_direccion_nacimiento->referencia = "N/D";
+            $info_direccion_nacimiento->direccion = "ND";
+            $info_direccion_nacimiento->referencia = "ND";
             $info_direccion_nacimiento->tipo = $request->form_nacimiento["tipo"];
             $info_direccion_nacimiento->persona_id = $request->form_nacimiento["persona_id"];
             $info_direccion_nacimiento->update();
@@ -703,7 +828,7 @@ class PersonalController extends Controller
         }
     }
 
-    public function actualizarNumero(Request $request){
+    public function eliminarNumero(Request $request){
         $this->validate($request, [
             'numeroForm' => 'required',
         ]);
@@ -711,27 +836,48 @@ class PersonalController extends Controller
         $form = json_decode($newData['numeroForm']);
         try{
             \DB::beginTransaction();
-            // dd($form);
+            $registro_numero = InfoNumeros::find($form->id);  
+            $registro_numero->estado = false;
+            $registro_numero->update();
+            \DB::commit();
+            $msg = "Número eliminado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('eliminarNumeros, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo eliminar el número.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+           
+    }
+
+    public function actualizarNumero(Request $request){
+        $this->validate($request, [
+            'numeroForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['numeroForm']);
+        $form_persona = json_decode($newData['personal']);
+        try{
+            \DB::beginTransaction();
             foreach($form as $data){ 
                 if($data->id != null){
                     $registro_numero = InfoNumeros::find($data->id);           
                     // $registro_numero = new InfoNumeros;
-                    $registro_numero->persona_id = $data->persona_id;
+                    $registro_numero->persona_id = $form_persona->id;
                     $registro_numero->numero = $data->numero;
                     $registro_numero->descripcion = $data->descripcion;
                     $registro_numero->estado = $data->estado;
                     $registro_numero->update();
                 }
                 if($data->id == null){
-                    // dd($data);
                     $registro_numero = new InfoNumeros;
-                    $registro_numero->persona_id = $data->persona_id;
+                    $registro_numero->persona_id = $form_persona->id;
                     $registro_numero->numero = $data->numero;
                     $registro_numero->descripcion = $data->descripcion;
                     $registro_numero->estado = $data->estado;
                     $registro_numero->save();
                 }
-                // dd($request->id);
                 // if($form->id == null){
                 // }else{
                 // }
@@ -822,14 +968,12 @@ class PersonalController extends Controller
             \DB::beginTransaction();
             $documento_legajo = null;
 
-            // dd($request->toArray());
             if($request->hasFile('documento')){
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $info_medica = $form->descripcion_examen;
-                // dd($info_medica);
                 $file = $request->file('documento');
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $info_medica, $form->persona_id);
                 $persona = Persona::find($form->persona_id);
@@ -887,7 +1031,6 @@ class PersonalController extends Controller
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048',
                 ]);
-                // dd($form);documento_legajo_id
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $info_medica = $form->descripcion_examen;
 
@@ -936,7 +1079,6 @@ class PersonalController extends Controller
                 $infoMedica->update();
             }
 
-            // dd($form);   
             if($request->id == null){
                 $infoMedica = new InfoMedica();
                 $infoMedica->persona_id = $form->persona_id;
@@ -1096,16 +1238,17 @@ class PersonalController extends Controller
        
         $newData = $request->all();
         $form = json_decode($newData['estudioForm']);
-
+        
         try {
             \DB::beginTransaction();
             $documento_legajo = null;
-
+            
             if($request->hasfile('documento')){
-                $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:2048',
-                ]);  
-
+                \Log::info($request);
+                // $this->validate($request, [
+                //     'documento' => 'file|mimes:pdf|max:2048',
+                // ]);  
+                
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $grado = Grado::find($form->grado_id);
 
@@ -1227,6 +1370,145 @@ class PersonalController extends Controller
         }
     }
 
+    public function actualizarGradoEstudio(Request $request, GradoEstudios $registro_estudio)
+    {
+        $this->validate($request, [
+            'estudioForm' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['estudioForm']);
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:2048',
+                ]); 
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $grado = GradoAcademico::find($form->grado_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+
+                if($documento_legajo){
+                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    $archivo_anterior->estado = false;
+                    $archivo_anterior->update();
+
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->update();
+                } else {
+                    $documento_legajo = new DocumentoLegajo();
+                    $documento_legajo->archivo_id = $archivo->id;
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                }
+            }
+
+            $registro_estudio->grado_id = $form->grado_id;
+            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->escuela_grado = $form->descripcion_grado;
+            $registro_estudio->institucion_id = $form->institucion_id;
+            $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? false : $form->validado_sunedu;
+            $registro_estudio->persona_id = $form->persona_id;
+            $registro_estudio->update();
+
+            \DB::commit();
+            $msg = "Grados academico actualizado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('actualizarGradoEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo actualizar el Grado Academico.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+    public function registrarGradoEstudio(Request $request)
+    {
+        \Log::info("Ingrese a grados academicos");
+        $this->validate($request, [
+            'estudioForm' => 'required',
+        ]);
+       
+        $newData = $request->all();
+        $form = json_decode($newData['estudioForm']);
+        
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+            
+            if($request->hasfile('documento')){
+                \Log::info($request);
+                // $this->validate($request, [
+                //     'documento' => 'file|mimes:pdf|max:2048',
+                // ]);  
+                
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $grado = GradoAcademico::find($form->grado_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
+                $persona = Persona::find($form->persona_id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $registro_estudio = new GradoEstudios;
+            $registro_estudio->grado_id = $form->grado_id;
+            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->escuela_grado = $form->descripcion_grado;
+            $registro_estudio->institucion_id = $form->institucion_id;
+            $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
+            // $registro_estudio->validado_sunedu = $form->validado_sunedu;
+            $registro_estudio->validado_sunedu = ($form->validado_sunedu == null) ? false : $form->validado_sunedu;
+
+            $registro_estudio->persona_id = $form->persona_id;
+            $registro_estudio->save();
+
+            \DB::commit();
+            $msg = "Grado de Estudio registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarGradoEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar Grado de Estudio.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'estudio_id' => $registro_estudio->id]);
+        }
+    }
+
     public function registrarFamiliar(Request $request){
 
         $this->validate($request, [
@@ -1242,7 +1524,6 @@ class PersonalController extends Controller
         $numeroForm = json_decode($newData['numeroForm']);
         try {
             \DB::beginTransaction();
-            // dd($request->numeroForm[0]);
 
             $familiar = new Persona;
             $familiar->nombres = $familiarForm->nombres;
@@ -1251,21 +1532,21 @@ class PersonalController extends Controller
             $familiar->nacionalidad = $familiarForm->nacionalidad;
             $familiar->sexo = $familiarForm->sexo;
             $familiar->fecha_nacimiento = $familiarForm->fecha_nacimiento;
-            $familiar->correo_principal = ($familiarForm->correo_principal == null) ? 'N/D' : $familiarForm->correo_principal;
+            $familiar->correo_principal = ($familiarForm->correo_principal == null) ? 'ND' : $familiarForm->correo_principal;
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
             // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
             $familiar->estado_civil = $familiarForm->estado_civil;
-            $familiar->grupo_sanguineo = ($familiarForm->grupo_sanguineo == null) ? 'N/D' : $familiarForm->grupo_sanguineo;
+            $familiar->grupo_sanguineo = ($familiarForm->grupo_sanguineo == null) ? 'ND' : $familiarForm->grupo_sanguineo;
             $familiar->save();
             \Log::info("Familiar Creado".$familiar);
            
             if($numeroForm->id == null){
                 $registro_numero = new InfoNumeros;
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = ($numeroForm->numero == null) ? 'N/D' : $numeroForm->numero;
+                $registro_numero->numero = ($numeroForm->numero == null) ? 'ND' : $numeroForm->numero;
                 // $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = ($numeroForm->descripcion == null) ? 'N/D' : $numeroForm->descripcion;
+                $registro_numero->descripcion = ($numeroForm->descripcion == null) ? 'ND' : $numeroForm->descripcion;
                 // $registro_numero->descripcion = $request->numeroForm["descripcion"];
                 // $registro_numero->estado = $request->numeroForm["estado"];
                 $registro_numero->estado = ($numeroForm->estado == null) ? null : $numeroForm->estado;
@@ -1275,8 +1556,8 @@ class PersonalController extends Controller
 
             $info_direccion_nacimiento = new InfoDireccion;
             $info_direccion_nacimiento->ubigeo_id = $form_nacimiento->ubigeo_id;
-            // $info_direccion_nacimiento->direccion = ($form_nacimiento->direccion == null) ? 'N/D' : $form_nacimiento->direccion;
-            // $info_direccion_nacimiento->referencia = ($form_nacimiento->referencia == null) ? 'N/D' : $form_nacimiento->referencia;
+            // $info_direccion_nacimiento->direccion = ($form_nacimiento->direccion == null) ? 'ND' : $form_nacimiento->direccion;
+            // $info_direccion_nacimiento->referencia = ($form_nacimiento->referencia == null) ? 'ND' : $form_nacimiento->referencia;
             $info_direccion_nacimiento->tipo = $form_nacimiento->tipo;
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->save();
@@ -1295,7 +1576,6 @@ class PersonalController extends Controller
             $tipo_familiar->familiar_persona_id = $familiar->id;
             $tipo_familiar->tipo_familiar_id = $newData['tipo_familiar'];
             $tipo_familiar->trabajador_unsa = $familiarForm->es_unsa;
-            // dd($tipo_familiar->toArray());
             $tipo_familiar->save();
             \Log::info("Relacion Familiar Creada".$tipo_familiar);
 
@@ -1307,7 +1587,6 @@ class PersonalController extends Controller
                 $tipo_documento_legajo = TipoDocumentoLegajo::find(10);
                 $file = $request->file('documento');
                 $persona = Persona::find($form_nacimiento->persona_id);
-                // dd($form->toArray());
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $persona->id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -1349,20 +1628,19 @@ class PersonalController extends Controller
         ]);
         try {
             \DB::beginTransaction();
-            // dd($request->numeroForm[0]);
 
             $familiar = new Persona;
             $familiar->nombres = $request->form_familiar["nombres"];
             $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
             $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
-            $familiar->nacionalidad = "N/D";
-            $familiar->sexo = "N/D";
+            $familiar->nacionalidad = "ND";
+            $familiar->sexo = "ND";
             $familiar->fecha_nacimiento = null;
-            $familiar->correo_principal = "N/D";
+            $familiar->correo_principal = "ND";
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
-            $familiar->estado_civil = "N/D";
-            $familiar->grupo_sanguineo = "N/D";
+            $familiar->estado_civil = "ND";
+            $familiar->grupo_sanguineo = "ND";
             $familiar->save();
             \Log::info("Contacto Creado".$familiar);
             if($request->numeroForm["id"] == null){
@@ -1389,7 +1667,6 @@ class PersonalController extends Controller
             $tipo_familiar->familiar_persona_id = $familiar->id;
             $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
             // $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
-            // dd($tipo_familiar->toArray());
             $tipo_familiar->save();
             \Log::info("Relacion Contacto Creada".$tipo_familiar);
 
@@ -1411,14 +1688,14 @@ class PersonalController extends Controller
         $newData = $request->all();
         $form = json_decode($newData['vacunaForm']);
 
+
         try {
             \DB::beginTransaction();
-
+            $documento_legajo = null;
             if($request->hasfile('documento')){
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:2048'
                 ]);
-                // dd($form[0]);
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form[0]->tipo_documento_legajo_id);
                 $vacuna = TipoVacuna::find($form[0]->tipo_vacuna_id);
 
@@ -1428,7 +1705,6 @@ class PersonalController extends Controller
                 $file->move(\Storage::path($persona->path), $name);
 
                 $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
-                //dd($documento_legajo->toArray());
 
                 $archivo= new Archivo();
                 $archivo->path = $persona->path .'/'. $name;
@@ -1455,7 +1731,6 @@ class PersonalController extends Controller
                 }
             }
             foreach($form as $data){
-                // dd($data);
                 if($data->id != null){
                     $infoVacuna = InfoVacuna::find($data->id);
                     $infoVacuna->tipo_vacuna_id = $data->tipo_vacuna_id;   
@@ -1512,12 +1787,12 @@ class PersonalController extends Controller
             $familiar->nacionalidad = $familiarForm->nacionalidad;
             $familiar->sexo = $familiarForm->sexo;
             $familiar->fecha_nacimiento = $familiarForm->fecha_nacimiento;
-            $familiar->correo_principal = ($familiarForm->correo_principal == null) ? 'N/D' : $familiarForm->correo_principal;
+            $familiar->correo_principal = ($familiarForm->correo_principal == null) ? 'ND' : $familiarForm->correo_principal;
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
             // $familiar->estado_civil = $request->form_familiar["estado_civil"];
             // $familiar->grupo_sanguineo = $request->form_familiar["grupo_sanguineo"];
-            $familiar->grupo_sanguineo = ($familiarForm->grupo_sanguineo == null) ? 'N/D' : $familiarForm->grupo_sanguineo;
+            $familiar->grupo_sanguineo = ($familiarForm->grupo_sanguineo == null) ? 'ND' : $familiarForm->grupo_sanguineo;
 
             $familiar->update();
 
@@ -1545,11 +1820,17 @@ class PersonalController extends Controller
             $info_direccion_nacimiento->ubigeo_id = $form_nacimiento->ubigeo_id;
             // $info_direccion_nacimiento->direccion = $form_nacimiento->direccion;
             // $info_direccion_nacimiento->referencia = $form_nacimiento->referencia;
-            // $info_direccion_nacimiento->direccion = ($form_nacimiento->direccion == null) ? 'N/D' : $form_nacimiento->direccion;
-            // $info_direccion_nacimiento->referencia = ($form_nacimiento->referencia == null) ? 'N/D' : $form_nacimiento->referencia;
+            // $info_direccion_nacimiento->direccion = ($form_nacimiento->direccion == null) ? 'ND' : $form_nacimiento->direccion;
+            // $info_direccion_nacimiento->referencia = ($form_nacimiento->referencia == null) ? 'ND' : $form_nacimiento->referencia;
             $info_direccion_nacimiento->tipo = $form_nacimiento->tipo;
             $info_direccion_nacimiento->persona_id = $familiar->id;
             $info_direccion_nacimiento->update();
+
+            $info_numero_dni = DocumentoIdentidad::where('persona_id', $familiar->id)->first();
+            $info_numero_dni->tipo_documento_id = 1;
+            $info_numero_dni->numero_documento = $familiarForm->number_dni;
+            $info_numero_dni->persona_id = $familiar->id;
+            $info_numero_dni->update();
 
             $tipo_familiar = Familia::where('familiar_persona_id', $familiar->id)->first();
             $tipo_familiar->trabajador_unsa = $familiarForm->es_unsa;
@@ -1563,7 +1844,6 @@ class PersonalController extends Controller
                 $tipo_documento_legajo = TipoDocumentoLegajo::find(10);;
                 $file = $request->file('documento');
                 $persona = Persona::find($form_nacimiento->persona_id);
-                // dd($form);
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $persona->apellido_paterno."_".$persona->apellido_materno."_".$persona->nombres, $persona->id);
                 $file->move(\Storage::path($persona->path), $name);
 
@@ -1618,14 +1898,14 @@ class PersonalController extends Controller
             $familiar->nombres = $request->form_familiar["nombres"];
             $familiar->apellido_paterno = $request->form_familiar["apellido_paterno"];
             $familiar->apellido_materno = $request->form_familiar["apellido_materno"];
-            $familiar->nacionalidad = "N/D";
-            $familiar->sexo = "N/D";
+            $familiar->nacionalidad = "ND";
+            $familiar->sexo = "ND";
             $familiar->fecha_nacimiento = null;
-            $familiar->correo_principal = "N/D";
+            $familiar->correo_principal = "ND";
             // $familiar->telefono = $request->form_familiar["telefono"];
             // $familiar->celular = $request->form_familiar["celular"];
-            $familiar->estado_civil = "N/D";
-            $familiar->grupo_sanguineo = "N/D";
+            $familiar->estado_civil = "ND";
+            $familiar->grupo_sanguineo = "ND";
             $familiar->update();
 
             if($request->numeroForm["id"] != null){
@@ -1721,7 +2001,6 @@ class PersonalController extends Controller
         return $persona;
     }
     public function getPatrimonioDetalle(Request $request){
-      //  dd($patrimonio);
         \Log::info("asadasde");
         // return $patrimonio;
     }
@@ -1890,14 +2169,39 @@ class PersonalController extends Controller
 
     public function verInfo_Estudio($id)
     {
+        \Log::info("id :".$id);
         try {
             $estudio = Estudio::find($id);
             $archivo =  $estudio->documento_legajo->archivo;
-
+            // \Log::info("path0 :".$archivo->path);
+            $path = \Storage::path($archivo->path);
+            // \Log::info("path :".$path);
+            $content = file_get_contents($path, true);
+            // \Log::info("archivo :".$content);
+            //     return response($content)->withHeaders([
+            //         'Content-Type' => mime_content_type($path)
+            //     ]);
+            //return $archivo->path;
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type("/var/www/html/rrhh_test/storage/app/2022/1/estudios_primaria completa_87_2022-nov-wed_08:11:45.pdf")
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+    
+    public function verInfo_Grado($id)
+    {
+        \Log::info("id :".$id);
+        try {
+            $estudio = GradoEstudios::find($id);
+            $archivo =  $estudio->documento_legajo->archivo;
             $path = \Storage::path($archivo->path);
             $content = file_get_contents($path, true);
             return response($content)->withHeaders([
-                'Content-Type' => mime_content_type($path)
+                'Content-Type' => mime_content_type("/var/www/html/rrhh_test/storage/app/2022/1/estudios_primaria completa_87_2022-nov-wed_08:11:45.pdf")
             ]);
         } catch (\Exception $e) {
             \Log::warning('verInfo_Estudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
@@ -1962,9 +2266,21 @@ class PersonalController extends Controller
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
         $info_estudios = Estudio::join('grados as g', 'g.id', 'estudios.grado_id')
         ->join('instituciones as i', 'i.id', 'estudios.institucion_id')
+        // ->join('ubigeos', 'ubigeos.id', 'i.ubigeo_id')
         ->select('estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion')
         ->where('estudios.persona_id', $finduser->id)
         ->orderBy('estudios.id', 'ASC')
+        ->get();
+        return $info_estudios;
+    }
+    public function actualizarEstudiosAcademicos()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_estudios = GradoEstudios::join('grado_academicos as g', 'g.id', 'grado_estudios.grado_id')
+        ->join('instituciones as i', 'i.id', 'grado_estudios.institucion_id')
+        ->select('grado_estudios.*', 'g.descripcion as grado', 'i.descripcion as institucion', 'i.ubigeo_id')
+        ->where('grado_estudios.persona_id', $finduser->id)
+        ->orderBy('grado_estudios.id', 'ASC')
         ->get();
         return $info_estudios;
     }

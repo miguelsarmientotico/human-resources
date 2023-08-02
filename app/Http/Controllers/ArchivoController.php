@@ -8,6 +8,7 @@ use App\Models\Archivo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class ArchivoController extends Controller
 {
@@ -202,5 +203,15 @@ class ArchivoController extends Controller
     );
 
     return $cadena;
+  }
+
+  public function get($id){
+    $archivo=Archivo::find($id);
+    $disposition = 'inline';
+    $data = Storage::get($archivo->path);
+    return response($data, 200, [
+        'Content-Type' => $archivo->mime,
+        'Content-Disposition' => $disposition.'; filename="' . $archivo->nombre . '"',
+    ]);
   }
 }

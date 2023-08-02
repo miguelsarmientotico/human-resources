@@ -97,6 +97,9 @@
                 <div v-if="this.tamaño_maximo_archivo == false">
                   <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
                 </div>
+                <div v-if="this.has_file == false">
+                  <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
+                </div>
                 <div v-if="accion != 'Mostrar'">
                 <b-form-group
                     :state="validar_declaracion_jurada"
@@ -165,7 +168,15 @@ export default {
       has_file: false,
       is_loading: false,
       flag_is_escalafon: false,
+      state_check: null,
     };
+  },
+  beforeUpdate(){    
+    if(this.discapacidadForm.desclaracion_jurada == undefined || this.discapacidadForm.desclaracion_jurada == false)
+      this.state_check = false;
+    if(this.discapacidadForm.desclaracion_jurada == true)
+      this.state_check = true;    
+    // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created() {
     
@@ -190,20 +201,28 @@ export default {
     validar_discapacidadT() {
       return (this.state_registro && this.discapacidadForm.tipo_discapacidad_id == null) ?  false : true;
     },
-    validar_declaracion_jurada(){
-      return (this.state_registro && this.discapacidadForm.desclaracion_jurada == null) ?  false : true;
+    validar_declaracion_jurada(){  
+      return (this.state_check == false) ?  false : true;
     },
   },
   methods: {
     validar(){
       this.state_registro = true;   
-      if(this.validar_discapacidadT == false  || this.validar_declaracion_jurada == false)
+      if(this.validar_discapacidadT == false)
         return;
-      
-      if(this.accion == "Crear")
+
+      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+        return;
+      this.discapacidadForm.desclaracion_jurada == null;
+
+      if(this.accion == "Crear" && this.has_file == true){
         this.registrar();
-      else if(this.accion == "Editar")
+      }
+      else console.log("Debe subir archivo");      
+      if(this.accion == "Editar" && this.has_file == true){
         this.actualizar();
+      }
+      else console.log("Debe subir archivo");
     },
     verNombreArchivo(event) {
       this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
@@ -212,6 +231,7 @@ export default {
         this.$forceUpdate();
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
+        this.has_file = true;
       }
     },
     registrar(){
@@ -337,7 +357,7 @@ export default {
       const json = JSON.stringify(this.discapacidadForm);
       console.log(json);
       formData.append("discapacidadForm", json);
-        console.log("discapcidad seleccionada",);
+        // console.log("discapcidad seleccionada",);
       if(this.rol != 5){
         await axios
           .post(`api/disc_tipos/tipo-discapacidades`,formData,config)

@@ -29,6 +29,9 @@
         </b-row>
       </div>
     </div>
+    <b-card bg-variant="default" header="Observaciones" class="text-center">
+      <b-card-text>{{tempObservacion.observacion}}</b-card-text>
+    </b-card>
     <div class="card">
       <b-row>
         <b-col>
@@ -190,6 +193,10 @@ export default {
       institucionForm: {
         parent_id: null,
       },
+       tempObservacion: {
+        observacion: "",
+        id:"",
+      },
       optionVacuna:[],
       // ejemplo para los selects
       optionNDosis: [
@@ -208,7 +215,8 @@ export default {
     };
   },
   created() {
-    this.tempInfoVacunaciones = [...this.temp_info_vacunaciones]
+    this.tempInfoVacunaciones = [...this.temp_info_vacunaciones];
+    this.tempObservacion.observacion = this.info_validacion.observacion;
     this.tempInfoVacunaciones.map(()=>{
       this.accionTempInfoVacunaciones.push("Mostrar");
     })

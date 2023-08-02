@@ -1,12 +1,14 @@
 <template>
   <div>
     <b-card no-body>
+    <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
         <b-tab :title="info_estudio_1 ? info_estudio_1.escuela_grado : 'Estudio 1'">
           <tabs-estudios 
             :state="actualizarLabelTab"
             :info_estudio="info_estudio_1"
             :persona_id="persona_id"
+            :institucion_ubigeos="institucion_ubigeos[0]"
             :rol="rol"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_estudio="flag_update_label_estudio=$event"
@@ -30,6 +32,7 @@
             :state="actualizarLabelTab"
             :info_estudio="info_estudio_data[i]"
             :persona_id="persona_id"
+            :institucion_ubigeos="institucion_ubigeos[i]"
             :rol="rol"
             @child-tabIndex="changeTabIndex"
             @flag_update_label_estudio="flag_update_label_estudio=$event"
@@ -59,7 +62,9 @@ export default {
   props: {
     persona_id: Number,
     info_estudios: Array,
+    institucion_ubigeos: Array,
     rol: Number,
+    info_estudios_obs: Object,
   },
   data() {
     return {
@@ -71,10 +76,11 @@ export default {
       info_estudio_data: [],
       info_estudio_temp:[],
       titles: new Array(this.info_estudios.length),
+      observaciones: "S/O",
     };
   },
   created() {
-
+    if(this.info_estudios_obs != null) this.observaciones = this.info_estudios_obs.observacion;
     this.info_estudio_temp = this.info_estudios;
     for (let i = 1; i < this.info_estudio_temp.length; i++) {
       this.tabs.push(this.tabCounter++);

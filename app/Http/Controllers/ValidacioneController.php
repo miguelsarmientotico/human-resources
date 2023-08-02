@@ -16,20 +16,22 @@ class ValidacioneController extends Controller
     $validaciones = Validacione::with("persona","estado_validacion")
       ->select('*')
       ->where('estado_validacion_id', $validacion_estado)
+      ->orderBy('updated_at', 'DESC')
       ->get();
-      return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones'));
+      return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones','validacion_estado'));
   }  
 
   public function index(Request $request)
   {
-    dd($request);
     $validaciones = Validacione::with("persona","estado_validacion")->select('*')->get();
     if(!$request->has('page')){
       return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones'));
     }
 
-    $query = Validacione::with("persona","estado_validacion")->where('id', 'like', '%' . $request->filter . '%')
-      ->orderBy('id', 'ASC');
+    $query = Validacione::with("persona","estado_validacion")
+      ->where('id', 'like', '%' . $request->filter . '%')
+      ->orWhere('estado_validacion_id', $request->estado_validacion)
+      ->orderBy('updated_at', 'DESC');
 
     $sortby = $request->sortby;
 
@@ -40,6 +42,7 @@ class ValidacioneController extends Controller
     else {
       $query = $query->withTrashed();
     }      
+    //dd($query->get());
 
     return $query->paginate($request->size);
   }  

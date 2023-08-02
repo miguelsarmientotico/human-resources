@@ -223,19 +223,18 @@ class UbigeoController extends Controller
 
     public function getDepartamentos()
     {
-      $ubigeos = Ubigeo::select('id as value', DB::raw("CONCAT(description, ' - ', dpto) AS text"))->where('parent_id', 1)->get();
+      $ubigeos = Ubigeo::select('id as value', DB::raw("CONCAT(description, ' - ', dpto) AS text"))->where('parent_id', 1)->orderBy('description', 'ASC')->get();
       return $ubigeos;
     }
 
     public function getProvincias($dpto)
     {
-      $ubigeos = Ubigeo::select('id as value', DB::raw("CONCAT(description, ' - ', prov) AS text"))->where('parent_id', $dpto)->get();
+      $ubigeos = Ubigeo::select('id as value', DB::raw("CONCAT(description, ' - ', prov) AS text"))->where('parent_id', $dpto)->orderBy('description', 'ASC')->get();
       return $ubigeos;
     }
-
     public function getDistritos($prov)
     {
-      $ubigeos = Ubigeo::select('id as value', DB::raw("CONCAT(description, ' - ', dist) AS text"))->where('parent_id', $prov)->get();
+      $ubigeos = Ubigeo::select('id as value', DB::raw("CONCAT(description, ' - ', dist) AS text"))->where('parent_id', $prov)->orderBy('description', 'ASC')->get();
       return $ubigeos;
     }
 }
