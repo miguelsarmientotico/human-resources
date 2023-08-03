@@ -22,7 +22,9 @@
           <li v-for="(tab, index) in menu" :key="tab.name">
             <inertia-link
               :href="tab.path"
-              :class="{ 'mm-active': path == tab.name }"
+              class="button-menu"
+              :class="{ 'button-active': tab.state }"
+              @click="seleccionarBar(tab)"
               v-if="!tab.children"
             >
               <i :class="tab.icon" style="color:white;"></i>
@@ -32,10 +34,10 @@
             <template v-else-if="tab.show">
               <a
                 href="javascript: void(0);"
-                class="has-arrow waves-effect"
+                class="has-arrow waves-effect button-menu"
                 style="color:white;"
-                @click="mostrarMenu(index)"
-                :class="{ 'mm-active': false }"
+                @click="seleccionarMostrar(tab, index)"
+                :class="{ 'button-active': tab.state }"
               >
                 <i :class="tab.icon" style="color:white;"></i>
                 <span style="color:white;">{{ tab.name | capitalize }}</span>
@@ -49,13 +51,15 @@
                 <li
                   v-for="subtab in tab.children"
                   :key="subtab.name"
-                  :class="{ 'mm-active': path == subtab.name }"
+                  class="button-menu"
+                  :class="{ 'button-active': subtab.state }"
                 >
                   <inertia-link
                     :href="subtab.path"
                     style="color:white;"
                     :class="{ active: path == subtab.name }"
                     v-if="subtab.show === undefined || subtab.show"
+                    @click="seleccionarSubBar(subtab)"
                   >
                   <div style="display: inline-flex;margin-right: 3px;">
                     {{ subtab.name | capitalize }}
@@ -121,6 +125,8 @@
   </div>
 </template>
 <script>
+import { useAdminNavStore } from '@/Store/admin-nav';
+const store = useAdminNavStore();
 const variablestatica ="hola";
 export default {
   data() {
@@ -130,7 +136,22 @@ export default {
       show_sidebar: true,
       variablestatica:variablestatica,
       contratoActual: '',
+      menu: []
     };
+  },
+  mounted() {
+    this.menu = this.getMenu();
+    const store = useAdminNavStore();
+    const tab = store.getTab;
+    const subtab = store.getSubtab;
+    const index = store.getIndex;
+    if (tab) {
+        this.menu.find(element => element.name === tab).state = true;
+    }
+    if (subtab) {
+        this.menu.find(element => element.name === tab).children.find(element => element.name === subtab).state = true;
+        this.mostrarMenu(index);
+    }
   },
   computed: {
 
@@ -138,7 +159,39 @@ export default {
       // console.log("Anterior" ,this.variablestatica);
       return window.location.pathname.split("/")[4];
     },
-    menu() {
+  },
+  created() {
+    let mantenimiento_tabs = [
+      "usuarios",
+      "roles",
+      "operadores",
+      "colegios",
+      "modalidades",
+      "fases",
+      "procesos",
+      "escuelas",
+      "especialidades",
+      "instrumentos",
+      "documentacion",
+      "docutipos",
+      "tipo_docs",
+      "ubigeos",
+      "aulas",
+    ];
+    this.show_menus[2] = mantenimiento_tabs.includes(this.path);
+
+    let sitebody = document.body;
+    if (sitebody.clientWidth >= 992) {
+        sitebody.classList.add("sidebar-enable");
+    }else{
+        sitebody.classList.add("vertical-collpsed")
+        // this.$store.dispatch("setShowSideBar", false);
+    }
+
+    this.obtenerContrato();
+  },
+  methods: {
+    getMenu() {
       let menu = [
         {
           name: "inicio",
@@ -146,6 +199,7 @@ export default {
           children: null,
           path: route("admin.dashboard"), // Si no tiene children debe tener rutas
           show: this.$permissions.can([{ name: 'Listar Inicio' }]),
+          state: false
         },
         {
           name: "administracion",
@@ -154,18 +208,22 @@ export default {
             {
               name: "Permisos",
               path: route("escalafon.permissions.index"),
+              state: false
             },
             {
               name: "Usuarios ",
               path: route("escalafon.usuarios.index"),
+              state: false
 
             },
             {
               name: "Roles",
               path: route("escalafon.roles.index"),
+              state: false
             },
           ],
           icon: "uil-user-square",
+          state: false
         },
         {
           name: "escalafon",
@@ -175,14 +233,17 @@ export default {
               name: "Legajos",
               show: this.$permissions.can([{ name: 'Legajos Escalafon' }]),
               path: route("escalafon.personales.index"),
+              state: false
             },
             {
               name: "Busqueda de Personas",
               show: this.$permissions.can([{ name: 'Busqueda_Personas Escalafon' }]),
               path: route("escalafon.busqueda.index"),
+              state: false
             },
           ],
           icon: "uil-books",
+          state: false
         },
         {
           name: "validaciones",
@@ -192,29 +253,35 @@ export default {
               name: "Por Atender",
               show: this.$permissions.can([{ name: 'Por_Atender Validaciones' }]),
               path: route("escalafon.validaciones.specific", 1),
+              state: false
             },
             {
               name: "Observados",
               show: this.$permissions.can([{ name: 'Observados Validaciones' }]),
               path: route("escalafon.validaciones.specific", 3),
+              state: false
             },
             {
               name: "Atendidos",
               show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
               path: route("escalafon.validaciones.specific", 2),
+              state: false
             },
             {
               name: "Automatizaciones",
               show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
               path: route("escalafon.automatizacion_validaciones"),
+              state: false
             },
             {
               name: "Automatizaciones General",
               show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
               path: route("escalafon.automatizacion_validacion_global"),
+              state: false
             },
           ],
           icon: "uil-user-square",
+          state: false
         },
         {
           name: "configuración",
@@ -228,36 +295,43 @@ export default {
               name: "Tipo de Grados",
               show: this.$permissions.can([{ name: 'Tipo_Grados Configuracion' }]),
               path: route("escalafon.grados.index"),
+              state: false
             },
             {
               name: "Tipo de Grados Academicos",
               // show: this.$permissions.can([{ name: 'Tipo_Grados Configuracion' }]),
               path: route("escalafon.grados_academicos.index"),
+              state: false
             },
             {
               name: "Tipo de Idiomas",
               show: this.$permissions.can([{ name: 'Tipo_Idiomas Configuracion' }]),
               path: route("escalafon.idiomas.index"),
+              state: false
             },
             {
               name: "Tipo de Discapacidades",
               show: this.$permissions.can([{ name: 'Tipo_Discapacidades Configuracion' }]),
               path: route("escalafon.tipo_discapacidades.index"),
+              state: false
             },
             {
               name: "Tipo Documento Legajos",
               show: this.$permissions.can([{ name: 'Tipo_Documento_Legajos Configuracion' }]),
               path: route("escalafon.tipo_documento_legajos.index"),
+              state: false
             },
             {
               name: "Tipo de Documentos Identidad",
               show: this.$permissions.can([{ name: 'Tipo_Documento_Identidades Configuracion' }]),
               path: route("escalafon.tipo_documentos.index"),
+              state: false
             },
             {
               name: "Tipo de Familiares",
               show: this.$permissions.can([{ name: 'Tipo_Familiares Configuracion' }]),
               path: route("escalafon.tipo_familias.index"),
+              state: false
             },
             //{
               //name: "Tipo de Reconocimientos",
@@ -268,6 +342,7 @@ export default {
               name: "Tipo de Eventos Laborales",
               show: this.$permissions.can([{ name: 'Tipo_Evento_Laborales Configuracion' }]),
               path: route("escalafon.tipo_periodos.index"),
+              state: false
             },
             //{
               //name: "Tipo de Categorias",
@@ -278,21 +353,25 @@ export default {
               name: "Tipos de Trabajador",
               show: this.$permissions.can([{ name: 'Tipo_Trabajador Configuracion' }]),
               path: route("escalafon.tipo_trabajadores.index"),
+              state: false
             },
             {
               name: "Condiciones de Trabajador",
               show: this.$permissions.can([{ name: 'Condicion_Trabajador Configuracion' }]),
               path: route("escalafon.condicion_trabajadores.index"),
+              state: false
             },
             {
               name: "Categorias de Trabajador",
               show: this.$permissions.can([{ name: 'Categoria_Trabajador Configuracion' }]),
               path: route("escalafon.categoria_trabajadores.index"),
+              state: false
             },
             {
               name: "Leyes de Ingreso",
               show: this.$permissions.can([{ name: 'Ley_Ingresos Configuracion' }]),
               path: route("escalafon.ley_ingresos.index"),
+              state: false
             },
             //{
               //name: "Tipos de Ingreso",
@@ -303,34 +382,41 @@ export default {
               name: "Dependencias",
               show: this.$permissions.can([{ name: 'Dependencias Configuracion' }]),
               path: route("escalafon.dependencias.index"),
+              state: false
             },
             {
               name: "Ubicaciones",
               show: this.$permissions.can([{ name: 'Ubicaciones Configuracion' }]),
               path: route("escalafon.ubicaciones.index"),
+              state: false
             },
             {
               name: "Ubigeos",
               show: this.$permissions.can([{ name: 'Ubigeos Configuracion' }]),
               path: route("escalafon.ubigeos.index"),
+              state: false
             },
             {
               name: "Tipo de Instituciones",
               show: this.$permissions.can([{ name: 'Tipo_Instituciones Configuracion' }]),
               path: route("escalafon.tipo_instituciones.index"),
+              state: false
             },
             {
               name: "Instituciones",
               show: this.$permissions.can([{ name: 'Instituciones Configuracion' }]),
               path: route("escalafon.instituciones.index"),
+              state: false
             },
             {
               name: "Tipo de Validacion",
               show: this.$permissions.can([{ name: 'Tipo_Validaciones Configuracion' }]),
               path: route("escalafon.tipo_validaciones.index"),
+              state: false
             },
           ],
           icon: "uil-cog",
+          state: false
 
         },
         /*{
@@ -390,9 +476,11 @@ export default {
               name: "Reporte",
               show: this.$permissions.can([{ name: 'Reporte Reporte' }]),
               path: route("escalafon.reportes"),
+              state: false
             },
           ],
           icon: "uil-file-check-alt",
+          state: false
         },
         {
           name: "Trabajador",
@@ -402,14 +490,17 @@ export default {
               name: "Datos Personales",
               show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
               path: route("trabajador.datos-personales.index"),
+              state: false
             },
             {
               name: 'Portafolio',
               show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
               path: route("trabajador.datos-personales-otros.index"),
+              state: false
             },
           ],
           icon: "uil-user",
+          state: false
         },
         {
           name: "Control",
@@ -436,36 +527,43 @@ export default {
               name: "Configuración",
               show: this.$permissions.can([{ name: 'Mostrar Configuración_Control' }]),
               path: route("control.configuracion_control.show"),
+              state: false
             },
             {
               name: "Tipos de Papeleta",
               show: this.$permissions.can([{ name: 'Listar Tipos_Papeleta' }]),
               path: route("control.tipos_papeleta.index"),
+              state: false
             },
             {
               name: "Cargar Biometricos",
               show: this.$permissions.can([{ name: 'Listar Cargar_Biométricos' }]),
               path: route("control.biometricos.index"),
+              state: false
             },
             {
               name: "Registro Manual Marcaciones",
               show: this.$permissions.can([{ name: 'Listar Registro_Biométricos' }]),
               path: route("control.biometricos.manual"),
+              state: false
             },
             {
               name: "Asistencias",
               show: this.$permissions.can([{ name: 'Listar Asistencias' }]),
               path: route("control.asistencias.index"),
+              state: false
             },
             {
               name: "Justificaciones",
               show: this.$permissions.can([{ name: 'Listar Justificaciones' }]),
               path: route("control.justificaciones.index"),
+              state: false
             },
             {
               name: "Programar Vacaciones",
               show: this.contratoActual !== '' && this.$permissions.can([{ name: 'Programar Vacaciones' }]),
               path: route("control.vacaciones.iniciar"),
+              state: false
             },
             // {
             //   name: "Registro Vacaciones",
@@ -475,44 +573,53 @@ export default {
               name: "Verificaciones",
               show: this.$permissions.can([{ name: 'Listar Verificaciones' }]),
               path: route("control.verificaciones.index"),
+              state: false
             },
             {
               name: "Revisar Vacaciones",
               show: this.$permissions.can([{ name: 'Revisar Vacaciones' }]),
               path: route("control.aceptar_previas.iniciar"),
+              state: false
             },
             {
                name: "Registro Papeletas de Salida",
               show: this.$permissions.can([{ name: 'Listar Papeleta' }]),
                path: route("control.papeletas.index"),
+              state: false
             },
             {
               name: "Autorizar Salida",
               show: this.$permissions.can([{ name: 'Autorizar Papeleta' }]),
               path: route("control.aceptar_papeletas.iniciar"),
+              state: false
             },
             {
               name: "Registro en Destino",
               show: this.$permissions.can([{ name: 'Registro Papeleta' }]),
               path: route("control.papeletas_retorno.iniciar"),
+              state: false
             },
             {
               name: "Retorno a Oficina",
               show: this.$permissions.can([{ name: 'Retorno Papeleta' }]),
               path: route("control.papeletas_llegada.iniciar"),
+              state: false
             },
             {
               name: "Reportes de Papeletas",
               show: this.$permissions.can([{ name: 'Reporte Papeleta' }]),
               path: route("control.reportes_papeletas.iniciar"),
+              state: false
             },
             {
               name: "Reportes Directivos",
               show: this.$permissions.can([{ name: 'Reporte_Directivos Papeleta' }]),
               path: route("control.reporte_directivo.iniciar"),
+              state: false
             }
           ],
           icon: "uil-user",
+          state: false
         },
         // {
         //   name: "Emision Documentos",
@@ -593,40 +700,31 @@ export default {
         //   path: "#", // Si no tiene children debe tener rutas
         // },
       ];
+      //const store = useAdminNavStore();
+      //const path = store.getPath;
+      //const path = ['administracion','Permisos'];
+      //if (path.length >= 1) {
+        //menu.find(element => element.name === path[0]).state = true;
+      //}
+      //if (path.length >= 2) {
+        //let index = menu.findIndex(element => element.name === path[0]);
+        //this.mostrarMenu(index);
+        //subtabActual = menu.find(element => element.name === path[0]).children.find(element => element.name === path[1]).state = true;
+      //}
       return menu;
     },
-  },
-  created() {
-    let mantenimiento_tabs = [
-      "usuarios",
-      "roles",
-      "operadores",
-      "colegios",
-      "modalidades",
-      "fases",
-      "procesos",
-      "escuelas",
-      "especialidades",
-      "instrumentos",
-      "documentacion",
-      "docutipos",
-      "tipo_docs",
-      "ubigeos",
-      "aulas",
-    ];
-    this.show_menus[2] = mantenimiento_tabs.includes(this.path);
-
-    let sitebody = document.body;
-    if (sitebody.clientWidth >= 992) {
-        sitebody.classList.add("sidebar-enable");
-    }else{
-        sitebody.classList.add("vertical-collpsed")
-        // this.$store.dispatch("setShowSideBar", false);
-    }
-
-    this.obtenerContrato();
-  },
-  methods: {
+    seleccionarBar(tab) {
+      const store = useAdminNavStore();
+      store.updateTab(tab.name);
+    },
+    seleccionarSubBar(subtab){
+      const store = useAdminNavStore();
+      store.updateSubtab(subtab.name);
+    },
+    seleccionarMostrar(tab, index){
+      this.seleccionarBar(tab);
+      this.mostrarMenu(index);
+    },
     /*showMenuEspecific(elements){
       elements.map((valor)=>{
       if(valor===elements[elements.length-1]){
@@ -645,6 +743,14 @@ export default {
       return div.firstChild.outerHTML;
     },
     mostrarMenu(orden) {
+      const store = useAdminNavStore();
+      store.updateIndex(orden);
+      this.$set(this.show_menus, orden, !this.show_menus[orden]);
+      this.variablestatica = orden;
+    },
+    mostrarMenuInicial(orden) {
+      const store = useAdminNavStore();
+      store.updateIndex(orden);
       this.$set(this.show_menus, orden, !this.show_menus[orden]);
       this.variablestatica = orden;
       for (let index = 0; index < this.show_menus.length; index++) {
@@ -678,14 +784,21 @@ export default {
 <style>
 .vertical-menu {
   overflow-y: auto;
-  background-color:#64001D;
+  background-color: #64001D;
 }
 .vertical-collpsed .vertical-menu {
   overflow-y: unset !important;
-  background-color:#64001D;
+  background-color: #64001D;
 }
 .navbar-brand-box{
-  background-color:#64001D;
+  background-color: #64001D;
+}
+.button-active {
+  background-color: #823038;
+}
+
+.button-menu:hover {
+  background-color: #823038;
 }
 
 </style>

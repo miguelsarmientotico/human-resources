@@ -44,6 +44,7 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 import ProviderTable from "@/Components/ProviderTable";
+import { useAdminNavStore } from '@/Store/admin-nav';
 
 export default {
     name: "escalafon.usuarios.index",
