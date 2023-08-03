@@ -2,14 +2,14 @@
   <admin-layout>
     <div class="card">
       <div class="card-header">
-        <ol class="breadcrumb float-left">
+        <ol class="float-left breadcrumb">
           <li class="breadcrumb-item">
             <inertia-link :href="`${app_url}/dashboard`">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item active">Lista de Permisos</li>
         </ol>
         <inertia-link
-          class="btn btn-success float-right"
+          class="float-right btn btn-success"
           :href="route('escalafon.permissions.create')"
         >
           Nuevo
@@ -138,6 +138,7 @@
 </template>
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   name: "escalafon.permissions.index",
   components: {

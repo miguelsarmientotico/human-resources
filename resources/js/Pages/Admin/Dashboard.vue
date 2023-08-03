@@ -7,7 +7,7 @@
           <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
               <b-col>
-                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                <h6 class="mb-1 text-uppercase text-muted ls-1">
                   Cantidad de Personas por Sexo
                 </h6>
               </b-col>
@@ -24,7 +24,7 @@
           <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
               <b-col>
-                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                <h6 class="mb-1 text-uppercase text-muted ls-1">
                   Cantidad de Personas por Estado Civil
                 </h6>
               </b-col>
@@ -38,7 +38,7 @@
           <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
               <b-col>
-                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                <h6 class="mb-1 text-uppercase text-muted ls-1">
                   Cantidad de Personas por Sexo y Edad
                 </h6>
               </b-col>
@@ -55,7 +55,7 @@
           <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
               <b-col>
-                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                <h6 class="mb-1 text-uppercase text-muted ls-1">
                   Cantidad de Trabajadores por Categoria
                 </h6>
               </b-col>
@@ -70,7 +70,7 @@
           <b-card type="default" header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
               <b-col>
-                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                <h6 class="mb-1 text-uppercase text-muted ls-1">
                   Cantidad de Trabajadores por Dependencia
                 </h6>
               </b-col>
@@ -90,7 +90,7 @@
           <b-card type="default" header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
               <b-col>
-                <h6 class="text-uppercase text-muted ls-1 mb-1">
+                <h6 class="mb-1 text-uppercase text-muted ls-1">
                   Cantidad de Personas por edad
                 </h6>
               </b-col>
@@ -116,6 +116,7 @@ import Doughnut from "@/Components/Graficos/Doughnut.js";
 import Pie from "@/Components/Graficos/Pie.js";
 import HorizontalBar from "@/Components/Graficos/HorizontalBar.js";
 import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
 
 export default {
   name: "admin.dashboard",
@@ -287,6 +288,7 @@ export default {
     this.initblackBarChart2();
     this.initedadBarChart();
     console.log(this.personas_edad_nodefinidos_dataset);
+
   },
   created() {
     //console.log(this.modalidades_activas);

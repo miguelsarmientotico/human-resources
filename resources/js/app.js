@@ -2,6 +2,7 @@ require('./bootstrap');
 
 // Import modules...
 import Vue from 'vue';
+import { createPinia, PiniaVuePlugin } from 'pinia';
 import { App as InertiaApp, plugin as InertiaPlugin } from '@inertiajs/inertia-vue';
 import { InertiaProgress } from '@inertiajs/progress';
 import { ValidationProvider, extend, localize } from 'vee-validate';
@@ -22,6 +23,8 @@ Vue.use(VueGoogleMaps, {
 const app = document.getElementById('app');
 Vue.mixin({ methods: { route } });
 Vue.use(InertiaPlugin);
+Vue.use(PiniaVuePlugin);
+const pinia = createPinia();
 
 import { BootstrapVue, IconsPlugin } from 'bootstrap-vue'
 
@@ -68,6 +71,7 @@ new Vue({
                 resolveComponent: (name) => require(`./Pages/${name}`).default,
             },
         }),
+    pinia,
 }).$mount(app);
 
 InertiaProgress.init({ color: '#4B5563' });

@@ -139,6 +139,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   name: "escalafon.tipo_documentos.index",
   components: {
@@ -173,6 +174,11 @@ export default {
       filter: null,
     };
   },
+  mounted() {
+    const store = useAdminNavStore();
+    store.addPath(["configuracion", "Tipo de Documentos Identidad"]);
+  },
+
   methods: {
     refreshTable() {
       this.$refs.tbl_tipo_documentos.refresh();

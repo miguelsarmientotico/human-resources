@@ -148,6 +148,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   name: "escalafon.validaciones.index",
   props:['validaciones', 'validacion_estado'],

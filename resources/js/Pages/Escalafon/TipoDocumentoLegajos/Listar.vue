@@ -139,6 +139,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   name: "escalafon.tipo_documento_legajos.index",
   components: {
@@ -190,6 +191,10 @@ export default {
       sortDirection: "asc",
       filter: null,
     };
+  },
+  mounted() {
+    const store = useAdminNavStore();
+    store.addPath(["inicio", "Tipo de Documento Legajos"]);
   },
   methods: {
     refreshTable() {

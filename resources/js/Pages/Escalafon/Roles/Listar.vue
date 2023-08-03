@@ -3,7 +3,7 @@
         
         <div class="card-header d-flex align-items-center">
             <inertia-link
-                class="btn btn-success ml-auto"
+                class="ml-auto btn btn-success"
                 :href="route('escalafon.roles.create')"
                 
 
@@ -43,6 +43,7 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 import ProviderTable from "@/Components/ProviderTable";
+import { useAdminNavStore } from '@/Store/admin-nav';
 
 export default {
     name: "escalafon.roles.index",
