@@ -89,7 +89,7 @@ use App\Http\Controllers\TipoPapeletaController;
 use App\Http\Controllers\JustificacionController;
 use App\Http\Controllers\GradoAcademicoController;
 use App\Http\Controllers\UbicacionDependenciaHistorialeController;
-
+use App\Http\Controllers\ReporteControllerGeneralv;
 
 
 /*
@@ -285,10 +285,10 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
 
     // CV DATOS PERONALES
     Route::get('/datos-personales-otros', [TrabajadorOtrosController::class, 'show'])->name('datos-personales-otros.index');
-    Route::resource('cvpersonales', TempCvDatoPersonalController::class)->parameters(['cvpersonales' => 'cvpersonale']);
-    // CV EDUCACION
-    Route::resource('cveducaciones', TempCvEstudioController::class)->parameters(['cveducaciones' => 'cveducacion']);
-    Route::post('/actualizar-docente-estudio/{registro_estudio}', [TempCvEstudioController::class, 'actualizarEstudioDocente'])->name('actualizar-docente-estudio');
+    // Route::resource('cvpersonales', TempCvDatoPersonalController::class)->parameters(['cvpersonales' => 'cvpersonale']);
+    // // CV EDUCACION
+    // Route::resource('cveducaciones', TempCvEstudioController::class)->parameters(['cveducaciones' => 'cveducacion']);
+    // Route::post('/actualizar-docente-estudio/{registro_estudio}', [TempCvEstudioController::class, 'actualizarEstudioDocente'])->name('actualizar-docente-estudio');
     // CV EXPERIENCIA DOCENTE
     Route::resource('cvexpdocentes', TempCvExpDocenciaController::class)->parameters(['cvexpdocentes' => 'cvexpdocente']);
     Route::post('/actualizar-exp-docente/{registro_experiencia}', [TempCvExpDocenciaController::class, 'actualizarExperienciaDocente'])->name('actualizar-exp-docente');
@@ -731,6 +731,9 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::resource('busqueda', BusquedaController::class);
 
     // Reportes
+
+    Route::get('/ccreportePersonas', [ReporteControllerGeneral::class, 'getReportePersonas'])->name('ccreportePersonas');
+
     Route::get('/reportes', [ReporteControllerGeneral::class, 'index'])->name('reportes');
 
     Route::get('/ccrelacionados', [ReporteControllerGeneral::class, 'getReporteRecursosHumanosRelacionados'])->name('ccrelacionados');
@@ -784,6 +787,11 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::get('/reportes-general/listar-carga-familiar', [ReporteControllerGeneral::class, 'getReporteListaCargaFamiliar'])->name('reportes.listaCargaFamiliar');
 
     Route::get('/reportes-general/listar-nodefinidos-personas', [ReporteControllerGeneral::class, 'getReporteListarNoDefinidos'])->name('reportes.listarNoDefinidosPersonas');
+
+  // REPORTES INICIALES
+
+    Route::get('/reportesv', [ReporteControllerGeneralv::class, 'index'])->name('reportesv');
+
     Route::get('export-pdf/{persona}', [PDFController::class, 'downloadpdf'])->name('export-pdf');
     Route::get('export-pdf2/{persona}', [PDFController::class, 'downloadpdf2'])->name('export-pdf2');
   });

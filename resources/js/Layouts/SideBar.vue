@@ -67,6 +67,10 @@
                     <div v-if="subtab.name === 'Portafolio' ">
                       <b-badge pill variant="info"> Nuevo</b-badge>
                     </div>
+                    <div v-if="subtab.name === 'Reporte 2' ">
+                      <b-badge pill variant="info"> Nuevo</b-badge>
+                    </div>
+                   
                   </div>
                   </inertia-link>
                 </li>
@@ -478,6 +482,11 @@ export default {
               path: route("escalafon.reportes"),
               state: false
             },
+            {
+              name: "Reporte 2",
+              show: this.$permissions.can([{ name: 'Reporte Reporte' }]),
+              path: route("escalafon.reportesv"),
+            },
           ],
           icon: "uil-file-check-alt",
           state: false
@@ -492,12 +501,11 @@ export default {
               path: route("trabajador.datos-personales.index"),
               state: false
             },
-            {
-              name: 'Portafolio',
-              show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
-              path: route("trabajador.datos-personales-otros.index"),
-              state: false
-            },
+            // {
+            //   name: 'Portafolio',
+            //   show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
+            //   path: route("trabajador.datos-personales-otros.index"),
+            // },
           ],
           icon: "uil-user",
           state: false

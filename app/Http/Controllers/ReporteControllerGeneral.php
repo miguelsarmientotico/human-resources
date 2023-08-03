@@ -22,6 +22,7 @@ use App\Exports\RrrhhGradosBachiller;
 use App\Exports\RrhhDependenciaGeneral;
 use App\Exports\RrhhGerencialGrupoSanguineo;
 use App\Exports\RrhhGeneralPersona;
+use App\Exports\RrhhPersonasExport;
 use App\Exports\RrhhGeneralGrados;
 use App\Exports\RrhhPersonaContador;
 use App\Models\Grado;
@@ -108,10 +109,19 @@ class ReporteControllerGeneral extends Controller
 
     public function getReporteVarones() 
     {
-     
+        \Log::info("adasdasdasdas");
         $local_datetime = Carbon::now('America/Lima');
         $local_datetime = $local_datetime->format('Y-m-d H:i:s');
         return Excel::download(new RrhhPersonasVarones(), 'Rrhh_'.$local_datetime.'.xlsx');
+
+    }
+    public function getReportePersonas(Request $request) 
+    {
+        \Log::info($request->id);
+        \Log::info("adasdasdasdas");
+        $local_datetime = Carbon::now('America/Lima');
+        $local_datetime = $local_datetime->format('Y-m-d H:i:s');
+        return Excel::download(new RrhhPersonasExport($request->id), 'Rrhh_'.$local_datetime.'.xlsx');
 
     }
 

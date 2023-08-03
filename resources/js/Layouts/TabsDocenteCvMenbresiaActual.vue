@@ -7,7 +7,9 @@
         ></b-spinner>
       </div>
       <b-card no-body>
-        <b-tabs content-class="mt-3"  pills card> 
+        <b-alert show> Membresía actual en organizaciones profesionales de su disciplina: 
+(Colegio profesional, suscripciones, membresías en sociedades profesionales, etc.)</b-alert>
+        <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in menbresiaForm" :key="i">
             <b-tab :title="`Membresia #${i+1}`" active>
               <b-card-text>
@@ -15,10 +17,11 @@
                 <b-row>
                       <b-col
                       class="text-right">
-                        <b-button 
+                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
+                        <!-- <b-button 
                         style="background-color:white; border-color:white" @click="remove(i)" size="sm">
                           <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button>
+                        </b-button> -->
                       </b-col>
                     
                 </b-row>
@@ -48,7 +51,24 @@
                   </b-col>
 
                   <b-col cols="6">
-                    <b-form-group label="País" 
+                    <b-form-group 
+                    label="País"
+                    :class="{ 'required': !input.pais }"
+                    :invalid-feedback="input.pais ? null : 'Campo Organización obligatorio'"
+                    :state="(!input.pais && save) ? false : true"
+                    >                     
+                      <b-form-input
+                      v-model="input.pais"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="País"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                                        
+                    </b-form-group>
+                    <!-- <b-form-group label="País" 
                     :class="{ 'required': !input.pais }"
                     :invalid-feedback="input.pais ? null : 'Campo País obligatorio'"
                     :state="(!input.pais && save) ? false : true"
@@ -66,7 +86,7 @@
                       </template>
                     </b-form-select>
                     <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
-                    </b-form-group>
+                    </b-form-group> -->
                   </b-col>
 
                   <b-col cols="6">
@@ -79,7 +99,7 @@
                       v-model="input.estado"
                       size="sm"
                       :disabled="accion == 'Mostrar'"
-                      :options="grados"
+                      :options="listaEstadoMembresia"
                       class="mt-0 input"
                       trim
                       >
@@ -141,7 +161,7 @@
                                 
                               </label>
                             </div>
-                            <div v-if="save && !input.status_doc" style="display: flex; justify-content: center; align-items: center;">
+                            <div v-if="save && !input.validation_file" style="display: flex; justify-content: center; align-items: center;">
                               <p style="font-style: italic; color: red;">seleccione archivo</p>
                             </div>
                         </div>
@@ -159,9 +179,8 @@
                 <b-nav-item role="presentation"  
                 @click="add" 
                 href="#"
-                :disabled="accion == 'Mostrar'" 
                 >
-                  Nuevo estudio <b-icon icon="plus-square"></b-icon>
+                  Nueva Membresia <b-icon icon="plus-square"></b-icon>
                 </b-nav-item>
             </template>
           </b-tabs>
@@ -220,6 +239,7 @@ export default {
   },
   data() {
     return {
+      currentTab: 0,
       tamaño_maximo_archivo:null,
       es_pdf:null,
       id_archivo: null,
@@ -261,10 +281,22 @@ export default {
         file_doc:null,
         has_file:false,
         update_file:false,
+        validation_file:false,
+        remove :false,
       }],
       save:false,
       length_info_numero:0,
       grados:[],
+      listaEstadoMembresia:[
+        {
+          text:"Hábil",
+          value:"habil"
+        },
+        {
+          text:"No hábil",
+          value:"no habil"
+        },
+      ],
       errors: {},
     }
   }, 
@@ -292,6 +324,16 @@ export default {
     this.menbresiaForm.splice(index, 1);
     this.$forceUpdate();
   },
+  onTabChange(newTab) {
+      this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
+      if(this.menbresiaForm[this.currentTab].id != null){
+        this.accion = "Mostrar";
+      }else{
+        this.accion = "Editar";
+      }
+      console.log('Se cambió a la pestaña:', this.currentTab);
+      // Realiza acciones adicionales según el índice de la pestaña activa (this.currentTab).
+    },
   addActualizar(){
     this.menbresiaForm.splice(0, 1);
     this.info_menbresia.forEach(element => {
@@ -304,6 +346,8 @@ export default {
         archivo_id:element.archivo_id,
         has_file:true,
         update_file:false,
+        validation_file:true,
+        remove:false,
         }
       );
       this.files.push(
@@ -324,6 +368,8 @@ export default {
         archivo_id:null,
         update_file:false,
         has_file:false,
+        validation_file:false,
+        remove:true,
     });
     this.files.push({
         file_doc: null,
@@ -365,6 +411,7 @@ export default {
       if(!element.organizacion || element.organizacion==''
          || !element.pais || element.pais =='' 
          || !element.estado || element.estado == '' 
+         ||  !this.menbresiaForm[j].validation_file
          ){
           this.show_mensaje("Corregir en Membresia "+(j+1),false)
           state =true;  
@@ -403,6 +450,7 @@ export default {
             this.menbresiaForm[j].id =element.id;
             this.menbresiaForm[j].archivo_id = element.archivo_id;
             this.menbresiaForm[j].update_file = false;
+            this.menbresiaForm[j].remove = false;
             j++;
           });
           this.$forceUpdate();
@@ -443,6 +491,7 @@ export default {
             this.menbresiaForm[j].id =element.id;
             this.menbresiaForm[j].archivo_id = element.archivo_id;
             this.menbresiaForm[j].update_file = false;
+            this.menbresiaForm[j].remove = false;
             j++;
         });
         this.show_mensaje(response.data.mensaje, response.data.status);
@@ -482,6 +531,7 @@ export default {
     this.menbresiaForm[i].file_doc = event.target.files[0];
     this.menbresiaForm[i].has_file = true;
     this.menbresiaForm[i].update_file = true;
+    this.menbresiaForm[i].validation_file = true;
     this.files[i].file_doc =  event.target.files[0];
     this.$forceUpdate();
     //this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false

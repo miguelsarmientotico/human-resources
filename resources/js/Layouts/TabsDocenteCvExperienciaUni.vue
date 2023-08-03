@@ -7,18 +7,20 @@
         ></b-spinner>
       </div>
       <b-card no-body>
-        <b-tabs content-class="mt-3"  pills card> 
+        <b-alert show>  Experiencia en docencia Universitaria:</b-alert>
+        <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in expDocenciaForm" :key="i">
-            <b-tab :title="`Experiencia #${i+1}`" active>
+            <b-tab :title="`Experiencias #${i+1}`" active>
               <b-card-text>
             <b-col>
                 <b-row>
                       <b-col
                       class="text-right">
-                        <b-button 
-                        style="background-color:white; border-color:white" @click="remove(i)" size="sm">
+                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
+                        <!-- <b-button 
+                        style="background-color:rgb(252, 0, 0); border-color:rgb(192, 11, 11)" @click="remove(i)" size="sm">
                           <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button>
+                        </b-button> -->
                       </b-col>
                     
                 </b-row>
@@ -57,12 +59,12 @@
                       v-model="input.regimen_dedicacion"
                       size="sm"
                       :disabled="accion == 'Mostrar'"
-                      :options="grados"
+                      :options="listaRegimenDedicacion"
                       class="mt-0 input"
                       trim
                       >
                       <template v-slot:first>
-                        <option :value="null" disabled>Seleccione grado</option>
+                        <option :value="null" disabled>Seleccione dedicación</option>
                       </template>
                     </b-form-select>
                     <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
@@ -80,12 +82,12 @@
                       v-model="input.categoria_docente"
                       size="sm"
                       :disabled="accion == 'Mostrar'"
-                      :options="grados"
+                      :options="listaCategoriaDocente"
                       class="mt-0 input"
                       trim
                       >
                       <template v-slot:first>
-                        <option :value="null" disabled>Seleccione grado</option>
+                        <option :value="null" disabled>Seleccione categoria</option>
                       </template>
                     </b-form-select>
                     <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
@@ -186,7 +188,7 @@
                                 
                               </label>
                             </div>
-                            <div v-if="save && !input.status_doc" style="display: flex; justify-content: center; align-items: center;">
+                            <div v-if="save && !input.validation_file" style="display: flex; justify-content: center; align-items: center;">
                               <p style="font-style: italic; color: red;">seleccione archivo</p>
                             </div>
                         </div>
@@ -200,13 +202,13 @@
               </b-card-text>
               </b-tab>
             </div> 
+            <!-- :disabled="accion == 'Mostrar'"  -->
             <template v-slot:tabs-end>
                 <b-nav-item role="presentation"  
                 @click="add" 
                 href="#"
-                :disabled="accion == 'Mostrar'" 
                 >
-                  Nuevo estudio <b-icon icon="plus-square"></b-icon>
+                  Nueva Experiencia <b-icon icon="plus-square"></b-icon>
                 </b-nav-item>
             </template>
           </b-tabs>
@@ -246,7 +248,7 @@
               >Editar</b-button
             >
               <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
-              Actualizar
+              Actualizar / Registrar
             </b-button>
           </b-col>
         </b-row>
@@ -265,10 +267,12 @@ export default {
   },
   data() {
     return {
+      currentTab: 0,
       tamaño_maximo_archivo:null,
       es_pdf:null,
       id_archivo: null,
       accion: "",
+      accionLista:[],
       has_file: false,
       files: [
       {
@@ -285,6 +289,42 @@ export default {
       idx: 0,
       state_registro: false,
       archivos:null,
+      listaRegimenDedicacion:[
+        {
+          text:"Dedicacion a tiempo completo",
+          value:"Dedicacion a tiempo completo",
+        },
+        {
+          text:"Tiempo Parcial",
+          value:"Tiempo Parcial",
+        },
+        {
+          text:"Dedicación exclusiva",
+          value:"Dedicación exclusiva",
+        }
+      ],
+      listaCategoriaDocente:[
+        {
+          text:"Ordinario Principal",
+          value:"Ordinario Principal",
+        },
+        {
+          text:"Ordinario Asociado",
+          value:"Ordinario Asociado",
+        },
+        {
+          text:"Ordinario Auxiliar",
+          value:"Ordinario Auxiliar",
+        },
+        {
+          text:"Extraodinario",
+          value:"Extraodinario",
+        },
+        {
+          text:"Contratado",
+          value:"Contratado",
+        }
+      ],
       listaDisciplina:[
         {
           text:"Titulo Profesional",
@@ -307,6 +347,8 @@ export default {
         file_doc:null,
         has_file:false,
         update_file:false,
+        validation_file:false,
+        remove :false,
       }],
       save:false,
       length_info_numero:0,
@@ -338,6 +380,16 @@ export default {
     this.expDocenciaForm.splice(index, 1);
     this.$forceUpdate();
   },
+  onTabChange(newTab) {
+      this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
+      if(this.expDocenciaForm[this.currentTab].id != null){
+        this.accion = "Mostrar";
+      }else{
+        this.accion = "Editar";
+      }
+      console.log('Se cambió a la pestaña:', this.currentTab);
+      // Realiza acciones adicionales según el índice de la pestaña activa (this.currentTab).
+    },
   addActualizar(){
     this.expDocenciaForm.splice(0, 1);
     this.info_exp_docencia.forEach(element => {
@@ -352,11 +404,18 @@ export default {
         archivo_id:element.archivo_id,
         has_file:true,
         update_file:false,
+        validation_file:true,
+        remove:false,
         }
       );
       this.files.push(
         {
           file_doc :''
+        }
+      );
+      this.accionLista.push(
+        {
+          accion :"Mostrar"
         }
       );
       this.idx++;
@@ -374,11 +433,19 @@ export default {
         archivo_id:null,
         update_file:false,
         has_file:false,
+        validation_file:false,
+        remove:true,
     });
     this.files.push({
         file_doc: null,
       }
-    )
+    ),
+    this.accionLista.push(
+        {
+          accion :"Editar"
+        }
+    );
+
   },
   async buscarGradosAcademicos(){
     await axios
@@ -420,7 +487,8 @@ export default {
          || !element.regimen_dedicacion || element.regimen_dedicacion =='' 
          || !element.categoria_docente || element.categoria_docente == '' 
          || !element.fecha_inicio || element.fecha_inicio == ''
-         || !element.fecha_fin || element.fecha_fin == ''
+         || !element.fecha_fin || element.fecha_fin == ''||
+         !this.expDocenciaForm[j].validation_file
          ){
           console.log("Falta validar");
           this.show_mensaje("Corregir en Experiencia "+(j+1),false)
@@ -460,6 +528,7 @@ export default {
             this.expDocenciaForm[j].id =element.id;
             this.expDocenciaForm[j].archivo_id = element.archivo_id;
             this.expDocenciaForm[j].update_file = false;
+            this.expDocenciaForm[j].remove = false;
             j++;
           });
           this.$forceUpdate();
@@ -499,6 +568,7 @@ export default {
             this.expDocenciaForm[j].id =element.id;
             this.expDocenciaForm[j].archivo_id = element.archivo_id;
             this.expDocenciaForm[j].update_file = false;
+            this.expDocenciaForm[j].remove = false;
             j++;
         });
         this.show_mensaje(response.data.mensaje, response.data.status);
@@ -538,6 +608,7 @@ export default {
     this.expDocenciaForm[i].file_doc = event.target.files[0];
     this.expDocenciaForm[i].has_file = true;
     this.expDocenciaForm[i].update_file = true;
+    this.expDocenciaForm[i].validation_file = true;
     this.files[i].file_doc =  event.target.files[0];
     this.$forceUpdate();
     //this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false

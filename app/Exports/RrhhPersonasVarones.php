@@ -7,6 +7,7 @@ use App\Models\Idioma;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 
+
 class RrhhPersonasVarones implements FromCollection, WithHeadings
 {
     public function collection()

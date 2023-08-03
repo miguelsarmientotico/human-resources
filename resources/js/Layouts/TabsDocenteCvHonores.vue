@@ -7,7 +7,8 @@
         ></b-spinner>
       </div>
       <b-card no-body>
-        <b-tabs content-class="mt-3"  pills card> 
+        <b-alert show> Honores, premios y reconocimientos:(Dentro y fuera de la institución):</b-alert>
+        <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in reconocimientoForm" :key="i">
             <b-tab :title="`Reconocimiento #${i+1}`" active>
               <b-card-text>
@@ -15,10 +16,11 @@
                 <b-row>
                       <b-col
                       class="text-right">
-                        <b-button 
+                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
+                        <!-- <b-button 
                         style="background-color:white; border-color:white" @click="remove(i)" size="sm">
                           <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button>
+                        </b-button> -->
                       </b-col>
                     
                 </b-row>
@@ -136,7 +138,7 @@
                                 
                               </label>
                             </div>
-                            <div v-if="save && !input.status_doc" style="display: flex; justify-content: center; align-items: center;">
+                            <div v-if="save && !input.validation_file" style="display: flex; justify-content: center; align-items: center;">
                               <p style="font-style: italic; color: red;">seleccione archivo</p>
                             </div>
                         </div>
@@ -156,7 +158,7 @@
                 href="#"
                 :disabled="accion == 'Mostrar'" 
                 >
-                  Nuevo estudio <b-icon icon="plus-square"></b-icon>
+                  Nuevo Reconocimiento <b-icon icon="plus-square"></b-icon>
                 </b-nav-item>
             </template>
           </b-tabs>
@@ -196,7 +198,7 @@
               >Editar</b-button
             >
               <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
-              Actualizar
+              Actualizar / Registrar
             </b-button>
           </b-col>
         </b-row>
@@ -215,6 +217,7 @@ export default {
   },
   data() {
     return {
+      currentTab: 0,
       tamaño_maximo_archivo:null,
       es_pdf:null,
       id_archivo: null,
@@ -255,6 +258,8 @@ export default {
         file_doc:null,
         has_file:false,
         update_file:false,
+        validation_file:false,
+        remove :false,
       }],
       save:false,
       length_info_numero:0,
@@ -286,6 +291,16 @@ export default {
     this.reconocimientoForm.splice(index, 1);
     this.$forceUpdate();
   },
+  onTabChange(newTab) {
+      this.currentTab = newTab; // Actualizar el índic  e de la pestaña activa.
+      if(this.reconocimientoForm[this.currentTab].id != null){
+        this.accion = "Mostrar";
+      }else{
+        this.accion = "Editar";
+      }
+      console.log('Se cambió a la pestaña:', this.currentTab);
+      // Realiza acciones adicionales según el índice de la pestaña activa (this.currentTab).
+    },
   addActualizar(){
     this.reconocimientoForm.splice(0, 1);
     this.info_reconocimiento.forEach(element => {
@@ -298,6 +313,8 @@ export default {
         archivo_id:element.archivo_id,
         has_file:true,
         update_file:false,
+        validation_file:true,
+        remove:false,
         }
       );
       this.files.push(
@@ -318,6 +335,8 @@ export default {
         archivo_id:null,
         update_file:false,
         has_file:false,
+        validation_file:false,
+        remove:true,
     });
     this.files.push({
         file_doc: null,
@@ -359,6 +378,7 @@ export default {
       if(!element.denominacion || element.denominacion==''
          || !element.organizacion || element.organizacion =='' 
          || !element.anio || element.anio == '' 
+         ||!this.reconocimientoForm[j].validation_file
          ){
           this.show_mensaje("Corregir Reconocimiento "+(j+1),false)
           state =true;  
@@ -397,6 +417,7 @@ export default {
             this.reconocimientoForm[j].id =element.id;
             this.reconocimientoForm[j].archivo_id = element.archivo_id;
             this.reconocimientoForm[j].update_file = false;
+            this.reconocimientoForm[j].remove = false;
             j++;
           });
           this.$forceUpdate();
@@ -437,6 +458,7 @@ export default {
             this.reconocimientoForm[j].id =element.id;
             this.reconocimientoForm[j].archivo_id = element.archivo_id;
             this.reconocimientoForm[j].update_file = false;
+            this.reconocimientoForm[j].remove = false;
             j++;
         });
         this.show_mensaje(response.data.mensaje, response.data.status);
@@ -476,6 +498,7 @@ export default {
     this.reconocimientoForm[i].file_doc = event.target.files[0];
     this.reconocimientoForm[i].has_file = true;
     this.reconocimientoForm[i].update_file = true;
+    this.reconocimientoForm[i].validation_file = true;
     this.files[i].file_doc =  event.target.files[0];
     this.$forceUpdate();
     //this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
