@@ -139,6 +139,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   name: "escalafon.tipo_categorias.index",
   components: {
@@ -172,6 +173,10 @@ export default {
       sortDirection: "asc",
       filter: null,
     };
+  },
+  mounted() {
+    const store = useAdminNavStore();
+    store.addPath(["inicio", "Tipo de Grados Academicos"]);
   },
   methods: {
     refreshTable() {

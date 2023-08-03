@@ -2,7 +2,7 @@
     <admin-layout>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item ml-auto">
+                <li class="ml-auto breadcrumb-item">
                     <inertia-link :href="route('admin.dashboard')"
                         >Inicio</inertia-link
                     >
@@ -37,8 +37,8 @@
                         </div>
                     </b-form-group>
                     <hr />
-                    <h2 class="h4 mb-1">Permisos</h2>
-                    <p class="small text-muted font-italic mb-4">
+                    <h2 class="mb-1 h4">Permisos</h2>
+                    <p class="mb-4 small text-muted font-italic">
                         Asignación de permisos por rol.
                     </p>
                     <b-table

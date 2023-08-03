@@ -142,6 +142,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   name: "escalafon.tipo_validaciones.index",
   props:['tipo_validaciones'],
@@ -182,6 +183,10 @@ export default {
       sortDirection: "asc",
       filter: null,
     };
+  },
+  mounted() {
+    const store = useAdminNavStore();
+    store.addPath(["configuracion", "Tipo de Validacion"]);
   },
   created(){
     console.log(this.tipo_validaciones);

@@ -142,6 +142,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   name: "escalafon.condicion_trabajadores.index",
   props:['condicion_trabajadores'],
@@ -191,6 +192,10 @@ export default {
   },
   created(){
     console.log(this.condicion_trabajadores);
+  },
+  mounted() {
+    const store = useAdminNavStore();
+    store.addPath(["configuracion", "Condiciones de Trabajador"]);
   },
   methods: {
 

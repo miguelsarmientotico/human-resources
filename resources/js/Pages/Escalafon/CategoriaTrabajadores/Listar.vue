@@ -142,6 +142,7 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   name: "escalafon.categoria_trabajadores.index",
   props:['tipo_trabajadores', 'condicion_trabajadores', 'categoria_trabajadores'],
@@ -188,6 +189,10 @@ export default {
       sortDirection: "asc",
       filter: null,
     };
+  },
+  mounted() {
+    const store = useAdminNavStore();
+    store.addPath(["configuracion", "Categorias de Trabajador"]);
   },
   methods: {
 

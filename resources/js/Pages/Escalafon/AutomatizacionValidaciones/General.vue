@@ -34,6 +34,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
+import { useAdminNavStore } from '@/Store/admin-nav';
 
 export default {
   name: "escalafon.dependencias.show",

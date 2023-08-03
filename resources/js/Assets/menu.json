@@ -1,0 +1,512 @@
+[
+  {
+    "name": "inicio",
+    "icon": "uil-home-alt",
+    "children": null,
+    "path": "admin.dashboard", // Si no tiene children debe tener rutas
+    "permissions": [
+      { name: 'Listar Inicio' }
+    ],
+    "state": false
+  },
+  {
+    "name": "administracion",
+    permissions: [
+      { "name": 'Listar Administracion' }
+    ],
+    children: [
+      {
+        "name": "Permisos",
+        path: "escalafon.permissions.index",
+        state: false
+      },
+      {
+        "name": "Usuarios ",
+        path: "escalafon.usuarios.index",
+        state: false
+
+      },
+      {
+        "name": "Roles",
+        path: "escalafon.roles.index",
+        state: false
+      },
+    ],
+    icon: "uil-user-square",
+    state: false
+  },
+  {
+    "name": "escalafon",
+    show: this.$permissions.can([{ "name": 'Listar Escalafon' }]),
+    children: [
+      {
+        "name": "Legajos",
+        show: this.$permissions.can([{ "name": 'Legajos Escalafon' }]),
+        path: "escalafon.personales.index",
+        state: false
+      },
+      {
+        "name": "Busqueda de Personas",
+        show: this.$permissions.can([{ "name": 'Busqueda_Personas Escalafon' }]),
+        path: "escalafon.busqueda.index",
+        state: false
+      },
+    ],
+    icon: "uil-books",
+    state: false
+  },
+  {
+    "name": "validaciones",
+    show: this.$permissions.can([{ "name": 'Listar Escalafon' }]),
+    children: [
+      {
+        "name": "Por Atender",
+        show: this.$permissions.can([{ "name": 'Por_Atender Validaciones' }]),
+        path: "escalafon.validaciones.specific", 1,
+        state: false
+      },
+      {
+        "name": "Observados",
+        show: this.$permissions.can([{ "name": 'Observados Validaciones' }]),
+        path: "escalafon.validaciones.specific", 3,
+        state: false
+      },
+      {
+        "name": "Atendidos",
+        show: this.$permissions.can([{ "name": 'Atendidos Validaciones' }]),
+        path: "escalafon.validaciones.specific", 2,
+        state: false
+      },
+      {
+        "name": "Automatizaciones",
+        show: this.$permissions.can([{ "name": 'Atendidos Validaciones' }]),
+        path: "escalafon.automatizacion_validaciones",
+        state: false
+      },
+      {
+        "name": "Automatizaciones General",
+        show: this.$permissions.can([{ "name": 'Atendidos Validaciones' }]),
+        path: "escalafon.automatizacion_validacion_global",
+        state: false
+      },
+    ],
+    icon: "uil-user-square",
+    state: false
+  },
+  {
+    "name": "configuración",
+    show: this.$permissions.can([{ "name": 'Listar Configuracion' }]),
+    children: [
+      //{
+        //"name": "Roles de Usuario",
+        //path: "escalafon.rol_usuarios.index",
+        //},
+        {
+          "name": "Tipo de Grados",
+          show: this.$permissions.can([{ "name": 'Tipo_Grados Configuracion' }]),
+          path: "escalafon.grados.index",
+          state: false
+        },
+        {
+          "name": "Tipo de Grados Academicos",
+          // show: this.$permissions.can([{ "name": 'Tipo_Grados Configuracion' }]),
+          path: "escalafon.grados_academicos.index",
+          state: false
+        },
+        {
+          "name": "Tipo de Idiomas",
+          show: this.$permissions.can([{ "name": 'Tipo_Idiomas Configuracion' }]),
+          path: "escalafon.idiomas.index",
+          state: false
+        },
+        {
+          "name": "Tipo de Discapacidades",
+          show: this.$permissions.can([{ "name": 'Tipo_Discapacidades Configuracion' }]),
+          path: "escalafon.tipo_discapacidades.index",
+          state: false
+        },
+        {
+          "name": "Tipo Documento Legajos",
+          show: this.$permissions.can([{ "name": 'Tipo_Documento_Legajos Configuracion' }]),
+          path: "escalafon.tipo_documento_legajos.index",
+          state: false
+        },
+        {
+          "name": "Tipo de Documentos Identidad",
+          show: this.$permissions.can([{ "name": 'Tipo_Documento_Identidades Configuracion' }]),
+          path: "escalafon.tipo_documentos.index",
+          state: false
+        },
+        {
+          "name": "Tipo de Familiares",
+          show: this.$permissions.can([{ "name": 'Tipo_Familiares Configuracion' }]),
+          path: "escalafon.tipo_familias.index",
+          state: false
+        },
+        //{
+          //"name": "Tipo de Reconocimientos",
+          //show: this.$permissions.can([{ "name": 'Tipo_Reconocimientos Configuracion' }]),
+          //path: "escalafon.tipo_reconocimientos.index",
+          //},
+          {
+            "name": "Tipo de Eventos Laborales",
+            show: this.$permissions.can([{ "name": 'Tipo_Evento_Laborales Configuracion' }]),
+            path: "escalafon.tipo_periodos.index",
+            state: false
+          },
+          //{
+            //"name": "Tipo de Categorias",
+            //show: this.$permissions.can([{ "name": 'Tipo_Categorias Configuracion' }]),
+            //path: "escalafon.tipo_categorias.index",
+            //},
+            {
+              "name": "Tipos de Trabajador",
+              show: this.$permissions.can([{ "name": 'Tipo_Trabajador Configuracion' }]),
+              path: "escalafon.tipo_trabajadores.index",
+              state: false
+            },
+            {
+              "name": "Condiciones de Trabajador",
+              show: this.$permissions.can([{ "name": 'Condicion_Trabajador Configuracion' }]),
+              path: "escalafon.condicion_trabajadores.index",
+              state: false
+            },
+            {
+              "name": "Categorias de Trabajador",
+              show: this.$permissions.can([{ "name": 'Categoria_Trabajador Configuracion' }]),
+              path: "escalafon.categoria_trabajadores.index",
+              state: false
+            },
+            {
+              "name": "Leyes de Ingreso",
+              show: this.$permissions.can([{ "name": 'Ley_Ingresos Configuracion' }]),
+              path: "escalafon.ley_ingresos.index",
+              state: false
+            },
+            //{
+              //"name": "Tipos de Ingreso",
+              //show: this.$permissions.can([{ "name": 'Tipo_Ingresos Configuracion' }]),
+              //path: "escalafon.tipo_ingresos.index",
+              //},
+              {
+                "name": "Dependencias",
+                show: this.$permissions.can([{ "name": 'Dependencias Configuracion' }]),
+                path: "escalafon.dependencias.index",
+                state: false
+              },
+              {
+                "name": "Ubicaciones",
+                show: this.$permissions.can([{ "name": 'Ubicaciones Configuracion' }]),
+                path: "escalafon.ubicaciones.index",
+                state: false
+              },
+              {
+                "name": "Ubigeos",
+                show: this.$permissions.can([{ "name": 'Ubigeos Configuracion' }]),
+                path: "escalafon.ubigeos.index",
+                state: false
+              },
+              {
+                "name": "Tipo de Instituciones",
+                show: this.$permissions.can([{ "name": 'Tipo_Instituciones Configuracion' }]),
+                path: "escalafon.tipo_instituciones.index",
+                state: false
+              },
+              {
+                "name": "Instituciones",
+                show: this.$permissions.can([{ "name": 'Instituciones Configuracion' }]),
+                path: "escalafon.instituciones.index",
+                state: false
+              },
+              {
+                "name": "Tipo de Validacion",
+                show: this.$permissions.can([{ "name": 'Tipo_Validaciones Configuracion' }]),
+                path: "escalafon.tipo_validaciones.index",
+                state: false
+              },
+    ],
+    icon: "uil-cog",
+    state: false
+
+  },
+  /*{
+    "name": "infomacion complementaria",
+    show: this.$permissions.can([{ "name": 'Listar InformacionComplementaria' }]),
+    children: [
+      //{
+        //"name": "Documentos Legajos",
+        //path: "escalafon.documento_legajos.index",
+        //},
+        //{
+          //"name": "Cargos Laborales",
+          //path: "escalafon.cargo_laborales.index",
+          //},
+          //{
+            //"name": "Rol Informacion Documento Legajos",
+            //path: "escalafon.rol_informacion_documento_legajos.index",
+            //},
+            //{
+              //"name": "Documentos de Identidad",
+              //path: "escalafon.documento_identidades.index",
+              //},
+              //{
+                //"name": "Info de Idiomas",
+                //path: "escalafon.info_idiomas.index",
+                //},
+                //{
+                  //"name": "Estudios",
+                  //path: "escalafon.estudios.index",
+                  //},
+                  {
+                    "name": "Instituciones",
+                    path: "escalafon.instituciones.index",
+                  },
+    ],
+    icon: "uil-home-alt",
+
+  },*/
+  /* {
+    "name": "operador",
+    show: this.$permissions.can([{ "name": 'Listar Reportes' }]),
+    children: [
+      {
+        "name": "Reporte",
+        //path: "escalafon.reportes",
+        path: "#",
+      },
+    ],
+    icon: "uil-phone-alt",
+
+  },*/
+  {
+    "name": "Reportes",
+    show: this.$permissions.can([{ "name": 'Listar Reportes' }]),
+    children: [
+      {
+        "name": "Reporte",
+        show: this.$permissions.can([{ "name": 'Reporte Reporte' }]),
+        path: "escalafon.reportes",
+        state: false
+      },
+    ],
+    icon: "uil-file-check-alt",
+    state: false
+  },
+  {
+    "name": "Trabajador",
+    show: this.$permissions.can([{ "name": 'Listar Trabajador' }]),
+    children: [
+      {
+        "name": "Datos Personales",
+        show: this.$permissions.can([{ "name": 'Datos_Personales Trabajador' }]),
+        path: "trabajador.datos-personales.index",
+        state: false
+      },
+      {
+        "name": 'Portafolio',
+        show: this.$permissions.can([{ "name": 'Datos_Personales Trabajador' }]),
+        path: "trabajador.datos-personales-otros.index",
+        state: false
+      },
+    ],
+    icon: "uil-user",
+    state: false
+  },
+  {
+    "name": "Control",
+    show: this.$permissions.can([
+      {"name": 'Mostrar Configuración_Control'},
+      {"name": 'Listar Tipos_Papeleta'},
+      {"name": 'Listar Cargar_Biométricos'},
+      {"name": 'Listar Registro_Biométricos'},
+      {"name": 'Listar Registro_Biométricos'},
+      {"name": 'Listar Asistencias'},
+      {"name": 'Programar Vacaciones'},
+      {"name": 'Listar Verificaciones'},
+      {"name": 'Revisar Vacaciones'},
+      {"name": 'Listar Papeleta'},
+      {"name": 'Autorizar Papeleta'},
+      {"name": 'Registro Papeleta'},
+      {"name": 'Retorno Papeleta'},
+      {"name": 'Reporte  Papeleta'},
+      {"name": 'Reporte_Directivos Papeleta'},
+    ]),
+
+    children: [
+      {
+        "name": "Configuración",
+        show: this.$permissions.can([{ "name": 'Mostrar Configuración_Control' }]),
+        path: "control.configuracion_control.show",
+        state: false
+      },
+      {
+        "name": "Tipos de Papeleta",
+        show: this.$permissions.can([{ "name": 'Listar Tipos_Papeleta' }]),
+        path: "control.tipos_papeleta.index",
+        state: false
+      },
+      {
+        "name": "Cargar Biometricos",
+        show: this.$permissions.can([{ "name": 'Listar Cargar_Biométricos' }]),
+        path: "control.biometricos.index",
+        state: false
+      },
+      {
+        "name": "Registro Manual Marcaciones",
+        show: this.$permissions.can([{ "name": 'Listar Registro_Biométricos' }]),
+        path: "control.biometricos.manual",
+        state: false
+      },
+      {
+        "name": "Asistencias",
+        show: this.$permissions.can([{ "name": 'Listar Asistencias' }]),
+        path: "control.asistencias.index",
+        state: false
+      },
+      {
+        "name": "Justificaciones",
+        show: this.$permissions.can([{ "name": 'Listar Justificaciones' }]),
+        path: "control.justificaciones.index",
+        state: false
+      },
+      {
+        "name": "Programar Vacaciones",
+        show: this.contratoActual !== '' && this.$permissions.can([{ "name": 'Programar Vacaciones' }]),
+        path: "control.vacaciones.iniciar",
+        state: false
+      },
+      // {
+        //   "name": "Registro Vacaciones",
+        //   path: "control.registro_previas.iniciar",
+        // },
+        {
+          "name": "Verificaciones",
+          show: this.$permissions.can([{ "name": 'Listar Verificaciones' }]),
+          path: "control.verificaciones.index",
+          state: false
+        },
+        {
+          "name": "Revisar Vacaciones",
+          show: this.$permissions.can([{ "name": 'Revisar Vacaciones' }]),
+          path: "control.aceptar_previas.iniciar",
+          state: false
+        },
+        {
+          "name": "Registro Papeletas de Salida",
+          show: this.$permissions.can([{ "name": 'Listar Papeleta' }]),
+          path: "control.papeletas.index",
+          state: false
+        },
+        {
+          name: "Autorizar Salida",
+          show: this.$permissions.can([{ name: 'Autorizar Papeleta' }]),
+          path: "control.aceptar_papeletas.iniciar",
+          state: false
+        },
+        {
+          name: "Registro en Destino",
+          show: this.$permissions.can([{ name: 'Registro Papeleta' }]),
+          path: "control.papeletas_retorno.iniciar",
+          state: false
+        },
+        {
+          name: "Retorno a Oficina",
+          show: this.$permissions.can([{ name: 'Retorno Papeleta' }]),
+          path: "control.papeletas_llegada.iniciar",
+          state: false
+        },
+        {
+          name: "Reportes de Papeletas",
+          show: this.$permissions.can([{ name: 'Reporte Papeleta' }]),
+          path: "control.reportes_papeletas.iniciar",
+          state: false
+        },
+        {
+          name: "Reportes Directivos",
+          show: this.$permissions.can([{ name: 'Reporte_Directivos Papeleta' }]),
+          path: "control.reporte_directivo.iniciar",
+          state: false
+        }
+    ],
+    icon: "uil-user",
+    state: false
+  },
+  // {
+    //   name: "Emision Documentos",
+    //   show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+    //   children: [
+      //     {
+        //       name: "Emision Documentos ",
+        //       path: "emision_documentos.configuracion.emisor_tipos.index",
+        //     },
+        //   ],
+        //   icon: "uil-user-square",
+        // },
+        // {
+          //   name: "Solicitud Documentos",
+          //   show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+          //   children: [
+            //     {
+              //       name: "Por Atender",
+              //       path: "emision_documentos.configuracion.emisor_tipos.index",
+              //     },
+              //     {
+                //       name: "Observados",
+                //       show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+                //       path: "emision_documentos.configuracion.emisor_tipos.index",
+                //     },
+                //     {
+                  //       name: "Atendidos",
+                  //       path: "emision_documentos.configuracion.emisor_tipos.index",
+                  //     },
+                  //   ],
+                  //   icon: "uil-user-square",
+                  // },
+                  // {
+                    //   name: "Mis Solicitudes",
+                    //   show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+                    //   children: [
+                      //     {
+                        //       name: "Mis Solicitudes",
+                        //       path: "emision_documentos.configuracion.emisor_tipos.index",
+                        //     },
+                        //   ],
+                        //   icon: "uil-user-square",
+                        // },
+                        // {
+                          //   name: "Pensiones",
+                          //   icon: "uil-home-alt",
+                          //   children: null,
+                          //   path: "#", // Si no tiene children debe tener rutas
+                          // },
+                          // {
+                            //   name: "Planillas",
+                            //   icon: "uil-home-alt",
+                            //   children: null,
+                            //   path: "#", // Si no tiene children debe tener rutas
+                            // },
+                            // {
+                              //   name: "Conserjeria",
+                              //   icon: "uil-home-alt",
+                              //   children: null,
+                              //   path: "#", // Si no tiene children debe tener rutas
+                              // },
+                              // {
+                                //   name: "PAD",
+                                //   icon: "uil-home-alt",
+                                //   children: null,
+                                //   path: "#", // Si no tiene children debe tener rutas
+                                // },
+                                // {
+                                  //   name: "Capacitaciones",
+                                  //   icon: "uil-home-alt",
+                                  //   children: null,
+                                  //   path: "#", // Si no tiene children debe tener rutas
+                                  // },
+                                  // {
+                                    //   name: "Control",
+                                    //   icon: "uil-home-alt",
+                                    //   children: null,
+                                    //   path: "#", // Si no tiene children debe tener rutas
+                                    // },
+]

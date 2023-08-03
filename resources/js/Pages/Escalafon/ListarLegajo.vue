@@ -178,6 +178,7 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import data_form_legajo from "@/Components/data-legajo.vue";
 import PDFObject from "pdfobject";
+import { useAdminNavStore } from '@/Store/admin-nav';
 
 export default {
   name: "escalafon.personales.index",

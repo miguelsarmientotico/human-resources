@@ -161,6 +161,7 @@
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
 import data_form_patrimonio from "@/Components/data-patrimonio.vue";
+import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   // name: "escalafon.tipo_periodos.index",
   components: {
@@ -201,6 +202,10 @@ export default {
       sortDirection: "asc",
       filter: null,
     };
+  },
+  mounted() {
+    const store = useAdminNavStore();
+    store.addPath(["configuracion", "Leyes de Ingreso"]);
   },
   methods: {
     refreshTable() {
