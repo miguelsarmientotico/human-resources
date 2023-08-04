@@ -3,7 +3,7 @@
     <div>
       <div>
         <!-- El modal no se abrirá a través de un botón -->
-        <b-modal ref="modal" id="modal-scrollable" scrollable hide-footer hide-header  no-close-on-backdrop>
+        <b-modal ref="modal"  size="lg" id="modal-scrollable" scrollable hide-footer hide-header  no-close-on-backdrop class="custom-modal-width">
       <div class="declaration-content">
         <div class="modal-title">
             <h4 class="mb-3">Declaración Jurada</h4>
@@ -464,7 +464,14 @@ export default {
       familia_key: 0,
       vacuna_key: 0,
       is_loading: false,
-      documento_identidad:""
+      documento_identidad:"",
+      formdeclaracion_jurada:[
+      {
+
+        sesion:null,
+        declaracion_jurada:null
+      }
+      ]
     };
   },
   mounted() {
@@ -483,7 +490,22 @@ export default {
     onAceptarClick() {
       // Aquí puedes agregar la lógica que deseas ejecutar cuando se hace clic en el botón "Aceptar"
       // Por ejemplo, puedes cerrar el modal aquí si es necesario
+      this.formdeclaracion_jurada.declaracion_jurada= this.declaracionHtml;
+      let formData = new FormData();
+      const json1 = JSON.stringify(this.formdeclaracion_jurada);
+      formData.append("declaracion", json1);
       this.$refs.modal.hide();
+      axios
+      .post(route("trabajador.cargar-declaracion-jurada"), formData)
+      .then(response => {
+        if(response.data.status){
+
+        }
+      })
+      .catch((error) => {
+        this.$forceUpdate();
+        console.log("Error: " + error);
+      });
 
       console.log("dd",this.declaracionHtml);
     }
@@ -627,7 +649,10 @@ export default {
 .modal-title {
   text-align: center;
 }
-
+.custom-modal-width {
+  max-width: 1500px; /* Cambia este valor según tus necesidades */
+  width: 100%; /* Para asegurar que el contenido se ajuste en dispositivos pequeños */
+}
 .divider {
   border-top: 1px solid #dee2e6;
   margin: 1rem 0;

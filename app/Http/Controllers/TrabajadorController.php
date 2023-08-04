@@ -3107,5 +3107,10 @@ class TrabajadorController extends Controller
             
             return $cadena;
     }
+    public function cargarDeclaracionJurada(Request $request){
+
+        \Log::info("Pude Ingresar declaracion jUrada");
+    }
+    
 }
 
