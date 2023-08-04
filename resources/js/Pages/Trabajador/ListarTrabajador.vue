@@ -1,5 +1,22 @@
 <template>
   <admin-layout>
+    <div>
+      <div>
+        <!-- El modal no se abrirá a través de un botón -->
+        <b-modal ref="modal" id="modal-scrollable" scrollable hide-footer hide-header  no-close-on-backdrop>
+      <div class="declaration-content">
+        <div class="modal-title">
+            <h4 class="mb-3">Declaración Jurada</h4>
+            <hr class="divider">
+          </div>
+          <div class="modal-body" v-html="declaracionHtml"></div>
+          <div class="modal-footer">
+            <b-button class="modal-ok-button" variant="primary" @click="onAceptarClick" >Aceptar</b-button>
+          </div>
+      </div>
+    </b-modal>
+  </div>
+    </div>
     <div class="card">
       <div class="card-header">
         <ol class="breadcrumb">
@@ -348,7 +365,6 @@ import TabsDocenteCvHonores from "@/Layouts/TabsDocenteCvHonores";
 import TabsDocenteCvPublicacion from "@/Layouts/TabsDocenteCvPublicacion";
 import TabsDocenteCvInvestigacion from "@/Layouts/TabsDocenteCvInvestigacion";
 
-
 export default {
   name: "trabajador.datos-personales.index",
   props: [
@@ -413,6 +429,8 @@ export default {
   },
   data() {
     return {
+      currentDate: new Date(),
+      nombres_completos:"",
       variants: [
         // "primary",
         // "secondary",
@@ -445,13 +463,82 @@ export default {
       estudio_key: 0,
       familia_key: 0,
       vacuna_key: 0,
-
       is_loading: false,
+      documento_identidad:""
     };
   },
+  mounted() {
+    // Abrir el modal automáticamente cuando el componente se monte
+    this.currentDate = new Date();
+    this.$refs.modal.show();
+  },
+  methods:{
+    getMonthName(monthIndex) {
+      const monthNames = [
+        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+      ];
+      return monthNames[monthIndex];
+    },
+    onAceptarClick() {
+      // Aquí puedes agregar la lógica que deseas ejecutar cuando se hace clic en el botón "Aceptar"
+      // Por ejemplo, puedes cerrar el modal aquí si es necesario
+      this.$refs.modal.hide();
+
+      console.log("dd",this.declaracionHtml);
+    }
+  },
+  computed:{
+    declaracionHtml() {
+      const currentDate = new Date();
+      const monthNames = [
+        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+      ];
+
+      const fecha = `
+        <p class="declaration-signature">
+          <em>Arequipa, ${currentDate.getDate()} de ${monthNames[currentDate.getMonth()]} del ${currentDate.getFullYear()}</em>
+        </p>
+      `;
+
+      return `
+        <div class="declaration-content">
+          <div class="modal-title">
+          </div>
+          <div class="modal-body">
+            <p class="declaration-text">
+              Yo <span class="highlight">${this.nombres_completos}</span>, con DNI/Carnet de Extranjería número <span class="highlight">${this.documento_identidad}</span>, declaro bajo juramento la veracidad de toda la información consignada y que todos los documentos cargados en el sistema de RRHH "<span class="highlight">https://apps.unsa.edu.pe/sisrrhh/public/</span>" son copia fiel del original.
+            </p>
+            <p class="declaration-text">
+              De igual forma me someto a la verificación inopinada que realizará la Subdirección Recurso Humanos de la UNSA sobre la veracidad de los documentos presentados.
+            </p>
+            <p class="declaration-text">
+              En el caso de no ser cierta la información, me someto a las sanciones correspondientes por parte de la Subdirección Recurso Humanos.
+            </p>
+            ${fecha}
+            <hr class="divider">
+          </div>
+        </div>
+      `;
+    },
+  },
+
   created() {
     // console.log("info_numeros", this.info_numeros);
-    console.log("ID_PERSONA",this.persona_id);
+  
+    // console.log("ID_PERSONA",this.persona_id);
+    // console.log("La persona",this.personal);
+    // console.log("Documento",this.info_documentos);
+    var a = this.declaracionHtml;
+    console.log("Declaracion",a);
+    this.info_documentos.forEach(element => {
+      if(element.descripcion == "DNI"){
+        this.documento_identidad = element.numero_documento;
+      }
+    });
+
+    this.nombres_completos = this.personal.nombres  + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
@@ -511,5 +598,37 @@ export default {
 .card-style {
   width: 90%;
   margin: 0 auto;
+}
+.declaration-content {
+  text-align: justify;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 20px;
+}
+
+.highlight {
+  background-color: #ffeeba;
+}
+
+.declaration-text {
+  margin-bottom: 20px;
+}
+.modal-ok-button {
+  display: block;
+  margin: 30px auto 0;
+  text-align: center;
+}
+.declaration-signature {
+  text-align: right;
+  margin-top: 40px;
+  font-style: italic;
+}
+.modal-title {
+  text-align: center;
+}
+
+.divider {
+  border-top: 1px solid #dee2e6;
+  margin: 1rem 0;
 }
 </style>
