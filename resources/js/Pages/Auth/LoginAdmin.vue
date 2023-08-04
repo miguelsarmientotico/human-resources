@@ -19,13 +19,13 @@
           </div>
         </div>
         <div class="row align-items-center justify-content-center" >
-          <div class="col-md-8 col-lg-6 col-xl-5">
+          <div class="col-md-6 col-lg-6 col-xl-8">
             <div class="card">
-              <div class="p-3 card-body">
+              <div class="p-1 card-body">
                 <div class="mt-2 text-center">
                   <h5 style="color:#64001D; font-weight:500; font-size:1.125rem; line-heigth:1.2;">Bienvenid@!</h5>
                   <p class="text-muted" style="color: #e21c1c; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
-                    Inicie sesión con su cuenta UNSA para ingresar al SISTEMA DE LA<br> SUBDIRECCION DE RECURSOS HUMANOS.
+                    Inicie sesión con su cuenta para ingresar al SISTEMA DE <br> SUBDIRECCION DE RECURSOS HUMANOS
                   </p>
                 </div>
                 <div class="p-2 mt-3">
@@ -51,17 +51,37 @@
                     <p class="mb-0" style="color: #64001D; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
                       Si no tiene correo institucional, no conoce su contraseña o tiene
                       algún problema para ingresar, póngase en contacto con
-                      <a class="font-weight-medium text-primary">
+                      <a class="font-weight-medium text-primary" href="soportecorreo@unsa.edu.pe">
                         soportecorreo@unsa.edu.pe
                       </a>
                       desde su correo particular.
+                    </p><br>
+                    <p class="mb-0" style="color: #64001D; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
+                      Si tiene dudas acerca del uso del sistema, puede escribirnos a:
+                      <a class="font-weight-medium text-primary" href="sisrrhhadm@unsa.edu.pe">
+                        sisrrhhadm@unsa.edu.pe
+                      </a><br>
+                      desde su correo UNSA.
+                    </p><br>
+                    <p class="mb-0" style="color: #64001D; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
+                      Si desea una atención en vivo y personalizada puede ingresar a:<br>
+                      Sala de soporte Sistema de Recursos Humanos (Mañana) Lunes a Viernes 9:00 am - 1:00pm<br>
+                      <a class="font-weight-medium text-primary" href="https://meet.google.com/ikp-usxo-ngw">
+                        Enlace de la videollamada: https://meet.google.com/ikp-usxo-ngw
+                      </a>
+                      desde su correo UNSA.<br><br>
+                      Sala de soporte Sistema de Recursos Humanos (Tarde) Lunes a Viernes 4:00 pm - 8:00pm<br>
+                      <a class="font-weight-medium text-primary" href="https://meet.google.com/hnn-bicu-ssy">
+                        Enlace de la videollamada: https://meet.google.com/hnn-bicu-ssy
+                      </a>
+                      desde su correo UNSA.
                     </p>
                   </div>
                 </div>
               </div>
             </div>
             <div class="mt-3 text-center" style="color:#64001D;">
-              <p>SISTEMA DE RECURSOS HUMANOS © 2022. Elaborado por OUIS-UNSA</p> 
+              <p>SISTEMA DE RECURSOS HUMANOS © 2023 OTI-UNSA</p> 
             </div>
           </div>
         </div>

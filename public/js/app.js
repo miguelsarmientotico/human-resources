@@ -93377,7 +93377,7 @@ __webpack_require__.r(__webpack_exports__);
       var currentDate = new Date();
       var monthNames = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
       var fecha = "\n        <p class=\"declaration-signature\">\n          <em>Arequipa, ".concat(currentDate.getDate(), " de ").concat(monthNames[currentDate.getMonth()], " del ").concat(currentDate.getFullYear(), "</em>\n        </p>\n      ");
-      return "\n        <div class=\"declaration-content\">\n          <div class=\"modal-title\">\n          </div>\n          <div class=\"modal-body\">\n            <p class=\"declaration-text\">\n              Yo <span class=\"highlight\">".concat(this.nombres_completos, "</span>, con DNI/Carnet de Extranjer\xEDa n\xFAmero <span class=\"highlight\">").concat(this.documento_identidad, "</span>, declaro bajo juramento la veracidad de toda la informaci\xF3n consignada y que todos los documentos cargados en el sistema de RRHH \"<span class=\"highlight\">https://apps.unsa.edu.pe/sisrrhh/public/</span>\" son copia fiel del original.\n            </p>\n            <p class=\"declaration-text\">\n              De igual forma me someto a la verificaci\xF3n inopinada que realizar\xE1 la Subdirecci\xF3n Recurso Humanos de la UNSA sobre la veracidad de los documentos presentados.\n            </p>\n            <p class=\"declaration-text\">\n              En el caso de no ser cierta la informaci\xF3n, me someto a las sanciones correspondientes por parte de la Subdirecci\xF3n Recurso Humanos.\n            </p>\n            ").concat(fecha, "\n            <hr class=\"divider\">\n          </div>\n        </div>\n      ");
+      return "\n        <div class=\"declaration-content\">\n          <div class=\"modal-title\">\n          </div>\n          <div class=\"modal-body\">\n            <p class=\"declaration-text\">\n              Yo <span class=\"highlight\"><b>".concat(this.nombres_completos, "</b></span>, identificado(a) con DNI/Carnet de Extranjer\xEDa n\xFAmero <span class=\"highlight\"><b>").concat(this.documento_identidad, "</b></span>, declaro bajo juramento la veracidad de toda la informaci\xF3n consignada en este sistema y que es refrendada por todos los documentos cargados en el sistema de RRHH \"<span class=\"highlight\">https://apps.unsa.edu.pe/sisrrhh/public/</span>\" garantizando que dichos documentos son copia fiel del original.\n            </p>\n            <p class=\"declaration-text\">\n              De igual forma me someto a la verificaci\xF3n inopinada que realizar\xE1 la Subdirecci\xF3n Recursos Humanos de la UNSA sobre la veracidad de los documentos presentados.\n            </p>\n            <p class=\"declaration-text\">\n              En el caso de no ser cierta la informaci\xF3n y documentaci\xF3n presentada, me someto a las sanciones correspondientes por parte de la Subdirecci\xF3n Recurso Humanos, asumo las consecuencias legales que pudieran derivarse de su actuaci\xF3n, y la Universidad, conforme a la\n              normativa vigente, no reconocer\xE1 validez alguna de la informaci\xF3n y documentaci\xF3n adjunta a los efectos para los que ha sido presentada.\n            </p>\n            ").concat(fecha, "\n            <hr class=\"divider\">\n          </div>\n        </div>\n      ");
     }
   },
   created: function created() {
@@ -109889,11 +109889,11 @@ var render = function render() {
   }, [_vm._m(0), _vm._v(" "), _c("div", {
     staticClass: "row align-items-center justify-content-center"
   }, [_c("div", {
-    staticClass: "col-md-8 col-lg-6 col-xl-5"
+    staticClass: "col-md-6 col-lg-6 col-xl-8"
   }, [_c("div", {
     staticClass: "card"
   }, [_c("div", {
-    staticClass: "p-3 card-body"
+    staticClass: "p-1 card-body"
   }, [_vm._m(1), _vm._v(" "), _c("div", {
     staticClass: "p-2 mt-3"
   }, [_c("jet-validation-errors", {
@@ -109965,7 +109965,7 @@ var staticRenderFns = [function () {
       "font-size": "0.9rem",
       "line-heigth": "1.5"
     }
-  }, [_vm._v("\n                  Inicie sesión con su cuenta UNSA para ingresar al SISTEMA DE LA"), _c("br"), _vm._v(" SUBDIRECCION DE RECURSOS HUMANOS.\n                ")])]);
+  }, [_vm._v("\n                  Inicie sesión con su cuenta para ingresar al SISTEMA DE "), _c("br"), _vm._v(" SUBDIRECCION DE RECURSOS HUMANOS\n                ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -109980,8 +109980,42 @@ var staticRenderFns = [function () {
       "line-heigth": "1.5"
     }
   }, [_vm._v("\n                    Si no tiene correo institucional, no conoce su contraseña o tiene\n                    algún problema para ingresar, póngase en contacto con\n                    "), _c("a", {
-    staticClass: "font-weight-medium text-primary"
-  }, [_vm._v("\n                      soportecorreo@unsa.edu.pe\n                    ")]), _vm._v("\n                    desde su correo particular.\n                  ")])]);
+    staticClass: "font-weight-medium text-primary",
+    attrs: {
+      href: "soportecorreo@unsa.edu.pe"
+    }
+  }, [_vm._v("\n                      soportecorreo@unsa.edu.pe\n                    ")]), _vm._v("\n                    desde su correo particular.\n                  ")]), _c("br"), _vm._v(" "), _c("p", {
+    staticClass: "mb-0",
+    staticStyle: {
+      color: "#64001D",
+      "font-weight": "400",
+      "font-size": "0.9rem",
+      "line-heigth": "1.5"
+    }
+  }, [_vm._v("\n                    Si tiene dudas acerca del uso del sistema, puede escribirnos a:\n                    "), _c("a", {
+    staticClass: "font-weight-medium text-primary",
+    attrs: {
+      href: "sisrrhhadm@unsa.edu.pe"
+    }
+  }, [_vm._v("\n                      sisrrhhadm@unsa.edu.pe\n                    ")]), _c("br"), _vm._v("\n                    desde su correo UNSA.\n                  ")]), _c("br"), _vm._v(" "), _c("p", {
+    staticClass: "mb-0",
+    staticStyle: {
+      color: "#64001D",
+      "font-weight": "400",
+      "font-size": "0.9rem",
+      "line-heigth": "1.5"
+    }
+  }, [_vm._v("\n                    Si desea una atención en vivo y personalizada puede ingresar a:"), _c("br"), _vm._v("\n                    Sala de soporte Sistema de Recursos Humanos (Mañana) Lunes a Viernes 9:00 am - 1:00pm"), _c("br"), _vm._v(" "), _c("a", {
+    staticClass: "font-weight-medium text-primary",
+    attrs: {
+      href: "https://meet.google.com/ikp-usxo-ngw"
+    }
+  }, [_vm._v("\n                      Enlace de la videollamada: https://meet.google.com/ikp-usxo-ngw\n                    ")]), _vm._v("\n                    desde su correo UNSA."), _c("br"), _c("br"), _vm._v("\n                    Sala de soporte Sistema de Recursos Humanos (Tarde) Lunes a Viernes 4:00 pm - 8:00pm"), _c("br"), _vm._v(" "), _c("a", {
+    staticClass: "font-weight-medium text-primary",
+    attrs: {
+      href: "https://meet.google.com/hnn-bicu-ssy"
+    }
+  }, [_vm._v("\n                      Enlace de la videollamada: https://meet.google.com/hnn-bicu-ssy\n                    ")]), _vm._v("\n                    desde su correo UNSA.\n                  ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -109990,7 +110024,7 @@ var staticRenderFns = [function () {
     staticStyle: {
       color: "#64001D"
     }
-  }, [_c("p", [_vm._v("SISTEMA DE RECURSOS HUMANOS © 2022. Elaborado por OUIS-UNSA")])]);
+  }, [_c("p", [_vm._v("SISTEMA DE RECURSOS HUMANOS © 2023 OTI-UNSA")])]);
 }];
 render._withStripped = true;
 

@@ -508,13 +508,14 @@ export default {
           </div>
           <div class="modal-body">
             <p class="declaration-text">
-              Yo <span class="highlight">${this.nombres_completos}</span>, con DNI/Carnet de Extranjería número <span class="highlight">${this.documento_identidad}</span>, declaro bajo juramento la veracidad de toda la información consignada y que todos los documentos cargados en el sistema de RRHH "<span class="highlight">https://apps.unsa.edu.pe/sisrrhh/public/</span>" son copia fiel del original.
+              Yo <span class="highlight"><b>${this.nombres_completos}</b></span>, identificado(a) con DNI/Carnet de Extranjería número <span class="highlight"><b>${this.documento_identidad}</b></span>, declaro bajo juramento la veracidad de toda la información consignada en este sistema y que es refrendada por todos los documentos cargados en el sistema de RRHH "<span class="highlight">https://apps.unsa.edu.pe/sisrrhh/public/</span>" garantizando que dichos documentos son copia fiel del original.
             </p>
             <p class="declaration-text">
-              De igual forma me someto a la verificación inopinada que realizará la Subdirección Recurso Humanos de la UNSA sobre la veracidad de los documentos presentados.
+              De igual forma me someto a la verificación inopinada que realizará la Subdirección Recursos Humanos de la UNSA sobre la veracidad de los documentos presentados.
             </p>
             <p class="declaration-text">
-              En el caso de no ser cierta la información, me someto a las sanciones correspondientes por parte de la Subdirección Recurso Humanos.
+              En el caso de no ser cierta la información y documentación presentada, me someto a las sanciones correspondientes por parte de la Subdirección Recurso Humanos, asumo las consecuencias legales que pudieran derivarse de su actuación, y la Universidad, conforme a la
+              normativa vigente, no reconocerá validez alguna de la información y documentación adjunta a los efectos para los que ha sido presentada.
             </p>
             ${fecha}
             <hr class="divider">
