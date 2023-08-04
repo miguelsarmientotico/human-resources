@@ -25,7 +25,7 @@
                 <div class="mt-2 text-center">
                   <h5 style="color:#64001D; font-weight:500; font-size:1.125rem; line-heigth:1.2;">Bienvenid@!</h5>
                   <p class="text-muted" style="color: #e21c1c; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
-                    Inicie sesión para ingresar al SISTEMA DE <br> SUBDIRECCION DE RECURSOS HUMANOS.
+                    Inicie sesión con su cuenta UNSA para ingresar al SISTEMA DE LA<br> SUBDIRECCION DE RECURSOS HUMANOS.
                   </p>
                 </div>
                 <div class="p-2 mt-3">
