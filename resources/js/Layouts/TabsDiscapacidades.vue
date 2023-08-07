@@ -100,7 +100,7 @@
                 <div v-if="this.has_file == false">
                   <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
                 </div>
-                <div v-if="accion != 'Mostrar'">
+                <!-- <div v-if="accion != 'Mostrar'">
                 <b-form-group
                     :state="validar_declaracion_jurada"
                     invalid-feedback="Debe Aceptar los Términos y Condiciones"               
@@ -111,7 +111,7 @@
                     "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
                   </b-alert>
                 </b-form-group>
-                </div>
+                </div> -->
             </b-card-body>
           </b-row>
           <b-row>
@@ -211,9 +211,9 @@ export default {
       if(this.validar_discapacidadT == false)
         return;
 
-      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
-        return;
-      this.discapacidadForm.desclaracion_jurada == null;
+      // if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+      //   return;
+      // this.discapacidadForm.desclaracion_jurada == null;
 
       if(this.accion == "Crear" && this.has_file == true){
         this.registrar();

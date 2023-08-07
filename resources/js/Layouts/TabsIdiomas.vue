@@ -141,7 +141,7 @@
               </b-card-body>
             </b-row>
           </div>
-          <div v-if="accion != 'Mostrar'" class="text-center tw-justify-items-center">
+          <!-- <div v-if="accion != 'Mostrar'" class="text-center tw-justify-items-center">
             <b-form-group
               :state="validar_declaracion_jurada"
               invalid-feedback="Debe Aceptar los Términos y Condiciones"               
@@ -155,7 +155,7 @@
                 "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
               </b-alert>
             </b-form-group>
-          </div>
+          </div> -->
           <b-row>
             <b-col class="text-center">
               <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
@@ -279,9 +279,9 @@ export default {
           if(this.validar_idiomaT == false)
         return;
       }
-      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
-        return;
-      this.idiomaForm.desclaracion_jurada == null;
+      // if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+      //   return;
+      // this.idiomaForm.desclaracion_jurada == null;
 
       if(this.accion == "Crear" && this.has_file == true){
         this.registrar();

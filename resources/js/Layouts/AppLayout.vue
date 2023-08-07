@@ -315,7 +315,11 @@ export default {
     },
 
     logout() {
+      // localStorage.removeItem('modalOpened');
+      console.log("Elimineee");
+      //localStorage.setItem('modalOpened', 'false');
       this.$inertia.post(route("logout"));
+
     },
   },
 };

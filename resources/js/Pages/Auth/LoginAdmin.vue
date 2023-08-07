@@ -37,6 +37,7 @@
                         pill
                         inline
                         variant="danger"
+                        @click="iniciarSesionConGoogle"
                         :href="`google`"
                       >
                         <b-icon icon="google"></b-icon> Iniciar sesion con Google
@@ -109,6 +110,14 @@ export default {
     JetLabel,
     JetValidationErrors,
   },
+  methods:{
+    iniciarSesionConGoogle() {
+      const modalOpened = localStorage.getItem('modalOpened');
+      if (modalOpened) {
+        localStorage.removeItem('modalOpened');
+      }
+    },
+  }
 };
 </script>
 <style scoped>

@@ -430,7 +430,7 @@
     </b-container>
     <b-container>
       <!-- <b-card> -->
-        <div v-if="accion != 'Mostrar'">
+        <!-- <div v-if="accion != 'Mostrar'">
           <b-form-group
             :state="validar_declaracion_jurada"
             invalid-feedback="Debe Aceptar los Términos y Condiciones"
@@ -442,7 +442,7 @@
               "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
             </b-alert>
           </b-form-group>
-        </div>
+        </div> -->
         <b-row>
           <b-col class="text-center">
             <!-- <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button> -->
@@ -779,8 +779,8 @@ export default {
         this.validar_direccionDA == false || this.validar_referenciaDA == false ||
         this.validar_direccionDNI == false || this.validar_referenciaDNI == false)
           return;
-      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
-        return;
+      // if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+      //   return;
       this.form.desclaracion_jurada == null;    
 
       if(this.accion == "Crear")
