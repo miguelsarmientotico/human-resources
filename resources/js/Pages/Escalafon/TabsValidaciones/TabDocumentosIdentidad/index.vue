@@ -97,7 +97,7 @@
                         </b-form-group>
                       </b-row>
                       <b-row class="mb-2">
-                        <b-form-group id="input-group-1" label="Fecha de Vencimiento:" label-for="input-2">
+                        <b-form-group id="input-group-1" label="Fecha de Vencimiento 2:" label-for="input-2">
                           <b-form-input v-model="temp_documento_identidad.fecha_vencimiento" id="input-1" type="date"
                             placeholder="Fecha de Vencimiento"
                             :readonly="accionTempDocumentosIdentidad[index]=='Mostrar'" required>

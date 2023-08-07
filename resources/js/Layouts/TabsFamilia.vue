@@ -178,7 +178,7 @@
                 :state="validar_fechaN"
                 class="label"
                 invalid-feedback="Debe seleccionar la fecha de nacimiento">
-                  <b-form-datepicker
+                  <!-- <b-form-datepicker
                     id="example-datepicker"
                     v-model="familiarForm.fecha_nacimiento"
                     :disabled="accion == 'Mostrar'"
@@ -189,10 +189,16 @@
                     :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
                     trim
                   >
-                  <!-- <template v-slot:first>
-                        <option :value="null" disabled>Fije fecha de nacimiento</option>
-                  </template> -->
-                  </b-form-datepicker> 
+                  </b-form-datepicker>  -->
+                  <b-form-input
+                      :id="`type-${type}`"
+                      type="date"
+                      v-model="familiarForm.fecha_nacimiento"
+                      :disabled="accion == 'Mostrar'"
+                      placeholder="Fijar fecha"
+                      locale="es-ES"
+                      trim
+                    ></b-form-input>
                 </b-form-group>  
               </b-col>
             </b-row>

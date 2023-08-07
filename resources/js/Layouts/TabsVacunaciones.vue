@@ -95,7 +95,7 @@
               label="Fecha de vacunación:" class="label" label-size="sm"
               invalid-feedback="Debe ingresar la fecha de vacunación"
               >
-              <b-form-datepicker
+              <!-- <b-form-datepicker
                 v-model="input.fecha_vacuna"
                 :disabled="accion == 'Mostrar'"
                 size="sm"
@@ -110,7 +110,16 @@
                 }"
                 trim
               >
-              </b-form-datepicker>
+              </b-form-datepicker> -->
+              <b-form-input
+                      :id="`type-${type}`"
+                      type="date"
+                      v-model="input.fecha_vacuna"
+                      :disabled="accion == 'Mostrar'"
+                      placeholder="Fijar fecha"
+                      locale="es-ES"
+                      trim
+                    ></b-form-input>
             </b-form-group>
           </b-col>
           <b-col>
@@ -298,6 +307,7 @@ export default {
   },
   data() {
     return {
+      type: 'date',
       vacuna_id: null,
       has_file: false,
       accion: "",

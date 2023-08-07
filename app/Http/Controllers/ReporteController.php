@@ -44,6 +44,21 @@ class ReporteController extends Controller
         $personas_estado_civil_dataset = $personas_estado_civil->pluck('datasets')->all();
         $personas_estado_civil_labels = $personas_estado_civil->pluck('labels')->all();
 
+        //Cantidad de personas registradas por dia
+        $users_dia=User::select(\DB::raw('DATE(created_at) as labels'), \DB::raw('count(*) as datasets'))
+        ->groupBy('labels')
+        ->orderBy('labels','ASC')
+        ->get();
+        \Log::info('users dia');
+        \Log::info($users_dia);
+
+        $users_dia_datasets = $users_dia->pluck('datasets')->all();
+        \Log::info('datasets dia');
+        \Log::info($users_dia_datasets);
+        $users_dia_labels = $users_dia->pluck('labels')->all();
+        \Log::info('labels');
+        \Log::info($users_dia_labels);
+
         //Cantidad de Personas por Rango de edades
 
         $personas_categoria_edad=DB::table('personas')
@@ -125,8 +140,9 @@ class ReporteController extends Controller
             'personas_edad_masculino_dataset' => $personas_edad_masculino_dataset,
             'personas_edad_femenino_dataset' => $personas_edad_femenino_dataset,
             'personas_edad_labels' => $personas_edad_labels,
-           'personas_edad_nodefinidos_dataset' => $personas_edad_nodefinidos_dataset,
-
+            'personas_edad_nodefinidos_dataset' => $personas_edad_nodefinidos_dataset,
+            'users_dia_datasets' => $users_dia_datasets,
+            'users_dia_labels' => $users_dia_labels
         ]);
     }
 
