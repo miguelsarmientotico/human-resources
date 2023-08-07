@@ -43,6 +43,8 @@ use App\Models\Rol;
 use App\Models\GradoAcademico;
 use App\Models\TempGradoEstudio;
 use App\Models\TempCvDatoPersonal;
+use App\Models\HistorialDeclaracionJurada;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 
 class TrabajadorController extends Controller 
@@ -3108,8 +3110,28 @@ class TrabajadorController extends Controller
             return $cadena;
     }
     public function cargarDeclaracionJurada(Request $request){
-
-        \Log::info("Pude Ingresar declaracion jUrada");
+        try{
+            $newData = $request->all();
+            $form = json_decode($newData['declaracion']);
+        
+            $valida = Persona::select('validaciones.id')
+            ->join("validaciones","validaciones.persona_id","personas.id")
+            ->where('personas.correo_institucional',auth()->user()->email)->first();
+            // \Log::info("Valor: " . json_encode($value));
+            $declaracion_jurada = new  HistorialDeclaracionJurada();
+            $declaracion_jurada->validacion_id = $valida->id;
+            $declaracion_jurada->session = $request->session()->get('_token');;
+            $declaracion_jurada->declaracion_jurada = $form->declaracion_jurada;
+            $declaracion_jurada->save();
+            \Log::info($declaracion_jurada);
+            $msg = "Declaración Jurada Guardada";
+            return response()->json(['status' => true, 'mensaje' => $msg,]);
+        }
+        catch (\Exception $e) {
+            $msg = "Error en guardar la Declaración Jurada";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+       
     }
     
 }

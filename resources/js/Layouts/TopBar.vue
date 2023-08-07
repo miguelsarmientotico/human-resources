@@ -143,7 +143,8 @@ export default {
       this.menuUsuario = !this.menuUsuario;
     },
     logout() {
-      //console.log("click");
+      console.log("click");
+      localStorage.removeItem('modalOpened');
       this.$inertia.post(route("logout"));
     },
     mostrarOcultarBarraLateral() {

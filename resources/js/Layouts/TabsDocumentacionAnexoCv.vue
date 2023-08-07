@@ -69,7 +69,7 @@
                 <div v-if="this.tamaño_maximo_archivo == false">
                   <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
                 </div>
-                <div v-if="accion != 'Mostrar'">          
+                <!-- <div v-if="accion != 'Mostrar'">          
                   <b-form-group
                     :state="validar_declaracion_jurada"
                     invalid-feedback="Debe Aceptar los Términos y Condiciones"               
@@ -80,7 +80,7 @@
                       "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
                     </b-alert>
                   </b-form-group>
-                </div>
+                </div> -->
               </b-card-body>
             </b-row>
           <b-row>
@@ -161,9 +161,9 @@ export default {
     methods:{
     validar(){
       this.state_registro = true;   
-      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
-        return;
-      this.infoDocAneCV.desclaracion_jurada == null;
+      // if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+      //   return;
+      // this.infoDocAneCV.desclaracion_jurada == null;
       
       if(this.accion == "Crear")
         this.registrar();

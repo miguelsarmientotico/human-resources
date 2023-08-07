@@ -73,6 +73,8 @@ export default {
     },
 
     logout() {
+      //localStorage.removeItem('modalOpened');
+      localStorage.setItem('modalOpened', 'true');
       this.$inertia.post(route("logout"));
     },
   },

@@ -465,21 +465,42 @@ export default {
       vacuna_key: 0,
       is_loading: false,
       documento_identidad:"",
-      formdeclaracion_jurada:[
+   
+      formdeclaracion_jurada:
       {
-
         sesion:null,
         declaracion_jurada:null
       }
-      ]
     };
   },
   mounted() {
     // Abrir el modal automáticamente cuando el componente se monte
-    this.currentDate = new Date();
-    this.$refs.modal.show();
+    const modalOpened = localStorage.getItem('modalOpened');
+
+    if (!modalOpened) {
+      // Abrir el modal automáticamente cuando el componente se monte
+      this.currentDate = new Date();
+      this.$refs.modal.show();
+
+      // Marcar el modal como abierto en el almacenamiento local
+      localStorage.setItem('modalOpened', 'true');
+    }
   },
   methods:{
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger",
+      });
+    },
     getMonthName(monthIndex) {
       const monthNames = [
         'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
@@ -490,7 +511,9 @@ export default {
     onAceptarClick() {
       // Aquí puedes agregar la lógica que deseas ejecutar cuando se hace clic en el botón "Aceptar"
       // Por ejemplo, puedes cerrar el modal aquí si es necesario
-      this.formdeclaracion_jurada.declaracion_jurada= this.declaracionHtml;
+      this.formdeclaracion_jurada.sesion ="a";
+      this.formdeclaracion_jurada.declaracion_jurada = this.declaracionHtml;
+      console.log(this.formdeclaracion_jurada);
       let formData = new FormData();
       const json1 = JSON.stringify(this.formdeclaracion_jurada);
       formData.append("declaracion", json1);
@@ -499,7 +522,7 @@ export default {
       .post(route("trabajador.cargar-declaracion-jurada"), formData)
       .then(response => {
         if(response.data.status){
-
+          this.show_mensaje(response.data.mensaje, response.data.status);
         }
       })
       .catch((error) => {

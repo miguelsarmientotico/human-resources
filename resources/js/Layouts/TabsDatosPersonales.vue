@@ -428,7 +428,7 @@
                    Añadir Número&nbsp;&nbsp;&nbsp;
                 </b-button>
             </div>
-            <div v-if="accion != 'Mostrar'">
+            <!-- <div v-if="accion != 'Mostrar'">
             <b-form-group
               :state="validar_declaracion_jurada"
               invalid-feedback="Debe Aceptar los Términos y Condiciones"
@@ -441,7 +441,7 @@
                 "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
               </b-alert>
             </b-form-group>
-            </div>
+            </div> -->
             <b-row class="text-center">
               <b-col>
                 <!-- <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar" squared>Limpiar</b-button> -->
@@ -788,8 +788,8 @@ export default {
       //    this.validar_EstadoC == false || this.validar_EstadoC == null || 
       //    this.validar_grupoS == false || this.validar_grupoS == null)
       //     return;
-      if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
-        return;
+      // if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
+      //   return;
       this.legajoForm.desclaracion_jurada == null;
       
       for(let i=0; i<this.numeroForm.length; i++){
