@@ -55,12 +55,13 @@
             </b-form-group>
           </b-col>
           <b-col>
-            <b-form-group id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"
+            <b-form-group id="input-group-21" label="Fecha de Vencimiento 44:" label-for="input-2"
             :state="validar_fechaV"
             class="label"
             invalid-feedback="Indique la fecha de vencimiento"
             >
-              <b-form-datepicker
+            
+              <!-- <b-form-datepicker
                 v-model="documentoForm.fecha_vencimiento"
                 :disabled="accion == 'Mostrar'"
                 placeholder="Fijar fecha"
@@ -71,7 +72,19 @@
                 locale="es-ES"
                 trim
                 >
-                </b-form-datepicker>
+                </b-form-datepicker> -->
+
+  <div>
+    <b-form-input
+      :id="`type-${type}`"
+      type="date"
+      v-model="documentoForm.fecha_vencimiento"
+      :disabled="accion == 'Mostrar'"
+      placeholder="Fijar fecha"
+      :min="min_final"
+      locale="es-ES"
+    ></b-form-input>
+  </div>
             </b-form-group>
           </b-col>
         </b-row>
@@ -305,6 +318,7 @@ export default {
   },
   data() {
     return {
+      type: 'date',
       documento_id: null,
       accion: "",
       titleDocumento:"",

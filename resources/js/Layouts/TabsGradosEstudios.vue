@@ -102,7 +102,7 @@
                 class="label"
                 invalid-feedback="Fije la fecha de obtencion"  
                 >
-                  <b-form-datepicker
+                  <!-- <b-form-datepicker
                     v-model="estudioForm.fecha_obtencion"
                     class="mb-2 input"
                     :disabled="accion == 'Mostrar'"
@@ -112,7 +112,19 @@
                     id="datepicker-dateformat2"
                     locale="es-ES"
                     >
-                    </b-form-datepicker>
+                    </b-form-datepicker> -->
+                    <div>
+                      <b-form-input
+                        :id="`type-${type}`"
+                        type="date"
+                        v-model="estudioForm.fecha_obtencion"
+                        :disabled="accion == 'Mostrar'"
+                        placeholder="Fijar fecha"
+                        :min="min_final"
+                        locale="es-ES"
+                        trim
+                      ></b-form-input>
+                    </div>
                 </b-form-group>
               </b-col>
               <b-col>
@@ -289,6 +301,7 @@ export default {
   },
   data() {
     return {
+      type: 'date',
       estudio_id: null,
       accion: "",
       grados: [],

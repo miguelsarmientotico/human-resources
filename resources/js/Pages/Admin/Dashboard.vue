@@ -3,6 +3,22 @@
     <!--<h1 style="text-align: center; margin-top: 2.5rem; color:#64001D;"> Bienvenido! </h1>-->
     <!--Charts-->
     <div class="row">
+      <div class="col-xl-12">
+          <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="mb-1 text-uppercase text-muted ls-1">
+                  Cantidad de Personas registradas por día
+                </h6>
+              </b-col>
+            </b-row>
+
+            <LineChart :height="350" ref="barChart" :chart-data="rededadChart3.chartData" :chart-options="rededadChart3.extraOptions.legend">
+            </LineChart>
+          </b-card>
+        </div>
+      </div>
+    <div class="row">
         <div class="col-xl-4">
           <b-card header-classes="bg-transparent">
             <b-row align-v="center" slot="header">
@@ -48,63 +64,8 @@
             </BarChart>
           </b-card>
         </div>
-          
-
-      
-        <!--<div class="col-xl-4">
-          <b-card header-classes="bg-transparent">
-            <b-row align-v="center" slot="header">
-              <b-col>
-                <h6 class="mb-1 text-uppercase text-muted ls-1">
-                  Cantidad de Trabajadores por Categoria
-                </h6>
-              </b-col>
-            </b-row>
-            <Doughnut :height="350" ref="barChart" :chart-data="blueBarChart.chartData">
-            </Doughnut>
-          </b-card>
-        </div>-->
       </div>
-      <!--<div class="row">
-        <div class="col-xl-12">
-          <b-card type="default" header-classes="bg-transparent">
-            <b-row align-v="center" slot="header">
-              <b-col>
-                <h6 class="mb-1 text-uppercase text-muted ls-1">
-                  Cantidad de Trabajadores por Dependencia
-                </h6>
-              </b-col>
-            </b-row>
-            <LineChart
-              :height="350"
-              ref="bigChart"
-              :chart-data="bigLineChart.chartData"
-              :extra-options="bigLineChart.extraOptions"
-            >
-            </LineChart>
-          </b-card>
-        </div>
-      </div>-->
-      <!--<div class="row">
-        <div class="col-xl-12">
-          <b-card type="default" header-classes="bg-transparent">
-            <b-row align-v="center" slot="header">
-              <b-col>
-                <h6 class="mb-1 text-uppercase text-muted ls-1">
-                  Cantidad de Personas por edad
-                </h6>
-              </b-col>
-            </b-row>
-            <LineChart
-              :height="350"
-              ref="bigChart"
-              :chart-data="bigLineChartS.chartData"
-              :extra-options="bigLineChartS.extraOptions"
-            >
-            </LineChart>
-          </b-card>
-        </div>
-      </div>-->
+      
   </admin-layout>
 </template>
 
@@ -135,6 +96,8 @@ export default {
     "personas_edad_femenino_dataset",
     "personas_edad_labels",
     "personas_edad_nodefinidos_dataset",
+    "users_dia_datasets",
+    "users_dia_labels"
     
   ],
   components: {
@@ -231,6 +194,7 @@ export default {
             },
           ],
         },
+        
         extraOptions: {
           responsive: true,
           legend: {
@@ -252,7 +216,38 @@ export default {
           }
         },
       },
-         blackBarChart: {
+      rededadChart3: {
+        chartData: {
+          labels: [],
+          datasets: [
+            {
+              label: "Cantidad",
+              data: [],
+            },
+          ],
+        },
+        extraOptions: {
+          responsive: true,
+          legend: {
+            display: true,
+            labels: ["a"],
+          },
+          title: {
+            display: true,
+            text: 'Monthly Income'
+          },
+          scales: {
+            yAxes: [
+              {
+                ticks: {
+                  beginAtZero: true
+                }
+              }
+            ]
+          }
+        },
+      },
+      blackBarChart: {
         chartData: {
           labels: [],
           datasets: [
@@ -287,22 +282,21 @@ export default {
     this.initblackBarChart();
     this.initblackBarChart2();
     this.initedadBarChart();
+    this.initedadBarChart3();
     console.log(this.personas_edad_nodefinidos_dataset);
+    console.log(this.users_dia_datasets);
+    console.log(this.users_dia_labels);
 
   },
   created() {
     //console.log(this.modalidades_activas);
     // console.log(this.inscritos_estado_dataset);
     // console.log(this.inscritos_estado_labels);
+    console.log(this.users_dia_datasets);
+    console.log(this.users_dia_labels);
   },
   methods: {
     updateBandejas() {
-      /*var url = new URL(location.href)
-      url.searchParams.set('option', '3')
-
-      var modifiedUrl = url.toString();
-      window.location.replace(modifiedUrl);
-      console.log(modifiedUrl)*/
       this.renderKey++;
     },
     initedadBarChart() {
@@ -335,6 +329,27 @@ export default {
 
       this.rededadChart.chartData = chartData;
       this.rededadChart.extraOptions = extraOptions;
+    },
+    initedadBarChart3() {
+      let chartData = {
+        datasets: [
+          {
+            label: "Registrados",
+            data: this.users_dia_datasets,
+            backgroundColor: '#c90722',
+          },
+        ],
+        labels: this.users_dia_labels,
+      };
+      let extraOptions = {
+        legend:{
+          display:true,
+          labels:['registrados']
+        }
+      }
+
+      this.rededadChart3.chartData = chartData;
+      this.rededadChart3.extraOptions = extraOptions;
     },
     initBigChart() {
       let chartData = {

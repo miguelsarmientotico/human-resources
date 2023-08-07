@@ -1,6 +1,7 @@
 <!-- :href="route('admin.dashboard')" -->
 <!-- v-if="$permissions.can([{ name: 'Listar Dashboard' }])"-->
 <template>
+  
   <div class="vertical-menu">
     <!-- LOGO -->
     <div class="navbar-brand-box">
@@ -790,6 +791,10 @@ export default {
 </script>
 
 <style>
+
+
+
+
 .vertical-menu {
   overflow-y: auto;
   background-color: #64001D;
@@ -808,5 +813,18 @@ export default {
 .button-menu:hover {
   background-color: #823038;
 }
+/* Estilos para la barra de desplazamiento */
+::-webkit-scrollbar {
+  width: 12px; /* Ancho de la barra de desplazamiento */
+}
 
+/* Color del fondo de la barra de desplazamiento */
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+/* Color del "pulgar" de la barra de desplazamiento */
+::-webkit-scrollbar-thumb {
+  background-color: #64001d; /* Cambia este color al que desees */
+}
 </style>
