@@ -111,6 +111,7 @@
                 trim
               >
               </b-form-datepicker> -->
+              
               <b-form-input
                       :id="`type-${type}`"
                       type="date"
