@@ -81,7 +81,6 @@
       v-model="documentoForm.fecha_vencimiento"
       :disabled="accion == 'Mostrar'"
       placeholder="Fijar fecha"
-      :min="min_final"
       locale="es-ES"
     ></b-form-input>
   </div>

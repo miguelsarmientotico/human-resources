@@ -271,9 +271,10 @@ export default {
   },
   methods: {
     validar(){
+      console.log("aaa");
       this.state_registro = true;
       if(!this.principal){
-          if(this.validar_idiomaT == false || this.validar_idiomaNC == false || this.validar_idiomaNE == false || this.validar_declaracion_jurada == false)
+          if(this.validar_idiomaT == false || this.validar_idiomaNC == false || this.validar_idiomaNE == false)
         return;
       }else{
           if(this.validar_idiomaT == false)
@@ -303,6 +304,7 @@ export default {
       }
     },
     registrar(){
+      console.log("Ingrese para registrar");
       const config = {
         headers: {
           "content-type": "multipart/form-data",

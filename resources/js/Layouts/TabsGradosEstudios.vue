@@ -120,7 +120,6 @@
                         v-model="estudioForm.fecha_obtencion"
                         :disabled="accion == 'Mostrar'"
                         placeholder="Fijar fecha"
-                        :min="min_final"
                         locale="es-ES"
                         trim
                       ></b-form-input>
