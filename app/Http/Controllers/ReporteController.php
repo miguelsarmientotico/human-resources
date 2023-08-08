@@ -46,18 +46,13 @@ class ReporteController extends Controller
 
         //Cantidad de personas registradas por dia
         $users_dia=User::select(\DB::raw('DATE(created_at) as labels'), \DB::raw('count(*) as datasets'))
+        ->whereDate('created_at', '>', '2023-08-01 00:00:00')
         ->groupBy('labels')
         ->orderBy('labels','ASC')
         ->get();
-        \Log::info('users dia');
-        \Log::info($users_dia);
 
         $users_dia_datasets = $users_dia->pluck('datasets')->all();
-        \Log::info('datasets dia');
-        \Log::info($users_dia_datasets);
         $users_dia_labels = $users_dia->pluck('labels')->all();
-        \Log::info('labels');
-        \Log::info($users_dia_labels);
 
         //Cantidad de Personas por Rango de edades
 

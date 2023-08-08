@@ -8,7 +8,7 @@
             <b-row align-v="center" slot="header">
               <b-col>
                 <h6 class="mb-1 text-uppercase text-muted ls-1">
-                  Cantidad de Personas registradas por día
+                  Cantidad de personas registradas por día
                 </h6>
               </b-col>
             </b-row>
@@ -283,17 +283,9 @@ export default {
     this.initblackBarChart2();
     this.initedadBarChart();
     this.initedadBarChart3();
-    console.log(this.personas_edad_nodefinidos_dataset);
-    console.log(this.users_dia_datasets);
-    console.log(this.users_dia_labels);
 
   },
   created() {
-    //console.log(this.modalidades_activas);
-    // console.log(this.inscritos_estado_dataset);
-    // console.log(this.inscritos_estado_labels);
-    console.log(this.users_dia_datasets);
-    console.log(this.users_dia_labels);
   },
   methods: {
     updateBandejas() {
