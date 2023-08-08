@@ -526,7 +526,7 @@ export default {
           }
         })
         .catch((error) => {
-          this.$forceUpdate();
+          // this.$forceUpdate();
           console.log("Error: " + error);
         });
       }else{
@@ -544,7 +544,7 @@ export default {
           }
         })
         .catch((error) => {
-          this.$forceUpdate();
+          // this.$forceUpdate();
           console.log("Error: " + error);
         });
       }

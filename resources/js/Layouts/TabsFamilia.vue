@@ -644,6 +644,7 @@ export default {
   },
   data() {
     return {
+      type:'date',
       has_file: false,
       files: {
         status_doc: null,
