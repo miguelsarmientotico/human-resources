@@ -54,8 +54,8 @@
                 ></b-form-input>
             </b-form-group>
           </b-col>
-          <b-col>
-            <b-form-group id="input-group-21" label="Fecha de Vencimiento 44:" label-for="input-2"
+          <b-col v-if="!statusCaducidad">
+            <b-form-group id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"
             :state="validar_fechaV"
             class="label"
             invalid-feedback="Indique la fecha de vencimiento"
@@ -86,6 +86,17 @@
   </div>
             </b-form-group>
           </b-col>
+            <b-form-group id="input-group-21" label="Estado de Vencimiento:" label-for="input-2"
+            class="label"
+            >
+            <b-form-checkbox
+              id="checkbox-1"
+              v-model="statusCaducidad"
+              name="checkbox-1"
+            >
+              No caduca
+            </b-form-checkbox>
+          </b-form-group>
         </b-row>
         <b-row>
           <b-col v-if="documentoForm.tipo_documento_id == '5'">
@@ -450,6 +461,9 @@ export default {
           if(this.validar_arma == false || this.validar_clase == false || this.validar_grado == false)
           return;
         }
+      }
+      if(this.statusCaducidad){
+        this.documentoForm.fecha_vencimiento = null;
       }
       
       if(this.accion == "Crear" && this.has_file == true){

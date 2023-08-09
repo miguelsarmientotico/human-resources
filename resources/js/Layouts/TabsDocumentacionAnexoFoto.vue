@@ -77,7 +77,7 @@
               </div>
             </div>
           <div v-if="this.es_pdf == false">
-            <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
+            <b-alert show variant="danger">(*) El archivo debe estar en formato PDF, PNG O JPG</b-alert>
           </div>              
           <div v-if="this.tamaño_maximo_archivo == false">
             <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
@@ -267,7 +267,7 @@ export default {
       );
     },
     verNombreArchivo(event) {
-      this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
+      this.es_pdf = (event.target.files[0].type == "application/pdf"||event.target.files[0].type.startsWith("image/")) ? true : false
       this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
       if(this.es_pdf && this.tamaño_maximo_archivo){
         this.$forceUpdate();

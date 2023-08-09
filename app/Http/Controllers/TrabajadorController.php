@@ -2620,7 +2620,7 @@ class TrabajadorController extends Controller
             $documento_legajo = null;
             if($request->hasfile('documento')){
                 $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:10048',
+                    'documento' => 'file|mimes:pdf,png,jpg,jpeg|max:10048',
                 ]);
                 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find(8);;
@@ -2668,7 +2668,7 @@ class TrabajadorController extends Controller
             $documento_legajo = null;
             if($request->hasfile('documento')){
                 $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:10048',
+                    'documento' => 'file|mimes:pdf,png,jpg,jpeg|max:10048',
                 ]);
                 $tipo_documento_legajo = TipoDocumentoLegajo::find(8);;
 
