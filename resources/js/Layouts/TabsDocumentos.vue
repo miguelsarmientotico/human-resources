@@ -317,6 +317,7 @@ export default {
   },
   data() {
     return {
+      statusCaducidad: false,
       type: 'date',
       documento_id: null,
       accion: "",

@@ -791,10 +791,6 @@ export default {
 </script>
 
 <style>
-
-
-
-
 .vertical-menu {
   overflow-y: auto;
   background-color: #64001D;
