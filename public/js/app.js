@@ -66809,7 +66809,7 @@ __webpack_require__.r(__webpack_exports__);
       window.open("https://apps.unsa.edu.pe/rrhh_test/public/" + "api/foto/show/".concat(this.persona_id), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event) {
-      this.es_pdf = event.target.files[0].type == "application/pdf" ? true : false;
+      this.es_pdf = event.target.files[0].type == "application/pdf" || event.target.files[0].type.startsWith("image/") ? true : false;
       this.tamaño_maximo_archivo = event.target.files[0].size < 2000000 ? true : false;
 
       if (this.es_pdf && this.tamaño_maximo_archivo) {
@@ -67446,6 +67446,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-documentos",
   props: {
@@ -67456,6 +67467,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   data: function data() {
     return {
+      statusCaducidad: false,
       type: 'date',
       documento_id: null,
       accion: "",
@@ -67575,6 +67587,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         if (this.documentoForm.servicio_militar) {
           if (this.validar_arma == false || this.validar_clase == false || this.validar_grado == false) return;
         }
+      }
+
+      if (this.statusCaducidad) {
+        this.documentoForm.fecha_vencimiento = null;
       }
 
       if (this.accion == "Crear" && this.has_file == true) {
@@ -205148,7 +205164,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-28062161] {\n    color: #74788D;\n    font-size: 14px;\n    font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-28062161]{\n    border: #74788D solid 1px;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-28062161] {\n    color: #74788D;\n    font-size: 14px;\n    font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-28062161]{\n    border: #74788D solid 1px;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -321711,7 +321727,7 @@ var render = function() {
                                         },
                                         [
                                           _vm._v(
-                                            "(*) El archivo debe estar en formato PDF"
+                                            "(*) El archivo debe estar en formato PDF, PNG O JPG"
                                           )
                                         ]
                                       )
@@ -322312,52 +322328,83 @@ var render = function() {
                         1
                       ),
                       _vm._v(" "),
-                      _c(
-                        "b-col",
-                        [
-                          _c(
-                            "b-form-group",
-                            {
-                              staticClass: "label",
-                              attrs: {
-                                id: "input-group-21",
-                                label: "Fecha de Vencimiento 44:",
-                                "label-for": "input-2",
-                                state: _vm.validar_fechaV,
-                                "invalid-feedback":
-                                  "Indique la fecha de vencimiento"
-                              }
-                            },
+                      !_vm.statusCaducidad
+                        ? _c(
+                            "b-col",
                             [
                               _c(
-                                "div",
+                                "b-form-group",
+                                {
+                                  staticClass: "label",
+                                  attrs: {
+                                    id: "input-group-21",
+                                    label: "Fecha de Vencimiento:",
+                                    "label-for": "input-2",
+                                    state: _vm.validar_fechaV,
+                                    "invalid-feedback":
+                                      "Indique la fecha de vencimiento"
+                                  }
+                                },
                                 [
-                                  _c("b-form-input", {
-                                    attrs: {
-                                      id: "type-" + _vm.type,
-                                      type: "date",
-                                      disabled: _vm.accion == "Mostrar",
-                                      placeholder: "Fijar fecha",
-                                      locale: "es-ES"
-                                    },
-                                    model: {
-                                      value:
-                                        _vm.documentoForm.fecha_vencimiento,
-                                      callback: function($$v) {
-                                        _vm.$set(
-                                          _vm.documentoForm,
-                                          "fecha_vencimiento",
-                                          $$v
-                                        )
-                                      },
-                                      expression:
-                                        "documentoForm.fecha_vencimiento"
-                                    }
-                                  })
-                                ],
-                                1
+                                  _c(
+                                    "div",
+                                    [
+                                      _c("b-form-input", {
+                                        attrs: {
+                                          id: "type-" + _vm.type,
+                                          type: "date",
+                                          disabled: _vm.accion == "Mostrar",
+                                          placeholder: "Fijar fecha",
+                                          locale: "es-ES"
+                                        },
+                                        model: {
+                                          value:
+                                            _vm.documentoForm.fecha_vencimiento,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.documentoForm,
+                                              "fecha_vencimiento",
+                                              $$v
+                                            )
+                                          },
+                                          expression:
+                                            "documentoForm.fecha_vencimiento"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  )
+                                ]
                               )
-                            ]
+                            ],
+                            1
+                          )
+                        : _vm._e(),
+                      _vm._v(" "),
+                      _c(
+                        "b-form-group",
+                        {
+                          staticClass: "label",
+                          attrs: {
+                            id: "input-group-21",
+                            label: "Estado de Vencimiento:",
+                            "label-for": "input-2"
+                          }
+                        },
+                        [
+                          _c(
+                            "b-form-checkbox",
+                            {
+                              attrs: { id: "checkbox-1", name: "checkbox-1" },
+                              model: {
+                                value: _vm.statusCaducidad,
+                                callback: function($$v) {
+                                  _vm.statusCaducidad = $$v
+                                },
+                                expression: "statusCaducidad"
+                              }
+                            },
+                            [_vm._v("\n            No caduca\n          ")]
                           )
                         ],
                         1
