@@ -23,15 +23,30 @@ class ValidacioneController extends Controller
 
   public function index(Request $request)
   {
-    $validaciones = Validacione::with("persona","estado_validacion")->select('*')->get();
-    if(!$request->has('page')){
-      return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones'));
-    }
+    //$validaciones = Validacione::with("persona","estado_validacion")->select('*')->get();
+    //if(!$request->has('page')){
+      //return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones'));
+    //}
 
-    $query = Validacione::with("persona","estado_validacion")
-      ->where('id', 'like', '%' . $request->filter . '%')
-      ->orWhere('estado_validacion_id', $request->estado_validacion)
+    $validaciones = Validacione::with("persona","estado_validacion")
+      ->select('*')
+      ->where('estado_validacion_id', $request->estado_validacion)
       ->orderBy('updated_at', 'DESC');
+
+    $query = $validaciones->select("*");
+
+    if ($request->filter){
+      try{
+        $query = $query->whereHas('persona', function ($query) use($request) {
+          $query->whereRaw("CONCAT(nombres,' ',apellido_paterno,' ',apellido_materno) LIKE ?", ['%'.strtoupper($request->filter).'%']);
+          //$query->where('apellido_paterno','like','%'.$request->filter.'%')
+//->orWhere('apellido_materno','like','%'.$request->filter.'%');
+        });
+      }
+      catch(\Exception $e){
+        dd($e);
+      }
+    }
 
     $sortby = $request->sortby;
 

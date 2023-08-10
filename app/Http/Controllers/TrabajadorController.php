@@ -2403,7 +2403,7 @@ class TrabajadorController extends Controller
 
             $tipo_familiar->titular_persona_id = $person->id;
             $tipo_familiar->familiar_persona_id = $familiar->id;
-            $tipo_familiar->tipo_familiar_id = $request->tipo_familiar;
+            $tipo_familiar->tipo_familiar_id = 4;
             // $tipo_familiar->trabajador_unsa = $request->form_familiar["es_unsa"];
             // dd($tipo_familiar->toArray());
             $tipo_familiar->temp_persona_id = $temp_person->id;

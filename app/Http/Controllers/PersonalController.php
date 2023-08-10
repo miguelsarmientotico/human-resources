@@ -312,6 +312,7 @@ class PersonalController extends Controller
 
     public function store(Request $request)
     {
+        
         $this->validate($request, [
             'legajoForm' => 'required',
             'numeroForm' => 'required',            
@@ -325,7 +326,7 @@ class PersonalController extends Controller
         if(!$numDocExistente){
             try {
                 \DB::beginTransaction();
-    
+                \Log::info("Persona Registrada2");
                 $persona = new Persona;
                 $persona->nombres = $form_legajo->nombres;
                 $persona->apellido_paterno = $form_legajo->apellido_paterno;
@@ -340,7 +341,7 @@ class PersonalController extends Controller
                 $year = now()->year;
                 $persona->path = $year.'/';
                 $persona->save();
-    
+               
                 $persona->path = $persona->path . $persona->id;
                 $persona->update();
     
@@ -358,6 +359,7 @@ class PersonalController extends Controller
                         }
                     }
                 }
+                
                 \DB::commit();
                 $msg = "Personal registrado exitosamente!";
                 return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);

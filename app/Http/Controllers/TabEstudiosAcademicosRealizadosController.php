@@ -100,13 +100,19 @@ class TabEstudiosAcademicosRealizadosController extends Controller
 
     $estudio=collect([]);
     foreach($temp_estudios as $temp_estudio){
+      //try{
+        //dd($estudios->contains('grado_id',$temp_estudio->grado->id));
+      //}
+      //catch(\Exception $e){
+        //dd('error '.$e->getMessage());
+      //}
 
-      if($estudios->contains('grado_id',$temp_estudio->grado->id)
+      if($estudios->contains('grado_id',$temp_estudio->grado_id)
         && $estudios->contains('fecha_obtencion',$temp_estudio->fecha_obtencion)
         && $estudios->contains('institucion_id',$temp_estudio->institucion_id)
       ){
         $estudio = $estudios
-        ->where('grado_id', '==', $temp_estudio->grado->id)
+        ->where('grado_id', '==', $temp_estudio->grado_id)
         ->where('fecha_obtencion', '==', $temp_estudio->fecha_obtencion)
         ->where('institucion_id', '==', $temp_estudio->institucion_id)->first();
    

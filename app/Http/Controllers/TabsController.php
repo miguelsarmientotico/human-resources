@@ -60,6 +60,7 @@ class TabsController extends Controller
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
+
      foreach($info_validaciones as $info_validacion){
        $name = $info_validacion->tipo_validacion->controlador;
        app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion'=>$info_validacion]);
