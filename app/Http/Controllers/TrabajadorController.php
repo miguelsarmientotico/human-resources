@@ -893,12 +893,18 @@ class TrabajadorController extends Controller
 
 
                 if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
+                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    // $archivo_anterior->estado = false;
+                    // $archivo_anterior->update();
 
+                    // $documento_legajo->archivo_id = $archivo->id;
+                    // $documento_legajo->update();
+                    \Log::info("actualizado y creado");
+                    $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
+                    \Log::info("creado".$documento_legajo);
 
                   
 
@@ -2939,6 +2945,7 @@ class TrabajadorController extends Controller
     public function verDocumento_DocumentoIdentidad($id)
     {
         try {
+            
             $documento_identidad = TempDocumentoIdentidad::find($id);
                 \Log::warning($id);
             if($documento_identidad->documento_legajo_id===null) {
@@ -2949,6 +2956,7 @@ class TrabajadorController extends Controller
                 'Content-Type' => mime_content_type($path)
             ]);
             }
+           
             //\Log::info("aaa".$documento_identidad);
             $archivo =  $documento_identidad->documento_legajo->archivo;
 

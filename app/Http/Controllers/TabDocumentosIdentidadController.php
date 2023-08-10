@@ -103,7 +103,7 @@ class TabDocumentosIdentidadController extends Controller
       ->with('documento_legajo.archivo','tipo_documento')
       ->orderBy('id', 'ASC')
       ->get();
-    $id_documento = $info_tempDocumentoIdentidad->pluck('tipo_documento')->pluck('id')->all();
+    //$id_documento = $info_tempDocumentoIdentidad->pluck('tipo_documento')->pluck('id')->all();
 
     \Log::info("Temp Documento Identidad ".$info_tempDocumentoIdentidad);
     $docIdentidad=collect([]);
