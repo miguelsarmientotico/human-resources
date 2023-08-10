@@ -1516,12 +1516,16 @@ class TrabajadorController extends Controller
                 $archivo->save();
 
                 if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
+                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    // $archivo_anterior->estado = false;
+                    // $archivo_anterior->update();
 
+                    // $documento_legajo->archivo_id = $archivo->id;
+                    // $documento_legajo->update();
+                    $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
                 } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
@@ -1904,12 +1908,16 @@ class TrabajadorController extends Controller
                 $archivo->save();
 
                 if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
+                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    // $archivo_anterior->estado = false;
+                    // $archivo_anterior->update();
 
+                    // $documento_legajo->archivo_id = $archivo->id;
+                    // $documento_legajo->update();
+                    $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
                 } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
@@ -1992,12 +2000,16 @@ class TrabajadorController extends Controller
                 $archivo->save();
 
                 if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
+                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    // $archivo_anterior->estado = false;
+                    // $archivo_anterior->update();
 
+                    // $documento_legajo->archivo_id = $archivo->id;
+                    // $documento_legajo->update();
+                    $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
                 } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
@@ -2587,12 +2599,16 @@ class TrabajadorController extends Controller
                 $archivo->save();
 
                 if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
+                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    // $archivo_anterior->estado = false;
+                    // $archivo_anterior->update();
 
+                    // $documento_legajo->archivo_id = $archivo->id;
+                    // $documento_legajo->update();
+                    $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
                 } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
@@ -2698,12 +2714,16 @@ class TrabajadorController extends Controller
                 $archivo->save();
 
                 if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
+                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    // $archivo_anterior->estado = false;
+                    // $archivo_anterior->update();
 
+                    // $documento_legajo->archivo_id = $archivo->id;
+                    // $documento_legajo->update();
+                    $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
                 } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
@@ -2808,12 +2828,16 @@ class TrabajadorController extends Controller
                 $archivo->save();
 
                 if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
+                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    // $archivo_anterior->estado = false;
+                    // $archivo_anterior->update();
 
+                    // $documento_legajo->archivo_id = $archivo->id;
+                    // $documento_legajo->update();
+                    $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
+                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    $documento_legajo->save();
                 } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
