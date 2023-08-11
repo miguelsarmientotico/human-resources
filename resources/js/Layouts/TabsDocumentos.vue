@@ -20,7 +20,7 @@
             <b-form-group id="input-group-19" label="Tipo Documento:" label-for="input-19"
             :state="validar_tipoD"
             class="label"
-            invalid-feedback="Debe seleccionar el tipo de documento"
+            invaliPd-feedback="Debe seleccionar el tipo de documento"
             >
                 <b-form-select 
                   v-model="documentoForm.tipo_documento_id" 
