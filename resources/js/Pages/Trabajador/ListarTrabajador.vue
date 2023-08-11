@@ -58,6 +58,7 @@
               >
                 <b-card-text>
                   <b-container fluid>
+                   
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA DATOS PERSONALES</h1> -->
                       <tabs-datos-personales
@@ -82,6 +83,7 @@
               >
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>Documentos</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
                       <tabs-doc-identidades
@@ -127,6 +129,7 @@
               >
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>Idiomas</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS IDIOMAS Y DISCAPACIDADES</h1> -->
                       <tabs-datos-principales-idioma
@@ -143,6 +146,7 @@
                 </b-card-text>
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>Discapacidades</b-alert>
                     <b-alert variant="secondary" show>
                       <tabs-datos-principales-discapacidad
                         :info_discapacidades="info_discapacidades"
