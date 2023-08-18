@@ -48,6 +48,8 @@ class GradoController extends Controller
       ->where("id","<",12) 
       ->where("id","!=",11)
       ->where("id","!=",10)
+      ->where("id","!=",8)
+      ->where("id","!=",9)
       ->where("id","!=",7)->get();
       //  ->whereNotIn('id',$grado_seleccionado)->get();
       
@@ -67,6 +69,8 @@ class GradoController extends Controller
     ->where("id","<",12) 
     ->where("id","!=",11)
     ->where("id","!=",10)
+    ->where("id","!=",8)
+    ->where("id","!=",9)
     ->where("id","!=",7)->get();
     // ->whereNotIn('id',$estudio_seleccionado_temp)->get();
     return $tipo_disc;
@@ -85,11 +89,9 @@ class GradoController extends Controller
     ->where("grado_estudios.persona_id","=",$form->persona_id)  
     ->where("grados.id","!=",$form->grado_id)
     ->get();
-    \Log::info($grado_seleccionado);
+    \Log::info("Mi grados es ".$grado_seleccionado);
     $tipo_grado = Grado::select('id as value', 'descripcion as text')
-    ->where("id",">=",7)
-    ->where("id","!=",8)
-    ->where("id","!=",9)->get();
+    ->where("id",">=",7)->get();
     // ->whereNotIn('id',$grado_seleccionado)->get();
     
     return $tipo_grado;
@@ -105,8 +107,8 @@ class GradoController extends Controller
     ->get();
     $tipo_disc = GradoAcademico::select('id as value', 'descripcion as text')
     ->where("id",">=",7)
-    ->where("id","!=",8)
-    ->where("id","!=",9)->get();
+    ->get();
+    \Log::info("Mi grado Temporal es ".$tipo_disc);
     // ->whereNotIn('id',$estudio_seleccionado_temp)->get();
     return $tipo_disc;
   }

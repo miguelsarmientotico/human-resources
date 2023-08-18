@@ -83,7 +83,13 @@
               >
                 <b-card-text>
                   <b-container fluid>
-                    <b-alert show>Documentos</b-alert>
+                    <b-alert show>
+                    
+                        <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes documentos:</p>
+                        <p class="line-break" > Documento de Identidad, Pasaporte, Carnet de Extranjería, Libreta Militar, Licencia de Conducir y Reg. Único de Contribuyente.</p>
+                        <!-- <span>Agradecemos tu colaboración para mantener tus datos actualizados.</span> -->
+                      
+                      </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
                       <tabs-doc-identidades
@@ -107,6 +113,7 @@
               >
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>Ubicaciones</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS LAS UBICACIONES</h1> -->
                       <tabs-ubicaciones
@@ -168,6 +175,10 @@
               >
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>
+                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes documentos:</p>
+                      <p class="line-break" >Primaria completa, Primaria Incompleta, Secundaria Completa, Secundaria Incompleta, Técnico superior completa y Técnico superior incompleto</p>
+                    </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
                       <tabs-estudios-realizado
@@ -191,6 +202,10 @@
               >
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>
+                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes documentos:</p>
+                      <p class="line-break" >Bachiller, Título Profesional, Segunda especialidad, Maestría completa, Doctorado incompleta, Doctorado completa.</p>
+                    </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
                       <tabs-grados-estudios-realizado
@@ -214,6 +229,7 @@
               >
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>Familiar</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DATOS FAMILIARES</h1> -->
                       <tabs-familiares
@@ -238,6 +254,7 @@
               >
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>Vacunacion</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DATOS VACUNACION</h1> -->
                       <tabs-vacunaciones
@@ -256,6 +273,7 @@
               <b-tab title="Contacto de Emergencia" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>Contacto de Emergencia</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
                       <tabs-contacto-emergencia
@@ -272,6 +290,7 @@
               <b-tab title="Anexos" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
+                    <b-alert show>Anexos</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- CARD PARA DOCUMENTOS ANEXADOS -->
                       <tabs-documentacion-anexo-cv
@@ -684,4 +703,32 @@ export default {
   border-top: 1px solid #dee2e6;
   margin: 1rem 0;
 }
+.elegant-alert {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    border: 1px solid #000;
+    border-radius: 8px;
+    background-color: #f7f7f7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .elegant-alert p {
+    color: #000;
+    margin: 5px 0;
+  }
+
+  .elegant-alert p:first-child {
+    margin-top: 0;
+  }
+  
+  .elegant-alert p:last-child {
+    margin-bottom: 0;
+  }
+  .line-break {
+    line-height: 0.5; /* Ajusta este valor para controlar el espaciado */
+  }
+
 </style>
