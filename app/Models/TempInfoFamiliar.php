@@ -31,6 +31,6 @@ class TempInfoFamiliar extends Model
         return $this->belongsTo(TempPersona::class, 'familiar_persona_id', 'id');
     }
     public function tipo_familia(){
-        return $this->belongsTo(TipoFamilia::class, 'tipo_familia_id', 'id');
+        return $this->belongsTo(TipoFamilia::class, 'tipo_familiar_id', 'id');
     }
 }

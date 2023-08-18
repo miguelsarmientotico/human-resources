@@ -17,6 +17,7 @@ class TempGradoEstudio extends Model
         'observaciones',
         'estado',
         'grado_academicos_id',
+        'grado_id',
         'persona_id',
         'escuela_grado',
         'institucion_id',
@@ -26,7 +27,7 @@ class TempGradoEstudio extends Model
         'temp_persona_id',
     ];
     public function grado(){
-        return $this->belongsTo(GradoAcademico::class, 'grado_academicos_id', 'id');
+        return $this->belongsTo(GradoAcademico::class, 'grado_id', 'id');
     }
     
     public function institucion(){

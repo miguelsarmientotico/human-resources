@@ -35,22 +35,22 @@
       <div class="card">
         <b-col>
           <div class="card-header" role="tablist">
-            <b-card no-body class="mb-1" v-for="(temp_estudio, index) in tempInfoEstudios" :key="index">
-              <!-- <b-card-header header-tag="header" class="p-1" role="tab">
+            <b-card no-body class="mb-1" v-for="(temp_estudio, index) in temp_estudios" :key="index">
+              <b-card-header header-tag="header" class="p-1" role="tab">
                 <b-button block v-b-toggle="'accordion-' + index" variant="info">{{temp_estudio.grado.descripcion}}
                 </b-button>
-              </b-card-header> -->
+              </b-card-header>
               <b-collapse :id="'accordion-' + index" visible accordion="my-accordion" role="tabpanel">
                 <b-card-body>
                   <b-row>
                     <b-col>
                       <div class="card-header">
                         <b-row>
-                          <h3 class="mx-auto mt-4">Informacion Anterior</h3>
+                          <h3 class="mx-auto mt-4">Informacion Anterior </h3>
                         </b-row>
                         <div v-if="estudios.find((element)=>element.grado_id===temp_estudio.grado_id)">
                           <b-row>
-                            <b-form-group id="input-group-1" label="Grado Academico:" label-for="input-2">
+                            <b-form-group id="input-group-1" label="Descripcion Grado Academico:" label-for="input-2">
                               {{estudios.find((element)=>element.grado_id===temp_estudio.grado_id).escuela_grado}}
                             </b-form-group>
                           </b-row>
@@ -69,21 +69,13 @@
                               {{estudios.find((element)=>element.grado_id===temp_estudio.grado_id).institucion.descripcion}}
                             </b-form-group>
                           </b-row>
-                          <b-row>
-                            <b-form-group label="Validado por Sunedu" v-slot="{ ariaDescribedby }">
-                              <b-form-radio :v-model="estudio.validado_sunedu" :aria-describedby="ariaDescribedby"
-                                name="some-radios" value=true>Si</b-form-radio>
-                              <b-form-radio :v-model="estudio.validado_sunedu" :aria-describedby="ariaDescribedby"
-                                name="some-radios" value=false>No</b-form-radio>
-                            </b-form-group>
-                          </b-row>
                         </div>
                         <b-row class="border-top border-dark">
                           <h3 class="mx-auto mt-4">Informacion Nueva</h3>
                         </b-row>
                         <b-row>
-                          <b-form-group id="input-group-1" label="Grado Academico:" label-for="input-2">
-                            <b-form-input id="input-1" type="Grado Academico" placeholder="Grado Academico"
+                          <b-form-group id="input-group-1" label="Descripcion Grado Academico:" label-for="input-2">
+                            <b-form-input id="input-1" type="Grado Academico" placeholder="Descripcion Grado Academico"
                               :value="temp_estudio.escuela_grado" required
                               :readonly="accionTempEstudios[index]=='Mostrar'">
                             </b-form-input>
@@ -118,12 +110,6 @@
                           </b-form-group>
                         </b-row>
                         <b-row>
-                          <b-form-group label="Validado por Sunedu" v-slot="{ ariaDescribedby }">
-                            <b-form-radio :v-model="estudio.validado_sunedu" :aria-describedby="ariaDescribedby"
-                              name="some-radios" value=true>Si</b-form-radio>
-                            <b-form-radio :v-model="estudio.validado_sunedu" :aria-describedby="ariaDescribedby"
-                              name="some-radios" value=false>No</b-form-radio>
-                          </b-form-group>
                         </b-row>
                         <b-row class="justify-content-center">
                           <b-button v-if="accionTempEstudios[index]=='Mostrar'" v-on:click="cambiarEstado(index,'Editar')"

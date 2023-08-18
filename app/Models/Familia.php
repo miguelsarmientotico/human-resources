@@ -26,6 +26,6 @@ class Familia extends Model
         return $this->belongsTo(Persona::class, 'familiar_persona_id', 'id');
     }
     public function tipo_familia(){
-        return $this->belongsTo(TipoFamilia::class, 'tipo_familia_id', 'id');
+        return $this->belongsTo(TipoFamilia::class, 'tipo_familiar_id', 'id');
     }
 }

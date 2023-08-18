@@ -72,7 +72,7 @@
             >
               <b-card-header header-tag="header" class="p-1" role="tab">
                 <b-button block v-b-toggle="'accordion-' + index" variant="info">
-                  FAMILIAR {{ index + 1 }}
+                  {{ listFamilias.tipo_familiar }} {{ index + 1 }}
                 </b-button>
               </b-card-header>
               <b-collapse
@@ -103,7 +103,7 @@
             >
               <b-card-header header-tag="header" class="p-1" role="tab">
                 <b-button block v-b-toggle="'accordion-' + index" variant="info">
-                  FAMILIAR {{ index + 1 }}
+                  {{ listFamiliasTemp.tipo_familiar }} {{ index + 1 }}
                 </b-button>
               </b-card-header>
               <b-collapse
@@ -279,6 +279,7 @@ export default {
         numero: element.numero,
         estado: element.estado,
         descripcion: element.descripcion,
+        tipo_familiar: element.tipo_familia.descripcion,
       };
       this.listFamilias.push(this.familiarForm);
     });
@@ -306,6 +307,7 @@ export default {
         numero: element.numero,
         estado: element.estado,
         descripcion: element.descripcion,
+        tipo_familiar: element.tipo_familia.descripcion,
       };
       this.listFamiliasTemp.push(this.familiarForm);
     });

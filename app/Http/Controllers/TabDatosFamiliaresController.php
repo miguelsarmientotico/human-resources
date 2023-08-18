@@ -33,10 +33,11 @@ class TabDatosFamiliaresController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
-    $temp_info_familiares = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
+    $temp_info_familiares = TempInfoFamiliar::with('tipo_familia')->join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
       ->select('temp_info_familiares.*', 'p.*')
       ->where('temp_info_familiares.titular_persona_id', $validacion->persona_id)
       ->where('temp_info_familiares.tipo_familiar_id', '!=', 9)
+      //->with('tipo_familiar')
       ->orderBy('temp_info_familiares.id', 'ASC')
       ->get();
 
@@ -75,7 +76,7 @@ class TabDatosFamiliaresController extends Controller
       }
     }
 
-    $info_familiares = Familia::join('personas as p', 'p.id', 'familiares.familiar_persona_id')
+    $info_familiares = Familia::with('tipo_familia')->join('personas as p', 'p.id', 'familiares.familiar_persona_id')
             ->select('familiares.*', 'p.*')
             ->where('familiares.titular_persona_id', $validacion->persona_id)
             ->where('familiares.tipo_familiar_id', '!=', 9)
