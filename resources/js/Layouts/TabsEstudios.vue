@@ -490,8 +490,10 @@ export default {
       if (!/^[A-Za-zÁÉÍÓÚáéíóúñÑ ]+$/g.test(event.key) || event.key === '.') return event.preventDefault();
     },
     verNombreArchivo(event) {
+      console.log("cargando datos nombre");
       this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
-      this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
+      console.log("cargando datos tamanio");
+      this.tamaño_maximo_archivo = (event.target.files[0].size < 20000000) ? true : false; 
       if(this.es_pdf && this.tamaño_maximo_archivo){
         this.$forceUpdate();
         this.files.file_doc = event.target.files[0];

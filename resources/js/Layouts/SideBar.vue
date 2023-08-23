@@ -252,7 +252,7 @@ export default {
         },
         {
           name: "validaciones",
-          show: this.$permissions.can([{ name: 'Listar Escalafon' }]),
+          show: this.$permissions.can([{ name: 'Por_Atender Validaciones' }]),
           children: [
             {
               name: "Por Atender",
@@ -274,13 +274,13 @@ export default {
             },
             {
               name: "Automatizaciones",
-              show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
+              show: this.$permissions.can([{ name: 'Listar Administracion' }]),
               path: route("escalafon.automatizacion_validaciones"),
               state: false
             },
             {
               name: "Automatizaciones General",
-              show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
+              show: this.$permissions.can([{ name: 'Listar Administracion' }]),
               path: route("escalafon.automatizacion_validacion_global"),
               state: false
             },
