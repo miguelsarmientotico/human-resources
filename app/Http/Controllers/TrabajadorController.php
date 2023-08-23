@@ -1179,7 +1179,7 @@ class TrabajadorController extends Controller
             $registro_idioma->temp_persona_id = $temp_person->id;
 
             $registro_idioma->update();
-              // Actualizacion de validaciones 
+              // Actualizacion de validaciones
             //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             //   $validacion = Validacione::where('persona_id',$person->id)->first();
             //   $validacion->estado_validacion_id=1;
@@ -2128,6 +2128,7 @@ class TrabajadorController extends Controller
 
             $tipo_familiar = TempInfoFamiliar::where('familiar_persona_id', $familiar->id)->first();
             $tipo_familiar->trabajador_unsa = $familiarForm->es_unsa;
+            $tipo_familiar->tipo_familiar_id =$familiarForm->tipoFamilia;
             $tipo_familiar->update();
 
             // Actualizacion de validaciones 
@@ -2284,7 +2285,8 @@ class TrabajadorController extends Controller
             $tipo_familiar->estado = "ND";
             $tipo_familiar->titular_persona_id = $person->id;
             $tipo_familiar->familiar_persona_id = $familiar->id;
-            $tipo_familiar->tipo_familiar_id = $newData['tipo_familiar'];
+            //$tipo_familiar->tipo_familiar_id = $newData['tipo_familiar'];
+            $tipo_familiar->tipo_familiar_id =$familiarForm->tipoFamilia;
             $tipo_familiar->temp_persona_id = $temp_person->id;
             $tipo_familiar->trabajador_unsa = $familiarForm->es_unsa;
 

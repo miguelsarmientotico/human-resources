@@ -151,4 +151,14 @@ class TipoFamiliaController extends Controller
     */
     return redirect()->back()->with($result);
   }
+
+  public function AllTipoFamiliar(){
+    \Log::info("ingrese al controlador de familia");
+    $tipo_familia = TipoFamilia::select('id as value', 'descripcion as text')
+    ->where("id","!=",4)
+    ->get();
+    // ->whereNotIn('id',$estudio_seleccionado_temp)->get();
+    return $tipo_familia;
+  }
+
 }

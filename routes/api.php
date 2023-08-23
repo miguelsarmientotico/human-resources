@@ -28,6 +28,8 @@ use App\Http\Controllers\PersonalController;
 use App\Http\Controllers\TipoVacunaController;
 use App\Http\Controllers\TrabajadorController;
 use App\Http\Controllers\DocumentosController;
+use App\Http\Controllers\TipoFamiliaController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -115,6 +117,10 @@ Route::name('inst_tipos.')->prefix('inst_tipos')->group(function () {
 
 Route::name('ubig_tipos.')->prefix('ubig_tipos')->group(function () {
     Route::get('/tipo-ubigeos', [UbigeoController::class, 'buscarUbigTipo']);
+});
+
+Route::name('familiar.')->prefix('familiar')->group(function () {
+    Route::get('/tipo-familia', [TipoFamiliaController::class, 'AllTipoFamiliar']);
 });
 
 Route::name('documentos.')->prefix('documentos')->group(function () {
