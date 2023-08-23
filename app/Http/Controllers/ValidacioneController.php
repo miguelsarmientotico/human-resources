@@ -42,6 +42,7 @@ class ValidacioneController extends Controller
           //$query->where('apellido_paterno','like','%'.$request->filter.'%')
 //->orWhere('apellido_materno','like','%'.$request->filter.'%');
         });
+        $query = $query->withTrashed();
       }
       catch(\Exception $e){
         dd($e);
@@ -55,7 +56,7 @@ class ValidacioneController extends Controller
       $query = $query->orderBy($sortby, $sortdirection);
     }
     else {
-      $query = $query->withTrashed();
+      //$query = $query->withTrashed();
     }      
     //dd($query->get());
 

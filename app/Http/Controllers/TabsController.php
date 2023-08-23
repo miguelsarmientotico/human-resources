@@ -77,6 +77,14 @@ class TabsController extends Controller
     $validacion->estado_validacion_id = 2;
     if($validacion->update()){
       $result = ['successMessage' => 'Actualizado con éxito'];
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "validaciones",
+        "statement" => "update validacion atendido",
+        "element" => $validacion,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     else{
       $result = ['errorMessage' => 'No se pudo actualizar'];
@@ -101,6 +109,14 @@ class TabsController extends Controller
     $validacion->estado_validacion_id = 3;
     if($validacion->update()){
       $result = ['successMessage' => 'Actualizado con éxito'];
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "validaciones",
+        "statement" => "update validacion observado",
+        "element" => $validacion,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     }
     else{
       $result = ['errorMessage' => 'No se pudo actualizar'];
