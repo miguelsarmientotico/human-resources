@@ -72068,6 +72068,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         "class": "text-center",
         sortable: true
       }, {
+        key: "updated_at",
+        label: "Actualizacion",
+        "class": "text-center",
+        sortable: true
+      }, {
         key: "condicion",
         label: "Condición",
         "class": "text-center",
