@@ -72034,10 +72034,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         label: "Condición",
         "class": "text-center",
         sortable: true
-      }, {
-        key: "acciones",
-        label: "Acciones",
-        "class": "text-center"
       }],
       index: 1,
       totalRows: 1,
@@ -127556,16 +127552,9 @@ var render = function render() {
     staticClass: "breadcrumb-item"
   }, [_c("inertia-link", {
     attrs: {
-      href: _vm.route("escalafon.dependencias.index")
+      href: _vm.route("escalafon.historial_validaciones")
     }
-  }, [_vm._v("Lista de Dependencias")])], 1)])]), _vm._v(" "), _c("div", {
-    staticClass: "pr-1 mt-3 mr-3"
-  }, [_c("inertia-link", {
-    staticClass: "float-right btn btn-success",
-    attrs: {
-      href: _vm.route("escalafon.dependencias.create")
-    }
-  }, [_vm._v("\n        Nuevo\n      ")])], 1), _vm._v(" "), _c("div", {
+  }, [_vm._v("Historial de Atenciones de Validaciones")])], 1)])]), _vm._v(" "), _c("div", {
     staticClass: "card-body"
   }, [_vm.$page.props.successMessage ? _c("b-alert", {
     attrs: {
@@ -127700,50 +127689,6 @@ var render = function render() {
             variant: "secondary"
           }
         }, [_vm._v("Inactivo")])];
-      }
-    }, {
-      key: "cell(acciones)",
-      fn: function fn(row) {
-        return [!row.item.deleted_at ? _c("inertia-link", {
-          staticClass: "btn btn-primary btn-sm",
-          attrs: {
-            href: _vm.route("escalafon.dependencias.show", row.item.id)
-          }
-        }, [_c("b-icon", {
-          attrs: {
-            icon: "eye"
-          }
-        })], 1) : _vm._e(), _vm._v(" "), !row.item.deleted_at ? _c("b-button", {
-          attrs: {
-            variant: "danger",
-            size: "sm",
-            title: "Eliminar"
-          },
-          on: {
-            click: function click($event) {
-              return _vm.eliminar(row.item);
-            }
-          }
-        }, [_c("b-icon", {
-          attrs: {
-            icon: "trash"
-          }
-        })], 1) : _c("b-button", {
-          attrs: {
-            variant: "success",
-            size: "sm",
-            title: "Restaurar"
-          },
-          on: {
-            click: function click($event) {
-              return _vm.restaurar(row.item);
-            }
-          }
-        }, [_c("b-icon", {
-          attrs: {
-            icon: "check"
-          }
-        })], 1)];
       }
     }])
   }), _vm._v(" "), _c("b-row", [_c("b-col", {

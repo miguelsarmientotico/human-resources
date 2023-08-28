@@ -7,17 +7,9 @@
             <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
           </li>
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.dependencias.index')">Lista de Dependencias</inertia-link>
+            <inertia-link :href="route('escalafon.historial_validaciones')">Historial de Atenciones de Validaciones</inertia-link>
           </li>
         </ol>
-      </div>
-      <div class="pr-1 mt-3 mr-3">
-        <inertia-link
-          class="float-right btn btn-success"
-          :href="route('escalafon.dependencias.create')"
-        >
-          Nuevo
-        </inertia-link>
       </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
@@ -101,33 +93,6 @@
               <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
               <b-badge v-else variant="secondary">Inactivo</b-badge>
           </template>
-          <template v-slot:cell(acciones)="row">
-            <inertia-link
-              v-if="!row.item.deleted_at"
-              class="btn btn-primary btn-sm"
-              :href="route('escalafon.dependencias.show', row.item.id)"
-            >
-              <b-icon icon="eye"></b-icon>
-            </inertia-link>
-            <b-button
-              v-if="!row.item.deleted_at"
-              variant="danger"
-              size="sm"
-              title="Eliminar"
-              @click="eliminar(row.item)"
-            >
-              <b-icon icon="trash"></b-icon>
-            </b-button>
-            <b-button
-              v-else
-              variant="success"
-              size="sm"
-              title="Restaurar"
-              @click="restaurar(row.item)"
-            >
-              <b-icon icon="check"></b-icon>
-            </b-button>
-          </template>
          </b-table>
         <b-row>
           <b-col offset-md="8" md="4" class="my-1">
@@ -182,7 +147,6 @@ export default {
           sortable: true,
         },
         { key: "condicion", label: "Condición", class: "text-center", sortable: true },
-        { key: "acciones", label: "Acciones", class: "text-center" },
       ],
       index: 1,
       totalRows: 1,
