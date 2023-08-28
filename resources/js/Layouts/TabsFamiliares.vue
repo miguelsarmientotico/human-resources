@@ -4,7 +4,7 @@
       <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
 
-        <b-tab title="Conviviente">
+        <b-tab title="Familiar">
           <tabs-familia
             :state="actualizarLabelTab"
             :info_familiar="info_conyugue_temp"
@@ -17,7 +17,7 @@
           </tabs-familia>
         </b-tab>
 
-        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Hijo ' + i">
+        <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="'Familiar' + i">
           <div class="row">
             <div class="col text-right mb-3">
               <b-button

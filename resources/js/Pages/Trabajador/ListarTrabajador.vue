@@ -728,7 +728,7 @@ export default {
     margin-bottom: 0;
   }
   .line-break {
-    line-height: 0.5; /* Ajusta este valor para controlar el espaciado */
+     /* Ajusta este valor para controlar el espaciado */
   }
 
 </style>

@@ -58722,6 +58722,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       familia_id: null,
       accion: "",
       familiarForm: {
+        tipoFamilia: null,
         nombres: null,
         apellido_paterno: null,
         apellido_materno: null,
@@ -58759,6 +58760,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       optionDepartamentoN: [],
       optionProvinciaN: [],
       optionDistritoN: [],
+      optionTipoFamilia: [],
       optionEstadoCivil: [{
         value: 'Soltero',
         text: 'SOLTERO'
@@ -58824,14 +58826,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created: function created() {
-    console.log("info_familiar", this.info_familiar);
+    //console.log("El tipo familiar", loadTipoFamiliar());
+    this.loadTipoFamiliar();
+    //console.log("info_familiar", this.info_familiar);
     this.loadPaises();
     this.loadDepartamentos();
-    console.log("info_familiar:", this.info_familiar);
+    //console.log("info_familiar:", this.info_familiar);
     if (!this.info_familiar || !this.info_familiar.id) {
       this.accion = "Crear";
       this.flag_buscar_dni = true;
     } else {
+      console.log("El familiar es : ", this.info_familiar);
       this.familiarForm = {
         nombres: this.info_familiar.nombres,
         apellido_paterno: this.info_familiar.apellido_paterno,
@@ -58840,6 +58845,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         sexo: this.info_familiar.sexo,
         fecha_nacimiento: this.info_familiar.fecha_nacimiento,
         correo_principal: this.info_familiar.correo_principal,
+        tipoFamilia: this.info_familiar.tipo_familiar_id,
         // telefono: this.info_familiar.telefono,
         // celular: this.info_familiar.celular,
         estado_civil: this.info_familiar.estado_civil,
@@ -58885,8 +58891,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     //   this.switch_conyuge = true;
     // else this.switch_conyuge = false;
     // this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
-    this.tipo = this.tipo_familiar == 1 ? "Conviviente" : "Hijo/Hija";
+    // this.tipo = this.tipo_familiar == 1 ? "CÓNYUGE" : "Hijo/Hija";
     this.is_loading = true;
+    switch (this.tipo_familiar) {
+      case 1:
+        this.tipo = "CÓNYUGE";
+        break;
+      case 2:
+        this.tipo = "HIJO/HIJA";
+        break;
+      case 3:
+        this.tipo = "DESCENDIENTE";
+        break;
+    }
   },
   computed: {
     validar_nombre: function validar_nombre() {
@@ -59204,8 +59221,29 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee5);
       }))();
     },
-    registrar: function registrar() {
+    // Registro de 
+    loadTipoFamiliar: function loadTipoFamiliar() {
       var _this7 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.next = 2;
+              return axios.get("api/familiar/tipo-familia").then(function (response) {
+                _this7.optionTipoFamilia = response.data;
+                //console.log("Tipo Familiar",response.data);
+              })["catch"](function (error) {
+                console.log(error);
+              });
+            case 2:
+            case "end":
+              return _context6.stop();
+          }
+        }, _callee6);
+      }))();
+    },
+    registrar: function registrar() {
+      var _this8 = this;
       var formulario = {
         form_nacimiento: this.form_nacimiento,
         form_familiar: this.familiarForm,
@@ -59231,9 +59269,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       if (this.rol != 5) {
         axios.post("escalafon/registrar-familiar", formData, config).then(function (response) {
           if (response.data.status) {
-            _this7.familia_id = response.data.familia_id;
-            _this7.accion = "Mostrar";
-            _this7.show_mensaje(response.data.mensaje, response.data.status);
+            _this8.familia_id = response.data.familia_id;
+            _this8.accion = "Mostrar";
+            _this8.show_mensaje(response.data.mensaje, response.data.status);
           }
         })["catch"](function (error) {
           console.log("Error: " + error);
@@ -59241,11 +59279,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       } else {
         axios.post("trabajador/registrar-familiar", formData).then(function (response) {
           if (response.data.status) {
-            _this7.familia_id = response.data.familia_id;
-            _this7.accion = "Mostrar";
-            _this7.flag_update_label_familiar = true;
-            _this7.$emit('flag_update_label_familiar', _this7.flag_update_label_familiar);
-            _this7.show_mensaje(response.data.mensaje, response.data.status);
+            _this8.familia_id = response.data.familia_id;
+            _this8.accion = "Mostrar";
+            _this8.flag_update_label_familiar = true;
+            _this8.$emit('flag_update_label_familiar', _this8.flag_update_label_familiar);
+            _this8.show_mensaje(response.data.mensaje, response.data.status);
           }
         })["catch"](function (error) {
           console.log("Error: " + error);
@@ -59253,7 +59291,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
     },
     actualizar: function actualizar() {
-      var _this8 = this;
+      var _this9 = this;
       var id_familia = this.familia_id == null ? this.info_familiar.id : this.familia_id;
       var formulario = {
         form_nacimiento: this.form_nacimiento,
@@ -59279,18 +59317,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       formData.append("numeroForm", json4);
       if (this.rol != 5) {
         axios.post(route("escalafon.actualizar_familiar", id_familia), formData).then(function (response) {
-          _this8.accion = "Mostrar";
-          _this8.show_mensaje(response.data.mensaje, response.data.status);
+          _this9.accion = "Mostrar";
+          _this9.show_mensaje(response.data.mensaje, response.data.status);
         })["catch"](function (error) {
           console.log("Error: " + error);
         });
       } else {
         axios.post(route("trabajador.actualizar_familiar", id_familia), formData).then(function (response) {
-          _this8.accion = "Mostrar";
-          _this8.flag_update_label_familiar = true;
-          _this8.$emit('flag_update_label_familiar', _this8.flag_update_label_familiar);
+          _this9.accion = "Mostrar";
+          _this9.flag_update_label_familiar = true;
+          _this9.$emit('flag_update_label_familiar', _this9.flag_update_label_familiar);
           // console.log("actualice " +this.flag_update_label_familiar);
-          _this8.show_mensaje(response.data.mensaje, response.data.status);
+          _this9.show_mensaje(response.data.mensaje, response.data.status);
         })["catch"](function (error) {
           console.log("Error: " + error);
         });
@@ -104612,7 +104650,7 @@ var render = function render() {
     attrs: {
       variant: "secondary"
     }
-  }, [_vm._v("Datos Personales del " + _vm._s(_vm.tipo))])])], 1), _vm._v(" "), this.flag_buscar_dni == true ? _c("b-row", [_c("b-col", [_c("b-alert", {
+  }, [_vm._v("Datos Personales del familiar")])])], 1), _vm._v(" "), this.flag_buscar_dni == true ? _c("b-row", [_c("b-col", [_c("b-alert", {
     attrs: {
       show: "",
       variant: "dark"
@@ -104669,7 +104707,43 @@ var render = function render() {
     attrs: {
       icon: "search"
     }
-  }, [_c("span", [_vm._v("BUSCAR")])])], 1)], 1)], 1)], 1)], 1)], 1)], 1) : _vm._e(), _vm._v(" "), this.flag_buscar_dni == true ? _c("hr") : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", [_c("b-form-group", {
+  }, [_c("span", [_vm._v("BUSCAR")])])], 1)], 1)], 1)], 1)], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", [_c("b-form-group", {
+    staticClass: "label",
+    attrs: {
+      id: "input-group-24",
+      label: "Tipo Familiar",
+      "label-for": "input-24",
+      "invalid-feedback": "Indique Tipo Familiar"
+    }
+  }, [_c("b-form-select", {
+    staticClass: "input mt-0",
+    attrs: {
+      options: _vm.optionTipoFamilia,
+      disabled: _vm.accion == "Mostrar",
+      trim: ""
+    },
+    scopedSlots: _vm._u([{
+      key: "first",
+      fn: function fn() {
+        return [_c("option", {
+          attrs: {
+            disabled: ""
+          },
+          domProps: {
+            value: null
+          }
+        }, [_vm._v("Seleccione Tipo de Familia")])];
+      },
+      proxy: true
+    }], null, false, 2119871563),
+    model: {
+      value: _vm.familiarForm.tipoFamilia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.familiarForm, "tipoFamilia", $$v);
+      },
+      expression: "familiarForm.tipoFamilia"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), this.flag_buscar_dni == true ? _c("hr") : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", [_c("b-form-group", {
     staticClass: "label",
     attrs: {
       id: "input-group-7",
@@ -105455,7 +105529,7 @@ var render = function render() {
     }])
   }, [_c("b-tab", {
     attrs: {
-      title: "Conviviente"
+      title: "Familiar"
     }
   }, [_c("tabs-familia", {
     attrs: {
@@ -105475,7 +105549,7 @@ var render = function render() {
     return _c("b-tab", {
       key: "dyn-tab-" + i,
       attrs: {
-        title: "Hijo " + i
+        title: "Familiar" + i
       }
     }, [_c("div", {
       staticClass: "row"
@@ -233754,7 +233828,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n[data-v-2413cab6] .nav-pills .mytab .nav-link:not(.active) {\n  background-color: #f6f6f6 !important;\n}\n[data-v-2413cab6] .nav-pills .mytab .nav-link {\n  background-color: #64001d !important;\n}\n.tab-content > .tab-pane[data-v-2413cab6] {\n  border: 1px solid;\n  border-left: 0px none;\n  border-color: #f6f6f6;\n}\n.btn-secondary[data-v-2413cab6] {\n  color: white !important;\n  background-color: #64001d !important;\n  border-color: #380000 !important;\n  margin-top: 1.75rem !important;\n}\n\n/* ESTILO STEPPER */\n.card-style[data-v-2413cab6] {\n  width: 90%;\n  margin: 0 auto;\n}\n.declaration-content[data-v-2413cab6] {\n  text-align: justify;\n  font-size: 16px;\n  line-height: 1.5;\n  padding: 20px;\n}\n.highlight[data-v-2413cab6] {\n  background-color: #ffeeba;\n}\n.declaration-text[data-v-2413cab6] {\n  margin-bottom: 20px;\n}\n.modal-ok-button[data-v-2413cab6] {\n  display: block;\n  margin: 30px auto 0;\n  text-align: center;\n}\n.declaration-signature[data-v-2413cab6] {\n  text-align: right;\n  margin-top: 40px;\n  font-style: italic;\n}\n.modal-title[data-v-2413cab6] {\n  text-align: center;\n}\n.custom-modal-width[data-v-2413cab6] {\n  max-width: 1500px; /* Cambia este valor según tus necesidades */\n  width: 100%; /* Para asegurar que el contenido se ajuste en dispositivos pequeños */\n}\n.divider[data-v-2413cab6] {\n  border-top: 1px solid #dee2e6;\n  margin: 1rem 0;\n}\n.elegant-alert[data-v-2413cab6] {\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    padding: 20px;\n    border: 1px solid #000;\n    border-radius: 8px;\n    background-color: #f7f7f7;\n    max-width: 500px;\n    margin: 0 auto;\n}\n.elegant-alert p[data-v-2413cab6] {\n    color: #000;\n    margin: 5px 0;\n}\n.elegant-alert p[data-v-2413cab6]:first-child {\n    margin-top: 0;\n}\n.elegant-alert p[data-v-2413cab6]:last-child {\n    margin-bottom: 0;\n}\n.line-break[data-v-2413cab6] {\n    line-height: 0.5; /* Ajusta este valor para controlar el espaciado */\n}\n\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n[data-v-2413cab6] .nav-pills .mytab .nav-link:not(.active) {\n  background-color: #f6f6f6 !important;\n}\n[data-v-2413cab6] .nav-pills .mytab .nav-link {\n  background-color: #64001d !important;\n}\n.tab-content > .tab-pane[data-v-2413cab6] {\n  border: 1px solid;\n  border-left: 0px none;\n  border-color: #f6f6f6;\n}\n.btn-secondary[data-v-2413cab6] {\n  color: white !important;\n  background-color: #64001d !important;\n  border-color: #380000 !important;\n  margin-top: 1.75rem !important;\n}\n\n/* ESTILO STEPPER */\n.card-style[data-v-2413cab6] {\n  width: 90%;\n  margin: 0 auto;\n}\n.declaration-content[data-v-2413cab6] {\n  text-align: justify;\n  font-size: 16px;\n  line-height: 1.5;\n  padding: 20px;\n}\n.highlight[data-v-2413cab6] {\n  background-color: #ffeeba;\n}\n.declaration-text[data-v-2413cab6] {\n  margin-bottom: 20px;\n}\n.modal-ok-button[data-v-2413cab6] {\n  display: block;\n  margin: 30px auto 0;\n  text-align: center;\n}\n.declaration-signature[data-v-2413cab6] {\n  text-align: right;\n  margin-top: 40px;\n  font-style: italic;\n}\n.modal-title[data-v-2413cab6] {\n  text-align: center;\n}\n.custom-modal-width[data-v-2413cab6] {\n  max-width: 1500px; /* Cambia este valor según tus necesidades */\n  width: 100%; /* Para asegurar que el contenido se ajuste en dispositivos pequeños */\n}\n.divider[data-v-2413cab6] {\n  border-top: 1px solid #dee2e6;\n  margin: 1rem 0;\n}\n.elegant-alert[data-v-2413cab6] {\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    padding: 20px;\n    border: 1px solid #000;\n    border-radius: 8px;\n    background-color: #f7f7f7;\n    max-width: 500px;\n    margin: 0 auto;\n}\n.elegant-alert p[data-v-2413cab6] {\n    color: #000;\n    margin: 5px 0;\n}\n.elegant-alert p[data-v-2413cab6]:first-child {\n    margin-top: 0;\n}\n.elegant-alert p[data-v-2413cab6]:last-child {\n    margin-bottom: 0;\n}\n.line-break[data-v-2413cab6] {\n     /* Ajusta este valor para controlar el espaciado */\n}\n\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 

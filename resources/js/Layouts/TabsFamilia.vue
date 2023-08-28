@@ -17,7 +17,8 @@
     <b-row>
       <b-col cols="8">
         <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-         variant="secondary">Datos Personales del {{ tipo }}</h5>
+         variant="secondary">Datos Personales del familiar</h5>
+      
       </b-col>
       <!-- <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="3">
         <h5 style="margin-top:0.2rem; font-size: 12px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
@@ -60,6 +61,26 @@
                     </b-row>
                   </b-container>
                 </b-alert>
+              </b-col>
+           
+            </b-row>
+            <b-row>
+              <b-col>
+                <b-form-group id="input-group-24" label="Tipo Familiar" label-for="input-24"
+                 class="label"
+                invalid-feedback="Indique Tipo Familiar">
+                    <b-form-select 
+                      v-model="familiarForm.tipoFamilia"
+                      :options="optionTipoFamilia"
+                      :disabled="accion == 'Mostrar'"
+                      class="input mt-0"
+                      trim
+                      >
+                      <template v-slot:first>
+                        <option :value="null" disabled>Seleccione Tipo de Familia</option>
+                      </template>
+                    </b-form-select>
+            </b-form-group>
               </b-col>
             </b-row>
             <hr v-if="this.flag_buscar_dni == true">
@@ -660,6 +681,7 @@ export default {
       familia_id: null,
       accion: "",
       familiarForm: {
+        tipoFamilia:null,
         nombres: null,
         apellido_paterno: null,
         apellido_materno: null,
@@ -699,6 +721,7 @@ export default {
       optionDepartamentoN:[],
       optionProvinciaN:[],
       optionDistritoN: [],
+      optionTipoFamilia:[],
       optionEstadoCivil: [
           { value: 'Soltero', text: 'SOLTERO' },
           { value: 'Casado', text: 'CASADO' },
@@ -738,14 +761,17 @@ export default {
     // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created() {
-    console.log("info_familiar", this.info_familiar);
+    //console.log("El tipo familiar", loadTipoFamiliar());
+    this.loadTipoFamiliar();
+    //console.log("info_familiar", this.info_familiar);
     this.loadPaises();
     this.loadDepartamentos();
-    console.log("info_familiar:", this.info_familiar);
+    //console.log("info_familiar:", this.info_familiar);
     if(!this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
       this.flag_buscar_dni = true;
     } else {
+      console.log("El familiar es : ", this.info_familiar);
       this.familiarForm = {
         nombres: this.info_familiar.nombres,
         apellido_paterno: this.info_familiar.apellido_paterno,
@@ -754,6 +780,7 @@ export default {
         sexo: this.info_familiar.sexo,
         fecha_nacimiento: this.info_familiar.fecha_nacimiento,
         correo_principal: this.info_familiar.correo_principal,
+        tipoFamilia :this.info_familiar.tipo_familiar_id,
         // telefono: this.info_familiar.telefono,
         // celular: this.info_familiar.celular,
         estado_civil: this.info_familiar.estado_civil,
@@ -799,8 +826,14 @@ export default {
     //   this.switch_conyuge = true;
     // else this.switch_conyuge = false;
     // this.tipo = this.tipo_familiar == 1 ? "Cónyuge" : "Hijo/Hija";
-    this.tipo = this.tipo_familiar == 1 ? "Conviviente" : "Hijo/Hija";
+    // this.tipo = this.tipo_familiar == 1 ? "CÓNYUGE" : "Hijo/Hija";
     this.is_loading = true;
+
+   switch(this.tipo_familiar){
+    case 1 : this.tipo = "CÓNYUGE"; break;
+    case 2 : this.tipo = "HIJO/HIJA"; break;
+    case 3 : this.tipo = "DESCENDIENTE"; break;
+   }
   },
   computed: {
     validar_nombre() {
@@ -1106,6 +1139,18 @@ export default {
         .get(`api/ubigeos/${provincia_id}/distritos`)
         .then(response => {
           this.optionDistritoN = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    // Registro de 
+    async loadTipoFamiliar() {
+      await axios
+        .get(`api/familiar/tipo-familia`)
+        .then(response => {
+          this.optionTipoFamilia = response.data;
+          //console.log("Tipo Familiar",response.data);
         })
         .catch(error => {
           console.log(error);
