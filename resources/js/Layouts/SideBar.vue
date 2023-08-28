@@ -284,6 +284,12 @@ export default {
               path: route("escalafon.automatizacion_validacion_global"),
               state: false
             },
+            {
+              name: "Historial Validaciones",
+              show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+              path: route("escalafon.historial_validaciones"),
+              state: false
+            },
           ],
           icon: "uil-user-square",
           state: false

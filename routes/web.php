@@ -18,6 +18,7 @@ use App\Http\Controllers\EstudioController;
 use App\Http\Controllers\FamiliaController;
 use App\Http\Controllers\GradoController;
 use App\Http\Controllers\HistorialController;
+use App\Http\Controllers\HistorialValidacionesController;
 use App\Http\Controllers\IngresoController;
 use App\Http\Controllers\IdiomaController;
 use App\Http\Controllers\InfoDireccionController;
@@ -609,6 +610,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::resource('validaciones', ValidacioneController::class);
     Route::get('/validaciones_finalizar/{validacione}', [ValidacioneController::class, 'finalizar'])->name('validaciones.finalizar');
 
+    Route::get('/historial_validaciones', [HistorialValidacionesController::class, 'index'])->name('historial_validaciones');
 
     Route::post('/estado_validaciones/{estado_validacione}/restaurar', [EstadoValidacioneController::class, 'restore'])->name('estado_validaciones.restore');
     Route::resource('estado_validaciones', EstadoValidacioneController::class);
