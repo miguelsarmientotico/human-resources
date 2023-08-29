@@ -286,7 +286,7 @@ export default {
             },
             {
               name: "Historial Validaciones",
-              show: this.$permissions.can([{ name: 'Listar Administracion' }]),
+              show: this.$permissions.can([{ name: 'Por_Atender Validaciones' }]),
               path: route("escalafon.historial_validaciones"),
               state: false
             },
