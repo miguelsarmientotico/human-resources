@@ -605,16 +605,16 @@ class TrabajadorController extends Controller
             // $info_validacion = new InfoValidacion();
 
 
-            // $person = Persona::where('correo_institucional', auth()->user()->email)->first();
-            // $validacion = Validacione::where('persona_id',$person->id)->first();
-            // $validacion->estado_validacion_id=1;
-            // $validacion->update();
+            $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+            $validacion = Validacione::where('persona_id',$person->id)->first();
+            $validacion->estado_validacion_id=1;
+            $validacion->update();
 
-            // $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            // ->where('tipo_validacion_id',1)
-            // ->first();
-            // $info_validacion->estado_id=2;
-            // $info_validacion->update();
+            $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+            ->where('tipo_validacion_id',1)
+            ->first();
+            $info_validacion->estado_id=2;
+            $info_validacion->update();
 
         try {
             \DB::beginTransaction();
@@ -929,16 +929,19 @@ class TrabajadorController extends Controller
             $documento_identidad->categoria_licencia = $form ? $form->categoria_licencia : null;
             $documento_identidad->temp_persona_id = $temp_person->id;
               // Actualizacion de validaciones 
-            //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
-            //   $validacion = Validacione::where('persona_id',$person->id)->first();
-            //   $validacion->estado_validacion_id=1;
-            //   $validacion->update();
-  
-            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //   ->where('tipo_validacion_id',2)
-            //   ->first();
-            //   $info_validacion->estado_id=2;
-            //   $info_validacion->update();
+              $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+              \Log::info("Las personas ".$person);
+              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+              foreach($listaValidaciones as $validacion){
+                $validacion->estado_validacion_id=1;
+                \Log::info("Actualizado".$validacion);
+                $validacion->update();
+              } 
+              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+              ->where('tipo_validacion_id',2)
+              ->first();
+              $info_validacion->estado_id=2;
+              $info_validacion->update();
               // end
 
             // dd($documento_identidad->toArray());
@@ -1093,18 +1096,25 @@ class TrabajadorController extends Controller
             // $info_direccion_dni->persona_id = $person->id;
             // $info_direccion_dni->temp_persona_id = $temp_person->id;
             $info_direccion_dni->update();
-              // Actualizacion de validaciones 
-            //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+              //Actualizacion de validaciones 
+              $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             //   $validacion = Validacione::where('persona_id',$person->id)->first();
             //   $validacion->estado_validacion_id=1;
             //   $validacion->update();
+
+              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+              foreach($listaValidaciones as $validacion){
+                $validacion->estado_validacion_id=1;
+                \Log::info("Actualizado".$validacion);
+                $validacion->update();
+              } 
   
-            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //   ->where('tipo_validacion_id',3)
-            //   ->first();
-            //   $info_validacion->estado_id=2;
-            //   $info_validacion->update();
-              // end
+              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+              ->where('tipo_validacion_id',3)
+              ->first();
+              $info_validacion->estado_id=2;
+              $info_validacion->update();
+              //end
             \DB::commit();
             $msg = "Direcciones actualizadas exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
@@ -1180,16 +1190,22 @@ class TrabajadorController extends Controller
 
             $registro_idioma->update();
               // Actualizacion de validaciones
-            //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+              $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             //   $validacion = Validacione::where('persona_id',$person->id)->first();
             //   $validacion->estado_validacion_id=1;
             //   $validacion->update();
+              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+              foreach($listaValidaciones as $validacion){
+                $validacion->estado_validacion_id=1;
+            
+                $validacion->update();
+              } 
   
-            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //   ->where('tipo_validacion_id',4)
-            //   ->first();
-            //   $info_validacion->estado_id=2;
-            //   $info_validacion->update();
+              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+              ->where('tipo_validacion_id',4)
+              ->first();
+              $info_validacion->estado_id=2;
+              $info_validacion->update();
               // end
             \DB::commit();
             $msg = "Idiomas actualizados exitosamente!";
@@ -1267,15 +1283,22 @@ class TrabajadorController extends Controller
             $registro_discapacidad->save();
              // Actualizacion de validaciones 
             //  $person = Persona::where('correo_institucional', auth()->user()->email)->first();
-            //  $validacion = Validacione::where('persona_id',$person->id)->first();
-            //  $validacion->estado_validacion_id=1;
-            //  $validacion->update();
+            // //  $validacion = Validacione::where('persona_id',$person->id)->first();
+            // //  $validacion->estado_validacion_id=1;
+            // //  $validacion->update();
+
+            //  $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+            //  foreach($listaValidaciones as $validacion){
+            //    $validacion->estado_validacion_id=1;
+            //    \Log::info("Actualizado".$validacion);
+            //    $validacion->update();
+            //  } 
  
-            //  $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //  ->where('tipo_validacion_id',4)
-            //  ->first();
-            //  $info_validacion->estado_id=2;
-            //  $info_validacion->update();
+             $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+             ->where('tipo_validacion_id',4)
+             ->first();
+             $info_validacion->estado_id=2;
+             $info_validacion->update();
              // end
 
             \DB::commit();
@@ -1348,16 +1371,23 @@ class TrabajadorController extends Controller
             $registro_discapacidad->temp_persona_id = $temp_person->id;
             $registro_discapacidad->update();
               // Actualizacion de validaciones 
-            //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+              $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             //   $validacion = Validacione::where('persona_id',$person->id)->first();
             //   $validacion->estado_validacion_id=1;
             //   $validacion->update();
+
+              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+              foreach($listaValidaciones as $validacion){
+                $validacion->estado_validacion_id=1;
+                \Log::info("Actualizado".$validacion);
+                $validacion->update();
+              } 
   
-            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //   ->where('tipo_validacion_id',4)
-            //   ->first();
-            //   $info_validacion->estado_id=2;
-            //   $info_validacion->update();
+              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+              ->where('tipo_validacion_id',4)
+              ->first();
+              $info_validacion->estado_id=2;
+              $info_validacion->update();
               // end
 
             \DB::commit();
@@ -1564,16 +1594,22 @@ class TrabajadorController extends Controller
                 }
             }
               // Actualizacion de validaciones 
-            //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+              $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             //   $validacion = Validacione::where('persona_id',$person->id)->first();
             //   $validacion->estado_validacion_id=1;
             //   $validacion->update();
+              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+              foreach($listaValidaciones as $validacion){
+                $validacion->estado_validacion_id=1;
+                \Log::info("Actualizado".$validacion);
+                $validacion->update();
+              } 
   
-            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //   ->where('tipo_validacion_id',7)
-            //   ->first();
-            //   $info_validacion->estado_id=2;
-            //   $info_validacion->update();
+              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+              ->where('tipo_validacion_id',7)
+              ->first();
+              $info_validacion->estado_id=2;
+              $info_validacion->update();
               // end
             \DB::commit();
             $msg = "Vacunas actualizadas exitosamente!";
@@ -1937,16 +1973,22 @@ class TrabajadorController extends Controller
             $registro_estudio->temp_persona_id = $temp_person->id;
             $registro_estudio->update();
               // Actualizacion de validaciones 
-            //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+              $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             //   $validacion = Validacione::where('persona_id',$person->id)->first();
             //   $validacion->estado_validacion_id=1;
             //   $validacion->update();
+              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+              foreach($listaValidaciones as $validacion){
+                $validacion->estado_validacion_id=1;
+                \Log::info("Actualizado".$validacion);
+                $validacion->update();
+              } 
   
-            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //   ->where('tipo_validacion_id',5)
-            //   ->first();
-            //   $info_validacion->estado_id=2;
-            //   $info_validacion->update();
+              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+              ->where('tipo_validacion_id',5)
+              ->first();
+              $info_validacion->estado_id=2;
+              $info_validacion->update();
               // end
 
             \DB::commit();
@@ -2029,16 +2071,23 @@ class TrabajadorController extends Controller
             $registro_estudio->temp_persona_id = $temp_person->id;
             $registro_estudio->update();
               // Actualizacion de validaciones 
-            //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+              $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             //   $validacion = Validacione::where('persona_id',$person->id)->first();
             //   $validacion->estado_validacion_id=1;
             //   $validacion->update();
+
+              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+              foreach($listaValidaciones as $validacion){
+                $validacion->estado_validacion_id=1;
+                \Log::info("Actualizado".$validacion);
+                $validacion->update();
+              } 
   
-            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //   ->where('tipo_validacion_id',5)
-            //   ->first();
-            //   $info_validacion->estado_id=2;
-            //   $info_validacion->update();
+              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+              ->where('tipo_validacion_id',8)
+              ->first();
+              $info_validacion->estado_id=2;
+              $info_validacion->update();
               // end
 
             \DB::commit();
@@ -2132,16 +2181,22 @@ class TrabajadorController extends Controller
             $tipo_familiar->update();
 
             // Actualizacion de validaciones 
-            // $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+            $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             // $validacion = Validacione::where('persona_id',$person->id)->first();
             // $validacion->estado_validacion_id=1;
             // $validacion->update();
+            $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+            foreach($listaValidaciones as $validacion){
+              $validacion->estado_validacion_id=1;
+              \Log::info("Actualizado".$validacion);
+              $validacion->update();
+            } 
 
-            // $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            // ->where('tipo_validacion_id',6)
-            // ->first();
-            // $info_validacion->estado_id=2;
-            // $info_validacion->update();
+            $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+            ->where('tipo_validacion_id',6)
+            ->first();
+            $info_validacion->estado_id=2;
+            $info_validacion->update();
             // end         
 
             if($request->hasfile('documento')){
@@ -2504,6 +2559,22 @@ class TrabajadorController extends Controller
             $tipo_familiar->relacion_trabajador = $request->form_familiar["relacion_trabajador"];
             $tipo_familiar->update();
 
+            //   // Actualizacion de validaciones 
+            //   $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+             
+            //   $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+            //   foreach($listaValidaciones as $validacion){
+            //     $validacion->estado_validacion_id=1;
+            //     $validacion->update();
+            //   } 
+  
+            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+            //   ->where('tipo_validacion_id',6)
+            //   ->first();
+            //   $info_validacion->estado_id=2;
+            //   $info_validacion->update();
+            //   // end    
+
             \DB::commit();
             $msg = "Contacto actualizado exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
@@ -2617,6 +2688,21 @@ class TrabajadorController extends Controller
                     $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
                     $documento_legajo->save();
                 }
+                 // Actualizacion de validaciones 
+              $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+             
+              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+              foreach($listaValidaciones as $validacion){
+                $validacion->estado_validacion_id=1;
+                $validacion->update();
+              } 
+  
+              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+              ->where('tipo_validacion_id',9)
+              ->first();
+              $info_validacion->estado_id=2;
+              $info_validacion->update();
+              // end   
                 \DB::commit();
                 $msg = "CV actualizado exitosamente!";
                 return response()->json(['status' => true, 'mensaje' => $msg]);
