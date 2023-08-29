@@ -1,0 +1,241 @@
+<template>
+  <admin-layout>
+    <div class="card">
+      <div class="card-header">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.dependencias.index')">Inicio</inertia-link>
+          </li>
+          <li class="breadcrumb-item">
+            <inertia-link :href="route('escalafon.historial_validaciones')">Historial de Atenciones de Validaciones</inertia-link>
+          </li>
+        </ol>
+      </div>
+      <div class="card-body">
+        <b-alert show variant="success" v-if="$page.props.successMessage">
+          {{ $page.props.successMessage }}</b-alert
+        >
+        <b-alert show variant="danger" v-if="$page.props.errorMessage">
+          {{ $page.props.errorMessage }}
+        </b-alert>
+        <b-row>
+          <b-col sm="12" md="4" lg="4" class="my-1">
+            <b-form-group
+              label="Registros por página: "
+              label-cols-sm="6"
+              label-align-sm="right"
+              label-size="sm"
+              label-for="perPageSelect"
+              class="mb-0"
+            >
+              <b-form-select
+                v-model="perPage"
+                id="perPageSelect"
+                size="sm"
+                :options="pageOptions"
+              ></b-form-select>
+            </b-form-group>
+          </b-col>
+          <b-col sm="12" offset-md="3" md="5" lg="5" class="my-1">
+            <b-form-group
+              label="Buscar: "
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              label-for="filterInput"
+              class="mb-0"
+            >
+              <b-input-group size="sm">
+                <b-form-input
+                  v-model="filter"
+                  type="search"
+                  id="filterInput"
+                  placeholder="Escriba el texto a buscar..."
+                ></b-form-input>
+                <b-input-group-append>
+                  <b-button :disabled="!filter" @click="filter = ''">Limpiar</b-button>
+                </b-input-group-append>
+              </b-input-group>
+            </b-form-group>
+          </b-col>
+        </b-row>
+        <b-table
+          ref="tbl_dependencias"
+          show-empty
+          striped
+          hover
+          bordered
+          small
+          responsive
+          stacked="md"
+          :items="myProvider"
+          :fields="fields"
+          :current-page="currentPage"
+          :per-page="perPage"
+          :filter="filter"
+          :sort-by:sync="sortBy"
+          :sort-desc:sync="sortDesc"
+          :sort-direction="sortDirection"
+          @filtered="onFiltered"
+          empty-text="No hay legajos para mostrar"
+          empty-filtered-text="No hay legajos que coincidan con su búsqueda."
+        >
+          <template v-slot:cell(usuario)="data">
+              {{data.item.user.name}}
+          </template>
+          <template v-slot:cell(accion)="data">
+              {{data.item.statement}}
+          </template>
+          <template v-slot:cell(persona)="data">
+              {{data.item.validacion.persona.nombres}}
+          </template>
+          <template v-slot:cell(condicion)="row">
+              <b-badge v-if="!row.item.deleted_at" variant="success">Activo</b-badge>
+              <b-badge v-else variant="secondary">Inactivo</b-badge>
+          </template>
+         </b-table>
+        <b-row>
+          <b-col offset-md="8" md="4" class="my-1">
+            <b-pagination
+              v-model="currentPage"
+              :total-rows="totalRows"
+              :per-page="perPage"
+              align="fill"
+              size="sm"
+              class="my-0"
+            ></b-pagination>
+          </b-col>
+        </b-row>
+      </div>
+    </div>
+  </admin-layout>
+</template>
+
+<script>
+import AdminLayout from "@/Layouts/AdminLayout";
+import { useAdminNavStore } from '@/Store/admin-nav';
+export default {
+  name: "escalafon.historial_validaciones.index",
+  components: {
+    AdminLayout,
+  },
+  data() {
+    return {
+      fields: [
+        {
+          key: "id",
+          label: "Id",
+          sortable: true,
+          class: "text-center",
+        },
+        {
+          key: "usuario",
+          label: "Usuario",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "accion",
+          label: "Accion",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "persona",
+          label: "Persona Atendida",
+          class: "text-center",
+          sortable: true,
+        },
+        {
+          key: "updated_at",
+          label: "Actualizacion",
+          class: "text-center",
+          sortable: true,
+        },
+        { key: "condicion", label: "Condición", class: "text-center", sortable: true },
+      ],
+      index: 1,
+      totalRows: 1,
+      currentPage: 1,
+      perPage: 15,
+      pageOptions: [30, 50, 100],
+      sortBy: null,
+      sortDesc: false,
+      sortDirection: "asc",
+      filter: null,
+    };
+  },
+  mounted() {
+    const store = useAdminNavStore();
+    store.addPath(["configuracion", "Dependencias"]);
+  },
+  methods: {
+
+    getElementTable(parent_id) {
+      const item = this.dependencias.find(element => element.id === parent_id);
+      return typeof(item) === 'undefined' ? "": item.nombre;
+    },
+    refreshTable() {
+      this.$refs.tbl_dependencias.refresh();
+    },
+    myProvider(ctx) {
+
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage;
+
+      if (ctx.filter !== "" && ctx.filter !== null) {
+        params += "&filter=" + ctx.filter;
+      }
+
+      if (ctx.sortBy !== "" && ctx.sortBy !== null) {
+        params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
+      }
+
+      const promise = axios.get(`escalafon/historial_validaciones${params}`);
+
+      return promise.then((response) => {
+        const legajos = response.data.data;
+        this.totalRows = response.data.total;
+        return legajos || [];
+      });
+    },
+    eliminar(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer desactivar esta Dependencia?", {
+          title: "Desactivar Dependencia",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.delete(route("escalafon.dependencias.destroy", [item.id])).then(()=>{
+              this.refreshTable();
+            });
+          }
+        });
+    },
+    async restaurar(item) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro de querer restaurar esta Dependencia?", {
+          title: "Restaurar Dependencia",
+          okVariant: "primary",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$inertia.post(route("escalafon.dependencias.restore", [item.id])).then(()=> {
+              this.refreshTable();
+            });
+          }
+        });
+    },
+    onFiltered(filteredItems) {
+      this.totalRows = filteredItems.length;
+      this.currentPage = 1;
+    },
+  },
+};
+</script>

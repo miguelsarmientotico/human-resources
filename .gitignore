@@ -17,3 +17,6 @@ yarn-error.log
 /storage/framework/laravel-excel/*
 .editorconfig
 /false
+composer.lock
+yarn.lock
+package-lock.json

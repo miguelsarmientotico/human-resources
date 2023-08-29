@@ -10,6 +10,7 @@ class DocumentosController extends Controller
 {
   public function verDocumento($id)
   {
+    \Log::warning("el path de documento".$id);
     try {
       \Log::warning($id);
       if($id==='null') {
@@ -28,9 +29,11 @@ class DocumentosController extends Controller
         ->first();
       \Log::warning("el path si existe");
       $path = \Storage::path($archivo->path);
+      \Log::warning("el path es".mime_content_type($path));
       $content = file_get_contents($path, true);
       return response($content)->withHeaders([
-        'Content-Type' => mime_content_type($path)
+        'Content-Type' => 'application/pdf'
+        //'Content-Type' => mime_content_type($path)
       ]);
     } catch (\Exception $e) {
       $path = \Storage::path('public/error.pdf');
