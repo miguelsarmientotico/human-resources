@@ -246,7 +246,7 @@
                   <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
                 </div>              
                 <div v-if="this.tamaño_maximo_archivo == false">
-                  <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
+                  <b-alert show variant="danger">(*) El archivo no debe superar los 20 MB.</b-alert>
                 </div>
                 <div v-if="this.has_file == false">
                   <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>

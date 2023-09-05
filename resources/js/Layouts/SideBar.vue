@@ -503,16 +503,16 @@ export default {
           show: this.$permissions.can([{ name: 'Listar Trabajador' }]),
           children: [
             {
-              name: "Datos Personales",
+              name: "Datos Personales2",
               show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
               path: route("trabajador.datos-personales.index"),
               state: false
             },
-            // {
-            //   name: 'Portafolio',
-            //   show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
-            //   path: route("trabajador.datos-personales-otros.index"),
-            // },
+            {
+              name: 'Portafolio',
+              show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
+              path: route("trabajador.datos-personales-otros.index"),
+            },
           ],
           icon: "uil-user",
           state: false
