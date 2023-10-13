@@ -54911,14 +54911,14 @@ var variablestatica = "hola";
           name: 'Listar Trabajador'
         }]),
         children: [{
-          name: "Datos Personales2",
+          name: "Datos Personales",
           show: this.$permissions.can([{
             name: 'Datos_Personales Trabajador'
           }]),
           path: route("trabajador.datos-personales.index"),
           state: false
         }, {
-          name: 'Portafolio',
+          name: 'CV Docente',
           show: this.$permissions.can([{
             name: 'Datos_Personales Trabajador'
           }]),
@@ -59004,6 +59004,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-actividad-servicio",
   props: {
@@ -59016,6 +59032,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref;
 
     return _ref = {
+      type: 'date',
       tamaño_maximo_archivo: null,
       es_pdf: null,
       id_archivo: null,
@@ -59573,6 +59590,44 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-cargos",
   props: {
@@ -59585,6 +59640,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref;
 
     return _ref = {
+      type: 'date',
+      optionsInstitucion: [],
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -59634,6 +59691,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
 
     this.buscarGradosAcademicos();
+    this.buscarInstTipo();
     setTimeout(function () {
       return _this.is_loading = true;
     }, 750);
@@ -59834,6 +59892,33 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
         console.log("Error: " + error);
       });
+    },
+    buscarInstTipo: function buscarInstTipo() {
+      var _this7 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee2() {
+        var me;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                me = _this7;
+                me.optionsInstitucion = [];
+                _context2.next = 4;
+                return axios.get("api/inst_tipos/tipo-instituciones").then(function (response) {
+                  me.optionsInstitucion = response.data;
+                  me.is_loading = true;
+                })["catch"](function (error) {
+                  console.log(error);
+                });
+
+              case 4:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2);
+      }))();
     },
     show_mensaje: function show_mensaje(mensaje, status) {
       var h = this.$createElement;
@@ -61237,6 +61322,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-evento-profesional",
   props: {
@@ -61249,6 +61342,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref, _ref2;
 
     return _ref2 = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -61774,6 +61868,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-evento-social",
   props: {
@@ -61786,6 +61888,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref;
 
     return _ref = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -62375,6 +62478,23 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-experiencia-ext",
   props: {
@@ -62387,6 +62507,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref;
 
     return _ref = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -62979,6 +63100,28 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-experiencia-uni",
   props: {
@@ -62991,6 +63134,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref;
 
     return _ref = {
+      type: 'date',
+      optionsInstitucion: [],
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -63065,6 +63210,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.addActualizar();
     }
 
+    this.buscarInstTipo();
     this.buscarGradosAcademicos();
     setTimeout(function () {
       return _this.is_loading = true;
@@ -63189,6 +63335,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
       var j = 0;
       var state = false;
+      console.log("Listo", this.expDocenciaForm);
       this.expDocenciaForm.forEach(function (element) {
         if (!element.institucion || element.institucion == '' || !element.regimen_dedicacion || element.regimen_dedicacion == '' || !element.categoria_docente || element.categoria_docente == '' || !element.fecha_inicio || element.fecha_inicio == '' || !element.fecha_fin || element.fecha_fin == '' || !_this4.expDocenciaForm[j].validation_file) {
           console.log("Falta validar");
@@ -63216,6 +63363,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         formData.append("documentos[".concat(i, "]"), element.file_doc);
         i++;
       });
+      console.log(this.expDocenciaForm);
       var json1 = JSON.stringify(this.expDocenciaForm);
       formData.append("experiencia", json1);
       axios.post(route("trabajador.cvexpdocentes.store"), formData).then(function (response) {
@@ -63242,8 +63390,35 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         console.log("Error: " + error);
       });
     },
-    actualizar: function actualizar() {
+    buscarInstTipo: function buscarInstTipo() {
       var _this6 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee2() {
+        var me;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                me = _this6;
+                me.optionsInstitucion = [];
+                _context2.next = 4;
+                return axios.get("api/inst_tipos/tipo-instituciones").then(function (response) {
+                  me.optionsInstitucion = response.data;
+                  me.is_loading = true;
+                })["catch"](function (error) {
+                  console.log(error);
+                });
+
+              case 4:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2);
+      }))();
+    },
+    actualizar: function actualizar() {
+      var _this7 = this;
 
       console.log("Voy aditar");
       var config = {
@@ -63259,25 +63434,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           i++;
         }
       });
+      console.log(this.expDocenciaForm);
       var json1 = JSON.stringify(this.expDocenciaForm);
       formData.append("experiencia", json1);
       axios.post(route("trabajador.actualizar-exp-docente", 18), formData).then(function (response) {
-        _this6.accion = "Mostrar";
+        _this7.accion = "Mostrar";
         console.log("Ingrese");
         var j = 0;
         response.data.listaExperiencia.forEach(function (element) {
-          _this6.expDocenciaForm[j].id = element.id;
-          _this6.expDocenciaForm[j].archivo_id = element.archivo_id;
-          _this6.expDocenciaForm[j].update_file = false;
-          _this6.expDocenciaForm[j].remove = false;
+          _this7.expDocenciaForm[j].id = element.id;
+          _this7.expDocenciaForm[j].archivo_id = element.archivo_id;
+          _this7.expDocenciaForm[j].update_file = false;
+          _this7.expDocenciaForm[j].remove = false;
           j++;
         });
 
-        _this6.show_mensaje(response.data.mensaje, response.data.status);
+        _this7.show_mensaje(response.data.mensaje, response.data.status);
 
-        _this6.$forceUpdate();
+        _this7.$forceUpdate();
       })["catch"](function (error) {
-        _this6.$forceUpdate();
+        _this7.$forceUpdate();
 
         console.log("Error: " + error);
       });
@@ -63554,6 +63730,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-honores",
   props: {
@@ -63566,6 +63749,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref;
 
     return _ref = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -64507,6 +64691,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-menbresia-actual",
   props: {
@@ -64519,6 +64715,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref;
 
     return _ref = {
+      optionPais: [],
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -64573,6 +64770,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.addActualizar();
     }
 
+    this.loadPaises();
     this.buscarGradosAcademicos();
     setTimeout(function () {
       return _this.is_loading = true;
@@ -64684,7 +64882,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var state = false;
       this.menbresiaForm.forEach(function (element) {
         if (!element.organizacion || element.organizacion == '' || !element.pais || element.pais == '' || !element.estado || element.estado == '' || !_this4.menbresiaForm[j].validation_file) {
-          _this4.show_mensaje("Corregir en Membresia " + (j + 1), false);
+          _this4.show_mensaje("Corregir en Membresía " + (j + 1), false);
 
           state = true;
         }
@@ -64735,8 +64933,31 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         console.log("Error: " + error);
       });
     },
-    actualizar: function actualizar() {
+    loadPaises: function loadPaises() {
       var _this6 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee2() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.next = 2;
+                return axios.get("api/ubigeos/paises").then(function (response) {
+                  _this6.optionPais = response.data;
+                })["catch"](function (error) {
+                  console.log(error);
+                });
+
+              case 2:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2);
+      }))();
+    },
+    actualizar: function actualizar() {
+      var _this7 = this;
 
       console.log("Voy aditar");
       var config = {
@@ -64755,22 +64976,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var json1 = JSON.stringify(this.menbresiaForm);
       formData.append("membresia", json1);
       axios.post(route("trabajador.actualizar-membresia-docente", 18), formData).then(function (response) {
-        _this6.accion = "Mostrar";
+        _this7.accion = "Mostrar";
         console.log("Ingrese");
         var j = 0;
         response.data.listaMembresia.forEach(function (element) {
-          _this6.menbresiaForm[j].id = element.id;
-          _this6.menbresiaForm[j].archivo_id = element.archivo_id;
-          _this6.menbresiaForm[j].update_file = false;
-          _this6.menbresiaForm[j].remove = false;
+          _this7.menbresiaForm[j].id = element.id;
+          _this7.menbresiaForm[j].archivo_id = element.archivo_id;
+          _this7.menbresiaForm[j].update_file = false;
+          _this7.menbresiaForm[j].remove = false;
           j++;
         });
 
-        _this6.show_mensaje(response.data.mensaje, response.data.status);
+        _this7.show_mensaje(response.data.mensaje, response.data.status);
 
-        _this6.$forceUpdate();
+        _this7.$forceUpdate();
       })["catch"](function (error) {
-        _this6.$forceUpdate();
+        _this7.$forceUpdate();
 
         console.log("Error: " + error);
       });
@@ -65094,6 +65315,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-publicacion",
   props: {
@@ -65106,6 +65343,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     var _ref;
 
     return _ref = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -125563,13 +125801,64 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.dependencias.show",
-  props: ["info_validaciones", "info_validacion", "temp_info_familiares", "info_familiares", "persona_id"],
+  props: ["info_validaciones", "info_validacion", "temp_info_familiares", "info_familiares", "persona_id", "persona"],
   components: {
     ValidacionLayout: _Layouts_ValidacionLayout__WEBPACK_IMPORTED_MODULE_1__["default"],
     TableCargoLaboral: _Components_Tables_TableCargoLaboral__WEBPACK_IMPORTED_MODULE_2__["default"],
@@ -205300,7 +205589,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  /* estilo label */\n.label[data-v-290fc630] {\n    color: #74788D;\n    font-size: 14px;\n    font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-290fc630]{\n    border: #74788D solid 1px;\n}\n.truncate-text[data-v-290fc630] {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.custom-tabs[data-v-290fc630] {\n    background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-290fc630]::after {\n  content: '*';\n  color: red;\n}\n.required-label[data-v-290fc630] {\n  display: inline-block;\n  margin-right: 5px;\n}\n.required-indicator[data-v-290fc630] {\n  position: absolute;\n  top: 0;\n  left: 100%;\n  margin-left: 5px;\n  color: red;\n}\n.curtain[data-v-290fc630] {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background-color: black;\n  z-index: 999;\n  transition: opacity 0.5s ease-in-out;\n  opacity: 0;\n}\n.curtain-enter-active[data-v-290fc630],\n.curtain-leave-active[data-v-290fc630] {\n  opacity: 1;\n}\n\n\n  ", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  /* estilo label */\n.label[data-v-290fc630] {\n    color: #74788D;\n    font-size: 14px;\n    font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-290fc630]{\n    border: #74788D solid 1px;\n}\n.truncate-text[data-v-290fc630] {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n.custom-tabs[data-v-290fc630] {\n    background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-290fc630]::after {\n  content: '*';\n  color: red;\n}\n.required-label[data-v-290fc630] {\n  display: inline-block;\n  margin-right: 5px;\n}\n.required-indicator[data-v-290fc630] {\n  position: absolute;\n  top: 0;\n  left: 100%;\n  margin-left: 5px;\n  color: red;\n}\n.curtain[data-v-290fc630] {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background-color: black;\n  z-index: 999;\n  transition: opacity 0.5s ease-in-out;\n  opacity: 0;\n}\n.curtain-enter-active[data-v-290fc630],\n.curtain-leave-active[data-v-290fc630] {\n  opacity: 1;\n}\n\n\n  ", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205324,7 +205613,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-386ac0ec] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-386ac0ec]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-386ac0ec] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-386ac0ec] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-386ac0ec]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-386ac0ec] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-386ac0ec] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-386ac0ec] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-386ac0ec]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-386ac0ec] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-386ac0ec] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-386ac0ec]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-386ac0ec] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-386ac0ec] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205396,7 +205685,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-4206a718] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-4206a718]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-4206a718] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-4206a718] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-4206a718]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-4206a718] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-4206a718] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-4206a718] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-4206a718]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-4206a718] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-4206a718] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-4206a718]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-4206a718] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-4206a718] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205420,7 +205709,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5b9eea75] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5b9eea75]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5b9eea75] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5b9eea75] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5b9eea75]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5b9eea75] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5b9eea75] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5b9eea75] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5b9eea75]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5b9eea75] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5b9eea75] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5b9eea75]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5b9eea75] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5b9eea75] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205444,7 +205733,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-23324d41] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-23324d41]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-23324d41] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-23324d41] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-23324d41]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-23324d41] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-23324d41] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n.curtain[data-v-23324d41] {\nposition: fixed;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nbackground-color: black;\nz-index: 999;\ntransition: opacity 0.5s ease-in-out;\nopacity: 0;\n}\n.curtain-enter-active[data-v-23324d41],\n.curtain-leave-active[data-v-23324d41] {\nopacity: 1;\n}\n\n\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-23324d41] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-23324d41]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-23324d41] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-23324d41] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-23324d41]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-23324d41] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-23324d41] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n.curtain[data-v-23324d41] {\nposition: fixed;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nbackground-color: black;\nz-index: 999;\ntransition: opacity 0.5s ease-in-out;\nopacity: 0;\n}\n.curtain-enter-active[data-v-23324d41],\n.curtain-leave-active[data-v-23324d41] {\nopacity: 1;\n}\n\n\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205468,7 +205757,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5fea8890] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5fea8890]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5fea8890] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5fea8890] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5fea8890]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5fea8890] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5fea8890] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5fea8890] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5fea8890]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5fea8890] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5fea8890] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5fea8890]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5fea8890] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5fea8890] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205492,7 +205781,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-52772455] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-52772455]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-52772455] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-52772455] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-52772455]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-52772455] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-52772455] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-52772455] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-52772455]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-52772455] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-52772455] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-52772455]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-52772455] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-52772455] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205540,7 +205829,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5a8f8457] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5a8f8457]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5a8f8457] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5a8f8457] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5a8f8457]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5a8f8457] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5a8f8457] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5a8f8457] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5a8f8457]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5a8f8457] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5a8f8457] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5a8f8457]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5a8f8457] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5a8f8457] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205564,7 +205853,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-4aa0809a] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-4aa0809a]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-4aa0809a] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-4aa0809a] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-4aa0809a]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-4aa0809a] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-4aa0809a] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-4aa0809a] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-4aa0809a]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-4aa0809a] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-4aa0809a] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-4aa0809a]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-4aa0809a] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-4aa0809a] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -306705,7 +306994,7 @@ var render = function() {
                                               ),
                                               _c("span", [_vm._v(" ")]),
                                               _vm._v(" "),
-                                              subtab.name === "Portafolio"
+                                              subtab.name === "CV Docente"
                                                 ? _c(
                                                     "div",
                                                     [
@@ -308122,7 +308411,6 @@ var render = function() {
                       attrs: {
                         label: "Fecha examén:",
                         "label-size": "sm",
-                        state: _vm.validar_fecha,
                         "invalid-feedback": "Debe fijar la fecha del exámen"
                       }
                     },
@@ -308131,6 +308419,7 @@ var render = function() {
                         staticClass: "mb-2 input",
                         attrs: {
                           disabled: _vm.accion == "Mostrar",
+                          state: _vm.validar_fecha,
                           size: "sm",
                           placeholder: "Fijar fecha exámen",
                           "date-format-options": {
@@ -310986,19 +311275,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha_inicio,
@@ -311055,19 +311338,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha_fin,
@@ -311378,75 +311655,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -311643,14 +311857,15 @@ var render = function() {
                                       _c(
                                         "b-form-group",
                                         {
-                                          class: {
-                                            required: !input.institucion
-                                          },
+                                          staticClass: "label",
                                           attrs: {
-                                            label: "Institución",
+                                            "label-size": "sm",
+                                            id: "input-group-21",
+                                            label: "Institucion:",
+                                            "label-for": "input-2",
                                             "invalid-feedback": input.institucion
                                               ? null
-                                              : "Campo Institución obligatorio",
+                                              : "Campo institución obligatorio",
                                             state:
                                               !input.institucion && _vm.save
                                                 ? false
@@ -311658,12 +311873,22 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-input", {
+                                          _c("v-select", {
                                             staticClass: "input",
+                                            staticStyle: {
+                                              "border-radius": "8px"
+                                            },
                                             attrs: {
-                                              readonly: _vm.accion == "Mostrar",
-                                              placeholder: "Institución",
-                                              autocomplete: "off",
+                                              size: "sm",
+                                              options: _vm.optionsInstitucion,
+                                              label: "text",
+                                              value: "text",
+                                              reduce: function(institucion) {
+                                                return institucion.text
+                                              },
+                                              placeholder:
+                                                "Búsqueda por nombre de la institución",
+                                              disabled: _vm.accion == "Mostrar",
                                               trim: ""
                                             },
                                             model: {
@@ -311677,21 +311902,7 @@ var render = function() {
                                               },
                                               expression: "input.institucion"
                                             }
-                                          }),
-                                          _vm._v(" "),
-                                          _c(
-                                            "span",
-                                            {
-                                              staticClass: "required",
-                                              staticStyle: {
-                                                position: "absolute",
-                                                top: "0",
-                                                left: "0",
-                                                color: "red"
-                                              }
-                                            },
-                                            [_vm._v("*")]
-                                          )
+                                          })
                                         ],
                                         1
                                       )
@@ -311780,19 +311991,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha_inicio,
@@ -311849,19 +312054,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha_fin,
@@ -312172,75 +312371,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -314481,19 +314617,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha,
@@ -314800,75 +314930,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -315208,19 +315275,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha,
@@ -315527,75 +315588,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -316086,19 +316084,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha_inicio,
@@ -316155,19 +316147,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha_fin,
@@ -316478,75 +316464,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -316743,14 +316666,15 @@ var render = function() {
                                       _c(
                                         "b-form-group",
                                         {
-                                          class: {
-                                            required: !input.institucion
-                                          },
+                                          staticClass: "label",
                                           attrs: {
-                                            label: "Institución",
+                                            "label-size": "sm",
+                                            id: "input-group-21",
+                                            label: "Institucion:",
+                                            "label-for": "input-2",
                                             "invalid-feedback": input.institucion
                                               ? null
-                                              : "Campo Institución obligatorio",
+                                              : "Campo institución obligatorio",
                                             state:
                                               !input.institucion && _vm.save
                                                 ? false
@@ -316758,12 +316682,22 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-input", {
+                                          _c("v-select", {
                                             staticClass: "input",
+                                            staticStyle: {
+                                              "border-radius": "8px"
+                                            },
                                             attrs: {
-                                              readonly: _vm.accion == "Mostrar",
-                                              placeholder: "Institución",
-                                              autocomplete: "off",
+                                              size: "sm",
+                                              options: _vm.optionsInstitucion,
+                                              label: "text",
+                                              value: "text",
+                                              reduce: function(institucion) {
+                                                return institucion.text
+                                              },
+                                              placeholder:
+                                                "Búsqueda por nombre de la institución",
+                                              disabled: _vm.accion == "Mostrar",
                                               trim: ""
                                             },
                                             model: {
@@ -316777,21 +316711,7 @@ var render = function() {
                                               },
                                               expression: "input.institucion"
                                             }
-                                          }),
-                                          _vm._v(" "),
-                                          _c(
-                                            "span",
-                                            {
-                                              staticClass: "required",
-                                              staticStyle: {
-                                                position: "absolute",
-                                                top: "0",
-                                                left: "0",
-                                                color: "red"
-                                              }
-                                            },
-                                            [_vm._v("*")]
-                                          )
+                                          })
                                         ],
                                         1
                                       )
@@ -316822,45 +316742,27 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-select", {
-                                            staticClass: "mt-0 input",
+                                          _c("v-select", {
+                                            staticClass: "input",
+                                            staticStyle: {
+                                              "border-radius": "8px"
+                                            },
                                             attrs: {
                                               size: "sm",
-                                              disabled: _vm.accion == "Mostrar",
                                               options:
                                                 _vm.listaRegimenDedicacion,
+                                              label: "text",
+                                              value: "text",
+                                              reduce: function(
+                                                regimen_dedicacion
+                                              ) {
+                                                return regimen_dedicacion.text
+                                              },
+                                              placeholder:
+                                                "Seleccione dedicación",
+                                              disabled: _vm.accion == "Mostrar",
                                               trim: ""
                                             },
-                                            scopedSlots: _vm._u(
-                                              [
-                                                {
-                                                  key: "first",
-                                                  fn: function() {
-                                                    return [
-                                                      _c(
-                                                        "option",
-                                                        {
-                                                          attrs: {
-                                                            disabled: ""
-                                                          },
-                                                          domProps: {
-                                                            value: null
-                                                          }
-                                                        },
-                                                        [
-                                                          _vm._v(
-                                                            "Seleccione dedicación"
-                                                          )
-                                                        ]
-                                                      )
-                                                    ]
-                                                  },
-                                                  proxy: true
-                                                }
-                                              ],
-                                              null,
-                                              true
-                                            ),
                                             model: {
                                               value: input.regimen_dedicacion,
                                               callback: function($$v) {
@@ -317015,19 +316917,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha_inicio,
@@ -317084,19 +316980,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha_fin,
@@ -317407,75 +317297,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -317525,7 +317352,9 @@ var render = function() {
                           )
                         ]
                       )
-                    : _vm._e()
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _c("br")
                 ],
                 1
               )
@@ -317597,11 +317426,7 @@ var render = function() {
                       _c(
                         "b-nav-item",
                         {
-                          attrs: {
-                            role: "presentation",
-                            href: "#",
-                            disabled: _vm.accion == "Mostrar"
-                          },
+                          attrs: { role: "presentation", href: "#" },
                           on: { click: _vm.add }
                         },
                         [
@@ -317819,19 +317644,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.anio,
@@ -318138,75 +317957,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -319022,7 +318778,7 @@ var render = function() {
                 [
                   _c(
                     "b-tab",
-                    { attrs: { title: "Membresia #" + (i + 1), active: "" } },
+                    { attrs: { title: "Membresía #" + (i + 1), active: "" } },
                     [
                       _c(
                         "b-card-text",
@@ -319144,12 +318900,21 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-input", {
-                                            staticClass: "input",
+                                          _c("v-select", {
+                                            staticClass: "mt-0 input",
+                                            staticStyle: {
+                                              "border-radius": "8px"
+                                            },
                                             attrs: {
-                                              readonly: _vm.accion == "Mostrar",
-                                              placeholder: "País",
-                                              autocomplete: "off",
+                                              options: _vm.optionPais,
+                                              label: "text",
+                                              value: "text",
+                                              reduce: function(pais) {
+                                                return pais.text
+                                              },
+                                              placeholder:
+                                                "Búsqueda por nombre de país",
+                                              disabled: _vm.accion == "Mostrar",
                                               trim: ""
                                             },
                                             model: {
@@ -319544,75 +319309,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -320092,19 +319794,13 @@ var render = function() {
                                           }
                                         },
                                         [
-                                          _c("b-form-datepicker", {
-                                            staticClass: "input",
+                                          _c("b-form-input", {
                                             attrs: {
+                                              id: "type-" + _vm.type,
+                                              type: "date",
                                               disabled: _vm.accion == "Mostrar",
                                               placeholder: "Fijar fecha",
-                                              "date-format-options": {
-                                                year: "numeric",
-                                                month: "numeric",
-                                                day: "numeric"
-                                              },
-                                              id: "datepicker-dateformat2",
-                                              locale: "es-ES",
-                                              trim: ""
+                                              locale: "es-ES"
                                             },
                                             model: {
                                               value: input.fecha,
@@ -320411,75 +320107,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -321159,75 +320792,12 @@ var render = function() {
               )
             : _vm._e(),
           _vm._v(" "),
-          _vm.accion != "Mostrar"
-            ? _c(
-                "div",
-                [
-                  _c(
-                    "b-form-group",
-                    {
-                      staticClass: "text-center",
-                      attrs: {
-                        state: _vm.validar_declaracion_jurada,
-                        "invalid-feedback":
-                          "Debe Aceptar los Términos y Condiciones"
-                      }
-                    },
-                    [
-                      _c(
-                        "b-alert",
-                        {
-                          staticClass: "text-left border rounded y m-3 p-3",
-                          attrs: { show: "", variant: "primary", size: "sm" }
-                        },
-                        [
-                          _c(
-                            "b-form-checkbox",
-                            {
-                              staticStyle: {
-                                "font-size": "14px",
-                                "font-family": "'Poppins',",
-                                display: "-webkit-box",
-                                "-webkit-line-clamp": "2 !important",
-                                "-webkit-box-orient": "horizontal"
-                              },
-                              attrs: { size: "sm" },
-                              model: {
-                                value: _vm.infoDocAneCV.desclaracion_jurada,
-                                callback: function($$v) {
-                                  _vm.$set(
-                                    _vm.infoDocAneCV,
-                                    "desclaracion_jurada",
-                                    $$v
-                                  )
-                                },
-                                expression: "infoDocAneCV.desclaracion_jurada"
-                              }
-                            },
-                            [
-                              _c("b", [_vm._v("Importante: ")]),
-                              _vm._v(
-                                "Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal."
-                              )
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              )
-            : _vm._e(),
-          _vm._v(" "),
           _c(
             "b-row",
             [
               _c(
                 "b-col",
-                { staticClass: "text-center" },
+                { staticClass: "text-center mb-3" },
                 [
                   _vm.accion == "Crear"
                     ? _c(
@@ -326568,7 +326138,7 @@ var render = function() {
                           }
                         },
                         [
-                          _vm._v("\n          Añadir hijo/a "),
+                          _vm._v("\n          Añadir familiar "),
                           _c("b-icon", { attrs: { icon: "plus-square" } })
                         ],
                         1
@@ -414923,6 +414493,124 @@ var render = function() {
     "validacion-layout",
     { attrs: { info_validaciones: _vm.info_validaciones } },
     [
+      _c(
+        "b-card",
+        {
+          staticStyle: {
+            "font-size": "16px",
+            "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
+          },
+          attrs: {
+            "border-variant": "dark",
+            "header-border-variant": "dark",
+            header: "Datos Personales del Trabajador",
+            "header-text-variant": "white",
+            "header-tag": "header",
+            "header-bg-variant": "darkred",
+            "body-bg-variant": "white",
+            "body-border-variant": "dark",
+            footer: " ",
+            "footer-tag": "footer",
+            "footer-bg-variant": "darkred",
+            "footer-border-variant": "dark",
+            align: "center"
+          }
+        },
+        [
+          _c(
+            "b-card-text",
+            [
+              _c(
+                "b-row",
+                [
+                  _c(
+                    "b-col",
+                    { staticClass: "text-right" },
+                    [
+                      _c(
+                        "b-badge",
+                        { attrs: { variant: "darkred", align: "right" } },
+                        [_vm._v("Nombres:")]
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c("b-col", { staticClass: "text-left" }, [
+                    _c("span", [
+                      _c("b", [
+                        _vm._v(" " + _vm._s(this.persona.nombres) + " ")
+                      ])
+                    ])
+                  ])
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "b-row",
+                [
+                  _c(
+                    "b-col",
+                    { staticClass: "text-right" },
+                    [
+                      _c(
+                        "b-badge",
+                        { attrs: { variant: "darkred", align: "right" } },
+                        [_vm._v("Apellido Paterno:")]
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c("b-col", { staticClass: "text-left" }, [
+                    _c("span", [
+                      _c("b", [
+                        _vm._v(
+                          " " + _vm._s(this.persona.apellido_paterno) + " "
+                        )
+                      ])
+                    ])
+                  ])
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "b-row",
+                [
+                  _c(
+                    "b-col",
+                    { staticClass: "text-right" },
+                    [
+                      _c(
+                        "b-badge",
+                        { attrs: { variant: "darkred", align: "right" } },
+                        [_vm._v("Apellido Materno:")]
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c("b-col", { staticClass: "text-left" }, [
+                    _c("span", [
+                      _c("b", [
+                        _vm._v(
+                          " " + _vm._s(this.persona.apellido_materno) + " "
+                        )
+                      ])
+                    ])
+                  ])
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
       _c("div", { staticClass: "card" }, [
         _c(
           "div",
@@ -442919,7 +442607,7 @@ var render = function() {
           ),
           _vm._v(" "),
           _c("li", { staticClass: "breadcrumb-item active" }, [
-            _vm._v(_vm._s(_vm.accion) + " Portafolio")
+            _vm._v(_vm._s(_vm.accion) + " CV ")
           ])
         ])
       ]),
@@ -443076,7 +442764,7 @@ var render = function() {
                                 }
                               }),
                               _vm._v(
-                                "\n                    Menbresias\n                  "
+                                "\n                    Membresias\n                  "
                               )
                             ]
                           },

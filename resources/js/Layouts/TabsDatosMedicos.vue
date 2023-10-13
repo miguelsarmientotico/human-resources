@@ -33,12 +33,12 @@
             <b-form-group label="Fecha examén:" 
               style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
               label-size="sm"
-              :state="validar_fecha"
               invalid-feedback="Debe fijar la fecha del exámen"
             >
               <b-form-datepicker
                     v-model="infoMedicaForm.fecha_examen"
                     :disabled="accion == 'Mostrar'"
+                    :state="validar_fecha"
                     size="sm"
                     class="mb-2 input"
                     placeholder="Fijar fecha exámen"

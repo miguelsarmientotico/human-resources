@@ -8,7 +8,7 @@
                 >Trabajador otros</inertia-link
               >
             </li>
-            <li class="breadcrumb-item active">{{ accion }} Portafolio</li>
+            <li class="breadcrumb-item active">{{ accion }} CV </li>
           </ol>
         </div>
         
@@ -100,7 +100,7 @@
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
                     <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Menbresias
+                    Membresias
                   </template>
                     <b-card-text>
                       <b-container fluid>

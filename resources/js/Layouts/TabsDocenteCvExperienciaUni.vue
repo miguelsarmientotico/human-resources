@@ -29,24 +29,26 @@
 
                   <!--institucion-->
                   <b-col cols="6">
-                    <b-form-group 
-                    label="Institución"
-                    :class="{ 'required': !input.institucion }"
-                    :invalid-feedback="input.institucion ? null : 'Campo Institución obligatorio'"
+               
+                    <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2"
+                      class="label"
+                      :invalid-feedback="input.institucion ? null : 'Campo institución obligatorio'"
                     :state="(!input.institucion && save) ? false : true"
-                    >                     
-                      <b-form-input
-                      v-model="input.institucion"
-                      :readonly="accion == 'Mostrar'"
-                      class="input"
-                      placeholder="Institución"
-                      autocomplete="off"
-                      trim
-                      ></b-form-input>
-                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
-                                        
-                    </b-form-group>
-                    
+                    >
+                    <v-select
+                        size="sm"
+                        v-model="input.institucion"
+                        :options="optionsInstitucion"
+                        class="input"
+                        style="border-radius:8px;"
+                        label="text"
+                        value="text"
+                        :reduce="(institucion) => institucion.text"
+                        placeholder="Búsqueda por nombre de la institución"
+                        :disabled="accion == 'Mostrar'"
+                        trim
+                    />
+                </b-form-group>
                   </b-col>
                      <!--institucion-->
                   <b-col cols="6">
@@ -55,18 +57,21 @@
                     :invalid-feedback="input.regimen_dedicacion ? null : 'Campo Regimen dedición obligatorio'"
                     :state="(!input.regimen_dedicacion && save) ? false : true"
                     >
-                      <b-form-select
-                      v-model="input.regimen_dedicacion"
-                      size="sm"
-                      :disabled="accion == 'Mostrar'"
-                      :options="listaRegimenDedicacion"
-                      class="mt-0 input"
-                      trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione dedicación</option>
-                      </template>
-                    </b-form-select>
+
+                    <v-select
+                        size="sm"
+                        v-model="input.regimen_dedicacion"
+                        :options="listaRegimenDedicacion"
+                        class="input"
+                        style="border-radius:8px;"
+                        label="text"
+                        value="text"
+                        :reduce="(regimen_dedicacion) => regimen_dedicacion.text"
+                        placeholder="Seleccione dedicación"
+                        :disabled="accion == 'Mostrar'"
+                        trim
+                    />
+              
                     <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                     </b-form-group>
                   </b-col>
@@ -101,7 +106,7 @@
                       :invalid-feedback="input.fecha_inicio ? null : 'Campo Fecha Inicio obligatorio'"
                       :state="(!input.fecha_inicio && save) ? false : true"
                       >
-                        <b-form-datepicker
+                        <!-- <b-form-datepicker
                           v-model="input.fecha_inicio"
                           :disabled="accion == 'Mostrar'"
                           placeholder="Fijar fecha"
@@ -111,7 +116,15 @@
                           locale="es-ES"
                           trim
                           >
-                        </b-form-datepicker>
+                        </b-form-datepicker> -->
+                        <b-form-input
+                          :id="`type-${type}`"
+                          type="date"
+                          v-model="input.fecha_inicio"
+                          :disabled="accion == 'Mostrar'"
+                          placeholder="Fijar fecha"
+                          locale="es-ES"
+                        ></b-form-input>
                         <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                     </b-form-group>
                   </b-col>
@@ -123,7 +136,7 @@
                       :invalid-feedback="input.fecha_fin ? null : 'Campo Fecha Fin obligatorio'"
                       :state="(!input.fecha_fin && save) ? false : true"
                       >
-                        <b-form-datepicker
+                        <!-- <b-form-datepicker
                           v-model="input.fecha_fin"
                           :disabled="accion == 'Mostrar'"
                           placeholder="Fijar fecha"
@@ -133,7 +146,15 @@
                           locale="es-ES"
                           trim
                           >
-                        </b-form-datepicker>
+                        </b-form-datepicker> -->
+                        <b-form-input
+                          :id="`type-${type}`"
+                          type="date"
+                          v-model="input.fecha_fin"
+                          :disabled="accion == 'Mostrar'"
+                          placeholder="Fijar fecha"
+                          locale="es-ES"
+                        ></b-form-input>
                         <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                     </b-form-group>
                   </b-col>
@@ -218,7 +239,7 @@
               <div v-if="this.tamaño_maximo_archivo == false">
                 <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
               </div>
-              <div v-if="accion != 'Mostrar'">          
+              <!-- <div v-if="accion != 'Mostrar'">          
                 <b-form-group
                   :state="validar_declaracion_jurada"
                   invalid-feedback="Debe Aceptar los Términos y Condiciones"
@@ -230,11 +251,11 @@
                     "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
                   </b-alert>
                 </b-form-group>
-              </div>
+              </div> -->
             
           <!-- </b-row> -->
         <b-row>
-          <b-col class="text-center">
+          <b-col class="text-center mb-3">
               <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
               <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
             >
@@ -250,6 +271,7 @@
               <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
               Actualizar / Registrar
             </b-button>
+            <br>
           </b-col>
         </b-row>
       </b-card>
@@ -267,6 +289,8 @@ export default {
   },
   data() {
     return {
+      type: 'date',
+      optionsInstitucion: [],
       currentTab: 0,
       tamaño_maximo_archivo:null,
       es_pdf:null,
@@ -364,6 +388,7 @@ export default {
     this.accion = "Mostrar";
     this.addActualizar();
     }
+    this.buscarInstTipo();
     this.buscarGradosAcademicos();
     setTimeout(() => this.is_loading = true, 750);
   },
@@ -482,6 +507,7 @@ export default {
   validarCampos(){
     var j = 0;
     var state = false;
+    console.log("Listo",this.expDocenciaForm);
     this.expDocenciaForm.forEach(element => {
       if(   !element.institucion  || element.institucion ==''
          || !element.regimen_dedicacion || element.regimen_dedicacion =='' 
@@ -514,6 +540,7 @@ export default {
       formData.append(`documentos[${i}]`, element.file_doc);
       i++;
     });
+    console.log(this.expDocenciaForm);
     const json1 = JSON.stringify(this.expDocenciaForm);
     formData.append("experiencia", json1);
     axios
@@ -539,6 +566,19 @@ export default {
         console.log("Error: " + error);
       });
   },
+  async buscarInstTipo() {
+      let me = this;
+      me.optionsInstitucion = [];
+      await axios
+        .get(`api/inst_tipos/tipo-instituciones`)
+        .then(function (response) {
+          me.optionsInstitucion = response.data;
+          me.is_loading = true;
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
+    },
   actualizar(){
     console.log("Voy aditar");      
     const config = {
@@ -555,6 +595,7 @@ export default {
         i++;
       }
     });
+    console.log(this.expDocenciaForm);
     const json1 = JSON.stringify(this.expDocenciaForm);
     formData.append("experiencia", json1);
 

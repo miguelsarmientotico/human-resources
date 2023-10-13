@@ -1,5 +1,56 @@
 <template>
   <validacion-layout :info_validaciones="info_validaciones">
+
+            <b-card
+              style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+              border-variant="dark"
+              header-border-variant="dark"
+              header= "Datos Personales del Trabajador"
+              header-text-variant="white"
+              header-tag="header"
+              header-bg-variant="darkred"
+              body-bg-variant="white"
+              body-border-variant="dark"
+              footer=" "
+              footer-tag="footer"
+              footer-bg-variant="darkred"
+              footer-border-variant="dark"
+              align="center"
+            >
+              <b-card-text>
+                <!-- Header and footers variants. -->
+                <b-row>
+                  <b-col class="text-right">
+                    <b-badge variant="darkred" align="right">Nombres:</b-badge>
+                  </b-col>
+                  <b-col class="text-left">
+                    <span>
+                      <b> {{this.persona.nombres}} </b>
+                    </span>
+                  </b-col>
+                </b-row>
+                <b-row>
+                  <b-col class="text-right">
+                    <b-badge variant="darkred" align="right">Apellido Paterno:</b-badge>
+                  </b-col>
+                  <b-col class="text-left">
+                    <span>
+                      <b> {{this.persona.apellido_paterno}} </b>
+                    </span>
+                  </b-col>
+                </b-row>
+                <b-row>
+                  <b-col class="text-right">
+                    <b-badge variant="darkred" align="right">Apellido Materno:</b-badge>
+                  </b-col>
+                  <b-col class="text-left">
+                    <span>
+                      <b> {{this.persona.apellido_materno}} </b>
+                    </span>
+                  </b-col>
+                </b-row>
+              </b-card-text>
+            </b-card>
     <div class="card">
       <div class="card-header">
         <b-row>
@@ -160,6 +211,7 @@ export default {
     "temp_info_familiares",
     "info_familiares",
     "persona_id",
+    "persona"
   ],
   components: {
     ValidacionLayout,

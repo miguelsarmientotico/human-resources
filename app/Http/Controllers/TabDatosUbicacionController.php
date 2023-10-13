@@ -10,6 +10,7 @@ use App\Models\TempInfoDireccion;
 use App\Models\InfoDireccion;
 use App\Models\TipoValidacione;
 use App\Models\Ubigeo;
+use App\Models\TempPersona;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -21,7 +22,9 @@ class TabDatosUbicacionController extends Controller
   }
 
   public function showTab(InfoValidacion $info_validacion){
-
+    $temp_persona = TempPersona::select('*')
+    ->where('info_validacion_id', $info_validacion->id)
+    ->first();
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')

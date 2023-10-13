@@ -78,7 +78,7 @@
                       :invalid-feedback="input.fecha ? null : 'Campo Fecha Obtención obligatorio'"
                       :state="(!input.fecha && save) ? false : true"
                       >
-                        <b-form-datepicker
+                        <!-- <b-form-datepicker
                           v-model="input.fecha"
                           :disabled="accion == 'Mostrar'"
                           placeholder="Fijar fecha"
@@ -88,7 +88,15 @@
                           locale="es-ES"
                           trim
                           >
-                        </b-form-datepicker>
+                        </b-form-datepicker> -->
+                        <b-form-input
+                          :id="`type-${type}`"
+                          type="date"
+                          v-model="input.fecha"
+                          :disabled="accion == 'Mostrar'"
+                          placeholder="Fijar fecha"
+                          locale="es-ES"
+                        ></b-form-input>
                         <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                   </b-form-group>
                   </b-col>
@@ -172,7 +180,7 @@
               <div v-if="this.tamaño_maximo_archivo == false">
                 <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
               </div>
-              <div v-if="accion != 'Mostrar'">
+              <!-- <div v-if="accion != 'Mostrar'">
                 <b-form-group
                   :state="validar_declaracion_jurada"
                   invalid-feedback="Debe Aceptar los Términos y Condiciones"
@@ -184,11 +192,11 @@
                     "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
                   </b-alert>
                 </b-form-group>
-              </div>
+              </div> -->
 
           <!-- </b-row> -->
         <b-row>
-          <b-col class="text-center">
+          <b-col class="text-center mb-3">
               <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
               <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
             >
@@ -221,6 +229,7 @@ export default {
   },
   data() {
     return {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo:null,
       es_pdf:null,
