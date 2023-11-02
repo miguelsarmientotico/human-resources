@@ -15,6 +15,7 @@ use App\Models\InfoDireccion;
 use App\Models\InfoNumeros;
 use App\Models\Ubigeo;
 use App\Models\Persona;
+use App\Models\TempPersona;
 use Illuminate\Support\Facades\Hash;
 
 class TabDatosFamiliaresController extends Controller
@@ -33,6 +34,7 @@ class TabDatosFamiliaresController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
+    $persona = $validacion->persona;
     $temp_info_familiares = TempInfoFamiliar::with('tipo_familia')->join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
       ->select('temp_info_familiares.*', 'p.*')
       ->where('temp_info_familiares.titular_persona_id', $validacion->persona_id)
@@ -124,7 +126,7 @@ class TabDatosFamiliaresController extends Controller
     // \Log::info( "info_familiares:" . $info_familiares);
 
     //temp datos familiares -> info validacion
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('validacion','info_validaciones', 'info_validacion', 'temp_info_familiares', 'info_familiares'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosFamiliares/index', compact('validacion','info_validaciones', 'info_validacion', 'temp_info_familiares', 'info_familiares', 'persona'));
   }
 
   public function update(){

@@ -41,7 +41,7 @@
 
         <template v-slot:tabs-end>
           <b-nav-item role="presentation" @click.prevent="newTab" href="#">
-            Añadir hijo/a <b-icon icon="plus-square"></b-icon>
+            Añadir familiar <b-icon icon="plus-square"></b-icon>
           </b-nav-item>
         </template>
 

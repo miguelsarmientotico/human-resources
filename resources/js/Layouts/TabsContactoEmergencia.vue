@@ -113,7 +113,7 @@
                     style="border-radius:8px;"
                     trim
                   />
-                </b-form-group>
+                </b-form-group> 
               </b-col>
               <b-col v-if="form.paisN == 'PERU'">
                 <b-form-group id="input-group-22" label="Departamento:" label-for="input-22"

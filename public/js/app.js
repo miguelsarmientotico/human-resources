@@ -53619,7 +53619,7 @@ var variablestatica = "hola";
         }, {
           name: "Historial Validaciones",
           show: this.$permissions.can([{
-            name: 'Listar Administracion'
+            name: 'Por_Atender Validaciones'
           }]),
           path: route("escalafon.historial_validaciones"),
           state: false
@@ -53862,14 +53862,13 @@ var variablestatica = "hola";
           }]),
           path: route("trabajador.datos-personales.index"),
           state: false
-        }
-        // {
-        //   name: 'Portafolio',
-        //   show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
-        //   path: route("trabajador.datos-personales-otros.index"),
-        // },
-        ],
-
+        }, {
+          name: 'CV Docente',
+          show: this.$permissions.can([{
+            name: 'Datos_Personales Trabajador'
+          }]),
+          path: route("trabajador.datos-personales-otros.index")
+        }],
         icon: "uil-user",
         state: false
       }, {
@@ -56208,6 +56207,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _ref;
     return _ref = {
+      type: 'date',
       tamaño_maximo_archivo: null,
       es_pdf: null,
       id_archivo: null,
@@ -56516,6 +56516,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _ref;
     return _ref = {
+      type: 'date',
+      optionsInstitucion: [],
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -56563,6 +56565,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.addActualizar();
     }
     this.buscarGradosAcademicos();
+    this.buscarInstTipo();
     setTimeout(function () {
       return _this.is_loading = true;
     }, 750);
@@ -56742,6 +56745,29 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         _this6.$forceUpdate();
         console.log("Error: " + error);
       });
+    },
+    buscarInstTipo: function buscarInstTipo() {
+      var _this7 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var me;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              me = _this7;
+              me.optionsInstitucion = [];
+              _context2.next = 4;
+              return axios.get("api/inst_tipos/tipo-instituciones").then(function (response) {
+                me.optionsInstitucion = response.data;
+                me.is_loading = true;
+              })["catch"](function (error) {
+                console.log(error);
+              });
+            case 4:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2);
+      }))();
     },
     show_mensaje: function show_mensaje(mensaje, status) {
       var h = this.$createElement;
@@ -57304,6 +57330,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _ref, _ref2;
     return _ref2 = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -57601,6 +57628,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _ref;
     return _ref = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -57900,6 +57928,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _ref;
     return _ref = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -58220,6 +58249,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _ref;
     return _ref = {
+      type: 'date',
+      optionsInstitucion: [],
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -58292,6 +58323,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.accion = "Mostrar";
       this.addActualizar();
     }
+    this.buscarInstTipo();
     this.buscarGradosAcademicos();
     setTimeout(function () {
       return _this.is_loading = true;
@@ -58405,6 +58437,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var _this4 = this;
       var j = 0;
       var state = false;
+      console.log("Listo", this.expDocenciaForm);
       this.expDocenciaForm.forEach(function (element) {
         if (!element.institucion || element.institucion == '' || !element.regimen_dedicacion || element.regimen_dedicacion == '' || !element.categoria_docente || element.categoria_docente == '' || !element.fecha_inicio || element.fecha_inicio == '' || !element.fecha_fin || element.fecha_fin == '' || !_this4.expDocenciaForm[j].validation_file) {
           console.log("Falta validar");
@@ -58428,6 +58461,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         formData.append("documentos[".concat(i, "]"), element.file_doc);
         i++;
       });
+      console.log(this.expDocenciaForm);
       var json1 = JSON.stringify(this.expDocenciaForm);
       formData.append("experiencia", json1);
       axios.post(route("trabajador.cvexpdocentes.store"), formData).then(function (response) {
@@ -58450,8 +58484,31 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         console.log("Error: " + error);
       });
     },
-    actualizar: function actualizar() {
+    buscarInstTipo: function buscarInstTipo() {
       var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var me;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              me = _this6;
+              me.optionsInstitucion = [];
+              _context2.next = 4;
+              return axios.get("api/inst_tipos/tipo-instituciones").then(function (response) {
+                me.optionsInstitucion = response.data;
+                me.is_loading = true;
+              })["catch"](function (error) {
+                console.log(error);
+              });
+            case 4:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2);
+      }))();
+    },
+    actualizar: function actualizar() {
+      var _this7 = this;
       console.log("Voy aditar");
       var config = {
         headers: {
@@ -58466,23 +58523,24 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           i++;
         }
       });
+      console.log(this.expDocenciaForm);
       var json1 = JSON.stringify(this.expDocenciaForm);
       formData.append("experiencia", json1);
       axios.post(route("trabajador.actualizar-exp-docente", 18), formData).then(function (response) {
-        _this6.accion = "Mostrar";
+        _this7.accion = "Mostrar";
         console.log("Ingrese");
         var j = 0;
         response.data.listaExperiencia.forEach(function (element) {
-          _this6.expDocenciaForm[j].id = element.id;
-          _this6.expDocenciaForm[j].archivo_id = element.archivo_id;
-          _this6.expDocenciaForm[j].update_file = false;
-          _this6.expDocenciaForm[j].remove = false;
+          _this7.expDocenciaForm[j].id = element.id;
+          _this7.expDocenciaForm[j].archivo_id = element.archivo_id;
+          _this7.expDocenciaForm[j].update_file = false;
+          _this7.expDocenciaForm[j].remove = false;
           j++;
         });
-        _this6.show_mensaje(response.data.mensaje, response.data.status);
-        _this6.$forceUpdate();
+        _this7.show_mensaje(response.data.mensaje, response.data.status);
+        _this7.$forceUpdate();
       })["catch"](function (error) {
-        _this6.$forceUpdate();
+        _this7.$forceUpdate();
         console.log("Error: " + error);
       });
     },
@@ -58559,6 +58617,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _ref;
     return _ref = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -59033,6 +59092,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _ref;
     return _ref = {
+      optionPais: [],
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -59085,6 +59145,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.accion = "Mostrar";
       this.addActualizar();
     }
+    this.loadPaises();
     this.buscarGradosAcademicos();
     setTimeout(function () {
       return _this.is_loading = true;
@@ -59186,7 +59247,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var state = false;
       this.menbresiaForm.forEach(function (element) {
         if (!element.organizacion || element.organizacion == '' || !element.pais || element.pais == '' || !element.estado || element.estado == '' || !_this4.menbresiaForm[j].validation_file) {
-          _this4.show_mensaje("Corregir en Membresia " + (j + 1), false);
+          _this4.show_mensaje("Corregir en Membresía " + (j + 1), false);
           state = true;
         }
         j++;
@@ -59229,8 +59290,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         console.log("Error: " + error);
       });
     },
-    actualizar: function actualizar() {
+    loadPaises: function loadPaises() {
       var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.next = 2;
+              return axios.get("api/ubigeos/paises").then(function (response) {
+                _this6.optionPais = response.data;
+              })["catch"](function (error) {
+                console.log(error);
+              });
+            case 2:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2);
+      }))();
+    },
+    actualizar: function actualizar() {
+      var _this7 = this;
       console.log("Voy aditar");
       var config = {
         headers: {
@@ -59248,20 +59328,20 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var json1 = JSON.stringify(this.menbresiaForm);
       formData.append("membresia", json1);
       axios.post(route("trabajador.actualizar-membresia-docente", 18), formData).then(function (response) {
-        _this6.accion = "Mostrar";
+        _this7.accion = "Mostrar";
         console.log("Ingrese");
         var j = 0;
         response.data.listaMembresia.forEach(function (element) {
-          _this6.menbresiaForm[j].id = element.id;
-          _this6.menbresiaForm[j].archivo_id = element.archivo_id;
-          _this6.menbresiaForm[j].update_file = false;
-          _this6.menbresiaForm[j].remove = false;
+          _this7.menbresiaForm[j].id = element.id;
+          _this7.menbresiaForm[j].archivo_id = element.archivo_id;
+          _this7.menbresiaForm[j].update_file = false;
+          _this7.menbresiaForm[j].remove = false;
           j++;
         });
-        _this6.show_mensaje(response.data.mensaje, response.data.status);
-        _this6.$forceUpdate();
+        _this7.show_mensaje(response.data.mensaje, response.data.status);
+        _this7.$forceUpdate();
       })["catch"](function (error) {
-        _this6.$forceUpdate();
+        _this7.$forceUpdate();
         console.log("Error: " + error);
       });
     },
@@ -59338,6 +59418,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _ref;
     return _ref = {
+      type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo: null,
       es_pdf: null,
@@ -87089,7 +87170,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.dependencias.show",
-  props: ["info_validaciones", "info_validacion", "temp_info_familiares", "info_familiares", "persona_id"],
+  props: ["info_validaciones", "info_validacion", "temp_info_familiares", "info_familiares", "persona_id", "persona"],
   components: {
     ValidacionLayout: _Layouts_ValidacionLayout__WEBPACK_IMPORTED_MODULE_0__["default"],
     TableCargoLaboral: _Components_Tables_TableCargoLaboral__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -100231,7 +100312,7 @@ var render = function render() {
           display: "inline-flex",
           "margin-right": "3px"
         }
-      }, [_vm._v("\n                  " + _vm._s(_vm._f("capitalize")(subtab.name)) + "\n                  "), _c("span", [_vm._v(" ")]), _vm._v(" "), subtab.name === "Portafolio" ? _c("div", [_c("b-badge", {
+      }, [_vm._v("\n                  " + _vm._s(_vm._f("capitalize")(subtab.name)) + "\n                  "), _c("span", [_vm._v(" ")]), _vm._v(" "), subtab.name === "CV Docente" ? _c("div", [_c("b-badge", {
         attrs: {
           pill: "",
           variant: "info"
@@ -101091,13 +101172,13 @@ var render = function render() {
     attrs: {
       label: "Fecha examén:",
       "label-size": "sm",
-      state: _vm.validar_fecha,
       "invalid-feedback": "Debe fijar la fecha del exámen"
     }
   }, [_c("b-form-datepicker", {
     staticClass: "mb-2 input",
     attrs: {
       disabled: _vm.accion == "Mostrar",
+      state: _vm.validar_fecha,
       size: "sm",
       placeholder: "Fijar fecha exámen",
       "date-format-options": {
@@ -102707,19 +102788,13 @@ var render = function render() {
         "invalid-feedback": input.fecha_inicio ? null : "Campo Fecha Inicio obligatorio",
         state: !input.fecha_inicio && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha_inicio,
@@ -102751,19 +102826,13 @@ var render = function render() {
         "invalid-feedback": input.fecha_fin ? null : "Campo Fecha Fin obligatorio",
         state: !input.fecha_fin && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha_fin,
@@ -102866,39 +102935,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -103029,20 +103067,30 @@ var render = function render() {
         cols: "6"
       }
     }, [_c("b-form-group", {
-      "class": {
-        required: !input.institucion
-      },
+      staticClass: "label",
       attrs: {
-        label: "Institución",
-        "invalid-feedback": input.institucion ? null : "Campo Institución obligatorio",
+        "label-size": "sm",
+        id: "input-group-21",
+        label: "Institucion:",
+        "label-for": "input-2",
+        "invalid-feedback": input.institucion ? null : "Campo institución obligatorio",
         state: !input.institucion && _vm.save ? false : true
       }
-    }, [_c("b-form-input", {
+    }, [_c("v-select", {
       staticClass: "input",
+      staticStyle: {
+        "border-radius": "8px"
+      },
       attrs: {
-        readonly: _vm.accion == "Mostrar",
-        placeholder: "Institución",
-        autocomplete: "off",
+        size: "sm",
+        options: _vm.optionsInstitucion,
+        label: "text",
+        value: "text",
+        reduce: function reduce(institucion) {
+          return institucion.text;
+        },
+        placeholder: "Búsqueda por nombre de la institución",
+        disabled: _vm.accion == "Mostrar",
         trim: ""
       },
       model: {
@@ -103052,15 +103100,7 @@ var render = function render() {
         },
         expression: "input.institucion"
       }
-    }), _vm._v(" "), _c("span", {
-      staticClass: "required",
-      staticStyle: {
-        position: "absolute",
-        top: "0",
-        left: "0",
-        color: "red"
-      }
-    }, [_vm._v("*")])], 1)], 1), _vm._v(" "), _c("b-col", {
+    })], 1)], 1), _vm._v(" "), _c("b-col", {
       attrs: {
         cols: "6"
       }
@@ -103111,19 +103151,13 @@ var render = function render() {
         "invalid-feedback": input.fecha_inicio ? null : "Campo Fecha desde obligatorio",
         state: !input.fecha_inicio && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha_inicio,
@@ -103155,19 +103189,13 @@ var render = function render() {
         "invalid-feedback": input.fecha_fin ? null : "Campo Fecha hasta obligatorio",
         state: !input.fecha_fin && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha_fin,
@@ -103270,39 +103298,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -104452,19 +104449,13 @@ var render = function render() {
         "invalid-feedback": input.fecha ? null : "Campo Fecha Obtención obligatorio",
         state: !input.fecha && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha,
@@ -104567,39 +104558,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -104812,19 +104772,13 @@ var render = function render() {
         "invalid-feedback": input.fecha ? null : "Campo Fecha obligatorio",
         state: !input.fecha && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha,
@@ -104927,39 +104881,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -105258,19 +105181,13 @@ var render = function render() {
         "invalid-feedback": input.fecha_inicio ? null : "Campo fecha inicio obligatorio",
         state: !input.fecha_inicio && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha_inicio,
@@ -105302,19 +105219,13 @@ var render = function render() {
         "invalid-feedback": input.fecha_fin ? null : "Campo fecha fin obligatorio",
         state: !input.fecha_fin && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha_fin,
@@ -105417,39 +105328,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -105580,20 +105460,30 @@ var render = function render() {
         cols: "6"
       }
     }, [_c("b-form-group", {
-      "class": {
-        required: !input.institucion
-      },
+      staticClass: "label",
       attrs: {
-        label: "Institución",
-        "invalid-feedback": input.institucion ? null : "Campo Institución obligatorio",
+        "label-size": "sm",
+        id: "input-group-21",
+        label: "Institucion:",
+        "label-for": "input-2",
+        "invalid-feedback": input.institucion ? null : "Campo institución obligatorio",
         state: !input.institucion && _vm.save ? false : true
       }
-    }, [_c("b-form-input", {
+    }, [_c("v-select", {
       staticClass: "input",
+      staticStyle: {
+        "border-radius": "8px"
+      },
       attrs: {
-        readonly: _vm.accion == "Mostrar",
-        placeholder: "Institución",
-        autocomplete: "off",
+        size: "sm",
+        options: _vm.optionsInstitucion,
+        label: "text",
+        value: "text",
+        reduce: function reduce(institucion) {
+          return institucion.text;
+        },
+        placeholder: "Búsqueda por nombre de la institución",
+        disabled: _vm.accion == "Mostrar",
         trim: ""
       },
       model: {
@@ -105603,15 +105493,7 @@ var render = function render() {
         },
         expression: "input.institucion"
       }
-    }), _vm._v(" "), _c("span", {
-      staticClass: "required",
-      staticStyle: {
-        position: "absolute",
-        top: "0",
-        left: "0",
-        color: "red"
-      }
-    }, [_vm._v("*")])], 1)], 1), _vm._v(" "), _c("b-col", {
+    })], 1)], 1), _vm._v(" "), _c("b-col", {
       attrs: {
         cols: "6"
       }
@@ -105624,28 +105506,23 @@ var render = function render() {
         "invalid-feedback": input.regimen_dedicacion ? null : "Campo Regimen dedición obligatorio",
         state: !input.regimen_dedicacion && _vm.save ? false : true
       }
-    }, [_c("b-form-select", {
-      staticClass: "mt-0 input",
+    }, [_c("v-select", {
+      staticClass: "input",
+      staticStyle: {
+        "border-radius": "8px"
+      },
       attrs: {
         size: "sm",
-        disabled: _vm.accion == "Mostrar",
         options: _vm.listaRegimenDedicacion,
+        label: "text",
+        value: "text",
+        reduce: function reduce(regimen_dedicacion) {
+          return regimen_dedicacion.text;
+        },
+        placeholder: "Seleccione dedicación",
+        disabled: _vm.accion == "Mostrar",
         trim: ""
       },
-      scopedSlots: _vm._u([{
-        key: "first",
-        fn: function fn() {
-          return [_c("option", {
-            attrs: {
-              disabled: ""
-            },
-            domProps: {
-              value: null
-            }
-          }, [_vm._v("Seleccione dedicación")])];
-        },
-        proxy: true
-      }], null, true),
       model: {
         value: input.regimen_dedicacion,
         callback: function callback($$v) {
@@ -105726,19 +105603,13 @@ var render = function render() {
         "invalid-feedback": input.fecha_inicio ? null : "Campo Fecha Inicio obligatorio",
         state: !input.fecha_inicio && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha_inicio,
@@ -105770,19 +105641,13 @@ var render = function render() {
         "invalid-feedback": input.fecha_fin ? null : "Campo Fecha Fin obligatorio",
         state: !input.fecha_fin && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha_fin,
@@ -105885,39 +105750,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -105951,7 +105785,7 @@ var render = function render() {
         return _vm.validar();
       }
     }
-  }, [_vm._v("\n            Actualizar / Registrar\n          ")]) : _vm._e()], 1)], 1)], 1)], 1);
+  }, [_vm._v("\n            Actualizar / Registrar\n          ")]) : _vm._e(), _vm._v(" "), _c("br")], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -106004,8 +105838,7 @@ var render = function render() {
         return [_c("b-nav-item", {
           attrs: {
             role: "presentation",
-            href: "#",
-            disabled: _vm.accion == "Mostrar"
+            href: "#"
           },
           on: {
             click: _vm.add
@@ -106131,19 +105964,13 @@ var render = function render() {
         "invalid-feedback": input.anio ? null : "Campo Año Obtención obligatorio",
         state: !input.anio && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.anio,
@@ -106246,39 +106073,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -106669,7 +106465,7 @@ var render = function render() {
       key: i
     }, [_c("b-tab", {
       attrs: {
-        title: "Membresia #".concat(i + 1),
+        title: "Membres\xEDa #".concat(i + 1),
         active: ""
       }
     }, [_c("b-card-text", [_c("b-col", [_c("b-row", [_c("b-col", {
@@ -106732,12 +106528,20 @@ var render = function render() {
         "invalid-feedback": input.pais ? null : "Campo Organización obligatorio",
         state: !input.pais && _vm.save ? false : true
       }
-    }, [_c("b-form-input", {
-      staticClass: "input",
+    }, [_c("v-select", {
+      staticClass: "mt-0 input",
+      staticStyle: {
+        "border-radius": "8px"
+      },
       attrs: {
-        readonly: _vm.accion == "Mostrar",
-        placeholder: "País",
-        autocomplete: "off",
+        options: _vm.optionPais,
+        label: "text",
+        value: "text",
+        reduce: function reduce(pais) {
+          return pais.text;
+        },
+        placeholder: "Búsqueda por nombre de país",
+        disabled: _vm.accion == "Mostrar",
         trim: ""
       },
       model: {
@@ -106891,39 +106695,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -107222,19 +106995,13 @@ var render = function render() {
         "invalid-feedback": input.fecha ? null : "Campo Fecha obligatorio",
         state: !input.fecha && _vm.save ? false : true
       }
-    }, [_c("b-form-datepicker", {
-      staticClass: "input",
+    }, [_c("b-form-input", {
       attrs: {
+        id: "type-".concat(_vm.type),
+        type: "date",
         disabled: _vm.accion == "Mostrar",
         placeholder: "Fijar fecha",
-        "date-format-options": {
-          year: "numeric",
-          month: "numeric",
-          day: "numeric"
-        },
-        id: "datepicker-dateformat2",
-        locale: "es-ES",
-        trim: ""
+        locale: "es-ES"
       },
       model: {
         value: input.fecha,
@@ -107337,39 +107104,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -107703,39 +107439,8 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _vm.accion != "Mostrar" ? _c("div", [_c("b-form-group", {
-    staticClass: "text-center",
-    attrs: {
-      state: _vm.validar_declaracion_jurada,
-      "invalid-feedback": "Debe Aceptar los Términos y Condiciones"
-    }
-  }, [_c("b-alert", {
-    staticClass: "text-left border rounded y m-3 p-3",
-    attrs: {
-      show: "",
-      variant: "primary",
-      size: "sm"
-    }
-  }, [_c("b-form-checkbox", {
-    staticStyle: {
-      "font-size": "14px",
-      "font-family": "'Poppins',",
-      display: "-webkit-box",
-      "-webkit-line-clamp": "2 !important",
-      "-webkit-box-orient": "horizontal"
-    },
-    attrs: {
-      size: "sm"
-    },
-    model: {
-      value: _vm.infoDocAneCV.desclaracion_jurada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.infoDocAneCV, "desclaracion_jurada", $$v);
-      },
-      expression: "infoDocAneCV.desclaracion_jurada"
-    }
-  }, [_c("b", [_vm._v("Importante: ")]), _vm._v("Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.")])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
-    staticClass: "text-center"
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-center mb-3"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
       squared: "",
@@ -110399,7 +110104,7 @@ var render = function render() {
               return _vm.newTab.apply(null, arguments);
             }
           }
-        }, [_vm._v("\n          Añadir hijo/a "), _c("b-icon", {
+        }, [_vm._v("\n          Añadir familiar "), _c("b-icon", {
           attrs: {
             icon: "plus-square"
           }
@@ -110808,7 +110513,7 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), this.has_file == false ? _c("div", [_c("b-alert", {
+  }, [_vm._v("(*) El archivo no debe superar los 20 MB.")])], 1) : _vm._e(), _vm._v(" "), this.has_file == false ? _c("div", [_c("b-alert", {
     attrs: {
       show: "",
       variant: "danger"
@@ -157269,7 +156974,54 @@ var render = function render() {
     attrs: {
       info_validaciones: _vm.info_validaciones
     }
-  }, [_c("div", {
+  }, [_c("b-card", {
+    staticStyle: {
+      "font-size": "16px",
+      "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
+    },
+    attrs: {
+      "border-variant": "dark",
+      "header-border-variant": "dark",
+      header: "Datos Personales del Trabajador",
+      "header-text-variant": "white",
+      "header-tag": "header",
+      "header-bg-variant": "darkred",
+      "body-bg-variant": "white",
+      "body-border-variant": "dark",
+      footer: " ",
+      "footer-tag": "footer",
+      "footer-bg-variant": "darkred",
+      "footer-border-variant": "dark",
+      align: "center"
+    }
+  }, [_c("b-card-text", [_c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Nombres:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.nombres) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Paterno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_paterno) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Materno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_materno) + " ")])])])], 1)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "card"
   }, [_c("div", {
     staticClass: "card-header"
@@ -171868,7 +171620,7 @@ var render = function render() {
     }
   }, [_vm._v("Trabajador otros")])], 1), _vm._v(" "), _c("li", {
     staticClass: "breadcrumb-item active"
-  }, [_vm._v(_vm._s(_vm.accion) + " Portafolio")])])]), _vm._v(" "), _c("div", [_c("b-card", {
+  }, [_vm._v(_vm._s(_vm.accion) + " CV ")])])]), _vm._v(" "), _c("div", [_c("b-card", {
     attrs: {
       "no-body": ""
     }
@@ -171948,7 +171700,7 @@ var render = function render() {
             icon: "person-fill",
             "font-scale": "1.5"
           }
-        }), _vm._v("\n                    Menbresias\n                  ")];
+        }), _vm._v("\n                    Membresias\n                  ")];
       },
       proxy: true
     }])

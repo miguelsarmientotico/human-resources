@@ -11,7 +11,7 @@
 (Colegio profesional, suscripciones, membresías en sociedades profesionales, etc.)</b-alert>
         <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in menbresiaForm" :key="i">
-            <b-tab :title="`Membresia #${i+1}`" active>
+            <b-tab :title="`Membresía #${i+1}`" active>
               <b-card-text>
             <b-col>
                 <b-row>
@@ -57,14 +57,26 @@
                     :invalid-feedback="input.pais ? null : 'Campo Organización obligatorio'"
                     :state="(!input.pais && save) ? false : true"
                     >                     
-                      <b-form-input
+                      <!-- <b-form-input
                       v-model="input.pais"
                       :readonly="accion == 'Mostrar'"
                       class="input"
                       placeholder="País"
                       autocomplete="off"
                       trim
-                      ></b-form-input>
+                      ></b-form-input> -->
+                      <v-select
+                        v-model="input.pais"
+                        :options="optionPais"
+                        label="text"
+                        value="text"
+                        :reduce="(pais) => pais.text"
+                        placeholder="Búsqueda por nombre de país"
+                        :disabled="accion == 'Mostrar'"
+                        class="mt-0 input"
+                        style="border-radius:8px;"
+                        trim
+                      />
                       <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                                         
                     </b-form-group>
@@ -190,7 +202,7 @@
               <div v-if="this.tamaño_maximo_archivo == false">
                 <b-alert show variant="danger">(*) El archivo no debe superar los 10 MB.</b-alert>
               </div>
-              <div v-if="accion != 'Mostrar'">          
+              <!-- <div v-if="accion != 'Mostrar'">          
                 <b-form-group
                   :state="validar_declaracion_jurada"
                   invalid-feedback="Debe Aceptar los Términos y Condiciones"
@@ -202,11 +214,11 @@
                     "><b>Importante: </b>Todos los datos consignados en este formulario, serán considerados con carácter de Declaración Jurada. Los datos que no registren, serán obviados de su legajo personal.</b-form-checkbox>
                   </b-alert>
                 </b-form-group>
-              </div>
+              </div> -->
             
           <!-- </b-row> -->
         <b-row>
-          <b-col class="text-center">
+          <b-col class="text-center mb-3">
               <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
               <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
             >
@@ -239,6 +251,7 @@ export default {
   },
   data() {
     return {
+      optionPais:[],
       currentTab: 0,
       tamaño_maximo_archivo:null,
       es_pdf:null,
@@ -308,6 +321,7 @@ export default {
     this.accion = "Mostrar";
     this.addActualizar();
     }
+    this.loadPaises();
     this.buscarGradosAcademicos();
     setTimeout(() => this.is_loading = true, 750);
   },
@@ -413,7 +427,7 @@ export default {
          || !element.estado || element.estado == '' 
          ||  !this.menbresiaForm[j].validation_file
          ){
-          this.show_mensaje("Corregir en Membresia "+(j+1),false)
+          this.show_mensaje("Corregir en Membresía "+(j+1),false)
           state =true;  
       }
       j++;
@@ -462,6 +476,16 @@ export default {
         console.log("Error: " + error);
       });
   },
+  async loadPaises() {
+      await axios
+        .get(`api/ubigeos/paises`)
+        .then(response => {
+          this.optionPais = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
   actualizar(){
     console.log("Voy aditar");      
     const config = {
