@@ -147,7 +147,7 @@
             <inertia-link
               v-if="!row.item.deleted_at"
               class="btn btn-primary btn-sm"
-              :href="route('escalafon.rolinformaciondocumentolegajopersona', row.item.id)"
+              :href="route('escalafon.puestos_laborales.principal', row.item.id)"
             >
               Puesto Laboral
             </inertia-link>

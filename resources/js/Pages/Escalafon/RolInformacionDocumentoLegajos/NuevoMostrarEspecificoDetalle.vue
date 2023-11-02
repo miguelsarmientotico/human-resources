@@ -17,10 +17,10 @@
           <li class="breadcrumb-item active">Eventos Laborales Por Puesto Laboral</li>
         </ol>
       </div>
-      <div class="color-font p-4 d-flex">
-        <div class="d-flex flex-column ml-2 w-20 p-2">
+      <div class="p-4 color-font d-flex">
+        <div class="w-20 p-2 ml-2 d-flex flex-column">
           <div class="mx-auto card w-100">
-            <div class="col picture mx-auto mb-2 w-100">
+            <div class="mx-auto mb-2 col picture w-100">
               <center class="m-4"><img class="m-4 circle responsive-img" style="width: 60px; height: 60px"
                   src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1">
               </center>
@@ -56,8 +56,8 @@
               </center>
             </div>
           </div>
-          <div class="mx-auto card w-100 py-2">
-            <div class="col picture mx-auto mb-2 p-2 w-100">
+          <div class="py-2 mx-auto card w-100">
+            <div class="p-2 mx-auto mb-2 col picture w-100">
               <center>
                 <p>
                   <b>Codigo: </b>
@@ -114,7 +114,7 @@
           <div class="card-body">
             <div>
               <b-card no-body>
-                <b-tabs content-class="mt-3 m-4" v-model="tabIndex">
+                <b-tabs content-class="m-4 mt-3" v-model="tabIndex">
                   <b-tab title="Puesto Laboral" :disabled="tabRol">
                     <b-form>
                       <b-form-group id="input-group-2" label="Codigo:" label-for="input-2">
@@ -145,23 +145,23 @@
                       </b-form-group>
                       <b-card title="Detalle del Trabajador" tag="article" class="mb-2">
                         <!--Trabajador -->
-                        <b-form-group 
-                          id="input-group-2" 
+                        <b-form-group
+                          id="input-group-2"
                           label="Tipo de Trabajador:"
                           label-for="input-2"
                         >
-                          <v-select 
-                            v-model="trabajador_detalle_form.primer_dato" 
+                          <v-select
+                            v-model="trabajador_detalle_form.primer_dato"
                             value="trabajador_detalle_form.primer_dato"
-                            label="nombre" 
-                            placeholder="Búsqueda por Tipo de Trabajador" 
+                            label="nombre"
+                            placeholder="Búsqueda por Tipo de Trabajador"
                             :options="tipo_trabajadores"
                             :reduce="(tipo_trabajador) => tipo_trabajador.codigo"
                             :disabled="accionRol == 'Mostrar'"
-                            class="mt-0 input" 
-                            size="lg" 
-                            style="border-radius:8px;" 
-                            trim 
+                            class="mt-0 input"
+                            size="lg"
+                            style="border-radius:8px;"
+                            trim
                           />
                           <div v-if="errors.rol.value" class="text-danger">
                             {{ errors.rol.message }}
@@ -170,12 +170,12 @@
 
                         <!--Docente -->
                         <template v-if="trabajador_detalle_form.primer_dato==='docente'">
-                          <b-form-group 
-                            id="input-group-2" 
+                          <b-form-group
+                            id="input-group-2"
                             label="Tipo de Docente:"
                             label-for="input-2"
                           >
-                            <v-select 
+                            <v-select
                               v-model="trabajador_detalle_form.segundo_dato"
                               value="trabajador_detalle_form.segundo_dato"
                               label="nombre"
@@ -195,43 +195,43 @@
                           </b-form-group>
                           <!--Docente Nombrado-->
                           <template v-if="trabajador_detalle_form.segundo_dato==='nombrado'">
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Categoria:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.categoria_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.categoria_id"
                                 :options="docente_nombrado_categorias"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(docente_nombrado_categoria) => docente_nombrado_categoria.id"
-                                placeholder="Búsqueda por Categorias" 
+                                placeholder="Búsqueda por Categorias"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
                               </div>
                             </b-form-group>
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Regimen:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.regimen_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.regimen_id"
                                 :options="docente_nombrado_regimenes"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(docente_nombrado_regimen) => docente_nombrado_regimen.id"
-                                placeholder="Búsqueda por Regimenes" 
+                                placeholder="Búsqueda por Regimenes"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
@@ -240,43 +240,43 @@
                           </template>
                           <!--Docente Contratado-->
                           <template v-if="trabajador_detalle_form.segundo_dato==='contratado'">
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Modalidad:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.modalidad_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.modalidad_id"
                                 :options="docente_contratado_modalidades"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(docente_contratado_modalidad) => docente_contratado_modalidad.id"
-                                placeholder="Búsqueda por Modalidad" 
+                                placeholder="Búsqueda por Modalidad"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
                               </div>
                             </b-form-group>
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Clasificacion:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.clasificacion_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.clasificacion_id"
                                 :options="docente_contratado_clasificaciones"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(docente_contratado_clasificacion) => docente_contratado_clasificacion.id"
-                                placeholder="Búsqueda por Clasificacion" 
+                                placeholder="Búsqueda por Clasificacion"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
@@ -285,43 +285,43 @@
                           </template>
                           <!--Docente Extraordinario-->
                           <template v-if="trabajador_detalle_form.segundo_dato==='extraordinario'">
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Modalidad:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.modalidad_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.modalidad_id"
                                 :options="docente_extraordinario_modalidades"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(docente_extraordinario_modalidad) => docente_extraordinario_modalidad.id"
-                                placeholder="Búsqueda por Modalidad" 
+                                placeholder="Búsqueda por Modalidad"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
                               </div>
                             </b-form-group>
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Clasificacion:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.tiempo_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.tiempo_id"
                                 :options="docente_extraordinario_tiempos"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(docente_extraordinario_tiempo) => docente_extraordinario_tiempo.id"
-                                placeholder="Búsqueda por Tiempo" 
+                                placeholder="Búsqueda por Tiempo"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
@@ -331,12 +331,12 @@
                         </template>
                         <!--Administrativo-->
                         <template v-if="trabajador_detalle_form.primer_dato==='administrativo'">
-                          <b-form-group 
-                            id="input-group-2" 
+                          <b-form-group
+                            id="input-group-2"
                             label="Tipo de Administrativo:"
                             label-for="input-2"
                           >
-                            <v-select 
+                            <v-select
                               v-model="trabajador_detalle_form.segundo_dato"
                               value="trabajador_detalle_form.segundo_dato"
                               label="nombre"
@@ -356,64 +356,64 @@
                           </b-form-group>
                           <!--Administrativo Nombrado-->
                           <template v-if="trabajador_detalle_form.segundo_dato==='nombrado'">
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Ingreso:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id"
                                 :options="administrativo_nombrado_ingresos"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(administrativo_nombrado_ingreso) => administrativo_nombrado_ingreso.id"
-                                placeholder="Búsqueda por Ingresos" 
+                                placeholder="Búsqueda por Ingresos"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
                               </div>
                             </b-form-group>
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Grupo Ocupacional:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.grupo_ocupacional_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.grupo_ocupacional_id"
                                 :options="administrativo_nombrado_grupo_ocupacionales"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(administrativo_nombrado_grupo_ocupacional) => administrativo_nombrado_grupo_ocupacional.id"
-                                placeholder="Búsqueda por Grupo Ocupacional" 
+                                placeholder="Búsqueda por Grupo Ocupacional"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
                               </div>
                             </b-form-group>
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Nivel Remunerativo:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.nivel_remunerativo_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.nivel_remunerativo_id"
                                 :options="administrativo_nombrado_nivel_remunerativos"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(administrativo_nombrado_nivel_remunerativo) => administrativo_nombrado_nivel_remunerativo.id"
-                                placeholder="Búsqueda por Nivel Remunerativo" 
+                                placeholder="Búsqueda por Nivel Remunerativo"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
@@ -422,22 +422,22 @@
                           </template>
                           <!--Administrativo CAS-->
                           <template v-if="trabajador_detalle_form.segundo_dato==='cas'">
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Ingreso:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id"
                                 :options="administrativo_cas_ingresos"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(administrativo_cas_ingreso) => administrativo_cas_ingreso.id"
-                                placeholder="Búsqueda por Ingreso" 
+                                placeholder="Búsqueda por Ingreso"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
@@ -446,64 +446,64 @@
                           </template>
                           <!--Administrativo Plazo Fijo-->
                           <template v-if="trabajador_detalle_form.segundo_dato==='plazo_fijo'">
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Ingreso:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id"
                                 :options="administrativo_plazo_fijo_ingresos"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(administrativo_plazo_fijo_ingreso) => administrativo_plazo_fijo_ingreso.id"
-                                placeholder="Búsqueda por Ingresos" 
+                                placeholder="Búsqueda por Ingresos"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
                               </div>
                             </b-form-group>
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Grupo Ocupacional:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.grupo_ocupacional_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.grupo_ocupacional_id"
                                 :options="administrativo_plazo_fijo_grupo_ocupacionales"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(administrativo_plazo_fijo_grupo_ocupacional) => administrativo_plazo_fijo_grupo_ocupacional.id"
-                                placeholder="Búsqueda por Grupo Ocupacional" 
+                                placeholder="Búsqueda por Grupo Ocupacional"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
                               </div>
                             </b-form-group>
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Nivel Remunerativo:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.nivel_remunerativo_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.nivel_remunerativo_id"
                                 :options="administrativo_plazo_fijo_nivel_remunerativos"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(administrativo_plazo_fijo_nivel_remunerativo) => administrativo_plazo_fijo_nivel_remunerativo.id"
-                                placeholder="Búsqueda por Nivel Remunerativo" 
+                                placeholder="Búsqueda por Nivel Remunerativo"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
@@ -513,12 +513,12 @@
                         </template>
                         <!--Otro-->
                         <template v-if="trabajador_detalle_form.primer_dato==='otro'">
-                          <b-form-group 
-                            id="input-group-2" 
+                          <b-form-group
+                            id="input-group-2"
                             label="Tipo :"
                             label-for="input-2"
                           >
-                            <v-select 
+                            <v-select
                               v-model="trabajador_detalle_form.segundo_dato"
                               value="trabajador_detalle_form.segundo_dato"
                               label="nombre"
@@ -538,22 +538,22 @@
                           </b-form-group>
                           <!--Otro Jefe de Practica-->
                           <template v-if="trabajador_detalle_form.segundo_dato==='jefe_practica'">
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Tiempo:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.tiempo_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.tiempo_id"
                                 :options="otro_jefe_practica_tiempos"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(otro_jefe_practica_tiempo) => otro_jefe_practica_tiempo.id"
-                                placeholder="Búsqueda por Tiempo" 
+                                placeholder="Búsqueda por Tiempo"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
@@ -562,22 +562,22 @@
                           </template>
                           <!--Otro SNP-->
                           <template v-if="trabajador_detalle_form.segundo_dato==='snp'">
-                            <b-form-group 
-                              id="input-group-2" 
+                            <b-form-group
+                              id="input-group-2"
                               label="Ingreso:"
                               label-for="input-2"
                             >
-                              <v-select 
-                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id" 
+                              <v-select
+                                v-model="trabajador_detalle_form.tercer_dato.ingreso_id"
                                 :options="otro_snp_ingresos"
-                                label="concepto" 
+                                label="concepto"
                                 :reduce="(otro_snp_ingreso) => otro_snp_ingreso.id"
-                                placeholder="Búsqueda por Ingreso" 
+                                placeholder="Búsqueda por Ingreso"
                                 :disabled="accionRol == 'Mostrar'"
-                                class="mt-0 input" 
-                                size="lg" 
-                                style="border-radius:8px;" 
-                                trim 
+                                class="mt-0 input"
+                                size="lg"
+                                style="border-radius:8px;"
+                                trim
                               />
                               <div v-if="errors.rol.value" class="text-danger">
                                 {{ errors.rol.message }}
@@ -1213,7 +1213,7 @@
                                         </b-col>
                                       </b-row>
                                       <!-- <hr> -->
-                                      <b-row class="text-center pt-0">
+                                      <b-row class="pt-0 text-center">
                                         <b-col>
                                           <b-button v-if="accion == 'Crear' || accion == 'Editar'" variant="danger"
                                             @click="limpiar" squared>Limpiar</b-button>
@@ -1243,7 +1243,7 @@
                               <template v-slot:custom-foot>
                                 <tr>
                                   <td></td>
-                                  <td class="bg-dark text-white">
+                                  <td class="text-white bg-dark">
                                     <b>TOTAL:</b>
                                   </td>
                                   <td class="bg-light text-dark"> S/.
@@ -2006,7 +2006,7 @@ export default {
                 // });
                 // this.documento_patrimonio_concepto_planillas.push(response.data.documento_patrimonio_seleccion_actual);
                 this.calcularMonto(this.lista_patrimonio_concepto);
-                // this.calcularMonto(response.data.lista_patrimonio_concepto); 
+                // this.calcularMonto(response.data.lista_patrimonio_concepto);
               })
               .catch((error) => {
                 console.log(error);
@@ -2134,7 +2134,7 @@ export default {
     },
 
     myProviderUbicaciones(ctx) {
-      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage 
+      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage
       + "&rol_informacion_documento_legajo_id=" + this.rol_informacion_documento_legajo.id;
 
       if (ctx.filter !== "" && ctx.filter !== null) {

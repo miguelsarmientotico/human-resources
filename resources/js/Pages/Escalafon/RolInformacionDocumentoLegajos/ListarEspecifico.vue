@@ -12,11 +12,11 @@
           <li class="breadcrumb-item active">Puestos Laborales - {{persona.apellido_paterno}} {{persona.apellido_materno}}, {{persona.nombres}}</li>
         </ol>
       </div>
-      <div class="color-font p-4 d-flex">
-        <div class="d-flex flex-column ml-2 w-20 p-2">
+      <div class="p-4 color-font d-flex">
+        <div class="w-20 p-2 ml-2 d-flex flex-column">
           <div class="mx-auto card w-100">
 
-            <div class="col picture mx-auto mb-2 w-100">
+            <div class="mx-auto mb-2 col picture w-100">
               <center class="m-4"><img class="m-4 circle responsive-img" style="width: 60px; height: 60px" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.iconpacks.net%2Ficons%2F2%2Ffree-user-icon-3296-thumb.png&f=1&nofb=1"></center>
               <center>
                 <p ><b>
@@ -44,18 +44,18 @@
               <center>
                 <p>
                   <b>Fecha de Nacimiento: </b>
-                  </br>{{persona.fecha_nacimiento}} 
+                  </br>{{persona.fecha_nacimiento}}
                 </p>
               </center>
               <center>
                 <p>
                   <b>Celular: </b>
-                  </br>{{persona.celular}} 
+                  </br>{{persona.celular}}
                   </br>
                 </p>
               </center>
                 <inertia-link
-                  class="float-right btn btn-success mx-auto"
+                  class="float-right mx-auto btn btn-success"
                   :href="route('escalafon.historial_puesto_laboral_show',persona)"
                 >
                   Historial de la persona

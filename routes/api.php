@@ -29,7 +29,17 @@ use App\Http\Controllers\TipoVacunaController;
 use App\Http\Controllers\TrabajadorController;
 use App\Http\Controllers\DocumentosController;
 use App\Http\Controllers\TipoFamiliaController;
+use App\Http\Controllers\Api\TipoTrabajadorController;
+use App\Http\Controllers\Api\TipoContratoController;
+use App\Http\Controllers\Api\TipoDetalleController;
+use App\Http\Controllers\Api\DetalleController;
 
+use App\Http\Controllers\Api\PuestoLaboralController;
+use App\Http\Controllers\Api\DetallePuestoLaboralController;
+
+use App\Http\Controllers\Api\DependenciaController;
+use App\Http\Controllers\Api\UbicacionController;
+use App\Http\Controllers\Api\TipoPeriodoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -196,4 +206,50 @@ Route::name('cv_docente.')->prefix('cv_docente')->group(function () {
 //Lista Grados
 Route::name('grad_tipos_academicos.')->prefix('grad_tipos_academicos')->group(function () {
     Route::post('/tipo-grados', [GradoController::class, 'buscarGrados']);
+});
+
+
+Route::name('tipo_puesto_laboral.')->prefix('tipo_puesto_laboral')->group(function () {
+  Route::get('/', [PuestoLaboralController::class, 'index']);
+  Route::post('/', [PuestoLaboralController::class, 'store']);
+});
+
+
+Route::name('puesto_laboral.')->prefix('puesto_laboral')->group(function () {
+  Route::post('/', [PuestoLaboralController::class, 'store']);
+});
+
+Route::name('detalle_puesto_laboral.')->prefix('detalle_puesto_laboral')->group(function () {
+  Route::post('/', [DetallePuestoLaboralController::class, 'store']);
+});
+
+Route::name('tipo_trabajador.')->prefix('tipo_trabajador')->group(function () {
+  Route::get('/', [TipoTrabajadorController::class, 'index']);
+});
+
+Route::name('tipo_contrato.')->prefix('tipo_contrato')->group(function () {
+  Route::get('/', [TipoContratoController::class, 'index']);
+  Route::get('/trabajador/{id}', [TipoContratoController::class, 'findByTipoTrabajadorId']);
+});
+
+Route::name('tipo_detalle.')->prefix('tipo_detalle')->group(function () {
+  Route::get('/', [TipoDetalleController::class, 'index']);
+  Route::get('/contrato/{id}', [TipoDetalleController::class, 'findByTipoContratoId']);
+});
+
+Route::name('detalle.')->prefix('detalle')->group(function () {
+  Route::get('/', [DetalleController::class, 'index']);
+  Route::get('/detalle/{id}', [DetalleController::class, 'findByTipoDetalleId']);
+});
+
+Route::name('ubicaciones.')->prefix('ubicaciones')->group(function () {
+  Route::get('/', [UbicacionController::class, 'index']);
+});
+
+Route::name('dependencias.')->prefix('dependencias')->group(function () {
+  Route::get('/', [DependenciaController::class, 'index']);
+});
+
+Route::name('tipo_periodos.')->prefix('tipo_periodos')->group(function () {
+  Route::get('/', [TipoPeriodoController::class, 'index']);
 });

@@ -6,10 +6,15 @@ use Illuminate\Http\Request;
 use App\Models\TipoTrabajador;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\StoreTipoTrabajadorRequest;
+use App\Services\TipoTrabajadorService;
 
 class TipoTrabajadorController extends Controller
 {
-    //
+    public function __construct(
+        private TipoTrabajadorService $tipoTrabajadorService
+    ){}
+
   public function index(Request $request)
   {
     if(!$request->has('page')){
@@ -21,16 +26,16 @@ class TipoTrabajadorController extends Controller
 
     $sortby = $request->sortby;
 
-    if ($sortby && !empty($sortby)) {                        
+    if ($sortby && !empty($sortby)) {
       $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
       $query = $query->orderBy($sortby, $sortdirection);
     }
     else {
       $query = $query->withTrashed();
-    }      
+    }
 
     return $query->paginate($request->size);
-  }  
+  }
 
   public function show(TipoTrabajador $tipo_trabajadore){
     $historial_usuario = new HistorialUsuarioController;
@@ -50,17 +55,11 @@ class TipoTrabajadorController extends Controller
     return Inertia::render('Escalafon/TipoTrabajadores/NuevoMostrar', compact('tipo_trabajadore'));
   }
 
-  public function store(Request $request)
+  public function store(StoreTipoTrabajadorRequest $request)
   {
-    $input = $request->validate([
-      'nombre' => 'required',
-      'descripcion' => 'required',
-    ]);
+      $tipoTrabajador = $this->tipoTrabajadorService->create($request->tipoTrabajador);
 
-    $tipo_trabajadore = new TipoTrabajador;
-    $tipo_trabajadore->nombre = $request->nombre;
-    $tipo_trabajadore->descripcion = $request->descripcion;
-
+      dd($tipoTrabajador);
     if ($tipo_trabajadore->save()) {
       $result = ['successMessage' => 'Tipo de Trabajador creado con éxito'];
     $historial_usuario = new HistorialUsuarioController;
@@ -153,8 +152,8 @@ class TipoTrabajadorController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function restore($id) 
-  {                   
+  public function restore($id)
+  {
     try {
       $tipo_trabajadore = TipoTrabajador::withTrashed()->findOrFail($id);
       $tipo_trabajadore->restore();
@@ -170,8 +169,8 @@ class TipoTrabajadorController extends Controller
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el Tipo de Periodo'];
-      \Log::warning('TipoTrabajadorController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
-    }        
+      \Log::warning('TipoTrabajadorController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+    }
 
     /*
     $historial_usuario = new HistorialUsuarioController;

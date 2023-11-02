@@ -33,6 +33,12 @@ class RolInformacionDocumentoLegajo extends Model
     public function tipo_trabajador(){
         return $this->belongsTo(TipoTrabajador::class, 'tipo_trabajador_id', 'id');
     }
+    public function tipo_contrato(){
+        return $this->belongsTo(TipoContrato::class, 'tipo_contrato_id', 'id');
+    }
+    public function contrato_detalles(){
+        return $this->hasMany(ContratoDetalle::class, 'rol_informacion_documento_legajo_id');
+    }
     public function condicion_trabajador(){
         return $this->belongsTo(CondicionTrabajador::class, 'condicion_trabajador_id', 'id');
     }

@@ -171,13 +171,13 @@ class HistorialController extends Controller
         }
         $contrato->update();
       }
-      
+
       DB::commit();
       $result = ['successMessage' => 'Evento creado con éxito'];
     } catch (\Exception $e) {
       DB::rollBack();
       $result = ['errorMessage' => 'No se pudo crear el Evento'];
-      Log::error('HistorialController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      Log::error('HistorialController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
     }
 
     $informacion_role = InformacionRol::select('*')
@@ -188,7 +188,8 @@ class HistorialController extends Controller
       ->where('id', $informacion_role->rol_informacion_documento_legajo_id)
       ->first();
 
-    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', compact('rol_informacion_documento_legajo'))->with($result);
+    return redirect()->route('escalafon.puestos_laborales.detalle_rol', $rol_informacion_documento_legajo)->with($result);
+    //return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', compact('rol_informacion_documento_legajo'))->with($result);
   }
 
   public function update(Request $request, Historial $historial)
@@ -275,7 +276,7 @@ class HistorialController extends Controller
       $historial_usuario->store(json_decode(json_encode($historial_t)));
     } catch (\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      Log::warning('HistorialController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      Log::warning('HistorialController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
     }
 
     /*
@@ -374,7 +375,7 @@ class HistorialController extends Controller
     $rol_informacion_documento_legajo->load('persona');
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
 
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/MostrarRolHistoriales', 
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/MostrarRolHistoriales',
       compact(
         'tipo_periodos',
         'rol_informacion_documento_legajo'
@@ -420,7 +421,7 @@ class HistorialController extends Controller
   public function historialpuestolaboralshow(Persona $persona ){
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
 
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/MostrarPuestoLaboralHistoriales', 
+    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/MostrarPuestoLaboralHistoriales',
       compact(
         'tipo_periodos',
         'persona'
@@ -553,13 +554,13 @@ class HistorialController extends Controller
         }
         $contrato->update();
       }
-      
+
       DB::commit();
       $result = ['successMessage' => 'Evento creado con éxito'];
     } catch (\Exception $e) {
       DB::rollBack();
       $result = ['errorMessage' => 'No se pudo crear el Evento'];
-      Log::error('HistorialController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
+      Log::error('HistorialController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
     }
 
     $informacion_role = InformacionRol::select('*')
@@ -668,7 +669,7 @@ class HistorialController extends Controller
   }
 
   public function exportHistorial(Request $request){
-    $persona_id = $request->persona_id; 
+    $persona_id = $request->persona_id;
     $rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
     $informacion_rol_id = $request->informacion_rol_id;
     $fecha_inicio = $request->fecha_inicio;
