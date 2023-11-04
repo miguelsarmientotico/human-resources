@@ -17,6 +17,8 @@ class Validacion extends Model
         'estado_validacion_id',
     ];
 
+    protected $append = [ 'observaciones' ];
+
     public function persona(){
         return $this->belongsTo(Persona::class, 'persona_id', 'id');
     }
@@ -27,5 +29,23 @@ class Validacion extends Model
 
     public function info_validaciones(){
         return $this->hasMany(InfoValidacion::class);
+    }
+    public function getObservacionesAttribute(){
+        $info_validaciones = $this
+            ->hasMany(InfoValidacion::class)
+            ->where(function ($query) {
+                $query->where('estado_id', 2)
+                    ->orWhereNull('estado_id');
+            })
+            ->get();
+        $info_validaciones->load('tipo_validacion');
+        $observaciones = [];
+        foreach ($info_validaciones as $info_validacion) {
+            //if($info_validacion->observacion){
+                $observaciones[] = '<b>'.$info_validacion->tipo_validacion->nombre.'</b>';
+                $observaciones[] = $info_validacion->observacion;
+            //}
+        }
+        return $observaciones;
     }
 }
