@@ -489,11 +489,11 @@ export default {
               path: route("escalafon.reportes"),
               state: false
             },
-            {
-              name: "Reporte 2",
-              show: this.$permissions.can([{ name: 'Reporte Reporte' }]),
-              path: route("escalafon.reportesv"),
-            },
+            //{
+              //name: "Reporte 2",
+              //show: this.$permissions.can([{ name: 'Reporte Reporte' }]),
+              //path: route("escalafon.reportesv"),
+            //},
           ],
           icon: "uil-file-check-alt",
           state: false
@@ -508,11 +508,11 @@ export default {
               path: route("trabajador.datos-personales.index"),
               state: false
             },
-            {
-              name: 'CV Docente',
-              show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
-              path: route("trabajador.datos-personales-otros.index"),
-            },
+            //{
+              //name: 'CV Docente',
+              //show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
+              //path: route("trabajador.datos-personales-otros.index"),
+            //},
           ],
           icon: "uil-user",
           state: false

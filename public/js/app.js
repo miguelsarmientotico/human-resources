@@ -53841,13 +53841,14 @@ var variablestatica = "hola";
           }]),
           path: route("escalafon.reportes"),
           state: false
-        }, {
-          name: "Reporte 2",
-          show: this.$permissions.can([{
-            name: 'Reporte Reporte'
-          }]),
-          path: route("escalafon.reportesv")
-        }],
+        }
+        //{
+        //name: "Reporte 2",
+        //show: this.$permissions.can([{ name: 'Reporte Reporte' }]),
+        //path: route("escalafon.reportesv"),
+        //},
+        ],
+
         icon: "uil-file-check-alt",
         state: false
       }, {
@@ -53862,13 +53863,14 @@ var variablestatica = "hola";
           }]),
           path: route("trabajador.datos-personales.index"),
           state: false
-        }, {
-          name: 'CV Docente',
-          show: this.$permissions.can([{
-            name: 'Datos_Personales Trabajador'
-          }]),
-          path: route("trabajador.datos-personales-otros.index")
-        }],
+        }
+        //{
+        //name: 'CV Docente',
+        //show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
+        //path: route("trabajador.datos-personales-otros.index"),
+        //},
+        ],
+
         icon: "uil-user",
         state: false
       }, {
@@ -112787,12 +112789,12 @@ var staticRenderFns = [function () {
       "font-size": "0.9rem",
       "line-heigth": "1.5"
     }
-  }, [_vm._v("\n                    Si no tiene correo institucional, no conoce su contraseña o tiene\n                    algún problema para ingresar, póngase en contacto con\n                    "), _c("a", {
+  }, [_vm._v("\n                    Si tiene dudas o inconvenientes acerca del uso del sistema, puede escribirnos a:\n                    "), _c("a", {
     staticClass: "font-weight-medium text-primary",
     attrs: {
-      href: "soportecorreo@unsa.edu.pe"
+      href: "sisrrhhadm@unsa.edu.pe"
     }
-  }, [_vm._v("\n                      soportecorreo@unsa.edu.pe\n                    ")]), _vm._v("\n                    desde su correo particular.\n                  ")]), _c("br"), _vm._v(" "), _c("p", {
+  }, [_vm._v("\n                      sisrrhhadm@unsa.edu.pe\n                    ")]), _c("br"), _vm._v("\n                    desde su correo UNSA.\n                  ")]), _c("br"), _vm._v(" "), _c("p", {
     staticClass: "mb-0",
     staticStyle: {
       color: "#64001D",
@@ -112800,12 +112802,12 @@ var staticRenderFns = [function () {
       "font-size": "0.9rem",
       "line-heigth": "1.5"
     }
-  }, [_vm._v("\n                    Si tiene dudas acerca del uso del sistema, puede escribirnos a:\n                    "), _c("a", {
+  }, [_vm._v("\n                    Si no tiene correo institucional o no recuerda su contraseña póngase en contacto con\n                    "), _c("a", {
     staticClass: "font-weight-medium text-primary",
     attrs: {
-      href: "sisrrhhadm@unsa.edu.pe"
+      href: "soportecorreo@unsa.edu.pe"
     }
-  }, [_vm._v("\n                      sisrrhhadm@unsa.edu.pe\n                    ")]), _c("br"), _vm._v("\n                    desde su correo UNSA.\n                  ")]), _c("br"), _vm._v(" "), _c("p", {
+  }, [_vm._v("\n                      soportecorreo@unsa.edu.pe\n                    ")]), _vm._v("\n                    desde su correo particular.\n                  ")]), _c("br"), _vm._v(" "), _c("p", {
     staticClass: "mb-0",
     staticStyle: {
       color: "#64001D",

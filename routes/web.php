@@ -337,7 +337,7 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
   });
 });
 
-Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function () {
+Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');

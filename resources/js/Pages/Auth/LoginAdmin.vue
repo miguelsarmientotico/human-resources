@@ -50,19 +50,18 @@
                     </div>
                   <div class="mt-4 text-center">
                     <p class="mb-0" style="color: #64001D; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
-                      Si no tiene correo institucional, no conoce su contraseña o tiene
-                      algún problema para ingresar, póngase en contacto con
-                      <a class="font-weight-medium text-primary" href="soportecorreo@unsa.edu.pe">
-                        soportecorreo@unsa.edu.pe
-                      </a>
-                      desde su correo particular.
-                    </p><br>
-                    <p class="mb-0" style="color: #64001D; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
-                      Si tiene dudas acerca del uso del sistema, puede escribirnos a:
+                      Si tiene dudas o inconvenientes acerca del uso del sistema, puede escribirnos a:
                       <a class="font-weight-medium text-primary" href="sisrrhhadm@unsa.edu.pe">
                         sisrrhhadm@unsa.edu.pe
                       </a><br>
                       desde su correo UNSA.
+                    </p><br>
+                    <p class="mb-0" style="color: #64001D; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
+                      Si no tiene correo institucional o no recuerda su contraseña póngase en contacto con
+                      <a class="font-weight-medium text-primary" href="soportecorreo@unsa.edu.pe">
+                        soportecorreo@unsa.edu.pe
+                      </a>
+                      desde su correo particular.
                     </p><br>
                     <p class="mb-0" style="color: #64001D; font-weight:400; font-size:0.9rem; line-heigth:1.5;">
                       Si desea una atención en vivo y personalizada puede ingresar a:<br>
