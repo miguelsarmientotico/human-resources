@@ -133,7 +133,7 @@ class TabDatosPersonalesController extends Controller
       ->get();
     $index = 0 ;
     foreach($info_numeros as $info_numero){
-      if(array_key_exists($index, $temp_info_numeros)){
+      if($temp_info_numeros->has($index)){
         $info_numero->persona_id = $persona->id;
         $info_numero->numero = $temp_info_numeros[$index]->numero;
         $info_numero->descripcion = $temp_info_numeros[$index]->descripcion;
@@ -155,7 +155,8 @@ class TabDatosPersonalesController extends Controller
     }
 
     $info_numero = new InfoNumeros;
-    while(array_key_exists($index, $temp_info_numeros)){
+    while($temp_info_numeros->has($index)){
+    //while(array_key_exists($index, $temp_info_numeros)){
       $info_numero->persona_id = $persona->id;
       $info_numero->numero = $temp_info_numeros[$index]->numero;
       $info_numero->descripcion = $temp_info_numeros[$index]->descripcion;
