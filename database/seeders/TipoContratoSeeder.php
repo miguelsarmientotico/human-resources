@@ -17,12 +17,12 @@ class TipoContratoSeeder extends Seeder
      */
     public function run()
     {
-        //TipoTrabajador::create([
-            //'nombre' => 'OTRO',
-            //'descripcion' => 'OTRO',
-            //'created_at' => now(),
-            //'updated_at' => now(),
-        //]);
+        TipoTrabajador::create([
+            'nombre' => 'OTRO',
+            'descripcion' => 'OTRO',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
         $docente_nombrado = TipoContrato::create([
             'nombre' => 'NOMBRADO',
             'descripcion' => 'NOMBRADO',

@@ -50240,10 +50240,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     showDocumentEspecific: function showDocumentEspecific(documento_legajo) {
       if (documento_legajo === null) {
         //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
-        return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(null);
+        return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null);
       }
       //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`);
-      return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
+      return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
     },
     restaurarHistorial: function restaurarHistorial(item) {
       var _this13 = this;
@@ -55000,7 +55000,7 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     showDocument: function showDocument() {
-      window.open("http://rrhh.localhost/" + "api/info_medica/show/".concat(this.persona_id), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/info_medica/show/".concat(this.persona_id), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event) {
       this.$forceUpdate();
@@ -56061,9 +56061,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     showDocument: function showDocument() {
       var id_discapacidad = this.discapacidad_id == null ? this.info_discapacidad.id : this.discapacidad_id;
       if (this.rol != 5) {
-        window.open("http://rrhh.localhost/" + "api/discapacidades/show/".concat(id_discapacidad), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/discapacidades/show/".concat(id_discapacidad), "_blanck");
       } else {
-        window.open("http://rrhh.localhost/" + "api/discapacidades_trabajador/show/".concat(id_discapacidad), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/discapacidades_trabajador/show/".concat(id_discapacidad), "_blanck");
       }
     }
   }
@@ -56463,7 +56463,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -56789,7 +56789,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -56996,7 +56996,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument() {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv/show/".concat(this.persona_id), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv/show/".concat(this.persona_id), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event) {
       this.es_pdf = event.target.files[0].type == "application/pdf" ? true : false;
@@ -57278,7 +57278,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -57575,7 +57575,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -57875,7 +57875,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -58196,7 +58196,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -58564,7 +58564,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -58863,7 +58863,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -59048,7 +59048,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument() {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv/show/".concat(this.persona_id), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv/show/".concat(this.persona_id), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event) {
       this.es_pdf = event.target.files[0].type == "application/pdf" ? true : false;
@@ -59365,7 +59365,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -59691,7 +59691,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -60002,7 +60002,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocument: function showDocument(valor) {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv_docente/show/".concat(valor), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv_docente/show/".concat(valor), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event, i) {
       // console.log("Nombre Archivo :",event);
@@ -60210,7 +60210,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     showDocument: function showDocument() {
       // let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
-      window.open("http://rrhh.localhost/" + "api/cv/show/".concat(this.persona_id), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/cv/show/".concat(this.persona_id), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event) {
       this.es_pdf = event.target.files[0].type == "application/pdf" ? true : false;
@@ -60359,7 +60359,7 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     showDocument: function showDocument() {
-      window.open("http://rrhh.localhost/" + "api/foto/show/".concat(this.persona_id), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/foto/show/".concat(this.persona_id), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event) {
       this.es_pdf = event.target.files[0].type == "application/pdf" || event.target.files[0].type.startsWith("image/") ? true : false;
@@ -60508,7 +60508,7 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     showDocument: function showDocument() {
-      window.open("http://rrhh.localhost/" + "api/pn/show/".concat(this.persona_id), "_blanck");
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/pn/show/".concat(this.persona_id), "_blanck");
     },
     verNombreArchivo: function verNombreArchivo(event) {
       this.es_pdf = event.target.files[0].type == "application/pdf" ? true : false;
@@ -60878,9 +60878,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var id_documento = this.documento_id == null ? this.info_documento.id : this.documento_id;
       // console.log("aaaa ",id_documento);
       if (this.rol != 5) {
-        window.open("http://rrhh.localhost/" + "api/documentos/show/".concat(id_documento), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos/show/".concat(id_documento), "_blanck");
       } else {
-        window.open("http://rrhh.localhost/" + "api/documentos_trabajador/show/".concat(id_documento), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_trabajador/show/".concat(id_documento), "_blanck");
       }
     },
     updateGeneralDocumento: function updateGeneralDocumento(num) {
@@ -61436,7 +61436,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 // .catch(error => {
                 //   console.log(error);
                 // });
-                window.open("http://rrhh.localhost/" + "api/estudios/show/".concat(id_estudio), "_blanck");
+                window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/estudios/show/".concat(id_estudio), "_blanck");
                 // window.open(process.env.MIX_APP_URL+ `api/estudios/show/${id_estudio}`,
                 // "_blanck");
                 // console.log("show",process.env.MIX_APP_URL_SHOW);
@@ -61457,7 +61457,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 //   console.log(error);
                 // });
 
-                window.open("http://rrhh.localhost/" + "api/estudios_trabajador/show/".concat(id_estudio), "_blanck");
+                window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/estudios_trabajador/show/".concat(id_estudio), "_blanck");
               }
             case 2:
             case "end":
@@ -61935,9 +61935,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     showDocument: function showDocument() {
       if (this.rol != 5) {
-        window.open("http://rrhh.localhost/" + "api/pm/show/".concat(this.info_familiar.id), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/pm/show/".concat(this.info_familiar.id), "_blanck");
       } else {
-        window.open("http://rrhh.localhost/" + "api/pm_trabajador/show/".concat(this.info_familiar.id), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/pm_trabajador/show/".concat(this.info_familiar.id), "_blanck");
       }
     },
     v_telefono: function v_telefono(idx) {
@@ -62904,7 +62904,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 // .catch(error => {
                 //   console.log(error);
                 // });
-                window.open("http://rrhh.localhost/" + "api/grados/show/".concat(id_estudio), "_blanck");
+                window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/grados/show/".concat(id_estudio), "_blanck");
                 // window.open(process.env.MIX_APP_URL+ `api/estudios/show/${id_estudio}`,
                 // "_blanck");
                 // console.log("show",process.env.MIX_APP_URL_SHOW);
@@ -62925,7 +62925,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 //   console.log(error);
                 // });
 
-                window.open("http://rrhh.localhost/" + "api/grados_trabajador/show/".concat(id_estudio), "_blanck");
+                window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/grados_trabajador/show/".concat(id_estudio), "_blanck");
               }
             case 2:
             case "end":
@@ -63353,9 +63353,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     showDocument: function showDocument() {
       var id_idioma = this.idioma_id == null ? this.info_idioma.id : this.idioma_id;
       if (this.rol != 5) {
-        window.open("http://rrhh.localhost/" + "api/idiomas/show/".concat(id_idioma), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/idiomas/show/".concat(id_idioma), "_blanck");
       } else {
-        window.open("http://rrhh.localhost/" + "api/idiomas_trabajador/show/".concat(id_idioma), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/idiomas_trabajador/show/".concat(id_idioma), "_blanck");
       }
     }
   }
@@ -64247,9 +64247,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     showDocument: function showDocument() {
       if (this.rol != 5) {
-        window.open("http://rrhh.localhost/" + "api/vacunas/show/".concat(this.persona_id), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/vacunas/show/".concat(this.persona_id), "_blanck");
       } else {
-        window.open("http://rrhh.localhost/" + "api/vacunas_trabajador/show/".concat(this.info_vacunas[0].persona_id), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/vacunas_trabajador/show/".concat(this.info_vacunas[0].persona_id), "_blanck");
       }
     }
   }
@@ -65993,7 +65993,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     showDocument: function showDocument() {
       if (this.rol != 5) {
-        window.open("http://rrhh.localhost/" + "api/discapacidades/show/".concat(id_discapacidad), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/discapacidades/show/".concat(id_discapacidad), "_blanck");
       }
     },
     show_mensaje: function show_mensaje(mensaje, status) {
@@ -66934,7 +66934,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     showDocument: function showDocument(id) {
       if (this.rol != 5) {
-        window.open("http://rrhh.localhost/" + "control/get_archivo/".concat(id), "_blanck");
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "control/get_archivo/".concat(id), "_blanck");
       }
     },
     show_mensaje: function show_mensaje(mensaje, status) {
@@ -69735,7 +69735,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       });
     },
     showDocumentEspecific: function showDocumentEspecific(archivo_id) {
-      window.open("http://rrhh.localhost/" + "api/documentos_general/show/".concat(archivo_id));
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(archivo_id));
     },
     eliminar: function eliminar(item) {
       var _this2 = this;
@@ -69970,7 +69970,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       });
     },
     showDocumentEspecific: function showDocumentEspecific(archivo_id) {
-      window.open("http://rrhh.localhost/" + "api/documentos_general/show/".concat(archivo_id));
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(archivo_id));
     },
     eliminar: function eliminar(item) {
       var _this2 = this;
@@ -75594,9 +75594,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     showDocumentEspecific: function showDocumentEspecific(documento_legajo) {
       // console.log();
       if (documento_legajo === null) {
-        return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(null);
+        return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null);
       }
-      return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
+      return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
     },
     registrar: function registrar() {
       try {
@@ -80487,7 +80487,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 4:
               params = "?tipo_sexo=" + _this2.filter2.sexo + "&tipo_estado_civil=" + _this2.filter2.estado_civil + "&tipo_grupo_sanguineo=" + _this2.filter2.grupo_sanguineo + "&signo=" + _this2.filter2.signo + "&valor=" + _this2.filter2.valor;
               _context.next = 7;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-nodefinidos-personas".concat(params));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-nodefinidos-personas".concat(params));
             case 7:
               response = _context.sent;
               _this2.items = response.data;
@@ -80520,10 +80520,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log(_this2.labels_no_definido_data);
               return _context.abrupt("break", 124);
             case 28:
-              console.log("link " + "http://rrhh.localhost/" + "escalafon/reportes-general/listar-general-persona");
+              console.log("link " + "https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-general-persona");
               _params = "?tipo_sexo=" + _this2.filter2.sexo + "&tipo_estado_civil=" + _this2.filter2.estado_civil + "&tipo_grupo_sanguineo=" + _this2.filter2.grupo_sanguineo + "&signo=" + _this2.filter2.signo + "&valor=" + _this2.filter2.valor;
               _context.next = 32;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-general-persona".concat(_params));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-general-persona".concat(_params));
             case 32:
               _response = _context.sent;
               _this2.items = _response.data;
@@ -80533,7 +80533,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log("entre 2");
               _params2 = "?grado=" + _this2.filterGrados.grado.value + "&institucion=" + _this2.filterGrados.institucion.value + "&tipo_institucion=" + _this2.filterGrados.tipo_instituciones.value + "&fecha_obtencion=" + _this2.filterGrados.fecha_obtencion;
               _context.next = 41;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-grado-persona".concat(_params2));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-grado-persona".concat(_params2));
             case 41:
               _response2 = _context.sent;
               _this2.items = _response2.data;
@@ -80542,7 +80542,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 45:
               _params3 = "?nivel_conversacion=" + _this2.filterIdioma.nivel_conversacion + "&nivel_escritura=" + _this2.filterIdioma.nivel_escritura + "&idioma=" + _this2.filterIdioma.idioma.value + "&es_principal=" + _this2.filterIdioma.es_principal;
               _context.next = 48;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-idioma-persona".concat(_params3));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-idioma-persona".concat(_params3));
             case 48:
               _response3 = _context.sent;
               _this2.items = _response3.data;
@@ -80551,7 +80551,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 52:
               _params4 = "?fecha_vacuna=" + _this2.filterVacuna.fecha_vacuna + "&numero_dosis=" + _this2.filterVacuna.numero_dosis + "&tipo_vacuna=" + _this2.filterVacuna.tipo_vacuna + "&fabricante_vacuna=" + _this2.filterVacuna.fabricante_vacuna;
               _context.next = 55;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-vacuna-persona".concat(_params4));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-vacuna-persona".concat(_params4));
             case 55:
               _response4 = _context.sent;
               _this2.items = _response4.data;
@@ -80564,7 +80564,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log("aaaa", _this2.filterHistorialMedico.fecha_examen);
               _params5 = "?fecha_examen=" + _this2.filterHistorialMedico.fecha_examen + "&fecha_inicio_descanso=" + _this2.filterHistorialMedico.fecha_inicio_descanso + "&fecha_fin_descanso=" + _this2.filterHistorialMedico.fecha_fin_descanso;
               _context.next = 66;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-historial-medico-persona".concat(_params5));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-historial-medico-persona".concat(_params5));
             case 66:
               _response5 = _context.sent;
               _this2.items = _response5.data;
@@ -80574,7 +80574,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               //  debugger;
               _params6 = "?valor_maximo=" + _this2.filterContadorPersona.valor_maximo + "&valor_minimo=" + _this2.filterContadorPersona.valor_minimo + "&valor_amplitud=" + _this2.filterContadorPersona.valor_amplitud;
               _context.next = 73;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-contador-persona".concat(_params6));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-contador-persona".concat(_params6));
             case 73:
               _response6 = _context.sent;
               _this2.items = _response6.data;
@@ -80593,7 +80593,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 83:
               _params7 = "?signo=" + _this2.filter2.signo + "&valor=" + _this2.filter2.valor + "&tipo_dependencia=" + _this2.filterContadorPersonaDependencia.dependencia.value + "&tipo_dependencia_ubicacion=" + _this2.filterContadorPersonaDependencia.ubicacion.value + "&tipo_trabajador=" + _this2.filterContadorPersonaDependencia.tipo_trabajador.value + "&condicion_trabajador=" + _this2.filterContadorPersonaDependencia.condicion_trabajador.value + "&categoria_trabajador=" + _this2.filterContadorPersonaDependencia.categoria_trabajador.value;
               _context.next = 86;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-contador-dependencia-persona".concat(_params7));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-contador-dependencia-persona".concat(_params7));
             case 86:
               _response7 = _context.sent;
               _this2.items = _response7.data;
@@ -80619,7 +80619,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 96:
               _params8 = "?signo=" + _this2.filter2.signo + "&valor=" + _this2.filter2.valor + "&tipo_dependencia=" + _this2.filterContadorPersonaDependencia.dependencia.value + "&tipo_dependencia_ubicacion=" + _this2.filterContadorPersonaDependencia.ubicacion.value + "&tipo_trabajador=" + _this2.filterContadorPersonaDependencia.tipo_trabajador.value + "&condicion_trabajador=" + _this2.filterContadorPersonaDependencia.condicion_trabajador.value + "&categoria_trabajador=" + _this2.filterContadorPersonaDependencia.categoria_trabajador.value;
               _context.next = 99;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-noregistrados-personas".concat(_params8));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-noregistrados-personas".concat(_params8));
             case 99:
               _response8 = _context.sent;
               _this2.items = _response8.data;
@@ -80629,7 +80629,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log("Soy 9");
               _params9 = "?tipo_sexo=" + _this2.filter2.sexo + "&tipo_estado_civil=" + _this2.filter2.estado_civil + "&persona_titular=" + _this2.filterCargaFamiliar.persona.value;
               _context.next = 107;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-carga-familiar".concat(_params9));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-carga-familiar".concat(_params9));
             case 107:
               _response9 = _context.sent;
               _this2.items = _response9.data;
@@ -80686,7 +80686,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.items2.length = 0;
               params = "?signo=" + _this3.filter2.signo + "&valor=" + _this3.filter2.valor + "&tipo_dependencia=" + item.nombre + "&tipo_dependencia_ubicacion=" + item.descripcion + "&sexo=" + item.sexo;
               _context2.next = 5;
-              return axios.get("http://rrhh.localhost/" + "escalafon/reportes-general/listar-dependencia-personas".concat(params));
+              return axios.get("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/listar-dependencia-personas".concat(params));
             case 5:
               response = _context2.sent;
               _this3.items2 = response.data;
@@ -80772,25 +80772,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         case 1:
           {
             var params = "?tipo_sexo=" + this.filter2.sexo + "&tipo_estado_civil=" + this.filter2.estado_civil + "&tipo_grupo_sanguineo=" + this.filter2.grupo_sanguineo;
-            window.open("http://rrhh.localhost/" + "escalafon/reportes-general/generalPersona/export".concat(params), "_blank");
+            window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/generalPersona/export".concat(params), "_blank");
             break;
           }
         case 2:
           {
             var _params10 = "?grado=" + this.filterGrados.grado.value + "&institucion=" + this.filterGrados.institucion.value + "&tipo_institucion=" + this.filterGrados.tipo_instituciones.value;
-            window.open("http://rrhh.localhost/" + "escalafon/reportes-general/generalGrados/export".concat(_params10), "_blank");
+            window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/generalGrados/export".concat(_params10), "_blank");
             break;
           }
         case 6:
           {
             var _params11 = "?valor_maximo=" + this.filterContadorPersona.valor_maximo + "&valor_minimo=" + this.filterContadorPersona.valor_minimo + "&valor_amplitud=" + this.filterContadorPersona.valor_amplitud;
-            window.open("http://rrhh.localhost/" + "escalafon/reportes-general/general-contador-personas/export".concat(_params11), "_blank");
+            window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/general-contador-personas/export".concat(_params11), "_blank");
             break;
           }
         case 9:
           {
             var _params12 = "?tipo_sexo=" + this.filter2.sexo + "&tipo_estado_civil=" + this.filter2.estado_civil + "&persona_titular=" + this.filterCargaFamiliar.persona.value;
-            window.open("http://rrhh.localhost/" + "escalafon/reportes-general/general-familiar-personas/export".concat(_params12), "_blank");
+            window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "escalafon/reportes-general/general-familiar-personas/export".concat(_params12), "_blank");
             break;
           }
         default:
@@ -82009,10 +82009,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     showDocumentEspecific: function showDocumentEspecific(documento_legajo) {
       if (documento_legajo === null) {
         //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
-        return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(null);
+        return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null);
       }
       //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`);
-      return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
+      return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
     },
     restaurarHistorial: function restaurarHistorial(item) {
       var _this15 = this;
@@ -83065,11 +83065,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocumentEspecific: function showDocumentEspecific(documento_legajo) {
       if (documento_legajo === null) {
-        window.open("http://rrhh.localhost/" + "api/documentos_general/show/".concat(null));
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null));
         //return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
 
-      window.open("http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id));
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id));
       //return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
     },
     restaurarHistorial: function restaurarHistorial(item) {
@@ -83795,11 +83795,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     showDocumentEspecific: function showDocumentEspecific(documento_legajo) {
       if (documento_legajo === null) {
-        window.open("http://rrhh.localhost/" + "api/documentos_general/show/".concat(null));
+        window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null));
         //return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
 
-      window.open("http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id));
+      window.open("https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id));
       //return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
     },
     restaurarHistorial: function restaurarHistorial(item) {
@@ -85162,10 +85162,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     showDocumentEspecific: function showDocumentEspecific(documento_legajo) {
       if (documento_legajo === null) {
         //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${null}`);
-        return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(null);
+        return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null);
       }
       //window.open(process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`);
-      return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
+      return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
     },
     restaurarHistorial: function restaurarHistorial(item) {
       var _this15 = this;
@@ -86976,16 +86976,16 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   }), _defineProperty(_methods, "showDocumentEspecific", function showDocumentEspecific(documento_legajo) {
     // console.log();
     if (documento_legajo === null) {
-      return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(null);
+      return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null);
     }
-    return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
+    return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
   }), _defineProperty(_methods, "showDocument", function showDocument() {
     // console.log();
     var id_documento = this.temp_estudios[0].id;
     console.log("id documento", id_documento);
     if (id_documento != null || id_documento != '') {
       this.stateDoc = true;
-      this.urlDoc = "http://rrhh.localhost/" + "api/documentos_trabajador/show/147";
+      this.urlDoc = "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_trabajador/show/147";
     } else {
       this.stateDoc = false;
     }
@@ -87121,16 +87121,16 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   }), _defineProperty(_methods, "showDocumentEspecific", function showDocumentEspecific(documento_legajo) {
     // console.log();
     if (documento_legajo === null) {
-      return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(null);
+      return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null);
     }
-    return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
+    return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
   }), _defineProperty(_methods, "showDocument", function showDocument() {
     // console.log();
     var id_documento = this.temp_estudios[0].id;
     console.log("id documento", id_documento);
     if (id_documento != null || id_documento != '') {
       this.stateDoc = true;
-      this.urlDoc = "http://rrhh.localhost/" + "api/documentos_trabajador/show/147";
+      this.urlDoc = "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_trabajador/show/147";
     } else {
       this.stateDoc = false;
     }
@@ -88653,7 +88653,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       var id_documento = this.infoVacuna[0].persona_id;
       if (id_documento != null || id_documento != '') {
         this.stateDoc = true;
-        this.urlDoc = "http://rrhh.localhost/" + "api/vacunas_trabajador/show/".concat(id_documento);
+        this.urlDoc = "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/vacunas_trabajador/show/".concat(id_documento);
         console.log(this.urlDoc);
       } else {
         this.stateDoc = false;
@@ -88662,9 +88662,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     showDocumentEspecific: function showDocumentEspecific(documento_legajo) {
       // console.log();
       if (documento_legajo === null) {
-        return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(null);
+        return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null);
       }
-      return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
+      return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
     },
     completo: function completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);
@@ -88822,16 +88822,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     showDocumentEspecific: function showDocumentEspecific(documento_legajo) {
       // console.log();
       if (documento_legajo === null) {
-        return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(null);
+        return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null);
       }
-      return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
+      return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
     },
     showDocument: function showDocument() {
       // console.log();
       var id_documento = this.info_tempDocumentoIdentidad[0].id;
       if (id_documento != null || id_documento != '') {
         this.stateDoc = true;
-        this.urlDoc = "http://rrhh.localhost/" + "api/documentos_general/show/".concat(id_documento);
+        this.urlDoc = "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(id_documento);
       } else {
         this.stateDoc = false;
       }
@@ -88979,9 +88979,9 @@ __webpack_require__.r(__webpack_exports__);
     showDocumentEspecific: function showDocumentEspecific(documento_legajo) {
       // console.log();
       if (documento_legajo === null) {
-        return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(null);
+        return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(null);
       }
-      return "http://rrhh.localhost/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
+      return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
     },
     actualizarTempIdiomas: function actualizarTempIdiomas(index) {
       this.$inertia.put(route("escalafon.temp_info_idiomas.update", [this.temp_info_idiomas[index].id]), this.tempInfoIdiomas[index]);
@@ -172871,7 +172871,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 var config = {
-  APP_URL: "http://rrhh.localhost/"
+  APP_URL: "https://apps.unsa.edu.pe/sisrrhh/public/"
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (config);
 
@@ -349836,7 +349836,7 @@ function hasInjectionContext() {
 /***/ ((module) => {
 
 "use strict";
-module.exports = JSON.parse('{"_args":[["axios@0.21.4","/var/www/rrhh"]],"_development":true,"_from":"axios@0.21.4","_id":"axios@0.21.4","_inBundle":false,"_integrity":"sha512-ut5vewkiu8jjGBdqpM44XxjuCjq9LAKeHVmoVfHVzy8eHgxxq8SbAVQNovDA8mVi05kP0Ea/n/UzcSHcTJQfNg==","_location":"/axios","_phantomChildren":{},"_requested":{"type":"version","registry":true,"raw":"axios@0.21.4","name":"axios","escapedName":"axios","rawSpec":"0.21.4","saveSpec":null,"fetchSpec":"0.21.4"},"_requiredBy":["#DEV:/","/@inertiajs/inertia","/localtunnel"],"_resolved":"https://registry.npmjs.org/axios/-/axios-0.21.4.tgz","_spec":"0.21.4","_where":"/var/www/rrhh","author":{"name":"Matt Zabriskie"},"browser":{"./lib/adapters/http.js":"./lib/adapters/xhr.js"},"bugs":{"url":"https://github.com/axios/axios/issues"},"bundlesize":[{"path":"./dist/axios.min.js","threshold":"5kB"}],"dependencies":{"follow-redirects":"^1.14.0"},"description":"Promise based HTTP client for the browser and node.js","devDependencies":{"coveralls":"^3.0.0","es6-promise":"^4.2.4","grunt":"^1.3.0","grunt-banner":"^0.6.0","grunt-cli":"^1.2.0","grunt-contrib-clean":"^1.1.0","grunt-contrib-watch":"^1.0.0","grunt-eslint":"^23.0.0","grunt-karma":"^4.0.0","grunt-mocha-test":"^0.13.3","grunt-ts":"^6.0.0-beta.19","grunt-webpack":"^4.0.2","istanbul-instrumenter-loader":"^1.0.0","jasmine-core":"^2.4.1","karma":"^6.3.2","karma-chrome-launcher":"^3.1.0","karma-firefox-launcher":"^2.1.0","karma-jasmine":"^1.1.1","karma-jasmine-ajax":"^0.1.13","karma-safari-launcher":"^1.0.0","karma-sauce-launcher":"^4.3.6","karma-sinon":"^1.0.5","karma-sourcemap-loader":"^0.3.8","karma-webpack":"^4.0.2","load-grunt-tasks":"^3.5.2","minimist":"^1.2.0","mocha":"^8.2.1","sinon":"^4.5.0","terser-webpack-plugin":"^4.2.3","typescript":"^4.0.5","url-search-params":"^0.10.0","webpack":"^4.44.2","webpack-dev-server":"^3.11.0"},"homepage":"https://axios-http.com","jsdelivr":"dist/axios.min.js","keywords":["xhr","http","ajax","promise","node"],"license":"MIT","main":"index.js","name":"axios","repository":{"type":"git","url":"git+https://github.com/axios/axios.git"},"scripts":{"build":"NODE_ENV=production grunt build","coveralls":"cat coverage/lcov.info | ./node_modules/coveralls/bin/coveralls.js","examples":"node ./examples/server.js","fix":"eslint --fix lib/**/*.js","postversion":"git push && git push --tags","preversion":"npm test","start":"node ./sandbox/server.js","test":"grunt test","version":"npm run build && grunt version && git add -A dist && git add CHANGELOG.md bower.json package.json"},"typings":"./index.d.ts","unpkg":"dist/axios.min.js","version":"0.21.4"}');
+module.exports = JSON.parse('{"_from":"axios@^0.21.4","_id":"axios@0.21.4","_inBundle":false,"_integrity":"sha512-ut5vewkiu8jjGBdqpM44XxjuCjq9LAKeHVmoVfHVzy8eHgxxq8SbAVQNovDA8mVi05kP0Ea/n/UzcSHcTJQfNg==","_location":"/axios","_phantomChildren":{},"_requested":{"type":"range","registry":true,"raw":"axios@^0.21.4","name":"axios","escapedName":"axios","rawSpec":"^0.21.4","saveSpec":null,"fetchSpec":"^0.21.4"},"_requiredBy":["#DEV:/","/@inertiajs/inertia","/localtunnel"],"_resolved":"https://registry.npmjs.org/axios/-/axios-0.21.4.tgz","_shasum":"c67b90dc0568e5c1cf2b0b858c43ba28e2eda575","_spec":"axios@^0.21.4","_where":"/var/www/html/sisrrhh","author":{"name":"Matt Zabriskie"},"browser":{"./lib/adapters/http.js":"./lib/adapters/xhr.js"},"bugs":{"url":"https://github.com/axios/axios/issues"},"bundleDependencies":false,"bundlesize":[{"path":"./dist/axios.min.js","threshold":"5kB"}],"dependencies":{"follow-redirects":"^1.14.0"},"deprecated":false,"description":"Promise based HTTP client for the browser and node.js","devDependencies":{"coveralls":"^3.0.0","es6-promise":"^4.2.4","grunt":"^1.3.0","grunt-banner":"^0.6.0","grunt-cli":"^1.2.0","grunt-contrib-clean":"^1.1.0","grunt-contrib-watch":"^1.0.0","grunt-eslint":"^23.0.0","grunt-karma":"^4.0.0","grunt-mocha-test":"^0.13.3","grunt-ts":"^6.0.0-beta.19","grunt-webpack":"^4.0.2","istanbul-instrumenter-loader":"^1.0.0","jasmine-core":"^2.4.1","karma":"^6.3.2","karma-chrome-launcher":"^3.1.0","karma-firefox-launcher":"^2.1.0","karma-jasmine":"^1.1.1","karma-jasmine-ajax":"^0.1.13","karma-safari-launcher":"^1.0.0","karma-sauce-launcher":"^4.3.6","karma-sinon":"^1.0.5","karma-sourcemap-loader":"^0.3.8","karma-webpack":"^4.0.2","load-grunt-tasks":"^3.5.2","minimist":"^1.2.0","mocha":"^8.2.1","sinon":"^4.5.0","terser-webpack-plugin":"^4.2.3","typescript":"^4.0.5","url-search-params":"^0.10.0","webpack":"^4.44.2","webpack-dev-server":"^3.11.0"},"homepage":"https://axios-http.com","jsdelivr":"dist/axios.min.js","keywords":["xhr","http","ajax","promise","node"],"license":"MIT","main":"index.js","name":"axios","repository":{"type":"git","url":"git+https://github.com/axios/axios.git"},"scripts":{"build":"NODE_ENV=production grunt build","coveralls":"cat coverage/lcov.info | ./node_modules/coveralls/bin/coveralls.js","examples":"node ./examples/server.js","fix":"eslint --fix lib/**/*.js","postversion":"git push && git push --tags","preversion":"npm test","start":"node ./sandbox/server.js","test":"grunt test","version":"npm run build && grunt version && git add -A dist && git add CHANGELOG.md bower.json package.json"},"typings":"./index.d.ts","unpkg":"dist/axios.min.js","version":"0.21.4"}');
 
 /***/ }),
 
