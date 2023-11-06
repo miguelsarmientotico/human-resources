@@ -11,9 +11,12 @@ use App\Services\TipoTrabajadorService;
 
 class TipoTrabajadorController extends Controller
 {
+    public TipoTrabajadorService $tipoTrabajadorService;
     public function __construct(
-        private TipoTrabajadorService $tipoTrabajadorService
-    ){}
+        TipoTrabajadorService $tipoTrabajadorService
+    ){
+      $this->tipoTrabajadorService = $tipoTrabajadorService;
+    }
 
   public function index(Request $request)
   {
