@@ -489,11 +489,11 @@ export default {
               path: route("escalafon.reportes"),
               state: false
             },
-            {
-              name: "Reporte 2",
-              show: this.$permissions.can([{ name: 'Reporte Reporte' }]),
-              path: route("escalafon.reportesv"),
-            },
+            //{
+              //name: "Reporte 2",
+              //show: this.$permissions.can([{ name: 'Reporte Reporte' }]),
+              //path: route("escalafon.reportesv"),
+            //},
           ],
           icon: "uil-file-check-alt",
           state: false

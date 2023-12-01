@@ -1,5 +1,4 @@
 @import url(https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300%3b400%3b500%3b600%3b700&display=swap);
-@charset "UTF-8";
 /*
 Template Name: Minible - Responsive Bootstrap 4 Admin Dashboard
 Author: Themesbrand
@@ -101,7 +100,6 @@ body:not(.vertical-collpsed) .app-search {
   .navbar-brand-box {
     width: auto;
   }
-
   #page-topbar {
     left: 0;
   }
@@ -112,7 +110,6 @@ body:not(.vertical-collpsed) .app-search {
   #page-topbar .navbar-header .vertical-menu-btn {
     display: inline-block;
   }
-
   .logo span.logo-lg {
     display: none;
   }
@@ -183,7 +180,7 @@ body:not(.vertical-collpsed) .app-search {
 }
 
 .fullscreen-enable [data-toggle=fullscreen] .uil-minus-path::before {
-  content: "";
+  content: "\eb8d";
 }
 
 body[data-topbar=dark] #page-topbar {
@@ -260,7 +257,6 @@ body[data-layout=horizontal] .page-content {
   .navbar-brand-box {
     padding: 0 1rem;
   }
-
   .language-switch {
     display: none !important;
   }
@@ -422,7 +418,7 @@ body[data-layout=horizontal] .footer {
   transform: rotate(-180deg);
 }
 #sidebar-menu .has-arrow:after {
-  content: "󰅀";
+  content: "\f0140";
   font-family: "Material Design Icons";
   display: block;
   float: right;
@@ -518,14 +514,12 @@ body[data-layout=horizontal] .footer {
     margin-top: 0;
   }
   .vertical-menu .navbar-brand-box,
-.vertical-menu .vertical-menu-btn {
+  .vertical-menu .vertical-menu-btn {
     display: none;
   }
-
   .main-content {
     margin-left: 0 !important;
   }
-
   body.sidebar-enable .vertical-menu {
     display: block;
   }
@@ -911,7 +905,7 @@ body[data-layout=horizontal] .navbar-brand-box {
 
 @media (min-width: 1200px) {
   body[data-layout=horizontal] .container-fluid,
-body[data-layout=horizontal] .navbar-header {
+  body[data-layout=horizontal] .navbar-header {
     max-width: 85%;
   }
 }
@@ -945,7 +939,6 @@ body[data-layout=horizontal] .navbar-header {
   .topnav .dropdown:hover > .dropdown-menu > .dropdown:hover > .dropdown-menu {
     display: block;
   }
-
   .navbar-toggle {
     display: none;
   }
@@ -985,7 +978,6 @@ body[data-layout=horizontal] .navbar-header {
   body[data-layout=horizontal] .navbar-brand-box .logo-light {
     display: block;
   }
-
   .topnav {
     position: fixed;
     max-height: 360px;
@@ -1118,7 +1110,6 @@ body[data-layout=horizontal][data-layout-size=boxed] .container-fluid, body[data
   overflow: hidden;
   -webkit-user-select: none;
   -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1334,7 +1325,7 @@ body[data-layout=horizontal][data-layout-size=boxed] .container-fluid, body[data
   margin-top: 0.5rem;
 }
 .custom-accordion a.collapsed i.accor-down-icon:before {
-  content: "󰅀";
+  content: "\f0140";
 }
 .custom-accordion .card-body {
   color: #9699a8;
@@ -1455,17 +1446,7 @@ body[data-layout=horizontal][data-layout-size=boxed] .container-fluid, body[data
   color: #5b73e8;
   position: relative;
   display: inline-block;
-  -webkit-animation: spin 1.6s infinite linear;
-          animation: spin 1.6s infinite linear;
-}
-
-@-webkit-keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(359deg);
-  }
+  animation: spin 1.6s infinite linear;
 }
 
 @keyframes spin {
@@ -1624,7 +1605,7 @@ body[data-layout=horizontal][data-layout-size=boxed] .container-fluid, body[data
   border-color: #5b73e8 !important;
 }
 .card-radio-input:checked + .card-radio:before {
-  content: "";
+  content: "\e9c3";
   font-family: "unicons-line";
   position: absolute;
   top: 5px;
@@ -1649,22 +1630,20 @@ body[data-layout=horizontal][data-layout-size=boxed] .container-fluid, body[data
 
 @media print {
   .vertical-menu,
-.right-bar,
-.page-title-box,
-.navbar-header,
-.footer {
+  .right-bar,
+  .page-title-box,
+  .navbar-header,
+  .footer {
     display: none !important;
   }
-
   .card-body,
-.main-content,
-.right-bar,
-.page-content,
-body {
+  .main-content,
+  .right-bar,
+  .page-content,
+  body {
     padding: 0;
     margin: 0;
   }
-
   .card {
     border: 0;
   }
@@ -1720,16 +1699,12 @@ body {
   box-sizing: border-box !important;
   position: relative;
   display: block;
-  height: 100%;
-  /* Required for horizontal native scrollbar to not appear if parent is taller than natural height */
+  height: 100%; /* Required for horizontal native scrollbar to not appear if parent is taller than natural height */
   width: auto;
   visibility: visible;
-  overflow: auto;
-  /* Scroll on this element otherwise element can't have a padding applied properly */
-  max-width: 100%;
-  /* Not required for horizontal scroll to trigger */
-  max-height: 100%;
-  /* Needed for vertical scroll to trigger */
+  overflow: auto; /* Scroll on this element otherwise element can't have a padding applied properly */
+  max-width: 100%; /* Not required for horizontal scroll to trigger */
+  max-height: 100%; /* Needed for vertical scroll to trigger */
   scrollbar-width: none;
   padding: 0px !important;
 }
@@ -1798,7 +1773,6 @@ body {
 [data-simplebar].simplebar-dragging .simplebar-content {
   pointer-events: none;
   -moz-user-select: none;
-   -ms-user-select: none;
        user-select: none;
   -webkit-user-select: none;
 }
@@ -1901,8 +1875,8 @@ body {
 }
 @media (max-width: 767.98px) {
   .fc .fc-toolbar .fc-left,
-.fc .fc-toolbar .fc-right,
-.fc .fc-toolbar .fc-center {
+  .fc .fc-toolbar .fc-right,
+  .fc .fc-toolbar .fc-center {
     float: none;
     display: block;
     text-align: center;
@@ -2091,7 +2065,7 @@ body {
   color: #34c38f;
 }
 .br-theme-fontawesome-stars-o .br-widget a.br-fractional:after, .br-theme-fontawesome-stars-o .br-widget a:after {
-  content: "";
+  content: "\f005";
 }
 
 .hidden {
@@ -2281,9 +2255,6 @@ body {
 .select2-container .select2-selection--multiple .select2-search__field::-moz-placeholder {
   color: #9699a8;
 }
-.select2-container .select2-selection--multiple .select2-search__field:-ms-input-placeholder {
-  color: #9699a8;
-}
 .select2-container .select2-selection--multiple .select2-search__field::placeholder {
   color: #9699a8;
 }
@@ -2332,7 +2303,7 @@ body {
 .select2-result-repository__forks .fa.fa-flash::before,
 .select2-result-repository__stargazers .fa.fa-flash::before,
 .select2-result-repository__watchers .fa.fa-flash::before {
-  content: "";
+  content: "\f0e7";
   font-family: "Font Awesome 5 Free";
 }
 
@@ -2747,7 +2718,7 @@ input[switch=dark]:checked + label {
   outline: none;
 }
 .table-rep-plugin .checkbox-row input[type=checkbox]:checked + label::after {
-  content: "";
+  content: "\f00c";
   font-family: "Font Awesome 5 Free";
   font-weight: 900;
 }
@@ -2810,11 +2781,11 @@ input[switch=dark]:checked + label {
 }
 
 .glyphicon-ok:before {
-  content: "󰄬";
+  content: "\f012c";
 }
 
 .glyphicon-remove:before {
-  content: "󰅖";
+  content: "\f0156";
 }
 
 .dt-autofill-list {
@@ -3174,7 +3145,6 @@ input[switch=dark]:checked + label {
     float: none;
     width: 100%;
   }
-
   .email-rightbar {
     margin: 0;
   }
@@ -3312,7 +3282,7 @@ input[switch=dark]:checked + label {
   top: 0;
 }
 .message-list .checkbox-wrapper-mail label:before {
-  content: "󰄬";
+  content: "\f012c";
   font-family: "Material Design Icons";
   top: 0;
   height: 20px;
@@ -3578,7 +3548,7 @@ input[switch=dark]:checked + label {
   display: block;
 }
 .hori-timeline .events .event-list::after {
-  content: "";
+  content: "\e858";
   font-family: "unicons-line";
   display: block;
   position: absolute;

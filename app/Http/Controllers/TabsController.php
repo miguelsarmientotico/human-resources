@@ -9,6 +9,9 @@ use App\Models\InfoValidacion;
 use App\Models\TipoValidacione;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use App\Jobs\EncolarObservacion;
+use App\Jobs\EncolarValidacion;
+
 
 class TabsController extends Controller
 {
@@ -77,6 +80,7 @@ class TabsController extends Controller
     $validacion->estado_validacion_id = 2;
     if($validacion->update()){
       $result = ['successMessage' => 'Actualizado con éxito'];
+      dispatch(new EncolarValidacion($validacion->persona->correo_institucional));
       $historial_usuario = new HistorialUsuarioController;
       $historial = new Request;
       $historial_t = array(
@@ -105,10 +109,12 @@ class TabsController extends Controller
     }
     $validacion= Validacion::select('*')
       ->where('id', $info_validacion->validacion_id)
+      ->with('persona', 'estado_validacion')
       ->first();
     $validacion->estado_validacion_id = 3;
     if($validacion->update()){
       $result = ['successMessage' => 'Actualizado con éxito'];
+      dispatch(new EncolarObservacion($validacion->persona->correo_institucional, $validacion->observaciones));
       $historial_usuario = new HistorialUsuarioController;
       $historial = new Request;
       $historial_t = array(

@@ -14,6 +14,14 @@ import vSelect from 'vue-select'
 Vue.component('v-select', vSelect)
 import 'vue-select/dist/vue-select.css';
 import * as VueGoogleMaps from "vue2-google-maps";
+import VueFormulate from '@braid/vue-formulate';
+import { es as spanish } from '@braid/vue-formulate-i18n';
+
+Vue.use(VueFormulate, {
+  plugins: [ spanish ],
+  locale: 'es'
+});
+
 Vue.use(VueGoogleMaps, {
     load: {
       key: "AIzaSyDp3Ud3SixagW8bJOwtosy5bBMB5JRNS_k"

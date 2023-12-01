@@ -32,7 +32,6 @@ class AutomatizacionController extends Controller
       "datos_familiares",
       "datos_vacunaciones",
       "estudios_academicos",
-      "curriculum_vitae",
     );
     $info_validaciones = $this->AutomaticAditionInfoValidaciones($validacione, $temporales);
     return $info_validaciones;

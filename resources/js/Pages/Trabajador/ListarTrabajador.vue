@@ -301,12 +301,12 @@
                   <b-container fluid>
                     <b-alert show>Anexos</b-alert>
                     <b-alert variant="secondary" show>
-                      <!-- CARD PARA DOCUMENTOS ANEXADOS -->
-                      <tabs-documentacion-anexo-cv
+                      
+                      <!-- <tabs-documentacion-anexo-cv
                         :persona_id="persona_id"
                         :info_cv="info_cv"
                       >
-                      </tabs-documentacion-anexo-cv>
+                      </tabs-documentacion-anexo-cv> -->
                     </b-alert>
                   </b-container>
                 </b-card-text>

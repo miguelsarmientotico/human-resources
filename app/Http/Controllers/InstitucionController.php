@@ -14,16 +14,16 @@ class InstitucionController extends Controller
 {
   public function buscarInstTipo()
   {
-      $tipo_inst = Institucion::select('id as value', 'descripcion as text')->get(); 
+      $tipo_inst = Institucion::select('id as value', 'descripcion as text')->get();
       return $tipo_inst;
-  } 
+  }
 
   public function buscarInstTipoId($grado_id, $ubigeo_id)
   {
     // dd($ubigeo_id);
     $null = ($ubigeo_id == "null") ? null : $ubigeo_id;
     // dd($grado_id . $ubigeo_id);
-    
+
     $inst = Institucion::select('id as value', 'descripcion as text')
     // $inst = Institucion::select('instituciones.id as value', DB::raw("CONCAT(instituciones.descripcion, ' - ', ubigeos.description) as text"))
     // ->join('ubigeos', 'ubigeos.id', 'instituciones.ubigeo_id')
@@ -53,7 +53,7 @@ class InstitucionController extends Controller
       })
       ->where('ubigeo_id', $null)
       ->get();
- 
+
     // ->where('tipo_institucion_id', $id)->get();
     return $inst;
   }
@@ -70,16 +70,16 @@ class InstitucionController extends Controller
 
     $sortby = $request->sortby;
 
-    if ($sortby && !empty($sortby)) {                        
+    if ($sortby && !empty($sortby)) {
       $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
       $query = $query->orderBy($sortby, $sortdirection);
     }
     else {
       $query = $query->withTrashed();
-    }      
+    }
 
     return $query->paginate($request->size);
-  }  
+  }
 
   public function show(Institucion $institucione){
     $tipo_instituciones = TipoInstitucion::select('id', 'descripcion')->get();
@@ -188,8 +188,8 @@ class InstitucionController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function restore($id) 
-  {                   
+  public function restore($id)
+  {
     try {
       $institucione = Institucion::withTrashed()->findOrFail($id);
       $institucione->restore();
@@ -205,8 +205,8 @@ class InstitucionController extends Controller
     }
     catch(\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el Institución'];
-      \Log::warning('InstitucionController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
-    }        
+      \Log::warning('InstitucionController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+    }
 
     return redirect()->back()->with($result);
   }

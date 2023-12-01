@@ -34,6 +34,7 @@ class TabDatosUbicacionController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
+    $persona = $validacion->persona;
 
     $direccion_N= InfoDireccion::select('*')
       ->where('persona_id', $validacion->persona->id)
@@ -73,7 +74,7 @@ class TabDatosUbicacionController extends Controller
 
     $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosUbicacion/index', compact('validacion','info_validacion','info_validaciones','direccion_N','direccion_U','direccion_D','temp_direccion_N','temp_direccion_U','temp_direccion_D','ubigeos'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosUbicacion/index', compact('validacion','info_validacion','info_validaciones','direccion_N','direccion_U','direccion_D','temp_direccion_N','temp_direccion_U','temp_direccion_D','ubigeos', 'persona'));
   }
 
   public function update(){
@@ -86,6 +87,12 @@ class TabDatosUbicacionController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    try{
+      $info_validacion->observacion = null;
+      $info_validacion->update();
+    }
+    catch(\Exception $e){
+    }
     $validacion = Validacione::select('*')
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')

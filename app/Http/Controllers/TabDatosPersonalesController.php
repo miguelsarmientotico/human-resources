@@ -32,6 +32,7 @@ class TabDatosPersonalesController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
+    $persona = $validacion->persona;
     //dd($validacion);
 
     $temp_persona = TempPersona::select('*')
@@ -55,7 +56,8 @@ class TabDatosPersonalesController extends Controller
       'info_validaciones',
       'temp_persona',
       'temp_info_numeros',
-      'info_numeros'
+      'info_numeros',
+      'persona'
     ));
   }
 
@@ -94,6 +96,12 @@ class TabDatosPersonalesController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    try{
+      $info_validacion->observacion = null;
+      $info_validacion->update();
+    }
+    catch(\Exception $e){
+    }
     $validacion = Validacione::select('*')
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
@@ -133,7 +141,7 @@ class TabDatosPersonalesController extends Controller
       ->get();
     $index = 0 ;
     foreach($info_numeros as $info_numero){
-      if(array_key_exists($index, $temp_info_numeros)){
+      if($temp_info_numeros->has($index)){
         $info_numero->persona_id = $persona->id;
         $info_numero->numero = $temp_info_numeros[$index]->numero;
         $info_numero->descripcion = $temp_info_numeros[$index]->descripcion;
@@ -155,7 +163,8 @@ class TabDatosPersonalesController extends Controller
     }
 
     $info_numero = new InfoNumeros;
-    while(array_key_exists($index, $temp_info_numeros)){
+    while($temp_info_numeros->has($index)){
+    //while(array_key_exists($index, $temp_info_numeros)){
       $info_numero->persona_id = $persona->id;
       $info_numero->numero = $temp_info_numeros[$index]->numero;
       $info_numero->descripcion = $temp_info_numeros[$index]->descripcion;

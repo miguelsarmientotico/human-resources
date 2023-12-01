@@ -1,5 +1,55 @@
 <template>
   <validacion-layout :info_validaciones="info_validaciones">
+    <b-card
+      style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+      border-variant="dark"
+      header-border-variant="dark"
+      header= "Datos Personales del Trabajador"
+      header-text-variant="white"
+      header-tag="header"
+      header-bg-variant="darkred"
+      body-bg-variant="white"
+      body-border-variant="dark"
+      footer=" "
+      footer-tag="footer"
+      footer-bg-variant="darkred"
+      footer-border-variant="dark"
+      align="center"
+    >
+      <b-card-text>
+        <!-- Header and footers variants. -->
+        <b-row>
+          <b-col class="text-right">
+            <b-badge variant="darkred" align="right">Nombres:</b-badge>
+          </b-col>
+          <b-col class="text-left">
+            <span>
+              <b> {{this.persona.nombres}} </b>
+            </span>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col class="text-right">
+            <b-badge variant="darkred" align="right">Apellido Paterno:</b-badge>
+          </b-col>
+          <b-col class="text-left">
+            <span>
+              <b> {{this.persona.apellido_paterno}} </b>
+            </span>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col class="text-right">
+            <b-badge variant="darkred" align="right">Apellido Materno:</b-badge>
+          </b-col>
+          <b-col class="text-left">
+            <span>
+              <b> {{this.persona.apellido_materno}} </b>
+            </span>
+          </b-col>
+        </b-row>
+      </b-card-text>
+    </b-card>
     <div class="card">
       <div class="card-header">
         <b-row>
@@ -503,7 +553,7 @@ import TableCargoLaboral from "@/Components/Tables/TableCargoLaboral";
 import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 export default {
   name: "escalafon.dependencias.show",
-  props: ["validacion", "info_validacion", "info_validaciones", "temp_direccion_N", "temp_direccion_U", "temp_direccion_D", "ubigeos", "direccion_N", "direccion_U", "direccion_D"],
+  props: ["validacion", "info_validacion", "info_validaciones", "temp_direccion_N", "temp_direccion_U", "temp_direccion_D", "ubigeos", "direccion_N", "direccion_U", "direccion_D", "persona"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,

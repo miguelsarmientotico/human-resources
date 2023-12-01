@@ -30,6 +30,7 @@ class TabDatosVacunacionesController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
+    $persona = $validacion->persona;
 
     $temp_info_vacunaciones = TempInfoVacuna::select('*')
       ->where('info_validacion_id', $info_validacion->id)
@@ -47,7 +48,7 @@ class TabDatosVacunacionesController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosVacunaciones/index', compact('info_validacion','info_validaciones','temp_info_vacunaciones','info_vacunaciones', 'tipo_vacunas'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosVacunaciones/index', compact('info_validacion','info_validaciones','temp_info_vacunaciones','info_vacunaciones', 'tipo_vacunas', 'persona'));
   }
 
   public function update(){
@@ -60,6 +61,12 @@ class TabDatosVacunacionesController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    try{
+      $info_validacion->observacion = null;
+      $info_validacion->update();
+    }
+    catch(\Exception $e){
+    }
     $validacion = Validacione::select('*')
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')

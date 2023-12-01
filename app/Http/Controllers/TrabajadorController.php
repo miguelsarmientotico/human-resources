@@ -301,7 +301,7 @@ class TrabajadorController extends Controller
         foreach( $direccion_contacto as $i => $df ) {
             $numero_contacto = TempInfoNumero::where('persona_id', $df->persona_id)->first();
 
-            $info_contacto[$i]->ubigeo_id = $df->ubigeo_id;
+                $info_contacto[$i]->ubigeo_id = $df->ubigeo_id;
             $info_contacto[$i]->direccion = $df->direccion;
             $info_contacto[$i]->referencia =$df->referencia;
 
@@ -2713,13 +2713,16 @@ class TrabajadorController extends Controller
                 }
                  // Actualizacion de validaciones 
               $person = Persona::where('correo_institucional', auth()->user()->email)->first();
-             
+              \Log::Info("La persona es".$person->id);
               $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+              $miValidacion = Validacione::get();
+            //   \Log::Info("La Validacion es".$miValidacion);
+            //   \Log::Info("Mi validacion es".$listaValidaciones);
               foreach($listaValidaciones as $validacion){
                 $validacion->estado_validacion_id=1;
                 $validacion->update();
               } 
-  
+              
               $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
               ->where('tipo_validacion_id',9)
               ->first();

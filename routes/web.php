@@ -92,6 +92,8 @@ use App\Http\Controllers\GradoAcademicoController;
 use App\Http\Controllers\UbicacionDependenciaHistorialeController;
 use App\Http\Controllers\ReporteControllerGeneralv;
 
+use App\Http\Controllers\Legajo\PrincipalController;
+use App\Http\Controllers\Legajo\DetalleController;
 
 /*
  * Tab de Validaciones Controllers
@@ -107,6 +109,7 @@ use App\Http\Controllers\TabDatosVacunacionesController;
 use App\Http\Controllers\TabDocumentosIdentidadController;
 use App\Http\Controllers\TabEstudiosRealizadosController;
 use App\Http\Controllers\TabEstudiosAcademicosRealizadosController;
+use App\Http\Controllers\TabAnexosController;
 use App\Http\Controllers\TabIdiomasDiscapacidadesController;
 use App\Http\Controllers\Admin\TabInfoCvController as TabInfoCvController;
 use App\Models\Vacaciones;
@@ -337,7 +340,7 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
   });
 });
 
-Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function () {
+Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
@@ -464,12 +467,25 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::get('/informacion_roles_show/{informacion_role}', [InformacionRolController::class, 'showSpecific'])->name('informacion_roles_show');
     Route::post('/informacion_roles_activar/{informacion_role}', [InformacionRolController::class, 'activarInformacionRol'])->name('informacion_roles.activar');
 
+    Route::get('/informacion_roles/actual/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'actual'])->name('informacion_roles.actual');
+
     Route::get('/informacion_rol_ridl/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridl'])->name('informacionrolridl');
     Route::get('/informacion_rol_ridl_create/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridlcreate'])->name('informacionrolridlcreate');
     Route::get('/informacion_rol_ridl_show/{rol_informacion_documento_legajo}', [InformacionRolController::class, 'informacionrolridlshow'])->name('informacionrolridlshow');
 
     Route::post('/rol_informacion_documento_legajos/{rol_informacion_documento_legajo}/restaurar', [RolInformacionDocumentoLegajoController::class, 'restore'])->name('rol_informacion_documento_legajos.restore');
     Route::resource('rol_informacion_documento_legajos', RolInformacionDocumentoLegajoController::class);
+
+    Route::name('puestos_laborales.')->prefix('puestos_laborales')->group(function () {
+      Route::get('/principal/{persona}', [PrincipalController::class, 'index'])->name('principal');
+      Route::get('/detalle_persona/{persona}', [DetalleController::class, 'createPuesto'])->name('detalle_persona');
+      Route::get('/detalle_rol/{rol_informacion_documento_legajo}', [DetalleController::class, 'updatePuesto'])->name('detalle_rol');
+      Route::post('/detalle_persona/save', [DetalleController::class, 'store'])->name('detalle_persona.save');
+      Route::put('/detalle_persona/update/{id}', [DetalleController::class, 'update'])->name('detalle_persona.update');
+      Route::get('/ubicaciones/{id}', [DetalleController::class, 'ubicacionDetalle'])->name('ubicacion_detalle');
+      Route::post('/ubicaciones', [DetalleController::class, 'ubicacionStore'])->name('ubicacion_store');
+    });
+
 
     Route::get('/rol_informacion_documento_legajo_persona/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersona'])->name('rolinformaciondocumentolegajopersona');
     Route::get('/rol_informacion_documento_legajo_persona_create/{persona}', [RolInformacionDocumentoLegajoController::class, 'rolinformaciondocumentolegajopersonacreate'])->name('rolinformaciondocumentolegajopersonacreate');
@@ -682,6 +698,9 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::get('/tab_datos_vacunaciones/{info_validacion}', [TabDatosVacunacionesController::class, 'showTab'])->name('tab_datos_vacunaciones.show_tab');
     Route::get('/tab_estudios_realizados/{info_validacion}', [TabEstudiosRealizadosController::class, 'showTab'])->name('tab_estudios_realizados.show_tab');
     Route::get('/tab_estudios_academicos_realizados/{info_validacion}', [TabEstudiosAcademicosRealizadosController::class, 'showTab'])->name('tab_estudios_academicos.show_tab');
+
+    Route::get('/tab_anexos/{info_validacion}', [TabAnexosController::class, 'showTab'])->name('tab_anexos.show_tab');
+
     // Tabs - Validación Documento Identidad
     Route::get('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'showTab'])->name('tab_documentos_identidades.show_tab');
     Route::put('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'update'])->name('tab_documentos_identidades.update');

@@ -1,5 +1,55 @@
 <template>
   <validacion-layout :info_validaciones="info_validaciones">
+    <b-card
+      style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+      border-variant="dark"
+      header-border-variant="dark"
+      header= "Datos Personales del Trabajador"
+      header-text-variant="white"
+      header-tag="header"
+      header-bg-variant="darkred"
+      body-bg-variant="white"
+      body-border-variant="dark"
+      footer=" "
+      footer-tag="footer"
+      footer-bg-variant="darkred"
+      footer-border-variant="dark"
+      align="center"
+    >
+      <b-card-text>
+        <!-- Header and footers variants. -->
+        <b-row>
+          <b-col class="text-right">
+            <b-badge variant="darkred" align="right">Nombres:</b-badge>
+          </b-col>
+          <b-col class="text-left">
+            <span>
+              <b> {{this.persona.nombres}} </b>
+            </span>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col class="text-right">
+            <b-badge variant="darkred" align="right">Apellido Paterno:</b-badge>
+          </b-col>
+          <b-col class="text-left">
+            <span>
+              <b> {{this.persona.apellido_paterno}} </b>
+            </span>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col class="text-right">
+            <b-badge variant="darkred" align="right">Apellido Materno:</b-badge>
+          </b-col>
+          <b-col class="text-left">
+            <span>
+              <b> {{this.persona.apellido_materno}} </b>
+            </span>
+          </b-col>
+        </b-row>
+      </b-card-text>
+    </b-card>
     <div class="card">
       <div class="card-header">
         <b-row>
@@ -233,7 +283,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion","info_validaciones","validacion", "temp_info_idiomas", "temp_info_discapacidades", "idiomas", "tipo_discapacidades", "info_idiomas", "info_discapacidades"],
+  props: ["info_validacion","info_validaciones","validacion", "temp_info_idiomas", "temp_info_discapacidades", "idiomas", "tipo_discapacidades", "info_idiomas", "info_discapacidades", "persona"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -279,6 +329,7 @@ export default {
     if (!this.temp_info_idiomas && this.temp_info_discapacidades ) {
       this.accion = "Crear";
     } else {
+      this.tempObservacion.observacion = this.info_validacion.observacion;
       this.tempInfoIdiomas = this.temp_info_idiomas;
       this.tempInfoDiscapacidades = this.temp_info_discapacidades;
       this.temp_info_idiomas.map((element, index)=>{
@@ -319,7 +370,7 @@ export default {
 
     cambiar_observacion() {
       console.log("observacionessss");
-            this.tempObservacion.id=this.info_validacion.id;
+      this.tempObservacion.id=this.info_validacion.id;
       axios.post(route("escalafon.cambiar_observacion"), this.tempObservacion);
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
       //this.$inertia.put(route("escalafon.observaciones.cambiar_observacion", [this.info_validacion.id]), this.tempObservacion);

@@ -38,7 +38,7 @@ class TrabajadorDetalle extends Model
         'codigo' => 'otro',
         'model' => 'OtroDetalle'
       ]
- 
+
     ];
     return $tipo_trabajadores;
   }
