@@ -7,7 +7,8 @@
         ></b-spinner>
       </div>
       <b-card no-body>
-        <b-alert show>  Experiencia en docencia Universitaria:</b-alert>
+        <b-alert show> Experiencia como docente en instituciones de educación
+          básica regular, en institutos o superior.</b-alert>
         <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in expDocenciaForm" :key="i">
             <b-tab :title="`Experiencias #${i+1}`" active>

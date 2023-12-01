@@ -131,7 +131,7 @@
 
               <b-tab
                 :disabled="persona_id == null"
-                title="Idiomas/Discapacidades"
+                title="Idiomas-TICS"
                 title-item-class="mytab"
               >
                 <b-card-text>
@@ -151,6 +151,14 @@
                     </b-alert>
                   </b-container>
                 </b-card-text>
+              </b-tab>
+
+            <!--DISCAPACIDADES-->
+             <b-tab
+                :disabled="persona_id == null"
+                title="Discapacidades"
+                title-item-class="mytab"
+              >
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Discapacidades</b-alert>
@@ -168,9 +176,10 @@
                 </b-card-text>
               </b-tab>
 
+
               <b-tab
                 :disabled="persona_id == null"
-                title="Estudios Realizados"
+                title="Estudios / Especializaciones"
                 title-item-class="mytab"
               >
                 <b-card-text>
@@ -197,7 +206,7 @@
 
               <b-tab
                 :disabled="persona_id == null"
-                title="Grados Académicos"
+                title="Grados Académicos / Titulo profesional"
                 title-item-class="mytab"
               >
                 <b-card-text>

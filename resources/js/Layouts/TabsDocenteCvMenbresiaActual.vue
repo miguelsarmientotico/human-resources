@@ -7,8 +7,33 @@
         ></b-spinner>
       </div>
       <b-card no-body>
-        <b-alert show> Membresía actual en organizaciones profesionales de su disciplina: 
-(Colegio profesional, suscripciones, membresías en sociedades profesionales, etc.)</b-alert>
+        <b-alert show>
+          <p>Afiliación a sociedades/organizaciones/asociación profesionales de la disciplina del docente</p>
+          <div style="column-count: 3; column-gap: 20px;">
+            <p><strong>Ejemplos de ingenierías:</strong></p>
+            <ul>
+              <li style="list-style-type: disc;">IEEE - Instituto de Ingenieros Eléctricos y Electrónicos</li>
+              <li style="list-style-type: disc;">ASME - American Society of Mechanical Engineers</li>
+              <li style="list-style-type: disc;">ASCE - Sociedad Estadounidense de Ingenieros Civiles</li>
+              <li style="list-style-type: disc;">ISA - International Society of Automation</li>
+              <li style="list-style-type: disc;">ACI - American Concrete Institute</li>
+            </ul>
+            <p><strong>Ejemplos de Sociales:</strong></p>
+            <ul>
+              <li style="list-style-type: disc;">SOCIEDADES DE GESTIÓN COLECTIVA APDAYC, de autores y compositores de obras musicales</li>
+              <li style="list-style-type: disc;">UNIMPRO, de productores fonográficos.SONIEM, de artistas intérpretes y ejecutantes musicales.</li>
+              <li style="list-style-type: disc;">INTER ARTIS, de artistas intérpretes y ejecutantes audiovisuales </li>
+            </ul>
+            <p><strong>Ejemplos de Biomedicas:</strong></p>
+            <ul>
+              <li style="list-style-type: disc;">SOCIMEP - Sociedad Científica Médico EstudiantilPeruanaACP - Colegio Americano de Médicos NHLBI - National Heart</li>
+              <li style="list-style-type: disc;">UK - National Institutes for Health Research</li>
+              <li style="list-style-type: disc;">NICE - National Institute for Health and Care Excellence</li>
+            </ul>
+          </div>
+
+
+        </b-alert>
         <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in menbresiaForm" :key="i">
             <b-tab :title="`Membresía #${i+1}`" active>

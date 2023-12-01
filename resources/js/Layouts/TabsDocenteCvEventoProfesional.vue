@@ -8,10 +8,10 @@
       </div>
       <b-card no-body>
 
-        <b-alert show>Listar brevemente las actividades de desarrollo profesional (congresos, movilidad, simposios, capacitaciones, etc.) destacados realizadas en los últimos 3 años:</b-alert>
+        <b-alert show>Describir actividades de participación en congresos, simposios,pasantías de los últimos 5 años</b-alert>
         <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange">
           <div v-for="(input, i) in eventoForm" :key="i">
-            <b-tab :title="`Evento #${i+1}`" active>
+            <b-tab :title="`Movilidad #${i+1}`" active>
               <b-card-text>
             <b-col>
                 <b-row>
@@ -170,7 +170,7 @@
                 @click="add"
                 href="#"
                 >
-                  Nuevo Evento Profesional <b-icon icon="plus-square"></b-icon>
+                  Nueva Movilidad académica <b-icon icon="plus-square"></b-icon>
                 </b-nav-item>
             </template>
           </b-tabs>
@@ -398,7 +398,7 @@ export default {
          !this.eventoForm[j].validation_file 
          ){
           console.log("Falta validar");
-          this.show_mensaje("Corregir  Evento "+(j+1),false)
+          this.show_mensaje("Corregir  Movilidad "+(j+1),false)
           state =true;
       }
       j++;

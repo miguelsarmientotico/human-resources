@@ -11,8 +11,20 @@
       </div>
       <b-card no-body>
 
-        <b-alert show> Registro o Licencia Profesional:
-(Código de colegio profesional, código de investigador, etc.) </b-alert>
+        <b-alert show> : 
+          <p>(Colegio de Ingenieros, Colegio de Abogados, Colegio de Contadores, otros)</p>
+          <ul>
+            <li>
+              Colegio profesional
+            </li>
+            <li>
+              Código de colegio profesional
+            </li>
+            <li>
+              Estado: Activo o inactivo 
+            </li>
+          </ul>
+         </b-alert>
 <b-tabs  v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in registroForm" :key="i">
             <b-tab :title="`Registro #${i+1}`" active>

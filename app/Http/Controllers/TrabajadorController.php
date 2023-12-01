@@ -1220,6 +1220,7 @@ class TrabajadorController extends Controller
 
     public function registrarDiscapacidad(Request $request)
     {
+        \Log::info("Listo Ingrese gg");
         $this->validate($request, [
             'discapacidadForm' => 'required',
         ]);
@@ -1242,9 +1243,9 @@ class TrabajadorController extends Controller
             $documento_legajo = null;
             
             if($request->hasfile('documento')){
-                $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:10048',
-                ]);
+                // $this->validate($request, [
+                //     'documento' => 'file|mimes:pdf|max:10048',
+                // ]);
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
@@ -1287,12 +1288,12 @@ class TrabajadorController extends Controller
             // //  $validacion->estado_validacion_id=1;
             // //  $validacion->update();
 
-            //  $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
-            //  foreach($listaValidaciones as $validacion){
-            //    $validacion->estado_validacion_id=1;
-            //    \Log::info("Actualizado".$validacion);
-            //    $validacion->update();
-            //  } 
+             $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+             foreach($listaValidaciones as $validacion){
+               $validacion->estado_validacion_id=1;
+               \Log::info("Actualizado".$validacion);
+               $validacion->update();
+             } 
  
              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
              ->where('tipo_validacion_id',4)
@@ -1326,9 +1327,9 @@ class TrabajadorController extends Controller
             \DB::beginTransaction();
             $documento_legajo = null;
             if($request->hasfile('documento')){
-                $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:10048',
-                ]);   
+                // $this->validate($request, [
+                //     'documento' => 'file|mimes:pdf|max:10048',
+                // ]);   
 
                 $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
                 $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
@@ -1710,6 +1711,28 @@ class TrabajadorController extends Controller
             return response()->json(['status' => false, 'mensaje' => $msg, 'idioma_id' => null]);
         }
     }
+    public function eliminarIdioma(Request $request, TempInfoIdioma $idioma)
+    {
+       \Log::info("Eliminado".$idioma);
+         if ($idioma->delete()) {
+           $result = ['successMessage' => 'Idioma eliminado con éxito'];
+       } else {
+           $result = ['errorMessage' => 'No se pudo eliminar el Idioma'];
+       }
+    //    $idUser = auth()->user()->id;
+    //    $postulante = DatosPersonales::where('user_id', $idUser)->first();
+    //    $idPostulante = $postulante->id;
+    //    $listaIdioma = Idiomas::select('idiomas.*') 
+    //     ->where('postulante_concurso_id', $idPostulante)
+    //     ->whereNull('deleted_at') 
+    //     ->orderBy('idiomas.id', 'ASC')
+    //      ->get();
+       $result = "Idioma eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $result]);
+
+    }
+
+   
 
     public function registrarEstudio(Request $request)
     {

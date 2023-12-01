@@ -271,6 +271,25 @@
                 </b-form-group>
               </b-col>
             </b-row>
+
+            <b-row>
+              <b-col>
+                <div>
+                  <b-form-group id="input-group-14" label="Descripción" label-for="input-14"
+                  class="label"
+                  invalid-feedback="Debe ingresar un correo personal válido"  
+                  >
+                  <b-form-textarea
+                    id="textarea"
+                    v-model="text"
+                    placeholder="Descripción..."
+                    rows="3"
+                    max-rows="6"
+                  ></b-form-textarea>
+                  </b-form-group>
+                </div>
+              </b-col>
+            </b-row>
             <!-- <b-row>
               <b-col>
                 <b-form-group id="input-group-16" label="Celular:" label-for="input-16"

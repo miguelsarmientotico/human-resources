@@ -7,7 +7,56 @@
         ></b-spinner>
       </div>
       <b-card no-body>
-        <b-alert show>   Lista de actividades de investigación y responsabilidad social realizadas en los últimos 5 años:</b-alert>
+        <b-alert show>  
+          <div>
+            <div class="column-container">
+              <div class="column">
+                <p style="font-weight: bold;">Actividades de investigación formativa, básica y aplicada.</p>
+                <ul style="list-style-type: disc; margin-left: 20px;">
+                  <li>Línea de investigación adscrito:</li>
+                  <li>Docente Investigador si/no:</li>
+                  <li>Docente RENACYT: si/no</li>
+             
+                </ul>
+                <p style="font-weight: bold;">Proyectos de investigación científica:</p>
+                <ul style="list-style-type: disc; margin-left: 20px;">
+                  <li>Área de investigación:</li>
+                  <li>Título:</li>
+                  <li>Investigador Principal:</li>
+                  <li>Otros Investigadores/Función:</li>
+              
+                </ul>
+              </div>
+              <div class="column">
+              
+                <p style="font-weight: bold;">Producción científica:</p>
+                <ul style="list-style-type: disc; margin-left: 20px;">
+                  <li>Tipo de producción:</li>
+                  <li>Título:</li>
+                  <li>Primer Autor/Editor:</li>
+            
+                </ul>
+                <p style="font-weight: bold;">Registro de derechos de propiedad intelectual</p>
+                <ul style="list-style-type: disc; margin-left: 20px;">
+                  <li>Tipo de propiedad intelectual:</li>
+                  <li>Estado:</li>
+                  <li>Título de la propiedad intelectual:</li>
+                
+                </ul>
+             
+              </div>
+              <div class="column">
+                <p style="font-weight: bold;">Patentes/productos de desarrollo industrial</p>
+                <ul style="list-style-type: disc; margin-left: 20px;">
+                  <li>Tipo de desarrollo:</li>
+                  <li>Estado:</li>
+                  <li>Denominación:</li>
+             
+                </ul>
+              </div>
+            </div>
+          </div>
+        </b-alert>
        
         <b-tabs v-model="currentTab" content-class="mt-3" @input="onTabChange" pills card> 
           <div v-for="(input, i) in eventoSocialForm" :key="i">
@@ -561,5 +610,15 @@ top: 0;
 left: 100%;
 margin-left: 5px;
 color: red;
+}
+.column-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.column {
+  width: calc(30% - 10px); /* Espacio entre las columnas */
+  padding: 10px;
 }
 </style>

@@ -253,6 +253,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-grado-estudio/{registro_estudio}', [TrabajadorController::class, 'actualizarGradoEstudio'])->name('actualizar_grado_estudio');
     // ACTUALIZANDO IDIOMAS
     Route::post('/actualizar-idioma/{registro_idioma}', [TrabajadorController::class, 'actualizarIdioma'])->name('actualizar_idioma');
+    // ELIMINAR IDIOMAS
+    Route::post('/eliminar-idioma/{idioma}', [TrabajadorController::class, 'eliminarIdioma'])->name('eliminar-idioma');
     // ACTUALIZANDO DISCAPACIDADES
     Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
     // ACTUALIZANDO VACUNAS
@@ -648,6 +650,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador']], function
     Route::post('/temp_documento_identidades/{temp_documento_identidades}/restaurar', [TempDocumentoIdentidadeController::class, 'restore'])->name('temp_documento_identidades.restore');
     Route::resource('temp_documento_identidades', TempDocumentoIdentidadeController::class);
 
+    // IDIOMA TEMPORAL
     Route::post('/temp_info_idiomas/{temp_info_idiomas}/restaurar', [TempInfoIdiomaController::class, 'restore'])->name('temp_info_idiomas.restore');
     Route::resource('temp_info_idiomas', TempInfoIdiomaController::class);
     //Route::put('/observaciones/{info_validacion}', [TabDatosPersonalesController::class, 'cambiar_observacion'])->name('observaciones.cambiar_observacion');

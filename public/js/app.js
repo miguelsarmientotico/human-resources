@@ -54918,7 +54918,7 @@ var variablestatica = "hola";
           path: route("trabajador.datos-personales.index"),
           state: false
         }, {
-          name: 'CV Docente',
+          name: 'CV',
           show: this.$permissions.can([{
             name: 'Datos_Personales Trabajador'
           }]),
@@ -57220,6 +57220,25 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-datos-personales",
   props: {
@@ -58045,6 +58064,16 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-datos-principales-idioma",
@@ -58141,6 +58170,64 @@ __webpack_require__.r(__webpack_exports__);
     },
     changeTabIndex: function changeTabIndex(value) {
       this.$emit("child-tabIndex", value);
+    },
+    eliminar: function eliminar(i) {
+      var _this2 = this;
+
+      this.$bvModal.msgBoxConfirm("¿Estás seguro de querer eliminar este Idioma", {
+        title: "Eliminar Idioma",
+        okVariant: "danger",
+        okTitle: "SI",
+        cancelTitle: "NO",
+        centered: true
+      }).then(function (value) {
+        if (value) {
+          console.log("Objeto a Eliminar", _this2.info_idiomas_secundarios_temp[i].id);
+
+          _this2.tabs.splice(i - 1, 1);
+
+          _this2.tabCounter--;
+          axios.post(route("trabajador.eliminar-idioma", _this2.info_idiomas_secundarios_temp[i].id)).then(function (response) {
+            _this2.info_idiomas_secundarios_temp.splice(i, 1);
+
+            _this2.titles.splice(i, 1);
+
+            _this2.$forceUpdate(); //  var j = 0;
+            // response.data.listaOfimatica.forEach(element => {
+            //  this.ofimaticaForm[j].id =element.id;
+            //  this.ofimaticaForm[j].remove =false;
+            //   j++;
+            // });
+            // this.idx--;
+            // this.ofimaticaForm.splice(index, 1); 
+
+
+            _this2.show_mensaje(response.data.mensaje, response.data.status); // this.$emit('eliminar-registro', response.data.listaOfimatica);
+            // this.$forceUpdate();
+
+          })["catch"](function (error) {
+            _this2.$forceUpdate();
+
+            console.log("Error: " + error);
+          });
+        }
+      });
+    },
+    show_mensaje: function show_mensaje(mensaje, status) {
+      var h = this.$createElement;
+      var vNodesMsg = h("p", {
+        "class": ["text-center", "mb-0"]
+      }, [mensaje]);
+      var vNodesTitle = h("div", {
+        "class": ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"]
+      }, [h("strong", {
+        "class": "mr-2"
+      }, "Mensaje:")]);
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status ? "success" : "danger"
+      });
     }
   }
 });
@@ -58373,11 +58460,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       //   return;
       // this.discapacidadForm.desclaracion_jurada == null;
 
-      if (this.accion == "Crear" && this.has_file == true) {
+      if (this.accion == "Crear") {
         this.registrar();
       } else console.log("Debe subir archivo");
 
-      if (this.accion == "Editar" && this.has_file == true) {
+      if (this.accion == "Editar") {
         this.actualizar();
       } else console.log("Debe subir archivo");
     },
@@ -59355,6 +59442,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
 //
 //
 //
@@ -61503,7 +61591,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         if (!element.tipo_actividad || element.tipo_actividad == '' || !element.tipo_participacion || element.tipo_participacion == '' || !element.fecha || element.fecha == '' || !_this4.eventoForm[j].validation_file) {
           console.log("Falta validar");
 
-          _this4.show_mensaje("Corregir  Evento " + (j + 1), false);
+          _this4.show_mensaje("Corregir  Movilidad " + (j + 1), false);
 
           state = true;
         }
@@ -61655,6 +61743,55 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -62842,6 +62979,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
 //
 //
 //
@@ -64703,6 +64841,31 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "tabs-docente-cv-menbresia-actual",
   props: {
@@ -65683,6 +65846,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -68137,6 +68312,11 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+//
+//
+//
+//
+//
 //
 //
 //
@@ -142630,6 +142810,15 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -142887,6 +143076,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Layouts_TabsDocenteCvInvestigacion__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @/Layouts/TabsDocenteCvInvestigacion */ "./resources/js/Layouts/TabsDocenteCvInvestigacion.vue");
 /* harmony import */ var _Layouts_TabsDocenteCvEventoProfesional__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @/Layouts/TabsDocenteCvEventoProfesional */ "./resources/js/Layouts/TabsDocenteCvEventoProfesional.vue");
 /* harmony import */ var _Layouts_TabsDocenteCvActividadServicio__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @/Layouts/TabsDocenteCvActividadServicio */ "./resources/js/Layouts/TabsDocenteCvActividadServicio.vue");
+//
+//
 //
 //
 //
@@ -205517,7 +205708,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-e5331952] {\n    color: #74788D;\n    font-size: 14px;\n    font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-e5331952]{\n    border: #74788D solid 1px;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-e5331952] {\n    color: #74788D;\n    font-size: 14px;\n    font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-e5331952]{\n    border: #74788D solid 1px;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205613,7 +205804,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-386ac0ec] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-386ac0ec]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-386ac0ec] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-386ac0ec] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-386ac0ec]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-386ac0ec] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-386ac0ec] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-386ac0ec] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-386ac0ec]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-386ac0ec] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-386ac0ec] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-386ac0ec]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-386ac0ec] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-386ac0ec] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205709,7 +205900,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5b9eea75] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5b9eea75]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5b9eea75] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5b9eea75] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5b9eea75]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5b9eea75] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5b9eea75] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5b9eea75] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5b9eea75]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5b9eea75] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5b9eea75] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5b9eea75]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5b9eea75] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5b9eea75] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n.column-container[data-v-5b9eea75] {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n}\n.column[data-v-5b9eea75] {\n  width: calc(30% - 10px); /* Espacio entre las columnas */\n  padding: 10px;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205757,7 +205948,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5fea8890] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5fea8890]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5fea8890] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5fea8890] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5fea8890]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5fea8890] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5fea8890] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5fea8890] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5fea8890]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5fea8890] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5fea8890] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5fea8890]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5fea8890] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5fea8890] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205829,7 +206020,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5a8f8457] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5a8f8457]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5a8f8457] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5a8f8457] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5a8f8457]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5a8f8457] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5a8f8457] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-5a8f8457] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-5a8f8457]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-5a8f8457] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-5a8f8457] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-5a8f8457]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-5a8f8457] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-5a8f8457] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -205877,7 +206068,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-b185aa82] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-b185aa82]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-b185aa82] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-b185aa82] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-b185aa82]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-b185aa82] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-b185aa82] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n.curtain[data-v-b185aa82] {\nposition: fixed;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nbackground-color: black;\nz-index: 999;\ntransition: opacity 0.5s ease-in-out;\nopacity: 0;\n}\n.curtain-enter-active[data-v-b185aa82],\n.curtain-leave-active[data-v-b185aa82] {\nopacity: 1;\n}\n\n\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-b185aa82] {\n  color: #74788D;\n  font-size: 14px;\n  font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-b185aa82]{\n  border: #74788D solid 1px;\n}\n.truncate-text[data-v-b185aa82] {\noverflow: hidden;\nwhite-space: nowrap;\ntext-overflow: ellipsis;\n}\n.custom-tabs[data-v-b185aa82] {\n  background-color: #f1f1f1; /* Replace with your desired color */\n}\n.required label[data-v-b185aa82]::after {\ncontent: '*';\ncolor: red;\n}\n.required-label[data-v-b185aa82] {\ndisplay: inline-block;\nmargin-right: 5px;\n}\n.required-indicator[data-v-b185aa82] {\nposition: absolute;\ntop: 0;\nleft: 100%;\nmargin-left: 5px;\ncolor: red;\n}\n.curtain[data-v-b185aa82] {\nposition: fixed;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nbackground-color: black;\nz-index: 999;\ntransition: opacity 0.5s ease-in-out;\nopacity: 0;\n}\n.curtain-enter-active[data-v-b185aa82],\n.curtain-leave-active[data-v-b185aa82] {\nopacity: 1;\n}\n\n\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -206021,7 +206212,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-7089af0c] {\n    color: #74788D;\n    font-size: 14px;\n    font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-7089af0c]{\n    border: #74788D solid 1px;\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* estilo label */\n.label[data-v-7089af0c] {\n    color: #74788D;\n    font-size: 14px;\n    font-family: \"Poppins\", \"Arial\", \"Helvetica Neue\", sans-serif;\n}\n.input[data-v-7089af0c]{\n    border: #74788D solid 1px;\n}\n.label-description[data-v-7089af0c] {\n  font-style: italic; /* Cambia el estilo de fuente a cursiva (o el que desees) */\n  color: #0e9bd3; /* Cambia el color a rojo (o el que desees) */\n  font-size: 12px; /* Cambia el tamaño de fuente (o el que desees) */\n}\n.destacar-texto[data-v-7089af0c] {\n  color: #0e9bd3;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -306994,7 +307185,7 @@ var render = function() {
                                               ),
                                               _c("span", [_vm._v(" ")]),
                                               _vm._v(" "),
-                                              subtab.name === "CV Docente"
+                                              subtab.name === "CV"
                                                 ? _c(
                                                     "div",
                                                     [
@@ -309656,6 +309847,52 @@ var render = function() {
                     1
                   ),
                   _vm._v(" "),
+                  _c(
+                    "b-row",
+                    [
+                      _c("b-col", [
+                        _c(
+                          "div",
+                          [
+                            _c(
+                              "b-form-group",
+                              {
+                                staticClass: "label",
+                                attrs: {
+                                  id: "input-group-14",
+                                  label: "Descripción",
+                                  "label-for": "input-14",
+                                  "invalid-feedback":
+                                    "Debe ingresar un correo personal válido"
+                                }
+                              },
+                              [
+                                _c("b-form-textarea", {
+                                  attrs: {
+                                    id: "textarea",
+                                    placeholder: "Descripción...",
+                                    rows: "3",
+                                    "max-rows": "6"
+                                  },
+                                  model: {
+                                    value: _vm.text,
+                                    callback: function($$v) {
+                                      _vm.text = $$v
+                                    },
+                                    expression: "text"
+                                  }
+                                })
+                              ],
+                              1
+                            )
+                          ],
+                          1
+                        )
+                      ])
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
                   _vm._l(_vm.numeroForm, function(input, i) {
                     return _c(
                       "div",
@@ -310343,7 +310580,25 @@ var render = function() {
                                 },
                                 [_vm._v("Cerrar pestaña")]
                               )
-                            : _vm._e()
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _c(
+                            "b-button",
+                            {
+                              attrs: {
+                                variant: "danger",
+                                size: "sm",
+                                title: "Eliminar"
+                              },
+                              on: {
+                                click: function($event) {
+                                  return _vm.eliminar(i)
+                                }
+                              }
+                            },
+                            [_c("b-icon", { attrs: { icon: "trash" } })],
+                            1
+                          )
                         ],
                         1
                       )
@@ -310707,11 +310962,14 @@ var render = function() {
                                       _c(
                                         "b-alert",
                                         {
-                                          attrs: { show: "", variant: "danger" }
+                                          attrs: {
+                                            show: "",
+                                            variant: "primary"
+                                          }
                                         },
                                         [
                                           _vm._v(
-                                            "(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB."
+                                            "Se debe subir un documento en formato PDF y no debe superar los 10 MB."
                                           )
                                         ]
                                       )
@@ -311765,7 +312023,7 @@ var render = function() {
         [
           _c("b-alert", { attrs: { show: "" } }, [
             _vm._v(
-              " Experiencia en cargos directivos / administrativos universitarios"
+              " Experiencia en cargos directivos y/o\n        administrativos en instituciones de educación básica regular, en institutos o superior"
             )
           ]),
           _vm._v(" "),
@@ -314382,7 +314640,7 @@ var render = function() {
         [
           _c("b-alert", { attrs: { show: "" } }, [
             _vm._v(
-              "Listar brevemente las actividades de desarrollo profesional (congresos, movilidad, simposios, capacitaciones, etc.) destacados realizadas en los últimos 3 años:"
+              "Describir actividades de participación en congresos, simposios,pasantías de los últimos 5 años"
             )
           ]),
           _vm._v(" "),
@@ -314403,7 +314661,9 @@ var render = function() {
                           on: { click: _vm.add }
                         },
                         [
-                          _vm._v("\n                Nuevo Evento Profesional "),
+                          _vm._v(
+                            "\n                Nueva Movilidad académica "
+                          ),
                           _c("b-icon", { attrs: { icon: "plus-square" } })
                         ],
                         1
@@ -314428,7 +314688,7 @@ var render = function() {
                 [
                   _c(
                     "b-tab",
-                    { attrs: { title: "Evento #" + (i + 1), active: "" } },
+                    { attrs: { title: "Movilidad #" + (i + 1), active: "" } },
                     [
                       _c(
                         "b-card-text",
@@ -315039,9 +315299,124 @@ var render = function() {
         { attrs: { "no-body": "" } },
         [
           _c("b-alert", { attrs: { show: "" } }, [
-            _vm._v(
-              "   Lista de actividades de investigación y responsabilidad social realizadas en los últimos 5 años:"
-            )
+            _c("div", [
+              _c("div", { staticClass: "column-container" }, [
+                _c("div", { staticClass: "column" }, [
+                  _c("p", { staticStyle: { "font-weight": "bold" } }, [
+                    _vm._v(
+                      "Actividades de investigación formativa, básica y aplicada."
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "ul",
+                    {
+                      staticStyle: {
+                        "list-style-type": "disc",
+                        "margin-left": "20px"
+                      }
+                    },
+                    [
+                      _c("li", [_vm._v("Línea de investigación adscrito:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Docente Investigador si/no:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Docente RENACYT: si/no")])
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _c("p", { staticStyle: { "font-weight": "bold" } }, [
+                    _vm._v("Proyectos de investigación científica:")
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "ul",
+                    {
+                      staticStyle: {
+                        "list-style-type": "disc",
+                        "margin-left": "20px"
+                      }
+                    },
+                    [
+                      _c("li", [_vm._v("Área de investigación:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Título:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Investigador Principal:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Otros Investigadores/Función:")])
+                    ]
+                  )
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "column" }, [
+                  _c("p", { staticStyle: { "font-weight": "bold" } }, [
+                    _vm._v("Producción científica:")
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "ul",
+                    {
+                      staticStyle: {
+                        "list-style-type": "disc",
+                        "margin-left": "20px"
+                      }
+                    },
+                    [
+                      _c("li", [_vm._v("Tipo de producción:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Título:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Primer Autor/Editor:")])
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _c("p", { staticStyle: { "font-weight": "bold" } }, [
+                    _vm._v("Registro de derechos de propiedad intelectual")
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "ul",
+                    {
+                      staticStyle: {
+                        "list-style-type": "disc",
+                        "margin-left": "20px"
+                      }
+                    },
+                    [
+                      _c("li", [_vm._v("Tipo de propiedad intelectual:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Estado:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Título de la propiedad intelectual:")])
+                    ]
+                  )
+                ]),
+                _vm._v(" "),
+                _c("div", { staticClass: "column" }, [
+                  _c("p", { staticStyle: { "font-weight": "bold" } }, [
+                    _vm._v("Patentes/productos de desarrollo industrial")
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "ul",
+                    {
+                      staticStyle: {
+                        "list-style-type": "disc",
+                        "margin-left": "20px"
+                      }
+                    },
+                    [
+                      _c("li", [_vm._v("Tipo de desarrollo:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Estado:")]),
+                      _vm._v(" "),
+                      _c("li", [_vm._v("Denominación:")])
+                    ]
+                  )
+                ])
+              ])
+            ])
           ]),
           _vm._v(" "),
           _c(
@@ -316573,7 +316948,9 @@ var render = function() {
         { attrs: { "no-body": "" } },
         [
           _c("b-alert", { attrs: { show: "" } }, [
-            _vm._v("  Experiencia en docencia Universitaria:")
+            _vm._v(
+              " Experiencia como docente en instituciones de educación\n        básica regular, en institutos o superior."
+            )
           ]),
           _vm._v(" "),
           _c(
@@ -318731,8 +319108,86 @@ var render = function() {
         { attrs: { "no-body": "" } },
         [
           _c("b-alert", { attrs: { show: "" } }, [
-            _vm._v(
-              " Membresía actual en organizaciones profesionales de su disciplina: \n(Colegio profesional, suscripciones, membresías en sociedades profesionales, etc.)"
+            _c("p", [
+              _vm._v(
+                "Afiliación a sociedades/organizaciones/asociación profesionales de la disciplina del docente"
+              )
+            ]),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticStyle: { "column-count": "3", "column-gap": "20px" } },
+              [
+                _c("p", [_c("strong", [_vm._v("Ejemplos de ingenierías:")])]),
+                _vm._v(" "),
+                _c("ul", [
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v(
+                      "IEEE - Instituto de Ingenieros Eléctricos y Electrónicos"
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v("ASME - American Society of Mechanical Engineers")
+                  ]),
+                  _vm._v(" "),
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v(
+                      "ASCE - Sociedad Estadounidense de Ingenieros Civiles"
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v("ISA - International Society of Automation")
+                  ]),
+                  _vm._v(" "),
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v("ACI - American Concrete Institute")
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("p", [_c("strong", [_vm._v("Ejemplos de Sociales:")])]),
+                _vm._v(" "),
+                _c("ul", [
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v(
+                      "SOCIEDADES DE GESTIÓN COLECTIVA APDAYC, de autores y compositores de obras musicales"
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v(
+                      "UNIMPRO, de productores fonográficos.SONIEM, de artistas intérpretes y ejecutantes musicales."
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v(
+                      "INTER ARTIS, de artistas intérpretes y ejecutantes audiovisuales "
+                    )
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("p", [_c("strong", [_vm._v("Ejemplos de Biomedicas:")])]),
+                _vm._v(" "),
+                _c("ul", [
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v(
+                      "SOCIMEP - Sociedad Científica Médico EstudiantilPeruanaACP - Colegio Americano de Médicos NHLBI - National Heart"
+                    )
+                  ]),
+                  _vm._v(" "),
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v("UK - National Institutes for Health Research")
+                  ]),
+                  _vm._v(" "),
+                  _c("li", { staticStyle: { "list-style-type": "disc" } }, [
+                    _vm._v(
+                      "NICE - National Institute for Health and Care Excellence"
+                    )
+                  ])
+                ])
+              ]
             )
           ]),
           _vm._v(" "),
@@ -318753,7 +319208,7 @@ var render = function() {
                           on: { click: _vm.add }
                         },
                         [
-                          _vm._v("\n                  Nueva Membresia "),
+                          _vm._v("\n                Nueva Membresia "),
                           _c("b-icon", { attrs: { icon: "plus-square" } })
                         ],
                         1
@@ -319150,7 +319605,7 @@ var render = function() {
                                                           [_vm._v("*")]
                                                         ),
                                                         _vm._v(
-                                                          "\n                            Ningún archivo seleccionado\n                          "
+                                                          "\n                          Ningún archivo seleccionado\n                        "
                                                         )
                                                       ]
                                                     )
@@ -319172,7 +319627,7 @@ var render = function() {
                                                               input.file_doc
                                                                 .name
                                                             ) +
-                                                            "\n                          "
+                                                            "\n                        "
                                                         )
                                                       ]
                                                     ),
@@ -319195,7 +319650,7 @@ var render = function() {
                                                       input.status_doc == false
                                                         ? _c("span", [
                                                             _vm._v(
-                                                              "Click para subir archivo\n                                "
+                                                              "Click para subir archivo\n                              "
                                                             )
                                                           ])
                                                         : _c("span", [
@@ -319327,7 +319782,7 @@ var render = function() {
                             }
                           }
                         },
-                        [_vm._v("\n              Registrar\n            ")]
+                        [_vm._v("\n            Registrar\n          ")]
                       )
                     : _vm._e(),
                   _vm._v(" "),
@@ -319358,7 +319813,7 @@ var render = function() {
                             }
                           }
                         },
-                        [_vm._v("\n              Actualizar\n            ")]
+                        [_vm._v("\n            Actualizar\n          ")]
                       )
                     : _vm._e()
                 ],
@@ -320216,9 +320671,30 @@ var render = function() {
         { attrs: { "no-body": "" } },
         [
           _c("b-alert", { attrs: { show: "" } }, [
-            _vm._v(
-              " Registro o Licencia Profesional:\n(Código de colegio profesional, código de investigador, etc.) "
-            )
+            _vm._v(" : \n          "),
+            _c("p", [
+              _vm._v(
+                "(Colegio de Ingenieros, Colegio de Abogados, Colegio de Contadores, otros)"
+              )
+            ]),
+            _vm._v(" "),
+            _c("ul", [
+              _c("li", [
+                _vm._v("\n              Colegio profesional\n            ")
+              ]),
+              _vm._v(" "),
+              _c("li", [
+                _vm._v(
+                  "\n              Código de colegio profesional\n            "
+                )
+              ]),
+              _vm._v(" "),
+              _c("li", [
+                _vm._v(
+                  "\n              Estado: Activo o inactivo \n            "
+                )
+              ])
+            ])
           ]),
           _vm._v(" "),
           _c(
@@ -323739,52 +324215,72 @@ var render = function() {
                       _c(
                         "b-col",
                         [
-                          _c(
-                            "b-form-group",
-                            {
-                              staticClass: "label",
-                              attrs: {
-                                "label-size": "sm",
-                                id: "input-group-21",
-                                label: "Institucion:",
-                                "label-for": "input-2",
-                                state: _vm.validar_institucion,
-                                "invalid-feedback":
-                                  "Debe seleccionar la institucion"
-                              }
-                            },
-                            [
-                              _c("v-select", {
-                                staticClass: "input",
-                                staticStyle: { "border-radius": "8px" },
-                                attrs: {
-                                  size: "sm",
-                                  options: _vm.optionsInstitucion,
-                                  label: "text",
-                                  value: "value",
-                                  reduce: function(institucion) {
-                                    return institucion.value
-                                  },
-                                  placeholder:
-                                    "Búsqueda por nombre de la institución",
-                                  disabled: _vm.accion == "Mostrar",
-                                  trim: ""
+                          this.estudioForm.grado_id != null
+                            ? _c(
+                                "b-form-group",
+                                {
+                                  staticClass: "label",
+                                  attrs: {
+                                    "label-size": "sm",
+                                    id: "input-group-21",
+                                    "label-for": "input-2",
+                                    state: _vm.validar_institucion,
+                                    "invalid-feedback":
+                                      "Debe seleccionar la institucion"
+                                  }
                                 },
-                                model: {
-                                  value: _vm.estudioForm.institucion_id,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.estudioForm,
-                                      "institucion_id",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "estudioForm.institucion_id"
-                                }
-                              })
-                            ],
-                            1
-                          )
+                                [
+                                  _c("label", [
+                                    _c(
+                                      "span",
+                                      { staticStyle: { color: "black" } },
+                                      [_vm._v("Institución:")]
+                                    ),
+                                    _vm._v(" ("),
+                                    _c(
+                                      "span",
+                                      { staticStyle: { color: "#14a5af" } },
+                                      [
+                                        _vm._v(
+                                          "Seleccione el departamento,provincia y distrito"
+                                        )
+                                      ]
+                                    ),
+                                    _vm._v("):\n              ")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("v-select", {
+                                    staticClass: "input",
+                                    staticStyle: { "border-radius": "8px" },
+                                    attrs: {
+                                      size: "sm",
+                                      options: _vm.optionsInstitucion,
+                                      label: "text",
+                                      value: "value",
+                                      reduce: function(institucion) {
+                                        return institucion.value
+                                      },
+                                      placeholder:
+                                        "Búsqueda por nombre de la institución",
+                                      disabled: _vm.accion == "Mostrar",
+                                      trim: ""
+                                    },
+                                    model: {
+                                      value: _vm.estudioForm.institucion_id,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.estudioForm,
+                                          "institucion_id",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "estudioForm.institucion_id"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e()
                         ],
                         1
                       )
@@ -325258,7 +325754,7 @@ var render = function() {
                       },
                       attrs: { variant: "secondary" }
                     },
-                    [_vm._v("Lugar de Nacimiento del " + _vm._s(_vm.tipo))]
+                    [_vm._v("Lugar de Nacimiento del Familiar")]
                   ),
                   _vm._v(" "),
                   _c(
@@ -325540,8 +326036,7 @@ var render = function() {
                                 },
                                 [
                                   _vm._v(
-                                    "Número de celular y/o teléfono del " +
-                                      _vm._s(_vm.tipo)
+                                    "Número de celular y/o teléfono del Familiar"
                                   )
                                 ]
                               )
@@ -442101,7 +442596,7 @@ var render = function() {
                       {
                         attrs: {
                           disabled: _vm.persona_id == null,
-                          title: "Idiomas/Discapacidades",
+                          title: "Idiomas-TICS",
                           "title-item-class": "mytab"
                         }
                       },
@@ -442141,8 +442636,21 @@ var render = function() {
                             )
                           ],
                           1
-                        ),
-                        _vm._v(" "),
+                        )
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "b-tab",
+                      {
+                        attrs: {
+                          disabled: _vm.persona_id == null,
+                          title: "Discapacidades",
+                          "title-item-class": "mytab"
+                        }
+                      },
+                      [
                         _c(
                           "b-card-text",
                           [
@@ -442187,7 +442695,7 @@ var render = function() {
                       {
                         attrs: {
                           disabled: _vm.persona_id == null,
-                          title: "Estudios Realizados",
+                          title: "Estudios / Especializaciones",
                           "title-item-class": "mytab"
                         }
                       },
@@ -442253,7 +442761,7 @@ var render = function() {
                       {
                         attrs: {
                           disabled: _vm.persona_id == null,
-                          title: "Grados Académicos",
+                          title: "Grados Académicos / Titulo profesional",
                           "title-item-class": "mytab"
                         }
                       },
@@ -442639,7 +443147,7 @@ var render = function() {
                                 }
                               }),
                               _vm._v(
-                                "\n                    Experiencia Universitaria\n                  "
+                                "\n                    Experiencia en la Docencia\n                  "
                               )
                             ]
                           },
@@ -442703,7 +443211,7 @@ var render = function() {
                                 }
                               }),
                               _vm._v(
-                                "\n                    Cargos Directivos / Universitarios\n                  "
+                                "\n                    Experiencia en cargos directivos/administrativos\n                  "
                               )
                             ]
                           },
@@ -442764,7 +443272,7 @@ var render = function() {
                                 }
                               }),
                               _vm._v(
-                                "\n                    Membresias\n                  "
+                                "\n                    Registro o Licencia Profesional\n                  "
                               )
                             ]
                           },
@@ -442790,9 +443298,9 @@ var render = function() {
                                       attrs: { variant: "secondary", show: "" }
                                     },
                                     [
-                                      _c("tabs-docente-cv-menbresia-actual", {
+                                      _c("tabs-docente-cv-registro-prof", {
                                         attrs: {
-                                          info_menbresia: _vm.info_menbresia
+                                          info_registro: _vm.info_registro
                                         }
                                       })
                                     ],
@@ -443018,7 +443526,7 @@ var render = function() {
                                 }
                               }),
                               _vm._v(
-                                "\n                    Eventos Profesionales\n                  "
+                                "\n                    Movilidad académica\n                  "
                               )
                             ]
                           },
@@ -443207,7 +443715,7 @@ var render = function() {
                                 }
                               }),
                               _vm._v(
-                                "\n                    Registro o Licencia Profesional\n                  "
+                                "\n                    Membresias\n                  "
                               )
                             ]
                           },
@@ -443233,9 +443741,9 @@ var render = function() {
                                       attrs: { variant: "secondary", show: "" }
                                     },
                                     [
-                                      _c("tabs-docente-cv-registro-prof", {
+                                      _c("tabs-docente-cv-menbresia-actual", {
                                         attrs: {
-                                          info_registro: _vm.info_registro
+                                          info_menbresia: _vm.info_menbresia
                                         }
                                       })
                                     ],
