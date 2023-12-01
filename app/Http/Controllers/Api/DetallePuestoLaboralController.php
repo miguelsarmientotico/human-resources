@@ -11,9 +11,12 @@ use App\Data\StoreDetallePuestoLaboralData;
 
 class DetallePuestoLaboralController extends Controller
 {
+    public DetallePuestoLaboralService $detallePuestoLaboralService;
     public function __construct(
-        private DetallePuestoLaboralService $detallePuestoLaboralService,
-    ){}
+        DetallePuestoLaboralService $detallePuestoLaboralService
+    ){
+        $this->detallePuestoLaboralService = $detallePuestoLaboralService;
+    }
     /**
      * Display a listing of the resource.
      *

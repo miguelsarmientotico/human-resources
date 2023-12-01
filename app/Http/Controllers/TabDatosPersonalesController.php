@@ -32,6 +32,7 @@ class TabDatosPersonalesController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
+    $persona = $validacion->persona;
     //dd($validacion);
 
     $temp_persona = TempPersona::select('*')
@@ -55,7 +56,8 @@ class TabDatosPersonalesController extends Controller
       'info_validaciones',
       'temp_persona',
       'temp_info_numeros',
-      'info_numeros'
+      'info_numeros',
+      'persona'
     ));
   }
 
@@ -94,6 +96,12 @@ class TabDatosPersonalesController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    try{
+      $info_validacion->observacion = null;
+      $info_validacion->update();
+    }
+    catch(\Exception $e){
+    }
     $validacion = Validacione::select('*')
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')

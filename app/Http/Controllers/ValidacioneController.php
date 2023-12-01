@@ -13,12 +13,17 @@ class ValidacioneController extends Controller
 
   public function index_specific($validacion_estado)
   {
-    $validaciones = Validacione::with("persona","estado_validacion")
+    $query = Validacione::with("persona", "estado_validacion")
       ->select('*')
-      ->where('estado_validacion_id', $validacion_estado)
-      ->orderBy('updated_at', 'DESC')
-      ->get();
-      return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones','validacion_estado'));
+      ->where('estado_validacion_id', $validacion_estado);
+    if($validacion_estado === 2){
+      $query = $query->orderBy('updated_at', 'ASC');
+    }
+    else {
+      $query = $query->orderBy('updated_at', 'DESC');
+    }
+    $validaciones = $query->get();
+    return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones', 'validacion_estado'));
   }  
 
   public function index(Request $request)
@@ -30,8 +35,13 @@ class ValidacioneController extends Controller
 
     $validaciones = Validacione::with("persona","estado_validacion")
       ->select('*')
-      ->where('estado_validacion_id', $request->estado_validacion)
-      ->orderBy('updated_at', 'DESC');
+      ->where('estado_validacion_id', $request->estado_validacion);
+    if($request->estado_validacion === '1'){
+      $validaciones = $validaciones->orderBy('updated_at', 'ASC');
+    }
+    else{
+      $validaciones = $validaciones->orderBy('updated_at', 'DESC');
+    }
 
     $query = $validaciones->select("*");
 

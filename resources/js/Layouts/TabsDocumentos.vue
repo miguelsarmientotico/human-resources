@@ -74,16 +74,16 @@
                 >
                 </b-form-datepicker> -->
 
-  <div>
-    <b-form-input
-      :id="`type-${type}`"
-      type="date"
-      v-model="documentoForm.fecha_vencimiento"
-      :disabled="accion == 'Mostrar'"
-      placeholder="Fijar fecha"
-      locale="es-ES"
-    ></b-form-input>
-  </div>
+          <div>
+            <b-form-input
+              :id="`type-${type}`"
+              type="date"
+              v-model="documentoForm.fecha_vencimiento"
+              :disabled="accion == 'Mostrar'"
+              placeholder="Fijar fecha"
+              locale="es-ES"
+            ></b-form-input>
+          </div>
             </b-form-group>
           </b-col>
             <b-form-group id="input-group-21" label="Estado de Vencimiento:" label-for="input-2"
@@ -447,7 +447,7 @@ export default {
     validar(){
       this.state_registro = true;
 
-      if(this.validar_tipoD == false || this.validar_numD == false || this.validar_fechaV == false || this.validar_discapacidadT == false )
+      if(this.validar_tipoD == false || this.validar_numD == false  || this.validar_discapacidadT == false )
         return;
 
       if(this.documentoForm.tipo_documento_id == '5' && this.validar_categoria == false)

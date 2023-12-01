@@ -1,5 +1,55 @@
 <template>
   <validacion-layout :info_validaciones="info_validaciones">
+    <b-card
+      style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
+      border-variant="dark"
+      header-border-variant="dark"
+      header= "Datos Personales del Trabajador"
+      header-text-variant="white"
+      header-tag="header"
+      header-bg-variant="darkred"
+      body-bg-variant="white"
+      body-border-variant="dark"
+      footer=" "
+      footer-tag="footer"
+      footer-bg-variant="darkred"
+      footer-border-variant="dark"
+      align="center"
+    >
+      <b-card-text>
+        <!-- Header and footers variants. -->
+        <b-row>
+          <b-col class="text-right">
+            <b-badge variant="darkred" align="right">Nombres:</b-badge>
+          </b-col>
+          <b-col class="text-left">
+            <span>
+              <b> {{this.persona.nombres}} </b>
+            </span>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col class="text-right">
+            <b-badge variant="darkred" align="right">Apellido Paterno:</b-badge>
+          </b-col>
+          <b-col class="text-left">
+            <span>
+              <b> {{this.persona.apellido_paterno}} </b>
+            </span>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col class="text-right">
+            <b-badge variant="darkred" align="right">Apellido Materno:</b-badge>
+          </b-col>
+          <b-col class="text-left">
+            <span>
+              <b> {{this.persona.apellido_materno}} </b>
+            </span>
+          </b-col>
+        </b-row>
+      </b-card-text>
+    </b-card>
     <div class="card">
       <div class="card-header">
         <b-row>
@@ -14,9 +64,9 @@
             <b-button variant="warning" v-b-modal.modal-observacion>
               Observacion <b-icon icon="plus-circle"></b-icon>
             </b-button>
-            <b-modal id="modal-observacion" size="xl" centered title="Observaciones">
+            <b-modal id="modal-observacion" size="xl" centered title="Observaciones" @ok="cambiar_observacion">
               <p class="my-4">
-                <b-form-textarea id="textarea" placeholder="Descripcion de la Obsernacion..." rows="3" max-rows="6">
+                <b-form-textarea id="textarea" v-model="tempObservacion.observacion" placeholder="Descripcion de la Observacion..." rows="3" max-rows="6">
                 </b-form-textarea>
               </p>
             </b-modal>
@@ -179,7 +229,7 @@ import FormCargoLaboral from "@/Components/Forms/FormCargoLaboral";
 
 export default {
   name: "escalafon.dependencias.show",
-  props: ["info_validacion","info_validaciones","temp_info_vacunaciones","info_vacunaciones", "tipo_vacunas"],
+  props: ["info_validacion","info_validaciones","temp_info_vacunaciones","info_vacunaciones", "tipo_vacunas", "persona"],
   components: {
     ValidacionLayout,
     TableCargoLaboral,
@@ -271,6 +321,11 @@ export default {
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
       return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
+    },
+    cambiar_observacion() {
+      this.tempObservacion.id=this.info_validacion.id;
+      axios.post(route("escalafon.cambiar_observacion"), this.tempObservacion);
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
     },
     completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);

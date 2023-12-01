@@ -25,14 +25,27 @@ class ReporteController extends Controller
     public function showDashboard(Request $request)
     {
         
+        // // Personas validadas
+        $personas_validaciones=DB::table('validaciones')
+        ->select(DB::raw("(CASE WHEN estado_validacion_id = '3' THEN 'Observado' WHEN estado_validacion_id = '2' THEN 'Atendido' ELSE 'Por Atender' END) as labels"), DB::raw("COUNT(*) as datasets" ))
+        ->groupBy('estado_validacion_id')
+        ->get();
+        $personas_validacion_datasets = $personas_validaciones->pluck('datasets')->all();
+        $personas_validacion_labels = $personas_validaciones->pluck('labels')->all();
+        
+
         //Cantidad de personas por sexo
         $personas_sexo=DB::table('personas')
         ->select(DB::raw("(CASE WHEN sexo = 'Masculino' THEN 'Masculino' WHEN sexo = 'Femenino' THEN 'Femenino' ELSE 'No indica' END) as labels"), DB::raw("COUNT(*) as datasets" ))
         ->groupBy('sexo')
         ->get();
+        \Log::info("Numero Persona".$personas_sexo);
 
         $personas_sexo_dataset = $personas_sexo->pluck('datasets')->all();
         $personas_sexo_labels = $personas_sexo->pluck('labels')->all();
+        // \Log::info("Data set".$personas_sexo_dataset);
+        // \Log::info("Data label".$personas_sexo_labels);
+        
 
         //Cantidad de Personas por Estado Civil
         $personas_estado_civil=DB::table('personas')
@@ -137,7 +150,9 @@ class ReporteController extends Controller
             'personas_edad_labels' => $personas_edad_labels,
             'personas_edad_nodefinidos_dataset' => $personas_edad_nodefinidos_dataset,
             'users_dia_datasets' => $users_dia_datasets,
-            'users_dia_labels' => $users_dia_labels
+            'users_dia_labels' => $users_dia_labels,
+            'personas_validacion_datasets'=>$personas_validacion_datasets,
+            'personas_validacion_labels'=>$personas_validacion_labels,
         ]);
     }
 

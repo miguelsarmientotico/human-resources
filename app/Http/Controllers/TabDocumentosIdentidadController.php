@@ -37,6 +37,7 @@ class TabDocumentosIdentidadController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
+    $persona = $validacion->persona;
     
     $info_tempDocumentoIdentidad= TempDocumentoIdentidad::select('*')
       ->where('info_validacion_id', $info_validacion->id)
@@ -57,7 +58,7 @@ class TabDocumentosIdentidadController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documento_identidades','tipo_documento_identidades'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDocumentosIdentidad/index', compact('validacion','info_validacion','info_validaciones','info_tempDocumentoIdentidad','documento_identidades','tipo_documento_identidades', 'persona'));
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){
@@ -81,6 +82,12 @@ class TabDocumentosIdentidadController extends Controller
 
   public function finalizar(InfoValidacion $info_validacion){
 
+    try{
+      $info_validacion->observacion = null;
+      $info_validacion->update();
+    }
+    catch(\Exception $e){
+    }
    
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)

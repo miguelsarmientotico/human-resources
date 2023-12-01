@@ -13,6 +13,7 @@ class Validacione extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'id',
         'persona_id',
         'estado_validacion_id',
     ];

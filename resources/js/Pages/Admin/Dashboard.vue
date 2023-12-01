@@ -65,6 +65,25 @@
           </b-card>
         </div>
       </div>
+      <div class="row">
+        <div class="col-xl-4">
+          <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="mb-1 text-uppercase text-muted ls-1">
+                  Cantidad de Personas Validadas
+                </h6>
+              </b-col>
+            </b-row>
+            <HorizontalBar
+              :height="350"
+              ref="barChart"
+              :chart-data="blackBarChart4.chartData"
+            >
+            </HorizontalBar>
+          </b-card>
+        </div>
+      </div>
       
   </admin-layout>
 </template>
@@ -97,7 +116,9 @@ export default {
     "personas_edad_labels",
     "personas_edad_nodefinidos_dataset",
     "users_dia_datasets",
-    "users_dia_labels"
+    "users_dia_labels",
+    "personas_validacion_datasets",
+    "personas_validacion_labels"
     
   ],
   components: {
@@ -271,6 +292,18 @@ export default {
         },
         extraOptions: chartConfigs.lineChartOptionsBlue,
       },
+      blackBarChart4: {
+        chartData: {
+          labels: [],
+          datasets: [
+            {
+              label: "Cantidad",
+              data: [],
+            },
+          ],   
+        },
+        extraOptions: chartConfigs.lineChartOptionsBlue,
+      },
     };
   },
   mounted() {
@@ -283,6 +316,7 @@ export default {
     this.initblackBarChart2();
     this.initedadBarChart();
     this.initedadBarChart3();
+    this.initblackBarChart4();
 
   },
   created() {
@@ -428,6 +462,19 @@ export default {
         labels:this.inscritos_estado_labels,
       };
       this.blackBarChart2.chartData = chartData;
+    },
+    initblackBarChart4() {
+      let chartData = {
+        datasets: [
+          {
+            label: "Cantidad",
+            data: this.personas_validacion_datasets,
+            backgroundColor: '#123bd1'
+          },
+        ],
+        labels: this.personas_validacion_labels,
+      };
+      this.blackBarChart4.chartData = chartData;
     },
   },
 };

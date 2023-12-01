@@ -35,6 +35,7 @@ class TabIdiomasDiscapacidadesController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
+    $persona = $validacion->persona;
 
     $info_idiomas = InfoIdioma::select('*')
       ->where('persona_id', $validacion->persona->id)
@@ -67,7 +68,7 @@ class TabIdiomasDiscapacidadesController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabIdiomasDiscapacidades/index', compact('info_validacion','info_validaciones', 'validacion', 'temp_info_idiomas', 'idiomas', 'temp_info_discapacidades', 'tipo_discapacidades', 'info_idiomas', 'info_discapacidades'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabIdiomasDiscapacidades/index', compact('info_validacion','info_validaciones', 'validacion', 'temp_info_idiomas', 'idiomas', 'temp_info_discapacidades', 'tipo_discapacidades', 'info_idiomas', 'info_discapacidades', 'persona'));
   }
 
   public function update(InfoValidacion $info_validacion, Request $request){
@@ -80,6 +81,12 @@ class TabIdiomasDiscapacidadesController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    try{
+      $info_validacion->observacion = null;
+      $info_validacion->update();
+    }
+    catch(\Exception $e){
+    }
     $validacion = Validacione::select('*')
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')

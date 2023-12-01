@@ -42,8 +42,13 @@ class Validacion extends Model
         $observaciones = [];
         foreach ($info_validaciones as $info_validacion) {
             //if($info_validacion->observacion){
-                $observaciones[] = '<b>'.$info_validacion->tipo_validacion->nombre.'</b>';
-                $observaciones[] = $info_validacion->observacion;
+                $observaciones[] = '<b>'.strtoupper(str_replace('_', ' ', $info_validacion->tipo_validacion->nombre)).'</b>';
+                if($info_validacion->observacion === null){
+                    $observaciones[] = "Compruebe los documentos subidos e informacion";
+                }
+                else{
+                    $observaciones[] = $info_validacion->observacion;
+                }
             //}
         }
         return $observaciones;

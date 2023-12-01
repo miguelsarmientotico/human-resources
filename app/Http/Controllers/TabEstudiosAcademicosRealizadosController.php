@@ -39,6 +39,7 @@ class TabEstudiosAcademicosRealizadosController extends Controller
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
+    $persona = $validacion->persona;
 
     $estudios = GradoEstudios::select('*') 
       ->where('persona_id', $validacion->persona->id)
@@ -58,7 +59,7 @@ class TabEstudiosAcademicosRealizadosController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
 
-    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudiosAcademicos/index', compact('info_validaciones', 'info_validacion', 'validacion', 'temp_estudios', 'grados', 'instituciones', 'estudios'));
+    return Inertia::render('Escalafon/TabsValidaciones/TabDatosEstudiosAcademicos/index', compact('info_validaciones', 'info_validacion', 'validacion', 'temp_estudios', 'grados', 'instituciones', 'estudios', 'persona'));
   }
 
   public function update(){
@@ -71,7 +72,12 @@ class TabEstudiosAcademicosRealizadosController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
-
+    try{
+      $info_validacion->observacion = null;
+      $info_validacion->update();
+    }
+    catch(\Exception $e){
+    }
     $info_validaciones= InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')

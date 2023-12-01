@@ -60660,7 +60660,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   methods: {
     validar: function validar() {
       this.state_registro = true;
-      if (this.validar_tipoD == false || this.validar_numD == false || this.validar_fechaV == false || this.validar_discapacidadT == false) return;
+      if (this.validar_tipoD == false || this.validar_numD == false || this.validar_discapacidadT == false) return;
       if (this.documentoForm.tipo_documento_id == '5' && this.validar_categoria == false) return;
       if (this.documentoForm.tipo_documento_id == '4') {
         if (this.validar_servicio == false) return;
@@ -61114,10 +61114,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       //   return;
       // this.estudioForm.desclaracion_jurada == null;
 
-      if (this.accion == "Crear" && this.has_file == true) {
+      if (this.accion == "Crear") {
         this.registrar();
       } else console.log("Debe subir archivo");
-      if (this.accion == "Editar" && this.has_file == true) {
+      if (this.accion == "Editar") {
         this.actualizar();
       } else console.log("Debe subir archivo");
     },
@@ -64515,7 +64515,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "admin.dashboard",
-  props: ["personas_sexo_dataset", "personas_sexo_labels", "personas_estado_civil_dataset", "personas_estado_civil_labels", "personas_dependencias_dataset", "personas_dependencias_labels", "personas_categoria_dataset", "personas_categoria_labels", "personas_categoria_edad_dataset", "personas_categoria_edad_labels", "personas_edad_masculino_dataset", "personas_edad_femenino_dataset", "personas_edad_labels", "personas_edad_nodefinidos_dataset", "users_dia_datasets", "users_dia_labels"],
+  props: ["personas_sexo_dataset", "personas_sexo_labels", "personas_estado_civil_dataset", "personas_estado_civil_labels", "personas_dependencias_dataset", "personas_dependencias_labels", "personas_categoria_dataset", "personas_categoria_labels", "personas_categoria_edad_dataset", "personas_categoria_edad_labels", "personas_edad_masculino_dataset", "personas_edad_femenino_dataset", "personas_edad_labels", "personas_edad_nodefinidos_dataset", "users_dia_datasets", "users_dia_labels", "personas_validacion_datasets", "personas_validacion_labels"],
   components: {
     AdminLayout: _Layouts_AdminLayout__WEBPACK_IMPORTED_MODULE_6__["default"],
     LineChart: _Components_Graficos_LineChart_js__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -64656,6 +64656,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }]
       },
       extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
+    }), _defineProperty(_ref, "blackBarChart4", {
+      chartData: {
+        labels: [],
+        datasets: [{
+          label: "Cantidad",
+          data: []
+        }]
+      },
+      extraOptions: _Components_Graficos_config__WEBPACK_IMPORTED_MODULE_0__.lineChartOptionsBlue
     }), _ref;
   },
   mounted: function mounted() {
@@ -64668,6 +64677,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.initblackBarChart2();
     this.initedadBarChart();
     this.initedadBarChart3();
+    this.initblackBarChart4();
   },
   created: function created() {},
   methods: {
@@ -64787,6 +64797,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         labels: this.inscritos_estado_labels
       };
       this.blackBarChart2.chartData = chartData;
+    },
+    initblackBarChart4: function initblackBarChart4() {
+      var chartData = {
+        datasets: [{
+          label: "Cantidad",
+          data: this.personas_validacion_datasets,
+          backgroundColor: '#123bd1'
+        }],
+        labels: this.personas_validacion_labels
+      };
+      this.blackBarChart4.chartData = chartData;
     }
   }
 });
@@ -86887,7 +86908,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.dependencias.show",
-  props: ["validacion", "info_validaciones", "info_validacion", "temp_estudios", "grados", "instituciones", "estudios"],
+  props: ["validacion", "info_validaciones", "info_validacion", "temp_estudios", "grados", "instituciones", "estudios", "persona"],
   components: {
     ValidacionLayout: _Layouts_ValidacionLayout__WEBPACK_IMPORTED_MODULE_0__["default"],
     TableCargoLaboral: _Components_Tables_TableCargoLaboral__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -87032,7 +87053,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.dependencias.show",
-  props: ["validacion", "info_validaciones", "info_validacion", "temp_estudios", "grados", "instituciones", "estudios"],
+  props: ["validacion", "info_validaciones", "info_validacion", "temp_estudios", "grados", "instituciones", "estudios", "persona"],
   components: {
     ValidacionLayout: _Layouts_ValidacionLayout__WEBPACK_IMPORTED_MODULE_0__["default"],
     TableCargoLaboral: _Components_Tables_TableCargoLaboral__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -87710,7 +87731,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.dependencias.show",
-  props: ["validacion", "info_validacion", "info_validaciones", "temp_persona", "temp_info_numeros"],
+  props: ["validacion", "info_validacion", "info_validaciones", "temp_persona", "temp_info_numeros", "persona"],
   components: {
     ValidacionLayout: _Layouts_ValidacionLayout__WEBPACK_IMPORTED_MODULE_0__["default"],
     TableCargoLaboral: _Components_Tables_TableCargoLaboral__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -87944,7 +87965,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.dependencias.show",
-  props: ["validacion", "info_validacion", "info_validaciones", "temp_direccion_N", "temp_direccion_U", "temp_direccion_D", "ubigeos", "direccion_N", "direccion_U", "direccion_D"],
+  props: ["validacion", "info_validacion", "info_validaciones", "temp_direccion_N", "temp_direccion_U", "temp_direccion_D", "ubigeos", "direccion_N", "direccion_U", "direccion_D", "persona"],
   components: {
     ValidacionLayout: _Layouts_ValidacionLayout__WEBPACK_IMPORTED_MODULE_0__["default"],
     TableCargoLaboral: _Components_Tables_TableCargoLaboral__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -88555,7 +88576,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.dependencias.show",
-  props: ["info_validacion", "info_validaciones", "temp_info_vacunaciones", "info_vacunaciones", "tipo_vacunas"],
+  props: ["info_validacion", "info_validaciones", "temp_info_vacunaciones", "info_vacunaciones", "tipo_vacunas", "persona"],
   components: {
     ValidacionLayout: _Layouts_ValidacionLayout__WEBPACK_IMPORTED_MODULE_0__["default"],
     TableCargoLaboral: _Components_Tables_TableCargoLaboral__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -88666,6 +88687,11 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       }
       return "https://apps.unsa.edu.pe/sisrrhh/public/" + "api/documentos_general/show/".concat(documento_legajo.archivo.id);
     },
+    cambiar_observacion: function cambiar_observacion() {
+      this.tempObservacion.id = this.info_validacion.id;
+      axios.post(route("escalafon.cambiar_observacion"), this.tempObservacion);
+      this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 2);
+    },
     completo: function completo() {
       this.$inertia.put(route("escalafon.estados.cambiar_estado", [this.info_validacion.id]), 1);
     },
@@ -88700,7 +88726,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.dependencias.show",
-  props: ["info_validacion", "info_validaciones", "info_tempDocumentoIdentidad", "documento_identidades", "tipo_documento_identidades"],
+  props: ["info_validacion", "info_validaciones", "info_tempDocumentoIdentidad", "documento_identidades", "tipo_documento_identidades", "persona"],
   components: {
     ValidacionLayout: _Layouts_ValidacionLayout__WEBPACK_IMPORTED_MODULE_0__["default"],
     TableCargoLaboral: _Components_Tables_TableCargoLaboral__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -88869,7 +88895,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.dependencias.show",
-  props: ["info_validacion", "info_validaciones", "validacion", "temp_info_idiomas", "temp_info_discapacidades", "idiomas", "tipo_discapacidades", "info_idiomas", "info_discapacidades"],
+  props: ["info_validacion", "info_validaciones", "validacion", "temp_info_idiomas", "temp_info_discapacidades", "idiomas", "tipo_discapacidades", "info_idiomas", "info_discapacidades", "persona"],
   components: {
     ValidacionLayout: _Layouts_ValidacionLayout__WEBPACK_IMPORTED_MODULE_0__["default"],
     TableCargoLaboral: _Components_Tables_TableCargoLaboral__WEBPACK_IMPORTED_MODULE_1__["default"],
@@ -88922,6 +88948,7 @@ __webpack_require__.r(__webpack_exports__);
     if (!this.temp_info_idiomas && this.temp_info_discapacidades) {
       this.accion = "Crear";
     } else {
+      this.tempObservacion.observacion = this.info_validacion.observacion;
       this.tempInfoIdiomas = this.temp_info_idiomas;
       this.tempInfoDiscapacidades = this.temp_info_discapacidades;
       this.temp_info_idiomas.map(function (element, index) {
@@ -109021,12 +109048,12 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), this.has_file == false ? _c("div", [_c("b-alert", {
+  }, [_vm._v("(*) El archivo no debe superar los 10 MB.")])], 1) : _vm._e(), _vm._v(" "), _c("div", [_c("b-alert", {
     attrs: {
       show: "",
-      variant: "danger"
+      variant: "primary"
     }
-  }, [_vm._v("(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.")])], 1) : _vm._e()])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+  }, [_vm._v("El formato PDF no debe superar los 10 MB.")])], 1)])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
     staticClass: "text-center"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
@@ -112561,6 +112588,28 @@ var render = function render() {
       height: 350,
       "chart-data": _vm.rededadChart.chartData,
       "chart-options": _vm.rededadChart.extraOptions.legend
+    }
+  })], 1)], 1)]), _vm._v(" "), _c("div", {
+    staticClass: "row"
+  }, [_c("div", {
+    staticClass: "col-xl-4"
+  }, [_c("b-card", {
+    attrs: {
+      "header-classes": "bg-transparent"
+    }
+  }, [_c("b-row", {
+    attrs: {
+      slot: "header",
+      "align-v": "center"
+    },
+    slot: "header"
+  }, [_c("b-col", [_c("h6", {
+    staticClass: "mb-1 text-uppercase text-muted ls-1"
+  }, [_vm._v("\n                Cantidad de Personas Validadas\n              ")])])], 1), _vm._v(" "), _c("HorizontalBar", {
+    ref: "barChart",
+    attrs: {
+      height: 350,
+      "chart-data": _vm.blackBarChart4.chartData
     }
   })], 1)], 1)])]);
 };
@@ -156334,7 +156383,54 @@ var render = function render() {
     attrs: {
       info_validaciones: _vm.info_validaciones
     }
-  }, [_c("div", {
+  }, [_c("b-card", {
+    staticStyle: {
+      "font-size": "16px",
+      "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
+    },
+    attrs: {
+      "border-variant": "dark",
+      "header-border-variant": "dark",
+      header: "Datos Personales del Trabajador",
+      "header-text-variant": "white",
+      "header-tag": "header",
+      "header-bg-variant": "darkred",
+      "body-bg-variant": "white",
+      "body-border-variant": "dark",
+      footer: " ",
+      "footer-tag": "footer",
+      "footer-bg-variant": "darkred",
+      "footer-border-variant": "dark",
+      align: "center"
+    }
+  }, [_c("b-card-text", [_c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Nombres:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.nombres) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Paterno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_paterno) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Materno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_materno) + " ")])])])], 1)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "card"
   }, [_c("div", {
     staticClass: "card-header"
@@ -156697,7 +156793,54 @@ var render = function render() {
     attrs: {
       info_validaciones: _vm.info_validaciones
     }
-  }, [_c("div", {
+  }, [_c("b-card", {
+    staticStyle: {
+      "font-size": "16px",
+      "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
+    },
+    attrs: {
+      "border-variant": "dark",
+      "header-border-variant": "dark",
+      header: "Datos Personales del Trabajador",
+      "header-text-variant": "white",
+      "header-tag": "header",
+      "header-bg-variant": "darkred",
+      "body-bg-variant": "white",
+      "body-border-variant": "dark",
+      footer: " ",
+      "footer-tag": "footer",
+      "footer-bg-variant": "darkred",
+      "footer-border-variant": "dark",
+      align: "center"
+    }
+  }, [_c("b-card-text", [_c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Nombres:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.nombres) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Paterno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_paterno) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Materno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_materno) + " ")])])])], 1)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "card"
   }, [_c("div", {
     staticClass: "card-header"
@@ -157509,7 +157652,54 @@ var render = function render() {
     attrs: {
       info_validaciones: _vm.info_validaciones
     }
-  }, [_c("div", {
+  }, [_c("b-card", {
+    staticStyle: {
+      "font-size": "16px",
+      "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
+    },
+    attrs: {
+      "border-variant": "dark",
+      "header-border-variant": "dark",
+      header: "Datos Personales del Trabajador",
+      "header-text-variant": "white",
+      "header-tag": "header",
+      "header-bg-variant": "darkred",
+      "body-bg-variant": "white",
+      "body-border-variant": "dark",
+      footer: " ",
+      "footer-tag": "footer",
+      "footer-bg-variant": "darkred",
+      "footer-border-variant": "dark",
+      align: "center"
+    }
+  }, [_c("b-card-text", [_c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Nombres:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.nombres) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Paterno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_paterno) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Materno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_materno) + " ")])])])], 1)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "card"
   }, [_c("div", {
     staticClass: "card-header"
@@ -158089,7 +158279,54 @@ var render = function render() {
     attrs: {
       info_validaciones: _vm.info_validaciones
     }
-  }, [_c("div", {
+  }, [_c("b-card", {
+    staticStyle: {
+      "font-size": "16px",
+      "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
+    },
+    attrs: {
+      "border-variant": "dark",
+      "header-border-variant": "dark",
+      header: "Datos Personales del Trabajador",
+      "header-text-variant": "white",
+      "header-tag": "header",
+      "header-bg-variant": "darkred",
+      "body-bg-variant": "white",
+      "body-border-variant": "dark",
+      footer: " ",
+      "footer-tag": "footer",
+      "footer-bg-variant": "darkred",
+      "footer-border-variant": "dark",
+      align: "center"
+    }
+  }, [_c("b-card-text", [_c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Nombres:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.nombres) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Paterno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_paterno) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Materno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_materno) + " ")])])])], 1)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "card"
   }, [_c("div", {
     staticClass: "card-header"
@@ -159051,7 +159288,54 @@ var render = function render() {
     attrs: {
       info_validaciones: _vm.info_validaciones
     }
-  }, [_c("div", {
+  }, [_c("b-card", {
+    staticStyle: {
+      "font-size": "16px",
+      "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
+    },
+    attrs: {
+      "border-variant": "dark",
+      "header-border-variant": "dark",
+      header: "Datos Personales del Trabajador",
+      "header-text-variant": "white",
+      "header-tag": "header",
+      "header-bg-variant": "darkred",
+      "body-bg-variant": "white",
+      "body-border-variant": "dark",
+      footer: " ",
+      "footer-tag": "footer",
+      "footer-bg-variant": "darkred",
+      "footer-border-variant": "dark",
+      align: "center"
+    }
+  }, [_c("b-card-text", [_c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Nombres:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.nombres) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Paterno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_paterno) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Materno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_materno) + " ")])])])], 1)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "card"
   }, [_c("div", {
     staticClass: "card-header"
@@ -159085,15 +159369,25 @@ var render = function render() {
       size: "xl",
       centered: "",
       title: "Observaciones"
+    },
+    on: {
+      ok: _vm.cambiar_observacion
     }
   }, [_c("p", {
     staticClass: "my-4"
   }, [_c("b-form-textarea", {
     attrs: {
       id: "textarea",
-      placeholder: "Descripcion de la Obsernacion...",
+      placeholder: "Descripcion de la Observacion...",
       rows: "3",
       "max-rows": "6"
+    },
+    model: {
+      value: _vm.tempObservacion.observacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.tempObservacion, "observacion", $$v);
+      },
+      expression: "tempObservacion.observacion"
     }
   })], 1)])], 1), _vm._v(" "), _c("b-col", {
     staticClass: "p-3",
@@ -159411,7 +159705,54 @@ var render = function render() {
     attrs: {
       info_validaciones: _vm.info_validaciones
     }
-  }, [_c("div", {
+  }, [_c("b-card", {
+    staticStyle: {
+      "font-size": "16px",
+      "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
+    },
+    attrs: {
+      "border-variant": "dark",
+      "header-border-variant": "dark",
+      header: "Datos Personales del Trabajador",
+      "header-text-variant": "white",
+      "header-tag": "header",
+      "header-bg-variant": "darkred",
+      "body-bg-variant": "white",
+      "body-border-variant": "dark",
+      footer: " ",
+      "footer-tag": "footer",
+      "footer-bg-variant": "darkred",
+      "footer-border-variant": "dark",
+      align: "center"
+    }
+  }, [_c("b-card-text", [_c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Nombres:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.nombres) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Paterno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_paterno) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Materno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_materno) + " ")])])])], 1)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "card"
   }, [_c("div", {
     staticClass: "card-header"
@@ -159716,7 +160057,54 @@ var render = function render() {
     attrs: {
       info_validaciones: _vm.info_validaciones
     }
-  }, [_c("div", {
+  }, [_c("b-card", {
+    staticStyle: {
+      "font-size": "16px",
+      "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
+    },
+    attrs: {
+      "border-variant": "dark",
+      "header-border-variant": "dark",
+      header: "Datos Personales del Trabajador",
+      "header-text-variant": "white",
+      "header-tag": "header",
+      "header-bg-variant": "darkred",
+      "body-bg-variant": "white",
+      "body-border-variant": "dark",
+      footer: " ",
+      "footer-tag": "footer",
+      "footer-bg-variant": "darkred",
+      "footer-border-variant": "dark",
+      align: "center"
+    }
+  }, [_c("b-card-text", [_c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Nombres:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.nombres) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Paterno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_paterno) + " ")])])])], 1), _vm._v(" "), _c("b-row", [_c("b-col", {
+    staticClass: "text-right"
+  }, [_c("b-badge", {
+    attrs: {
+      variant: "darkred",
+      align: "right"
+    }
+  }, [_vm._v("Apellido Materno:")])], 1), _vm._v(" "), _c("b-col", {
+    staticClass: "text-left"
+  }, [_c("span", [_c("b", [_vm._v(" " + _vm._s(this.persona.apellido_materno) + " ")])])])], 1)], 1)], 1), _vm._v(" "), _c("div", {
     staticClass: "card"
   }, [_c("div", {
     staticClass: "card-header"
@@ -171552,12 +171940,7 @@ var render = function render() {
       variant: "secondary",
       show: ""
     }
-  }, [_c("tabs-documentacion-anexo-cv", {
-    attrs: {
-      persona_id: _vm.persona_id,
-      info_cv: _vm.info_cv
-    }
-  })], 1)], 1)], 1), _vm._v(" "), _c("b-card-text", [_c("b-container", {
+  })], 1)], 1), _vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
     }

@@ -109,6 +109,7 @@ use App\Http\Controllers\TabDatosVacunacionesController;
 use App\Http\Controllers\TabDocumentosIdentidadController;
 use App\Http\Controllers\TabEstudiosRealizadosController;
 use App\Http\Controllers\TabEstudiosAcademicosRealizadosController;
+use App\Http\Controllers\TabAnexosController;
 use App\Http\Controllers\TabIdiomasDiscapacidadesController;
 use App\Http\Controllers\Admin\TabInfoCvController as TabInfoCvController;
 use App\Models\Vacaciones;
@@ -694,6 +695,9 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
     Route::get('/tab_datos_vacunaciones/{info_validacion}', [TabDatosVacunacionesController::class, 'showTab'])->name('tab_datos_vacunaciones.show_tab');
     Route::get('/tab_estudios_realizados/{info_validacion}', [TabEstudiosRealizadosController::class, 'showTab'])->name('tab_estudios_realizados.show_tab');
     Route::get('/tab_estudios_academicos_realizados/{info_validacion}', [TabEstudiosAcademicosRealizadosController::class, 'showTab'])->name('tab_estudios_academicos.show_tab');
+
+    Route::get('/tab_anexos/{info_validacion}', [TabAnexosController::class, 'showTab'])->name('tab_anexos.show_tab');
+
     // Tabs - Validación Documento Identidad
     Route::get('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'showTab'])->name('tab_documentos_identidades.show_tab');
     Route::put('/tab_documentos_identidades/{info_validacion}', [TabDocumentosIdentidadController::class, 'update'])->name('tab_documentos_identidades.update');
