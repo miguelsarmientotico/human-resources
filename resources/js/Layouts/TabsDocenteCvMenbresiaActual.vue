@@ -147,6 +147,51 @@
                     <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                     </b-form-group>
                   </b-col>
+
+                  <!--
+                    Nuevos 3 campos
+                  -->
+
+                  <b-col cols="6">
+                    <b-form-group 
+                    label="Codigo de Afiliacion o Identificador"
+                    :class="{ 'required': !input.codigo_afiliacion }"
+                    :invalid-feedback="input.codigo_afiliacion ? null : 'Campo Nro Registro obligatorio'"
+                    :state="(!input.codigo_afiliacion && save) ? false : true"
+                    >                     
+                      <b-form-input
+                      v-model="input.codigo_afiliacion"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Codigo de Afiliacion o Identificador"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                                        
+                    </b-form-group>
+                  </b-col>
+
+                  <b-col cols="6">
+                    <b-form-group 
+                    label="Anio de Suscripcion / Afiliacion"
+                    :class="{ 'required': !input.anio_suscripcion }"
+                    :invalid-feedback="input.anio_suscripcion ? null : 'Campo Nro Registro obligatorio'"
+                    :state="(!input.anio_suscripcion && save) ? false : true"
+                    >                     
+                      <b-form-input
+                      v-model="input.anio_suscripcion"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Anio de Suscripcion"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                                        
+                    </b-form-group>
+                  </b-col>
+
                 </b-row>
               <!--FINNNNNNNNNNN-->
                 <b-row>
@@ -310,6 +355,8 @@ export default {
       menbresiaForm: [
       {
         id: null,
+        codigo_afiliacion: null,
+        anio_suscripcion: null,
         fecha_obtencion: null,
         grado_academico: null,
         disciplina: null,
@@ -327,11 +374,11 @@ export default {
       grados:[],
       listaEstadoMembresia:[
         {
-          text:"Hábil",
+          text:"Activo",
           value:"habil"
         },
         {
-          text:"No hábil",
+          text:"Inactivo",
           value:"no habil"
         },
       ],
@@ -382,6 +429,8 @@ export default {
         organizacion: element.organizacion,
         pais: element.pais,
         estado: element.estado,
+        codigo_afiliacion: element.codigo_afiliacion,
+        anio_suscripcion: element.anio_suscripcion,
         archivo_id:element.archivo_id,
         has_file:true,
         update_file:false,
@@ -404,6 +453,8 @@ export default {
         organizacion: null,
         pais: null,
         estado: null,
+        codigo_afiliacion: null,
+        anio_suscripcion: null,
         archivo_id:null,
         update_file:false,
         has_file:false,
@@ -420,7 +471,7 @@ export default {
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
         console.log("LA DATA ES",response.data);
-        debugger;
+        // debugger;
         this.grados = response.data;
       })
       .catch(function (error) {

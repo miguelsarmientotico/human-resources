@@ -71,6 +71,8 @@ class TempCvExpMembresiaController extends Controller
                      $registro_membresia->organizacion = $data->organizacion;
                      $registro_membresia->pais = $data->pais;
                      $registro_membresia->estado = $data->estado;
+                     $registro_membresia->codigo_afiliacion = $data->codigo_afiliacion;
+                     $registro_membresia->anio_suscripcion = $data->anio_suscripcion;
                      
                      if ($form_documentos[$j]) {
                         $tipo_documento_legajo = TipoDocumentoLegajo::find(12);
@@ -137,6 +139,8 @@ class TempCvExpMembresiaController extends Controller
                     $mi_membresia->organizacion = $data->organizacion;
                     $mi_membresia->pais =$data->pais;
                     $mi_membresia->estado = $data->estado;
+                    $mi_membresia->codigo_afiliacion = $data->codigo_afiliacion;
+                    $mi_membresia->anio_suscripcion = $data->anio_suscripcion;
                     if($data->update_file){
 
                         $tipo_documento_legajo1 = TipoDocumentoLegajo::find(12);

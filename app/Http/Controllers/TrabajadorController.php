@@ -42,6 +42,7 @@ use App\Models\User;
 use App\Models\Rol;
 use App\Models\GradoAcademico;
 use App\Models\TempGradoEstudio;
+use App\Models\TempInfoTics;
 use App\Models\TempCvDatoPersonal;
 use App\Models\HistorialDeclaracionJurada;
 use Illuminate\Support\Facades\Auth;
@@ -122,7 +123,8 @@ class TrabajadorController extends Controller
             'grupo_sanguineo',
             'path',
             'sexo',
-            'estado_civil')
+            'estado_civil',
+            'resumen_ejecutivo')
         ->where('temp_personas.correo_institucional', $correo_personal)
         ->orderBy('temp_personas.id', 'ASC')
         ->first();
@@ -162,6 +164,10 @@ class TrabajadorController extends Controller
             ->select('temp_info_idiomas.*', 'i.descripcion')
             ->where('temp_info_idiomas.persona_id', $finduser->id)
             ->orderBy('temp_info_idiomas.id', 'ASC')
+            ->get();
+        $info_tics = TempInfoTics::select('temp_info_tics.*')
+            ->where('temp_info_tics.persona_id', $finduser->id)
+            ->orderBy('temp_info_tics.id', 'ASC')
             ->get();
 
         $info_estudios = TempEstudio::join('grados as g', 'g.id', 'temp_info_estudios.grado_id')
@@ -385,6 +391,7 @@ class TrabajadorController extends Controller
         $info_documentos = ($info_documentos->count()!=0) ? $info_documentos : [];
         $ubicaciones = ($ubicaciones->count()!=0) ? $ubicaciones : [];
         $info_idiomas = ($info_idiomas->count()!=0) ? $info_idiomas : [];
+        $info_tics = ($info_tics->count()!=0) ? $info_tics : [];
         $info_estudios = ($info_estudios->count()!=0) ? $info_estudios : [];
         $info_grado_estudios = ($info_grado_estudios->count()!=0) ? $info_grado_estudios : [];
         $info_familiares = ($info_familiares->count()!=0) ? $info_familiares : [];
@@ -409,7 +416,9 @@ class TrabajadorController extends Controller
             'info_grado_estudios_obs',
             'info_familiares_obs',
             'info_contacto_obs',
-            'info_vacunas_obs'
+            'info_vacunas_obs',
+            'info_tics'
+
         ));
     }
     public function actualizarDocumentos()
@@ -540,7 +549,7 @@ class TrabajadorController extends Controller
             $persona->info_validacion_id = $info_validacion->id;
             $persona->observaciones = 'undefined';
             $persona->estado = 'ND';
-
+            $persona->resumen_ejecutivo;
             $persona->nombres = $form_legajo->nombres;
             $persona->apellido_paterno = $form_legajo->apellido_paterno;
             $persona->apellido_materno = $form_legajo->apellido_materno;
@@ -598,11 +607,6 @@ class TrabajadorController extends Controller
     public function update(Request $request, TempPersona $personal)
     {
 
-        // $finduser = User::where('email', auth()->user()->email)->first();
-        // $automatizacion = new AutomatizacionController;
-        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
-        // $person = Persona::where('correo_institucional', auth()->user()->email)->first();
-            // $info_validacion = new InfoValidacion();
 
 
             $person = Persona::where('correo_institucional', auth()->user()->email)->first();
@@ -626,6 +630,7 @@ class TrabajadorController extends Controller
             $personal->apellido_paterno = $request->apellido_paterno;
             $personal->apellido_materno = $request->apellido_materno;
             $personal->nacionalidad = $request->nacionalidad;
+            $personal->resumen_ejecutivo =$request->resumen_ejecutivo;
             $personal->sexo = $request->sexo;
             $personal->fecha_nacimiento = $request->fecha_nacimiento;
             $personal->correo_institucional = strtolower($request->correo_institucional);
@@ -1620,6 +1625,95 @@ class TrabajadorController extends Controller
             \Log::warning('actualizarTempVacunas, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
             $msg = "No se pudo actualizar la vacuna.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function registrarTics(Request $request)
+    {
+        $this->validate($request, [
+            'idiomaForm' => 'required',
+        ]);
+        $newData = $request->all();
+        $form = json_decode($newData['idiomaForm']);
+
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('tipo_validacion_id',4)->first();
+
+        $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+
+        try {
+            \DB::beginTransaction();
+            $documento_legajo = null;
+
+            if($request->hasfile('documento')){
+                $this->validate($request, [
+                    'documento' => 'file|mimes:pdf|max:10048',
+                ]);
+
+                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                $idioma = Idioma::find($form->idioma_id);
+
+                $file = $request->file('documento');
+                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $idioma->descripcion, $form->persona_id);
+                $persona = Persona::find($temp_person->id);
+                $file->move(\Storage::path($persona->path), $name);
+
+                $archivo= new Archivo();
+                $archivo->path = $persona->path .'/'. $name;
+                $archivo->nombre = $name;
+                $archivo->extension = $tipo_documento_legajo->extension;
+                $archivo->mime = $tipo_documento_legajo->mime;
+                $archivo->estado = true;
+                $archivo->uploaded_at = now();
+                $archivo->user_id = auth()->user()->id;
+                $archivo->save();
+    
+                $documento_legajo = new DocumentoLegajo();
+                $documento_legajo->archivo_id = $archivo->id;
+                $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                $documento_legajo->save();
+            }
+
+            $registro_idioma = new TempInfoIdioma();
+
+            $registro_idioma->info_validacion_id = $info_validacion->id;
+            $registro_idioma->observaciones="undefined";
+            $registro_idioma->estado = "ND";
+
+            $registro_idioma->idioma_id = $form->idioma_id;
+            $registro_idioma->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_idioma->es_principal = $form->es_principal;
+            $registro_idioma->nivel_conversacion = $form->nivel_conversacion;
+            $registro_idioma->nivel_escritura = $form->nivel_escritura;
+            $registro_idioma->persona_id = $person->id;
+            $registro_idioma->temp_persona_id = $temp_person->id;
+            $registro_idioma->save();
+               // Actualizacion de validaciones 
+            //    $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+            //    $validacion = Validacione::where('persona_id',$person->id)->first();
+            //    $validacion->estado_validacion_id=1;
+            //    $validacion->update();
+   
+            //    $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+            //    ->where('tipo_validacion_id',4)
+            //    ->first();
+            //    $info_validacion->estado_id=2;
+            //    $info_validacion->update();
+               // end
+
+            \DB::commit();
+            $msg = "Idioma registrado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg, 'idioma_id' => $registro_idioma->id]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('registrarIdioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo registrar el Idioma.";
+            return response()->json(['status' => false, 'mensaje' => $msg, 'idioma_id' => null]);
         }
     }
 

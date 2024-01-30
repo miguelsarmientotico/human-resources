@@ -420,7 +420,7 @@ export default {
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
         console.log("LA DATA ES",response.data);
-        debugger;
+        // debugger;
         this.grados = response.data;
       })
       .catch(function (error) {

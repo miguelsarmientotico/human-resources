@@ -161,6 +161,9 @@
                       :disabled="accion == 'Mostrar'"
                       trim
                   />
+                  <label>
+                    <a href="faq" target="_blank">Que hacer si no encuentro mi institucion?</a>
+                  </label>
                 </b-form-group>
               </b-col>
             </b-row>

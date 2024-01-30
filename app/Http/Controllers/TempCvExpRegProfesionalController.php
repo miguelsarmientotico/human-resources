@@ -72,6 +72,8 @@ class TempCvExpRegProfesionalController extends Controller
                      $registro_profesional->organizacion = $data->organizacion;
                      $registro_profesional->nro_registro = $data->nro_registro;
                      $registro_profesional->estado = $data->estado;
+                     $registro_profesional->colegio_profesional = $data->colegio_profesional;
+                     $registro_profesional->codigo_colegio = $data->codigo_colegio;
                      
                      if ($form_documentos[$j]) {
                         $tipo_documento_legajo = TipoDocumentoLegajo::find(12);
@@ -138,6 +140,8 @@ class TempCvExpRegProfesionalController extends Controller
                     $mi_registro->organizacion = $data->organizacion;
                     $mi_registro->nro_registro =$data->nro_registro;
                     $mi_registro->estado = $data->estado;
+                    $mi_registro->colegio_profesional = $data->colegio_profesional;
+                    $mi_registro->codigo_colegio = $data->codigo_colegio;
                     if($data->update_file){
 
                         $tipo_documento_legajo1 = TipoDocumentoLegajo::find(12);

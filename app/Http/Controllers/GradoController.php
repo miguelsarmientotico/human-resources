@@ -11,6 +11,7 @@ use App\Models\TempEstudio;
 use App\Models\TempGradoEstudio;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use PhpParser\Node\Stmt\Break_;
 
 class GradoController extends Controller
 {
@@ -74,6 +75,52 @@ class GradoController extends Controller
     ->where("id","!=",7)->get();
     // ->whereNotIn('id',$estudio_seleccionado_temp)->get();
     return $tipo_disc;
+  }
+
+  public function buscarRequisitoGrado(Request $request)
+  {
+    $newData = $request->all();
+    $respuesta_requisito = [];
+    $isResponse="false";
+    $mensaje="";
+    $form = json_decode($newData['estudioForm']);
+    \Log::info("Persona ".$form->persona_id);
+  
+    switch($form->grado_id){
+      case 7 :
+        $isResponse = "true";
+        break;
+      case 8 : // (8)Titulo , requisito (7) Bachiller 
+        $respuesta_requisito = TempGradoEstudio::select('grado_id as value')
+        ->where('temp_info_grado_estudios.temp_persona_id',"=",$form->persona_id)
+        ->where('temp_info_grado_estudios.grado_id',"=",7)
+        ->get();
+        $isResponse = ($respuesta_requisito->count() > 0 )? "true" : "false";
+        $mensaje = "BACHILLER";
+        break; 
+      default:
+        // Código para el caso por defecto
+        break;
+    }
+        $result = ['mensaje' => $mensaje,'isResponse'=>$isResponse];
+
+        return response()->json(['mensaje' => $mensaje,'isResponse'=>$isResponse]);
+    
+    
+   
+    // $estudio_seleccionado_temp = TempEstudio::select('grado_id as value')
+    // ->where('temp_info_estudios.temp_persona_id',"=",$form->persona_id)
+    // ->where('grado_id',"!=",$form->grado_id)
+    // ->get();
+    // $tipo_disc = Grado::select('id as value', 'descripcion as text')
+    // ->where("id","<",12) 
+    // ->where("id","!=",11)
+    // ->where("id","!=",10)
+    // ->where("id","!=",8)
+    // ->where("id","!=",9)
+    // ->where("id","!=",7)->get();
+    // // ->whereNotIn('id',$estudio_seleccionado_temp)->get();
+    // return $tipo_disc;
   }
 
   public function buscarGradAcademicoTipo(Request $request)

@@ -137,17 +137,6 @@
                       :invalid-feedback="input.fecha_fin ? null : 'Campo Fecha Fin obligatorio'"
                       :state="(!input.fecha_fin && save) ? false : true"
                       >
-                        <!-- <b-form-datepicker
-                          v-model="input.fecha_fin"
-                          :disabled="accion == 'Mostrar'"
-                          placeholder="Fijar fecha"
-                          :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                          class="input"
-                          id="datepicker-dateformat2"
-                          locale="es-ES"
-                          trim
-                          >
-                        </b-form-datepicker> -->
                         <b-form-input
                           :id="`type-${type}`"
                           type="date"
@@ -478,7 +467,7 @@ export default {
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
         console.log("LA DATA ES",response.data);
-        debugger;
+        // debugger;
         this.grados = response.data;
       })
       .catch(function (error) {

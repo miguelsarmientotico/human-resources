@@ -113,31 +113,12 @@
 
 
                   <b-col cols="6">
-                    <b-form-group id="input-group-21" label="Fecha" label-for="input-2"
+                    <b-form-group id="input-group-21" label="Fecha de la Publicación" label-for="input-2"
                       
                       :class="{ 'required': !input.fecha }"
                       :invalid-feedback="input.fecha ? null : 'Campo Fecha obligatorio'"
                       :state="(!input.fecha && save) ? false : true"
                       >
-                        <!-- <b-form-datepicker
-                          v-model="input.fecha"
-                          :disabled="accion == 'Mostrar'"
-                          placeholder="Fijar fecha"
-                          :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                          class="input"
-                          id="datepicker-dateformat2"
-                          locale="es-ES"
-                          trim
-                          >
-                        </b-form-datepicker> -->
-                        <!-- <b-form-input
-                          :id="`type-${type}`"
-                          type="date"
-                          v-model="input.fecha"
-                          :disabled="accion == 'Mostrar'"
-                          placeholder="Fijar fecha"
-                          locale="es-ES"
-                        ></b-form-input> -->
                         <b-form-input
                           :id="`type-${type}`"
                           type="date"
@@ -149,7 +130,29 @@
                         <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                   </b-form-group>
                   </b-col>
+
+                   <b-col cols="6">
+                    <b-form-group 
+                    label="Editorial"
+                    :class="{ 'required': !input.editorial }"
+                    :invalid-feedback="input.editorial ? null : 'Editorial'"
+                    :state="(!input.editorial && save) ? false : true"
+                    >                     
+                      <b-form-input
+                      v-model="input.editorial"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Editorial"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                                        
+                    </b-form-group>
+                  </b-col>
                 </b-row>
+
+                 
 
                 <!--FINNN-->
                 <b-row>
@@ -319,6 +322,7 @@ export default {
         DOI_URL: null,
         tipo_publicacion: null,
         fecha: null,
+        editorial:null,
         archivo_id:null,
         status_doc:null,
         file_doc:null,
@@ -449,7 +453,7 @@ export default {
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
         console.log("LA DATA ES",response.data);
-        debugger;
+        // debugger;
         this.grados = response.data;
       })
       .catch(function (error) {

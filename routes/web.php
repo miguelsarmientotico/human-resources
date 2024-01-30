@@ -166,6 +166,10 @@ use App\Http\Controllers\TrabajadorOtrosController;
 |
  */
 
+Route::get('/trabajador/faq', function () {
+  return Inertia::render('Faq');
+})->name('faq');
+
 Route::get('/', function () {
   return redirect('/acceso-admin');
 });
@@ -231,6 +235,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::get('consulta-ubicaciones/{persona}', [TrabajadorController::class, 'getUbicacionesDetalle'])->name('consulta-ubicaciones');
     // AGREGANDO IDIOMAS CON ARCHIVOS
     Route::post('/registrar-idioma', [TrabajadorController::class, 'registrarIdioma'])->name('registrar_idioma');
+     // AGREGANDO TICS CON ARCHIVOS
+     Route::post('/registrar-tics', [TrabajadorController::class, 'registrarTics'])->name('registrar-tics');
     // AGREGANDO VACUNAS
     Route::post('/registrar-vacunas', [TrabajadorController::class, 'registrarVacunas'])->name('registrar_vacunas');
     // AGREGANDO DISCAPACIDADES CON ARCHIVOS

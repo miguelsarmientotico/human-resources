@@ -275,17 +275,18 @@
             <b-row>
               <b-col>
                 <div>
-                  <b-form-group id="input-group-14" label="Descripción" label-for="input-14"
+                  <b-form-group id="input-group-14" label="Resumen ejecutivo no mayor a 200 palabras" label-for="input-14"
                   class="label"
-                  invalid-feedback="Debe ingresar un correo personal válido"  
+                  invalid-feedback="Resumen ejecutivo no mayor a 200 palabras"  
                   >
-                  <b-form-textarea
-                    id="textarea"
-                    v-model="text"
-                    placeholder="Descripción..."
-                    rows="3"
-                    max-rows="6"
-                  ></b-form-textarea>
+                    <b-form-textarea
+                      id="textarea"
+                      :readonly="accion == 'Mostrar'"
+                      v-model="legajoForm.resumen_ejecutivo"
+                      placeholder="Escribe aquí..."
+                      rows="3"
+                      max-rows="6"
+                    ></b-form-textarea>
                   </b-form-group>
                 </div>
               </b-col>
@@ -515,6 +516,7 @@ export default {
         grupo_sanguineo: null,
         desclaracion_jurada:null,
         num_dni:null,
+        resumen_ejecutivo:null,
       },
       numeroForm: [
         {
@@ -570,7 +572,7 @@ export default {
     // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created() {
-  console.log("personal_obs", this.personal_obs);
+  console.log("personal_obs", this.personal);
     if(this.personal_obs != null) this.observaciones = this.personal_obs.observacion;
     this.loadPaises();
     if(this.info_numeros != undefined) this.length_info_numero = this.info_numeros.length   
@@ -580,6 +582,7 @@ export default {
       // this.accion = "Mostrar";
       this.flag_buscar_dni = true;
     } else {
+      
       this.legajoForm = {
         nombres: this.personal.nombres,
         apellido_paterno: this.personal.apellido_paterno,
@@ -593,7 +596,9 @@ export default {
         // celular: this.personal.celular,
         estado_civil: this.personal.estado_civil,
         grupo_sanguineo: this.personal.grupo_sanguineo,
+        resumen_ejecutivo:this.personal.resumen_ejecutivo,
       };
+      console.log("Los Datos Personales",this.legajoForm);
       // console.log("numeros", this.personal);
       if(this.info_numeros.length >= 1){
         for(let i=0; i<this.info_numeros.length; i++){
@@ -753,7 +758,7 @@ export default {
         .then(value => {
           // console.log("datos a eliminar", index);
           // console.log("datos a eliminar", value);
-          console.log("datos a eliminar", this.numeroForm[index]);
+          // console.log("datos a eliminar", this.numeroForm[index]);
 
           if(value == true){
             let formData = new FormData();
@@ -881,7 +886,7 @@ export default {
     async getNameFromApisPeru(dni) {
       await axios
         .get(
-          `https://apiperu.dev/api/dni/${dni}?api_token=cead8aaca89d237f5f2c0dc3c844b0df13146051e15fbb2fc883fcc79069290f`
+          `https://my.apidev.pro/api/dni/${dni}?api_token=cead8aaca89d237f5f2c0dc3c844b0df13146051e15fbb2fc883fcc79069290f`
         )
         .then((response) => {
           //console.log("response: ");

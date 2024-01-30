@@ -104,6 +104,49 @@
                     <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                     </b-form-group>
                   </b-col>
+
+                  <!--3 campos adicionales-->
+
+
+                  <b-col cols="6">
+                    <b-form-group 
+                    label="Colegio Profesional"
+                    :class="{ 'required': !input.colegio_profesional }"
+                    :invalid-feedback="input.colegio_profesional ? null : 'Campo Nro Registro obligatorio'"
+                    :state="(!input.colegio_profesional && save) ? false : true"
+                    >                     
+                      <b-form-input
+                      v-model="input.colegio_profesional"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Colegio Profesional"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                                        
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group 
+                    label="Codigo de Colegio Profesional"
+                    :class="{ 'required': !input.codigo_colegio }"
+                    :invalid-feedback="input.codigo_colegio ? null : 'Campo Nro Registro obligatorio'"
+                    :state="(!input.codigo_colegio && save) ? false : true"
+                    >                     
+                      <b-form-input
+                      v-model="input.codigo_colegio"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Codigo de Colegio Profesional"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                                        
+                    </b-form-group>
+                  </b-col>
+
                   <!--FINNNNNNN-->
              
              
@@ -282,6 +325,8 @@ export default {
         id: null,
         organizacion: null,
         nro_registro: null,
+        colegio_profesional: null,
+        codigo_colegio: null,
         estado: null,
         archivo_id:null,
         status_doc:null,
@@ -349,6 +394,8 @@ export default {
         id: element.id,
         organizacion: element.organizacion,
         nro_registro: element.nro_registro,
+        colegio_profesional: element.colegio_profesional,
+        codigo_colegio: element.codigo_colegio,
         estado: element.estado,
         archivo_id:element.archivo_id,
         has_file:true,
@@ -371,6 +418,8 @@ export default {
         id: null,
         organizacion: null,
         nro_registro: null,
+        colegio_profesional: null,
+        codigo_colegio: null,
         estado: null,
         archivo_id:null,
         update_file:false,

@@ -212,7 +212,7 @@
                   </b-card-text>
                 </b-tab>
 
-                <b-tab  title-item-class="mytab">
+                <!-- <b-tab  title-item-class="mytab">
                   <template v-slot:title>
                     <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
                     Actividad de servicio
@@ -229,7 +229,7 @@
                           </b-card-body>
                     </b-container>
                   </b-card-text>
-                </b-tab>
+                </b-tab> -->
 
               
 
