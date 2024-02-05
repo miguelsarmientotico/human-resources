@@ -21,6 +21,7 @@ use App\Models\InfoVacuna;
 use App\Models\InfoNumeros;
 use App\Models\InfoMedica;
 use App\Models\TipoVacuna;
+use App\Models\TempInfoTics;
 use App\Models\Ingreso;
 use App\Models\PersonasRestore;
 use App\Models\ModelRoles;
@@ -2250,6 +2251,15 @@ class PersonalController extends Controller
             ->orderBy('info_idiomas.id', 'ASC')
             ->get();
         return $info_idiomas;
+    }
+    public function actualizarTics()
+    {
+        $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        $info_tics = TempInfoTics::select('temp_info_tics.*')
+            ->where('temp_info_tics.persona_id', $finduser->id)
+            ->orderBy('temp_info_tics.id', 'ASC')
+            ->get();
+        return $info_tics;
     }
 
     public function actualizarDiscapacidades()

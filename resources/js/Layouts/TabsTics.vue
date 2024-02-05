@@ -352,7 +352,7 @@
     },
     created() {
       
-      console.log("this.info_tics", this.info_tics);
+      // console.log("this.info_tics", this.info_tics);
       if(!this.info_tics || !this.info_tics.id){
         this.accion = "Crear";
       } else {
@@ -373,7 +373,7 @@
         this.has_file = this.info_tics.documento_legajo_id ? true : false;
         this.accion = "Mostrar";
       }
-      this.buscarIdioTipo();
+      // this.buscarIdioTipo();
     //   this.tipo = this.principal ? "Lengua Materna" : "Adicional";
     //   if(this.tipo == "Lengua Materna"){
     //     this.has_file = true;
@@ -429,13 +429,12 @@
         }
       },
       registrar(){
-        console.log("Ingrese para registrar");
         const config = {
           headers: {
             "content-type": "multipart/form-data",
           },
         };
-  
+        debugger;
         let formData = new FormData();
         formData.append("documento", this.files.file_doc);
         const json = JSON.stringify(this.ticsForm);
@@ -443,10 +442,10 @@
         formData.append("ticsForm", json);
         if(this.rol != 5){
            axios
-          .post("escalafon/registrar-idioma", formData, config)
+          .post("escalafon/registrar-tics", formData, config)
           .then((response) => {
             if(response.data.status){
-              this.tipo_tics = response.data.tipo_tics;
+              // this.tipo_tics = response.data.tipo_tics;
               if(this.files.file_doc != null) this.has_file = true;
               this.flag_is_escalafon = true;
               this.$emit('flag_is_escalafon', this.flag_is_escalafon)
@@ -460,10 +459,10 @@
           });
         }else{
            axios
-          .post("trabajador/registrar-idioma", formData, config)
+          .post("trabajador/registrar-tics", formData, config)
           .then((response) => {
             if(response.data.status){
-              this.tipo_tics = response.data.tipo_tics;
+              // this.tipo_tics = response.data.tipo_tics;
               if(this.files.file_doc != null) this.has_file = true;
               this.flag_update_label_tics = true;
               this.$emit('flag_update_label_tics', this.flag_update_label_tics)
@@ -479,7 +478,7 @@
        
       },
       actualizar() {
-        let id_idioma =  this.tipo_tics == null ? this.info_tics.id : this.tipo_tics;
+        let id_tics =  this.tipo_tics == null ? this.info_tics.id : this.tipo_tics;
         const config = {
           headers: {
             "content-type": "multipart/form-data",
@@ -493,7 +492,7 @@
   
         if(this.rol != 5){
            axios
-            .post(route("escalafon.actualizar_idioma", id_idioma), formData, config)
+            .post(route("escalafon.actualizar_tics", id_tics), formData, config)
             .then((response) => {
               if(this.files.file_doc != null) this.has_file = true;
               this.flag_is_escalafon = true;
@@ -507,7 +506,7 @@
             });
         }else{
           axios
-            .post(route("trabajador.actualizar_idioma", id_idioma), formData, config)
+            .post(route("trabajador.actualizar_tics", id_tics), formData, config)
             .then((response) => {
               if(this.files.file_doc != null) this.has_file = true;
               this.flag_update_label_tics = true;

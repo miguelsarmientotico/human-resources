@@ -156,9 +156,10 @@
                   <b-container fluid>
                     <b-alert show>Tics</b-alert>
                     <b-alert variant="secondary" show>
-                      <!-- <h1>EL TAB PARA LOS IDIOMAS Y DISCAPACIDADES</h1> -->
+                      <!-- <h1>EL TAB PARA LOS TICs </h1> -->
                       <tabs-datos-principales-tics
-                        :info_tics="info_tics"
+                        :info_tics_principal="info_tics_principal"
+                        :info_tics_secundarios="info_tics_secundarios"
                         :rol="rol"
                         :persona_id="persona_id"
                       >
@@ -643,6 +644,10 @@ export default {
     if (this.info_idiomas.length) {
       this.info_idioma_principal = this.info_idiomas[0];
       this.info_idioma_secundarios = this.info_idiomas.slice(0);
+    }
+    if (this.info_tics.length) {
+      this.info_tics_principal = this.info_tics[0];
+      this.info_tics_secundarios = this.info_tics.slice(0);
     }
 
     if (this.info_familiares.length) {

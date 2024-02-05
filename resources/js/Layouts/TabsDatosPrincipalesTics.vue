@@ -1,12 +1,12 @@
 <template>
     <div>
       <b-card no-body>
-        <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+        <!-- <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert> -->
         <b-tabs card lazy>
-          <b-tab :title="info_idiomas_principal_temp ? info_idiomas_principal_temp.descripcion : 'TICs Principal'">
+          <b-tab :title="info_tics_principal_temp.tipo_tics">
             <tabs-tics 
             :state="actualizarLabelTab"
-            :info_tics="info_idiomas_principal_temp"
+            :info_tics="info_tics_principal_temp"
             :persona_id="persona_id"
             :principal="true" 
             :rol="rol"
@@ -17,6 +17,7 @@
           </b-tab>
           <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Tics ' + (i + 1)">
             <div class="row">
+              {{tabs.length }}
               <div class="col text-right mb-3">
                 <b-button
                   v-if="i >= info_tics_secundarios_temp.length && tabs.length <= i"
@@ -69,7 +70,8 @@
     },
     props: {
        persona_id: Number,
-       info_tics: Array,
+       info_tics_principal: Object,
+       info_tics_secundarios: Array,
        rol: Number,
     },
     data() {
@@ -77,22 +79,37 @@
         tabs: [],
         flag_update_label_tics:false,
         flag_is_escalafon:false,
-        titles: new Array(this.info_tics.length),
+        titles: new Array(this.info_tics_secundarios.length),
         tabCounter: 1,
-        info_idiomas_principal_temp:null,
+        info_tics_principal_temp:null,
         info_tics_secundarios_temp:[],
         observaciones: "S/O",
       };
     },
     created() {
-      this.info_tics_secundarios_temp = this.info_tics;
+  
+      // if(this.info_idiomas_obs != null) this.observaciones = this.info_idiomas_obs.observacion;
+      //debugger;
+      
+      this.tabs=[];
+      this.info_tics_principal_temp = this.info_tics_principal;
+      this.info_tics_secundarios_temp = this.info_tics_secundarios;
+      // console.log("Tamaño de tics primario",this.info_tics_principal_temp);
+      // console.log("Tamaño de tics secundarios",this.info_tics_secundarios_temp);
+      for (let i = 1; i < this.info_tics_secundarios_temp.length; i++){  
+        this.tabs.push(this.tabCounter++);
+        // console.log("aa",this.info_tics_secundarios_temp.length);
+        // console.log("Ya Mira",this.tabCounter++);
+        //this.titles[i] = this.info_tics_secundarios_temp[i].descripcion;
+        this.titles[i] = this.info_tics_secundarios_temp[i].tipo_tics;
+      }
     },
     computed: {
       actualizarLabelTab() {
           if(this.flag_update_label_tics){
             try{
               axios
-                  .get(route("trabajador.actualizar_idiomas_general"))
+                  .get(route("trabajador.actualizar_tics_general"))
                   .then(element=> {
                   // console.log("estoy aqui "+element);
 
@@ -100,7 +117,7 @@
                   this.titles.length = 0;
                   this.info_tics_secundarios_temp = element.data.slice(0);
                   for (let i = 0; i < this.info_tics_secundarios_temp.length; i++){
-                    this.titles[i] = this.info_tics_secundarios_temp[i].descripcion;
+                    this.titles[i] = this.info_tics_secundarios_temp[i].tipo_tics;
                   }
               })
               .catch(error => {
@@ -111,26 +128,6 @@
             }
          }
   
-         if(this.flag_is_escalafon){
-            try{
-              axios
-                  .get(route("escalafon.actualizar_idiomas_general"))
-                  .then(element=> {
-                  // console.log("estoy aqui "+element);
-                  this.info_tics_secundarios_temp.length=0;
-                  this.titles.length = 0;
-                  this.info_tics_secundarios_temp = element.data.slice(0);
-                  for (let i = 1; i < this.info_tics_secundarios_temp.length; i++){
-                    this.titles[i] = this.info_tics_secundarios_temp[i].descripcion;
-                  }
-              })
-              .catch(error => {
-                console.log(error);
-              });
-            }catch(error ) {
-                console.log(error);
-            }
-         }
   
          this.flag_update_label_tics = false;
          this.flag_is_escalafon = false;
@@ -144,7 +141,7 @@
         this.tabCounter--;
       },
       newTab() {
-        this.tabs.push(this.tabCounter++);
+          this.tabs.push(this.tabCounter++);
       },
       changeTabIndex: function (value) {
         this.$emit("child-tabIndex", value);

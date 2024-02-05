@@ -91,6 +91,8 @@ export default {
     if(this.info_idiomas_obs != null) this.observaciones = this.info_idiomas_obs.observacion;
     this.info_idiomas_principal_temp = this.info_idioma_principal;
     this.info_idiomas_secundarios_temp = this.info_idioma_secundarios;
+    console.log("Tamaño de idioma primario",this.info_idiomas_principal_temp);
+      console.log("Tamaño de idioma secundarios",this.info_idiomas_secundarios_temp);
     for (let i = 1; i < this.info_idiomas_secundarios_temp.length; i++){
       this.tabs.push(this.tabCounter++);
       this.titles[i] = this.info_idiomas_secundarios_temp[i].descripcion;

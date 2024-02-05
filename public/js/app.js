@@ -55749,6 +55749,8 @@ __webpack_require__.r(__webpack_exports__);
     if (this.info_idiomas_obs != null) this.observaciones = this.info_idiomas_obs.observacion;
     this.info_idiomas_principal_temp = this.info_idioma_principal;
     this.info_idiomas_secundarios_temp = this.info_idioma_secundarios;
+    console.log("Tamaño de idioma primario", this.info_idiomas_principal_temp);
+    console.log("Tamaño de idioma secundarios", this.info_idiomas_secundarios_temp);
     for (var i = 1; i < this.info_idiomas_secundarios_temp.length; i++) {
       this.tabs.push(this.tabCounter++);
       this.titles[i] = this.info_idiomas_secundarios_temp[i].descripcion;
@@ -55887,7 +55889,8 @@ __webpack_require__.r(__webpack_exports__);
   },
   props: {
     persona_id: Number,
-    info_tics: Array,
+    info_tics_principal: Object,
+    info_tics_secundarios: Array,
     rol: Number
   },
   data: function data() {
@@ -55895,46 +55898,43 @@ __webpack_require__.r(__webpack_exports__);
       tabs: [],
       flag_update_label_tics: false,
       flag_is_escalafon: false,
-      titles: new Array(this.info_tics.length),
+      titles: new Array(this.info_tics_secundarios.length),
       tabCounter: 1,
-      info_idiomas_principal_temp: null,
+      info_tics_principal_temp: null,
       info_tics_secundarios_temp: [],
       observaciones: "S/O"
     };
   },
   created: function created() {
-    this.info_tics_secundarios_temp = this.info_tics;
+    // if(this.info_idiomas_obs != null) this.observaciones = this.info_idiomas_obs.observacion;
+    //debugger;
+
+    this.tabs = [];
+    this.info_tics_principal_temp = this.info_tics_principal;
+    this.info_tics_secundarios_temp = this.info_tics_secundarios;
+    // console.log("Tamaño de tics primario",this.info_tics_principal_temp);
+    // console.log("Tamaño de tics secundarios",this.info_tics_secundarios_temp);
+    for (var i = 1; i < this.info_tics_secundarios_temp.length; i++) {
+      this.tabs.push(this.tabCounter++);
+      // console.log("aa",this.info_tics_secundarios_temp.length);
+      // console.log("Ya Mira",this.tabCounter++);
+      //this.titles[i] = this.info_tics_secundarios_temp[i].descripcion;
+      this.titles[i] = this.info_tics_secundarios_temp[i].tipo_tics;
+    }
   },
   computed: {
     actualizarLabelTab: function actualizarLabelTab() {
       var _this = this;
       if (this.flag_update_label_tics) {
         try {
-          axios.get(route("trabajador.actualizar_idiomas_general")).then(function (element) {
+          axios.get(route("trabajador.actualizar_tics_general")).then(function (element) {
             // console.log("estoy aqui "+element);
 
             _this.info_tics_secundarios_temp.length = 0;
             _this.titles.length = 0;
             _this.info_tics_secundarios_temp = element.data.slice(0);
             for (var i = 0; i < _this.info_tics_secundarios_temp.length; i++) {
-              _this.titles[i] = _this.info_tics_secundarios_temp[i].descripcion;
-            }
-          })["catch"](function (error) {
-            console.log(error);
-          });
-        } catch (error) {
-          console.log(error);
-        }
-      }
-      if (this.flag_is_escalafon) {
-        try {
-          axios.get(route("escalafon.actualizar_idiomas_general")).then(function (element) {
-            // console.log("estoy aqui "+element);
-            _this.info_tics_secundarios_temp.length = 0;
-            _this.titles.length = 0;
-            _this.info_tics_secundarios_temp = element.data.slice(0);
-            for (var i = 1; i < _this.info_tics_secundarios_temp.length; i++) {
-              _this.titles[i] = _this.info_tics_secundarios_temp[i].descripcion;
+              _this.titles[i] = _this.info_tics_secundarios_temp[i].tipo_tics;
             }
           })["catch"](function (error) {
             console.log(error);
@@ -63887,7 +63887,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created: function created() {
-    console.log("this.info_tics", this.info_tics);
+    // console.log("this.info_tics", this.info_tics);
     if (!this.info_tics || !this.info_tics.id) {
       this.accion = "Crear";
     } else {
@@ -63907,7 +63907,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.has_file = this.info_tics.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
     }
-    this.buscarIdioTipo();
+    // this.buscarIdioTipo();
     //   this.tipo = this.principal ? "Lengua Materna" : "Adicional";
     //   if(this.tipo == "Lengua Materna"){
     //     this.has_file = true;
@@ -63962,21 +63962,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     registrar: function registrar() {
       var _this = this;
-      console.log("Ingrese para registrar");
       var config = {
         headers: {
           "content-type": "multipart/form-data"
         }
       };
+      debugger;
       var formData = new FormData();
       formData.append("documento", this.files.file_doc);
       var json = JSON.stringify(this.ticsForm);
       console.log("Lista de TICs", json);
       formData.append("ticsForm", json);
       if (this.rol != 5) {
-        axios.post("escalafon/registrar-idioma", formData, config).then(function (response) {
+        axios.post("escalafon/registrar-tics", formData, config).then(function (response) {
           if (response.data.status) {
-            _this.tipo_tics = response.data.tipo_tics;
+            // this.tipo_tics = response.data.tipo_tics;
             if (_this.files.file_doc != null) _this.has_file = true;
             _this.flag_is_escalafon = true;
             _this.$emit('flag_is_escalafon', _this.flag_is_escalafon);
@@ -63988,9 +63988,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           console.log("Error: " + error);
         });
       } else {
-        axios.post("trabajador/registrar-idioma", formData, config).then(function (response) {
+        axios.post("trabajador/registrar-tics", formData, config).then(function (response) {
           if (response.data.status) {
-            _this.tipo_tics = response.data.tipo_tics;
+            // this.tipo_tics = response.data.tipo_tics;
             if (_this.files.file_doc != null) _this.has_file = true;
             _this.flag_update_label_tics = true;
             _this.$emit('flag_update_label_tics', _this.flag_update_label_tics);
@@ -64005,7 +64005,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     actualizar: function actualizar() {
       var _this2 = this;
-      var id_idioma = this.tipo_tics == null ? this.info_tics.id : this.tipo_tics;
+      var id_tics = this.tipo_tics == null ? this.info_tics.id : this.tipo_tics;
       var config = {
         headers: {
           "content-type": "multipart/form-data"
@@ -64016,7 +64016,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var json = JSON.stringify(this.ticsForm);
       formData.append("ticsForm", json);
       if (this.rol != 5) {
-        axios.post(route("escalafon.actualizar_idioma", id_idioma), formData, config).then(function (response) {
+        axios.post(route("escalafon.actualizar_tics", id_tics), formData, config).then(function (response) {
           if (_this2.files.file_doc != null) _this2.has_file = true;
           _this2.flag_is_escalafon = true;
           _this2.$emit('flag_is_escalafon', _this2.flag_is_escalafon);
@@ -64027,7 +64027,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           console.log("Error: " + error);
         });
       } else {
-        axios.post(route("trabajador.actualizar_idioma", id_idioma), formData, config).then(function (response) {
+        axios.post(route("trabajador.actualizar_tics", id_tics), formData, config).then(function (response) {
           if (_this2.files.file_doc != null) _this2.has_file = true;
           _this2.flag_update_label_tics = true;
           _this2.$emit('flag_update_label_tics', _this2.flag_update_label_tics);
@@ -95841,6 +95841,10 @@ __webpack_require__.r(__webpack_exports__);
       this.info_idioma_principal = this.info_idiomas[0];
       this.info_idioma_secundarios = this.info_idiomas.slice(0);
     }
+    if (this.info_tics.length) {
+      this.info_tics_principal = this.info_tics[0];
+      this.info_tics_secundarios = this.info_tics.slice(0);
+    }
     if (this.info_familiares.length) {
       this.info_conyugue = this.info_familiares[0];
       this.info_hijos = this.info_familiares.slice(0);
@@ -103174,15 +103178,7 @@ var render = function render() {
     attrs: {
       "no-body": ""
     }
-  }, [this.observaciones != "S/O" ? _c("b-alert", {
-    staticStyle: {
-      "margin-bottom": "0rem"
-    },
-    attrs: {
-      show: "",
-      variant: "danger"
-    }
-  }, [_c("b", [_vm._v("Observación: ")]), _vm._v(_vm._s(this.observaciones) + " ")]) : _vm._e(), _vm._v(" "), _c("b-tabs", {
+  }, [_c("b-tabs", {
     attrs: {
       card: "",
       lazy: ""
@@ -103211,12 +103207,12 @@ var render = function render() {
     }])
   }, [_c("b-tab", {
     attrs: {
-      title: _vm.info_idiomas_principal_temp ? _vm.info_idiomas_principal_temp.descripcion : "TICs Principal"
+      title: _vm.info_tics_principal_temp.tipo_tics
     }
   }, [_c("tabs-tics", {
     attrs: {
       state: _vm.actualizarLabelTab,
-      info_tics: _vm.info_idiomas_principal_temp,
+      info_tics: _vm.info_tics_principal_temp,
       persona_id: _vm.persona_id,
       principal: true,
       rol: _vm.rol
@@ -103238,7 +103234,7 @@ var render = function render() {
       }
     }, [_c("div", {
       staticClass: "row"
-    }, [_c("div", {
+    }, [_vm._v("\n          " + _vm._s(_vm.tabs.length) + "\n          "), _c("div", {
       staticClass: "col text-right mb-3"
     }, [i >= _vm.info_tics_secundarios_temp.length && _vm.tabs.length <= i ? _c("b-button", {
       attrs: {
@@ -174644,7 +174640,8 @@ var render = function render() {
     }
   }, [_c("tabs-datos-principales-tics", {
     attrs: {
-      info_tics: _vm.info_tics,
+      info_tics_principal: _vm.info_tics_principal,
+      info_tics_secundarios: _vm.info_tics_secundarios,
       rol: _vm.rol,
       persona_id: _vm.persona_id
     }
