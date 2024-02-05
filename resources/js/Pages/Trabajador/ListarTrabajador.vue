@@ -131,7 +131,7 @@
 
               <b-tab
                 :disabled="persona_id == null"
-                title="Idiomas/Discapacidades"
+                title="Idiomas-TICS"
                 title-item-class="mytab"
               >
                 <b-card-text>
@@ -151,6 +151,30 @@
                     </b-alert>
                   </b-container>
                 </b-card-text>
+
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert show>Tics</b-alert>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS TICs </h1> -->
+                      <tabs-datos-principales-tics
+                        :info_tics_principal="info_tics_principal"
+                        :info_tics_secundarios="info_tics_secundarios"
+                        :rol="rol"
+                        :persona_id="persona_id"
+                      >
+                      </tabs-datos-principales-tics>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
+
+            <!--DISCAPACIDADES-->
+             <b-tab
+                :disabled="persona_id == null"
+                title="Discapacidades"
+                title-item-class="mytab"
+              >
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Discapacidades</b-alert>
@@ -168,9 +192,10 @@
                 </b-card-text>
               </b-tab>
 
+
               <b-tab
                 :disabled="persona_id == null"
-                title="Estudios Realizados"
+                title="Estudios / Especializaciones"
                 title-item-class="mytab"
               >
                 <b-card-text>
@@ -197,7 +222,7 @@
 
               <b-tab
                 :disabled="persona_id == null"
-                title="Grados Académicos"
+                title="Grados Académicos / Titulo profesional"
                 title-item-class="mytab"
               >
                 <b-card-text>
@@ -293,11 +318,11 @@
                     <b-alert show>Anexos</b-alert>
                     <b-alert variant="secondary" show>
                       
-                      <!-- <tabs-documentacion-anexo-cv
+                      <tabs-documentacion-anexo-cv
                         :persona_id="persona_id"
                         :info_cv="info_cv"
                       >
-                      </tabs-documentacion-anexo-cv> -->
+                      </tabs-documentacion-anexo-cv>
                     </b-alert>
                   </b-container>
                 </b-card-text>
@@ -387,6 +412,7 @@ import TabsDocenteCvMenbresiaActual from "@/Layouts/TabsDocenteCvMenbresiaActual
 import TabsDocenteCvHonores from "@/Layouts/TabsDocenteCvHonores";
 import TabsDocenteCvPublicacion from "@/Layouts/TabsDocenteCvPublicacion";
 import TabsDocenteCvInvestigacion from "@/Layouts/TabsDocenteCvInvestigacion";
+import TabsDatosPrincipalesTics from "@/Layouts/TabsDatosPrincipalesTics";
 
 export default {
   name: "trabajador.datos-personales.index",
@@ -419,6 +445,7 @@ export default {
     "info_grado_estudios_obs",
     "info_familiares_obs",
     "info_vacunas_obs",
+    "info_tics",
   ],
   components: {
     AdminLayout,
@@ -443,7 +470,7 @@ export default {
     TabsDocenteCvExperienciaUni,
     TabsDocenteCvCargos,
     TabsDocenteCvExperienciaExt,
- 
+    TabsDatosPrincipalesTics,
     TabsDocenteCvRegistroProf,
     TabsDocenteCvMenbresiaActual,
     TabsDocenteCvHonores,
@@ -483,6 +510,7 @@ export default {
       ubicacion_key: 0,
       idioma_key: 0,
       discapacidad_key: 0,
+
       estudio_key: 0,
       familia_key: 0,
       vacuna_key: 0,
@@ -616,6 +644,10 @@ export default {
     if (this.info_idiomas.length) {
       this.info_idioma_principal = this.info_idiomas[0];
       this.info_idioma_secundarios = this.info_idiomas.slice(0);
+    }
+    if (this.info_tics.length) {
+      this.info_tics_principal = this.info_tics[0];
+      this.info_tics_secundarios = this.info_tics.slice(0);
     }
 
     if (this.info_familiares.length) {

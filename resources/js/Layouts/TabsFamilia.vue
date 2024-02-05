@@ -374,7 +374,7 @@
             </b-row>
             <hr>
             <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 1.75rem;"
-         variant="secondary">Lugar de Nacimiento del {{ tipo }}</h5>
+         variant="secondary">Lugar de Nacimiento del Familiar</h5>
             <b-row>
               <b-col>
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
@@ -492,7 +492,7 @@
               <b-row>
                   <b-col class="text-left">
                     <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 0.5rem;"
-                     variant="secondary">Número de celular y/o teléfono del {{ tipo }}</label>
+                     variant="secondary">Número de celular y/o teléfono del Familiar</label>
                   </b-col>
                   <!-- <b-col class="text-right" v-if="info_numeros != undefined">
                     <b-button v-if="i >= info_numeros.length" style="background-color:white; border-color:white" @click="remove(i)" size="sm">

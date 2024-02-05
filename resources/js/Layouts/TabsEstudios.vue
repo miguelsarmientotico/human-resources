@@ -126,11 +126,16 @@
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group label-size="sm" id="input-group-21" label="Institucion:" label-for="input-2"
+                <b-form-group v-if="this.estudioForm.grado_id != null" label-size="sm" id="input-group-21"  label-for="input-2"
                 :state="validar_institucion"
                 class="label"
                 invalid-feedback="Debe seleccionar la institucion"  
+                
                 >
+                <label>
+                  <span style="color: black;">Institución:</span> (<span style="color: #14a5af;">Seleccione el departamento,provincia y distrito</span>):
+                </label>
+                <!-- <label for="input-2" class="label-description"> (Seleccione el departamento,provincia y distrito) :</label>  -->
                   <!-- <b-form-select
                     v-model="estudioForm.institucion_id"
                     size="sm"
@@ -156,6 +161,9 @@
                       :disabled="accion == 'Mostrar'"
                       trim
                   />
+                  <label>
+                    <a href="faq" target="_blank">Que hacer si no encuentro mi institucion?</a>
+                  </label>
                 </b-form-group>
               </b-col>
             </b-row>
@@ -786,4 +794,12 @@ export default {
   .input{
     border: #74788D solid 1px;
   }
+  .label-description {
+  font-style: italic; /* Cambia el estilo de fuente a cursiva (o el que desees) */
+  color: #0e9bd3; /* Cambia el color a rojo (o el que desees) */
+  font-size: 12px; /* Cambia el tamaño de fuente (o el que desees) */
+}
+.destacar-texto {
+  color: #0e9bd3;
+}
 </style>

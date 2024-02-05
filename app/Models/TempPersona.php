@@ -28,6 +28,7 @@ class TempPersona extends Model
         'path',
         'sexo',
         'estado_civil',
+        'resumen_ejecutivo'
     ];
 
     public function info_validacion(){

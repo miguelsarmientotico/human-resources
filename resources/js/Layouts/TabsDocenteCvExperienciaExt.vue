@@ -87,6 +87,25 @@
                     </b-form-group>
                   </b-col>
 
+                   <b-col cols="6">
+                    <b-form-group 
+                    label="Periodo"
+                    :class="{ 'required': !input.periodo }"
+                    :invalid-feedback="input.periodo ? null : 'Periodo'"
+                    :state="(!input.periodo && save) ? false : true"
+                    >                     
+                      <b-form-input
+                      v-model="input.periodo"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Periodo"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>              
+                    </b-form-group>
+                  </b-col>
+
                   <b-col cols="6">
                     <b-form-group label="Dedicación" 
                     :class="{ 'required': !input.dedicacion }"

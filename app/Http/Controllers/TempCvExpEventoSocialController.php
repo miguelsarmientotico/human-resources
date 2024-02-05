@@ -66,12 +66,56 @@ class TempCvExpEventoSocialController extends Controller
             $j = 0;
             if($form_evento_social[0]->id == null){
                 foreach($form_evento_social as $data){            
-                    //  $jsonData = json_encode($data, JSON_PRETTY_PRINT);
+                     $jsonData = json_encode($data, JSON_PRETTY_PRINT);
+                     \Log::info("La data es  ".$jsonData);
                      $registro_evento_social = new TempCvExpEventoSocial;
                      $registro_evento_social->temp_info_cv_id = $info_info_cv->id;
                      $registro_evento_social->tipo_actividad = $data->tipo_actividad;
-                     $registro_evento_social->tipo_participacion = $data->tipo_participacion;
-                     $registro_evento_social->fecha = $data->fecha;
+                     $registro_evento_social->tipo_participacion = "";
+                     $registro_evento_social->asesor_tesis = $data->asesor_tesis;
+                     $registro_evento_social->proyecto_investigacion = $data->proyecto_investigacion;
+                     $registro_evento_social->produccion_cientifica = $data->produccion_cientifica;
+                     $registro_evento_social->registro_propiedad_intelectual = $data->registro_propiedad_intelectual;
+                     $registro_evento_social->patente_producto = $data->patente_producto;
+                     $registro_evento_social->fecha = "12/12/2023";
+
+                     //PRIMER NIVEL
+                     $registro_evento_social->linea_investigacion = $data->linea_investigacion;
+                     $registro_evento_social->docente_investigador = $data->docente_investigador;
+                     $registro_evento_social->docente_renacyt = $data->docente_renacyt;
+                     $registro_evento_social->codigo_registro = $data->codigo_registro;
+                     $registro_evento_social->nivel = $data->nivel;
+
+                     //ASESOR TESIS
+                     $registro_evento_social->universidad = $data->universidad;
+                     $registro_evento_social->titulo = $data->titulo;
+                     $registro_evento_social->tesista = $data->tesista;
+                     $registro_evento_social->linea_academica_profesional = $data->linea_academica_profesional;
+                     $registro_evento_social->tipo_programa = $data->tipo_programa;
+                     $registro_evento_social->fecha_aceptacion = $data->fecha_aceptacion;
+
+                      //PROYECTO DE INVESTIGACION CIENTIFICA
+                    $registro_evento_social->area_investigacion = $data->area_investigacion;
+                    $registro_evento_social->investigador_principal = $data->investigador_principal;
+                    $registro_evento_social->otros_investigador = $data->otros_investigador;
+                    $registro_evento_social->entidad_financia = $data->entidad_financia;
+                    $registro_evento_social->fecha_inicio = $data->fecha_inicio;
+                    $registro_evento_social->fecha_fin = $data->fecha_fin;
+
+                    //PRODUCCION CIENTIFICA
+                    $registro_evento_social->tipo_produccion =  $data->tipo_produccion;
+                    $registro_evento_social->primer_autor_editor =  $data->primer_autor_editor;
+                    $registro_evento_social->fecha_publicacion =  $data->fecha_publicacion;
+                    $registro_evento_social->editorial =  $data->editorial;
+
+                    // REGISTRO DE DERECHO DE PROPIEDAD
+                    $registro_evento_social->titulo_propiedad_intelectual =  $data->titulo_propiedad_intelectual;
+                    $registro_evento_social->pais_registro =  $data->pais_registro;
+
+                    //PATENTES
+                    $registro_evento_social->tipo_desarrollo =  $data->tipo_desarrollo;
+                    $registro_evento_social->denominacion  = $data->denominacion;
+
                      
                      if ($form_documentos[$j]) {
                         $tipo_documento_legajo = TipoDocumentoLegajo::find(12);
@@ -128,18 +172,65 @@ class TempCvExpEventoSocialController extends Controller
         ->where('personas.correo_institucional', auth()->user()->email)->get()
         ->where('tipo_validacion_id',9)->first();
          $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
-    
+         $jsonData2 = json_encode($form_evento_social, JSON_PRETTY_PRINT);
+         \Log::info("Mi Lista es".$jsonData2);
         try{
             $j = 0;
             \DB::beginTransaction();
             foreach($form_evento_social as $data){   
                 if($data->id!==null){
+                    $jsonData1 = json_encode($data, JSON_PRETTY_PRINT);
+                    
                     $mi_evento_social = TempCvExpEventoSocial::find($data->id);
                     $mi_evento_social->tipo_actividad = $data->tipo_actividad;
-                    $mi_evento_social->tipo_participacion =$data->tipo_participacion;
-                    $mi_evento_social->fecha = $data->fecha;
-                    if($data->update_file){
+                    $mi_evento_social->tipo_participacion ="";
+                    $mi_evento_social->fecha = "12/12/2023";
+                    $mi_evento_social->asesor_tesis = $data->asesor_tesis;
+                    $mi_evento_social->proyecto_investigacion = $data->proyecto_investigacion;
+                    $mi_evento_social->produccion_cientifica = $data->produccion_cientifica;
+                    $mi_evento_social->registro_propiedad_intelectual = $data->registro_propiedad_intelectual;
+                    $mi_evento_social->patente_producto = $data->patente_producto;
 
+                     //PRIMER NIVEL
+                    $mi_evento_social->linea_investigacion = $data->linea_investigacion;
+                    $mi_evento_social->docente_investigador = $data->docente_investigador;
+                    $mi_evento_social->docente_renacyt = $data->docente_renacyt;
+                    $mi_evento_social->codigo_registro = $data->codigo_registro;
+                    $mi_evento_social->nivel = $data->nivel;
+
+                    //ASESOR TESIS
+                    $mi_evento_social->universidad = $data->universidad;
+                    $mi_evento_social->titulo = $data->titulo;
+                    $mi_evento_social->tesista = $data->tesista;
+                    $mi_evento_social->linea_academica_profesional = $data->linea_academica_profesional;
+                    $mi_evento_social->tipo_programa = $data->tipo_programa;
+                    $mi_evento_social->fecha_aceptacion = $data->fecha_aceptacion;
+                    
+                    //PROYECTO DE INVESTIGACION CIENTIFICA
+                    $mi_evento_social->area_investigacion = $data->area_investigacion;
+                    $mi_evento_social->investigador_principal = $data->investigador_principal;
+                    $mi_evento_social->otros_investigador = $data->otros_investigador;
+                    $mi_evento_social->entidad_financia = $data->entidad_financia;
+                    $mi_evento_social->fecha_inicio = $data->fecha_inicio;
+                    $mi_evento_social->fecha_fin = $data->fecha_fin;
+
+                    //PRODUCCION CIENTIFICA
+                    $mi_evento_social->tipo_produccion =  $data->tipo_produccion;
+                    $mi_evento_social->primer_autor_editor =  $data->primer_autor_editor;
+                    $mi_evento_social->fecha_publicacion =  $data->fecha_publicacion;
+                    $mi_evento_social->editorial =  $data->editorial;
+  
+                    // REGISTRO DE DERECHO DE PROPIEDAD
+                    $mi_evento_social->titulo_propiedad_intelectual =  $data->titulo_propiedad_intelectual;
+                    $mi_evento_social->pais_registro =  $data->pais_registro;
+
+                    //PATENTES
+                    $mi_evento_social->tipo_desarrollo =  $data->tipo_desarrollo;
+                    $mi_evento_social->denominacion  = $data->denominacion;
+
+
+                    if($data->update_file){
+                        \Log::info("Mi Lista es");
                         $tipo_documento_legajo1 = TipoDocumentoLegajo::find(12);
                         $name1 = $this->getNombreArchivo($tipo_documento_legajo1->nombre, "CV_EVENTO_SOCIAL_".$data->tipo_actividad, $info_validacion->persona_id);
                         $persona1 = Persona::find($info_validacion->persona_id);
@@ -175,12 +266,57 @@ class TempCvExpEventoSocialController extends Controller
                 }else{
                     
                     $jsonData1 = json_encode($data, JSON_PRETTY_PRINT);
+                    
                     $registro_evento_social = new TempCvExpEventoSocial;
                     $registro_evento_social->temp_info_cv_id = $info_info_cv->id;
                     $registro_evento_social->tipo_actividad = $data->tipo_actividad;
-                    $registro_evento_social->tipo_participacion = $data->tipo_participacion;
-                    $registro_evento_social->fecha = $data->fecha;
+                    $registro_evento_social->tipo_participacion = "";
+                    $registro_evento_social->fecha = "12/12/2023";
+                    $registro_evento_social->asesor_tesis = $data->asesor_tesis;
+                    $registro_evento_social->proyecto_investigacion = $data->proyecto_investigacion;
+                    $registro_evento_social->produccion_cientifica = $data->produccion_cientifica;
+                    $registro_evento_social->registro_propiedad_intelectual = $data->registro_propiedad_intelectual;
+                    $registro_evento_social->patente_producto = $data->patente_producto;
                     
+
+                       //PRIMER NIVEL
+                    $registro_evento_social->linea_investigacion = $data->linea_investigacion;
+                    $registro_evento_social->docente_investigador = $data->docente_investigador;
+                    $registro_evento_social->docente_renacyt = $data->docente_renacyt;
+                    $registro_evento_social->codigo_registro = $data->codigo_registro;
+                    $registro_evento_social->nivel = $data->nivel;
+                    \Log::info("Data para crear".$registro_evento_social);
+                        //ASESOR TESIS
+                    $registro_evento_social->universidad = $data->universidad;
+                    $registro_evento_social->titulo = $data->titulo;
+                    $registro_evento_social->tesista = $data->tesista;
+                    $registro_evento_social->linea_academica_profesional = $data->linea_academica_profesional;
+                    $registro_evento_social->tipo_programa = $data->tipo_programa;
+                    $registro_evento_social->fecha_aceptacion = $data->fecha_aceptacion;
+                    
+                      //PROYECTO DE INVESTIGACION CIENTIFICA
+                    $registro_evento_social->area_investigacion = $data->area_investigacion;
+                    $registro_evento_social->investigador_principal = $data->investigador_principal;
+                    $registro_evento_social->otros_investigador = $data->otros_investigador;
+                    $registro_evento_social->entidad_financia = $data->entidad_financia;
+                    $registro_evento_social->fecha_inicio = $data->fecha_inicio;
+                    $registro_evento_social->fecha_fin = $data->fecha_fin;
+
+                     //PRODUCCION CIENTIFICA
+                     $registro_evento_social->tipo_produccion =  $data->tipo_produccion;
+                     $registro_evento_social->primer_autor_editor =  $data->primer_autor_editor;
+                     $registro_evento_social->fecha_publicacion =  $data->fecha_publicacion;
+                     $registro_evento_social->editorial =  $data->editorial;
+
+                     // REGISTRO DE DERECHO DE PROPIEDAD
+                     $registro_evento_social->titulo_propiedad_intelectual =  $data->titulo_propiedad_intelectual;
+                     $registro_evento_social->pais_registro =  $data->pais_registro;
+
+                      //PATENTES
+                    $registro_evento_social->tipo_desarrollo =  $data->tipo_desarrollo;
+                    $registro_evento_social->denominacion  = $data->denominacion;
+
+                                        
                    if ($data->update_file && $form_documentos[$j]) {
                    
                         $tipo_documento_legajo = TipoDocumentoLegajo::find(12);

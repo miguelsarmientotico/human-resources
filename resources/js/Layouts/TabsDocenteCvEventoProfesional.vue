@@ -8,10 +8,10 @@
       </div>
       <b-card no-body>
 
-        <b-alert show>Listar brevemente las actividades de desarrollo profesional (congresos, movilidad, simposios, capacitaciones, etc.) destacados realizadas en los últimos 3 años:</b-alert>
+        <b-alert show>Describir actividades de participación en congresos, simposios,pasantías de los últimos 5 años</b-alert>
         <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange">
           <div v-for="(input, i) in eventoForm" :key="i">
-            <b-tab :title="`Evento #${i+1}`" active>
+            <b-tab :title="`Movilidad #${i+1}`" active>
               <b-card-text>
             <b-col>
                 <b-row>
@@ -31,7 +31,104 @@
                 <b-row>
                   <!-- INICIOOO -->
 
+
                   <b-col cols="6">
+                    <b-form-group
+                    label="Financiamiento"
+                    :class="{ 'required': !input.financiamiento }"
+                    :invalid-feedback="input.financiamiento ? null : 'Campo Financiamiento Obligatorio'"
+                    :state="(!input.financiamiento && save) ? false : true"
+                    >
+                      <b-form-input
+                      v-model="input.financiamiento"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Financiamiento"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                    </b-form-group>
+                  </b-col>
+
+                  
+                  <b-col cols="6">
+                    <b-form-group
+                    label="Institución"
+                    :class="{ 'required': !input.institucion }"
+                    :invalid-feedback="input.institucion ? null : 'Campo Institucion'"
+                    :state="(!input.institucion && save) ? false : true"
+                    >
+                      <b-form-input
+                      v-model="input.institucion"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Institución"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                    </b-form-group>
+                  </b-col>
+
+                   <b-col cols="6">
+                    <b-form-group
+                    label="Finalidad"
+                    :class="{ 'required': !input.finalidad }"
+                    :invalid-feedback="input.finalidad ? null : 'Campo Finalidad'"
+                    :state="(!input.finalidad && save) ? false : true"
+                    >
+                      <b-form-input
+                      v-model="input.finalidad"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Finalidad"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                    </b-form-group>
+                  </b-col>
+
+                  <b-col cols="6">
+                    <b-form-group
+                    label="Resolución"
+                    :class="{ 'required': !input.resolucion }"
+                    :invalid-feedback="input.resolucion ? null : 'Campo Resolución'"
+                    :state="(!input.resolucion && save) ? false : true"
+                    >
+                      <b-form-input
+                      v-model="input.resolucion"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Resolución"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                    </b-form-group>
+                  </b-col>
+                  <b-col cols="6">
+                    <b-form-group
+                    label="Duración"
+                    :class="{ 'required': !input.duracion }"
+                    :invalid-feedback="input.duracion ? null : 'Campo Duración'"
+                    :state="(!input.duracion && save) ? false : true"
+                    >
+                      <b-form-input
+                      v-model="input.duracion"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Duración"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                    </b-form-group>
+                  </b-col>
+                  
+
+                  <!-- <b-col cols="6">
                     <b-form-group
                     label="Tipo Actividad"
                     :class="{ 'required': !input.tipo_actividad }"
@@ -48,7 +145,7 @@
                       ></b-form-input>
                       <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                     </b-form-group>
-                  </b-col>
+                  </b-col> -->
 
                   <b-col cols="6">
                     <b-form-group
@@ -70,7 +167,7 @@
                   </b-col>
 
 
-               
+<!--                
                   <b-col cols="6">
                     <b-form-group id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"
 
@@ -78,17 +175,6 @@
                       :invalid-feedback="input.fecha ? null : 'Campo Fecha Obtención obligatorio'"
                       :state="(!input.fecha && save) ? false : true"
                       >
-                        <!-- <b-form-datepicker
-                          v-model="input.fecha"
-                          :disabled="accion == 'Mostrar'"
-                          placeholder="Fijar fecha"
-                          :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                          class="input"
-                          id="datepicker-dateformat2"
-                          locale="es-ES"
-                          trim
-                          >
-                        </b-form-datepicker> -->
                         <b-form-input
                           :id="`type-${type}`"
                           type="date"
@@ -99,7 +185,7 @@
                         ></b-form-input>
                         <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                   </b-form-group>
-                  </b-col>
+                  </b-col> -->
                      <!-- FINN -->
                 </b-row>
                 <b-row>
@@ -170,7 +256,7 @@
                 @click="add"
                 href="#"
                 >
-                  Nuevo Evento Profesional <b-icon icon="plus-square"></b-icon>
+                  Nueva Movilidad académica <b-icon icon="plus-square"></b-icon>
                 </b-nav-item>
             </template>
           </b-tabs>
@@ -365,7 +451,7 @@ export default {
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
         console.log("LA DATA ES",response.data);
-        debugger;
+        // debugger;
         this.grados = response.data;
       })
       .catch(function (error) {
@@ -398,7 +484,7 @@ export default {
          !this.eventoForm[j].validation_file 
          ){
           console.log("Falta validar");
-          this.show_mensaje("Corregir  Evento "+(j+1),false)
+          this.show_mensaje("Corregir  Movilidad "+(j+1),false)
           state =true;
       }
       j++;

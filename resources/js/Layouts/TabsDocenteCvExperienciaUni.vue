@@ -7,7 +7,8 @@
         ></b-spinner>
       </div>
       <b-card no-body>
-        <b-alert show>  Experiencia en docencia Universitaria:</b-alert>
+        <b-alert show> Experiencia como docente en instituciones de educación
+          básica regular, en institutos o superior.</b-alert>
         <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in expDocenciaForm" :key="i">
             <b-tab :title="`Experiencias #${i+1}`" active>
@@ -136,17 +137,6 @@
                       :invalid-feedback="input.fecha_fin ? null : 'Campo Fecha Fin obligatorio'"
                       :state="(!input.fecha_fin && save) ? false : true"
                       >
-                        <!-- <b-form-datepicker
-                          v-model="input.fecha_fin"
-                          :disabled="accion == 'Mostrar'"
-                          placeholder="Fijar fecha"
-                          :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                          class="input"
-                          id="datepicker-dateformat2"
-                          locale="es-ES"
-                          trim
-                          >
-                        </b-form-datepicker> -->
                         <b-form-input
                           :id="`type-${type}`"
                           type="date"
@@ -477,7 +467,7 @@ export default {
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
         console.log("LA DATA ES",response.data);
-        debugger;
+        // debugger;
         this.grados = response.data;
       })
       .catch(function (error) {

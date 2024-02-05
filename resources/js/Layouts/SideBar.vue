@@ -65,7 +65,7 @@
                   <div style="display: inline-flex;margin-right: 3px;">
                     {{ subtab.name | capitalize }}
                     <span>&nbsp;</span>
-                    <div v-if="subtab.name === 'CV Docente' ">
+                    <div v-if="subtab.name === 'CV' ">
                       <b-badge pill variant="info"> Nuevo</b-badge>
                     </div>
                     <div v-if="subtab.name === 'Reporte 2' ">
@@ -508,11 +508,11 @@ export default {
               path: route("trabajador.datos-personales.index"),
               state: false
             },
-            //{
-              //name: 'CV Docente',
-              //show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
-              //path: route("trabajador.datos-personales-otros.index"),
-            //},
+            {
+              name: 'CV',
+              show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
+              path: route("trabajador.datos-personales-otros.index"),
+            },
           ],
           icon: "uil-user",
           state: false

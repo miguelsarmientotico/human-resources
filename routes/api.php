@@ -109,7 +109,9 @@ Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {
 });
 Route::name('grad_tipos.')->prefix('grad_tipos')->group(function () {
     Route::post('/temp_tipo-grados', [GradoController::class, 'buscarGradTipoTemp']);
+
 });
+
 // Route::name('grad_tipos_academicos.')->prefix('grad_tipos_academicos')->group(function () {
 //     Route::get('/tipo-grados-academicos', [GradoController::class, 'buscarGradAcademicoTipo']);
 // });
@@ -118,6 +120,7 @@ Route::name('grad_tipos_academicos.')->prefix('grad_tipos_academicos')->group(fu
 });
 Route::name('grad_tipos_academicos.')->prefix('grad_tipos_academicos')->group(function () {
     Route::post('/temp_tipo-grados-academicos', [GradoController::class, 'buscarGradAcademicoTipoTemp']);
+    Route::post('/temp_requisitos-grados', [GradoController::class, 'buscarRequisitoGrado']);
 });
 
 Route::name('inst_tipos.')->prefix('inst_tipos')->group(function () {
