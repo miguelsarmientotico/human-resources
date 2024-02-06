@@ -126,7 +126,7 @@ class ReporteController extends Controller
             // \Log::info("Lista no definidas :".$listnodefinidos);
              $query3=$query2->shift(); 
              
-            \Log::info("query2 :".$query2);
+            // \Log::info("query2 :".$query2);
             //  $listnodefinidos->push($query3->pull('Femenino')+$query3->pull('0'));
              $listnodefinidos=collect([]);
             // \Log::info("Lista no definidas".$listnodefinidos);
