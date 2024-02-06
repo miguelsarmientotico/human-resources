@@ -263,7 +263,7 @@ class TrabajadorController extends Controller
         // dd($direccion_familiares->toArray());
         foreach( $direccion_familiares as $i => $df ) {
             $info_numero_dni = TempDocumentoIdentidad::where('persona_id', $df->persona_id)->first();
-            if($info_numero_dni != null){
+            if($info_numero_dni != null && $info_numero_dni->numero_documento!=null ){
                 $info_familiares[$i]->numero_documento = $info_numero_dni->numero_documento;
             }
             

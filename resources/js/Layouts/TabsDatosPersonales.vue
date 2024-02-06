@@ -174,7 +174,7 @@
                 class="label"
                 invalid-feedback="Debe seleccionar la fecha de nacimiento"  
                 >
-                  <b-form-datepicker
+                  <!-- <b-form-datepicker
                     v-model="legajoForm.fecha_nacimiento"
                     class="input"
                     :disabled="accion == 'Mostrar' || this.status_encontrado == false"
@@ -185,7 +185,16 @@
                     locale="es-ES"
                     trim
                   >
-                  </b-form-datepicker>
+                  </b-form-datepicker> -->
+                  <b-form-input
+                    :id="`type-${type}`"
+                    type="date"
+                    v-model="legajoForm.fecha_nacimiento"
+                    :disabled="accion == 'Mostrar' || this.status_encontrado == false"
+                    placeholder="Ingrese ó seleccione fecha de nacimiento"
+                    locale="es-ES"
+                    trim
+                ></b-form-input>
                 </b-form-group>
               </b-col>
             </b-row>
