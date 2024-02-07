@@ -212,6 +212,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
+      console.log('axios info', axios);
       const promise = axios.get(`escalafon/tipo_validaciones${params}`);
 
       return promise.then((response) => {
