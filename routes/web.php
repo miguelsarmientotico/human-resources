@@ -166,6 +166,10 @@ use App\Http\Controllers\TrabajadorOtrosController;
 |
  */
 
+Route::get('/trabajador/registro', function () {
+  return Inertia::render('Registro');
+})->name('registro');
+
 Route::get('/trabajador/faq', function () {
   return Inertia::render('Faq');
 })->name('faq');
