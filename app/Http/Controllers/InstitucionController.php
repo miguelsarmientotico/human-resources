@@ -58,6 +58,15 @@ class InstitucionController extends Controller
     return $inst;
   }
 
+  public function buscarInstUniInst()
+  {
+    $inst = Institucion::select('id as value', 'descripcion as text')
+      // ->where('tipo_institucion_id',6)
+      ->where('tipo_institucion_id','>=',6)
+      ->get();
+    return $inst;
+  }
+
   public function index(Request $request)
   {
     $tipo_instituciones = TipoInstitucion::select('id', 'descripcion')->get();

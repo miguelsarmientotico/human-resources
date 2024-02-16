@@ -16,8 +16,16 @@
         header-text-variant="white"
     >
         <!-- <h5 style="color: #64001D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;">Datos Personales del Trabajador</h5> -->
+          <button v-if="this.flag_buscar_dni != true" 
+            class="btn btn-primary"
+            @click="getNameFromApisPeru(legajoForm.num_dni)"
+          >
+            <i class="fas fa-user"></i> Validar Datos
+          </button>
+          <br><br>
             <b-row v-if="this.flag_buscar_dni == true">
               <b-col>
+               
                 <b-alert show variant="dark">
                   <b-container fluid>
                     <b-row>
@@ -48,11 +56,17 @@
                           </b-button>
                       </b-col>
                     </b-row>
+                    <span v-if="this.encontradnibool" style="color: red;">{{messageload}}</span>
                   </b-container>
                 </b-alert>
               </b-col>
             </b-row>
             <hr v-if="this.flag_buscar_dni == true">
+            <b-col  cols="12" class="d-flex justify-content-center">
+              <!-- AQUI UN PROGRESS BAR INFINITO -->
+              <b-spinner  v-if="this.load" variant="primary" ></b-spinner>
+            </b-col>
+            
             <b-row>
               <b-col>
                 <b-form-group id="input-group-7" 
@@ -69,10 +83,11 @@
                     placeholder="Ingrese nombre"
                     autocomplete="off"
                     @keypress="isText($event)"
-                    :readonly="accion == 'Mostrar' || this.status_encontrado == false"
+                    :readonly="this.rol == 5 || accion == 'Mostrar' || this.status_encontrado == false"
                     :formatter="formatter"
                     required
                     trim
+                    v-b-tooltip.hover title="Este campo se llenara automaticamente con los datos de la reniec"
                     ></b-form-input>
                 </b-form-group>
               </b-col>
@@ -87,7 +102,7 @@
                     class="input"
                     v-model="legajoForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
-                    :readonly="accion == 'Mostrar' || this.status_encontrado == false"
+                    :readonly="this.rol == 5 || accion == 'Mostrar' || this.status_encontrado == false"
                     @keypress="isText($event)"
                     :formatter="formatter"
                     required
@@ -110,7 +125,7 @@
                     :formatter="formatter"
                     class="input"
                     placeholder="Ingrese apellido materno"
-                    :readonly="accion == 'Mostrar' || this.status_encontrado == false"
+                    :readonly="this.rol == 5 || accion == 'Mostrar' || this.status_encontrado == false"
                     @keypress="isText($event)"
                     autocomplete="off"
                     trim
@@ -133,7 +148,7 @@
                     value="value"
                     :reduce="(cargo) => cargo.value"
                     placeholder="Búsqueda por nombre de país"
-                    :disabled="accion == 'Mostrar' || this.status_encontrado == false"
+                    :disabled="this.rol == 5 || accion == 'Mostrar' || this.status_encontrado == false"
                     trim
                   />
                 </b-form-group>
@@ -148,7 +163,7 @@
                 >
                     <b-form-radio
                       v-model="legajoForm.sexo"
-                      :disabled="accion == 'Mostrar' || this.status_encontrado == false"
+                      :disabled="this.rol == 5 ||accion == 'Mostrar' || this.status_encontrado == false"
                       value="Masculino"
                       trim
                       style="color: #3b3342;"
@@ -158,7 +173,7 @@
                     </b-form-radio>
                     <b-form-radio
                       v-model="legajoForm.sexo"
-                      :disabled="accion == 'Mostrar' || this.status_encontrado == false"
+                      :disabled="this.rol == 5 || accion == 'Mostrar' || this.status_encontrado == false"
                       value="Femenino"
                       style="color: #3b3342;
                        font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
@@ -177,7 +192,7 @@
                   <b-form-datepicker
                     v-model="legajoForm.fecha_nacimiento"
                     class="input"
-                    :disabled="accion == 'Mostrar' || this.status_encontrado == false"
+                    :disabled="this.rol == 5 || accion == 'Mostrar' || this.status_encontrado == false"
                     placeholder="Ingrese ó seleccione fecha de nacimiento"
                     autocomplete="off"
                     id="datepicker-dateformat2"
@@ -203,7 +218,7 @@
                       :options="optionEstadoCivil"
                       trim
                       >
-                      <template v-slot:first>
+                      <template v-slot:first> 
                         <option :value="null" disabled>Seleccione estado civil</option>
                       </template>
                     </b-form-select>
@@ -242,7 +257,7 @@
                     id="input-13"
                     class="input"
                     v-model="legajoForm.correo_institucional"
-                    :readonly="accion == 'Mostrar'"
+                    :readonly="this.rol == 5 || accion == 'Mostrar'"
                     placeholder="Ingrese correo insitucional"
                     autocomplete="off"
                     :formatter="formatter_minus"
@@ -286,6 +301,7 @@
                       placeholder="Escribe aquí..."
                       rows="3"
                       max-rows="6"
+                      :state="validar_input(legajoForm.resumen_ejecutivo)"
                     ></b-form-textarea>
                   </b-form-group>
                 </div>
@@ -503,6 +519,9 @@ export default {
       status_encontrado: true,
       persona_id: null,
       accion: "",
+      load:false,
+      messageload:null,
+      encontradnibool:false,
       legajoForm: {
         nombres: null,
         apellido_paterno: null,
@@ -708,6 +727,11 @@ export default {
     },
   },
   methods: {
+    validar_input(param){
+      if (this.state_registro)
+        return (param == null) ? false : param.length > 0 && param.length <= 200;
+      return (param == null) ? null : param.length > 0 && param.length <= 200;
+    },
     v_telefono(idx){
       if(this.state_registro)
         return (this.numeroForm[idx].numero == null) ? false : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
@@ -884,16 +908,19 @@ export default {
         });
     },
     async getNameFromApisPeru(dni) {
+      this.encontradnibool=false;
+      this.load = true;
       await axios
         .get(
-          `https://my.apidev.pro/api/dni/${dni}?api_token=cead8aaca89d237f5f2c0dc3c844b0df13146051e15fbb2fc883fcc79069290f`
+          `https://my.apidev.pro/api/dni/${dni}?api_token=cead8aaca89d237f5f2c0dc3c844b0df13182451e15fbb2f1183fcc79069290f`
         )
         .then((response) => {
           //console.log("response: ");
           //console.log(response);
+          
           if (response.data) {
             console.log("response", response);            
-            if (!response.data.success) {
+            if (!response.data.success) {s
               this.$nextTick(() => {
                 // this.status_encontrado = true;
               });
@@ -908,6 +935,7 @@ export default {
                 // if(response.data.data.sexo == "MASCULINO") this.legajoForm.sexo = "Masculino";
                 response.data.data.sexo == "MASCULINO" ? this.legajoForm.sexo = "Masculino" : this.legajoForm.sexo = "Femenino"
                 this.legajoForm.fecha_nacimiento = response.data.data.fecha_nacimiento;
+                this.load = false;
               });
             }
             /*console.log("getNameFromApisPeru");
@@ -917,10 +945,14 @@ export default {
         })
         .catch((error) => {
           // this.status_encontrado = false;
-          /*console.log(error);
-          console.log("getNameFromApisPeru");
-          console.log("this.status_encontrado: ");
-          console.log(this.status_encontrado);*/
+          console.log(error);
+          console.log("No encontrado error2");
+          this.messageload="documento no válido";
+          this.encontradnibool = true;
+          this.load = false;
+          // console.log("getNameFromApisPeru");
+          // console.log("this.status_encontrado: ");
+          // console.log(this.status_encontrado);
         });
     },
     registrar() {

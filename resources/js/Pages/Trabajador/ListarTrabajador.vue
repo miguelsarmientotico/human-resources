@@ -3,27 +3,29 @@
     <div>
       <div>
         <!-- El modal no se abrirá a través de un botón -->
-        <b-modal ref="modal"  size="lg" id="modal-scrollable" scrollable hide-footer hide-header  no-close-on-backdrop class="custom-modal-width">
-      <div class="declaration-content">
-        <div class="modal-title">
-            <h4 class="mb-3">Declaración Jurada</h4>
-            <hr class="divider">
+        <b-modal ref="modal" size="lg" id="modal-scrollable" scrollable hide-footer hide-header no-close-on-backdrop
+          class="custom-modal-width">
+          <div class="declaration-content">
+            <div class="modal-title">
+              <h4 class="mb-3">Declaración Jurada</h4>
+              <hr class="divider">
+            </div>
+            <div class="modal-body" v-html="declaracionHtml"></div>
+            <div class="modal-footer">
+              <b-button class="modal-ok-button" variant="primary" @click="onAceptarClick">Aceptar</b-button>
+            </div>
           </div>
-          <div class="modal-body" v-html="declaracionHtml"></div>
-          <div class="modal-footer">
-            <b-button class="modal-ok-button" variant="primary" @click="onAceptarClick" >Aceptar</b-button>
-          </div>
+        </b-modal>
       </div>
-    </b-modal>
-  </div>
     </div>
     <div class="card">
+      <div class="card-header" style="background: #B1EDE8;">
+        <h5 class="mb-0">Cabecera con Mensaje</h5>
+      </div>
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('trabajador.datos-personales.index')"
-              >Trabajador</inertia-link
-            >
+            <inertia-link :href="route('trabajador.datos-personales.index')">Trabajador</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
         </ol>
@@ -32,7 +34,7 @@
         <div>
           <b-card no-body>
             <!-- <div> -->
-              <!-- <div class="text-center mb-3 d-flex justify-content-center">
+            <!-- <div class="text-center mb-3 d-flex justify-content-center">
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
@@ -41,7 +43,7 @@
                 ></b-spinner>
               </div> -->
 
-             <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+            <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
@@ -51,102 +53,91 @@
               </div>
             </div> -->
             <b-tabs pills card vertical>
-              <b-tab
-                :active="step == 1"
-                title="Datos Personales"
-                title-item-class="mytab"
-              >
+              <b-tab :active="step == 1" title="Datos Personales" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
-                   
+
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA DATOS PERSONALES</h1> -->
-                      <tabs-datos-personales
-                        :personal_obs="personal_obs"
-                        :personal="personal"
-                        :info_numeros="info_numeros"
-                        :rol="rol"
-                        @persona_id="persona_id = $event"
-                        @sgte="sgte = $event"
-                      >
+                      <tabs-datos-personales :personal_obs="personal_obs" :personal="personal"
+                        :info_numeros="info_numeros" :rol="rol" @persona_id="persona_id = $event" @sgte="sgte = $event">
                       </tabs-datos-personales>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
+              <!-- <b-tab title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Documento de Identidades
+                    </div>
+                  
+                  </div>
+                </template>
+  
+                <b-card-text>
+                  <b-container fluid>
+                    <b-card-body>
+                      <b-alert variant="secondary" show>
+                        <stepper-documento-identidad 
+                          :info_documento_identidad="info_documento_identidad">
+                        </stepper-documento-identidad>
+                      </b-alert>
+                    </b-card-body>
+                  </b-container>
+                </b-card-text>
+              </b-tab> -->
 
-              <b-tab
-                :active="step == 2"
-                :disabled="persona_id == null"
-                title="Documentos de Identidad"
-                title-item-class="mytab"
-              >
+              <b-tab :active="step == 2" :disabled="persona_id == null" title="Documentos de Identidad"
+                title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>
-                    
-                        <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes documentos:</p>
-                        <p class="line-break" > Documento de Identidad, Pasaporte, Carnet de Extranjería, Libreta Militar, Licencia de Conducir y Reg. Único de Contribuyente.</p>
-                        <!-- <span>Agradecemos tu colaboración para mantener tus datos actualizados.</span> -->
-                      
-                      </b-alert>
+
+                      <p class="line-break" style="font-weight: bold;">En este apartado deberá registrar todos los
+                        documentos de identificación que usted tenga como los siguientesx:</p>
+                      <p class="line-break"> Documento de Identidad, Pasaporte, Carnet de Extranjería, Libreta Militar,
+                        Licencia de Conducir y Reg. Único de Contribuyente.</p>
+                      <!-- <span>Agradecemos tu colaboración para mantener tus datos actualizados.</span> -->
+
+                    </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
-                      <tabs-doc-identidades
-                        :info_documento_principal="info_documento_principal"
+                      <tabs-doc-identidades :info_documento_principal="info_documento_principal"
                         :info_documento_secundarios="info_documento_secundarios"
-                        :info_documentos_obs="info_documentos_obs"
-                        :persona_id="persona_id"
-                        :rol="rol"
-                        :key="documento_key"
-                      >
+                        :info_documentos_obs="info_documentos_obs" :persona_id="persona_id" :rol="rol"
+                        :key="documento_key">
                       </tabs-doc-identidades>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Datos Ubicaciones"
-                title-item-class="mytab"
-              >
+              <b-tab :disabled="persona_id == null" title="Datos Ubicaciones" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Ubicaciones</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS LAS UBICACIONES</h1> -->
-                      <tabs-ubicaciones
-                        :ubicaciones="ubicaciones"
-                        :persona_id="persona_id"
-                        :rol="rol"
-                        :key="ubicacion_key"
-                        :ubicaciones_obs="ubicaciones_obs"
-                      >
+                      <tabs-ubicaciones :ubicaciones="ubicaciones" :persona_id="persona_id" :rol="rol"
+                        :key="ubicacion_key" :ubicaciones_obs="ubicaciones_obs">
                       </tabs-ubicaciones>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Idiomas-TICS"
-                title-item-class="mytab"
-              >
+              <b-tab :disabled="persona_id == null" title="Idiomas-TICS" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Idiomas</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS IDIOMAS Y DISCAPACIDADES</h1> -->
-                      <tabs-datos-principales-idioma
-                        :info_idioma_principal="info_idioma_principal"
-                        :info_idioma_secundarios="info_idioma_secundarios"
-                        :info_idiomas_obs="info_idiomas_obs"
-                        :rol="rol"
-                        :persona_id="persona_id"
-                        :key="idioma_key"
-                      >
+                      <tabs-datos-principales-idioma :info_idioma_principal="info_idioma_principal"
+                        :info_idioma_secundarios="info_idioma_secundarios" :info_idiomas_obs="info_idiomas_obs" :rol="rol"
+                        :persona_id="persona_id" :key="idioma_key">
                       </tabs-datos-principales-idioma>
                     </b-alert>
                   </b-container>
@@ -157,35 +148,23 @@
                     <b-alert show>Tics</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS TICs </h1> -->
-                      <tabs-datos-principales-tics
-                        :info_tics_principal="info_tics_principal"
-                        :info_tics_secundarios="info_tics_secundarios"
-                        :rol="rol"
-                        :persona_id="persona_id"
-                      >
+                      <tabs-datos-principales-tics :info_tics_principal="info_tics_principal"
+                        :info_tics_secundarios="info_tics_secundarios" :rol="rol" :persona_id="persona_id">
                       </tabs-datos-principales-tics>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-            <!--DISCAPACIDADES-->
-             <b-tab
-                :disabled="persona_id == null"
-                title="Discapacidades"
-                title-item-class="mytab"
-              >
+              <!--DISCAPACIDADES-->
+              <b-tab :disabled="persona_id == null" title="Discapacidades" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Discapacidades</b-alert>
                     <b-alert variant="secondary" show>
-                      <tabs-datos-principales-discapacidad
-                        :info_discapacidades="info_discapacidades"
-                        :persona_id="persona_id"
-                        :rol="rol"
-                        :key="discapacidad_key"
-                        :info_discapacidades_obs="info_discapacidades_obs"
-                      >
+                      <tabs-datos-principales-discapacidad :info_discapacidades="info_discapacidades"
+                        :persona_id="persona_id" :rol="rol" :key="discapacidad_key"
+                        :info_discapacidades_obs="info_discapacidades_obs">
                       </tabs-datos-principales-discapacidad>
                     </b-alert>
                   </b-container>
@@ -193,102 +172,70 @@
               </b-tab>
 
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Estudios / Especializaciones"
-                title-item-class="mytab"
-              >
+              <b-tab :disabled="persona_id == null" title="Estudios / Especializaciones" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>
-                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes documentos:</p>
-                      <p class="line-break" >Primaria completa, Primaria Incompleta, Secundaria Completa, Secundaria Incompleta, Técnico superior completa y Técnico superior incompleto</p>
+                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes
+                        documentos:</p>
+                      <p class="line-break">Primaria completa, Primaria Incompleta, Secundaria Completa, Secundaria
+                        Incompleta, Técnico superior completa y Técnico superior incompleto</p>
                     </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
-                      <tabs-estudios-realizado
-                        :info_estudios="info_estudios"
-                        :persona_id="persona_id"
-                        :institucion_ubigeos="institucion_ubigeos"
-                        :rol="rol"
-                        :key="estudio_key"
-                        :info_estudios_obs="info_estudios_obs"
-                      >
+                      <tabs-estudios-realizado :info_estudios="info_estudios" :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos" :rol="rol" :key="estudio_key"
+                        :info_estudios_obs="info_estudios_obs">
                       </tabs-estudios-realizado>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Grados Académicos / Titulo profesional"
-                title-item-class="mytab"
-              >
+              <b-tab :disabled="persona_id == null" title="Grados Académicos / Titulo profesional"
+                title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>
-                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes documentos:</p>
-                      <p class="line-break" >Bachiller, Título Profesional, Segunda especialidad, Maestría completa, Doctorado incompleta, Doctorado completa.</p>
+                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes
+                        documentos:</p>
+                      <p class="line-break">Bachiller, Título Profesional, Segunda especialidad, Maestría completa,
+                        Doctorado incompleta, Doctorado completa.</p>
                     </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
-                      <tabs-grados-estudios-realizado
-                        :info_estudios="info_grado_estudios"
-                        :persona_id="persona_id"
-                        :institucion_ubigeos="institucion_ubigeos_grados_academicos"
-                        :rol="rol"
-                        :key="estudio_key"
-                        :info_grado_estudios_obs="info_grado_estudios_obs"
-                      >
+                      <tabs-grados-estudios-realizado :info_estudios="info_grado_estudios" :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos_grados_academicos" :rol="rol" :key="estudio_key"
+                        :info_grado_estudios_obs="info_grado_estudios_obs">
                       </tabs-grados-estudios-realizado>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Datos Familiares"
-                title-item-class="mytab"
-              >
+              <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Familiar</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DATOS FAMILIARES</h1> -->
-                      <tabs-familiares
-                        :info_conyugue="info_conyugue"
-                        :info_hijos="info_hijos"
-                        :info_familiares="info_familiares"
-                        :persona_id="persona_id"
-                        :rol="rol"
-                        :key="familia_key"
-                        :info_familiares_obs="info_familiares_obs"
-                      >
+                      <tabs-familiares :info_conyugue="info_conyugue" :info_hijos="info_hijos"
+                        :info_familiares="info_familiares" :persona_id="persona_id" :rol="rol" :key="familia_key"
+                        :info_familiares_obs="info_familiares_obs">
                       </tabs-familiares>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Datos Vacunación"
-                title-item-class="mytab"
-              >
+              <b-tab :disabled="persona_id == null" title="Datos Vacunación" title-item-class="mytab">
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Vacunacion</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DATOS VACUNACION</h1> -->
-                      <tabs-vacunaciones
-                        :persona_id="persona_id"
-                        :info_vacunas="info_vacunas"
-                        :rol="rol"
-                        :key="vacuna_key"
-                        :info_vacunas_obs="info_vacunas_obs"
-                      >
+                      <tabs-vacunaciones :persona_id="persona_id" :info_vacunas="info_vacunas" :rol="rol"
+                        :key="vacuna_key" :info_vacunas_obs="info_vacunas_obs">
                       </tabs-vacunaciones>
                     </b-alert>
                   </b-container>
@@ -301,11 +248,7 @@
                     <b-alert show>Contacto de Emergencia</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
-                      <tabs-contacto-emergencia
-                        :persona_id="persona_id"
-                        :info_contacto="info_contacto"
-                        :rol="rol"
-                      >
+                      <tabs-contacto-emergencia :persona_id="persona_id" :info_contacto="info_contacto" :rol="rol">
                       </tabs-contacto-emergencia>
                     </b-alert>
                   </b-container>
@@ -317,11 +260,8 @@
                   <b-container fluid>
                     <b-alert show>Anexos</b-alert>
                     <b-alert variant="secondary" show>
-                      
-                      <tabs-documentacion-anexo-cv
-                        :persona_id="persona_id"
-                        :info_cv="info_cv"
-                      >
+
+                      <tabs-documentacion-anexo-cv :persona_id="persona_id" :info_cv="info_cv">
                       </tabs-documentacion-anexo-cv>
                     </b-alert>
                   </b-container>
@@ -331,37 +271,35 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <!-- TAB PARA LA FOTO -->
-                      <tabs-documentacion-anexo-foto
-                        :persona_id="persona_id"
-                        :info_foto="info_foto"
-                      ></tabs-documentacion-anexo-foto>
+                      <tabs-documentacion-anexo-foto :persona_id="persona_id"
+                        :info_foto="info_foto"></tabs-documentacion-anexo-foto>
                     </b-alert>
                   </b-container>
                 </b-card-text>
 
-                <b-card-text>
+                <!--<b-card-text>
                   <b-container fluid>
-                    <b-alert variant="secondary" show>
-                      <!-- TAB PARA LA PARTIDA DE NACIMIENTO -->
-                      <tabs-documentacion-anexo-pn
+                    <b-alert variant="secondary" show>-->
+                <!-- TAB PARA LA PARTIDA DE NACIMIENTO -->
+                <!-- <tabs-documentacion-anexo-pn
                         :persona_id="persona_id"
                         :info_pn="info_pn"
                       ></tabs-documentacion-anexo-pn>
                     </b-alert>
                   </b-container>
-                </b-card-text>
+                </b-card-text>-->
               </b-tab>
               <!-- CV DOCENTES ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
-              
+
               <!--DATOS PERSONAES-->
-           
 
-  
 
-           
 
-        
-             
+
+
+
+
+
 
               <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
                   <b-card-text>
@@ -413,6 +351,7 @@ import TabsDocenteCvHonores from "@/Layouts/TabsDocenteCvHonores";
 import TabsDocenteCvPublicacion from "@/Layouts/TabsDocenteCvPublicacion";
 import TabsDocenteCvInvestigacion from "@/Layouts/TabsDocenteCvInvestigacion";
 import TabsDatosPrincipalesTics from "@/Layouts/TabsDatosPrincipalesTics";
+import StepperDocumentoIdentidad from "@/Layouts/StepperDocumentoIdentidad";
 
 export default {
   name: "trabajador.datos-personales.index",
@@ -446,6 +385,8 @@ export default {
     "info_familiares_obs",
     "info_vacunas_obs",
     "info_tics",
+    //NUEVOS TABs
+    "info_documento_identidad"
   ],
   components: {
     AdminLayout,
@@ -475,12 +416,13 @@ export default {
     TabsDocenteCvMenbresiaActual,
     TabsDocenteCvHonores,
     TabsDocenteCvPublicacion,
-    TabsDocenteCvInvestigacion
+    TabsDocenteCvInvestigacion,
+    StepperDocumentoIdentidad
   },
   data() {
     return {
       currentDate: new Date(),
-      nombres_completos:"",
+      nombres_completos: "",
       variants: [
         // "primary",
         // "secondary",
@@ -501,7 +443,9 @@ export default {
       info_documento_principal: null,
       info_documento_secundarios: [],
       info_idioma_principal: null,
+      info_tics_principal: null,
       info_idioma_secundarios: [],
+      info_tics_secundarios: [],
       info_conyugue: null,
       info_hijos: [],
 
@@ -515,12 +459,12 @@ export default {
       familia_key: 0,
       vacuna_key: 0,
       is_loading: false,
-      documento_identidad:"",
-   
+      documento_identidad: "",
+
       formdeclaracion_jurada:
       {
-        sesion:null,
-        declaracion_jurada:null
+        sesion: null,
+        declaracion_jurada: null
       }
     };
   },
@@ -537,7 +481,7 @@ export default {
       localStorage.setItem('modalOpened', 'true');
     }
   },
-  methods:{
+  methods: {
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
       const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
@@ -562,7 +506,7 @@ export default {
     onAceptarClick() {
       // Aquí puedes agregar la lógica que deseas ejecutar cuando se hace clic en el botón "Aceptar"
       // Por ejemplo, puedes cerrar el modal aquí si es necesario
-      this.formdeclaracion_jurada.sesion ="a";
+      this.formdeclaracion_jurada.sesion = "a";
       this.formdeclaracion_jurada.declaracion_jurada = this.declaracionHtml;
       console.log(this.formdeclaracion_jurada);
       let formData = new FormData();
@@ -570,21 +514,21 @@ export default {
       formData.append("declaracion", json1);
       this.$refs.modal.hide();
       axios
-      .post(route("trabajador.cargar-declaracion-jurada"), formData)
-      .then(response => {
-        if(response.data.status){
-          this.show_mensaje(response.data.mensaje, response.data.status);
-        }
-      })
-      .catch((error) => {
-        this.$forceUpdate();
-        console.log("Error: " + error);
-      });
+        .post(route("trabajador.cargar-declaracion-jurada"), formData)
+        .then(response => {
+          if (response.data.status) {
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
 
-      console.log("dd",this.declaracionHtml);
+      console.log("dd", this.declaracionHtml);
     }
   },
-  computed:{
+  computed: {
     declaracionHtml() {
       const currentDate = new Date();
       const monthNames = [
@@ -623,19 +567,18 @@ export default {
 
   created() {
     // console.log("info_numeros", this.info_numeros);
-  
+
     // console.log("ID_PERSONA",this.persona_id);
     // console.log("La persona",this.personal);
     // console.log("Documento",this.info_documentos);
     var a = this.declaracionHtml;
-    console.log("Declaracion",a);
     this.info_documentos.forEach(element => {
-      if(element.descripcion == "DNI"){
+      if (element.descripcion == "DNI") {
         this.documento_identidad = element.numero_documento;
       }
     });
 
-    this.nombres_completos = this.personal.nombres  + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
+    this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
@@ -655,10 +598,6 @@ export default {
       this.info_hijos = this.info_familiares.slice(0);
     }
 
-    // for (let i of this.info_familiares) {
-    //   if (i.tipo_familiar_id == 9) this.info_contacto = i;
-    // }
-    // setTimeout(() => this.is_loading = true, 500);
   },
   beforeUpdate() {
     if (this.sgte && this.persona_id != null) {
@@ -683,11 +622,12 @@ export default {
   background-color: #64001d !important;
 }
 
-.tab-content > .tab-pane {
+.tab-content>.tab-pane {
   border: 1px solid;
   border-left: 0px none;
   border-color: #f6f6f6;
 }
+
 .btn-secondary {
   color: white !important;
   background-color: #64001d !important;
@@ -700,6 +640,7 @@ export default {
   width: 90%;
   margin: 0 auto;
 }
+
 .declaration-content {
   text-align: justify;
   font-size: 16px;
@@ -714,53 +655,61 @@ export default {
 .declaration-text {
   margin-bottom: 20px;
 }
+
 .modal-ok-button {
   display: block;
   margin: 30px auto 0;
   text-align: center;
 }
+
 .declaration-signature {
   text-align: right;
   margin-top: 40px;
   font-style: italic;
 }
+
 .modal-title {
   text-align: center;
 }
+
 .custom-modal-width {
-  max-width: 1500px; /* Cambia este valor según tus necesidades */
-  width: 100%; /* Para asegurar que el contenido se ajuste en dispositivos pequeños */
+  max-width: 1500px;
+  /* Cambia este valor según tus necesidades */
+  width: 100%;
+  /* Para asegurar que el contenido se ajuste en dispositivos pequeños */
 }
+
 .divider {
   border-top: 1px solid #dee2e6;
   margin: 1rem 0;
 }
+
 .elegant-alert {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 20px;
-    border: 1px solid #000;
-    border-radius: 8px;
-    background-color: #f7f7f7;
-    max-width: 500px;
-    margin: 0 auto;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  background-color: #f7f7f7;
+  max-width: 500px;
+  margin: 0 auto;
+}
 
-  .elegant-alert p {
-    color: #000;
-    margin: 5px 0;
-  }
+.elegant-alert p {
+  color: #000;
+  margin: 5px 0;
+}
 
-  .elegant-alert p:first-child {
-    margin-top: 0;
-  }
-  
-  .elegant-alert p:last-child {
-    margin-bottom: 0;
-  }
-  .line-break {
-     /* Ajusta este valor para controlar el espaciado */
-  }
+.elegant-alert p:first-child {
+  margin-top: 0;
+}
 
+.elegant-alert p:last-child {
+  margin-bottom: 0;
+}
+
+.line-break {
+  /* Ajusta este valor para controlar el espaciado */
+}
 </style>

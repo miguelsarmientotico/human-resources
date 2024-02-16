@@ -55,17 +55,7 @@
         <b-row>
           <b-col>
             <ol class="breadcrumb">
-              <li class="breadcrumb-item">
-                <inertia-link :href="route('escalafon.dependencias.index')"
-                  >Inicio</inertia-link
-                >
-              </li>
-              <li class="breadcrumb-item">
-                <inertia-link :href="route('escalafon.dependencias.index')"
-                  >Lista de Dependencias</inertia-link
-                >
-              </li>
-              <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
+              <li class="breadcrumb-item active">Datos Familiares</li>
             </ol>
           </b-col>
         </b-row>

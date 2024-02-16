@@ -3,7 +3,7 @@
       <b-card no-body>
         <!-- <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert> -->
         <b-tabs card lazy>
-          <b-tab :title="info_tics_principal_temp.tipo_tics">
+          <b-tab :title="'Tics Principal'">
             <tabs-tics 
             :state="actualizarLabelTab"
             :info_tics="info_tics_principal_temp"
@@ -17,7 +17,6 @@
           </b-tab>
           <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Tics ' + (i + 1)">
             <div class="row">
-              {{tabs.length }}
               <div class="col text-right mb-3">
                 <b-button
                   v-if="i >= info_tics_secundarios_temp.length && tabs.length <= i"
@@ -25,8 +24,7 @@
                   variant="danger"
                   @click="closeTab(i)"
                 >Cerrar pestaña</b-button>
-                <b-button
-                  
+                <b-button v-if="titles[i]!=null"
                   variant="danger"
                   size="sm"
                   title="Eliminar"
@@ -118,7 +116,8 @@
                   this.info_tics_secundarios_temp = element.data.slice(0);
                   for (let i = 0; i < this.info_tics_secundarios_temp.length; i++){
                     this.titles[i] = this.info_tics_secundarios_temp[i].tipo_tics;
-                  }
+
+                  };
               })
               .catch(error => {
                 console.log(error);
@@ -149,7 +148,7 @@
       eliminar(i) {
               this.$bvModal
                   .msgBoxConfirm("¿Estás seguro de querer eliminar este Tics", {
-                  title: "Eliminar Idioma",
+                  title: "Eliminar Tics",
                   okVariant: "danger",
                   okTitle: "SI",
                   cancelTitle: "NO",
@@ -157,28 +156,17 @@
                   })
                   .then((value) => {
                   if (value) {
-                       console.log("Objeto a Eliminar",this.info_tics_secundarios_temp[i].id)
-                       
-                       this.tabs.splice(i - 1, 1);
-                       this.tabCounter--;                    
+                       console.log("Objeto a Eliminar",this.info_tics_secundarios_temp[i].id)              
                       axios
-                      .post(route("trabajador.eliminar-idioma",this.info_tics_secundarios_temp[i].id))
+                      .post(route("trabajador.eliminar-tics",this.info_tics_secundarios_temp[i].id))
                       .then((response) => {
-                        this.info_tics_secundarios_temp.splice(i, 1);
-                        this.titles.splice(i, 1);
-                        this.$forceUpdate();
-                      //  var j = 0;
-                      // response.data.listaOfimatica.forEach(element => {
-                      //  this.ofimaticaForm[j].id =element.id;
-                      //  this.ofimaticaForm[j].remove =false;
-                      //   j++;
-                      // });
-                      // this.idx--;
-                      // this.ofimaticaForm.splice(index, 1); 
-                      this.show_mensaje(response.data.mensaje, response.data.status);
-                      // this.$emit('eliminar-registro', response.data.listaOfimatica);
-                      // this.$forceUpdate();
-  
+                        this.flag_update_label_tics = true;
+                        // this.tabs.splice(i - 1, 1);
+                        // this.tabCounter--;  
+                        if((i+1)==this.info_tics_secundarios_temp.length)
+                          this.closeTab(i);    
+                        this.actualizarLabelTab();
+                        
                       })
                       .catch((error) => {
                       this.$forceUpdate();

@@ -8,6 +8,7 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Persona;
 
+
 class DocumentoIdentidadController extends Controller
 {
     //

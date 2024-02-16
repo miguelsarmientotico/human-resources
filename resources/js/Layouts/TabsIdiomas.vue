@@ -206,6 +206,9 @@ export default {
           persona_id: this.persona_id,
           es_principal: this.principal,
           desclaracion_jurada:null,
+          documento_legajo_id:null,
+          actualizar_archivo:false
+          
       },
       files: {
         status_doc: null,
@@ -244,6 +247,8 @@ export default {
         tipo_documento_legajo_id: 2,
         persona_id: this.persona_id,
         es_principal: this.principal,
+        documento_legajo_id:this.info_idioma.documento_legajo_id,
+        actualizar_archivo:false
       }
       this.has_file = this.info_idioma.documento_legajo_id ? true : false;
       this.accion = "Mostrar";
@@ -298,6 +303,7 @@ export default {
       this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
       if(this.es_pdf && this.tamaño_maximo_archivo){
         this.$forceUpdate();
+        this.idiomaForm.actualizar_archivo=true;
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
         this.has_file = true;

@@ -25,7 +25,7 @@
                 variant="danger"
                 @click="closeTab(i)"
               >Cerrar pestaña</b-button>
-              <b-button
+              <!-- <b-button
                 
                 variant="danger"
                 size="sm"
@@ -33,7 +33,7 @@
                 @click="eliminar(i)"
                >
               <b-icon icon="trash"></b-icon>
-              </b-button>
+              </b-button> -->
               <!-- @click="eliminar(input.id,i)" -->
             </div>
           </div>

@@ -354,6 +354,9 @@ export default {
         es_principal: this.principal,
         tipo_documento_legajo_id: 1,
         desclaracion_jurada:null,
+        actualizar_archivo:false,
+        documento_legajo_id:null
+
       },
       files: {
         status_doc: null,
@@ -384,7 +387,9 @@ export default {
         categoria_licencia: this.info_documento.categoria_licencia,
         persona_id: this.persona_id,
         es_principal: this.principal,
+        documento_legajo_id:this.info_documento.documento_legajo_id,
         tipo_documento_legajo_id: 1,
+        actualizar_archivo:false
         
       };
       // console.log("soy",this.documentoForm.tipo_documento_id);
@@ -486,6 +491,8 @@ export default {
       this.tamaño_maximo_archivo = (event.target.files[0].size < 10000000) ? true : false; 
       if(this.es_pdf && this.tamaño_maximo_archivo){
         this.$forceUpdate();
+
+        this.documentoForm.actualizar_archivo = true;
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
         this.has_file = true;

@@ -317,6 +317,8 @@ export default {
           tipo_documento_legajo_id: 4,
           persona_id: this.persona_id,
           desclaracion_jurada:null,
+          actualizar_archivo:false,
+          documento_legajo_id:null,
       },
       files: {
         status_doc: null,
@@ -387,7 +389,9 @@ export default {
         fecha_obtencion: this.info_estudio.fecha_obtencion,
         validado_sunedu: this.info_estudio.validado_sunedu,
         tipo_documento_legajo_id: 4,
+        documento_legajo_id:this.info_estudio.documento_legajo_id,
         persona_id: this.persona_id,
+        actualizar_archivo:false
       };
       this.form.departamentoN = this.institucion_ubigeos.departamento;
       this.form.provinciaN = this.institucion_ubigeos.provincia;
@@ -559,6 +563,8 @@ export default {
       this.tamaño_maximo_archivo = (event.target.files[0].size < 60000000) ? true : false; 
       if(this.es_pdf && this.tamaño_maximo_archivo){
         this.$forceUpdate();
+
+        this.estudioForm.actualizar_archivo = true;
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
         this.has_file = true;
@@ -566,13 +572,13 @@ export default {
     },
     showMsgBoxTwo(nombre) {
         this.boxTwo = ''
-        this.$bvModal.msgBoxConfirm('Falta requisito '+ nombre, {
+        this.$bvModal.msgBoxConfirm('Falta requisito de grado academico anterior'+ nombre, {
           title: '',
           size: 'sm',
           buttonSize: 'sm',
           okVariant: 'danger',
-          okTitle: 'YES',
-          cancelTitle: 'CONTINUAR',
+          okTitle: 'OK',
+          cancelTitle: 'CANCELAR',
           footerClass: 'p-2',
           hideHeaderClose: true,
           centered: true

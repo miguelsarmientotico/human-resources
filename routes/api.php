@@ -125,6 +125,7 @@ Route::name('grad_tipos_academicos.')->prefix('grad_tipos_academicos')->group(fu
 
 Route::name('inst_tipos.')->prefix('inst_tipos')->group(function () {
     Route::get('/tipo-instituciones', [InstitucionController::class, 'buscarInstTipo']);
+    Route::get('/tipo-instituciones_uni', [InstitucionController::class, 'buscarInstUniInst']);
     Route::get('/{grado_id}/{ubigeo_id}/tipo-instituciones', [InstitucionController::class, 'buscarInstTipoId'])->name('tipo-instituciones');
 });
 
@@ -148,6 +149,9 @@ Route::name('idiomas.')->prefix('idiomas')->group(function () {
 });
 Route::name('idiomas_trabajador.')->prefix('idiomas_trabajador')->group(function () {
     Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Idioma'])->name('show');
+});
+Route::name('tics_trabajador.')->prefix('tics_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Tics'])->name('show');
 });
 
 Route::name('discapacidades.')->prefix('discapacidades')->group(function () {

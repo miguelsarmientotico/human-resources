@@ -153,6 +153,9 @@ use App\Http\Controllers\TempCvExpRegProfesionalController;
 //Datos Personales Otros
 use App\Http\Controllers\TrabajadorOtrosController;
 
+//Datos TEST
+use App\Http\Controllers\StepperDocumentoIdentidadController;
+
 
 
 /*
@@ -266,6 +269,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
      Route::post('/actualizar-tic/{registro_tics}', [TrabajadorController::class, 'actualizarTics'])->name('actualizar_tics');
     // ELIMINAR IDIOMAS
     Route::post('/eliminar-idioma/{idioma}', [TrabajadorController::class, 'eliminarIdioma'])->name('eliminar-idioma');
+    // ELIMINAR TICs
+    Route::post('/eliminar-tics/{tic}', [TrabajadorController::class, 'eliminarTics'])->name('eliminar-tics');
     // ACTUALIZANDO DISCAPACIDADES
     Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
     // ACTUALIZANDO VACUNAS
@@ -344,9 +349,17 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
 
      // DECLARACION JURADA
      Route::post('/cargar-declaracion-jurada', [TrabajadorController::class, 'cargarDeclaracionJurada'])->name('cargar-declaracion-jurada');
-
     //Route::post('/registrar-cv-personales', [CvDatoPersonalController::class, 'registrarCvPersonales'])->name('registrar_cv_personales');
+
+    //NUEVAS RUTAS DE PRUEBA
+      // DOC_IDENTIDADES
+      Route::resource('documentoidentidades', StepperDocumentoIdentidadController::class)->parameters(['documentoidentidades' => 'documentoidentidades']);
+      Route::post('/actualizar-documentoidentidades/{documentoidentidade}', [StepperDocumentoIdentidadController::class, 'actualizarDocumentosIdentidades'])->name('actualizar-documentoidentidades');
+      Route::post('/eliminar-documentoidentidades/{documentoidentidade}', [StepperDocumentoIdentidadController::class, 'eliminarDocumentoIdentidades'])->name('eliminar-documentoidentidades');
+
   });
+
+
 });
 
 Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion']], function () {

@@ -145,6 +145,12 @@ class TrabajadorController extends Controller
             ->orderBy('temp_documento_identidades.id', 'ASC')
             ->get();
 
+        $info_documento_identidad = TempDocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'temp_documento_identidades.tipo_documento_id')
+            ->select('temp_documento_identidades.*', 'td.descripcion')
+            ->where('temp_documento_identidades.persona_id', $finduser->id)
+            ->orderBy('temp_documento_identidades.id', 'ASC')
+            ->get();
+
         // $info_tics = TempInfoTics::join('info_validacion_id', 'tv.id', 'temp_info_tics.info_validacion_id')
         //     ->select('temp_info_vacunas.*', 'tv.descripcion')
         //     ->where('temp_info_vacunas.persona_id', $finduser->id)
@@ -425,7 +431,8 @@ class TrabajadorController extends Controller
             'info_familiares_obs',
             'info_contacto_obs',
             'info_vacunas_obs',
-            'info_tics'
+            'info_tics',
+            'info_documento_identidad'
 
         ));
     }
@@ -615,7 +622,10 @@ class TrabajadorController extends Controller
     public function update(Request $request, TempPersona $personal)
     {
 
-
+            // $this->validate($request, [
+            //     'legajoForm' => 'required',
+            //     'numeroForm' => 'required',
+            // ]);
 
             $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             $validacion = Validacione::where('persona_id',$person->id)->first();
@@ -877,7 +887,8 @@ class TrabajadorController extends Controller
         try {
             \DB::beginTransaction();
             $documento_legajo = null;
-
+        if($form->actualizar_archivo){
+           
             if($request->hasfile('documento')){
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:10048',
@@ -905,32 +916,34 @@ class TrabajadorController extends Controller
 
 
 
-                if($documento_legajo){
-                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    // $archivo_anterior->estado = false;
-                    // $archivo_anterior->update();
+                // if($documento_legajo){
+                //     // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                //     // $archivo_anterior->estado = false;
+                //     // $archivo_anterior->update();
 
-                    // $documento_legajo->archivo_id = $archivo->id;
-                    // $documento_legajo->update();
-                    \Log::info("actualizado y creado");
+                //     // $documento_legajo->archivo_id = $archivo->id;
+                //     // $documento_legajo->update();
+                //     \Log::info("actualizado y creado");
+                //     $documento_legajo = new DocumentoLegajo();
+                //     $documento_legajo->archivo_id = $archivo->id;
+                //     $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                //     $documento_legajo->save();
+                //     \Log::info("creado".$documento_legajo);
+
+
+
+                // } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
                     $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
                     $documento_legajo->save();
-                    \Log::info("creado".$documento_legajo);
-
-
-
-                } else {
-                    $documento_legajo = new DocumentoLegajo();
-                    $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
-                    $documento_legajo->save();
-                }
+                //}
             }
+        }   
 
             $documento_identidad->tipo_documento_id = $form->tipo_documento_id;
-            $documento_identidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            // $documento_identidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $documento_identidad->documento_legajo_id = $form->actualizar_archivo ? $documento_legajo->id : $form->documento_legajo_id;
             $documento_identidad->numero_documento = $form->numero_documento;
             $documento_identidad->persona_id = $person->id;
             $documento_identidad->fecha_vencimiento = $form->fecha_vencimiento;
@@ -1139,70 +1152,72 @@ class TrabajadorController extends Controller
     }
     public function actualizarTics(Request $request, TempInfoTics $registro_tics)
     {
-        \Log::info( "Actualizandoo TICS");
+        
         $this->validate($request, [
             'ticsForm' => 'required',
         ]);
         $newData = $request->all();
         $form = json_decode($newData['ticsForm']);
-
+        \Log::info( "Actualizandoo TICS".$form->tipo_documento_legajo_id);
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
 
         try {
             \DB::beginTransaction();
             $documento_legajo = null;
-
-            if($request->hasfile('documento')){
-                $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:10048',
-                ]);
-
-                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
-                // $idioma = Idioma::find($form->idioma_id);
-
-                $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $form->tipo_tics, $form->persona_id);
-                $persona = Persona::find($form->persona_id);
-                $file->move(\Storage::path($persona->path), $name);
-
-                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
-
-                $archivo= new Archivo();
-                $archivo->path = $persona->path .'/'. $name;
-                $archivo->nombre = $name;
-                $archivo->extension = $tipo_documento_legajo->extension;
-                $archivo->mime = $tipo_documento_legajo->mime;
-                $archivo->estado = true;
-                $archivo->uploaded_at = now();
-                $archivo->user_id = auth()->user()->id;
-                $archivo->save();
-
-                if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
-
-                    $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
-                } else {
+            if($form->actualizar_archivo){
+                
+                if($request->hasfile('documento')){
+                    $this->validate($request, [
+                        'documento' => 'file|mimes:pdf|max:10048',
+                    ]);
+                    \Log::info("listo para registrar un Archivo");
+                    $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                    // $idioma = Idioma::find($form->idioma_id);
+    
+                    $file = $request->file('documento');
+                    $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $form->tipo_tics, $form->persona_id);
+                    $persona = Persona::find($form->persona_id);
+                    $file->move(\Storage::path($persona->path), $name);
+    
+                    $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+    
+                    $archivo= new Archivo();
+                    $archivo->path = $persona->path .'/'. $name;
+                    $archivo->nombre = $name;
+                    $archivo->extension = $tipo_documento_legajo->extension;
+                    $archivo->mime = $tipo_documento_legajo->mime;
+                    $archivo->estado = true;
+                    $archivo->uploaded_at = now();
+                    $archivo->user_id = auth()->user()->id;
+                    $archivo->save();
+                    // if($documento_legajo){
+                    //     $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    //     $archivo_anterior->estado = false;
+                    //     $archivo_anterior->update();
+    
+                    //     $documento_legajo->archivo_id = $archivo->id;
+                    //     $documento_legajo->update();
+                    // } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
                     $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
                     $documento_legajo->save();
+                    //}
                 }
             }
+      
 
             $registro_tics->observaciones="undefined";
-            $registro_tics->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_tics->documento_legajo_id = $form->actualizar_archivo ? $documento_legajo->id : $form->documento_legajo_id;
             $registro_tics->persona_id = $person->id;
             $registro_tics->temp_persona_id = $temp_person->id;
             $registro_tics->denominacion = "";
             $registro_tics->tipo_tics = $form->tipo_tics;
-            $registro_tics->nivel_tics = "Basico";
+            $registro_tics->nivel_tics = $form->nivel_tics;
             $registro_tics->certificado = $form->certificado;
-            $registro_tics->centro_estudio_id = 2;
-            $registro_tics->pais_estudio_id = 2;
+            $registro_tics->centro_estudio_id = $form->centro_estudio_id;
+            $registro_tics->pais_estudio_id = $form->pais_estudio_id;
             $registro_tics->creditos = $form->creditos;
             $registro_tics->nro_horas = $form->nro_horas;
             $registro_tics->fecha_inicio = $form->fecha_inicio;
@@ -1253,7 +1268,7 @@ class TrabajadorController extends Controller
         try {
             \DB::beginTransaction();
             $documento_legajo = null;
-
+        if($form->actualizar_archivo){
             if($request->hasfile('documento')){
                 $this->validate($request, [
                     'documento' => 'file|mimes:pdf|max:10048',
@@ -1279,23 +1294,24 @@ class TrabajadorController extends Controller
                 $archivo->user_id = auth()->user()->id;
                 $archivo->save();
 
-                if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
+                // if($documento_legajo){
+                //     $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                //     $archivo_anterior->estado = false;
+                //     $archivo_anterior->update();
 
-                    $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
-                } else {
+                //     $documento_legajo->archivo_id = $archivo->id;
+                //     $documento_legajo->update();
+                // } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
                     $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
                     $documento_legajo->save();
-                }
+                //}
             }
-
+        }
             $registro_idioma->idioma_id = $form->idioma_id;
-            $registro_idioma->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_idioma->documento_legajo_id = $form->actualizar_archivo ? $documento_legajo->id : $form->documento_legajo_id;
+            // $registro_idioma->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
             $registro_idioma->es_principal = $form->es_principal;
             $registro_idioma->nivel_conversacion = $form->nivel_conversacion;
             $registro_idioma->nivel_escritura = $form->nivel_escritura;
@@ -1440,48 +1456,50 @@ class TrabajadorController extends Controller
         try {
             \DB::beginTransaction();
             $documento_legajo = null;
-            if($request->hasfile('documento')){
-                // $this->validate($request, [
-                //     'documento' => 'file|mimes:pdf|max:10048',
-                // ]);
+            if($form->actualizar_archivo){
+                if($request->hasfile('documento')){
+                    // $this->validate($request, [
+                    //     'documento' => 'file|mimes:pdf|max:10048',
+                    // ]);
 
-                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
-                $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
+                    $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                    $discapacidad = TipoDiscapacidad::find($form->tipo_discapacidad_id);
 
-                $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
-                $persona = Persona::find($form->persona_id);
-                $file->move(\Storage::path($persona->path), $name);
+                    $file = $request->file('documento');
+                    $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $discapacidad->descripcion, $form->persona_id);
+                    $persona = Persona::find($form->persona_id);
+                    $file->move(\Storage::path($persona->path), $name);
 
-                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                    $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
 
-                $archivo= new Archivo();
-                $archivo->path = $persona->path .'/'. $name;
-                $archivo->nombre = $name;
-                $archivo->extension = $tipo_documento_legajo->extension;
-                $archivo->mime = $tipo_documento_legajo->mime;
-                $archivo->estado = true;
-                $archivo->uploaded_at = now();
-                $archivo->user_id = auth()->user()->id;
-                $archivo->save();
+                    $archivo= new Archivo();
+                    $archivo->path = $persona->path .'/'. $name;
+                    $archivo->nombre = $name;
+                    $archivo->extension = $tipo_documento_legajo->extension;
+                    $archivo->mime = $tipo_documento_legajo->mime;
+                    $archivo->estado = true;
+                    $archivo->uploaded_at = now();
+                    $archivo->user_id = auth()->user()->id;
+                    $archivo->save();
 
-                if($documento_legajo){
-                    $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    $archivo_anterior->estado = false;
-                    $archivo_anterior->update();
+                    // if($documento_legajo){
+                    //     $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    //     $archivo_anterior->estado = false;
+                    //     $archivo_anterior->update();
 
-                    $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->update();
-                } else {
-                    $documento_legajo = new DocumentoLegajo();
-                    $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
-                    $documento_legajo->save();
+                    //     $documento_legajo->archivo_id = $archivo->id;
+                    //     $documento_legajo->update();
+                    // } else {
+                        $documento_legajo = new DocumentoLegajo();
+                        $documento_legajo->archivo_id = $archivo->id;
+                        $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                        $documento_legajo->save();
+                    // }
                 }
             }
-
             $registro_discapacidad->tipo_discapacidad_id = $form->tipo_discapacidad_id;
-            $registro_discapacidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            //$registro_discapacidad->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_discapacidad->documento_legajo_id = $form->actualizar_archivo ? $documento_legajo->id : $form->documento_legajo_id;
             $registro_discapacidad->persona_id = $person->id;
             $registro_discapacidad->temp_persona_id = $temp_person->id;
             $registro_discapacidad->update();
@@ -1797,10 +1815,10 @@ class TrabajadorController extends Controller
             $registro_tics->temp_persona_id = $temp_person->id;
             $registro_tics->denominacion = "";
             $registro_tics->tipo_tics = $form->tipo_tics;
-            $registro_tics->nivel_tics = "Basico";
+            $registro_tics->nivel_tics = $form->nivel_tics;
             $registro_tics->certificado = $form->certificado;
-            $registro_tics->centro_estudio_id = 2;
-            $registro_tics->pais_estudio_id = 2;
+            $registro_tics->centro_estudio_id = $form->centro_estudio_id;
+            $registro_tics->pais_estudio_id = $form->pais_estudio_id;
             $registro_tics->creditos = $form->creditos;
             $registro_tics->nro_horas = $form->nro_horas;
             $registro_tics->fecha_inicio = $form->fecha_inicio;
@@ -1937,6 +1955,19 @@ class TrabajadorController extends Controller
     //     ->orderBy('idiomas.id', 'ASC')
     //      ->get();
        $result = "Idioma eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $result]);
+
+    }
+    public function eliminarTics(Request $request, TempInfoTics $tic)
+    {
+        \Log::info("A Eliminar");
+        if ($tic->delete()) {
+           $result = ['successMessage' => 'Tic eliminado con éxito'];
+       } else {
+           $result = ['errorMessage' => 'No se pudo eliminar el Tic'];
+       }
+
+       $result = "Tic eliminado exitosamente!";
        return response()->json(['status' => true, 'mensaje' => $result]);
 
     }
@@ -2146,56 +2177,61 @@ class TrabajadorController extends Controller
         $form = json_decode($newData['estudioForm']);
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
+
+       
         try {
             \DB::beginTransaction();
+
             $documento_legajo = null;
+            if($form->actualizar_archivo){
+                if($request->hasfile('documento')){
+                    // $this->validate($request, [
+                    //     'documento' => 'file|mimes:pdf|max:2048',
+                    // ]);
 
-            if($request->hasfile('documento')){
-                // $this->validate($request, [
-                //     'documento' => 'file|mimes:pdf|max:2048',
-                // ]);
+                    $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
+                    $grado = Grado::find($form->grado_id);
 
-                $tipo_documento_legajo = TipoDocumentoLegajo::find($form->tipo_documento_legajo_id);
-                $grado = Grado::find($form->grado_id);
+                    $file = $request->file('documento');
+                    $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
+                    $persona = Persona::find($person->id);
+                    $file->move(\Storage::path($persona->path), $name);
 
-                $file = $request->file('documento');
-                $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $grado->descripcion, $form->persona_id);
-                $persona = Persona::find($person->id);
-                $file->move(\Storage::path($persona->path), $name);
+                    $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
 
-                $documento_legajo = DocumentoLegajo::where('tipo_documento_legajo_id', $tipo_documento_legajo->id)->first();
+                    $archivo= new Archivo();
+                    $archivo->path = $persona->path .'/'. $name;
+                    $archivo->nombre = $name;
+                    $archivo->extension = $tipo_documento_legajo->extension;
+                    $archivo->mime = $tipo_documento_legajo->mime;
+                    $archivo->estado = true;
+                    $archivo->uploaded_at = now();
+                    $archivo->user_id = auth()->user()->id;
+                    $archivo->save();
 
-                $archivo= new Archivo();
-                $archivo->path = $persona->path .'/'. $name;
-                $archivo->nombre = $name;
-                $archivo->extension = $tipo_documento_legajo->extension;
-                $archivo->mime = $tipo_documento_legajo->mime;
-                $archivo->estado = true;
-                $archivo->uploaded_at = now();
-                $archivo->user_id = auth()->user()->id;
-                $archivo->save();
+                    // if($documento_legajo){
+                    //     // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                    //     // $archivo_anterior->estado = false;
+                    //     // $archivo_anterior->update();
 
-                if($documento_legajo){
-                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    // $archivo_anterior->estado = false;
-                    // $archivo_anterior->update();
-
-                    // $documento_legajo->archivo_id = $archivo->id;
-                    // $documento_legajo->update();
-                    $documento_legajo = new DocumentoLegajo();
-                    $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
-                    $documento_legajo->save();
-                } else {
-                    $documento_legajo = new DocumentoLegajo();
-                    $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
-                    $documento_legajo->save();
+                    //     // $documento_legajo->archivo_id = $archivo->id;
+                    //     // $documento_legajo->update();
+                    //     $documento_legajo = new DocumentoLegajo();
+                    //     $documento_legajo->archivo_id = $archivo->id;
+                    //     $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                    //     $documento_legajo->save();
+                    // } else {
+                        $documento_legajo = new DocumentoLegajo();
+                        $documento_legajo->archivo_id = $archivo->id;
+                        $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                        $documento_legajo->save();
+                    //}
                 }
             }
 
             $registro_estudio->grado_id = $form->grado_id;
-            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            //$registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->documento_legajo_id = $form->actualizar_archivo ? $documento_legajo->id : $form->documento_legajo_id;
             $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
@@ -2273,27 +2309,28 @@ class TrabajadorController extends Controller
                 $archivo->user_id = auth()->user()->id;
                 $archivo->save();
 
-                if($documento_legajo){
-                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    // $archivo_anterior->estado = false;
-                    // $archivo_anterior->update();
+                // if($documento_legajo){
+                //     // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
+                //     // $archivo_anterior->estado = false;
+                //     // $archivo_anterior->update();
 
-                    // $documento_legajo->archivo_id = $archivo->id;
-                    // $documento_legajo->update();
+                //     // $documento_legajo->archivo_id = $archivo->id;
+                //     // $documento_legajo->update();
+                //     $documento_legajo = new DocumentoLegajo();
+                //     $documento_legajo->archivo_id = $archivo->id;
+                //     $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
+                //     $documento_legajo->save();
+                // } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
                     $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
                     $documento_legajo->save();
-                } else {
-                    $documento_legajo = new DocumentoLegajo();
-                    $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
-                    $documento_legajo->save();
-                }
+                //}
             }
 
             $registro_estudio->grado_id = $form->grado_id;
-            $registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            //$registro_estudio->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+            $registro_estudio->documento_legajo_id = $form->actualizar_archivo ? $documento_legajo->id : $form->documento_legajo_id;
             $registro_estudio->escuela_grado = $form->descripcion_grado;
             $registro_estudio->institucion_id = $form->institucion_id;
             $registro_estudio->fecha_obtencion = $form->fecha_obtencion;
@@ -3324,6 +3361,25 @@ class TrabajadorController extends Controller
         try {
             $info_idioma = TempInfoIdioma::find($id);
             $archivo =  $info_idioma->documento_legajo->archivo;
+
+            $path = \Storage::path($archivo->path);
+            $content = file_get_contents($path, true);
+            return response($content)->withHeaders([
+                'Content-Type' => mime_content_type($path)
+            ]);
+        } catch (\Exception $e) {
+            \Log::warning('ververInfo_Idioma, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "Ocurrió un error al descargar el documento";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+    }
+
+    public function verInfo_Tics($id)
+    {
+        \Log::info("Archivo Tics");
+        try {
+            $info_tics = TempInfoTics::find($id);
+            $archivo =  $info_tics->documento_legajo->archivo;
 
             $path = \Storage::path($archivo->path);
             $content = file_get_contents($path, true);

@@ -2,6 +2,8 @@ require('./bootstrap');
 
 // Import modules...
 import Vue from 'vue';
+//import Buefy from 'buefy'
+//import 'buefy/dist/buefy.css'
 import { createPinia, PiniaVuePlugin } from 'pinia';
 import { App as InertiaApp, plugin as InertiaPlugin } from '@inertiajs/inertia-vue';
 import { InertiaProgress } from '@inertiajs/progress';
@@ -17,6 +19,9 @@ import * as VueGoogleMaps from "vue2-google-maps";
 import VueFormulate from '@braid/vue-formulate';
 import { es as spanish } from '@braid/vue-formulate-i18n';
 
+//Vue.use(Buefy, {
+    //defaultIconPack: 'fas',
+//});
 Vue.use(VueFormulate, {
   plugins: [ spanish ],
   locale: 'es'

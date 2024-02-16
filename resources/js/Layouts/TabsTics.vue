@@ -43,7 +43,7 @@
                   >
                   <b-form-select 
                       v-model="ticsForm.nivel_tics" 
-                      :options="optionsNivelIdioma" 
+                      :options="optionsNivelTics" 
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       trim
@@ -78,17 +78,19 @@
                     class="label"
                     invalid-feedback="Debe seleccionar Centro de Estudios"               
                   >
-                  <b-form-select 
-                      v-model="ticsForm.centro_estudio_id" 
-                      :options="optionsNivelIdioma" 
+                  <v-select
+                      v-model="ticsForm.centro_estudio_id"
+                      :options="optionsInstitucion"
+                      label="text"
+                      value="value"
+                      :reduce="(intitucion) => intitucion.value"
+                      placeholder="Búsqueda por nombre de institución"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
+                      size="sm"
+                      style="border-radius:8px;"
                       trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione</option>
-                      </template>
-                  </b-form-select>
+                  />
                   </b-form-group>
               </b-col>
 
@@ -97,9 +99,22 @@
                     class="label"
                     invalid-feedback="Debe seleccionar Pais de Estudios"               
                   >
-                  <b-form-select 
+                  <v-select
+                      v-model="ticsForm.pais_estudio_id"
+                      :options="optionPais"
+                      label="text"
+                      value="id"
+                      :reduce="(pais) => pais.id"
+                      placeholder="Búsqueda por nombre del Pais"
+                      :disabled="accion == 'Mostrar'"
+                      class="mt-0 input"
+                      size="sm"
+                      style="border-radius:8px;"
+                      trim
+                  />
+                  <!-- <b-form-select 
                       v-model="ticsForm.pais_estudio_id" 
-                      :options="optionsNivelIdioma" 
+                      :options="optionPais" 
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       trim
@@ -107,7 +122,7 @@
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione</option>
                       </template>
-                  </b-form-select>
+                  </b-form-select> -->
                   </b-form-group>
               </b-col>
 
@@ -177,6 +192,7 @@
                     ></b-form-input>
                 </b-form-group>
               </b-col>
+          
               
 
             
@@ -248,6 +264,11 @@
                 </b-card-body>
               </b-row>
             </div>
+            <b-col cols="12" class="d-flex justify-content-center">
+              <!-- AQUI UN PROGRESS BAR INFINITO -->
+              <b-spinner v-if="this.load" variant="primary" ></b-spinner>
+              <br><br>
+            </b-col>
             <!-- <div v-if="accion != 'Mostrar'" class="text-center tw-justify-items-center">
               <b-form-group
                 :state="validar_declaracion_jurada"
@@ -306,6 +327,9 @@
         tipo_idiomas: [],
         tipo_idiomas_filtro: [],
         flag_update_label_tics:false,
+        optionsInstitucion: [],
+        optionPais:[],
+        load:false,
         ticsForm:{
             tipo_tics: null,
             nivel_tics: null,
@@ -316,15 +340,22 @@
             nro_horas:null,
             fecha_inicio:null,
             fecha_fin:null,
-            tipo_documento_legajo_id: 2,
+            tipo_documento_legajo_id: 13,
             persona_id: this.persona_id,
             es_principal: this.principal,
             desclaracion_jurada:null,
+            documento_legajo_id:null,
+            actualizar_archivo:false
         },
         files: {
           status_doc: null,
           file_doc: null,
         },
+        optionsNivelTics:[
+          { value: 'Basico', text: 'Basico' },
+          { value: 'Intermedio', text: 'Intermedio' },
+          { value: 'Avanzado', text: 'Avanzado' },
+        ],
         optionsNivelIdioma:[
           { value: 'BÁSICO', text: 'BÁSICO' },
           { value: 'INTERMEDIO', text: 'INTERMEDIO' },
@@ -352,7 +383,9 @@
     },
     created() {
       
-      // console.log("this.info_tics", this.info_tics);
+      console.log("info_tics F", this.info_tics);
+      this.buscarInstTipo();
+      this.loadPaises();
       if(!this.info_tics || !this.info_tics.id){
         this.accion = "Crear";
       } else {
@@ -366,8 +399,10 @@
           nro_horas:this.info_tics.nro_horas,
           fecha_inicio:this.info_tics.fecha_inicio,
           fecha_fin:this.info_tics.fecha_fin,
-          tipo_documento_legajo_id: 2,
+          tipo_documento_legajo_id: 13,
+          documento_legajo_id:this.info_tics.documento_legajo_id,
           persona_id: this.persona_id,
+          actualizar_archivo:false
           
         }
         this.has_file = this.info_tics.documento_legajo_id ? true : false;
@@ -421,8 +456,11 @@
       verNombreArchivo(event) {
         this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
         this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
+        
         if(this.es_pdf && this.tamaño_maximo_archivo){
           this.$forceUpdate();
+
+          this.ticsForm.actualizar_archivo = true;
           this.files.file_doc = event.target.files[0];
           this.files.status_doc =  true;
           this.has_file = true;
@@ -440,12 +478,14 @@
         const json = JSON.stringify(this.ticsForm);
         console.log("Lista de TICs",json);
         formData.append("ticsForm", json);
+        this.load=true;
         if(this.rol != 5){
            axios
           .post("escalafon/registrar-tics", formData, config)
           .then((response) => {
             if(response.data.status){
               // this.tipo_tics = response.data.tipo_tics;
+              this.load=false;
               if(this.files.file_doc != null) this.has_file = true;
               this.flag_is_escalafon = true;
               this.$emit('flag_is_escalafon', this.flag_is_escalafon)
@@ -461,7 +501,9 @@
            axios
           .post("trabajador/registrar-tics", formData, config)
           .then((response) => {
+            
             if(response.data.status){
+              this.load=false;
               // this.tipo_tics = response.data.tipo_tics;
               if(this.files.file_doc != null) this.has_file = true;
               this.flag_update_label_tics = true;
@@ -489,11 +531,13 @@
         formData.append("documento", this.files.file_doc);
         const json = JSON.stringify(this.ticsForm);
         formData.append("ticsForm", json);
-  
+        this.load=true;
+        console.log("Listo para Actualizar",this.ticsForm);
         if(this.rol != 5){
            axios
             .post(route("escalafon.actualizar_tics", id_tics), formData, config)
             .then((response) => {
+              this.load=false;
               if(this.files.file_doc != null) this.has_file = true;
               this.flag_is_escalafon = true;
               this.$emit('flag_is_escalafon', this.flag_is_escalafon)
@@ -508,8 +552,10 @@
           axios
             .post(route("trabajador.actualizar_tics", id_tics), formData, config)
             .then((response) => {
+             
               if(this.files.file_doc != null) this.has_file = true;
               this.flag_update_label_tics = true;
+              this.load=false;
               this.$emit('flag_update_label_tics', this.flag_update_label_tics)
               this.accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
@@ -535,6 +581,31 @@
           variant: status ? "success" : "danger",
         });
       },
+    async loadPaises() {
+      await axios
+        .get(`api/ubigeos/paises`)
+        .then(response => {
+          this.optionPais = response.data;
+          console.log("Todos los paises",this.optionPais);
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async buscarInstTipo() {
+      let me = this;
+      me.optionsInstitucion = [];
+      await axios
+        .get(`api/inst_tipos/tipo-instituciones_uni`)
+        .then(function (response) {
+          me.optionsInstitucion = response.data;
+          console.log("Las Instituciones son",me.optionsInstitucion);
+          // me.is_loading = true;
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
+    },
       limpiar() {
         this.ticsForm.tipo_tics = null;
         this.ticsForm.nivel_conversacion = null;
@@ -587,13 +658,13 @@
         }
       },
       showDocument() {
-        let id_idioma =  this.tipo_tics == null ? this.info_tics.id : this.tipo_tics;
+        let id_tics =  this.tipo_tics == null ? this.info_tics.id : this.tipo_tics;
         if(this.rol!=5){
-           window.open(process.env.MIX_APP_URL + `api/idiomas/show/${id_idioma}`,
+           window.open(process.env.MIX_APP_URL + `api/tics_trabajador/show/${id_tics}`,
             "_blanck"
         );
         }else{
-            window.open(process.env.MIX_APP_URL + `api/idiomas_trabajador/show/${id_idioma}`,
+            window.open(process.env.MIX_APP_URL + `api/tics_trabajador/show/${id_tics}`,
             "_blanck"
         );
         }

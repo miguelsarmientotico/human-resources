@@ -29,18 +29,21 @@ class LoginWithGoogleController extends Controller
 
             // stateless() es importante porque sino hay problemas con el state de socialite
             // $user = Socialite::driver('google')->user();
-            $google_user = Socialite::driver('google')->stateless()->user();
+            $google_user = Socialite::driver('google')->user();  
+            Log::info('google_user:'.$google_user->email);
+            //\Log::info($google_user);
             //$google_user = Socialite::driver('github')->user();
             $finduser = User::where('email', $google_user->email)->first();
-
+            Log::info('finduser');
+            Log::info($finduser);
             // dd($finduser);
-            // Log::info($finduser);
+            Log::info($finduser);
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
 
 
                 // Comentar  todo la parte si se quiere ingresar sin roles
-                \Log::info("Ingrese a la migracion");
+                \Log::info("Ingrese a la migracion".$finduser);
                 $user_rol= ModelRoles::select("roles.name")
                 ->join('roles','model_has_roles.role_id','=','roles.id')
                 ->where('model_id',$finduser->id)

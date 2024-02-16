@@ -44,7 +44,7 @@ class TipoDiscapacidadController extends Controller
       ->get();
 
       $tipo_disc = TipoDiscapacidad::select('id as value', 'descripcion as text')
-      ->whereNotIn('id',$discapacidad_seleccionado_temp)->get();
+      ->whereNotIn('id',$discapacidad_seleccionado_temp)->OrderBy('descripcion','ASC')->get();
 
       // \Log::info("discapacidad_seleccionado_temp :".$discapacidad_seleccionado_temp );
       // \Log::info("tipo discapacidad :".$tipo_disc);
