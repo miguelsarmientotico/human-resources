@@ -218,12 +218,12 @@ export default {
       this.dataUpdate = {
         ...item,
         numero_dosis: parseInt(item.numero_dosis),
-        archivo: [
-          {
-            name: 'manjaro.pdf',
-            url: "http://via.placeholder.com/350x150.png"
-          }
-        ],
+        //archivo: [
+          //{
+            //name: 'manjaro.pdf',
+            //url: "http://via.placeholder.com/350x150.png"
+          //}
+        //],
       };
     },
     handleFileChange: function(value){
