@@ -42,7 +42,7 @@
             class="label"
             invalid-feedback="Debe ingresar el numero de documento"
             >
-                <b-form-input
+              <b-form-input
                 id="input-8"
                 class="input"
                 v-model="documentoForm.numero_documento"
@@ -51,9 +51,15 @@
                 :formatter="formatter"
                 :readonly="accion == 'Mostrar'"
                 trim
-                ></b-form-input>
+              ></b-form-input>
+              <label>
+                <p v-b-modal.modal-1 class="text-primary">Mi documento no tiene numero</p>
+              </label>
             </b-form-group>
           </b-col>
+          <b-modal id="modal-1" title="Mensaje">
+            <p class="my-4">Si el documento que presenta no contiene numero, puede colocar el numero de su Documento de Identidad</p>
+          </b-modal>
           <b-col v-if="!statusCaducidad">
             <b-form-group id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"
             :state="validar_fechaV"
@@ -344,7 +350,7 @@ export default {
       documentoForm: {
         tipo_documento_id: null,
         numero_documento: null,
-        fecha_vencimiento: null,
+        fecha_vencimiento: new Date().toISOString().slice(0, 10),
         servicio_militar: false,
         arma_militar: null,
         clase_militar: null,
@@ -376,6 +382,9 @@ export default {
     if (!this.info_documento || !this.info_documento.id) {
       this.accion = "Crear";
     } else {
+      if(!this.info_documento.fecha_vencimiento){
+        statusCaducidad = true;
+      }
       this.documentoForm = {
         tipo_documento_id: this.info_documento.tipo_documento_id,
         numero_documento: this.info_documento.numero_documento,

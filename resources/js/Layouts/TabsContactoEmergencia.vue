@@ -247,7 +247,7 @@
                   :state="v_descricion(i)"
                   invalid-feedback="Debe ingresar descripcion del telefono"
                   >
-                    <b-form-input
+                    <!-- <b-form-input
                     v-model="input.descripcion"
                     :formatter="formatter"
                     :readonly="accion == 'Mostrar'"
@@ -255,7 +255,20 @@
                     placeholder="Ingrese descripción del telefóno y/o celular"
                     autocomplete="off"
                     trim
-                    ></b-form-input>
+                    ></b-form-input> -->
+                    <b-form-select
+                      v-model="input.descripcion"
+                      :disabled="accion == 'Mostrar'"
+                      class="input mt-0"
+                      :options="optionTelefono"
+                      trim
+                      v-b-tooltip.hover title="Seleccione"
+                      >
+                      <template v-slot:first> 
+                        <option :value="null" disabled>Seleccione tipo de telefono</option>
+                      </template>
+                    </b-form-select>
+
                   </b-form-group>
                 </b-col>
                 <b-col cols="3">
@@ -343,6 +356,10 @@ export default {
         desclaracion_jurada:null,
         relacion_trabajador:null,
       },
+      optionTelefono:[
+        { value: 'PROPIO', text: 'PROPIO' },
+        { value: 'INSTITUCIONAL', text: 'INSTITUCIONAL' },
+      ],
       form: {
         paisN: "PERU",
         departamentoN: null,
@@ -618,6 +635,7 @@ export default {
               this.familia_id = response.data.familia_id;
               this.accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
+              this.emit('registro-completado');
             }
           })
           .catch((error) => {
@@ -653,6 +671,7 @@ export default {
         .then(response => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.emit('registro-completado');
         })
         .catch((error) => {
           console.log("Error: " + error);

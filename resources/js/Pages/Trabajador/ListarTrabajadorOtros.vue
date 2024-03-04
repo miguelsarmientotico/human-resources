@@ -562,7 +562,6 @@
   import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
   import TabsGradosEstudiosRealizado from "@/Layouts/TabsGradosEstudiosRealizado";
   import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
-  import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
   import TabsFamiliares from "@/Layouts/TabsFamiliares";
   import TabsDatosPersonales from "@/Layouts/TabsDatosPersonales";
   import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
@@ -609,7 +608,6 @@
       TabsDatosPrincipalesIdioma,
       TabsDocIdentidades,
       TabsDatosPrincipalesDiscapacidad,
-      TabsEstudiosRealizado,
       TabsFamiliares,
       TabsDatosPersonales,
       TabsUbicaciones,

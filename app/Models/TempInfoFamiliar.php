@@ -13,6 +13,7 @@ class TempInfoFamiliar extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'id',
         'info_validacion_id',
         'observaciones',
         'estado',
@@ -22,6 +23,7 @@ class TempInfoFamiliar extends Model
         '$temp_persona_id',
         'trabajador_unsa',
         'relacion_trabajador',
+        'documento_legajo_id'
     ];
 
     public function titular_persona(){
@@ -32,5 +34,9 @@ class TempInfoFamiliar extends Model
     }
     public function tipo_familia(){
         return $this->belongsTo(TipoFamilia::class, 'tipo_familiar_id', 'id');
+    }
+    public function documento_legajo()
+    {
+        return $this->belongsTo(DocumentoLegajo::class);
     }
 }

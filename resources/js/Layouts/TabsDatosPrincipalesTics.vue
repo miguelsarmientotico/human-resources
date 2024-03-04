@@ -3,7 +3,7 @@
       <b-card no-body>
         <!-- <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert> -->
         <b-tabs card lazy>
-          <b-tab :title="'Tics Principal'">
+          <b-tab :title="'Capacitación principal'">
             <tabs-tics 
             :state="actualizarLabelTab"
             :info_tics="info_tics_principal_temp"
@@ -15,7 +15,7 @@
             @flag_is_escalafon="flag_is_escalafon=$event"
           ></tabs-tics>
           </b-tab>
-          <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Tics ' + (i + 1)">
+          <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Capacitación ' + (i + 1)">
             <div class="row">
               <div class="col text-right mb-3">
                 <b-button
@@ -49,7 +49,7 @@
   
           <template v-slot:tabs-end>
             <b-nav-item role="presentation" @click.prevent="newTab" href="#">
-              Nuevo Tics<b-icon icon="plus-square"></b-icon>
+              Nueva capacitación<b-icon icon="plus-square"></b-icon>
             </b-nav-item>
           </template>
   
@@ -105,15 +105,17 @@
     computed: {
       actualizarLabelTab() {
           if(this.flag_update_label_tics){
+            this.emit('registro-completado');
             try{
               axios
                   .get(route("trabajador.actualizar_tics_general"))
                   .then(element=> {
-                  // console.log("estoy aqui "+element);
 
+                  console.log("Lista para actualizar Tics ",element);
                   this.info_tics_secundarios_temp.length=0;
                   this.titles.length = 0;
                   this.info_tics_secundarios_temp = element.data.slice(0);
+                  this.info_tics_principal_temp = element.data[0];
                   for (let i = 0; i < this.info_tics_secundarios_temp.length; i++){
                     this.titles[i] = this.info_tics_secundarios_temp[i].tipo_tics;
 

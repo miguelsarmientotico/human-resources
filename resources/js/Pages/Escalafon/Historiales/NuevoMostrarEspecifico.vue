@@ -204,6 +204,7 @@ export default {
       catch(error){
       }
       this.institucionForm.dias_evento = moment(this.institucionForm.fecha_fin).add(1, 'days').diff(moment(this.institucionForm.fecha_inicio), 'days');
+      debugger;
       this.$inertia.post(route("escalafon.historiales.store"), this.institucionForm);
     },
     actualizar() {

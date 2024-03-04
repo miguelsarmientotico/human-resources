@@ -61,11 +61,11 @@ class GradoController extends Controller
   {
     $newData = $request->all();
       
-    $form = json_decode($newData['estudioForm']);
-    $estudio_seleccionado_temp = TempEstudio::select('grado_id as value')
-    ->where('temp_info_estudios.temp_persona_id',"=",$form->persona_id)
-    ->where('grado_id',"!=",$form->grado_id)
-    ->get();
+    // $form = json_decode($newData['estudioForm']);
+    // $estudio_seleccionado_temp = TempEstudio::select('grado_id as value')
+    // ->where('temp_info_estudios.temp_persona_id',"=",$form->persona_id)
+    // ->where('grado_id',"!=",$form->grado_id)
+    // ->get();
     $tipo_disc = Grado::select('id as value', 'descripcion as text')
     ->where("id","<",12) 
     ->where("id","!=",11)

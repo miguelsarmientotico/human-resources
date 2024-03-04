@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-card no-body>
-      <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+      <b-alert v-if="this.observaciones!=null " show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
         <b-tab :title="info_idiomas_principal_temp ? info_idiomas_principal_temp.descripcion : 'Idioma Principal'">
           <tabs-idiomas 
@@ -101,6 +101,7 @@ export default {
   computed: {
     actualizarLabelTab() {
         if(this.flag_update_label_idioma){
+          this.emit('registro-completado');
           try{
             axios
                 .get(route("trabajador.actualizar_idiomas_general"))

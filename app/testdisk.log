@@ -1,0 +1,155 @@
+
+
+Sun Mar  3 11:27:44 2024
+Command line: TestDisk
+
+TestDisk 7.1, Data Recovery Utility, July 2019
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Linux, kernel 3.10.0-1160.53.1.el7.x86_64 (#1 SMP Fri Jan 14 13:59:45 UTC 2022) x86_64
+Compiler: GCC 4.8
+ext2fs lib: 1.42.9, ntfs lib: libntfs-3g, reiserfs lib: none, ewf lib: 20140608, curses lib: ncurses 5.9
+Warning: can't get size for Disk /dev/mapper/control - 0 B - 0 sectors, sector size=512
+Warning: can't get size for Disk /dev/loop0 - 0 B - 0 sectors (RO), sector size=512
+Warning: can't get size for Disk /dev/loop7 - 0 B - 0 sectors, sector size=512
+Hard disk list
+Disk /dev/sda - 107 GB / 100 GiB - CHS 13054 255 63, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/sdb - 214 GB / 200 GiB - CHS 26108 255 63, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/sdc - 214 GB / 200 GiB - CHS 26108 255 63, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/mapper/centos-root - 530 GB / 494 GiB - 1036099584 sectors, sector size=512
+Disk /dev/mapper/centos-swap - 5301 MB / 5056 MiB - 10354688 sectors, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/dm-0 - 530 GB / 494 GiB - 1036099584 sectors, sector size=512
+Disk /dev/dm-1 - 5301 MB / 5056 MiB - 10354688 sectors, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/loop1 - 67 MB / 63 MiB - 130880 sectors (RO), sector size=512
+Disk /dev/loop2 - 47 MB / 44 MiB - 92120 sectors (RO), sector size=512
+Disk /dev/loop3 - 42 MB / 40 MiB - 83672 sectors (RO), sector size=512
+Disk /dev/loop4 - 67 MB / 63 MiB - 130888 sectors (RO), sector size=512
+Disk /dev/loop5 - 47 MB / 45 MiB - 92576 sectors (RO), sector size=512
+Disk /dev/loop6 - 42 MB / 40 MiB - 82800 sectors (RO), sector size=512
+
+Partition table type (auto): Intel
+Disk /dev/sda - 107 GB / 100 GiB - VMware Virtual disk
+Partition table type: EFI GPT
+
+Interface Advanced
+Bad GPT partition, invalid signature.
+Trying alternate GPT
+Bad GPT partition, invalid signature.
+Partition table type (auto): Intel
+Disk /dev/sdb - 214 GB / 200 GiB - VMware Virtual disk
+Partition table type: Intel
+
+Interface Advanced
+Geometry from i386 MBR: head=86 sector=25
+
+LVM2 magic value at 0/32/33
+ 1 P Linux LVM                0  32 33 26108  85 25  419428352
+     LVM2, 214 GB / 199 GiB
+Incomplete image created.
+
+Interface Advanced
+Geometry from i386 MBR: head=86 sector=25
+
+LVM2 magic value at 0/32/33
+ 1 P Linux LVM                0  32 33 26108  85 25  419428352
+     LVM2, 214 GB / 199 GiB
+Partition table type (auto): Intel
+Disk /dev/sdb - 214 GB / 200 GiB - VMware Virtual disk
+Partition table type: EFI GPT
+
+Interface Advanced
+Bad GPT partition, invalid signature.
+Trying alternate GPT
+Bad GPT partition, invalid signature.
+Partition table type (auto): Intel
+Disk /dev/sda - 107 GB / 100 GiB - VMware Virtual disk
+Partition table type: Intel
+
+Interface Advanced
+Geometry from i386 MBR: head=255 sector=63
+
+XFS Marker at 0/32/33
+
+LVM2 magic value at 130/170/41
+ 1 * Linux                    0  32 33   130 170 40    2097152
+     XFS CRC enabled, blocksize=4096, 1073 MB / 1024 MiB
+ 2 P Linux LVM              130 170 41 13054  42 44  207616000
+     LVM2, 106 GB / 98 GiB
+Partition table type (auto): Intel
+Disk /dev/sdb - 214 GB / 200 GiB - VMware Virtual disk
+Partition table type: Intel
+
+Interface Advanced
+Geometry from i386 MBR: head=86 sector=25
+
+LVM2 magic value at 0/32/33
+ 1 P Linux LVM                0  32 33 26108  85 25  419428352
+     LVM2, 214 GB / 199 GiB
+Partition table type (auto): Intel
+Disk /dev/sda - 107 GB / 100 GiB - VMware Virtual disk
+Partition table type: Intel
+
+Interface Advanced
+Geometry from i386 MBR: head=255 sector=63
+
+XFS Marker at 0/32/33
+
+LVM2 magic value at 130/170/41
+ 1 * Linux                    0  32 33   130 170 40    2097152
+     XFS CRC enabled, blocksize=4096, 1073 MB / 1024 MiB
+ 2 P Linux LVM              130 170 41 13054  42 44  207616000
+     LVM2, 106 GB / 98 GiB
+search_superblock
+Partition table type (auto): Intel
+Disk /dev/sdc - 214 GB / 200 GiB - VMware Virtual disk
+Partition table type: Intel
+
+Interface Advanced
+Geometry from i386 MBR: head=86 sector=25
+
+LVM2 magic value at 0/32/33
+ 1 P Linux LVM                0  32 33 26108  85 25  419428352
+     LVM2, 214 GB / 199 GiB
+
+TestDisk exited normally.
+
+
+Sun Mar  3 11:44:56 2024
+Command line: TestDisk
+
+TestDisk 7.1, Data Recovery Utility, July 2019
+Christophe GRENIER <grenier@cgsecurity.org>
+https://www.cgsecurity.org
+OS: Linux, kernel 3.10.0-1160.53.1.el7.x86_64 (#1 SMP Fri Jan 14 13:59:45 UTC 2022) x86_64
+Compiler: GCC 4.8
+ext2fs lib: 1.42.9, ntfs lib: libntfs-3g, reiserfs lib: none, ewf lib: 20140608, curses lib: ncurses 5.9
+Warning: can't get size for Disk /dev/mapper/control - 0 B - 0 sectors, sector size=512
+Warning: can't get size for Disk /dev/loop0 - 0 B - 0 sectors (RO), sector size=512
+Warning: can't get size for Disk /dev/loop7 - 0 B - 0 sectors, sector size=512
+Hard disk list
+Disk /dev/sda - 107 GB / 100 GiB - CHS 13054 255 63, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/sdb - 214 GB / 200 GiB - CHS 26108 255 63, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/sdc - 214 GB / 200 GiB - CHS 26108 255 63, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/mapper/centos-root - 530 GB / 494 GiB - 1036099584 sectors, sector size=512
+Disk /dev/mapper/centos-swap - 5301 MB / 5056 MiB - 10354688 sectors, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/dm-0 - 530 GB / 494 GiB - 1036099584 sectors, sector size=512
+Disk /dev/dm-1 - 5301 MB / 5056 MiB - 10354688 sectors, sector size=512 - VMware Virtual disk, FW:2.0
+Disk /dev/loop1 - 67 MB / 63 MiB - 130880 sectors (RO), sector size=512
+Disk /dev/loop2 - 47 MB / 44 MiB - 92120 sectors (RO), sector size=512
+Disk /dev/loop3 - 42 MB / 40 MiB - 83672 sectors (RO), sector size=512
+Disk /dev/loop4 - 67 MB / 63 MiB - 130888 sectors (RO), sector size=512
+Disk /dev/loop5 - 47 MB / 45 MiB - 92576 sectors (RO), sector size=512
+Disk /dev/loop6 - 42 MB / 40 MiB - 82800 sectors (RO), sector size=512
+
+Partition table type (auto): Intel
+Disk /dev/sdc - 214 GB / 200 GiB - VMware Virtual disk
+Partition table type: Intel
+
+Interface Advanced
+Geometry from i386 MBR: head=86 sector=25
+
+LVM2 magic value at 0/32/33
+ 1 P Linux LVM                0  32 33 26108  85 25  419428352
+     LVM2, 214 GB / 199 GiB
+
+TestDisk exited normally.

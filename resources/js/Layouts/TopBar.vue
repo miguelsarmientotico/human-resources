@@ -1,6 +1,6 @@
 <template>
   <header id="page-topbar">
-    <div class="navbar-header" style="background-color:#AA9BB7;">
+    <div class="navbar-header" style="background-color:#64001d;">
       <div class="d-flex">
         <div class="navbar-brand-box" style="background-color:white;">
           <a href="#" class="mt-3 d-block auth-logo">

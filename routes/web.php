@@ -94,6 +94,10 @@ use App\Http\Controllers\ReporteControllerGeneralv;
 
 use App\Http\Controllers\Legajo\PrincipalController;
 use App\Http\Controllers\Legajo\DetalleController;
+/*
+ * Tab de Trabajador Controllers
+ */
+use App\Http\Controllers\Trabajador\TempVacunacionUserController;
 
 /*
  * Tab de Validaciones Controllers
@@ -251,6 +255,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-direccion/{persona}', [TrabajadorController::class, 'actualizarDireccion'])->name('actualizar_direccion');
     // AGREGANDO ESTUDIO CON ARCHIVOS
     Route::post('/registrar-estudio', [TrabajadorController::class, 'registrarEstudio'])->name('registrar_estudio');
+    // ELIMINAR ESTUDIO CON ARCHIVOS
+    Route::post('/eliminar-estudio', [TrabajadorController::class, 'eliminarEstudio'])->name('eliminar_estudio');
     // AGREGANDO ESTUDIO ACADEMICOS CON ARCHIVOS
     Route::post('/registrar-grados-estudio', [TrabajadorController::class, 'registrarGradosEstudio'])->name('registrar_grados_estudio');
     // AGREGANDO CV
@@ -291,9 +297,11 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::get('/actualizar-discapacidades-general', [TrabajadorController::class, 'actualizarDiscapacidades'])->name('actualizar_discapacidades_general');
      // ACTUALIZANDO ESTUDIOS GENERAL
     Route::get('/actualizar-estudios-general', [TrabajadorController::class, 'actualizarEstudios'])->name('actualizar_estudios_general');
-  // ACTUALIZANDO GRADO ESTUDIOS GENERAL
+    // ACTUALIZANDO GRADO ESTUDIOS GENERAL
     Route::get('/actualizar-grado-estudios-general', [TrabajadorController::class, 'actualizarGradoEstudios'])->name('actualizar_grado_estudios_general');
-     // ACTUALIZANDO FAMILIARES GENERAL
+    // ACTUALIZANDO GRADO ESTUDIOS GENERAL
+    Route::post('/eliminar-grado-estudios-general', [TrabajadorController::class, 'eliminarGradoEstudios'])->name('eliminar_grado_estudios_general'); 
+    // ACTUALIZANDO FAMILIARES GENERAL
     Route::get('/actualizar-familiares-general', [TrabajadorController::class, 'actualizarFamiliares'])->name('actualizar_familiares_general');
     // ACTUALIZANDO CV
     Route::post('/actualizar-cv', [TrabajadorController::class, 'actualizarCv'])->name('actualizar_cv');
@@ -364,6 +372,15 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
 
 Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion']], function () {
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
+    Route::name('trabajador.')->prefix('trabajador')->group(function () {
+      Route::name('vacunacion.')->prefix('vacunacion')->group(function () {
+        Route::get('/{id}', [TempVacunacionUserController::class, 'findByInfoValidacionId'])->name('find_by_info_validacion_id');
+        Route::post('', [TempVacunacionUserController::class, 'create'])->name('create');
+        Route::patch('/{id}', [TempVacunacionUserController::class, 'update'])->name('update');
+        Route::delete('/{id}', [TempVacunacionUserController::class, 'delete'])->name('delete');
+      });
+    });
+
     /** ESTA SECCION DE LEGAJOS ESTA FUNCIONANDO, NO TOCAR: */
     Route::post('/personales/{personal}/restaurar', [PersonalController::class, 'restore'])->name('legajos.restore');
     Route::resource('personales', PersonalController::class)->parameters(['personales' => 'personal']);
@@ -507,7 +524,10 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
       Route::post('/detalle_persona/save', [DetalleController::class, 'store'])->name('detalle_persona.save');
       Route::put('/detalle_persona/update/{id}', [DetalleController::class, 'update'])->name('detalle_persona.update');
       Route::get('/ubicaciones/{id}', [DetalleController::class, 'ubicacionDetalle'])->name('ubicacion_detalle');
+      Route::delete('/ubicaciones/{ubicacion_dependencia_historial}', [DetalleController::class, 'ubicacionDestroy'])->name('ubicacion_destroy');
       Route::post('/ubicaciones', [DetalleController::class, 'ubicacionStore'])->name('ubicacion_store');
+      Route::post('/ubicaciones/{ubicacione}/restaurar', [DetalleController::class, 'ubicacionRestore'])->name('ubicacion_restore');
+      Route::patch('/ubicaciones/{ubicacion_dependencia_historial}', [DetalleController::class, 'ubicacionUpdate'])->name('ubicacion_update');
     });
 
 

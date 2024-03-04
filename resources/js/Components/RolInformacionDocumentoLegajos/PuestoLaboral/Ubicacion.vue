@@ -1,6 +1,6 @@
 <template>
   <div class="flex-grow-1">
-    <b-row>
+    <!--<b-row>
       <b-col>
         <div class="p-4">
           Ubicacion Principal: Ninguna
@@ -24,6 +24,7 @@
         </div>
       </b-col>
     </b-row>
+  -->
     <div class="pr-1 mt-3 mr-3">
       <b-modal
         id="modal-prevent-ubicacion"
@@ -187,6 +188,14 @@
     },
     data() {
       return {
+        principal:{
+          ubicacion: null,
+          dependencia: null,
+        },
+        actual:{
+          ubicacion: null,
+          dependencia: null,
+        },
         ubicacion_dependencias: [],
         options_ubicacion: [],
         dependencias: [],
@@ -227,6 +236,9 @@
       this.accion = "Crear";
     },
     methods: {
+      async actualizarUbicacionDependencia(){
+        
+      },
       async submitHandler(data) {
         const ubicacion = await axios.post('escalafon/puestos_laborales/ubicaciones', {
           rol_informacion_documento_legajo_id: this.rol_informacion_documento_legajo.id,
@@ -285,6 +297,9 @@
         }
         return [];
       },
+      refreshTable() {
+        this.$refs.tbl_ubicaciones.refresh();
+      },
       resetModal() {
         this.$formulate.reset('ubicacion_form')
       },
@@ -293,26 +308,61 @@
         console.log("data", bvModalEvent);
         this.$formulate.reset('ubicacion_form')
         bvModalEvent.preventDefault()
-        // Trigger submit handler
       },
       myProvider(ctx) {
-        //let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&persona_id=" + this.persona.id;
-        //if (ctx.filter !== "" && ctx.filter !== null) {
-          //params += "&filter=" + ctx.filter;
-        //}
-        //if (ctx.sortBy !== "" && ctx.sortBy !== null) {
-          //params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
-        //}
-        //console.log(params);
-
-
         const promise = axios.get(`escalafon/puestos_laborales/ubicaciones/${this.rol_informacion_documento_legajo.id}`);
 
         return promise.then((response) => {
           console.log('response', response);
           const legajos = response.data;
+          //this.actualizarUbicacionDependencia(response.data);
           return legajos || [];
         });
+      },
+      async principal(item){
+        const promise = await axios.patch(`escalafon/puestos_laborales/ubicaciones/${item.id}`, {
+          es_principal: true,
+        });
+        this.refreshTable();
+      },
+      async actual(item){
+        const promise = await axios.patch(`escalafon/puestos_laborales/ubicaciones/${item.id}`, {
+          es_actual: true,
+        });
+        this.refreshTable();
+      },
+      eliminar(item){
+        //const promise = axios.delete(`escalafon/puestos_laborales/ubicaciones/${item.id}`);
+        this.$bvModal
+          .msgBoxConfirm("¿Esta seguro de querer desactivar este Legajo?", {
+            title: "Desactivar Legajo",
+            okVariant: "danger",
+            okTitle: "SI",
+            cancelTitle: "NO",
+            centered: true,
+          })
+          .then((value) => {
+            if (value) {
+              this.$inertia.delete(route("escalafon.puestos_laborales.ubicacion_destroy", [item.id]));
+              this.refreshTable();
+            }
+          });
+      },
+      async restaurar(item) {
+        this.$bvModal
+          .msgBoxConfirm("¿Esta seguro de querer restaurar esta Ubicacion?", {
+            title: "Restaurar Ubicacion",
+            okVariant: "primary",
+            okTitle: "SI",
+            cancelTitle: "NO",
+            centered: true,
+          })
+          .then((value) => {
+            if (value) {
+              this.$inertia.post(route("escalafon.puestos_laborales.ubicacion_restore", [item.id]));
+              this.refreshTable();
+            }
+          });
       },
     }
   };

@@ -49,7 +49,7 @@
             :name="tipo_detalle.value"
             placeholder="Seleccione el Tipo Detalle"
             type="select"
-            :options="convert_data(filter_data(options_detalle, 'tipo_detalle_id', tipo_detalle.value), 'id', 'codigo')"
+            :options="convert_data(filter_data(options_detalle, 'tipo_detalle_id', tipo_detalle.value), 'id', 'nombre')"
             validation="required"
           />
         </div>
@@ -57,9 +57,12 @@
     </div>
     <br/>
     <FormulateInput
-      label="Jefe de Dependencia"
+      label="Jefe de Dependencia?"
       name="es_jefe"
-      :options="{true: 'Es Jefe', false: 'No es Jefe'}"
+      :options="[
+        { value: '1', label: 'Es Jefe'},
+        { value: '0', label: 'No es Jefe'},
+      ]"
       validation="required"
       type="select"
       placeholder="Seleccione si es Jefe de Dependencia"
@@ -102,7 +105,9 @@
         options_tipo_puesto_laboral: [],
         local_rol_informacion_documento_legajo: null,
         rol_informacion_documento_legajo: this.rol_informacion_documento_legajo,
-        formValues: null,
+        formValues: {
+          es_jefe: false,
+        },
         options: [],
         options_tipo_trabajador: [],
         options_tipo_contrato: [],
@@ -113,7 +118,10 @@
         detalle: [],
       };
     },
+    computed:{
+    },
     created(){
+      console.log('rol informacion documento legajo', this.rol_informacion_documento_legajo);
       if(this.rol_informacion_documento_legajo !== null){
         let temp = {};
         for(let contrato_detalle of this.rol_informacion_documento_legajo.contrato_detalles){
@@ -122,13 +130,14 @@
             [`${contrato_detalle.tipo_detalle_id}`]: contrato_detalle.detalle_id,
           };
         }
+        console.log('es jefe', this.rol_informacion_documento_legajo.es_jefe);
         this.formValues = {
           ...this.formValues,
           ...temp,
           codigo: this.rol_informacion_documento_legajo.codigo,
           estado: this.rol_informacion_documento_legajo.estado,
           puesto_laboral: this.rol_informacion_documento_legajo.tipo_puesto_laboral_id,
-          es_jefe: this.rol_informacion_documento_legajo.es_jefe,
+          es_jefe: this.convert_boolean(this.rol_informacion_documento_legajo.es_jefe),
           tipo_trabajador: this.rol_informacion_documento_legajo.tipo_trabajador_id,
           tipo_contrato: this.rol_informacion_documento_legajo.tipo_contrato_id,
 
@@ -187,9 +196,10 @@
       async submitHandler(data) {
         //this.isLoading = true;
         if(this.local_rol_informacion_documento_legajo === null){
+          console.log('data', data);
           const response = await axios.post('escalafon/puestos_laborales/detalle_persona/save', {
+            ...data,
             persona_id: this.persona_id,
-            ...data
           });
           if(response.status === 200){
             this.setRol(response.data);
@@ -199,8 +209,8 @@
         }
         else{
           const response = await axios.put(`escalafon/puestos_laborales/detalle_persona/update/${this.local_rol_informacion_documento_legajo.id}`, {
+            ...data,
             persona_id: this.persona_id,
-            ...data
           });
           if(response.status === 200){
             this.setRol(response.data);
@@ -222,6 +232,14 @@
           this.options_tipo_puesto_laboral = this.convert_data(data, 'id', 'nombre');
         }
         return [];
+      },
+      convert_boolean(bool_value){
+        if(bool_value){
+          return '1';
+        }
+        else{
+          return '0';
+        }
       }
     }
   };

@@ -18,7 +18,7 @@
         <!-- <h5 style="color: #64001D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;">Datos Personales del Trabajador</h5> -->
           <button v-if="this.flag_buscar_dni != true" 
             class="btn btn-primary"
-            @click="getNameFromApisPeru(legajoForm.num_dni)"
+            @click="getNameFromApisPeru(documentoConDNI)"
           >
             <i class="fas fa-user"></i> Validar Datos
           </button>
@@ -108,6 +108,7 @@
                     required
                     autocomplete="off"
                     trim
+                    v-b-tooltip.hover title="Este campo se llenara automaticamente con los datos de la reniec"
                     ></b-form-input>
                 </b-form-group>
               </b-col>
@@ -129,6 +130,7 @@
                     @keypress="isText($event)"
                     autocomplete="off"
                     trim
+                    v-b-tooltip.hover title="Este campo se llenara automaticamente con los datos de la reniec"
                     ></b-form-input>
                 </b-form-group>
               </b-col>
@@ -150,6 +152,7 @@
                     placeholder="Búsqueda por nombre de país"
                     :disabled="this.rol == 5 || accion == 'Mostrar' || this.status_encontrado == false"
                     trim
+                    v-b-tooltip.hover title="Este campo se llenara automaticamente con los datos de la reniec"
                   />
                 </b-form-group>
               </b-col>
@@ -160,6 +163,7 @@
                 :state="validar_sexo"
                 class="label"
                 invalid-feedback="Debe seleccionar el sexo del trabajador"        
+                v-b-tooltip.hover title="Este campo se llenara automaticamente con los datos de la reniec"
                 >
                     <b-form-radio
                       v-model="legajoForm.sexo"
@@ -188,6 +192,7 @@
                 :state="validar_fechaN"
                 class="label"
                 invalid-feedback="Debe seleccionar la fecha de nacimiento"  
+                v-b-tooltip.hover title="Este campo se llenara automaticamente con los datos de la reniec"
                 >
                   <b-form-datepicker
                     v-model="legajoForm.fecha_nacimiento"
@@ -210,6 +215,7 @@
                   :state="validar_EstadoC"
                   class="label"
                   invalid-feedback="Debe seleccionar el estado civil del trabajador"  
+                  v-b-tooltip.hover title="Seleccione su actual Estado Civil"
                 >
                     <b-form-select
                       v-model="legajoForm.estado_civil"
@@ -230,6 +236,7 @@
                 :state="validar_grupoS"
                 class="label"
                 invalid-feedback="Debe seleccionar el grupo sanguineo del trabajador"  
+                v-b-tooltip.hover title="Seleccione su Grupo Sanguineo"
                 >
                     <b-form-select
                       v-model="legajoForm.grupo_sanguineo"
@@ -252,6 +259,7 @@
                 :state="validar_correoI"
                 class="label"
                 invalid-feedback="Debe ingresar un correo institucional válido"  
+                v-b-tooltip.hover title="Este campo se llenara automaticamente"
                 >
                     <b-form-input
                     id="input-13"
@@ -271,6 +279,7 @@
                 :state="validar_correoP"
                 class="label"
                 invalid-feedback="Debe ingresar un correo personal válido"  
+                v-b-tooltip.hover title="Complete su Correo Personal"
                 >
                     <b-form-input
                     id="input-14"
@@ -293,6 +302,7 @@
                   <b-form-group id="input-group-14" label="Resumen ejecutivo no mayor a 200 palabras" label-for="input-14"
                   class="label"
                   invalid-feedback="Resumen ejecutivo no mayor a 200 palabras"  
+                  v-b-tooltip.hover title="El Resumen Profesional expone brevemente las aptitudes, la formacion, los intereses y la experiencia laboral relevante."
                   >
                     <b-form-textarea
                       id="textarea"
@@ -413,11 +423,12 @@
                       required
                       autocomplete="off"
                       trim
+                      v-b-tooltip.hover title="Ingrese su numero telefonico"
                       ></b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col cols="6">
-                  <b-form-group label="Descripción:" 
+                  <!-- <b-form-group label="Descripción:" 
                   class="label"
                   :state="v_descricion(i)"
                   invalid-feedback="Debe ingresar descripcion del telefono"
@@ -431,7 +442,25 @@
                     autocomplete="off"
                     trim
                     ></b-form-input>
-                  </b-form-group>
+                  </b-form-group> -->
+                  <b-form-group id="input-group-17" label="Descripción" label-for="input-17"
+                  :state="v_descricion(i)"
+                  class="label"
+                  invalid-feedback="Debe ingresar descripción del telefono"  
+                >
+                    <b-form-select
+                      v-model="input.descripcion"
+                      :disabled="accion == 'Mostrar'"
+                      class="input mt-0"
+                      :options="optionTelefono"
+                      trim
+                      v-b-tooltip.hover title="Seleccione la caracteristica de su numero"
+                      >
+                      <template v-slot:first> 
+                        <option :value="null" disabled>Seleccione tipo de telefono</option>
+                      </template>
+                    </b-form-select>
+                </b-form-group>
                 </b-col>
                 <b-col cols="3">
                     <b-form-group label="Estado:" class="label"
@@ -442,6 +471,7 @@
                       :disabled="flag_false == 'false'"
                       :options="optionEstadoTelefono"
                       trim
+                      v-b-tooltip.hover title="Seleccione el estado de su numero"
                       >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione estado del número</option>
@@ -451,6 +481,7 @@
                 </b-col>
               </b-row>
             </div> 
+
             <div class="pb-3">
                 <b-button 
                   pill
@@ -464,10 +495,16 @@
                    Añadir Número&nbsp;&nbsp;&nbsp;
                 </b-button>
             </div>
+                        <!--Spinner-->
+            <b-row class="text-center">
+              <b-col>
+                <b-spinner v-if="loadCarga"  variant="primary" ></b-spinner>  
+              </b-col>
+            </b-row>
             <!-- <div v-if="accion != 'Mostrar'">
             <b-form-group
               :state="validar_declaracion_jurada"
-              invalid-feedback="Debe Aceptar los Términos y Condiciones"
+                invalid-feedback="Debe Aceptar los Términos y Condiciones"
               class="text-center"               
               >
               <b-alert
@@ -510,6 +547,7 @@ export default {
     info_numeros: Array,
     rol: Number,
     personal_obs: Object,
+    documentoConDNI:String
   },
   data() {
     return { 
@@ -520,6 +558,7 @@ export default {
       persona_id: null,
       accion: "",
       load:false,
+      loadCarga:false,
       messageload:null,
       encontradnibool:false,
       legajoForm: {
@@ -548,6 +587,10 @@ export default {
         },
       ],
       optionPais: [],
+      optionTelefono:[
+        { value: 'PROPIO', text: 'PROPIO' },
+        { value: 'INSTITUCIONAL', text: 'INSTITUCIONAL' },
+      ],
       optionEstadoCivil: [
           { value: 'Soltero', text: 'SOLTERO' },
           { value: 'Casado', text: 'CASADO' },
@@ -591,7 +634,7 @@ export default {
     // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created() {
-  console.log("personal_obs", this.personal);
+  console.log("Mi DNI ES", this.documentoConDNI);
     if(this.personal_obs != null) this.observaciones = this.personal_obs.observacion;
     this.loadPaises();
     if(this.info_numeros != undefined) this.length_info_numero = this.info_numeros.length   
@@ -613,6 +656,7 @@ export default {
         correo_principal: this.personal.correo_principal,
         // telefono: this.personal.telefono,
         // celular: this.personal.celular,
+        num_dni:this.num_dni,
         estado_civil: this.personal.estado_civil,
         grupo_sanguineo: this.personal.grupo_sanguineo,
         resumen_ejecutivo:this.personal.resumen_ejecutivo,
@@ -908,6 +952,7 @@ export default {
         });
     },
     async getNameFromApisPeru(dni) {
+      console.log("Mi dni",dni);
       this.encontradnibool=false;
       this.load = true;
       await axios
@@ -920,7 +965,7 @@ export default {
           
           if (response.data) {
             console.log("response", response);            
-            if (!response.data.success) {s
+            if (!response.data.success) {
               this.$nextTick(() => {
                 // this.status_encontrado = true;
               });
@@ -934,6 +979,7 @@ export default {
                 this.legajoForm.nacionalidad = "PERU";
                 // if(response.data.data.sexo == "MASCULINO") this.legajoForm.sexo = "Masculino";
                 response.data.data.sexo == "MASCULINO" ? this.legajoForm.sexo = "Masculino" : this.legajoForm.sexo = "Femenino"
+
                 this.legajoForm.fecha_nacimiento = response.data.data.fecha_nacimiento;
                 this.load = false;
               });
@@ -962,7 +1008,9 @@ export default {
       
       formData.append("legajoForm", json1);
       formData.append("numeroForm", json2);
+      
       if(this.rol!=5){
+        this.loadCarga=true;
       axios
         .post(route("escalafon.personales.store"), formData)
         .then(response => {
@@ -972,12 +1020,14 @@ export default {
             this.$emit('persona_id', this.persona_id);
             this.$emit('sgte', true);
             this.show_mensaje(response.data.mensaje, response.data.status);
+            this.loadCarga =false;
           }
         })
         .catch((error) => {
           console.log("Error: " + error);
         });
       }else{
+        this.loadCarga = true;
       axios
         .post(route("trabajador.personales.store"), formData)
         .then(response => {
@@ -986,6 +1036,7 @@ export default {
             this.accion = "Mostrar";
             this.$emit('persona_id', this.persona_id);
             this.$emit('sgte', true);
+            this.loadCarga =false;
             this.show_mensaje(response.data.mensaje, response.data.status);
           }
         })
@@ -1008,12 +1059,16 @@ export default {
           console.log("Error: " + error);
         });
       }else{
+        this.loadCarga =true;
+        if(this.legajoForm.resumen_ejecutivo=="") 
+              this.legajoForm.resumen_ejecutivo = this.legajoForm.resumen_ejecutivo==""?null:this.legajoForm.resumen_ejecutivo;
         axios
         .put(route("trabajador.personales.update", id_persona), this.legajoForm)
         .then(response => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
           this.actualizar_numero();
+          this.loadCarga=false;
         })
         .catch((error) => {
           console.log("Error: " + error);
@@ -1030,11 +1085,13 @@ export default {
       formData.append("personal", json1);
       
       if(this.rol!=5){
+        this.loadCarga=true;
       axios
         .post(route("escalafon.actualizar_numero"), formData)
         .then((response) => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.loadCarga =false;
           // location.reload();
         })
         .catch((error) => {

@@ -10,14 +10,32 @@
         <b-card v-if="this.is_loading == true "
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           border-variant="secondary"
-          :header="`Datos de la ${tipo}`"
+          :header="`Datos de la Capacitación`"
           header-bg-variant="secondary"
           header-text-variant="white"
         >
                 <!-- <h5 style="color: #64001D;">Datos del Idioma {{ tipo }}</h5> -->
           <b-row>
               <b-col cols="6">
-              <b-form-group id="input-group-23" label="Tics" label-for="input-23"
+                <b-form-group id="input-group-20" label="Nombre de Estudio" label-for="input-2"
+                :class="{ 'required': !ticsForm.tipo_tics }"
+                :invalid-feedback="ticsForm.tipo_tics ? null : 'Nombre de estudio es obligatorio'"
+                :state="(!ticsForm.tipo_tics && save) ? false : true"
+                
+                >
+                  <b-form-input
+                    id="input-2"
+                    v-model="ticsForm.tipo_tics"
+                    class="input"
+                    placeholder="Ingrese Nombre"
+                    autocomplete="off"
+                    :readonly="accion == 'Mostrar'"
+                    trim
+                    :state="validar_input(ticsForm.tipo_tics)"
+                  ></b-form-input>
+                  <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span> 
+                </b-form-group>
+              <!-- <b-form-group id="input-group-23" label="Tics" label-for="input-23"
                     :state="validar_idiomaT"
                     class="label"
                     invalid-feedback="Debe seleccionar el tipo de TICs"
@@ -33,30 +51,34 @@
                                 <option :value="null" disabled>Seleccione tics</option>
                             </template>
                         </b-form-select>
-              </b-form-group>
+              </b-form-group> -->
               </b-col>
     
               <b-col cols="6">
                   <b-form-group id="input-group-23" label="Nivel" label-for="input-23"
-                    class="label"
-                    invalid-feedback="Debe seleccionar el nivel de Tics"               
+                  :class="{ 'required': !ticsForm.nivel_tics }"
+                  :invalid-feedback="ticsForm.nivel_tics ? null : 'Nivel es obligatorio'"
+                  :state="(!ticsForm.nivel_tics && save) ? false : true"             
                   >
                   <b-form-select 
                       v-model="ticsForm.nivel_tics" 
                       :options="optionsNivelTics" 
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
+                      :state="validar_input(ticsForm.nivel_tics)"
                       trim
+                      filter
                       >
                       <template v-slot:first>
                         <option :value="null" disabled>Seleccione</option>
                       </template>
                   </b-form-select>
+                  <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span> 
                   </b-form-group>
               </b-col>
-                <b-col cols="6">
+                <!-- <b-col cols="2">
                     <b-form-group
-                        label="Certificado"
+                        label="¿ Presenta certificado ?"
                         class="label"
                         invalid-feedback="Certificado" 
                       >
@@ -67,16 +89,37 @@
                           class="mt-1" 
                           :aria-describedby="'tipoParticipacionHelpText'"
                         >
-                        Certificado ?
+                        Si/No
                         </b-form-checkbox>
-                        <!-- <span class="required" style="position: absolute; top: 0; right: 0; color: red;">*</span> -->
+                    </b-form-group>
+                  </b-col> -->
+                  <b-col cols="6">
+                    <b-form-group  id="input-group-21" label="Fecha de Emisión:" label-for="input-2"
+                    :class="{ 'required': !ticsForm.fecha_emision }"
+                    :invalid-feedback="ticsForm.fecha_emision ? null : 'Fecha emisión es obligatorio'"
+                    :state="(!ticsForm.fecha_emision && save) ? false : true"       
+                    >
+                        <b-form-input
+                          :id="`type-${type}`"
+                          type="date"
+                          v-model="ticsForm.fecha_emision"
+                          :disabled="accion == 'Mostrar'"
+                          placeholder="Fijar fecha"
+                          locale="es-ES"
+                          :state="validar_input(ticsForm.fecha_emision)"
+                          pattern="\d{2}/\d{2}/\d{4}" 
+                          maxlength="8"
+                          trim
+                        ></b-form-input>
+                        <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span> 
                     </b-form-group>
                   </b-col>
 
               <b-col cols="6">
                   <b-form-group id="input-group-23" label="Centro de Estudios" label-for="input-23"
-                    class="label"
-                    invalid-feedback="Debe seleccionar Centro de Estudios"               
+                    :class="{ 'required': !ticsForm.centro_estudio_id }"
+                    :invalid-feedback="ticsForm.centro_estudio_id ? null : 'Centro de estudios es obligatorio'"
+                    :state="(!ticsForm.centro_estudio_id && save) ? false : true"             
                   >
                   <v-select
                       v-model="ticsForm.centro_estudio_id"
@@ -88,80 +131,81 @@
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="sm"
-                      style="border-radius:8px;"
+                      :state="validar_input(ticsForm.centro_estudio_id)"
                       trim
                   />
+                    <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                   </b-form-group>
               </b-col>
 
               <b-col cols="6">
-                  <b-form-group id="input-group-23" label="Pais de Estudios" label-for="input-23"
-                    class="label"
-                    invalid-feedback="Debe seleccionar Pais de Estudios"               
+                  <b-form-group id="input-group-23" label="Lugar de obtención" label-for="input-23"
+                    :class="{ 'required': !ticsForm.pais_estudio_id }"
+                    :invalid-feedback="ticsForm.pais_estudio_id ? null : 'Lugar de obtención es obligatorio'"
+                    :state="(!ticsForm.pais_estudio_id && save) ? false : true"                  
                   >
+                  <!-- <template #label>
+                    Lugar de obtención
+                    <span style="position: absolute; top: 0; right: 0; color: rgb(73, 77, 17); font-size: 12px;">
+                        <i class="fa fa-question-circle" style="color: rgb(73, 77, 17);"></i> 
+                    </span>
+                </template> -->
                   <v-select
                       v-model="ticsForm.pais_estudio_id"
                       :options="optionPais"
                       label="text"
                       value="id"
                       :reduce="(pais) => pais.id"
-                      placeholder="Búsqueda por nombre del Pais"
+                      placeholder="Búsqueda del Pais"
                       :disabled="accion == 'Mostrar'"
                       class="mt-0 input"
                       size="sm"
                       style="border-radius:8px;"
                       trim
                   />
-                  <!-- <b-form-select 
-                      v-model="ticsForm.pais_estudio_id" 
-                      :options="optionPais" 
-                      :disabled="accion == 'Mostrar'"
-                      class="mt-0 input"
-                      trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione</option>
-                      </template>
-                  </b-form-select> -->
+                  <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                  <!-- <span style="position: absolute; top: 10px; right: 20px; color: rgb(73, 77, 17); font-size: 12px;">
+                    <i class="fa fa-question-circle" style="color: rgb(73, 77, 17);"></i> 
+                  </span> -->
                   </b-form-group>
               </b-col>
 
              <b-col cols="3" >
-                <b-form-group label-size="sm" id="input-group-20" label="Número Creditos:" label-for="input-2"
+                <b-form-group  id="input-group-20" label="Número Creditos" label-for="input-2"
                 class="label"
                 invalid-feedback="Debe ingresar número de creditos"
                 >
                   <b-form-input
                     id="input-2"
                     v-model="ticsForm.creditos"
-                    size="sm"
                     class="input"
                     placeholder="Ingrese creditos"
                     autocomplete="off"
                     :readonly="accion == 'Mostrar'"
+                    @keydown="soloNumeros"
                     trim
                   ></b-form-input>
                 </b-form-group>
               </b-col>
                  <b-col cols="3" >
-                <b-form-group label-size="sm" id="input-group-20" label="Número Horas:" label-for="input-2"
+                <b-form-group  id="input-group-20" label="Número Horas:" label-for="input-2"
                 class="label"
                 invalid-feedback="Debe ingresar número de horas"
                 >
                   <b-form-input
                     id="input-2"
                     v-model="ticsForm.nro_horas"
-                    size="sm"
                     class="input"
                     placeholder="Ingrese horas"
                     autocomplete="off"
                     :readonly="accion == 'Mostrar'"
+                    @keydown="soloNumeros"
                     trim
                   ></b-form-input>
                 </b-form-group>
               </b-col>
             <b-col cols="6">
-                <b-form-group label-size="sm" id="input-group-21" label="Fecha de Inicio:" label-for="input-2"
+                <b-form-group  id="input-group-21" label="Fecha de Inicio:" label-for="input-2"
                 class="label"
                 invalid-feedback="Fije la fecha de obtencion"  
                 >
@@ -177,7 +221,7 @@
                 </b-form-group>
               </b-col>
               <b-col cols="6">
-                <b-form-group label-size="sm" id="input-group-21" label="Fecha Fin:" label-for="input-2"
+                <b-form-group  id="input-group-21" label="Fecha Fin:" label-for="input-2"
                 class="label"
                 invalid-feedback="Fije la fecha Fin"  
                 >
@@ -330,12 +374,14 @@
         optionsInstitucion: [],
         optionPais:[],
         load:false,
+        save:false,
         ticsForm:{
             tipo_tics: null,
             nivel_tics: null,
             certificado:false,
             centro_estudio_id:null,
             pais_estudio_id:null,
+            fecha_emision:null,
             creditos:null,
             nro_horas:null,
             fecha_inicio:null,
@@ -396,6 +442,7 @@
           centro_estudio_id:this.info_tics.centro_estudio_id,
           pais_estudio_id:this.info_tics.pais_estudio_id,
           creditos:this.info_tics.creditos,
+          fecha_emision:this.info_tics.fecha_emision,
           nro_horas:this.info_tics.nro_horas,
           fecha_inicio:this.info_tics.fecha_inicio,
           fecha_fin:this.info_tics.fecha_fin,
@@ -416,6 +463,7 @@
       this.is_loading = true;
     },
     computed: {
+   
       validar_idiomaT() {
         return (this.state_registro && this.ticsForm.tipo_tics == null) ?  false : true;
       },
@@ -430,28 +478,58 @@
       },
     },
     methods: {
+      
       validar(){
-        console.log("aaa");
         this.state_registro = true;
-        // if(!this.principal){
-        //     if(this.validar_idiomaT == false || this.validar_idiomaNC == false)
-        //   return;
-        // }else{
-        //     if(this.validar_idiomaT == false)
-        //   return;
-        // }
-        // if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
-        //   return;
-        // this.ticsForm.desclaracion_jurada == null;
-  
-        if(this.accion == "Crear" && this.has_file == true){
-          this.registrar();
+        this.save=true;
+        if(!this.validarCampos()){
+          if(this.accion == "Crear")
+            this.registrar();
+          if(this.accion == "Editar")
+            this.actualizar();
         }
-        else console.log("Debe subir archivo");      
-        if(this.accion == "Editar" && this.has_file == true){
-          this.actualizar();
+       
+      },
+      validar_input(param){
+        if (this.state_registro)
+            return (param == null || param == '') ? false : param.length > 0 && param.length <= 200;
+          return (param == null || param == '') ? null : param.length > 0 && param.length <= 200;
+      },
+      soloNumeros(event) {
+      // Obtener el código de la tecla presionada
+      const keyCode = event.keyCode;
+      // Permitir teclas de navegación como flechas y teclas de retroceso
+      if (
+        (keyCode >= 48 && keyCode <= 57) || // números del teclado principal
+        (keyCode >= 96 && keyCode <= 105) || // números del teclado numérico
+        keyCode == 8 || // tecla de retroceso
+        keyCode == 9 || // tecla de tabulación
+        keyCode == 37 || // flecha izquierda
+        keyCode == 39 || // flecha derecha
+        keyCode == 46 // tecla de suprimir
+      ) {
+        // Permitir la entrada
+        return true;
+      } else {
+        // Detener la entrada
+        event.preventDefault();
+        return false;
+      }
+    },
+      validarCampos(){
+        var state = false;
+        if(!this.ticsForm.tipo_tics||this.ticsForm.tipo_tics =='' 
+          && !this.ticsForm.nivel_tics || this.ticsForm.nivel_tics == ''
+          && !this.ticsForm.fecha_emision || this.ticsForm.fecha_emision == ''
+          && !this.ticsForm.centro_estudio_id || this.ticsForm.centro_estudio_id == ''
+          && !this.ticsForm.pais_estudio_id || this.ticsForm.pais_estudio_id == ''){
+          this.show_mensaje("Falta completar campos");
+          state =true;  
         }
-        else console.log("Debe subir archivo");
+    if(state) 
+      return true; 
+    else 
+      return false;
       },
       verNombreArchivo(event) {
         this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
@@ -472,11 +550,9 @@
             "content-type": "multipart/form-data",
           },
         };
-        debugger;
         let formData = new FormData();
         formData.append("documento", this.files.file_doc);
         const json = JSON.stringify(this.ticsForm);
-        console.log("Lista de TICs",json);
         formData.append("ticsForm", json);
         this.load=true;
         if(this.rol != 5){
@@ -675,12 +751,6 @@
   </script>
   <style scoped>
   /* estilo label */
-    .label {
-      color: #74788D;
-      font-size: 14px;
-      font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
-    }
-    .input{
-      border: #74788D solid 1px;
-    }
+
+ 
   </style>

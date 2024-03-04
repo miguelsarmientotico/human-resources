@@ -23,11 +23,12 @@ class TempInfoVacuna extends Model
         'fabricante_lote',
         'lugar_direccion',
         'temp_persona_id',
+        'documento_legajo_id',
     ];
 
     public function documento_legajo()
     {
-        return $this->belongsTo(DocumentoLegajo::class);
+        return $this->belongsTo(DocumentoLegajo::class, 'documento_legajo_id', 'id');
     }
     public function tipo_vacuna(){
         return $this->belongsTo(TipoVacuna::class, 'tipo_vacuna_id', 'id');

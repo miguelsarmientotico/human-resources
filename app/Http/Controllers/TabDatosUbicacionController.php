@@ -87,6 +87,7 @@ class TabDatosUbicacionController extends Controller
   }
 
   public function finalizar(InfoValidacion $info_validacion){
+    
     try{
       $info_validacion->observacion = null;
       $info_validacion->update();
@@ -130,7 +131,7 @@ class TabDatosUbicacionController extends Controller
       ->where('tipo','D')
       ->orderBy('id', 'ASC')
       ->first();
-
+      \Log::info("Ingreseeeeeeeeeeeesssssssssssssssssssssssssssssssssssssssssssssss".$info_validacion);
     if($temp_direccion_N){
       if($info_direccion_N===null){
         $info_direccion_N = new InfoDireccion();

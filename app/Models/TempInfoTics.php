@@ -28,7 +28,8 @@ class TempInfoTics extends Model
         'creditos',
         'nro_horas',
         'fecha_inicio',
-        'fecha_fin'
+        'fecha_fin',
+        'fecha_emision'
     ];
 
     public function documento_legajo()

@@ -61,6 +61,7 @@ Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
 
 Route::name('ubigeos.')->prefix('ubigeos')->group(function () {
     Route::get('/paises', [UbigeoController::class, 'getPaises'])->name('paises');
+    Route::get('/paisesp', [UbigeoController::class, 'getPaisesP'])->name('paisesp');
     Route::get('/departamentos', [UbigeoController::class, 'getDepartamentos'])->name('departamentos');
     Route::get('/{dpto}/provincias', [UbigeoController::class, 'getProvincias'])->name('provincias');
     Route::get('/{prov}/distritos', [UbigeoController::class, 'getDistritos'])->name('distritos');
@@ -170,6 +171,9 @@ Route::name('estudios_trabajador.')->prefix('estudios_trabajador')->group(functi
 });
 Route::name('grados_trabajador.')->prefix('grados_trabajador')->group(function () {
     Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Grado'])->name('show');
+});
+Route::name('familiar_trabajador.')->prefix('familiar_trabajador')->group(function () {
+    Route::get('/show/{id}', [TrabajadorController::class, 'verInfo_Familiar'])->name('show');
 });
 Route::name('grados.')->prefix('grados')->group(function () {
     Route::get('/show/{id}', [PersonalController::class, 'verInfo_Grado'])->name('show');
