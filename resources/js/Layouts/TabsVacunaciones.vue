@@ -123,7 +123,7 @@
           <FormulateInput
             type="file"
             name="archivo"
-            label="Documentos de Vacunacion"
+            label="Documentos de Vacunacion:"
             help="Seleccione un PDF"
             upload-behavior="delayed"
             validation="mime:application/pdf"
@@ -218,12 +218,10 @@ export default {
       this.dataUpdate = {
         ...item,
         numero_dosis: parseInt(item.numero_dosis),
-        //archivo: [
-          //{
-            //name: 'manjaro.pdf',
-            //url: "http://via.placeholder.com/350x150.png"
-          //}
-        //],
+        archivo: [{
+          name: item.documento_legajo.archivo.alias,
+          url: 'http://via.placeholder.com/350x150.png'
+        }]
       };
     },
     handleFileChange: function(value){
@@ -260,7 +258,7 @@ export default {
         },
         
       });
-      this.emit('registro-completado');
+      //this.emit('registro-completado');
       this.$refs['modal-create'].hide();
       this.list(this.info_validacion_vacunaciones.id);
     },

@@ -66638,7 +66638,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       console.log('item update', item);
       this.dataUpdate = _objectSpread(_objectSpread({}, item), {}, {
         numero_dosis: parseInt(item.numero_dosis),
-        archivo: 'dd'
+        archivo: [{
+          name: item.documento_legajo.archivo.alias,
+          url: 'http://via.placeholder.com/350x150.png'
+        }]
       });
     },
     handleFileChange: function handleFileChange(value) {
@@ -66717,10 +66720,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               });
             case 5:
               res = _context3.sent;
-              this.emit('registro-completado');
+              //this.emit('registro-completado');
               this.$refs['modal-create'].hide();
               this.list(this.info_validacion_vacunaciones.id);
-            case 9:
+            case 8:
             case "end":
               return _context3.stop();
           }
@@ -118341,7 +118344,7 @@ var render = function render() {
     attrs: {
       type: "file",
       name: "archivo",
-      label: "Documentos de Vacunacion",
+      label: "Documentos de Vacunacion:",
       help: "Seleccione un PDF",
       "upload-behavior": "delayed",
       validation: "mime:application/pdf",

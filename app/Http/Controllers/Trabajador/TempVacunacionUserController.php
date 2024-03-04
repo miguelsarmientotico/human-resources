@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Hash;
 class TempVacunacionUserController extends Controller
 {
     public function findByInfoValidacionId($id){
-        $temp_info_vacunas = TempInfoVacuna::where('info_validacion_id', $id)->with('tipo_vacuna', 'documento_legajo')->get();
+        $temp_info_vacunas = TempInfoVacuna::where('info_validacion_id', $id)->with('tipo_vacuna', 'documento_legajo.archivo')->get();
         return $temp_info_vacunas;
     }
     public function create(Request $request){
