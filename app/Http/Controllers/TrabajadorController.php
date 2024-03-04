@@ -567,11 +567,12 @@ class TrabajadorController extends Controller
         // $automatizacion = new AutomatizacionController;
         // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
 
-        $info_validacion = Persona::select('info_validaciones.*')
-        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
-        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',1)->first();
+        $info_validacion = InfoValidacion::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.id', '=', 'info_validaciones.validacion_id')
+        ->join('personas', 'validaciones.persona_id', '=', 'personas.id')
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('info_validaciones.tipo_validacion_id', 1)
+        ->first();
 
         // \Log::info("info validacion = ".$info_validacion);
 
@@ -618,6 +619,7 @@ class TrabajadorController extends Controller
                     $registro_numero->temp_persona_id = $persona->id;
                     $registro_numero->save();
                 }
+                app()->call("App\Http\Controllers\\TabDatosPersonalesController@finalizar", ['info_validacion'=>$info_validacion]);
             }
             // $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             // $validacion = Validacione::where('persona_id',$person->id)->first();
@@ -629,6 +631,7 @@ class TrabajadorController extends Controller
             // ->first();
             // $info_validacion->estado_id=2;
             // $info_validacion->update();
+            
             \DB::commit();
             $msg = "Datos personales registrados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
@@ -679,7 +682,7 @@ class TrabajadorController extends Controller
             $personal->grupo_sanguineo = $request->grupo_sanguineo;
             \Log::info( $personal);
             $personal->update();
-
+           
             \DB::commit();
             $msg = "Datos Personales actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
@@ -741,12 +744,18 @@ class TrabajadorController extends Controller
         // $info_validacion->update();
 
         //
+        $info_validacion = InfoValidacion::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.id', '=', 'info_validaciones.validacion_id')
+        ->join('personas', 'validaciones.persona_id', '=', 'personas.id')
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('info_validaciones.tipo_validacion_id', 1)
+        ->first();
 
-        $info_validacion = Persona::select('info_validaciones.*')
-        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
-        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',1)->first();
+        // $info_validacion = Persona::select('info_validaciones.*')
+        // ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        // ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        // ->where('personas.correo_institucional', auth()->user()->email)->get()
+        // ->where('tipo_validacion_id',1)->first();
 
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
@@ -787,7 +796,9 @@ class TrabajadorController extends Controller
                 // }else{
                 // }
             }
-
+            // dd($registro_numero);
+            // \Log::info('Actualizado Numero');
+            app()->call("App\Http\Controllers\\TabDatosPersonalesController@finalizar", ['info_validacion'=>$info_validacion]);
             \DB::commit();
             $msg = "Numeros actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);

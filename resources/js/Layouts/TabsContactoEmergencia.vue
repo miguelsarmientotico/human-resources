@@ -635,7 +635,7 @@ export default {
               this.familia_id = response.data.familia_id;
               this.accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.emit('registro-completado');
+              // this.emit('registro-completado');
             }
           })
           .catch((error) => {
@@ -649,6 +649,7 @@ export default {
               this.familia_id = response.data.familia_id;
               this.accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
+              this.emit('registro-completado');
             }
           })
           .catch((error) => {
@@ -671,7 +672,7 @@ export default {
         .then(response => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
-          this.emit('registro-completado');
+          // this.emit('registro-completado');
         })
         .catch((error) => {
           console.log("Error: " + error);
@@ -682,6 +683,7 @@ export default {
         .then(response => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.emit('registro-completado');
         })
         .catch((error) => {
           console.log("Error: " + error);

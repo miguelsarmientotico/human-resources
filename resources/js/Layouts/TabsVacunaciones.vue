@@ -77,7 +77,7 @@
           <FormulateInput type="submit" name="guardar" />
         </FormulateForm>
       </b-modal>
-      <b-modal id="modal-update" centered title="Actualizar Vacunacion">
+      <b-modal ref="modal-update" id="modal-update" hide-footer centered title="Actualizar Vacunacion">
         <FormulateForm
           @submit="update"
           :values="dataUpdate"
@@ -130,7 +130,7 @@
             :validation-messages="{ required: 'El Documento es requerido' }"
             @input="handleFileChange"
           />
-          <FormulateInput type="submit" name="guardar" />
+          <FormulateInput type="submit" name="Actualizar" />
         </FormulateForm>
       </b-modal>
       <b-modal id="modal-detail" centered title="Detalle Vacunacion">
@@ -218,7 +218,12 @@ export default {
       this.dataUpdate = {
         ...item,
         numero_dosis: parseInt(item.numero_dosis),
-        archivo: 'dd',
+        archivo: [
+          {
+            name: 'manjaro.pdf',
+            url: "http://via.placeholder.com/350x150.png"
+          }
+        ],
       };
     },
     handleFileChange: function(value){
@@ -259,8 +264,9 @@ export default {
       this.$refs['modal-create'].hide();
       this.list(this.info_validacion_vacunaciones.id);
     },
-    update: async function(){
-      const res = await axios.patch(`escalafon/trabajador/vacunacion/${id}`);
+    update: async function(form){
+      console.log('form', form);
+      //const res = await axios.patch(`escalafon/trabajador/vacunacion/${id}`);
     },
     remove: async function(id){
       const res = await axios.delete(`escalafon/trabajador/vacunacion/${id}`);

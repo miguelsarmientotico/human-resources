@@ -19,9 +19,11 @@
       </div>
     </div>
     <div class="card">
-      <div class="card-header" style="background: #B1EDE8;">
+      <div class="card-header2">
+        <i class="fas fa-bell" aria-hidden="true"></i>
         <h5 class="mb-0">Complete todos sus datos y suba todos los documentos de los cuales disponga.</h5>
       </div>
+    
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
@@ -660,6 +662,7 @@ export default {
         { completado: false, infoData: null },  // Tab 9
         { completado: false, infoData: null },  // Tab 10
         { completado: false, infoData: null },  // Tab 11
+        { completado: false, infoData: null },
       ],
       formdeclaracion_jurada:
       {
@@ -935,4 +938,26 @@ export default {
 .line-break {
   /* Ajusta este valor para controlar el espaciado */
 }
+.card-header2 {
+  background-color: #bfc9c8;
+  padding: 20px; /* Aumentar el espaciado para mejorar la legibilidad */
+  border-radius: 10px; /* Bordes más suaves */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada */
+  display: flex; /* Usar flexbox para alinear los elementos en una fila */
+  align-items: center; /* Alinear verticalmente los elementos */
+}
+
+.card-header2 i {
+  margin-right: 10px; /* Espacio entre el ícono y el texto */
+  font-size: 2rem; /* Tamaño del ícono */
+  color: #333; /* Color del ícono */
+}
+
+.card-header2 h5 {
+  margin: 0; /* Eliminar el margen predeterminado del encabezado */
+  color: #333; /* Color del texto */
+  font-size: 1.2rem; /* Tamaño de fuente */
+  font-weight: bold; /* Hacer el texto más audaz */
+}
+
 </style>

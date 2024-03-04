@@ -55303,7 +55303,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             _this6.familia_id = response.data.familia_id;
             _this6.accion = "Mostrar";
             _this6.show_mensaje(response.data.mensaje, response.data.status);
-            _this6.emit('registro-completado');
+            // this.emit('registro-completado');
           }
         })["catch"](function (error) {
           console.log("Error: " + error);
@@ -55314,6 +55314,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             _this6.familia_id = response.data.familia_id;
             _this6.accion = "Mostrar";
             _this6.show_mensaje(response.data.mensaje, response.data.status);
+            _this6.emit('registro-completado');
           }
         })["catch"](function (error) {
           console.log("Error: " + error);
@@ -55333,7 +55334,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         axios.post(route("escalafon.actualizar_contacto_emergencia", id_familia), formulario).then(function (response) {
           _this7.accion = "Mostrar";
           _this7.show_mensaje(response.data.mensaje, response.data.status);
-          _this7.emit('registro-completado');
+          // this.emit('registro-completado');
         })["catch"](function (error) {
           console.log("Error: " + error);
         });
@@ -55341,6 +55342,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         axios.post(route("trabajador.actualizar_contacto_emergencia", id_familia), formulario).then(function (response) {
           _this7.accion = "Mostrar";
           _this7.show_mensaje(response.data.mensaje, response.data.status);
+          _this7.emit('registro-completado');
         })["catch"](function (error) {
           console.log("Error: " + error);
         });
@@ -61113,6 +61115,7 @@ __webpack_require__.r(__webpack_exports__);
           if (_this2.files.file_doc != null) _this2.has_file = true;
           _this2.accion = "Mostrar";
           _this2.show_mensaje(response.data.mensaje, response.data.status);
+          _this2.emit('registro-completado');
           _this2.$forceUpdate();
         }
       })["catch"](function (error) {
@@ -61151,6 +61154,7 @@ __webpack_require__.r(__webpack_exports__);
         if (_this3.files.file_doc != null) _this3.has_file = true;
         _this3.accion = "Mostrar";
         _this3.show_mensaje(response.data.mensaje, response.data.status);
+        _this3.emit('registro-completado');
         _this3.$forceUpdate();
       })["catch"](function (error) {
         _this3.$forceUpdate();
@@ -61263,6 +61267,7 @@ __webpack_require__.r(__webpack_exports__);
           if (_this2.files.file_doc != null) _this2.has_file = true;
           _this2.accion = "Mostrar";
           _this2.show_mensaje(response.data.mensaje, response.data.status);
+          _this2.emit('registro-completado');
           _this2.$forceUpdate();
         }
       })["catch"](function (error) {
@@ -61301,6 +61306,7 @@ __webpack_require__.r(__webpack_exports__);
         if (_this3.files.file_doc != null) _this3.has_file = true;
         _this3.accion = "Mostrar";
         _this3.show_mensaje(response.data.mensaje, response.data.status);
+        _this3.emit('registro-completado');
         _this3.$forceUpdate();
       })["catch"](function (error) {
         _this3.$forceUpdate();
@@ -66726,22 +66732,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return create;
     }(),
     update: function () {
-      var _update = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var res;
+      var _update = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4(form) {
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
-              _context4.next = 2;
-              return axios.patch("escalafon/trabajador/vacunacion/".concat(id));
-            case 2:
-              res = _context4.sent;
-            case 3:
+              console.log('form', form);
+              //const res = await axios.patch(`escalafon/trabajador/vacunacion/${id}`);
+            case 1:
             case "end":
               return _context4.stop();
           }
         }, _callee4);
       }));
-      function update() {
+      function update(_x3) {
         return _update.apply(this, arguments);
       }
       return update;
@@ -66763,7 +66766,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           }
         }, _callee5, this);
       }));
-      function remove(_x3) {
+      function remove(_x4) {
         return _remove.apply(this, arguments);
       }
       return remove;
@@ -97624,9 +97627,12 @@ __webpack_require__.r(__webpack_exports__);
       {
         completado: false,
         infoData: null
-      } // Tab 11
-      ],
-
+      },
+      // Tab 11
+      {
+        completado: false,
+        infoData: null
+      }],
       formdeclaracion_jurada: {
         sesion: null,
         declaracion_jurada: null
@@ -118267,8 +118273,10 @@ var render = function render() {
       name: "guardar"
     }
   })], 1)], 1), _vm._v(" "), _c("b-modal", {
+    ref: "modal-update",
     attrs: {
       id: "modal-update",
+      "hide-footer": "",
       centered: "",
       title: "Actualizar Vacunacion"
     }
@@ -118347,7 +118355,7 @@ var render = function render() {
   }), _vm._v(" "), _c("FormulateInput", {
     attrs: {
       type: "submit",
-      name: "guardar"
+      name: "Actualizar"
     }
   })], 1)], 1), _vm._v(" "), _c("b-modal", {
     attrs: {
@@ -178240,11 +178248,13 @@ var render = function render() {
   }, [_vm._v("Aceptar")])], 1)])])], 1)]), _vm._v(" "), _c("div", {
     staticClass: "card"
   }, [_c("div", {
-    staticClass: "card-header",
-    staticStyle: {
-      background: "#B1EDE8"
+    staticClass: "card-header2"
+  }, [_c("i", {
+    staticClass: "fas fa-bell",
+    attrs: {
+      "aria-hidden": "true"
     }
-  }, [_c("h5", {
+  }), _vm._v(" "), _c("h5", {
     staticClass: "mb-0"
   }, [_vm._v("Complete todos sus datos y suba todos los documentos de los cuales disponga.")])]), _vm._v(" "), _c("div", {
     staticClass: "card-header"
@@ -246044,7 +246054,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n[data-v-2413cab6] .nav-pills .mytab .nav-link:not(.active) {\n  background-color: #f6f6f6 !important;\n}\n[data-v-2413cab6] .nav-pills .mytab .nav-link {\n  background-color: #64001d !important;\n}\n.tab-content>.tab-pane[data-v-2413cab6] {\n  border: 1px solid;\n  border-left: 0px none;\n  border-color: #f6f6f6;\n}\n.btn-secondary[data-v-2413cab6] {\n  color: white !important;\n  background-color: #64001d !important;\n  border-color: #380000 !important;\n  margin-top: 1.75rem !important;\n}\n\n/* ESTILO STEPPER */\n.card-style[data-v-2413cab6] {\n  width: 90%;\n  margin: 0 auto;\n}\n.declaration-content[data-v-2413cab6] {\n  text-align: justify;\n  font-size: 16px;\n  line-height: 1.5;\n  padding: 20px;\n}\n.highlight[data-v-2413cab6] {\n  background-color: #ffeeba;\n}\n.declaration-text[data-v-2413cab6] {\n  margin-bottom: 20px;\n}\n.modal-ok-button[data-v-2413cab6] {\n  display: block;\n  margin: 30px auto 0;\n  text-align: center;\n}\n.declaration-signature[data-v-2413cab6] {\n  text-align: right;\n  margin-top: 40px;\n  font-style: italic;\n}\n.modal-title[data-v-2413cab6] {\n  text-align: center;\n}\n.custom-modal-width[data-v-2413cab6] {\n  max-width: 1500px;\n  /* Cambia este valor según tus necesidades */\n  width: 100%;\n  /* Para asegurar que el contenido se ajuste en dispositivos pequeños */\n}\n.divider[data-v-2413cab6] {\n  border-top: 1px solid #dee2e6;\n  margin: 1rem 0;\n}\n.elegant-alert[data-v-2413cab6] {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  padding: 20px;\n  border: 1px solid #000;\n  border-radius: 8px;\n  background-color: #f7f7f7;\n  max-width: 500px;\n  margin: 0 auto;\n}\n.elegant-alert p[data-v-2413cab6] {\n  color: #000;\n  margin: 5px 0;\n}\n.elegant-alert p[data-v-2413cab6]:first-child {\n  margin-top: 0;\n}\n.elegant-alert p[data-v-2413cab6]:last-child {\n  margin-bottom: 0;\n}\n.line-break[data-v-2413cab6] {\n  /* Ajusta este valor para controlar el espaciado */\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n[data-v-2413cab6] .nav-pills .mytab .nav-link:not(.active) {\n  background-color: #f6f6f6 !important;\n}\n[data-v-2413cab6] .nav-pills .mytab .nav-link {\n  background-color: #64001d !important;\n}\n.tab-content>.tab-pane[data-v-2413cab6] {\n  border: 1px solid;\n  border-left: 0px none;\n  border-color: #f6f6f6;\n}\n.btn-secondary[data-v-2413cab6] {\n  color: white !important;\n  background-color: #64001d !important;\n  border-color: #380000 !important;\n  margin-top: 1.75rem !important;\n}\n\n/* ESTILO STEPPER */\n.card-style[data-v-2413cab6] {\n  width: 90%;\n  margin: 0 auto;\n}\n.declaration-content[data-v-2413cab6] {\n  text-align: justify;\n  font-size: 16px;\n  line-height: 1.5;\n  padding: 20px;\n}\n.highlight[data-v-2413cab6] {\n  background-color: #ffeeba;\n}\n.declaration-text[data-v-2413cab6] {\n  margin-bottom: 20px;\n}\n.modal-ok-button[data-v-2413cab6] {\n  display: block;\n  margin: 30px auto 0;\n  text-align: center;\n}\n.declaration-signature[data-v-2413cab6] {\n  text-align: right;\n  margin-top: 40px;\n  font-style: italic;\n}\n.modal-title[data-v-2413cab6] {\n  text-align: center;\n}\n.custom-modal-width[data-v-2413cab6] {\n  max-width: 1500px;\n  /* Cambia este valor según tus necesidades */\n  width: 100%;\n  /* Para asegurar que el contenido se ajuste en dispositivos pequeños */\n}\n.divider[data-v-2413cab6] {\n  border-top: 1px solid #dee2e6;\n  margin: 1rem 0;\n}\n.elegant-alert[data-v-2413cab6] {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  padding: 20px;\n  border: 1px solid #000;\n  border-radius: 8px;\n  background-color: #f7f7f7;\n  max-width: 500px;\n  margin: 0 auto;\n}\n.elegant-alert p[data-v-2413cab6] {\n  color: #000;\n  margin: 5px 0;\n}\n.elegant-alert p[data-v-2413cab6]:first-child {\n  margin-top: 0;\n}\n.elegant-alert p[data-v-2413cab6]:last-child {\n  margin-bottom: 0;\n}\n.line-break[data-v-2413cab6] {\n  /* Ajusta este valor para controlar el espaciado */\n}\n.card-header2[data-v-2413cab6] {\n  background-color: #bfc9c8;\n  padding: 20px; /* Aumentar el espaciado para mejorar la legibilidad */\n  border-radius: 10px; /* Bordes más suaves */\n  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada */\n  display: flex; /* Usar flexbox para alinear los elementos en una fila */\n  align-items: center; /* Alinear verticalmente los elementos */\n}\n.card-header2 i[data-v-2413cab6] {\n  margin-right: 10px; /* Espacio entre el ícono y el texto */\n  font-size: 2rem; /* Tamaño del ícono */\n  color: #333; /* Color del ícono */\n}\n.card-header2 h5[data-v-2413cab6] {\n  margin: 0; /* Eliminar el margen predeterminado del encabezado */\n  color: #333; /* Color del texto */\n  font-size: 1.2rem; /* Tamaño de fuente */\n  font-weight: bold; /* Hacer el texto más audaz */\n}\n\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
