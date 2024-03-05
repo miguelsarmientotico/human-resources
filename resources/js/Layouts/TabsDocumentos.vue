@@ -42,7 +42,7 @@
             class="label"
             invalid-feedback="Debe ingresar el numero de documento"
             >
-                <b-form-input
+              <b-form-input
                 id="input-8"
                 class="input"
                 v-model="documentoForm.numero_documento"
@@ -51,9 +51,15 @@
                 :formatter="formatter"
                 :readonly="accion == 'Mostrar'"
                 trim
-                ></b-form-input>
+              ></b-form-input>
+              <label>
+                <p v-b-modal.modal-1 class="text-primary">Mi documento no tiene numero</p>
+              </label>
             </b-form-group>
           </b-col>
+          <b-modal id="modal-1" title="Mensaje">
+            <p class="my-4">Si el documento que presenta no contiene numero, puede colocar el numero de su Documento de Identidad</p>
+          </b-modal>
           <b-col v-if="!statusCaducidad">
             <b-form-group id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"
             :state="validar_fechaV"
@@ -296,7 +302,7 @@
         <b-row>
           <b-col class="text-center">
             <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
-            <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
+            <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success" :disabled="estado_boton_registro"
             >
               Registrar
             </b-button>
@@ -306,7 +312,7 @@
               variant="warning"
               >Editar</b-button
             >
-            <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
+            <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success" :disabled="estado_boton_registro">
               Actualizar
             </b-button>
           </b-col>
@@ -328,6 +334,7 @@ export default {
   },
   data() {
     return {
+      estado_boton_registro: false,
       statusCaducidad: false,
       type: 'date',
       documento_id: null,
@@ -344,7 +351,7 @@ export default {
       documentoForm: {
         tipo_documento_id: null,
         numero_documento: null,
-        fecha_vencimiento: null,
+        fecha_vencimiento: new Date().toISOString().slice(0, 10),
         servicio_militar: false,
         arma_militar: null,
         clase_militar: null,
@@ -354,6 +361,9 @@ export default {
         es_principal: this.principal,
         tipo_documento_legajo_id: 1,
         desclaracion_jurada:null,
+        actualizar_archivo:false,
+        documento_legajo_id:null
+
       },
       files: {
         status_doc: null,
@@ -373,6 +383,9 @@ export default {
     if (!this.info_documento || !this.info_documento.id) {
       this.accion = "Crear";
     } else {
+      if(!this.info_documento.fecha_vencimiento){
+        this.statusCaducidad = true;
+      }
       this.documentoForm = {
         tipo_documento_id: this.info_documento.tipo_documento_id,
         numero_documento: this.info_documento.numero_documento,
@@ -384,7 +397,9 @@ export default {
         categoria_licencia: this.info_documento.categoria_licencia,
         persona_id: this.persona_id,
         es_principal: this.principal,
+        documento_legajo_id:this.info_documento.documento_legajo_id,
         tipo_documento_legajo_id: 1,
+        actualizar_archivo:false
         
       };
       // console.log("soy",this.documentoForm.tipo_documento_id);
@@ -445,6 +460,7 @@ export default {
   },
   methods: {
     validar(){
+      this.estado_boton_registro = true;
       this.state_registro = true;
 
       if(this.validar_tipoD == false || this.validar_numD == false  || this.validar_discapacidadT == false )
@@ -486,6 +502,8 @@ export default {
       this.tamaño_maximo_archivo = (event.target.files[0].size < 10000000) ? true : false; 
       if(this.es_pdf && this.tamaño_maximo_archivo){
         this.$forceUpdate();
+
+        this.documentoForm.actualizar_archivo = true;
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
         this.has_file = true;
@@ -514,6 +532,7 @@ export default {
             this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
+            this.estado_boton_registro = false;
           }
         })
         .catch((error) => {
@@ -532,6 +551,7 @@ export default {
             this.$emit('flag_update_label_documento', this.flag_update_label_documento)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
+            this.estado_boton_registro = false;
           }
         })
         .catch((error) => {
@@ -562,6 +582,7 @@ export default {
           this.flag_is_escalafon = true;
           this.$emit('flag_is_escalafon', this.flag_is_escalafon)
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.estado_boton_registro = false;
         })
         .catch((error) => {
           this.$forceUpdate();
@@ -577,6 +598,7 @@ export default {
           this.flag_update_label_documento = true;
           this.$emit('flag_update_label_documento', this.flag_update_label_documento)
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.estado_boton_registro = false;
         })
         .catch((error) => {
           this.$forceUpdate();

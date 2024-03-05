@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\Archivo;
+use App\Models\DocumentoIdentidad;
 
 class DocumentosController extends Controller 
 {
@@ -48,6 +49,14 @@ class DocumentosController extends Controller
       //return response()->json(['status' => false, 'mensaje' => $msg]);
     }
   }
+  public function buscarDocumentoIdentidad($numero_dni){
+     
+    $busqueda_dni = DocumentoIdentidad::where('numero_documento',$numero_dni)->first();
+    $encontro = $busqueda_dni ? "true":"false";
+    return $encontro;
+  }
+
+
 
 }
 

@@ -135,10 +135,12 @@ class TabDatosPersonalesController extends Controller
       ->where('info_validacion_id', $info_validacion->id)
       ->orderBy('id','ASC')
       ->get();
+    //dd($temp_info_numeros);
     $info_numeros = InfoNumeros::select('*')
       ->where('persona_id', $persona->id)
       ->orderBy('id','ASC')
       ->get();
+    //dd($info_numeros);
     $index = 0 ;
     foreach($info_numeros as $info_numero){
       if($temp_info_numeros->has($index)){

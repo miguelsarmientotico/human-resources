@@ -20,50 +20,50 @@
          variant="secondary">Datos Personales del familiar</h5>
       
       </b-col>
-      <!-- <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="3">
-        <h5 style="margin-top:0.2rem; font-size: 12px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-         variant="secondary">Es Cónyuge?:</h5>
-      </b-col > -->
-      <!-- <b-col v-if="this.tipo_familiar == 1" class="text-right" cols="1">
-         <b-form-checkbox switch size="sm"
-          :disabled="this.tipo_familiar != 1 || accion == 'Mostrar'"
-          v-model="switch_conyuge"
-          style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
-          variant="secondary"></b-form-checkbox>
+    </b-row>
+    <b-row v-if="flag_buscar_dni">
+      <!-- Columna para el formulario -->
+      <b-col cols="12">
+        <b-alert show variant="primary" class="search-alert">
+          <b-container fluid>
+            <b-row>
+              <b-col cols="10">
+                <b-form-group class="search-input">
+                  <b-form-input
+                    required
+                    v-model="num_dni"
+                    placeholder="Ingrese número de DNI"
+                    @keypress="isNumber"
+                    maxlength="8"
+                    autocomplete="off"
+                  ></b-form-input>
+                </b-form-group>
+              </b-col>
+              <b-col cols="2" class="text-right">
+                <b-button variant="dark" @click="obtenerInformacionPersona(num_dni)">
+                  <b-icon icon="search"></b-icon>
+                </b-button>
+              </b-col>
+            </b-row>
+          </b-container>
+        </b-alert>
+      </b-col>
+      
+      
+      
+      <!-- Columna para la foto en base64 -->
+      <!-- <b-col cols="2">
+        <img v-if="imagenBase64" :src="imagenBase64" alt="Imagen Base64" style="max-width: 100%; max-height: 100%;">
       </b-col> -->
     </b-row>
-            <b-row v-if="this.flag_buscar_dni == true">
+    
+            <b-row class="text-center">
               <b-col>
-                <b-alert show variant="dark">
-                  <b-container fluid style="margin-bottom: -1rem">
-                    <b-row>
-                      <b-col cols="11">
-                        <b-form-group
-                        class="label"
-                        >
-                          <b-form-input
-                            required
-                            v-model="num_dni"
-                            placeholder="Ingrese número de documento nacional de identidad (D.N.I)"
-                            @keypress="isNumber"
-                            maxlength="8"
-                            autocomplete="off"
-                            size="sm"
-                          ></b-form-input>
-                        </b-form-group>
-                      </b-col>
-                      <b-col cols="1" class="text-right">
-                          <b-button size="sm" style="background-color:#64001D !important;" @click="getNameFromApisPeru(num_dni)" 
-                            ><b-icon icon="search"
-                          ><span>BUSCAR</span></b-icon>
-                          </b-button>
-                      </b-col>
-                    </b-row>
-                  </b-container>
-                </b-alert>
+                <b-spinner v-if="loadCarga"  variant="primary" ></b-spinner>
               </b-col>
-           
             </b-row>
+          
+           
             <b-row>
               <b-col>
                 <b-form-group id="input-group-24" label="Tipo Familiar" label-for="input-24"
@@ -73,7 +73,7 @@
                       v-model="familiarForm.tipoFamilia"
                       :options="optionTipoFamilia"
                       :disabled="accion == 'Mostrar'"
-                      class="input mt-0"
+                      :state="validar_input2(familiarForm.tipoFamilia)"
                       trim
                       >
                       <template v-slot:first>
@@ -93,13 +93,13 @@
                 >
                     <b-form-input
                     id="input-7"
-                    class="input"
                     v-model="familiarForm.nombres"
                     placeholder="Ingrese nombre"
                     autocomplete="off"
-                    :readonly="accion == 'Mostrar'"
+                    :readonly="disabledFamiliar"
                     @keypress="isText($event)"
                     :formatter="formatter"
+                    :state="validar_input(familiarForm.nombres)"
                     trim
                     ></b-form-input>
                 </b-form-group>
@@ -112,12 +112,12 @@
                 >
                     <b-form-input
                     id="input-8"
-                    class="input"
                     v-model="familiarForm.apellido_paterno"
                     placeholder="Ingrese apellido paterno"
-                    :readonly="accion == 'Mostrar'"
+                    :readonly="disabledFamiliar"
                     @keypress="isText($event)"
                     :formatter="formatter"
+                    :state="validar_input(familiarForm.apellido_paterno)"
                     autocomplete="off"
                     trim
                     ></b-form-input>
@@ -135,35 +135,34 @@
                     id="input-9"
                     v-model="familiarForm.apellido_materno"
                     :formatter="formatter"
-                    class="input"
                     placeholder="Ingrese apellido materno"
-                    :readonly="accion == 'Mostrar'"
+                    :readonly="disabledFamiliar"
                     @keypress="isText($event)"
                     autocomplete="off"
+                    :state="validar_input(familiarForm.apellido_materno)"
                     trim
                     ></b-form-input>
                 </b-form-group>
               </b-col>
               <b-col>
-                <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10"
-                :state="validar_nacionalidad"
-                style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
-                invalid-feedback="Debe seleccionar el pais"        
+                <b-form-group id="input-group-14" label="D.N.I.:" label-for="input-14"
+                  :state="validar_dniP"
+                  class="label"
+                  invalid-feedback="Debe registrar DNI"  
                 >
-                  <v-select 
-                  v-model="familiarForm.nacionalidad"
-                  :options="optionPais"
-                  label="text"
-                  value="value"
-                  style="border-radius:8px;"
-                  :reduce="(pais) => pais.value"
-                  placeholder="Búsqueda por nombre de país"
-                  :disabled="accion == 'Mostrar'"
-                  class="mt-0 input"
-                  trim
-                />
+                    <b-form-input
+                      v-model="familiarForm.number_dni"
+                      :readonly="disabledFamiliar"
+                      placeholder="Ingrese número D.N.I."
+                      autocomplete="off"
+                      :state="validar_input(familiarForm.number_dni)"
+                      :formatter="formatter_minus"
+                      trim
+
+                    ></b-form-input>
                 </b-form-group>
-              </b-col>
+            </b-col>
+            
             </b-row>
             <b-row>
               <b-col>
@@ -199,22 +198,11 @@
                 :state="validar_fechaN"
                 class="label"
                 invalid-feedback="Debe seleccionar la fecha de nacimiento">
-                  <!-- <b-form-datepicker
-                    id="example-datepicker"
-                    v-model="familiarForm.fecha_nacimiento"
-                    :disabled="accion == 'Mostrar'"
-                    locale="es-ES"
-                    autocomplete="off"
-                    class="input"
-                    placeholder="Seleccione fecha"
-                    :date-format-options="{ year: 'numeric', month: 'numeric', day: 'numeric' }"
-                    trim
-                  >
-                  </b-form-datepicker>  -->
                   <b-form-input
                       :id="`type-${type}`"
                       type="date"
                       v-model="familiarForm.fecha_nacimiento"
+                      :state="validar_input(familiarForm.fecha_nacimiento)"
                       :disabled="accion == 'Mostrar'"
                       placeholder="Fijar fecha"
                       locale="es-ES"
@@ -224,72 +212,10 @@
               </b-col>
             </b-row>
             <b-row>
-              <!-- <b-col>
-                <b-form-group id="input-group-17" label="Estado Civil:" label-for="input-17"
-                  :state="validar_EstadoC"
-                  class="label"
-                  invalid-feedback="Debe seleccionar el estado civil"  
-                >
-                    <b-form-select 
-                      v-model="familiarForm.estado_civil" 
-                      :disabled="accion == 'Mostrar'"
-                      :options="optionEstadoCivil"
-                      class="input mt-0"
-                      trim
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione estado civil</option>
-                      </template>
-                    </b-form-select>
-                </b-form-group>
-                
-              </b-col> -->
-              
+  
             </b-row>
            
-            <!--<b-row>
-               <b-col>
-                <b-form-group id="input-group-16" label="Celular:" label-for="input-16"
-                :state="validar_celular"
-                class="label"
-                invalid-feedback="Debe ingresar el número celular"  
-                >
-                    <b-form-input
-                    id="input-16"
-                    v-model="familiarForm.celular"
-                    placeholder="Ingrese numero celular"
-                    :readonly="accion == 'Mostrar'"
-                    autocomplete="off"
-                    type="text"
-                    @keypress="isNumber($event)"
-                    trim
-                    class="input"
-                    ></b-form-input>
-                </b-form-group>
-              </b-col> -->
-              <!-- <b-col>
-                <b-form-group id="input-group-15" label="Teléfono:" label-for="input-15"
-                :state="validar_telefono"
-                class="label"
-                invalid-feedback="Debe ingresar el número teléfono"  
-                >
-                    <b-form-input
-                    id="input-15"
-                    v-model="familiarForm.telefono"
-                    placeholder="Ingrese numero de telefóno"
-                    :readonly="accion == 'Mostrar'"
-                    autocomplete="off"
-                    class="input"
-                    type="text"
-                    @keypress="isNumber($event)"
-                    trim
-                    ></b-form-input>
-                    <div v-if="$page.props.errors.telefono" class="text-danger">
-                    {{ $page.props.errors.telefono }}
-                    </div>
-                </b-form-group>                
-              </b-col> 
-            </b-row>-->
+           
             <b-row>
               <b-col>
                 <b-form-group id="input-group-18" label="Grupo Sanguineo:" label-for="input-18"
@@ -300,7 +226,7 @@
                       v-model="familiarForm.grupo_sanguineo"
                       :disabled="accion == 'Mostrar'"
                       :options="optionGrupoSanguineo"
-                      class="input mt-0"
+                      :state="validar_input(familiarForm.grupo_sanguineo)"
                       trim
                       >
                       <template v-slot:first>
@@ -357,30 +283,35 @@
                 </b-form-group>
               </b-col>
               <b-col>
-                  <b-form-group id="input-group-14" label="D.N.I.:" label-for="input-14"
-                    class="label"
-                  >
-                      <b-form-input
-                        v-model="familiarForm.number_dni"
-                        :readonly="accion == 'Mostrar' || accion == 'Crear'"
-                        placeholder="Ingrese número D.N.I."
-                        autocomplete="off"
-                        :formatter="formatter_minus"
-                        trim
-                        class="input"
-                      ></b-form-input>
-                  </b-form-group>
+                <b-form-group id="input-group-10" label="Nacionalidad:" label-for="input-10"
+                :state="validar_nacionalidad"
+                style="color: #74788D; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; font-size: 14px;"
+                invalid-feedback="Debe seleccionar el pais"        
+                >
+                  <v-select 
+                  v-model="familiarForm.nacionalidad"
+                  :options="optionPais"
+                  label="text"
+                  value="value"
+                  style="border-radius:8px;"
+                  :reduce="(pais) => pais.value"
+                  placeholder="Búsqueda por nombre de país"
+                  :disabled="accion == 'Mostrar'"
+                  class="mt-0 input"
+                  trim
+                />
+                </b-form-group>
               </b-col>
             </b-row>
             <hr>
             <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 1.75rem;"
-         variant="secondary">Lugar de Nacimiento del {{ tipo }}</h5>
+         variant="secondary">Lugar de Nacimiento del Familiar</h5>
             <b-row>
               <b-col>
                 <b-form-group id="input-group-21" label="País:" label-for="input-21">
                   <v-select
                     v-model="form.paisN"
-                    :options="optionPais"
+                    :options="optionPaisP"
                     label="text"
                     value="value"
                     :reduce="(pais) => pais.value"
@@ -401,7 +332,7 @@
                       v-model="form.departamentoN" 
                       :options="optionDepartamentoN"
                       :disabled="accion == 'Mostrar'"
-                      class="input mt-0"
+                      :state="validar_input2(form.departamentoN)"
                       aria-describedby="input-live-feedback"
                       trim
                       >
@@ -422,7 +353,7 @@
                       v-model="form.provinciaN" 
                       :options="optionProvinciaN"
                       :disabled="accion == 'Mostrar'"
-                      class="input mt-0"
+                      :state="validar_input2(form.provinciaN)"
                       trim
                       >
                       <template v-slot:first>
@@ -440,7 +371,7 @@
                       v-model="form_nacimiento.ubigeo_id" 
                       :options="optionDistritoN"
                       :disabled="accion == 'Mostrar'"
-                      class="input mt-0"
+                      :state="validar_input2(form_nacimiento.ubigeo_id)"
                       trim
                       >
                       <template v-slot:first>
@@ -492,7 +423,7 @@
               <b-row>
                   <b-col class="text-left">
                     <label for="duration" style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 0.5rem;"
-                     variant="secondary">Número de celular y/o teléfono del {{ tipo }}</label>
+                     variant="secondary">Número de celular y/o teléfono del Familiar</label>
                   </b-col>
                   <!-- <b-col class="text-right" v-if="info_numeros != undefined">
                     <b-button v-if="i >= info_numeros.length" style="background-color:white; border-color:white" @click="remove(i)" size="sm">
@@ -523,15 +454,27 @@
                   class="label"
                   invalid-feedback="Debe ingresar descripcion del telefono"
                   >
-                    <b-form-input
-                    v-model="input.descripcion"
-                    :formatter="formatter"
-                    :readonly="accion == 'Mostrar'"
-                    class="input"
-                    placeholder="Ingrese descripción del telefóno y/o celular"
-                    autocomplete="off"
-                    trim
-                    ></b-form-input>
+                    <!-- <b-form-input
+                      v-model="input.descripcion"
+                      :formatter="formatter"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Ingrese descripción del telefóno y/o celular"
+                      autocomplete="off"
+                      trim
+                    ></b-form-input> -->
+                    <b-form-select
+                      v-model="input.descripcion"
+                      :disabled="accion == 'Mostrar'"
+                      class="input mt-0"
+                      :options="optionTelefono"
+                      trim
+                      v-b-tooltip.hover title="Seleccione la caracteristica de su numero"
+                      >
+                      <template v-slot:first> 
+                        <option :value="null" disabled>Seleccione tipo de telefono</option>
+                      </template>
+                  </b-form-select>
                   </b-form-group>
                 </b-col>
                 <b-col cols="3">
@@ -671,6 +614,7 @@ export default {
         status_doc: null,
         file_doc: null,
       },
+      disabledFamiliar:true,
       tamaño_maximo_archivo:null,
       es_pdf:null,
       switch_conyuge: false,
@@ -680,6 +624,7 @@ export default {
       flag_update_label_familiar:false,
       familia_id: null,
       accion: "",
+      loadCarga:false,
       familiarForm: {
         tipoFamilia:null,
         nombres: null,
@@ -696,6 +641,7 @@ export default {
         es_unsa: null,
         desclaracion_jurada:null,
         number_dni:null,
+        numero_documento:null,
       },
       form_nacimiento: {
         ubigeo_id: null,
@@ -717,7 +663,9 @@ export default {
         departamentoN: null,
         provinciaN: null,
       },
+      imagenBase64:null,
       optionPais:[],
+      optionPaisP:[],
       optionDepartamentoN:[],
       optionProvinciaN:[],
       optionDistritoN: [],
@@ -731,6 +679,10 @@ export default {
       ],
       tipo: null,
       state_registro: false,
+      optionTelefono:[
+        { value: 'PROPIO', text: 'PROPIO' },
+        { value: 'INSTITUCIONAL', text: 'INSTITUCIONAL' },
+      ],
       optionGrupoSanguineo: [
           // { value: 'A', text: 'A' },
           // { value: 'B', text: 'B' },
@@ -760,13 +712,13 @@ export default {
       this.state_check = true;    
     // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
+ 
   created() {
-    //console.log("El tipo familiar", loadTipoFamiliar());
+
     this.loadTipoFamiliar();
-    //console.log("info_familiar", this.info_familiar);
+    this.loadPaisesP();
     this.loadPaises();
     this.loadDepartamentos();
-    //console.log("info_familiar:", this.info_familiar);
     if(!this.info_familiar || !this.info_familiar.id){
       this.accion = "Crear";
       this.flag_buscar_dni = true;
@@ -781,6 +733,7 @@ export default {
         fecha_nacimiento: this.info_familiar.fecha_nacimiento,
         correo_principal: this.info_familiar.correo_principal,
         tipoFamilia :this.info_familiar.tipo_familiar_id,
+        // numero_documento:this.info_familiar.numero_documento,
         // telefono: this.info_familiar.telefono,
         // celular: this.info_familiar.celular,
         estado_civil: this.info_familiar.estado_civil,
@@ -795,6 +748,7 @@ export default {
         tipo: 'N',
         persona_id: this.persona_id,
       }
+      
       if(this.info_familiar.id!=null){
         if(this.rol!=5){
           this.numeroForm[0] = {
@@ -840,6 +794,11 @@ export default {
       if(this.state_registro)
         return (this.familiarForm.nombres == null) ? false : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length <= 50;
       return (this.familiarForm.nombres == null) ? null : this.familiarForm.nombres.length > 0 && this.familiarForm.nombres.length <= 50;
+    },
+    validar_dniP() {
+      if(this.state_registro)
+        return (this.familiarForm.number_dni == null) ? false : this.familiarForm.number_dni.length > 0 && this.familiarForm.number_dni.length <= 50;
+      return (this.familiarForm.number_dni == null) ? null : this.familiarForm.number_dni.length > 0 && this.familiarForm.number_dni.length <= 50;
     },
     validar_apellidoP() {
       if(this.state_registro)
@@ -940,8 +899,8 @@ export default {
     },
     "form.paisN" (val) {
       if (this.form.paisN != "PERU") {
-        if(this.optionPais.length){
-          var found = this.optionPais.find((element) => element.value == this.form.paisN);
+        if(this.optionPaisP.length){
+          var found = this.optionPaisP.find((element) => element.value == this.form.paisN);
           this.form_nacimiento.ubigeo_id = found.id;
         }
       } else {
@@ -952,6 +911,14 @@ export default {
     },
   },
   methods: {
+    validar_input2(param){
+      
+      // console.log("Migue",param.length);
+      if (this.state_registro){
+        return (param == null) ? false :param > 0 ;
+      }
+      return param == null ? null: param > 0;
+    },
     verNombreArchivo(event) {
       this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
       this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
@@ -960,6 +927,13 @@ export default {
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
       }
+    },
+    validar_input(param){
+      console.log("entre")
+      console.log("sitio",param);
+        if (this.state_registro)
+            return (param == null || param == '') ? false : param.length > 0 && param.length <= 200;
+          return (param == null || param == '') ? null : param.length > 0 && param.length <= 200;
     },
     showDocument() {
       if(this.rol!=5){
@@ -991,13 +965,12 @@ export default {
       if(this.validar_nombre == null || this.validar_nombre == false ||
         this.validar_apellidoP == null || this.validar_apellidoP == false ||
         this.validar_apellidoM == null || this.validar_apellidoM == false ||
-        // this.validar_correoP == null || this.validar_correoP == false ||
-       
         this.validar_sexo == null || this.validar_sexo == false ||
         this.validar_es_unsa == null || this.validar_es_unsa == false ||
         this.validar_nacionalidad == false ||
-        // this.validar_grupoS == false || this.validar_grupoS == null ||
-        this.validar_fechaN == null || this.validar_fechaN == false 
+        this.validar_fechaN == null || this.validar_fechaN == false ||
+        this.validar_dniP == null || this.validar_dniP == false
+      
         // this.validar_EstadoC == null || this.validar_EstadoC == false
         )
           return;
@@ -1064,49 +1037,82 @@ export default {
     },
 
     async getNameFromApisPeru(dni) {
+      debugger;
       await axios
         .get(
-          `https://apiperu.dev/api/dni/${dni}?api_token=cead8aaca89d237f5f2c0dc3c844b0df13146051e15fbb2fc883fcc79069290f`
+          `https://my.apidev.pro/api/dni/${dni}?api_token=cead8aaca89d237f5f2c0dc3c844b0df13182451e15fbb2f1183fcc79069290f`
         )
         .then((response) => {
-          //console.log("response: ");
-          //console.log(response);
           if (response.data) {
+            this.disabledFamiliar = false;
             if (!response.data.success) {
+           
               this.status_encontrado = false;
+              this.loadCarga=false;
             } else {
               this.status_encontrado = true;
-              // console.log("ENCONTRADO:", response.data);
-              this.$nextTick(() => {
-                this.familiarForm.nombres = response.data.data.nombres;              
-                this.familiarForm.apellido_paterno = response.data.data.apellido_paterno;
-                this.familiarForm.apellido_materno = response.data.data.apellido_materno;
-                this.familiarForm.nacionalidad = "PERU";
-                this.familiarForm.number_dni = dni;
-                // if(response.data.data.sexo == "MASCULINO") this.legajoForm.sexo = "Masculino";
-                response.data.data.sexo == "MASCULINO" ? this.familiarForm.sexo = "Masculino" : this.familiarForm.sexo = "Femenino"
-                this.familiarForm.fecha_nacimiento = `${response.data.data.fecha_nacimiento}`;
-              });
+              this.familiarForm.nombres = response.data.data.nombres;
+              this.familiarForm.apellido_paterno = response.data.data.apellido_paterno;
+              this.familiarForm.apellido_materno = response.data.data.apellido_materno;
+              this.familiarForm.number_dni = dni;
+              this.loadCarga=false;
+              
+              // console.log(response.data);
+       
             }
-            /*console.log("getNameFromApisPeru");
-            console.log("this.status_encontrado: ");
-            console.log(this.status_encontrado);*/
-            
+
           }
         })
         .catch((error) => {
           this.status_encontrado = false;
-          /*console.log(error);
-          console.log("getNameFromApisPeru");
-          console.log("this.status_encontrado: ");
-          console.log(this.status_encontrado);*/
+          this.loadCarga=false;
         });
+    },
+
+    async obtenerInformacionPersona(midni) {
+      this.loadCarga = true;
+      try {
+        const response = await axios.get('https://ouis.unsa.edu.pe/tramited/api/find-reniec-person', {
+          params: {
+            dni: midni
+          },
+          headers: {
+            'Authorization': 'Bearer 75485|Af4pWZhgYo22hlBlJw0XuabYN7jrwwMl6HZvYVX0'
+          }
+        });
+        this.status_encontrado = true;
+        // Asignar los datos de la persona a la variable persona
+        console.log("La persona encontra es ",response.data);
+        this.familiarForm.nombres = response.data.prenombres;
+        this.familiarForm.apellido_paterno = response.data.apPrimer;
+        this.familiarForm.apellido_materno = response.data.apSegundo;
+        this.familiarForm.number_dni = midni;
+        // this.imagenBase64 = response.data.foto;
+        this.loadCarga=false;
+
+      } catch (error) {
+        // Capturar cualquier error y asignarlo a la variable error
+        this.getNameFromApisPeru(midni);
+        // this.loadCarga=false;
+        // this.error = error.message;
+        //this.status_encontrado = false;
+      }
     },
     async loadPaises() {
       await axios
         .get(`api/ubigeos/paises`)
         .then(response => {
           this.optionPais = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    async loadPaisesP() {
+      await axios
+        .get(`api/ubigeos/paisesp`)
+        .then(response => {
+          this.optionPaisP = response.data;
         })
         .catch(error => {
           console.log(error);
@@ -1307,10 +1313,37 @@ export default {
 /* estilo label */
   .label {
     color: #74788D;
-    font-size: 14px;
+    font-size: 20px;
     font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
   }
   .input{
     border: #74788D solid 1px;
   }
+  .search-alert {
+    background-color: #f8f9fa;
+    color: #495057;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+  }
+  
+  .search-input {
+    margin-bottom: 0;
+  }
+  
+  .search-input .form-control {
+    border-color: #ced4da;
+    border-radius: 0.25rem;
+  }
+  
+  .search-input .form-control::placeholder {
+    color: #6c757d;
+  }
+  
+  .text-right {
+    text-align: right;
+  }
+  
+
+
+
 </style>

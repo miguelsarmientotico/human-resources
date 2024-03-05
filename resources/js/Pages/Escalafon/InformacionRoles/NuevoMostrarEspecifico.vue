@@ -24,15 +24,10 @@
             <b-card no-body>
               <b-form>
                 <b-form-group id="input-group-2" label="Horas Semanales:" label-for="input-2">
-                  <b-form-input
-                    id="input-2"
-                    v-model="formInformacionRol.horas_semanales"
-                    placeholder="Duracion Semanal de Actividades"
-                    autocomplete="off"
-                    type="number"
-                    :readonly="accionInfo == 'Mostrar'"
-                    :formatter="formatter2"
-                  ></b-form-input>
+                  <b-input-group prepend="Horas y Minutos" class="mb-2">
+                    <b-form-input type="number" aria-label="Horas"  v-model="dataTime.horas"></b-form-input>
+                    <b-form-input type="number" aria-label="Minutos" v-model="dataTime.minutos"></b-form-input>
+                  </b-input-group>
                   <div v-if="errors.horas.value" class="text-danger">
                     {{ errors.horas.message }}
                   </div>
@@ -91,7 +86,7 @@
               >
                 <b-button
                   v-else-if="accionInfo == 'Editar'"
-                  @click="actualizar"
+                  @click="actualizarInformacionRol"
                   variant="success"
                 >
                   Actualizar
@@ -125,6 +120,10 @@ export default {
     //console.log(responseTipoInstituciones);
     //console.log(responseUbigeos);
     return {
+      dataTime:{
+        horas: 0,
+        minutos: 0,
+      },
       formInformacionRol:{
       },
       persona : {},
@@ -183,13 +182,24 @@ export default {
         observacion: this.informacion_role.observacion,
         rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id,
       };
+      this.dataTime = this.convertTimeToHoursAndMinutes(this.informacion_role.horas_semanales);
       this.accionInfo = "Mostrar";
     }
   },
   methods: {
+    convertTimeToHoursAndMinutes(total_minutos){
+      total_minutos = parseInt(total_minutos, 10);
+      return {horas: parseInt(Math.floor(total_minutos/60)), minutos: parseInt(total_minutos % 60)};
+    },
+    convertTimeToMinutes(horas, minutos){
+      horas = parseInt(horas, 10);
+      minutos = parseInt(minutos, 10);
+      return (horas*60)+minutos;
+    },
     async registrarInformacionRol() {
       this.formInformacionRol.rol_informacion_documento_legajo_id = this.rol_informacion_documento_legajo.id;
       this.formInformacionRol.dias_trabajo = moment(this.formInformacionRol.fecha_fin).add(1, 'days').diff(moment(this.formInformacionRol.fecha_inicio), 'days');
+      this.formInformacionRol.horas_semanales = this.convertTimeToMinutes(this.dataTime.horas, this.dataTime.minutos);
       // console.log(this.formInformacionRol.dias_trabajo);
       //if(!this.formInformacionRol.horas_semanales){
         //this.errors.horas.value=true;
@@ -204,6 +214,26 @@ export default {
         //return;
       //}
       await this.$inertia.post(route("escalafon.informacion_roles.store"), this.formInformacionRol);
+    },
+    async actualizarInformacionRol() {
+      this.formInformacionRol.rol_informacion_documento_legajo_id = this.rol_informacion_documento_legajo.id;
+      this.formInformacionRol.dias_trabajo = moment(this.formInformacionRol.fecha_fin).add(1, 'days').diff(moment(this.formInformacionRol.fecha_inicio), 'days');
+      this.formInformacionRol.horas_semanales = this.convertTimeToMinutes(this.dataTime.horas, this.dataTime.minutos);
+      // console.log(this.formInformacionRol.dias_trabajo);
+      //if(!this.formInformacionRol.horas_semanales){
+        //this.errors.horas.value=true;
+        //return;
+      //}
+      //if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
+        //this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
+      //}
+      //console.log('form', this.formInformacionRol);
+      //if(!this.formInformacionRol.observacion){
+        //this.errors.observacion.value=true;
+        //return;
+      //}
+      //await this.$inertia.post(route("escalafon.informacion_roles.store"), this.formInformacionRol);
+      await this.$inertia.put(route("escalafon.informacion_roles.update", [this.formInformacionRol.id]), this.formInformacionRol);
     },
     formatter (value) {
       return value.toUpperCase();
@@ -220,7 +250,8 @@ export default {
       catch(error){
       }
       console.log("registrar",this.institucionForm);
-      this.$inertia.post(route("escalafon.historiales.store"), this.institucionForm);
+      this.formInformacionRol.rol_informacion_documento_legajo_id = this.rol_informacion_documento_legajo.id;
+      //this.$inertia.post(route("escalafon.historiales.store"), this.institucionForm);
     },
     actualizar() {
       this.$inertia.put(route("escalafon.informacion_roles.update", [this.informacion_role.id]), this.formInformacionRol);

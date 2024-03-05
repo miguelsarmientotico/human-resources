@@ -41,7 +41,7 @@ class IdiomaController extends Controller
   }
   public function buscarGeneralIdioTipo(Idioma $idioma)
   {
-    \Log::info("esto es nuevo ".$idioma);
+    
      $tipo_idio = Idioma::select('id as value', 'descripcion as text')
     ->where('id',$idioma->id)
     ->first();

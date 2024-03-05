@@ -55,7 +55,7 @@
         <b-row>
           <b-col>
             <ol class="breadcrumb">
-              <li class="breadcrumb-item active">{{ accion }} Dependencia</li>
+              <li class="breadcrumb-item active">Datos Vacunaciones</li>
             </ol>
           </b-col>
         </b-row>

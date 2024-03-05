@@ -55,7 +55,7 @@
         <b-row>
           <b-col>
             <ol class="breadcrumb">
-              <li class="breadcrumb-item active">{{ accionN }} Dependencia</li>
+              <li class="breadcrumb-item active">Datos de Ubicacion</li>
             </ol>
           </b-col>
         </b-row>

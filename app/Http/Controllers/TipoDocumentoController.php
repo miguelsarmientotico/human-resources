@@ -50,14 +50,10 @@ class TipoDocumentoController extends Controller
   }
   public function buscarDocuTipoTemp(TempPersona $persona)
   {
-    \Log::info("persona".$persona);
       $temp_tipo_docs = TempDocumentoIdentidad::select('tipo_documento_id as value')
       ->where('temp_persona_id',$persona->id)->get();
-      \Log::info("temp tipo documento".$temp_tipo_docs);
       $tipo_docs = TipoDocumento::select('id as value', 'descripcion as text')
       ->whereNotIn('id',$temp_tipo_docs)->get();
-      \Log::info("documento".$tipo_docs);
-
       return $tipo_docs;
   }
 

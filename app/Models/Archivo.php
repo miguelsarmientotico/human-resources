@@ -19,6 +19,7 @@ class Archivo extends Model
         'extension',
         'uploaded_at',
         'user_id',
+        'alias',
     ];
 
     public function documento_legajo()

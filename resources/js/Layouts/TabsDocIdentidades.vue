@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-card no-body>
-      <b-alert v-if="this.observaciones != ''" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+      <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
         <b-tab :title="info_documento_principal_temp ? info_documento_principal_temp.descripcion : 'Documento Principal'">
           <tabs-documentos
@@ -43,9 +43,15 @@
         </b-tab>
        
           <template v-slot:tabs-end>
-              <b-nav-item role="presentation" @click.prevent="newTab" href="#" v-show="!flag_doc_llenos">
-              Nuevo documento<b-icon icon="plus-square"></b-icon>
-              </b-nav-item>
+                <b-nav-item 
+                  role="presentation" 
+                  @click.prevent="newTab" 
+                  href="#" 
+                  v-show="!flag_doc_llenos"
+                  v-b-tooltip.hover title="Agrega otro documento de Identidad"
+                >
+                Nuevo documento<b-icon icon="plus-square"></b-icon>
+                </b-nav-item>
           </template>
         
       </b-tabs>
@@ -93,7 +99,9 @@ export default {
   computed: {
     actualizarLabelTab() {
         console.log("Entre" + this.flag_doc_llenos);
+        // this.$emit('registro-completado');
         if(this.flag_update_label_documento){
+          this.$emit('registro-completado');
           try{
             axios
                 .get(route("trabajador.actualizar_documentos_general"))

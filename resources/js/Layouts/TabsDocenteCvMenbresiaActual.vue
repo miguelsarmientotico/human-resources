@@ -7,8 +7,33 @@
         ></b-spinner>
       </div>
       <b-card no-body>
-        <b-alert show> Membresía actual en organizaciones profesionales de su disciplina: 
-(Colegio profesional, suscripciones, membresías en sociedades profesionales, etc.)</b-alert>
+        <b-alert show>
+          <p>Afiliación a sociedades/organizaciones/asociación profesionales de la disciplina del docente</p>
+          <div style="column-count: 3; column-gap: 20px;">
+            <p><strong>Ejemplos de ingenierías:</strong></p>
+            <ul>
+              <li style="list-style-type: disc;">IEEE - Instituto de Ingenieros Eléctricos y Electrónicos</li>
+              <li style="list-style-type: disc;">ASME - American Society of Mechanical Engineers</li>
+              <li style="list-style-type: disc;">ASCE - Sociedad Estadounidense de Ingenieros Civiles</li>
+              <li style="list-style-type: disc;">ISA - International Society of Automation</li>
+              <li style="list-style-type: disc;">ACI - American Concrete Institute</li>
+            </ul>
+            <p><strong>Ejemplos de Sociales:</strong></p>
+            <ul>
+              <li style="list-style-type: disc;">SOCIEDADES DE GESTIÓN COLECTIVA APDAYC, de autores y compositores de obras musicales</li>
+              <li style="list-style-type: disc;">UNIMPRO, de productores fonográficos.SONIEM, de artistas intérpretes y ejecutantes musicales.</li>
+              <li style="list-style-type: disc;">INTER ARTIS, de artistas intérpretes y ejecutantes audiovisuales </li>
+            </ul>
+            <p><strong>Ejemplos de Biomedicas:</strong></p>
+            <ul>
+              <li style="list-style-type: disc;">SOCIMEP - Sociedad Científica Médico EstudiantilPeruanaACP - Colegio Americano de Médicos NHLBI - National Heart</li>
+              <li style="list-style-type: disc;">UK - National Institutes for Health Research</li>
+              <li style="list-style-type: disc;">NICE - National Institute for Health and Care Excellence</li>
+            </ul>
+          </div>
+
+
+        </b-alert>
         <b-tabs v-model="currentTab" content-class="mt-3"  pills card @input="onTabChange"> 
           <div v-for="(input, i) in menbresiaForm" :key="i">
             <b-tab :title="`Membresía #${i+1}`" active>
@@ -122,6 +147,51 @@
                     <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
                     </b-form-group>
                   </b-col>
+
+                  <!--
+                    Nuevos 3 campos
+                  -->
+
+                  <b-col cols="6">
+                    <b-form-group 
+                    label="Codigo de Afiliacion o Identificador"
+                    :class="{ 'required': !input.codigo_afiliacion }"
+                    :invalid-feedback="input.codigo_afiliacion ? null : 'Campo Nro Registro obligatorio'"
+                    :state="(!input.codigo_afiliacion && save) ? false : true"
+                    >                     
+                      <b-form-input
+                      v-model="input.codigo_afiliacion"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Codigo de Afiliacion o Identificador"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                                        
+                    </b-form-group>
+                  </b-col>
+
+                  <b-col cols="6">
+                    <b-form-group 
+                    label="Anio de Suscripcion / Afiliacion"
+                    :class="{ 'required': !input.anio_suscripcion }"
+                    :invalid-feedback="input.anio_suscripcion ? null : 'Campo Nro Registro obligatorio'"
+                    :state="(!input.anio_suscripcion && save) ? false : true"
+                    >                     
+                      <b-form-input
+                      v-model="input.anio_suscripcion"
+                      :readonly="accion == 'Mostrar'"
+                      class="input"
+                      placeholder="Anio de Suscripcion"
+                      autocomplete="off"
+                      trim
+                      ></b-form-input>
+                      <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span>
+                                        
+                    </b-form-group>
+                  </b-col>
+
                 </b-row>
               <!--FINNNNNNNNNNN-->
                 <b-row>
@@ -285,6 +355,8 @@ export default {
       menbresiaForm: [
       {
         id: null,
+        codigo_afiliacion: null,
+        anio_suscripcion: null,
         fecha_obtencion: null,
         grado_academico: null,
         disciplina: null,
@@ -302,11 +374,11 @@ export default {
       grados:[],
       listaEstadoMembresia:[
         {
-          text:"Hábil",
+          text:"Activo",
           value:"habil"
         },
         {
-          text:"No hábil",
+          text:"Inactivo",
           value:"no habil"
         },
       ],
@@ -357,6 +429,8 @@ export default {
         organizacion: element.organizacion,
         pais: element.pais,
         estado: element.estado,
+        codigo_afiliacion: element.codigo_afiliacion,
+        anio_suscripcion: element.anio_suscripcion,
         archivo_id:element.archivo_id,
         has_file:true,
         update_file:false,
@@ -379,6 +453,8 @@ export default {
         organizacion: null,
         pais: null,
         estado: null,
+        codigo_afiliacion: null,
+        anio_suscripcion: null,
         archivo_id:null,
         update_file:false,
         has_file:false,
@@ -395,7 +471,7 @@ export default {
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
         console.log("LA DATA ES",response.data);
-        debugger;
+        // debugger;
         this.grados = response.data;
       })
       .catch(function (error) {

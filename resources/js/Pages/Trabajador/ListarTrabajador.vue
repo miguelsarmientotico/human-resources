@@ -3,27 +3,31 @@
     <div>
       <div>
         <!-- El modal no se abrirá a través de un botón -->
-        <b-modal ref="modal"  size="lg" id="modal-scrollable" scrollable hide-footer hide-header  no-close-on-backdrop class="custom-modal-width">
-      <div class="declaration-content">
-        <div class="modal-title">
-            <h4 class="mb-3">Declaración Jurada</h4>
-            <hr class="divider">
+        <b-modal ref="modal" size="lg" id="modal-scrollable" scrollable hide-footer hide-header no-close-on-backdrop
+          class="custom-modal-width">
+          <div class="declaration-content">
+            <div class="modal-title">
+              <h4 class="mb-3">Declaración Jurada</h4>
+              <hr class="divider">
+            </div>
+            <div class="modal-body" v-html="declaracionHtml"></div>
+            <div class="modal-footer">
+              <b-button class="modal-ok-button" variant="primary" @click="onAceptarClick">Aceptar</b-button>
+            </div>
           </div>
-          <div class="modal-body" v-html="declaracionHtml"></div>
-          <div class="modal-footer">
-            <b-button class="modal-ok-button" variant="primary" @click="onAceptarClick" >Aceptar</b-button>
-          </div>
+        </b-modal>
       </div>
-    </b-modal>
-  </div>
     </div>
     <div class="card">
+      <div class="card-header2">
+        <i class="fas fa-bell" aria-hidden="true"></i>
+        <h5 class="mb-0">Complete todos sus datos y suba todos los documentos de los cuales disponga.</h5>
+      </div>
+    
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('trabajador.datos-personales.index')"
-              >Trabajador</inertia-link
-            >
+            <inertia-link :href="route('trabajador.datos-personales.index')">Trabajador</inertia-link>
           </li>
           <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
         </ol>
@@ -32,7 +36,7 @@
         <div>
           <b-card no-body>
             <!-- <div> -->
-              <!-- <div class="text-center mb-3 d-flex justify-content-center">
+            <!-- <div class="text-center mb-3 d-flex justify-content-center">
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
@@ -41,7 +45,7 @@
                 ></b-spinner>
               </div> -->
 
-             <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+            <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
@@ -51,219 +55,342 @@
               </div>
             </div> -->
             <b-tabs pills card vertical>
-              <b-tab
-                :active="step == 1"
-                title="Datos Personales"
-                title-item-class="mytab"
-              >
+
+              <b-tab :active="step == 1" title="" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Datos Personales
+                    </div>
+                    <div >
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
-                   
+
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA DATOS PERSONALES</h1> -->
-                      <tabs-datos-personales
-                        :personal_obs="personal_obs"
-                        :personal="personal"
-                        :info_numeros="info_numeros"
-                        :rol="rol"
-                        @persona_id="persona_id = $event"
-                        @sgte="sgte = $event"
-                      >
+                      <tabs-datos-personales :personal_obs="personal_obs" :personal="personal"
+                        :documentoConDNI="documentoConDNI" 
+                        :info_numeros="info_numeros" :rol="rol" @persona_id="persona_id = $event" @sgte="sgte = $event">
                       </tabs-datos-personales>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
+              <!-- <b-tab title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Documento de Identidades
+                    </div>
+                  
+                  </div>
+                </template>
+  
+                <b-card-text>
+                  <b-container fluid>
+                    <b-card-body>
+                      <b-alert variant="secondary" show>
+                        <stepper-documento-identidad 
+                          :info_documento_identidad="info_documento_identidad">
+                        </stepper-documento-identidad>
+                      </b-alert>
+                    </b-card-body>
+                  </b-container>
+                </b-card-text>
+              </b-tab> -->
 
-              <b-tab
-                :active="step == 2"
-                :disabled="persona_id == null"
-                title="Documentos de Identidad"
-                title-item-class="mytab"
-              >
+              <b-tab :active="step == 2" :disabled="persona_id == null" title="Documentos de Identidad"
+                title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Documento de Identidad
+                    </div>
+                    <div  v-if="estadosTabs[1].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>
-                    
-                        <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes documentos:</p>
-                        <p class="line-break" > Documento de Identidad, Pasaporte, Carnet de Extranjería, Libreta Militar, Licencia de Conducir y Reg. Único de Contribuyente.</p>
-                        <!-- <span>Agradecemos tu colaboración para mantener tus datos actualizados.</span> -->
-                      
-                      </b-alert>
+
+                      <p class="line-break" style="font-weight: bold;">En este apartado deberá registrar todos los
+                        documentos de identificación que usted tenga como los siguientesx:</p>
+                      <p class="line-break"> Documento de Identidad, Pasaporte, Carnet de Extranjería, Libreta Militar,
+                        Licencia de Conducir y Reg. Único de Contribuyente.</p>
+                      <!-- <span>Agradecemos tu colaboración para mantener tus datos actualizados.</span> -->
+
+                    </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
-                      <tabs-doc-identidades
-                        :info_documento_principal="info_documento_principal"
+                      <tabs-doc-identidades :info_documento_principal="info_documento_principal"
+                        @registro-completado="completarTab(1)"
                         :info_documento_secundarios="info_documento_secundarios"
-                        :info_documentos_obs="info_documentos_obs"
-                        :persona_id="persona_id"
-                        :rol="rol"
-                        :key="documento_key"
-                      >
+                        :info_documentos_obs="info_documentos_obs" :persona_id="persona_id" :rol="rol"
+                        :key="documento_key">
                       </tabs-doc-identidades>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Datos Ubicaciones"
-                title-item-class="mytab"
-              >
+              <b-tab :disabled="persona_id == null" title="Datos Ubicaciones" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Datos Ubicaciones
+                    </div>
+                    <div  v-if="estadosTabs[2].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Ubicaciones</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS LAS UBICACIONES</h1> -->
-                      <tabs-ubicaciones
-                        :ubicaciones="ubicaciones"
-                        :persona_id="persona_id"
-                        :rol="rol"
-                        :key="ubicacion_key"
-                        :ubicaciones_obs="ubicaciones_obs"
-                      >
+                      <tabs-ubicaciones :ubicaciones="ubicaciones" :persona_id="persona_id" :rol="rol"
+                        @registro-completado="completarTab(2)"
+                        :key="ubicacion_key" :ubicaciones_obs="ubicaciones_obs">
                       </tabs-ubicaciones>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Idiomas/Discapacidades"
-                title-item-class="mytab"
-              >
+
+              <b-tab :disabled="persona_id == null" title="Idiomas" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Idiomas
+                    </div>
+                    <div  v-if="estadosTabs[3].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
+                    
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Idiomas</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS IDIOMAS Y DISCAPACIDADES</h1> -->
-                      <tabs-datos-principales-idioma
-                        :info_idioma_principal="info_idioma_principal"
-                        :info_idioma_secundarios="info_idioma_secundarios"
-                        :info_idiomas_obs="info_idiomas_obs"
-                        :rol="rol"
-                        :persona_id="persona_id"
-                        :key="idioma_key"
-                      >
+                      <tabs-datos-principales-idioma :info_idioma_principal="info_idioma_principal"
+                        :info_idioma_secundarios="info_idioma_secundarios" :info_idiomas_obs="info_idiomas_obs" :rol="rol"
+                        :persona_id="persona_id" :key="idioma_key"
+                        @registro-completado="completarTab(3)"
+                        >
                       </tabs-datos-principales-idioma>
                     </b-alert>
                   </b-container>
+                </b-card-text>                
+              </b-tab>
+
+
+              <b-tab :disabled="persona_id == null" title="Capacitación" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Capacitación
+                    </div>
+                    <div  v-if="estadosTabs[4].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert show>Tics</b-alert>
+                    <b-alert variant="secondary" show>
+                      <!-- <h1>EL TAB PARA LOS TICs </h1> -->
+                      <tabs-datos-principales-tics :info_tics_principal="info_tics_principal"
+                        :info_tics_secundarios="info_tics_secundarios" :rol="rol" :persona_id="persona_id"
+                        @registro-completado="completarTab(4)"
+                        >
+                      </tabs-datos-principales-tics>
+                    </b-alert>
+                  </b-container>
                 </b-card-text>
+              </b-tab>
+
+              <!--DISCAPACIDADES-->
+              <b-tab :disabled="persona_id == null" title="Discapacidades" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Discapacidades
+                    </div>
+                    <div  v-if="estadosTabs[5].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Discapacidades</b-alert>
                     <b-alert variant="secondary" show>
-                      <tabs-datos-principales-discapacidad
-                        :info_discapacidades="info_discapacidades"
-                        :persona_id="persona_id"
-                        :rol="rol"
-                        :key="discapacidad_key"
+                      <tabs-datos-principales-discapacidad :info_discapacidades="info_discapacidades"
+                        :persona_id="persona_id" :rol="rol" :key="discapacidad_key"
                         :info_discapacidades_obs="info_discapacidades_obs"
-                      >
+                        @registro-completado="completarTab(5)"
+                        >
                       </tabs-datos-principales-discapacidad>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Estudios Realizados"
-                title-item-class="mytab"
-              >
+
+              <b-tab :disabled="persona_id == null" title="" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Estudios / Especializaciones
+                    </div>
+                    <div  v-if="estadosTabs[6].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>
-                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes documentos:</p>
-                      <p class="line-break" >Primaria completa, Primaria Incompleta, Secundaria Completa, Secundaria Incompleta, Técnico superior completa y Técnico superior incompleto</p>
+                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes
+                        documentos:</p>
+                      <p class="line-break">Primaria completa, Primaria Incompleta, Secundaria Completa, Secundaria
+                        Incompleta, Técnico superior completa y Técnico superior incompleto</p>
                     </b-alert>
                     <b-alert variant="secondary" show>
-                      <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
-                      <tabs-estudios-realizado
-                        :info_estudios="info_estudios"
-                        :persona_id="persona_id"
-                        :institucion_ubigeos="institucion_ubigeos"
-                        :rol="rol"
-                        :key="estudio_key"
+                      <tabs-estudios-realizado :info_estudios="info_estudios" :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos" :rol="rol" :key="estudio_key"
                         :info_estudios_obs="info_estudios_obs"
-                      >
+                        @registro-completado="completarTab(6)"
+                        >
                       </tabs-estudios-realizado>
                     </b-alert>
                   </b-container>
                 </b-card-text>
-              </b-tab>
+              </b-tab>  
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Grados Académicos"
-                title-item-class="mytab"
-              >
+              <b-tab :disabled="persona_id == null" title="Grados Académicos / Titulo profesional"
+                title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Grados Académicos/Titulo Profesional
+                    </div>
+                    <div  v-if="estadosTabs[6].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>
-                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes documentos:</p>
-                      <p class="line-break" >Bachiller, Título Profesional, Segunda especialidad, Maestría completa, Doctorado incompleta, Doctorado completa.</p>
+                      <p class="line-break" style="font-weight: bold;">En este apartado podrá registrar los siguientes
+                        documentos:</p>
+                      <p class="line-break">Bachiller, Título Profesional, Segunda especialidad, Maestría completa,
+                        Doctorado incompleta, Doctorado completa.</p>
                     </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS ESTUDIOS REALIZADOS</h1> -->
-                      <tabs-grados-estudios-realizado
-                        :info_estudios="info_grado_estudios"
-                        :persona_id="persona_id"
-                        :institucion_ubigeos="institucion_ubigeos_grados_academicos"
-                        :rol="rol"
-                        :key="estudio_key"
+                      <!-- <tabs-grados-estudios-realizado :info_estudios="info_grado_estudios" :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos_grados_academicos" :rol="rol" :key="estudio_key"
+                        :info_grado_estudios_obs="info_grado_estudios_obs">
+                      </tabs-grados-estudios-realizado> -->
+                      <TabsGradoEstudiosNuevo :info_estudios="info_grado_estudios" :persona_id="persona_id"
+                        :institucion_ubigeos="institucion_ubigeos_grados_academicos" :rol="rol" :key="estudio_key"
                         :info_grado_estudios_obs="info_grado_estudios_obs"
-                      >
-                      </tabs-grados-estudios-realizado>
+                        @registro-completado="completarTab(7)"
+                        >
+                      </TabsGradoEstudiosNuevo>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
-
-              <b-tab
-                :disabled="persona_id == null"
-                title="Datos Familiares"
-                title-item-class="mytab"
-              >
+              <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Datos Familiares
+                    </div>
+                    <div  v-if="estadosTabs[8].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Familiar</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DATOS FAMILIARES</h1> -->
-                      <tabs-familiares
-                        :info_conyugue="info_conyugue"
-                        :info_hijos="info_hijos"
-                        :info_familiares="info_familiares"
-                        :persona_id="persona_id"
-                        :rol="rol"
-                        :key="familia_key"
+                      <TabsFamiliaresNuevo 
+                        :info_familiares="info_familiares" :persona_id="persona_id" :rol="rol" :key="familia_key"
                         :info_familiares_obs="info_familiares_obs"
-                      >
-                      </tabs-familiares>
+                        @registro-completado="completarTab(8)"
+                        >
+                      </TabsFamiliaresNuevo>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
-              <b-tab
-                :disabled="persona_id == null"
-                title="Datos Vacunación"
-                title-item-class="mytab"
-              >
+              <!-- <b-tab :disabled="persona_id == null" title="Datos Familiares" title-item-class="mytab">
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert show>Familiar</b-alert>
+                    <b-alert variant="secondary" show>
+                    
+                      <tabs-familiares 
+                         :info_familiares="info_familiares"
+                         :persona_id="persona_id" 
+                         :institucion_ubigeos="institucion_ubigeos" 
+                         :rol="rol" 
+                         :info_familiares_obs="info_familiares_obs">
+                      </tabs-familiares>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab> -->
+
+              <b-tab :disabled="persona_id == null" title="Datos Vacunación" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Vacunación
+                    </div>
+                    <div  v-if="estadosTabs[9].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Vacunacion</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DATOS VACUNACION</h1> -->
-                      <tabs-vacunaciones
-                        :persona_id="persona_id"
-                        :info_vacunas="info_vacunas"
-                        :rol="rol"
-                        :key="vacuna_key"
-                        :info_vacunas_obs="info_vacunas_obs"
-                      >
+                      <tabs-vacunaciones :persona_id="persona_id" :info_vacunas="info_vacunas" :rol="rol"
+                        :key="vacuna_key" :info_vacunas_obs="info_vacunas_obs"
+                        @registro-completado="completarTab(9)"
+                        >
                       </tabs-vacunaciones>
                     </b-alert>
                   </b-container>
@@ -271,33 +398,51 @@
               </b-tab>
 
               <b-tab title="Contacto de Emergencia" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Contancto de Emergencia
+                    </div>
+                    <div  v-if="estadosTabs[10].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Contacto de Emergencia</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
-                      <tabs-contacto-emergencia
-                        :persona_id="persona_id"
-                        :info_contacto="info_contacto"
-                        :rol="rol"
-                      >
-                      </tabs-contacto-emergencia>
+                      <tabs-contacto-emergencia :persona_id="persona_id" :info_contacto="info_contacto" :rol="rol"
+                      @registro-completado="completarTab(10)"
+                      ></tabs-contacto-emergencia>
                     </b-alert>
                   </b-container>
                 </b-card-text>
               </b-tab>
 
               <b-tab title="Anexos" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Anexo2
+                    </div>
+                    <div  v-if="estadosTabs[11].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Anexos</b-alert>
                     <b-alert variant="secondary" show>
-                      
-                      <!-- <tabs-documentacion-anexo-cv
-                        :persona_id="persona_id"
-                        :info_cv="info_cv"
+
+                      <tabs-documentacion-anexo-cv :persona_id="persona_id" :info_cv="info_cv"
+                      @registro-completado="completarTab(11)"
                       >
-                      </tabs-documentacion-anexo-cv> -->
+                      </tabs-documentacion-anexo-cv>
                     </b-alert>
                   </b-container>
                 </b-card-text>
@@ -306,37 +451,37 @@
                   <b-container fluid>
                     <b-alert variant="secondary" show>
                       <!-- TAB PARA LA FOTO -->
-                      <tabs-documentacion-anexo-foto
-                        :persona_id="persona_id"
+                      <tabs-documentacion-anexo-foto :persona_id="persona_id"
                         :info_foto="info_foto"
-                      ></tabs-documentacion-anexo-foto>
+                        @registro-completado="completarTab(11)"
+                        ></tabs-documentacion-anexo-foto>
                     </b-alert>
                   </b-container>
                 </b-card-text>
 
-                <b-card-text>
+                <!--<b-card-text>
                   <b-container fluid>
-                    <b-alert variant="secondary" show>
-                      <!-- TAB PARA LA PARTIDA DE NACIMIENTO -->
-                      <tabs-documentacion-anexo-pn
+                    <b-alert variant="secondary" show>-->
+                <!-- TAB PARA LA PARTIDA DE NACIMIENTO -->
+                <!-- <tabs-documentacion-anexo-pn
                         :persona_id="persona_id"
                         :info_pn="info_pn"
                       ></tabs-documentacion-anexo-pn>
                     </b-alert>
                   </b-container>
-                </b-card-text>
+                </b-card-text>-->
               </b-tab>
               <!-- CV DOCENTES ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
-              
+
               <!--DATOS PERSONAES-->
-           
 
-  
 
-           
 
-        
-             
+
+
+
+
+
 
               <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
                   <b-card-text>
@@ -365,6 +510,10 @@ import TabsFamilia from "@/Layouts/TabsFamilia";
 import TabsDocIdentidades from "@/Layouts/TabsDocIdentidades";
 import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
 import TabsGradosEstudiosRealizado from "@/Layouts/TabsGradosEstudiosRealizado";
+import TabsGradoEstudiosNuevo from "@/Layouts/TabsGradoEstudiosNuevo";
+import TabsFamiliaresNuevo from "@/Layouts/TabsFamiliaresNuevo";
+
+
 import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
 import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
 import TabsFamiliares from "@/Layouts/TabsFamiliares";
@@ -387,6 +536,8 @@ import TabsDocenteCvMenbresiaActual from "@/Layouts/TabsDocenteCvMenbresiaActual
 import TabsDocenteCvHonores from "@/Layouts/TabsDocenteCvHonores";
 import TabsDocenteCvPublicacion from "@/Layouts/TabsDocenteCvPublicacion";
 import TabsDocenteCvInvestigacion from "@/Layouts/TabsDocenteCvInvestigacion";
+import TabsDatosPrincipalesTics from "@/Layouts/TabsDatosPrincipalesTics";
+import StepperDocumentoIdentidad from "@/Layouts/StepperDocumentoIdentidad";
 
 export default {
   name: "trabajador.datos-personales.index",
@@ -419,6 +570,11 @@ export default {
     "info_grado_estudios_obs",
     "info_familiares_obs",
     "info_vacunas_obs",
+    "info_tics",
+    //NUEVOS TABs
+    "info_documento_identidad",
+    "documentoConDNI",
+    "info_validaciones"
   ],
   components: {
     AdminLayout,
@@ -426,7 +582,6 @@ export default {
     TabsDatosPrincipalesIdioma,
     TabsDocIdentidades,
     TabsDatosPrincipalesDiscapacidad,
-    TabsEstudiosRealizado,
     TabsFamiliares,
     TabsDatosPersonales,
     TabsUbicaciones,
@@ -443,17 +598,21 @@ export default {
     TabsDocenteCvExperienciaUni,
     TabsDocenteCvCargos,
     TabsDocenteCvExperienciaExt,
- 
+    TabsDatosPrincipalesTics,
     TabsDocenteCvRegistroProf,
     TabsDocenteCvMenbresiaActual,
     TabsDocenteCvHonores,
     TabsDocenteCvPublicacion,
-    TabsDocenteCvInvestigacion
+    TabsDocenteCvInvestigacion,
+    StepperDocumentoIdentidad,
+    TabsEstudiosRealizado,
+    TabsGradoEstudiosNuevo,
+    TabsFamiliaresNuevo
   },
   data() {
     return {
       currentDate: new Date(),
-      nombres_completos:"",
+      nombres_completos: "",
       variants: [
         // "primary",
         // "secondary",
@@ -474,7 +633,9 @@ export default {
       info_documento_principal: null,
       info_documento_secundarios: [],
       info_idioma_principal: null,
+      info_tics_principal: null,
       info_idioma_secundarios: [],
+      info_tics_secundarios: [],
       info_conyugue: null,
       info_hijos: [],
 
@@ -483,17 +644,36 @@ export default {
       ubicacion_key: 0,
       idioma_key: 0,
       discapacidad_key: 0,
+
       estudio_key: 0,
       familia_key: 0,
       vacuna_key: 0,
       is_loading: false,
-      documento_identidad:"",
-   
+      documento_identidad: "",
+      estadosTabs: [
+        { completado: false, infoData: null }, // Tab 1
+        { completado: false, infoData: null }, // Tab 2
+        { completado: false, infoData: null }, // Tab 3
+        { completado: false, infoData: null }, // Tab 4
+        { completado: false, infoData: null }, // Tab 5
+        { completado: false, infoData: null }, // Tab 6
+        { completado: false, infoData: null }, // Tab 7
+        { completado: false, infoData: null }, // Tab 8
+        { completado: false, infoData: null },  // Tab 9
+        { completado: false, infoData: null },  // Tab 10
+        { completado: false, infoData: null },  // Tab 11
+        { completado: false, infoData: null },
+      ],
       formdeclaracion_jurada:
       {
-        sesion:null,
-        declaracion_jurada:null
+        sesion: null,
+        declaracion_jurada: null
       }
+    };
+  },
+  provide: function () {
+    return {
+      info_validacion_vacunaciones: this.info_validaciones.info_validacion_vacunaciones,
     };
   },
   mounted() {
@@ -509,7 +689,10 @@ export default {
       localStorage.setItem('modalOpened', 'true');
     }
   },
-  methods:{
+  methods: {
+    completarTab(numeroDeTab) {
+      this.estadosTabs[numeroDeTab].completado = true;
+    },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
       const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
@@ -534,7 +717,7 @@ export default {
     onAceptarClick() {
       // Aquí puedes agregar la lógica que deseas ejecutar cuando se hace clic en el botón "Aceptar"
       // Por ejemplo, puedes cerrar el modal aquí si es necesario
-      this.formdeclaracion_jurada.sesion ="a";
+      this.formdeclaracion_jurada.sesion = "a";
       this.formdeclaracion_jurada.declaracion_jurada = this.declaracionHtml;
       console.log(this.formdeclaracion_jurada);
       let formData = new FormData();
@@ -542,21 +725,21 @@ export default {
       formData.append("declaracion", json1);
       this.$refs.modal.hide();
       axios
-      .post(route("trabajador.cargar-declaracion-jurada"), formData)
-      .then(response => {
-        if(response.data.status){
-          this.show_mensaje(response.data.mensaje, response.data.status);
-        }
-      })
-      .catch((error) => {
-        this.$forceUpdate();
-        console.log("Error: " + error);
-      });
+        .post(route("trabajador.cargar-declaracion-jurada"), formData)
+        .then(response => {
+          if (response.data.status) {
+            this.show_mensaje(response.data.mensaje, response.data.status);
+          }
+        })
+        .catch((error) => {
+          this.$forceUpdate();
+          console.log("Error: " + error);
+        });
 
-      console.log("dd",this.declaracionHtml);
+      console.log("dd", this.declaracionHtml);
     }
   },
-  computed:{
+  computed: {
     declaracionHtml() {
       const currentDate = new Date();
       const monthNames = [
@@ -595,19 +778,33 @@ export default {
 
   created() {
     // console.log("info_numeros", this.info_numeros);
-  
+
     // console.log("ID_PERSONA",this.persona_id);
     // console.log("La persona",this.personal);
     // console.log("Documento",this.info_documentos);
+
+    //Documento Identidad
+    console.log("El documento Identidad es1",this.info_documento_principal)
+    console.log("El documento Identidad es2",this.info_documento_secundarios)
+    this.info_documentos.length != 0 ? this.estadosTabs[1].completado = true : this.estadosTabs[1].completado = false;
+    this.ubicaciones.length != 0 ? this.estadosTabs[2].completado = true : this.estadosTabs[2].completado = false; 
+    this.info_idiomas.length!=0? this.estadosTabs[3].completado = true : this.estadosTabs[3].completado = false; 
+    this.info_tics.length!=0? this.estadosTabs[4].completado = true : this.estadosTabs[4].completado = false;
+    this.info_discapacidades.length!=0? this.estadosTabs[5].completado = true : this.estadosTabs[5].completado = false;
+    this.info_estudios.length!=0? this.estadosTabs[6].completado = true : this.estadosTabs[6].completado = false;
+    this.info_grado_estudios.length!=0? this.estadosTabs[7].completado = true : this.estadosTabs[7].completado = false;
+    this.info_familiares.length!=0? this.estadosTabs[8].completado = true : this.estadosTabs[8].completado = false;
+    this.info_vacunas.length!=0? this.estadosTabs[9].completado = true : this.estadosTabs[9].completado = false;
+    this.info_contacto.length!=0? this.estadosTabs[10].completado = true : this.estadosTabs[10].completado = false;
+    this.info_foto!=null || this.info_cv!=null? this.estadosTabs[11].completado = true : this.estadosTabs[11].completado = false;
     var a = this.declaracionHtml;
-    console.log("Declaracion",a);
     this.info_documentos.forEach(element => {
-      if(element.descripcion == "DNI"){
+      if (element.descripcion == "DNI") {
         this.documento_identidad = element.numero_documento;
       }
     });
 
-    this.nombres_completos = this.personal.nombres  + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
+    this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
@@ -617,16 +814,16 @@ export default {
       this.info_idioma_principal = this.info_idiomas[0];
       this.info_idioma_secundarios = this.info_idiomas.slice(0);
     }
+    if (this.info_tics.length) {
+      this.info_tics_principal = this.info_tics[0];
+      this.info_tics_secundarios = this.info_tics.slice(0);
+    }
 
     if (this.info_familiares.length) {
       this.info_conyugue = this.info_familiares[0];
       this.info_hijos = this.info_familiares.slice(0);
     }
 
-    // for (let i of this.info_familiares) {
-    //   if (i.tipo_familiar_id == 9) this.info_contacto = i;
-    // }
-    // setTimeout(() => this.is_loading = true, 500);
   },
   beforeUpdate() {
     if (this.sgte && this.persona_id != null) {
@@ -651,11 +848,12 @@ export default {
   background-color: #64001d !important;
 }
 
-.tab-content > .tab-pane {
+.tab-content>.tab-pane {
   border: 1px solid;
   border-left: 0px none;
   border-color: #f6f6f6;
 }
+
 .btn-secondary {
   color: white !important;
   background-color: #64001d !important;
@@ -668,6 +866,7 @@ export default {
   width: 90%;
   margin: 0 auto;
 }
+
 .declaration-content {
   text-align: justify;
   font-size: 16px;
@@ -682,53 +881,83 @@ export default {
 .declaration-text {
   margin-bottom: 20px;
 }
+
 .modal-ok-button {
   display: block;
   margin: 30px auto 0;
   text-align: center;
 }
+
 .declaration-signature {
   text-align: right;
   margin-top: 40px;
   font-style: italic;
 }
+
 .modal-title {
   text-align: center;
 }
+
 .custom-modal-width {
-  max-width: 1500px; /* Cambia este valor según tus necesidades */
-  width: 100%; /* Para asegurar que el contenido se ajuste en dispositivos pequeños */
+  max-width: 1500px;
+  /* Cambia este valor según tus necesidades */
+  width: 100%;
+  /* Para asegurar que el contenido se ajuste en dispositivos pequeños */
 }
+
 .divider {
   border-top: 1px solid #dee2e6;
   margin: 1rem 0;
 }
+
 .elegant-alert {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 20px;
-    border: 1px solid #000;
-    border-radius: 8px;
-    background-color: #f7f7f7;
-    max-width: 500px;
-    margin: 0 auto;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  background-color: #f7f7f7;
+  max-width: 500px;
+  margin: 0 auto;
+}
 
-  .elegant-alert p {
-    color: #000;
-    margin: 5px 0;
-  }
+.elegant-alert p {
+  color: #000;
+  margin: 5px 0;
+}
 
-  .elegant-alert p:first-child {
-    margin-top: 0;
-  }
-  
-  .elegant-alert p:last-child {
-    margin-bottom: 0;
-  }
-  .line-break {
-     /* Ajusta este valor para controlar el espaciado */
-  }
+.elegant-alert p:first-child {
+  margin-top: 0;
+}
+
+.elegant-alert p:last-child {
+  margin-bottom: 0;
+}
+
+.line-break {
+  /* Ajusta este valor para controlar el espaciado */
+}
+.card-header2 {
+  background-color: #bfc9c8;
+  padding: 20px; /* Aumentar el espaciado para mejorar la legibilidad */
+  border-radius: 10px; /* Bordes más suaves */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada */
+  display: flex; /* Usar flexbox para alinear los elementos en una fila */
+  align-items: center; /* Alinear verticalmente los elementos */
+}
+
+.card-header2 i {
+  margin-right: 10px; /* Espacio entre el ícono y el texto */
+  font-size: 2rem; /* Tamaño del ícono */
+  color: #333; /* Color del ícono */
+}
+
+.card-header2 h5 {
+  margin: 0; /* Eliminar el margen predeterminado del encabezado */
+  color: #333; /* Color del texto */
+  font-size: 1.2rem; /* Tamaño de fuente */
+  font-weight: bold; /* Hacer el texto más audaz */
+}
 
 </style>

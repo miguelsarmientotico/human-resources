@@ -17,5 +17,12 @@ class TempCvExpEventoProfesional extends Model
         'tipo_participacion',
         'fecha',
         'archivo_id',
+        'financiamiento',
+        'denominacion_convenio',
+        'institucion',
+        'finalidad',
+        'resolucion',
+        'duracion',
+        'participacion',
     ];
 }

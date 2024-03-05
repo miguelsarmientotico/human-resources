@@ -61,7 +61,7 @@
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
                     <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Experiencia Universitaria
+                    Experiencia en la Docencia
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -81,7 +81,7 @@
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
                     <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Cargos Directivos / Universitarios
+                    Experiencia en cargos directivos/administrativos
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -100,16 +100,16 @@
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
                     <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Membresias
+                    Registro o Licencia Profesional
                   </template>
                     <b-card-text>
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
-                              <tabs-docente-cv-menbresia-actual
-                                :info_menbresia="info_menbresia"
+                              <tabs-docente-cv-registro-prof
+                                :info_registro="info_registro"
                               >
-                              </tabs-docente-cv-menbresia-actual>
+                              </tabs-docente-cv-registro-prof>
                             </b-alert>
                           </b-card-body>
                     </b-container>
@@ -177,7 +177,7 @@
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
                     <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Eventos Profesionales
+                    Movilidad académica
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -212,7 +212,7 @@
                   </b-card-text>
                 </b-tab>
 
-                <b-tab  title-item-class="mytab">
+                <!-- <b-tab  title-item-class="mytab">
                   <template v-slot:title>
                     <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
                     Actividad de servicio
@@ -229,21 +229,23 @@
                           </b-card-body>
                     </b-container>
                   </b-card-text>
-                </b-tab>
+                </b-tab> -->
+
+              
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
                     <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Registro o Licencia Profesional
+                    Membresias
                   </template>
                     <b-card-text>
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
-                              <tabs-docente-cv-registro-prof
-                                :info_registro="info_registro"
+                              <tabs-docente-cv-menbresia-actual
+                                :info_menbresia="info_menbresia"
                               >
-                              </tabs-docente-cv-registro-prof>
+                              </tabs-docente-cv-menbresia-actual>
                             </b-alert>
                           </b-card-body>
                     </b-container>
@@ -560,7 +562,6 @@
   import TabsDatosPrincipalesIdioma from "@/Layouts/TabsDatosPrincipalesIdioma";
   import TabsGradosEstudiosRealizado from "@/Layouts/TabsGradosEstudiosRealizado";
   import TabsDatosPrincipalesDiscapacidad from "@/Layouts/TabsDatosPrincipalesDiscapacidad";
-  import TabsEstudiosRealizado from "@/Layouts/TabsEstudiosRealizado";
   import TabsFamiliares from "@/Layouts/TabsFamiliares";
   import TabsDatosPersonales from "@/Layouts/TabsDatosPersonales";
   import TabsUbicaciones from "@/Layouts/TabsUbicaciones";
@@ -607,7 +608,6 @@
       TabsDatosPrincipalesIdioma,
       TabsDocIdentidades,
       TabsDatosPrincipalesDiscapacidad,
-      TabsEstudiosRealizado,
       TabsFamiliares,
       TabsDatosPersonales,
       TabsUbicaciones,

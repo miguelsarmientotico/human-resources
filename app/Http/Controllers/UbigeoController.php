@@ -220,6 +220,11 @@ class UbigeoController extends Controller
       $ubigeos = Ubigeo::select('id', 'description as value', 'description as text')->where('dpto', '00')->where('prov', '00')->where('dist', '00')->get();
       return $ubigeos;
     }
+  public function getPaisesP()
+    {
+      $ubigeos = Ubigeo::select('id', 'ubigeo as value', 'description as text')->where('dpto', '00')->where('prov', '00')->where('dist', '00')->get();
+      return $ubigeos;
+    }
 
     public function getDepartamentos()
     {

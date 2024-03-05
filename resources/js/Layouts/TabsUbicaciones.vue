@@ -7,7 +7,7 @@
           size="lg"
         ></b-spinner>
       </div>
-      <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+      <!-- <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert> -->
       <b-card v-if="this.is_loading == true"
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
@@ -146,6 +146,7 @@
               class="input"
               autocomplete="off"
               trim
+              v-b-tooltip.hover title="Especifique la direccion registrada en su Documento de Identidad"
               ></b-form-input>
           </b-form-group>
         </b-col>
@@ -163,6 +164,7 @@
               autocomplete="off"
               trim
               :formatter="formatter"
+              v-b-tooltip.hover title="Especifique una referencia de su direccion"
               ></b-form-input>
           </b-form-group>
         </b-col>
@@ -275,6 +277,7 @@
               autocomplete="off"
               class="input"
               trim
+              v-b-tooltip.hover title="Especifique la direccion de su domicilio actual"
               ></b-form-input>
           </b-form-group>
         </b-col>
@@ -292,6 +295,7 @@
               :readonly="accion == 'Mostrar'"
               class="input"
               trim
+              v-b-tooltip.hover title="Especifique la una referencia a su direccion"
               ></b-form-input>
           </b-form-group>
         </b-col>
@@ -901,6 +905,7 @@ export default {
             //this.direcciones_id = response.data.direcciones_id;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
+            this.$emit('registro-completado');
           }
         })
         .catch((error) => {

@@ -162,7 +162,6 @@
             sortable: true,
             class: "text-center",
           },
-          { key: "tipo_trabajador", label: "Tipo de Trabajador", class: "text-center", sortable: true },
           { key: "tipo_puesto_laboral", label: "Puesto de Trabajo", class: "text-center", sortable: true },
           { key: "fecha_inicio", label: "Fecha de Inicio", class: "text-center", sortable: true },
           { key: "fecha_fin", label: "Fecha de Finalizacion", class: "text-center", sortable: true },

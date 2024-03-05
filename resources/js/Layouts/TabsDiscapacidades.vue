@@ -98,7 +98,7 @@
                   <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
                 </div>
                 <div v-if="this.has_file == false">
-                  <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
+                  <b-alert show variant="primary">Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
                 </div>
                 <!-- <div v-if="accion != 'Mostrar'">
                 <b-form-group
@@ -159,6 +159,8 @@ export default {
         tipo_documento_legajo_id: 3,
         persona_id: this.persona_id,
         desclaracion_jurada:null,
+        documento_legajo_id:null,
+        actualizar_archivo:false
       },
       files: {
         status_doc: null,
@@ -188,7 +190,9 @@ export default {
       this.discapacidadForm = {
         tipo_discapacidad_id: this.info_discapacidad.tipo_discapacidad_id,
         tipo_documento_legajo_id: 3,
+        documento_legajo_id:this.info_discapacidad.documento_legajo_id,
         persona_id: this.persona_id,
+        actualizar_archivo:false
       };
       console.log("la discapacidad es "+ this.discapacidadForm.tipo_discapacidad_id);
       this.accion = "Mostrar";
@@ -215,11 +219,11 @@ export default {
       //   return;
       // this.discapacidadForm.desclaracion_jurada == null;
 
-      if(this.accion == "Crear" && this.has_file == true){
+      if(this.accion == "Crear" ){
         this.registrar();
       }
       else console.log("Debe subir archivo");      
-      if(this.accion == "Editar" && this.has_file == true){
+      if(this.accion == "Editar"){
         this.actualizar();
       }
       else console.log("Debe subir archivo");
@@ -229,6 +233,7 @@ export default {
       this.tamaño_maximo_archivo = (event.target.files[0].size < 2000000) ? true : false; 
       if(this.es_pdf && this.tamaño_maximo_archivo){
         this.$forceUpdate();
+        this.discapacidadForm.actualizar_archivo = true;
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
         this.has_file = true;

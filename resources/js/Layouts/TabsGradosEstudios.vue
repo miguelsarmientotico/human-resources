@@ -317,6 +317,8 @@ export default {
           tipo_documento_legajo_id: 4,
           persona_id: this.persona_id,
           desclaracion_jurada:null,
+          actualizar_archivo:false,
+          documento_legajo_id:null,
       },
       files: {
         status_doc: null,
@@ -345,7 +347,7 @@ export default {
       is_loading: false,
       flag_is_escalafon: false,
       flag_mostrar_sunedu: null,
-
+      isRequisito:"",
       optionDepartamentoN:[],
       optionProvinciaN:[],
       optionDistritoN: [],
@@ -368,6 +370,8 @@ export default {
     // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created() {    
+    
+    this.isRequisito = false;
     this.loadDepartamentos();
     // this.buscarTipoGrados();
     // this.buscarInstTipoId(this.estudioForm.grado_id)
@@ -385,7 +389,9 @@ export default {
         fecha_obtencion: this.info_estudio.fecha_obtencion,
         validado_sunedu: this.info_estudio.validado_sunedu,
         tipo_documento_legajo_id: 4,
+        documento_legajo_id:this.info_estudio.documento_legajo_id,
         persona_id: this.persona_id,
+        actualizar_archivo:false
       };
       this.form.departamentoN = this.institucion_ubigeos.departamento;
       this.form.provinciaN = this.institucion_ubigeos.provincia;
@@ -484,15 +490,51 @@ export default {
       // if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
       //   return;
       // this.estudioForm.desclaracion_jurada == null;
+      if(this.estudioForm.grado_id){
+
+      }
       
-      if(this.accion == "Crear" && this.has_file == true){
-        this.registrar();
-      }
-      else console.log("Debe subir archivo");      
-      if(this.accion == "Editar" && this.has_file == true){
-        this.actualizar();
-      }
-      else console.log("Debe subir archivo");        
+      
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let mensaje="";
+      let formData = new FormData();
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
+       axios
+       .post(`api/grad_tipos_academicos/temp_requisitos-grados`, formData, config)
+        .then((response) => {
+         
+          console.log("lala",response);
+          this.isRequisito = response.data.isResponse;
+          if(this.isRequisito == "true"){
+            if(this.accion == "Crear" && this.has_file == true){
+                    this.registrar();
+                  }
+            else console.log("Debe subir archivo");      
+            if(this.accion == "Editar" && this.has_file == true){
+                      this.actualizar();
+                    }
+            else console.log("Debe subir archivo"); 
+          }else{
+            
+            mensaje = response.data.mensaje;
+            this.showMsgBoxTwo(mensaje);
+            console.log("Le falta Requisito");
+          }
+          
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+          // console.log("Es requisito",this.isRequisito);
+      
+         
+   
+         
     },
     formatter (value, event) {
       // return String(value).substring(0,50).toUpperCase();
@@ -521,10 +563,50 @@ export default {
       this.tamaño_maximo_archivo = (event.target.files[0].size < 60000000) ? true : false; 
       if(this.es_pdf && this.tamaño_maximo_archivo){
         this.$forceUpdate();
+
+        this.estudioForm.actualizar_archivo = true;
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
         this.has_file = true;
       }
+    },
+    showMsgBoxTwo(nombre) {
+        this.boxTwo = ''
+        this.$bvModal.msgBoxConfirm('Falta requisito de grado academico anterior'+ nombre, {
+          title: '',
+          size: 'sm',
+          buttonSize: 'sm',
+          okVariant: 'danger',
+          okTitle: 'OK',
+          cancelTitle: 'CANCELAR',
+          footerClass: 'p-2',
+          hideHeaderClose: true,
+          centered: true
+        })
+          .then(value => {
+            this.boxTwo = value
+          })
+          .catch(err => {
+            // An error occurred
+          })
+      },
+    requisitosGrados(){
+  
+      const config = {
+        headers: {
+          "content-type": "multipart/form-data",
+        },
+      };
+      let formData = new FormData();
+      const json = JSON.stringify(this.estudioForm);
+      formData.append("estudioForm", json);
+       axios
+          .post(`api/grad_tipos_academicos/temp_requisitos-grados`,formData,config)
+          .then(function (response) {
+          })
+          .catch(function (error) {
+            console.log(error);
+          });  
     },
     registrar(){
       const config = {

@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-card no-body>
-      <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+      <b-alert v-if="this.observaciones!=null " show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
         <b-tab :title="info_idiomas_principal_temp ? info_idiomas_principal_temp.descripcion : 'Idioma Principal'">
           <tabs-idiomas 
@@ -25,6 +25,16 @@
                 variant="danger"
                 @click="closeTab(i)"
               >Cerrar pestaña</b-button>
+              <!-- <b-button
+                
+                variant="danger"
+                size="sm"
+                title="Eliminar"
+                @click="eliminar(i)"
+               >
+              <b-icon icon="trash"></b-icon>
+              </b-button> -->
+              <!-- @click="eliminar(input.id,i)" -->
             </div>
           </div>
           <tabs-idiomas 
@@ -81,6 +91,8 @@ export default {
     if(this.info_idiomas_obs != null) this.observaciones = this.info_idiomas_obs.observacion;
     this.info_idiomas_principal_temp = this.info_idioma_principal;
     this.info_idiomas_secundarios_temp = this.info_idioma_secundarios;
+    console.log("Tamaño de idioma primario",this.info_idiomas_principal_temp);
+      console.log("Tamaño de idioma secundarios",this.info_idiomas_secundarios_temp);
     for (let i = 1; i < this.info_idiomas_secundarios_temp.length; i++){
       this.tabs.push(this.tabCounter++);
       this.titles[i] = this.info_idiomas_secundarios_temp[i].descripcion;
@@ -89,6 +101,7 @@ export default {
   computed: {
     actualizarLabelTab() {
         if(this.flag_update_label_idioma){
+          this.emit('registro-completado');
           try{
             axios
                 .get(route("trabajador.actualizar_idiomas_general"))
@@ -153,6 +166,61 @@ export default {
     changeTabIndex: function (value) {
       this.$emit("child-tabIndex", value);
     },
+    eliminar(i) {
+            this.$bvModal
+                .msgBoxConfirm("¿Estás seguro de querer eliminar este Idioma", {
+                title: "Eliminar Idioma",
+                okVariant: "danger",
+                okTitle: "SI",
+                cancelTitle: "NO",
+                centered: true,
+                })
+                .then((value) => {
+                if (value) {
+                     console.log("Objeto a Eliminar",this.info_idiomas_secundarios_temp[i].id)
+                     
+                     this.tabs.splice(i - 1, 1);
+                     this.tabCounter--;                    
+                    axios
+                    .post(route("trabajador.eliminar-idioma",this.info_idiomas_secundarios_temp[i].id))
+                    .then((response) => {
+                      this.info_idiomas_secundarios_temp.splice(i, 1);
+                      this.titles.splice(i, 1);
+                      this.$forceUpdate();
+                    //  var j = 0;
+                    // response.data.listaOfimatica.forEach(element => {
+                    //  this.ofimaticaForm[j].id =element.id;
+                    //  this.ofimaticaForm[j].remove =false;
+                    //   j++;
+                    // });
+                    // this.idx--;
+                    // this.ofimaticaForm.splice(index, 1); 
+                    this.show_mensaje(response.data.mensaje, response.data.status);
+                    // this.$emit('eliminar-registro', response.data.listaOfimatica);
+                    // this.$forceUpdate();
+
+                    })
+                    .catch((error) => {
+                    this.$forceUpdate();
+                    console.log("Error: " + error);
+                    });
+                }
+                });
+            },
+          show_mensaje(mensaje, status) {
+            const h = this.$createElement;
+            const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+            const vNodesTitle = h(
+              "div",
+              { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+              [h("strong", { class: "mr-2" }, "Mensaje:")]
+            );
+            this.$bvToast.toast([vNodesMsg], {
+              title: [vNodesTitle],
+              solid: true,
+              variant: status ? "success" : "danger",
+            });
+          },
   },
 };
 </script>
