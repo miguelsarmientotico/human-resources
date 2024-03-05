@@ -2571,7 +2571,7 @@ class TrabajadorController extends Controller
 
             if($request->hasfile('documento')){
 
-                $tipo_documento_legajo = TipoDocumentoLegajo::find(15);
+                $tipo_documento_legajo = TipoDocumentoLegajo::find(14);
                 $familia = TipoFamilia::find($form->tipo_familiar_id);
 
                 $file = $request->file('documento');

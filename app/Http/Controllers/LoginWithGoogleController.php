@@ -30,20 +30,12 @@ class LoginWithGoogleController extends Controller
             // stateless() es importante porque sino hay problemas con el state de socialite
             // $user = Socialite::driver('google')->user();
             $google_user = Socialite::driver('google')->user();  
-            Log::info('google_user:'.$google_user->email);
-            //\Log::info($google_user);
-            //$google_user = Socialite::driver('github')->user();
+
             $finduser = User::where('email', $google_user->email)->first();
-            Log::info('finduser');
-            Log::info($finduser);
-            // dd($finduser);
-            Log::info($finduser);
+
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
 
-
-                // Comentar  todo la parte si se quiere ingresar sin roles
-                \Log::info("Ingrese a la migracion".$finduser);
                 $user_rol= ModelRoles::select("roles.name")
                 ->join('roles','model_has_roles.role_id','=','roles.id')
                 ->where('model_id',$finduser->id)
@@ -54,7 +46,7 @@ class LoginWithGoogleController extends Controller
                     $finduser2 = Persona::where('correo_institucional', $google_user->email)->first();
                     $automatizacion = new AutomatizacionController;
                     $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
-                    \Log::info("info_validacion _parte1 ".$info_validaciones);
+
                     $temporalController = new TemporalesController;
                     $temp_persona_id = $temporalController->CrearTempPersona($finduser2,$info_validaciones[0]->info_validacion_id);
                     $temporalController->CrearTempNumeros($finduser2,$info_validaciones[0]->info_validacion_id,$temp_persona_id);
@@ -103,7 +95,7 @@ class LoginWithGoogleController extends Controller
 
                             $temporalController = new TemporalesController;
                             $temp_persona_id = $temporalController->CrearTempPersona($finduser,$info_validaciones[0]->info_validacion_id);
-                            \Log::info($temp_persona_id);
+
                             $temporalController->CrearTempNumeros($finduser,$info_validaciones[0]->info_validacion_id,$temp_persona_id);
                             $temporalController->CrearTempDocumentoIdentidad($finduser,$info_validaciones[1]->info_validacion_id,$temp_persona_id);
                             $temporalController->CrearTempUbicacion($finduser,$info_validaciones[2]->info_validacion_id,$temp_persona_id);

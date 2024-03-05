@@ -53,12 +53,12 @@
                 trim
               ></b-form-input>
               <label>
-                <p v-b-modal.modal-1 class="text-primary">Mi documento no tiene numero</p>
+                <p v-b-modal.modal-1 class="text-primary">¿Si mi documento no tiene numero?</p>
               </label>
             </b-form-group>
           </b-col>
           <b-modal id="modal-1" title="Mensaje">
-            <p class="my-4">Si el documento que presenta no contiene numero, puede colocar el numero de su Documento de Identidad</p>
+            <p class="my-4">Si el documento que presenta no contiene numero de identificación, puede colocar el numero correlativo de emisión</p>
           </b-modal>
           <b-col v-if="!statusCaducidad">
             <b-form-group id="input-group-21" label="Fecha de Vencimiento:" label-for="input-2"

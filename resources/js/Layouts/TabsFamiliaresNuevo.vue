@@ -463,7 +463,7 @@
             ...x,
             accion: 'Mostrar',
             state_registro: false,
-            tipo_documento_legajo_id: 15,
+            tipo_documento_legajo_id: 14,
             ubigeo:{
               pais:x.miPais,
               departamento: x.departamento,
