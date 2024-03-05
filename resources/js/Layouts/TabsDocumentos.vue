@@ -302,7 +302,7 @@
         <b-row>
           <b-col class="text-center">
             <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
-            <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
+            <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success" :disabled="estado_boton_registro"
             >
               Registrar
             </b-button>
@@ -312,7 +312,7 @@
               variant="warning"
               >Editar</b-button
             >
-            <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
+            <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success" :disabled="estado_boton_registro">
               Actualizar
             </b-button>
           </b-col>
@@ -334,6 +334,7 @@ export default {
   },
   data() {
     return {
+      estado_boton_registro: false,
       statusCaducidad: false,
       type: 'date',
       documento_id: null,
@@ -383,7 +384,7 @@ export default {
       this.accion = "Crear";
     } else {
       if(!this.info_documento.fecha_vencimiento){
-        statusCaducidad = true;
+        this.statusCaducidad = true;
       }
       this.documentoForm = {
         tipo_documento_id: this.info_documento.tipo_documento_id,
@@ -459,6 +460,7 @@ export default {
   },
   methods: {
     validar(){
+      this.estado_boton_registro = true;
       this.state_registro = true;
 
       if(this.validar_tipoD == false || this.validar_numD == false  || this.validar_discapacidadT == false )
@@ -530,6 +532,7 @@ export default {
             this.$emit('flag_is_escalafon', this.flag_is_escalafon)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
+            this.estado_boton_registro = false;
           }
         })
         .catch((error) => {
@@ -548,6 +551,7 @@ export default {
             this.$emit('flag_update_label_documento', this.flag_update_label_documento)
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
+            this.estado_boton_registro = false;
           }
         })
         .catch((error) => {
@@ -578,6 +582,7 @@ export default {
           this.flag_is_escalafon = true;
           this.$emit('flag_is_escalafon', this.flag_is_escalafon)
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.estado_boton_registro = false;
         })
         .catch((error) => {
           this.$forceUpdate();
@@ -593,6 +598,7 @@ export default {
           this.flag_update_label_documento = true;
           this.$emit('flag_update_label_documento', this.flag_update_label_documento)
           this.show_mensaje(response.data.mensaje, response.data.status);
+          this.estado_boton_registro = false;
         })
         .catch((error) => {
           this.$forceUpdate();

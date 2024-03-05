@@ -714,6 +714,33 @@ class TrabajadorController extends Controller
             $msg = "No se pudo eliminar el número.";
             return response()->json(['status' => false, 'mensaje' => $msg]);
         }
+    }
+    public function eliminarFamiliarNuevo(Request $request){
+        try{
+            \DB::beginTransaction();
+            $datos_familiar = TempInfoFamiliar::where('familiar_persona_id',$request->id)->first();
+            $datos_familiar->delete();
+            
+            $documento_familliar = TempDocumentoIdentidad::where('persona_id',$request->id)->first();
+            $documento_familliar->delete();
+
+            $direccion_familiar = TempInfoDireccion::where('persona_id',$request->id)->first();
+            $direccion_familiar->delete();
+
+            $numero_familiar = TempInfoNumero::where('persona_id',$request->id)->first();
+            $numero_familiar->delete();
+
+            $familiar_persona = TempPersona::where('id',$request->id)->first();
+            $familiar_persona->delete();
+            \DB::commit();
+            $msg = "Familiar eliminado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('eliminarNumeros, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo eliminar el número.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
 
     }
 

@@ -7,12 +7,35 @@
           header-bg-variant="secondary"
           header-text-variant="white"
       >
+      
         <b-tabs card v-model="tabSeleccionado">
+          <!-- <b-button id="tooltip-button-show-event" variant="primary">¿Necesitas ayuda?</b-button>
+          <b-tooltip ref="tooltip" target="tooltip-button-show-event">Hello <strong>World!</strong></b-tooltip> -->
           <b-tab v-for="(item, index) in tabs" :key="'dyn-tab-' + index"
             :title="item.label_familiar ? item.label_familiar : 'Nuevo Familiar'" active title-item-class="mytab">
-            <b-row >
+            <b-row>
               <!-- Columna para el formulario -->
-              <b-col cols="12">
+              <!--UN MENSAJE INDICANDO QUE ES NECESARIO QUE AGREGAR DNI EN CASO QUE NO APARESCA EL DNI HAGA CLIC EN EL CHECK-->
+              <!--AQUI MOSTRAR UN CHECK , EN LA MISMA HORIZONTAL QUE EL MENSAJE-->
+              <b-row  v-if="!item.id" class="align-items-center message-checkbox-container">
+                <!-- Mensaje indicando que es necesario agregar el DNI -->
+                <b-col cols="auto">
+                  <span>Busca a tu familiar ingresando su número de DNI.</span>
+                </b-col>
+                <!-- Checkbox para indicar que el DNI no está presente -->
+                <b-col cols="auto">
+                  <b-form-checkbox v-model="item.dniNoPresente" switch class="checkbox-switch"  @change="handleCheckboxChange">
+                    <span class="checkbox-label">Si su familiar no esta presente darle check</span>
+                  </b-form-checkbox>
+                </b-col >  
+              </b-row>
+              <b-button variant="link" class="ml-auto" @click="showMsgBoxDelete(item)">
+                <span class="d-flex align-items-center">
+                  <i class="fas fa-trash fa-2x text-danger ml-1"></i><!-- Cambié el color del icono a rojo -->
+                </span>
+              </b-button> 
+          
+              <b-col v-if="!item.id" cols="12">
                 <b-alert show variant="primary" class="search-alert">
                   <b-container fluid>
                     <b-row>
@@ -21,7 +44,7 @@
                           <b-form-input
                             required
                             v-model="item.buscar_numero_dni"
-                            placeholder="Ingrese número de DNI"
+                            placeholder="Ingrese número de DNI............"
                             @keypress="isNumber"
                             maxlength="8"
                             autocomplete="off"
@@ -34,16 +57,21 @@
                         </b-button>
                       </b-col>
                     </b-row>
+                    <b-row class="mt-2">
+                      <b-col>
+                        <b-alert variant="danger" v-if="dniEncontrado"  show>
+                          ¡El número de DNI ingresado ya existe en nuestros registros!
+                        </b-alert>
+                      </b-col>
+                    </b-row>
                   </b-container>
                 </b-alert>
               </b-col>
-              
-              
-              
-              <!-- Columna para la foto en base64 -->
-              <!-- <b-col cols="2">
-                <img v-if="imagenBase64" :src="imagenBase64" alt="Imagen Base64" style="max-width: 100%; max-height: 100%;">
-              </b-col> -->
+            </b-row>
+            <b-row class="text-center">
+              <b-col>
+                <b-spinner v-if="loadCarga"  variant="primary" ></b-spinner>
+              </b-col>
             </b-row>
 
             <b-row>
@@ -72,7 +100,7 @@
                             label-for="input-2" class="label" invalid-feedback="Debe ingresar nombres completos">
                             <b-form-input v-model="item.nombres" id="input-2" class="input"
                                 placeholder="Ingrese nombres completos" autocomplete="off" trim
-                                :disabled="true" :state="validar_input(item.nombres, item)"></b-form-input>
+                                :disabled="!familiabool" :state="validar_input(item.nombres, item)"></b-form-input>
                     </b-form-group>
                 </b-col>
                 <b-col >
@@ -80,7 +108,7 @@
                             label-for="input-2" class="label" invalid-feedback="Debe ingresar apellido paterno">
                             <b-form-input v-model="item.apellido_paterno" id="input-2" class="input"
                                 placeholder="Ingrese nombres apellido paterno" autocomplete="off" trim
-                                :disabled="true" :state="validar_input(item.apellido_paterno, item)"></b-form-input>
+                                :disabled="!familiabool" :state="validar_input(item.apellido_paterno, item)"></b-form-input>
                     </b-form-group>
                 </b-col>
               </b-row>
@@ -90,7 +118,7 @@
                             label-for="input-2" class="label" invalid-feedback="Debe ingresar apellido Materno">
                             <b-form-input v-model="item.apellido_materno" id="input-2" class="input"
                                 placeholder="Ingrese apellido materno" autocomplete="off" trim
-                                :disabled="true" :state="validar_input(item.apellido_materno, item)"></b-form-input>
+                                :disabled="!familiabool" :state="validar_input(item.apellido_materno, item)"></b-form-input>
                     </b-form-group>
                 </b-col>
                 <b-col >
@@ -98,7 +126,7 @@
                             label-for="input-2" class="label" invalid-feedback="Debe ingresar dni">
                             <b-form-input v-model="item.numero_documento" id="input-2" class="input"
                                 placeholder="Ingrese número de documento de identidad" autocomplete="off" trim
-                                :disabled="true" :state="validar_input(item.numero_documento, item)"></b-form-input>
+                                :disabled="!familiabool" :state="validar_input(item.numero_documento, item)"></b-form-input>
                     </b-form-group>
                 </b-col>
               </b-row>
@@ -330,9 +358,7 @@
                 </b-card-body>
               </b-row>
             </template>
-            <b-button variant="danger" class="float-right" @click="showMsgBoxDelete(item)">
-              Eliminar
-            </b-button>
+      
             <b-row>
               <b-col class="text-center">
                 <b-button squared v-if="tabs[index].id == null" @click="validar(index, item)" variant="success">
@@ -383,6 +409,7 @@
     data() {
       return {
         tabSeleccionado: 0,
+        dniEncontrado:false,
         grados: [],
         departamentos: [],
         provincias: [],
@@ -392,7 +419,9 @@
         optionTipoFamilia:[],
         optionPais:[],
         optionPaisP:[],
+        familiabool:false,
         buscarNumero:null,
+        loadCarga:false,
         optionGrupoSanguineo: [
           { value: 'O-', text: 'O-' },
           { value: 'O+', text: 'O+' },
@@ -421,7 +450,7 @@
       this.loadPaises();
       this.loadDepartamentos();
       this.loadTipoFamiliar();
-     
+
      
       if (this.info_familiares.length) {
         this.info_familiares.forEach((element) => {
@@ -474,6 +503,22 @@
 
     },
     methods: {
+      handleCheckboxChange(newValue) {
+      // Aquí puedes ejecutar cualquier lógica que necesites cuando el checkbox cambie de estado
+      if (newValue) {
+        console.log('Checkbox marcado');
+        // Emitir un evento, si es necesario
+        this.familiabool = true;
+        this.dniEncontrado=false;
+        this.$emit('checkbox-marked');
+      } else {
+        console.log('Checkbox desmarcado');
+        this.familiabool = false;
+        this.dniEncontrado=false;
+        // Emitir un evento, si es necesario
+        this.$emit('checkbox-unmarked');
+      }
+    },
       formatUbigeoId(ubigeo_id) {
         console.log("JAJAJA");
       // Convertir ubigeo_id a cadena
@@ -508,7 +553,7 @@
             this.tabs.splice(i, 1)
           }
         }
-        this.eliminar(x)
+        if(x.id) this.eliminar(x)
       },
       newTab() {
         this.tabs.push({
@@ -516,6 +561,7 @@
           tipo_familiar_id:null,
           label_familiar:null,
           nombres: null,
+          valorDNI:null,
           apellido_paterno: null,
           apellido_materno: null,
           nacionalidad: null,
@@ -720,7 +766,7 @@
       },
       async eliminar(item) {
           await axios
-            .post(route("trabajador.eliminar_grado_estudios_general", item))
+            .post(route("trabajador.eliminar_familiar_nuevo", item))
             .then((response) => {
               if (response.data.status) {
                 this.show_mensaje(response.data.mensaje, response.data.status);
@@ -819,6 +865,28 @@
           console.log(error);
         });
     },
+    async loadPaisesP() {
+      await axios
+        .get(`api/ubigeos/paisesp`)
+        .then(response => {
+          this.optionPaisP = response.data;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    },
+    // async busquedaDocumentoIdentidad(numero_dni) {
+    //   await axios
+    //     .get(`api/busqueda_documentos/numero_documento/${numero_dni}`)
+    //     .then(response => {
+    //       this.valorDNI = response.data;
+    //       return this.valorDNI;
+    //     })
+    //     .catch(error => {
+    //       console.log(error);
+    //     });
+    //     return this.valorDNI ;
+    // },
   
       show_mensaje(mensaje, status) {
         const h = this.$createElement;
@@ -837,24 +905,35 @@
   
       showMsgBoxDelete(item) {
           this.boxTwo = ''
-          this.$bvModal.msgBoxOk('Desea eliminar el registro?, esta accion no se puede revertir', {
-            title: 'Confirmación',
+          if(item.id){
+            this.boxTwo = ''
+            this.$bvModal.msgBoxConfirm('Estas seguro de querer eliminar?.', {
+            title: 'Eliminar/Cerrar-Familiar',
             size: 'sm',
             buttonSize: 'sm',
             okVariant: 'danger',
             okTitle: 'YES',
             cancelTitle: 'NO',
-            headerClass: 'p-2 border-bottom-0',
-            footerClass: 'p-2 border-top-0',
+            footerClass: 'p-2',
+            hideHeaderClose: false,
             centered: true
-          })
-            .then(value => {
-              this.boxTwo = value
+        })
+          .then(value => {
+            this.boxTwo = value;
+            if(this.boxTwo){
               this.closeTab(item);
-            })
-            .catch(err => {
-              // An error occurred
-            })
+            }
+            //console.log("Opciovalue",this.boxTwo);
+            // 
+          })
+          .catch(err => {
+            // An error occurred
+          })
+      
+          }else{
+            this.closeTab(item);
+          }
+          
         },
   
       validar_select(param, item) {
@@ -896,34 +975,53 @@
     },
     async obtenerInformacionPersona(midni,index) {
       this.loadCarga = true;
-      try {
-        const response = await axios.get('https://ouis.unsa.edu.pe/tramited/api/find-reniec-person', {
-          params: {
-            dni: midni
-          },
-          headers: {
-            'Authorization': 'Bearer 75485|Af4pWZhgYo22hlBlJw0XuabYN7jrwwMl6HZvYVX0'
-          }
-        });
-        this.status_encontrado = true;
-        // Asignar los datos de la persona a la variable persona
-        console.log("La persona encontra es ",response.data);
-        this.tabs[index].nombres = response.data.prenombres;
-        this.tabs[index].apellido_paterno = response.data.apPrimer;
-        this.tabs[index].apellido_materno = response.data.apSegundo;
-        this.tabs[index].numero_documento = midni;
-        //this.familiarForm.number_dni = midni;
-        // this.imagenBase64 = response.data.foto;
-        //this.loadCarga=false;
+      // console.log("Encontrado::::",this.busquedaDocumentoIdentidad(midni));
 
-      } catch (error) {
-        // Capturar cualquier error y asignarlo a la variable error
-        //this.getNameFromApisPeru(midni);
-        // this.loadCarga=false;
-        // this.error = error.message;
-        //this.status_encontrado = false;
-      }
+      await axios
+        .get(`api/busqueda_documentos/numero_documento/${midni}`)
+        .then(response => {
+          this.valorDNI = response.data;
+          if(!response.data){
+            this.dniEncontrado = false;
+            this.busquedaDNI(midni,index);
+          }else{
+            this.loadCarga=false;
+            this.dniEncontrado = true;
+          }
+
+        })
+        .catch(error => {
+          console.log(error);
+        });
+
+  
+    
     },
+    async busquedaDNI(midni,index){
+      console.log("Enree rrr");
+      try {
+            const response = await axios.get('https://ouis.unsa.edu.pe/tramited/api/find-reniec-person', {
+              params: {
+                dni: midni
+              },
+              headers: {
+                'Authorization': 'Bearer 75485|Af4pWZhgYo22hlBlJw0XuabYN7jrwwMl6HZvYVX0'
+              }
+            });
+            this.status_encontrado = true;
+            // Asignar los datos de la persona a la variable persona
+            console.log("La persona encontra es ",response.data);
+            this.tabs[index].nombres = response.data.prenombres;
+            this.tabs[index].apellido_paterno = response.data.apPrimer;
+            this.tabs[index].apellido_materno = response.data.apSegundo;
+            this.tabs[index].numero_documento = midni;
+            this.loadCarga=false;
+
+          } catch (error) {
+            this.loadCarga=false;
+          }
+          
+    } 
   
     }
   }
@@ -943,6 +1041,30 @@
     color: #74788D;
     font-size: 20px;
     font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
+  }
+  .message-checkbox-container {
+    background-color: #f0f0f0; /* Color de fondo */
+    border-radius: 5px; /* Bordes redondeados */
+    padding: 10px; /* Espaciado interno */
+    margin-bottom: 15px; /* Espacio inferior */
+  }
+
+  /* Estilos para el mensaje */
+  .message {
+    font-size: 16px; /* Tamaño de fuente */
+    color: #333; /* Color del texto */
+    margin-right: 10px; /* Espacio a la derecha */
+  }
+
+  /* Estilos para el checkbox */
+  .checkbox-label {
+    font-size: 16px; /* Tamaño de fuente */
+    color: #333; /* Color del texto */
+    font-weight: bold; /* Texto en negrita */
+  }
+
+  .checkbox-switch {
+    margin-left: 10px; /* Espacio a la izquierda */
   }
   .input{
     border: #74788D solid 1px;

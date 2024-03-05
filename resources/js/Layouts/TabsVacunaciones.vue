@@ -126,8 +126,7 @@
             label="Documentos de Vacunacion:"
             help="Seleccione un PDF"
             upload-behavior="delayed"
-            validation="mime:application/pdf"
-            :validation-messages="{ required: 'El Documento es requerido' }"
+            accept="application/pdf"
             @input="handleFileChange"
           />
           <FormulateInput type="submit" name="Actualizar" />
@@ -168,6 +167,9 @@
                   </b-button>
                 </b-row>
                 <b-row align-v="center" class="mt-2 justify-content-between">
+                  <!--
+
+                  -->
                   <b-button 
                     variant="success"
                     v-b-modal.modal-update
@@ -177,7 +179,7 @@
                   </b-button>
                   <b-button 
                     variant="danger"
-                    @click="remove(info_vacuna.id)"
+                    @click="eliminar(info_vacuna.id)"
                   >
                     Eliminar
                   </b-button>
@@ -201,6 +203,7 @@ export default {
   },
   data() {
     return {
+      list_tipo_vacunaciones: [],
       dataUpdate: {},
       list_vacunaciones: [],
       valuesVacunacionForm: {
@@ -263,12 +266,49 @@ export default {
       this.list(this.info_validacion_vacunaciones.id);
     },
     update: async function(form){
-      console.log('form', form);
-      //const res = await axios.patch(`escalafon/trabajador/vacunacion/${id}`);
+      form = {
+        ...form,
+        numero_dosis: parseInt(form.numero_dosis),
+        info_validacion_id: this.info_validacion_vacunaciones.id,
+        archivo: form.archivo,
+      };
+      if(this.valuesVacunacionForm.file.type === "application/pdf"){
+        form.file = this.valuesVacunacionForm.file;
+      }
+      let formData = new FormData();
+      for (const key in form) {
+        formData.append(key, form[key]);
+      }
+      const res = await axios.post(`escalafon/trabajador/vacunacion/actualizar`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      this.$refs['modal-update'].hide();
+      this.list(this.info_validacion_vacunaciones.id);
     },
     remove: async function(id){
       const res = await axios.delete(`escalafon/trabajador/vacunacion/${id}`);
       this.list(this.info_validacion_vacunaciones.id);
+      //this.emit('registro-completado');
+    },
+    eliminar(id) {
+      this.$bvModal
+        .msgBoxConfirm("¿Esta seguro que quiere eliminar la Vacunacion?", {
+          title: "Eliminar Vacunacion",
+          okVariant: "danger",
+          okTitle: "SI",
+          cancelTitle: "NO",
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            axios.delete(`escalafon/trabajador/vacunacion/${id}`).then(()=>{
+              //this.refreshTable();
+              this.list(this.info_validacion_vacunaciones.id);
+            });
+          }
+        });
     },
     showDocument(id_documento) {
       console.log(id_documento);
@@ -278,8 +318,17 @@ export default {
       } else {
         this.stateDoc = false;
       }
-    }
-
+    },
+    listTipoVacuna: async function(id){
+      const res = await axios.get(`escalafon/trabajador/vacunacion/tipos`);
+      if(res.status === 200){
+        this.list = res.data;
+      }
+      else{
+        console.log('error en la peticion');
+        return [];
+      }
+    },
   },
 };
 //<b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>

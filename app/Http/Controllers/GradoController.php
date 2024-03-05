@@ -155,7 +155,7 @@ class GradoController extends Controller
     $tipo_disc = GradoAcademico::select('id as value', 'descripcion as text')
     ->where("id",">=",7)
     ->get();
-    \Log::info("Mi grado Temporal es ".$tipo_disc);
+
     // ->whereNotIn('id',$estudio_seleccionado_temp)->get();
     return $tipo_disc;
   }

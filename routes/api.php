@@ -85,6 +85,11 @@ Route::name('idio_tipos.')->prefix('idio_tipos')->group(function () {
     Route::post('/tipo-idiomas', [IdiomaController::class, 'buscarIdioTipo']);
 });
 
+Route::name('busqueda_documentos.')->prefix('busqueda_documentos')->group(function () {
+    Route::get('/numero_documento/{numero_dni}', [DocumentosController::class, 'buscarDocumentoIdentidad']);
+});
+
+
 Route::name('idio_tipos')->prefix('idio_tipos')->group(function () {
     Route::post('/tipo-idiomas_general_busqueda/{idioma}', [IdiomaController::class, 'buscarGeneralIdioTipo']);
 });

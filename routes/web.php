@@ -91,6 +91,7 @@ use App\Http\Controllers\JustificacionController;
 use App\Http\Controllers\GradoAcademicoController;
 use App\Http\Controllers\UbicacionDependenciaHistorialeController;
 use App\Http\Controllers\ReporteControllerGeneralv;
+use App\Http\Controllers\TipoVacunaController;
 
 use App\Http\Controllers\Legajo\PrincipalController;
 use App\Http\Controllers\Legajo\DetalleController;
@@ -301,6 +302,8 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::get('/actualizar-grado-estudios-general', [TrabajadorController::class, 'actualizarGradoEstudios'])->name('actualizar_grado_estudios_general');
     // ACTUALIZANDO GRADO ESTUDIOS GENERAL
     Route::post('/eliminar-grado-estudios-general', [TrabajadorController::class, 'eliminarGradoEstudios'])->name('eliminar_grado_estudios_general'); 
+    // ACTUALIZANDO GRADO ESTUDIOS GENERAL
+    Route::post('/eliminar-familiar-nuevo', [TrabajadorController::class, 'eliminarFamiliarNuevo'])->name('eliminar_familiar_nuevo'); 
     // ACTUALIZANDO FAMILIARES GENERAL
     Route::get('/actualizar-familiares-general', [TrabajadorController::class, 'actualizarFamiliares'])->name('actualizar_familiares_general');
     // ACTUALIZANDO CV
@@ -374,9 +377,10 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
   Route::name('escalafon.')->prefix('escalafon')->group(function () {
     Route::name('trabajador.')->prefix('trabajador')->group(function () {
       Route::name('vacunacion.')->prefix('vacunacion')->group(function () {
+        Route::get('/tipos', [TipoVacunaController::class, 'listWithValueAndLabel'])->name('tipos');
         Route::get('/{id}', [TempVacunacionUserController::class, 'findByInfoValidacionId'])->name('find_by_info_validacion_id');
         Route::post('', [TempVacunacionUserController::class, 'create'])->name('create');
-        Route::patch('/{id}', [TempVacunacionUserController::class, 'update'])->name('update');
+        Route::post('/actualizar', [TempVacunacionUserController::class, 'update'])->name('update');
         Route::delete('/{id}', [TempVacunacionUserController::class, 'delete'])->name('delete');
       });
     });

@@ -153,7 +153,7 @@ class TipoFamiliaController extends Controller
   }
 
   public function AllTipoFamiliar(){
-    \Log::info("ingrese al controlador de familia");
+    
     $tipo_familia = TipoFamilia::select('id as value', 'descripcion as text')
     ->where("id","!=",4)
     ->get();
