@@ -93,7 +93,15 @@
                   :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'" trim required/>
                 
                 <label>
-                  <a href="faq" target="_blank">Que hacer si no encuentro mi institucion?</a>
+                  <p v-b-modal.modal-message-inst class="text-primary">¿Que hacer si no encuentro mi institucion?</p>
+                  <b-modal id="modal-message-inst" title="Mensaje">
+                    <p> Envie el nombre de la institucion, especificando si es primaria, secundaria, instituto, junto con el Departamento, Provincia y Distrito donde se ubica a: 
+                      <a class="font-weight-medium text-primary" href="mailto:sisrrhhadm@unsa.edu.pe">
+                        sisrrhhadm@unsa.edu.pe
+                      </a>
+                      desde su correo UNSA.
+                    </p>
+                  </b-modal>
                 </label>
               </b-form-group>
             </b-col>

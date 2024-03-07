@@ -114002,12 +114002,26 @@ var render = function render() {
         },
         expression: "item.institucion_id"
       }
-    }), _vm._v(" "), _c("label", [_c("a", {
+    }), _vm._v(" "), _c("label", [_c("p", {
+      directives: [{
+        name: "b-modal",
+        rawName: "v-b-modal.modal-message-inst",
+        modifiers: {
+          "modal-message-inst": true
+        }
+      }],
+      staticClass: "text-primary"
+    }, [_vm._v("¿Que hacer si no encuentro mi institucion?")]), _vm._v(" "), _c("b-modal", {
       attrs: {
-        href: "faq",
-        target: "_blank"
+        id: "modal-message-inst",
+        title: "Mensaje"
       }
-    }, [_vm._v("Que hacer si no encuentro mi institucion?")])])], 1)], 1)], 1), _vm._v(" "), [item.grado_id <= 4 || item.grado_id == null ? _c("b-row", [_c("b-col", [_c("b-form-group", {
+    }, [_c("p", [_vm._v(" Envie el nombre de la institucion, especificando si es primaria, secundaria, instituto, junto con el Departamento, Provincia y Distrito donde se ubica a: \n                      "), _c("a", {
+      staticClass: "font-weight-medium text-primary",
+      attrs: {
+        href: "mailto:sisrrhhadm@unsa.edu.pe"
+      }
+    }, [_vm._v("\n                        sisrrhhadm@unsa.edu.pe\n                      ")]), _vm._v("\n                      desde su correo UNSA.\n                    ")])])], 1)], 1)], 1)], 1), _vm._v(" "), [item.grado_id <= 4 || item.grado_id == null ? _c("b-row", [_c("b-col", [_c("b-form-group", {
       staticClass: "label",
       attrs: {
         "label-size": "sm",
@@ -116429,12 +116443,26 @@ var render = function render() {
         },
         expression: "item.institucion_id"
       }
-    }), _vm._v(" "), _c("label", [_c("a", {
+    }), _vm._v(" "), _c("label", [_c("p", {
+      directives: [{
+        name: "b-modal",
+        rawName: "v-b-modal.modal-message-inst2",
+        modifiers: {
+          "modal-message-inst2": true
+        }
+      }],
+      staticClass: "text-primary"
+    }, [_vm._v("¿Que hacer si no encuentro mi institucion?")]), _vm._v(" "), _c("b-modal", {
       attrs: {
-        href: "faq",
-        target: "_blank"
+        id: "modal-message-inst2",
+        title: "Mensaje"
       }
-    }, [_vm._v("Que hacer si no encuentro mi institucion?")])])], 1)], 1)], 1), _vm._v(" "), [item.grado_id <= 4 || item.grado_id == null ? _c("b-row", [_c("b-col", [_c("b-form-group", {
+    }, [_c("p", [_vm._v(" Envie el nombre de la institucion junto con el Departamento, Provincia y Distrito donde se ubica a: \n                    "), _c("a", {
+      staticClass: "font-weight-medium text-primary",
+      attrs: {
+        href: "mailto:sisrrhhadm@unsa.edu.pe"
+      }
+    }, [_vm._v("\n                      sisrrhhadm@unsa.edu.pe\n                    ")]), _vm._v("\n                    desde su correo UNSA.\n                  ")])])], 1)], 1)], 1)], 1), _vm._v(" "), [item.grado_id <= 4 || item.grado_id == null ? _c("b-row", [_c("b-col", [_c("b-form-group", {
       staticClass: "label",
       attrs: {
         "label-size": "sm",
