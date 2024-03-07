@@ -179221,7 +179221,7 @@ var render = function render() {
             icon: "person-fill",
             "font-scale": "1.5"
           }
-        }), _vm._v("\n                    Anexo2\n                  ")], 1), _vm._v(" "), _vm.estadosTabs[11].completado ? _c("div", [_c("b-icon", {
+        }), _vm._v("\n                    Anexo\n                  ")], 1), _vm._v(" "), _vm.estadosTabs[11].completado ? _c("div", [_c("b-icon", {
           attrs: {
             icon: "check-circle-fill",
             scale: "1.2",

@@ -423,7 +423,7 @@
                   <div class="d-flex justify-content-between align-items-center">
                     <div>
                       <b-icon icon="person-fill" font-scale="1.5"></b-icon>
-                      Anexo2
+                      Anexo
                     </div>
                     <div  v-if="estadosTabs[11].completado">
                       <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
