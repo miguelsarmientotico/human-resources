@@ -116188,7 +116188,7 @@ var render = function render() {
         "font-size": "small"
       },
       attrs: {
-        title: item.escuela_grado ? item.escuela_grado : "Nuevo Grado Academico2",
+        title: item.escuela_grado ? item.escuela_grado : "Nuevo Grado Academico",
         active: "",
         "title-item-class": "mytab"
       }

@@ -9,7 +9,7 @@
     >
       <b-tabs card v-model="tabSeleccionado">
         <b-tab v-for="(item, index) in tabs" :key="'dyn-tab-' + index"
-           :title="item.escuela_grado ? item.escuela_grado : 'Nuevo Grado Academico2'" active title-item-class="mytab" style="font-size:small;">
+           :title="item.escuela_grado ? item.escuela_grado : 'Nuevo Grado Academico'" active title-item-class="mytab" style="font-size:small;">
            <div class="d-flex justify-content-end">
             <b-button variant="link" class="ml-0" @click="showMsgBoxDelete(item)">
                 <span class="d-flex align-items-center">
