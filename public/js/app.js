@@ -97988,8 +97988,7 @@ __webpack_require__.r(__webpack_exports__);
     // console.log("Documento",this.info_documentos);
 
     //Documento Identidad
-    console.log("El documento Identidad es1", this.info_documento_principal);
-    console.log("El documento Identidad es2", this.info_documento_secundarios);
+
     this.info_documentos.length != 0 ? this.estadosTabs[1].completado = true : this.estadosTabs[1].completado = false;
     this.ubicaciones.length != 0 ? this.estadosTabs[2].completado = true : this.estadosTabs[2].completado = false;
     this.info_idiomas.length != 0 ? this.estadosTabs[3].completado = true : this.estadosTabs[3].completado = false;
@@ -178711,7 +178710,7 @@ var render = function render() {
       variant: "secondary",
       show: ""
     }
-  }, [_vm._v("3\n                    "), _vm._v(" "), _c("tabs-doc-identidades", {
+  }, [_c("tabs-doc-identidades", {
     key: _vm.documento_key,
     attrs: {
       info_documento_principal: _vm.info_documento_principal,

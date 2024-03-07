@@ -125,7 +125,7 @@
                       <h4>Este formulario te permite registrar tus estudios y especializaciones. Por favor, completa los campos con la información relevante sobre tus logros académicos</h4>
 
                     </b-alert>
-                    <b-alert variant="secondary" show>3
+                    <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
                       <tabs-doc-identidades :info_documento_principal="info_documento_principal"
                         @registro-completado="completarTab(1)"
@@ -780,8 +780,7 @@ export default {
     // console.log("Documento",this.info_documentos);
 
     //Documento Identidad
-    console.log("El documento Identidad es1",this.info_documento_principal)
-    console.log("El documento Identidad es2",this.info_documento_secundarios)
+    
     this.info_documentos.length != 0 ? this.estadosTabs[1].completado = true : this.estadosTabs[1].completado = false;
     this.ubicaciones.length != 0 ? this.estadosTabs[2].completado = true : this.estadosTabs[2].completado = false; 
     this.info_idiomas.length!=0? this.estadosTabs[3].completado = true : this.estadosTabs[3].completado = false; 
