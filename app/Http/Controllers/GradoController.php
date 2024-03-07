@@ -125,18 +125,18 @@ class GradoController extends Controller
 
   public function buscarGradAcademicoTipo(Request $request)
   {
-    // \Log::info("entreee");
-    $newData = $request->all();
+     \Log::info("entreee");
+    // $newData = $request->all();
       
-    $form = json_decode($newData['estudioForm']);
+    // $form = json_decode($newData['estudioForm']);
 
 
-    $grado_seleccionado = GradoEstudios::select('grados.id  as value')
-    ->join("grados","grados.id","grado_estudios.grado_id")
-    ->where("grado_estudios.persona_id","=",$form->persona_id)  
-    ->where("grados.id","!=",$form->grado_id)
-    ->get();
-    \Log::info("Mi grados es ".$grado_seleccionado);
+    // $grado_seleccionado = GradoEstudios::select('grados.id  as value')
+    // ->join("grados","grados.id","grado_estudios.grado_id")
+    // ->where("grado_estudios.persona_id","=",$form->persona_id)  
+    // ->where("grados.id","!=",$form->grado_id)
+    // ->get();
+    // \Log::info("Mi grados es ".$grado_seleccionado);
     $tipo_grado = Grado::select('id as value', 'descripcion as text')
     ->where("id",">=",7)->get();
     // ->whereNotIn('id',$grado_seleccionado)->get();
@@ -145,13 +145,13 @@ class GradoController extends Controller
   }
   public function buscarGradAcademicoTipoTemp(Request $request)
   {
-    $newData = $request->all();
-      
-    $form = json_decode($newData['estudioForm']);
-    $estudio_seleccionado_temp = TempGradoEstudio::select('grado_id as value')
-    ->where('temp_info_grado_estudios.temp_persona_id',"=",$form->persona_id)
-    ->where('grado_id',"!=",$form->grado_id)
-    ->get();
+    // $newData = $request->all();
+    // \Log::info("entreee");
+    // $form = json_decode($newData['estudioForm']);
+    // $estudio_seleccionado_temp = TempGradoEstudio::select('grado_id as value')
+    // ->where('temp_info_grado_estudios.temp_persona_id',"=",$form->persona_id)
+    // ->where('grado_id',"!=",$form->grado_id)
+    // ->get();
     $tipo_disc = GradoAcademico::select('id as value', 'descripcion as text')
     ->where("id",">=",7)
     ->get();

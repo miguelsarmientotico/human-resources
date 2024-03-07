@@ -743,6 +743,40 @@ class TrabajadorController extends Controller
         }
 
     }
+    public function eliminarEstudio(Request $request){
+        try{
+            \DB::beginTransaction();
+            $datos_estudio = TempEstudio::where('id',$request->id)->first();
+            $datos_estudio->delete();
+            \DB::commit();
+            $msg = "Estudio eliminado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('eliminarEstudio, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo eliminar el número.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+
+    }
+    public function eliminarGradoEstudios(Request $request){
+        try{
+            \DB::beginTransaction();
+            $datos_grado_estudio = TempGradoEstudio::where('id',$request->id)->first();
+            $datos_grado_estudio->delete();
+            \DB::commit();
+            $msg = "Grado Estudio eliminado exitosamente!";
+            return response()->json(['status' => true, 'mensaje' => $msg]);
+        } catch (\Exception $e) {
+            \DB::rollBack();
+            \Log::warning('eliminarGradoEstudios, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            $msg = "No se pudo eliminar el número.";
+            return response()->json(['status' => false, 'mensaje' => $msg]);
+        }
+
+    }
+
+    
 
     public function actualizarNumero(Request $request){
 
@@ -3380,7 +3414,7 @@ class TrabajadorController extends Controller
 
     public function verInfo_Tics($id)
     {
-        \Log::info("Archivo Tics");
+        // \Log::info("Archivo Tics");
         try {
             $info_tics = TempInfoTics::find($id);
             $archivo =  $info_tics->documento_legajo->archivo;

@@ -193,7 +193,7 @@
         <b-row>
           <b-col class="text-center mb-3">
               <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
-              <b-button squared v-if="accion == 'Crear'" @click="validar()" variant="success"
+              <b-button :disabled="estado_input" squared v-if="accion == 'Crear'" @click="validar()" variant="success"
             >
               Registrar
             </b-button>
@@ -204,7 +204,7 @@
               style="width:120px ;"
               >Editar</b-button
             >
-              <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
+              <b-button :disabled="estado_input" squared v-if="accion == 'Editar'" @click="validar()" variant="success">
               Actualizar / Registrar
             </b-button>
           </b-col>
@@ -224,6 +224,7 @@ export default {
   },
   data() {
     return {
+      estado_input: false,
       type: 'date',
       currentTab: 0,
       tamaño_maximo_archivo:null,
@@ -364,6 +365,7 @@ export default {
       });
   },
   validar(){
+    this.estado_input = true;
     this.state_registro = true;   
     this.save = true;
     if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
@@ -373,9 +375,15 @@ export default {
     if(!this.validarCampos()){
       if(this.accion == "Crear")
          this.registrar();
-       else if(this.accion == "Editar")
+      else if(this.accion == "Editar")
         this.actualizar();
+      else{
+        this.estado_input = false;
+      }
     } 
+    else{
+      this.estado_input = false;
+    }
     
   },
 
@@ -429,11 +437,13 @@ export default {
             j++;
           });
           this.$forceUpdate();
+        this.estado_input = false;
           console.log("Lista es ",this.reconocimientoForm);
         }
       })
       .catch((error) => {
         this.$forceUpdate();
+        this.estado_input = false;
         console.log("Error: " + error);
       });
   },
@@ -472,10 +482,12 @@ export default {
         this.show_mensaje(response.data.mensaje, response.data.status);
         
         this.$forceUpdate();
+        this.estado_input = false;
         
       })
       .catch((error) => {
         this.$forceUpdate();
+        this.estado_input = false;
         console.log("Error: " + error);
       });
   },

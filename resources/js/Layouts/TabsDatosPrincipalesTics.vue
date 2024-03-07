@@ -104,8 +104,9 @@
     },
     computed: {
       actualizarLabelTab() {
+        
           if(this.flag_update_label_tics){
-            this.emit('registro-completado');
+            this.emitirPadre();
             try{
               axios
                   .get(route("trabajador.actualizar_tics_general"))
@@ -120,6 +121,7 @@
                     this.titles[i] = this.info_tics_secundarios_temp[i].tipo_tics;
 
                   };
+                  
               })
               .catch(error => {
                 console.log(error);
@@ -137,6 +139,9 @@
       },
     },
     methods: {
+      emitirPadre(){
+        this.$emit('registro-completado');
+      },
       closeTab(x) {
         this.tabs.splice(x - 1, 1);
         this.tabCounter--;

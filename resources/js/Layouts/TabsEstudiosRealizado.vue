@@ -8,8 +8,16 @@
         header-text-variant="white"
     >
       <b-tabs card v-model="tabSeleccionado">
+        
         <b-tab v-for="(item, index) in tabs" :key="'dyn-tab-' + index"
           :title="item.escuela_grado ? item.escuela_grado : 'Nuevo Estudio'" active title-item-class="mytab">
+          <div class="d-flex justify-content-end">
+            <b-button variant="link" class="ml-0" @click="showMsgBoxDelete(item)">
+                <span class="d-flex align-items-center">
+                    <i class="fas fa-trash fa-2x text-danger ml-1"></i><!-- Cambié el color del icono a rojo -->
+                </span>
+            </b-button>
+        </div>
           <b-row>
             <b-col cols="4">
               <b-form-group label-size="sm" id="input-group-19" label="Nivel de Estudios:" label-for="input-2"
@@ -32,7 +40,6 @@
                   :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'" :state="validar_escuela(item.escuela_grado, item)"></b-form-input>
               </b-form-group>
             </b-col>
-
           </b-row>
           <template>
             <b-row v-if="item.grado_id <= 4 && item.grado_id != null">
@@ -142,9 +149,9 @@
               </b-card-body>
             </b-row>
           </template>
-          <b-button variant="danger" class="float-right" @click="showMsgBoxDelete(item)">
+          <!-- <b-button variant="danger" class="float-right" @click="showMsgBoxDelete(item)">
             Eliminar
-          </b-button>
+          </b-button> -->
           <b-row>
             <b-col class="text-center">
               <b-button squared v-if="tabs[index].id == null" @click="validar(index, item)" variant="success">
@@ -240,7 +247,7 @@ export default {
           this.tabs.splice(i, 1)
         }
       }
-      this.eliminar(x)
+      if(x.id) this.eliminar(x)
     },
     newTab() {
       this.tabs.push({
@@ -341,7 +348,7 @@ export default {
               this.estudio_id = response.data.estudio_id;
               this.tabs[index].id = this.estudio_id;
               this.tabs[index].accion = "Mostrar";
-              this.emit('registro-completado');
+              this.$emit('registro-completado');
               this.show_mensaje(response.data.mensaje, response.data.status);
 
             }
@@ -382,7 +389,7 @@ export default {
             if (response.data.status) {
               this.tabs[index].accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.emit('registro-completado');
+              this.$emit('registro-completado');
 
             }
           })
@@ -484,25 +491,35 @@ export default {
       });
     },
     showMsgBoxDelete(item) {
-        this.boxTwo = ''
-        this.$bvModal.msgBoxOk('Desea eliminar el registro?, esta acción no se puede revertir.', {
-          title: 'Confirmación',
-          size: 'sm',
-          buttonSize: 'sm',
-          okVariant: 'danger',
-          okTitle: 'YES',
-          cancelTitle: 'NO',
-          headerClass: 'p-2 border-bottom-0',
-          footerClass: 'p-2 border-top-0',
-          centered: true
+      this.boxTwo = ''
+          if(item.id){
+            this.boxTwo = ''
+            this.$bvModal.msgBoxConfirm('Estas seguro de querer el Estudio?.', {
+            title: 'Eliminar/Cerrar-Estudio',
+            size: 'sm',
+            buttonSize: 'sm',
+            okVariant: 'danger',
+            okTitle: 'YES',
+            cancelTitle: 'NO',
+            footerClass: 'p-2',
+            hideHeaderClose: false,
+            centered: true
         })
           .then(value => {
-            this.boxTwo = value
-            this.closeTab(item);
+            this.boxTwo = value;
+            if(this.boxTwo){
+              this.closeTab(item);
+            }
+            //console.log("Opciovalue",this.boxTwo);
+            // 
           })
           .catch(err => {
             // An error occurred
           })
+      
+          }else{
+            this.closeTab(item);
+          }
       },
 
     validar_select(param, item) {

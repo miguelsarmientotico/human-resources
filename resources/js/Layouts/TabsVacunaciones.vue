@@ -32,16 +32,18 @@
             label="Tipo de Vacunacion"
             placeholder="Seleccione una opcion"
             validation="required"
-            :options="[
-              { value: '1', label: 'Covid 19' },
-            ]"
+            :options="lista_tipo_vacunaciones"
             :validation-messages="{ required: 'Seleccione un tipo de Vacunacion' }"
           />
           <FormulateInput
             type="number"
             name="numero_dosis"
             label="Numero de dosis que recibio"
-            validation="required"
+            validation="required|number"
+            :validation-messages="{ 
+              number: 'Ingrese un numero',
+              required: 'El numero de dosis es requerido'
+            }"
             min="1"
             max="5"
           />
@@ -88,18 +90,20 @@
             label="Tipo de Vacunacion"
             placeholder="Seleccione una opcion"
             validation="required"
-            :options="[
-              { value: '1', label: 'Covid 19' },
-            ]"
+            :options="lista_tipo_vacunaciones"
             :validation-messages="{ required: 'Seleccione un tipo de Vacunacion' }"
           />
           <FormulateInput
             type="number"
             name="numero_dosis"
             label="Numero de dosis que recibio"
-            validation="required"
+            validation="required|number"
             min="1"
             max="5"
+            :validation-messages="{ 
+              required: 'El numero de dosis es requerido',
+              number: 'Ingrese un numero'
+            }"
           />
           <FormulateInput
             type="date"
@@ -203,7 +207,7 @@ export default {
   },
   data() {
     return {
-      list_tipo_vacunaciones: [],
+      lista_tipo_vacunaciones: [],
       dataUpdate: {},
       list_vacunaciones: [],
       valuesVacunacionForm: {
@@ -214,6 +218,7 @@ export default {
   inject: ['info_validacion_vacunaciones'],
   created(){
     this.list(this.info_validacion_vacunaciones.id);
+    this.listTipoVacuna();
   },
   methods: {
     openUpdate: function(item){
@@ -261,7 +266,7 @@ export default {
         },
         
       });
-      //this.emit('registro-completado');
+      this.$emit('registro-completado');
       this.$refs['modal-create'].hide();
       this.list(this.info_validacion_vacunaciones.id);
     },
@@ -286,6 +291,7 @@ export default {
       });
       this.$refs['modal-update'].hide();
       this.list(this.info_validacion_vacunaciones.id);
+      this.$emit('registro-completado');
     },
     remove: async function(id){
       const res = await axios.delete(`escalafon/trabajador/vacunacion/${id}`);
@@ -306,6 +312,7 @@ export default {
             axios.delete(`escalafon/trabajador/vacunacion/${id}`).then(()=>{
               //this.refreshTable();
               this.list(this.info_validacion_vacunaciones.id);
+              this.$emit('registro-completado');
             });
           }
         });
@@ -322,7 +329,7 @@ export default {
     listTipoVacuna: async function(id){
       const res = await axios.get(`escalafon/trabajador/vacunacion/tipos`);
       if(res.status === 200){
-        this.list = res.data;
+        this.lista_tipo_vacunaciones = res.data;
       }
       else{
         console.log('error en la peticion');

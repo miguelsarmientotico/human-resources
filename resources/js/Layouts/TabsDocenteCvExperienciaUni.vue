@@ -258,7 +258,9 @@
               style="width:120px ;"
               >Editar</b-button
             >
-              <b-button squared v-if="accion == 'Editar'" @click="validar()" variant="success">
+              <b-button squared 
+                :disabled="estado_input"
+              v-if="accion == 'Editar'" @click="validar()" variant="success">
               Actualizar / Registrar
             </b-button>
             <br>
@@ -279,6 +281,7 @@ export default {
   },
   data() {
     return {
+      estado_input: false,
       type: 'date',
       optionsInstitucion: [],
       currentTab: 0,
@@ -475,6 +478,7 @@ export default {
       });
   },
   validar(){
+    this.estado_input = true;
     this.state_registro = true;   
     this.save = true;
     if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
@@ -484,10 +488,15 @@ export default {
     if(!this.validarCampos()){
       if(this.accion == "Crear")
          this.registrar();
-       else if(this.accion == "Editar")
+      else if(this.accion == "Editar")
         this.actualizar();
+      else{
+        this.estado_input = false;
+      }
     } 
-    
+    else{
+      this.estado_input = false;
+    }
   },
   // institucion: null,
   //       regimen_dedicacion: null,
@@ -549,10 +558,12 @@ export default {
             j++;
           });
           this.$forceUpdate();
+          this.estado_input = false;
         }
       })
       .catch((error) => {
         this.$forceUpdate();
+        this.estado_input = false;
         console.log("Error: " + error);
       });
   },
@@ -605,10 +616,12 @@ export default {
         this.show_mensaje(response.data.mensaje, response.data.status);
         
         this.$forceUpdate();
+        this.estado_input = false;
         
       })
       .catch((error) => {
         this.$forceUpdate();
+        this.estado_input = false;
         console.log("Error: " + error);
       });
   },

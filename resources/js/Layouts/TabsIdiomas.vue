@@ -236,7 +236,6 @@ export default {
   },
   created() {
     
-    console.log("this.info_idioma", this.info_idioma);
     if(!this.info_idioma || !this.info_idioma.id){
       this.accion = "Crear";
     } else {
@@ -254,7 +253,7 @@ export default {
       this.accion = "Mostrar";
     }
     this.buscarIdioTipo();
-    this.tipo = this.principal ? "Lengua Materna" : "Adicional";
+    this.tipo = this.principal ? "Lengua Materna (no necesitará subir su documento)" : "Adicional";
     if(this.tipo == "Lengua Materna"){
       this.has_file = true;
     }
@@ -289,11 +288,11 @@ export default {
       //   return;
       // this.idiomaForm.desclaracion_jurada == null;
 
-      if(this.accion == "Crear" && this.has_file == true){
+      if(this.accion == "Crear" ){
         this.registrar();
       }
       else console.log("Debe subir archivo");      
-      if(this.accion == "Editar" && this.has_file == true){
+      if(this.accion == "Editar" ){
         this.actualizar();
       }
       else console.log("Debe subir archivo");

@@ -122,14 +122,10 @@
                   <b-container fluid>
                     <b-alert show>
 
-                      <p class="line-break" style="font-weight: bold;">En este apartado deberá registrar todos los
-                        documentos de identificación que usted tenga como los siguientesx:</p>
-                      <p class="line-break"> Documento de Identidad, Pasaporte, Carnet de Extranjería, Libreta Militar,
-                        Licencia de Conducir y Reg. Único de Contribuyente.</p>
-                      <!-- <span>Agradecemos tu colaboración para mantener tus datos actualizados.</span> -->
+                      <h4>Este formulario te permite registrar tus estudios y especializaciones. Por favor, completa los campos con la información relevante sobre tus logros académicos</h4>
 
                     </b-alert>
-                    <b-alert variant="secondary" show>
+                    <b-alert variant="secondary" show>3
                       <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
                       <tabs-doc-identidades :info_documento_principal="info_documento_principal"
                         @registro-completado="completarTab(1)"
@@ -213,7 +209,7 @@
                 </template>
                 <b-card-text>
                   <b-container fluid>
-                    <b-alert show>Tics</b-alert>
+                    <b-alert show><h5>Este formulario te permite subir tus capacitaciones y cursos. Registra aquí todas tus experiencias de aprendizaje para destacar tus habilidades y conocimientos adquiridos</h5></b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS TICs </h1> -->
                       <tabs-datos-principales-tics :info_tics_principal="info_tics_principal"
@@ -241,7 +237,7 @@
                 </template>
                 <b-card-text>
                   <b-container fluid>
-                    <b-alert show>Discapacidades</b-alert>
+                    <b-alert show><h5>Este formulario está diseñado para registrar información sobre discapacidades. Por favor, completa los campos para que podamos brindarte el apoyo y los recursos necesarios según tus necesidades específicas</h5></b-alert>
                     <b-alert variant="secondary" show>
                       <tabs-datos-principales-discapacidad :info_discapacidades="info_discapacidades"
                         :persona_id="persona_id" :rol="rol" :key="discapacidad_key"
@@ -295,7 +291,7 @@
                       <b-icon icon="person-fill" font-scale="1.5"></b-icon>
                       Grados Académicos/Titulo Profesional
                     </div>
-                    <div  v-if="estadosTabs[6].completado">
+                    <div  v-if="estadosTabs[7].completado">
                       <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
                     </div>
                   </div>
