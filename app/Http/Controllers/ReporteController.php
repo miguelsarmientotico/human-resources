@@ -27,8 +27,8 @@ class ReporteController extends Controller
         
         // // Personas validadas
         $personas_validaciones=DB::table('validaciones')
-        ->select(DB::raw("(CASE WHEN estado_validacion_id = '3' THEN 'Observado' WHEN estado_validacion_id = '2' THEN 'Atendido' ELSE 'Por Atender' END) as labels"), DB::raw("COUNT(*) as datasets" ))
-        ->groupBy('estado_validacion_id')
+        //->select(DB::raw("(CASE WHEN estado_validacion_id = '3' THEN 'Observado' WHEN estado_validacion_id = '2' THEN 'Atendido' ELSE 'Por Atender' END) as labels"), DB::raw("COUNT(*) as datasets" ))
+        //->groupBy('estado_validacion_id')
         ->get();
         $personas_validacion_datasets = $personas_validaciones->pluck('datasets')->all();
         $personas_validacion_labels = $personas_validaciones->pluck('labels')->all();

@@ -84,7 +84,6 @@ class InformacionRolController extends Controller
         $input = $request->validate([
             'horas_semanales' => 'required',
             'fecha_inicio' => 'required',
-            'fecha_fin' => 'required',
             'rol_informacion_documento_legajo_id' => 'required',
         ]);
         try {
@@ -144,38 +143,16 @@ class InformacionRolController extends Controller
 
     public function update(InformacionRol $informacion_role, Request $request)
     {
-        $input = $request->validate([
-            'horas_semanales' => 'required',
-            'fecha_inicio' => 'required',
-            'fecha_fin' => 'required',
-            'observacion' => 'required',
-            'rol_informacion_documento_legajo_id' => 'required',
+        $data = $request->only([
+            'horas_semanales',
+            'fecha_inicio',
+            'fecha_fin',
+            'observacion',
         ]);
-        $informacion_role->horas_semanales = $request->horas_semanales;
-        $informacion_role->fecha_inicio = $request->fecha_inicio;
-        $informacion_role->fecha_fin = $request->fecha_fin;
-        $informacion_role->observacion = $request->observacion;
-        $informacion_role->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
-
-        if ($informacion_role->update()) {
-            $result = ['successMessage' => 'Actualizado con éxito'];
-        } else {
-            $result = ['errorMessage' => 'No se pudo actualizar'];
-        }
-    /*
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "rol_informacion_documento_legajos",
-      "statement" => "insert",
-      "element" => $rol_informacion_documento_legajo,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
-     */
-
-        $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::where('id', $informacion_role->rol_informacion_documento_legajo_id)
-            ->first();
-        return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', $rol_informacion_documento_legajo);
+        $informacion_role->update($data);
+        //$rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::where('id', $informacion_role->rol_informacion_documento_legajo_id)
+            //->first();
+        return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', $informacion_role->rol_informacion_documento_legajo_id);
     }
 
     public function destroy($informacion_rol){

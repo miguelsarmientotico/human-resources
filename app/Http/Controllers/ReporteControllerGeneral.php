@@ -777,11 +777,11 @@ public function listarVacunaPersona(Request $request){
             //  $listaTemp=collect([]);
             //  $personal= new Persona();
             //  $temporal = TemporalPersona::select('id','dni','correo')->get();
-             //$temporal_persona = Persona::select('*')->get();
+            //  $temporal_persona = Persona::select('*')->get();
 
-             // Actualizar los documentos de Identidad :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+            //  Actualizar los documentos de Identidad :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
             //  $temporal_documento = DocumentoIdentidad::select('*')
-            // //  ->where("numero_documento","45634296")               
+            //  ->where("numero_documento","45634296")               
             //  ->get();
             //  try{
             //      foreach ($temporal_documento  as $key => $detalle) {
@@ -804,7 +804,7 @@ public function listarVacunaPersona(Request $request){
             //             $temporal_persona->apellido_materno = ltrim(explode(" ",$apellidos_completo)[1]);
             //             $temporal_persona->update();
             //             \Log::info("Actualizado :".$temporal_persona);
-            //             //\Log::info("Actualizado");
+            //             \Log::info("Actualizado");
             //         }else{
 
             //             \Log::info("DNI no encontrado".$detalle->numero_documento);

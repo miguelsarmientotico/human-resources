@@ -30,13 +30,13 @@ class LoginWithGoogleController extends Controller
             // stateless() es importante porque sino hay problemas con el state de socialite
             // $user = Socialite::driver('google')->user();
             $google_user = Socialite::driver('google')->user();  
-
             $finduser = User::where('email', $google_user->email)->first();
-
+            
             // Si existe en la tabla de usuarios, con el correo que se authentico en google
             if ($finduser) {
+                
 
-                $user_rol= ModelRoles::select("roles.name")
+                $user_rol = ModelRoles::select("roles.name")
                 ->join('roles','model_has_roles.role_id','=','roles.id')
                 ->where('model_id',$finduser->id)
                 ->where('roles.name','Visitante')->first();

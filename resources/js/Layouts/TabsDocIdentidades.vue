@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-card no-body>
-      <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+      <b-alert v-if="this.observaciones != null && this.observaciones.length > 3 " show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
         <b-tab :title="info_documento_principal_temp ? info_documento_principal_temp.descripcion : 'Documento Principal'">
           <tabs-documentos

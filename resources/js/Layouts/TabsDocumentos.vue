@@ -53,7 +53,7 @@
                 trim
               ></b-form-input>
               <label>
-                <p v-b-modal.modal-1 class="text-primary">¿Si mi documento no tiene numero?</p>
+                <p v-b-modal.modal-1 class="text-primary">¿Si mi documento no tiene número?</p>
               </label>
             </b-form-group>
           </b-col>

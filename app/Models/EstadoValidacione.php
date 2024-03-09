@@ -8,13 +8,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class EstadoValidacione extends Model
 {
-    use HasFactory,SoftDeletes;
+    use HasFactory, SoftDeletes;
     protected $table = 'estado_validaciones';
     public $timestamps = true;
 
     protected $fillable = [
-        'nombre',
-        'descripcion',
+        'tipo_estado',
+        'validacion_id',
     ];
-
 }

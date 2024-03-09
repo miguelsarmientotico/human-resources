@@ -128,7 +128,7 @@
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
                       <tabs-doc-identidades :info_documento_principal="info_documento_principal"
-                        @registro-completado="completarTab(1)"
+                        @registro-completado="completarTabSolo(1)"
                         :info_documento_secundarios="info_documento_secundarios"
                         :info_documentos_obs="info_documentos_obs" :persona_id="persona_id" :rol="rol"
                         :key="documento_key">
@@ -275,7 +275,7 @@
                       <tabs-estudios-realizado :info_estudios="info_estudios" :persona_id="persona_id"
                         :institucion_ubigeos="institucion_ubigeos" :rol="rol" :key="estudio_key"
                         :info_estudios_obs="info_estudios_obs"
-                        @registro-completado="completarTab(6)"
+                        @registro-completado="completarTab"
                         >
                       </tabs-estudios-realizado>
                     </b-alert>
@@ -686,8 +686,13 @@ export default {
     }
   },
   methods: {
-    completarTab(numeroDeTab) {
-      this.estadosTabs[numeroDeTab].completado = true;
+    completarTab(data) {
+      console.log("La data es",data);
+      this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true :false;
+    },
+    completarTabSolo(numero) {
+      console.log("El valor del numero",numero);
+      this.estadosTabs[numero].completado = true;
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;

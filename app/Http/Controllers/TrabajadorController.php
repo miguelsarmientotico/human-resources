@@ -84,8 +84,9 @@ class TrabajadorController extends Controller
 
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
         $finduser2 = user::where('email',auth()->user()->email)->first();
-
+        
         $validacion = Validacion::where('persona_id', $finduser->id)->first();
+
         $info_validaciones_list = InfoValidacion::where('validacion_id', $validacion->id);
         $info_validaciones = (object) [
             "info_validacion_vacunaciones" => $info_validaciones_list->where('tipo_validacion_id', 7)->first(),

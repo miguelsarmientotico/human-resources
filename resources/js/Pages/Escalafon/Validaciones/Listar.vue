@@ -4,16 +4,7 @@
       <div class="card-header">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Inicio</inertia-link>
-          </li>
-          <li v-if="validacion_estado == 1" class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Lista de Validaciones Por Atender</inertia-link>
-          </li>
-          <li v-if="validacion_estado == 3" class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 3)">Lista de Validaciones Observados</inertia-link>
-          </li>
-          <li v-if="validacion_estado == 2" class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 2)">Lista de Validaciones Atendidos</inertia-link>
+            <inertia-link>Inicio</inertia-link>
           </li>
         </ol>
       </div>
@@ -151,7 +142,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 import { useAdminNavStore } from '@/Store/admin-nav';
 export default {
   name: "escalafon.validaciones.index",
-  props:['validaciones', 'validacion_estado'],
+  props:['estado_validacion'],
   components: {
     AdminLayout,
   },
@@ -165,7 +156,6 @@ export default {
           class: "text-center",
         },
         { key: "persona", label: "Persona", class: "text-center", sortable: true },
-        { key: "estado_validacion", label: "Estado de Validacion", class: "text-center", sortable: true },
         { key: "updated_at", label: "Fecha/Hora", class: "text-center", sortable: true },
         { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
@@ -182,21 +172,15 @@ export default {
     };
   },
   created() {
-    console.log("validaciones",this.validaciones);
-    console.log("validacion_estado",this.validacion_estado);
+    console.log("estado_validacion",this.estado_validacion);
   },
   methods: {
-
-    getElementTable(parent_id) {
-      const item = this.validaciones.find(element => element.id === parent_id);
-      return typeof(item) === 'undefined' ? "": item.nombre;
-    },
     refreshTable() {
       this.$refs.tbl_validaciones.refresh();
     },
     myProvider(ctx) {
 
-      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&estado_validacion=" + this.validacion_estado;
+      let params = "?estado_validacion=" + this.estado_validacion + "&page=" + ctx.currentPage + "&size=" + ctx.perPage;
 
       if (ctx.filter !== "" && ctx.filter !== null) {
         params += "&filter=" + ctx.filter;
@@ -206,7 +190,7 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/validaciones${params}`);
+      const promise = axios.get(`escalafon/validaciones/estado_validacion${params}`);
 
       return promise.then((response) => {
         const legajos = response.data.data;

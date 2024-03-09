@@ -579,7 +579,7 @@ class RolInformacionDocumentoLegajoController extends Controller
    \Log::info("rol_informacion_documento_legajo->id". $rol_informacion_documento_legajo->id);
     $patrimonio_concepto_informacion_rol = PatrimonioConceptoInformacionRol::where('rol_informacion_documento_legajo_id', $rol_informacion_documento_legajo->id)->first();
     //\Log::info("patrimonio_concepto_informacion_rol".$patrimonio_concepto_informacion_rol);
-    $patrimonio_concepto = PatrimonioConcepto::where('id', $patrimonio_concepto_informacion_rol->patrimonio_concepto_id)->get();
+    //$patrimonio_concepto = PatrimonioConcepto::where('id', $patrimonio_concepto_informacion_rol->patrimonio_concepto_id)->get();
     // \Log::info("patrimonio_concepto".$patrimonio_concepto);
 
     // $lista_patrimonio_concepto = PatrimonioConcepto::where('documento_patrimonio_concepto_id', $patrimonio_concepto[0]->documento_patrimonio_concepto_id)->get();
@@ -606,7 +606,7 @@ class RolInformacionDocumentoLegajoController extends Controller
     //:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 
-    $documento_patrimonio_conceptos = DocumentoPatrimonioConcepto::where('id', $patrimonio_concepto[0]->documento_patrimonio_concepto_id)->first();
+    //$documento_patrimonio_conceptos = DocumentoPatrimonioConcepto::where('id', $patrimonio_concepto[0]->documento_patrimonio_concepto_id)->first();
     // \Log::info("documento_patrimonio_conceptos".$documento_patrimonio_conceptos);
     $tipo_movimiento = TipoMovimiento::select('id as value', 'descripcion as text')->get();
     $tipo_puesto_laborales = TipoPuestoLaborale::select('*')->get();
@@ -633,7 +633,7 @@ class RolInformacionDocumentoLegajoController extends Controller
           'documento_patrimonio_concepto',
           'documento_patrimonio_concepto_select',
           'patrimonio_concepto_informacion_rol',
-          'patrimonio_concepto',
+          //'patrimonio_concepto',
           'lista_patrimonio_concepto',
           'documento_patrimonio_conceptos',
           'tipo_movimiento',

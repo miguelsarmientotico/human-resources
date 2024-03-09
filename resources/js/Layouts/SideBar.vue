@@ -255,21 +255,39 @@ export default {
           show: this.$permissions.can([{ name: 'Por_Atender Validaciones' }]),
           children: [
             {
-              name: "Por Atender",
+              name: "Nuevos",
               show: this.$permissions.can([{ name: 'Por_Atender Validaciones' }]),
-              path: route("escalafon.validaciones.specific", 1),
+              path: route("escalafon.validaciones.specific", 'NUEVO'),
+              state: false
+            },
+            {
+              name: "Primera Atencion",
+              show: this.$permissions.can([{ name: 'Observados Validaciones' }]),
+              path: route("escalafon.validaciones.specific", 'PRIMERA ATENCION'),
+              state: false
+            },
+            {
+              name: "Corregidos",
+              show: this.$permissions.can([{ name: 'Observados Validaciones' }]),
+              path: route("escalafon.validaciones.specific", 'CORREGIDO'),
+              state: false
+            },
+            {
+              name: "Modificados",
+              show: this.$permissions.can([{ name: 'Observados Validaciones' }]),
+              path: route("escalafon.validaciones.specific", 'MODIFICADO'),
               state: false
             },
             {
               name: "Observados",
               show: this.$permissions.can([{ name: 'Observados Validaciones' }]),
-              path: route("escalafon.validaciones.specific", 3),
+              path: route("escalafon.validaciones.specific", 'OBSERVADO'),
               state: false
             },
             {
-              name: "Atendidos",
-              show: this.$permissions.can([{ name: 'Atendidos Validaciones' }]),
-              path: route("escalafon.validaciones.specific", 2),
+              name: "Finalizados",
+              show: this.$permissions.can([{ name: 'Observados Validaciones' }]),
+              path: route("escalafon.validaciones.specific", 'FINALIZADO'),
               state: false
             },
             {

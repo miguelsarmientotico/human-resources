@@ -160,8 +160,7 @@ use App\Http\Controllers\TrabajadorOtrosController;
 
 //Datos TEST
 use App\Http\Controllers\StepperDocumentoIdentidadController;
-
-
+use App\Http\Controllers\ValidacionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -671,6 +670,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
     Route::post('/categoria_trabajadores/{categoria_trabajadore}/restaurar', [CategoriaTrabajadorController::class, 'restore'])->name('categoria_trabajadores.restore');
     Route::resource('categoria_trabajadores', CategoriaTrabajadorController::class);
 
+    Route::get('/validaciones/estado_validacion', [ValidacionController::class, 'paginateValidacion'])->name('validaciones.estado_validacion');
     Route::get('/validacion_estados/{validacion_estado}', [ValidacioneController::class, 'index_specific'])->name('validaciones.specific');
     Route::post('/validaciones/{validacione}/restaurar', [ValidacioneController::class, 'restore'])->name('validaciones.restore');
     Route::resource('validaciones', ValidacioneController::class);

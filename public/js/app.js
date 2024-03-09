@@ -53686,25 +53686,46 @@ var variablestatica = "hola";
           name: 'Por_Atender Validaciones'
         }]),
         children: [{
-          name: "Por Atender",
+          name: "Nuevos",
           show: this.$permissions.can([{
             name: 'Por_Atender Validaciones'
           }]),
-          path: route("escalafon.validaciones.specific", 1),
+          path: route("escalafon.validaciones.specific", 'NUEVO'),
+          state: false
+        }, {
+          name: "Primera Atencion",
+          show: this.$permissions.can([{
+            name: 'Observados Validaciones'
+          }]),
+          path: route("escalafon.validaciones.specific", 'PRIMERA ATENCION'),
+          state: false
+        }, {
+          name: "Corregidos",
+          show: this.$permissions.can([{
+            name: 'Observados Validaciones'
+          }]),
+          path: route("escalafon.validaciones.specific", 'CORREGIDO'),
+          state: false
+        }, {
+          name: "Modificados",
+          show: this.$permissions.can([{
+            name: 'Observados Validaciones'
+          }]),
+          path: route("escalafon.validaciones.specific", 'MODIFICADO'),
           state: false
         }, {
           name: "Observados",
           show: this.$permissions.can([{
             name: 'Observados Validaciones'
           }]),
-          path: route("escalafon.validaciones.specific", 3),
+          path: route("escalafon.validaciones.specific", 'OBSERVADO'),
           state: false
         }, {
-          name: "Atendidos",
+          name: "Finalizados",
           show: this.$permissions.can([{
-            name: 'Atendidos Validaciones'
+            name: 'Observados Validaciones'
           }]),
-          path: route("escalafon.validaciones.specific", 2),
+          path: route("escalafon.validaciones.specific", 'FINALIZADO'),
           state: false
         }, {
           name: "Automatizaciones",
@@ -62176,7 +62197,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                     _this5.estudio_id = response.data.estudio_id;
                     _this5.tabs[index].id = _this5.estudio_id;
                     _this5.tabs[index].accion = "Mostrar";
-                    _this5.$emit('registro-completado');
+                    _this5.$emit('registro-completado', {
+                      numero: 6,
+                      arreglo: _this5.tabs
+                    });
                     _this5.show_mensaje(response.data.mensaje, response.data.status);
                   }
                 })["catch"](function (error) {
@@ -62220,7 +62244,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   if (response.data.status) {
                     _this6.tabs[index].accion = "Mostrar";
                     _this6.show_mensaje(response.data.mensaje, response.data.status);
-                    _this6.$emit('registro-completado');
+                    _this6.$emit('registro-completado', {
+                      numero: 6,
+                      arreglo: _this6.tabs
+                    });
                   }
                 })["catch"](function (error) {
                   console.log("Error: " + error);
@@ -62244,6 +62271,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return axios.post(route("trabajador.eliminar_estudio", item)).then(function (response) {
                 if (response.data.status) {
                   _this7.show_mensaje(response.data.mensaje, response.data.status);
+                  _this7.$emit('registro-completado', {
+                    numero: 6,
+                    arreglo: _this7.tabs
+                  });
                 }
               })["catch"](function (error) {
                 console.log("Error: " + error);
@@ -62410,7 +62441,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.boxTwo = '';
       if (item.id) {
         this.boxTwo = '';
-        this.$bvModal.msgBoxConfirm('Estas seguro de querer el Estudio?.', {
+        this.$bvModal.msgBoxConfirm('Estas seguro de querer eliminar el Estudio?.', {
           title: 'Eliminar/Cerrar-Estudio',
           size: 'sm',
           buttonSize: 'sm',
@@ -80077,11 +80108,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.accionInfo = "Crear";
     } else {
       this.formInformacionRol = {
+        id: this.informacion_role.id,
         horas_semanales: this.informacion_role.horas_semanales,
         fecha_inicio: this.informacion_role.fecha_inicio,
         fecha_fin: this.informacion_role.fecha_fin,
-        observacion: this.informacion_role.observacion,
-        rol_informacion_documento_legajo_id: this.informacion_role.rol_informacion_documento_legajo_id
+        observacion: this.informacion_role.observacion
       };
       this.dataTime = this.convertTimeToHoursAndMinutes(this.informacion_role.horas_semanales);
       this.accionInfo = "Mostrar";
@@ -80109,19 +80140,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this.formInformacionRol.rol_informacion_documento_legajo_id = _this.rol_informacion_documento_legajo.id;
               _this.formInformacionRol.dias_trabajo = moment__WEBPACK_IMPORTED_MODULE_3___default()(_this.formInformacionRol.fecha_fin).add(1, 'days').diff(moment__WEBPACK_IMPORTED_MODULE_3___default()(_this.formInformacionRol.fecha_inicio), 'days');
               _this.formInformacionRol.horas_semanales = _this.convertTimeToMinutes(_this.dataTime.horas, _this.dataTime.minutos);
-              // console.log(this.formInformacionRol.dias_trabajo);
-              //if(!this.formInformacionRol.horas_semanales){
-              //this.errors.horas.value=true;
-              //return;
-              //}
-              //if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
-              //this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
-              //}
-              //console.log('form', this.formInformacionRol);
-              //if(!this.formInformacionRol.observacion){
-              //this.errors.observacion.value=true;
-              //return;
-              //}
               _context.next = 5;
               return _this.$inertia.post(route("escalafon.informacion_roles.store"), _this.formInformacionRol);
             case 5:
@@ -80137,26 +80155,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              _this2.formInformacionRol.rol_informacion_documento_legajo_id = _this2.rol_informacion_documento_legajo.id;
               _this2.formInformacionRol.dias_trabajo = moment__WEBPACK_IMPORTED_MODULE_3___default()(_this2.formInformacionRol.fecha_fin).add(1, 'days').diff(moment__WEBPACK_IMPORTED_MODULE_3___default()(_this2.formInformacionRol.fecha_inicio), 'days');
               _this2.formInformacionRol.horas_semanales = _this2.convertTimeToMinutes(_this2.dataTime.horas, _this2.dataTime.minutos);
-              // console.log(this.formInformacionRol.dias_trabajo);
-              //if(!this.formInformacionRol.horas_semanales){
-              //this.errors.horas.value=true;
-              //return;
-              //}
-              //if(!this.formInformacionRol.rol_informacion_documento_legajo_id ){
-              //this.formInformacionRol.rol_informacion_documento_legajo_id = this.$page.props.successMessage.rol_informacion_documento_legajo.id;
-              //}
-              //console.log('form', this.formInformacionRol);
-              //if(!this.formInformacionRol.observacion){
-              //this.errors.observacion.value=true;
-              //return;
-              //}
-              //await this.$inertia.post(route("escalafon.informacion_roles.store"), this.formInformacionRol);
-              _context2.next = 5;
+              _context2.next = 4;
               return _this2.$inertia.put(route("escalafon.informacion_roles.update", [_this2.formInformacionRol.id]), _this2.formInformacionRol);
-            case 5:
+            case 4:
             case "end":
               return _context2.stop();
           }
@@ -96696,7 +96699,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: "escalafon.validaciones.index",
-  props: ['validaciones', 'validacion_estado'],
+  props: ['estado_validacion'],
   components: {
     AdminLayout: _Layouts_AdminLayout__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
@@ -96710,11 +96713,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         key: "persona",
         label: "Persona",
-        "class": "text-center",
-        sortable: true
-      }, {
-        key: "estado_validacion",
-        label: "Estado de Validacion",
         "class": "text-center",
         sortable: true
       }, {
@@ -96744,29 +96742,22 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     };
   },
   created: function created() {
-    console.log("validaciones", this.validaciones);
-    console.log("validacion_estado", this.validacion_estado);
+    console.log("estado_validacion", this.estado_validacion);
   },
   methods: {
-    getElementTable: function getElementTable(parent_id) {
-      var item = this.validaciones.find(function (element) {
-        return element.id === parent_id;
-      });
-      return typeof item === 'undefined' ? "" : item.nombre;
-    },
     refreshTable: function refreshTable() {
       this.$refs.tbl_validaciones.refresh();
     },
     myProvider: function myProvider(ctx) {
       var _this = this;
-      var params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&estado_validacion=" + this.validacion_estado;
+      var params = "?estado_validacion=" + this.estado_validacion + "&page=" + ctx.currentPage + "&size=" + ctx.perPage;
       if (ctx.filter !== "" && ctx.filter !== null) {
         params += "&filter=" + ctx.filter;
       }
       if (ctx.sortBy !== "" && ctx.sortBy !== null) {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
-      var promise = axios.get("escalafon/validaciones".concat(params));
+      var promise = axios.get("escalafon/validaciones/estado_validacion".concat(params));
       return promise.then(function (response) {
         var legajos = response.data.data;
         _this.totalRows = response.data.total;
@@ -97926,8 +97917,13 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   methods: {
-    completarTab: function completarTab(numeroDeTab) {
-      this.estadosTabs[numeroDeTab].completado = true;
+    completarTab: function completarTab(data) {
+      console.log("La data es", data);
+      this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true : false;
+    },
+    completarTabSolo: function completarTabSolo(numero) {
+      console.log("El valor del numero", numero);
+      this.estadosTabs[numero].completado = true;
     },
     show_mensaje: function show_mensaje(mensaje, status) {
       var h = this.$createElement;
@@ -106123,7 +106119,7 @@ var render = function render() {
     attrs: {
       "no-body": ""
     }
-  }, [this.observaciones != null ? _c("b-alert", {
+  }, [this.observaciones != null && this.observaciones.length > 3 ? _c("b-alert", {
     staticStyle: {
       "margin-bottom": "0rem"
     },
@@ -113360,7 +113356,7 @@ var render = function render() {
       }
     }],
     staticClass: "text-primary"
-  }, [_vm._v("¿Si mi documento no tiene numero?")])])], 1)], 1), _vm._v(" "), _c("b-modal", {
+  }, [_vm._v("¿Si mi documento no tiene número?")])])], 1)], 1), _vm._v(" "), _c("b-modal", {
     attrs: {
       id: "modal-1",
       title: "Mensaje"
@@ -113760,7 +113756,7 @@ var render = function render() {
     return _c("b-tab", {
       key: "dyn-tab-" + index,
       attrs: {
-        title: item.escuela_grado ? item.escuela_grado : "Nuevo Estudio",
+        title: item.escuela_grado ? "Estudio " + (index + 1) : "Nuevo Estudio",
         active: "",
         "title-item-class": "mytab"
       }
@@ -113834,16 +113830,16 @@ var render = function render() {
       attrs: {
         "label-size": "sm",
         id: "input-group-20",
-        label: "Descripcion del Estudio Realizado:",
+        label: "Ingrese descripción del estudio",
         "label-for": "input-2",
-        "invalid-feedback": "Debe ingresar la descripción"
+        "invalid-feedback": "Descripción del estudios realizado"
       }
     }, [_c("b-form-input", {
       staticClass: "input",
       attrs: {
         id: "input-2",
         size: "sm",
-        placeholder: "Ingrese descripcion del grado",
+        placeholder: "Ingrese descripción",
         autocomplete: "off",
         trim: "",
         disabled: _vm.tabs[index].id != null && _vm.tabs[index].accion == "Mostrar",
@@ -113940,9 +113936,9 @@ var render = function render() {
       attrs: {
         "label-size": "sm",
         id: "input-group-20",
-        label: "Descripcion del Estudio Realizado:",
+        label: "Fecha:",
         "label-for": "input-2",
-        "invalid-feedback": "Debe ingresar la descripción"
+        "invalid-feedback": "Debe ingresar fecha"
       }
     }, [_c("b-form-input", {
       attrs: {
@@ -176722,29 +176718,7 @@ var render = function render() {
     staticClass: "breadcrumb"
   }, [_c("li", {
     staticClass: "breadcrumb-item"
-  }, [_c("inertia-link", {
-    attrs: {
-      href: _vm.route("escalafon.validaciones.specific", 1)
-    }
-  }, [_vm._v("Inicio")])], 1), _vm._v(" "), _vm.validacion_estado == 1 ? _c("li", {
-    staticClass: "breadcrumb-item"
-  }, [_c("inertia-link", {
-    attrs: {
-      href: _vm.route("escalafon.validaciones.specific", 1)
-    }
-  }, [_vm._v("Lista de Validaciones Por Atender")])], 1) : _vm._e(), _vm._v(" "), _vm.validacion_estado == 3 ? _c("li", {
-    staticClass: "breadcrumb-item"
-  }, [_c("inertia-link", {
-    attrs: {
-      href: _vm.route("escalafon.validaciones.specific", 3)
-    }
-  }, [_vm._v("Lista de Validaciones Observados")])], 1) : _vm._e(), _vm._v(" "), _vm.validacion_estado == 2 ? _c("li", {
-    staticClass: "breadcrumb-item"
-  }, [_c("inertia-link", {
-    attrs: {
-      href: _vm.route("escalafon.validaciones.specific", 2)
-    }
-  }, [_vm._v("Lista de Validaciones Atendidos")])], 1) : _vm._e()])]), _vm._v(" "), _c("div", {
+  }, [_c("inertia-link", [_vm._v("Inicio")])], 1)])]), _vm._v(" "), _c("div", {
     staticClass: "pr-1 mt-3 mr-3"
   }), _vm._v(" "), _c("div", {
     staticClass: "card-body"
@@ -178749,7 +178723,7 @@ var render = function render() {
     },
     on: {
       "registro-completado": function registroCompletado($event) {
-        return _vm.completarTab(1);
+        return _vm.completarTabSolo(1);
       }
     }
   })], 1)], 1)], 1)], 1), _vm._v(" "), _c("b-tab", {
@@ -179016,9 +178990,7 @@ var render = function render() {
       info_estudios_obs: _vm.info_estudios_obs
     },
     on: {
-      "registro-completado": function registroCompletado($event) {
-        return _vm.completarTab(6);
-      }
+      "registro-completado": _vm.completarTab
     }
   })], 1)], 1)], 1)], 1), _vm._v(" "), _c("b-tab", {
     attrs: {

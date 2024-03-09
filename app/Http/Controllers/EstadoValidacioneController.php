@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\EstadoValidacione;
+use App\Models\InfoValidacion;
+use App\Models\Validacion;
+use App\Models\ValidacionObservacion;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 
@@ -190,5 +193,22 @@ class EstadoValidacioneController extends Controller
     $historial_usuario->store(json_decode(json_encode($historial_t)));
     */
     return redirect()->back()->with($result);
+  }
+
+  public static function cambiarEstado($validacion_id, $tipo_estado){
+    $estado_validacion = EstadoValidacione::create([
+      "validacion_id" => $validacion_id,
+      "tipo_estado" => $tipo_estado
+    ]);
+    if($tipo_estado === 'OBSERVADO'){
+      $info_validaciones = InfoValidacion::where('validacion_id', $validacion_id)->where('estado_id', 2)->with('tipo_validacion')->get();
+      foreach($info_validaciones as $info_validacion){
+        ValidacionObservacion::create([
+          'tab_name' => $info_validacion->tipo_validacion->descripcion,
+          'descripcion' => $info_validacion->observacion,
+          'estado_validacion_id' => $estado_validacion->id,
+        ]);
+      }
+    }
   }
 }
