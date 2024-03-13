@@ -96,10 +96,18 @@ class GradoController extends Controller
         ->where('temp_info_grado_estudios.grado_id',"=",7)
         ->get();
         $isResponse = ($respuesta_requisito->count() > 0 )? "true" : "false";
-        $mensaje = "BACHILLER";
-        break; 
+        $mensaje = " BACHILLER";
+        break;
+      case 9 : // (9)Segunda esp. , requisito (8) titulo 
+        $respuesta_requisito = TempGradoEstudio::select('grado_id as value')
+        ->where('temp_info_grado_estudios.temp_persona_id',"=",$form->persona_id)
+        ->where('temp_info_grado_estudios.grado_id',"=",8)
+        ->get();
+        $isResponse = ($respuesta_requisito->count() > 0 )? "true" : "false";
+        $mensaje = " TITULO";
+        break;
       default:
-        // Código para el caso por defecto
+        $isResponse="true";
         break;
     }
         $result = ['mensaje' => $mensaje,'isResponse'=>$isResponse];

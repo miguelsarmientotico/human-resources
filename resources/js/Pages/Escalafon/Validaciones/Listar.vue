@@ -2,13 +2,24 @@
   <admin-layout>
     <div class="card">
       <div class="card-header">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <inertia-link>Inicio</inertia-link>
-          </li>
-        </ol>
+        Seleccione el formulario a validar:
+          <b-button 
+            :variant="formValidacionTipo==='DATOS PERSONALES' ? 'primary' : 'secondary'"
+            @click="cambiarFormValidacionTipo('DATOS PERSONALES')"
+          >
+            Datos Personales
+            <b-icon icon="check-lg" aria-hidden="true" variant="success"></b-icon>
+          </b-button>
+          <b-button 
+            :variant="formValidacionTipo==='CV' ? 'primary' : 'secondary'"
+            @click="cambiarFormValidacionTipo('CV')"
+          >
+            CV
+            <b-icon v-if="formValidacionTipo==='CV'" icon="check-lg" aria-hidden="true" variant="success"></b-icon>
+          </b-button>
       </div>
-      <div class="pr-1 mt-3 mr-3">
+      <div>
+        Tipo de Validacion Actual: <span class="primary">{{ formValidacionTipo }}</span>
       </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
@@ -139,7 +150,9 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
-import { useAdminNavStore } from '@/Store/admin-nav';
+//import { useAdminNavStore } from '@/Store/admin-nav';
+import { useValidacionListStateStore } from "../../../Store/ValidacionLIstState";
+const store = useValidacionListStateStore();
 export default {
   name: "escalafon.validaciones.index",
   props:['estado_validacion'],
@@ -148,6 +161,7 @@ export default {
   },
   data() {
     return {
+      formValidacionTipo: '',
       fields: [
         {
           key: "id",
@@ -171,10 +185,20 @@ export default {
       filter: null,
     };
   },
+  mounted(){
+    const store = useValidacionListStateStore();
+    this.formValidacionTipo = store.getFormValidacionTipo;
+    console.log('store', store.getFormValidacionTipo);
+  },
   created() {
     console.log("estado_validacion",this.estado_validacion);
   },
   methods: {
+    cambiarFormValidacionTipo(tipo){
+      //console.log('tipo', tipo);
+      const store = useValidacionListStateStore();
+      store.updateFormValidacionTipo(tipo);
+    },
     refreshTable() {
       this.$refs.tbl_validaciones.refresh();
     },

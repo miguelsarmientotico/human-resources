@@ -37,9 +37,11 @@ class ValidacionController extends Controller {
             });
         return $validaciones;
     }
-    public function cambiarEstado(Validacion $validacion, $estado){
+    public function cambiarEstado(Validacion $validacion,Request $request){
+        $estado = $request->estado;
         $estadoValidacionController =  new EstadoValidacioneController();
         $estado_actual = $validacion->append('estado_validacion')->estado_validacion->tipo_estado;
+        dd($estado_actual);
         if($estado_actual === 'NUEVO'){
             if($estado === 'PRIMERA ATENCION'){
                 $estadoValidacionController->cambiarEstado($validacion->id, $estado);

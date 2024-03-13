@@ -7,6 +7,8 @@
         header-bg-variant="secondary"
         header-text-variant="white"
     >
+    <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+        
       <b-tabs card v-model="tabSeleccionado">
         
         <b-tab v-for="(item, index) in tabs" :key="'dyn-tab-' + index"
@@ -216,7 +218,8 @@ export default {
       distritos: [],
       instituciones: [],
       tabs: [],
-      state_registro: false
+      state_registro: false,
+      observaciones: "S/O",
     }
   },
   computed: {
@@ -225,7 +228,8 @@ export default {
   created() {
     this.getGrados();
     this.loadDepartamentos();
-
+    console.log(this.info_estudios_obs);
+    if(this.info_estudios_obs != null) this.observaciones = this.info_estudios_obs.observacion;
     if (this.info_estudios.length) {
       this.info_estudios.forEach((element) => {
         this.tabs.push(element);

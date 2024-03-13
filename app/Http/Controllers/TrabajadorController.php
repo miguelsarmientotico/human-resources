@@ -46,6 +46,7 @@ use App\Models\TempGradoEstudio;
 use App\Models\TempInfoTics;
 use App\Models\TempCvDatoPersonal;
 use App\Models\HistorialDeclaracionJurada;
+use App\Models\TempDocumento;
 use App\Models\TipoFamilia;
 use App\Models\Validacion;
 use Illuminate\Support\Facades\Auth;
@@ -63,26 +64,17 @@ class TrabajadorController extends Controller
     public function show(){
 
 
+        
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->where('personas.correo_institucional', auth()->user()->email)->get()
         ->where('tipo_validacion_id',1)->first();
-
-        // \Log::info($info_validacion);
-        // \Log::info($info_validacion->id);
-
-        // $persona_id = Persona::where('correo_institucional', auth()->user()->email)->first();
-        // $pers_valid= Validacione::where('persona_id',$persona_id->id)->first();
-
-
-        // select info_validaciones.* from personas
-        // inner join validaciones on validaciones.persona_id = personas.id
-        // inner join info_validaciones on info_validaciones.validacion_id = validaciones.id
-        // where personas.correo_institucional = 'rarcea@unsa.edu.pe'
-
+         $persona_id = Persona::where('correo_institucional', auth()->user()->email)->first();
+         $pers_valid= Validacione::where('persona_id',$persona_id->id)->first();
 
         $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+        
         $finduser2 = user::where('email',auth()->user()->email)->first();
         
         $validacion = Validacion::where('persona_id', $finduser->id)->first();
@@ -92,16 +84,10 @@ class TrabajadorController extends Controller
             "info_validacion_vacunaciones" => $info_validaciones_list->where('tipo_validacion_id', 7)->first(),
         ];
 
-    //     select roles.name from model_has_roles
-    //     inner join roles on model_has_roles.role_id = roles.id
-    //      where model_id=1
-
         $user_rol= ModelRoles::select("roles.name")
         ->join('roles','model_has_roles.role_id','=','roles.id')
         ->where('model_id',$finduser2->id)->get();
-        //  \Log::info( "mi rol" .$user_rol);
 
-        // \Log::info( "mi rol" .$user_rol);
         foreach($user_rol as $ur){
               if($ur->name === "Superadmin" || $ur->name === "Trabajador" || $ur->name === "Escalafon"){
                 $rol = 5;
@@ -109,10 +95,8 @@ class TrabajadorController extends Controller
               if($ur->name === "Visitante"){
                 $rol = 'visitante';
               }
-
         }
 
-        // $rol =$user_rol->role_id;
         $id_persona= InfoValidacion::join('tipo_validaciones', 'info_validaciones.tipo_validacion_id', 'tipo_validaciones.id')
         ->join('validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->select('tipo_validaciones.nombre', 'info_validaciones.id')
@@ -142,22 +126,18 @@ class TrabajadorController extends Controller
         ->orderBy('temp_personas.id', 'ASC')
         ->first();
 
-        // \Log::info("datos_personal");
-        // \Log::info($finduser);
-
         $info_numeros = TempInfoNumero::select('temp_info_numeros.*')
             ->where('temp_info_numeros.persona_id', $finduser->id)
             ->where('temp_info_numeros.estado_numero', true)
             ->orderBy('temp_info_numeros.id', 'ASC')
             ->get();
         
-    
         $info_documentos = TempDocumentoIdentidad::join('tipo_documentos as td', 'td.id', 'temp_documento_identidades.tipo_documento_id')
             ->select('temp_documento_identidades.*', 'td.descripcion')
             ->where('temp_documento_identidades.persona_id', $finduser->id)
             ->orderBy('temp_documento_identidades.id', 'ASC')
             ->get();
-        //\Log::info("DNI".$info_documentos);
+
         $doc = $info_documentos->where('tipo_documento_id', 1)->first();
         
         $documentoConDNI = $doc?$doc->numero_documento:null;
@@ -620,19 +600,8 @@ class TrabajadorController extends Controller
                     $registro_numero->temp_persona_id = $persona->id;
                     $registro_numero->save();
                 }
-                app()->call("App\Http\Controllers\\TabDatosPersonalesController@finalizar", ['info_validacion'=>$info_validacion]);
-            }
-            // $person = Persona::where('correo_institucional', auth()->user()->email)->first();
-            // $validacion = Validacione::where('persona_id',$person->id)->first();
-            // $validacion->estado_validacion_id=1;
-            // $validacion->update();
-
-            // $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            // ->where('tipo_validacion_id',1)
-            // ->first();
-            // $info_validacion->estado_id=2;
-            // $info_validacion->update();
-            
+                //app()->call("App\Http\Controllers\\TabDatosPersonalesController@finalizar", ['info_validacion'=>$info_validacion]);
+            }            
             \DB::commit();
             $msg = "Datos personales registrados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg, 'persona_id' => $persona->id]);
@@ -655,7 +624,7 @@ class TrabajadorController extends Controller
 
             $person = Persona::where('correo_institucional', auth()->user()->email)->first();
             $validacion = Validacione::where('persona_id',$person->id)->first();
-            $validacion->estado_validacion_id=1;
+            // $validacion->estado_validacion_id=1;
             $validacion->update();
 
             $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
@@ -669,7 +638,7 @@ class TrabajadorController extends Controller
             // $personal->info_validacion_id = $info_validaciones[0]->info_validacion_id;
             // $personal->observaciones = 'undefined';
             // $personal->estado = 'ND';
-
+            
             $personal->nombres = $request->nombres;
             $personal->apellido_paterno = $request->apellido_paterno;
             $personal->apellido_materno = $request->apellido_materno;
@@ -681,8 +650,11 @@ class TrabajadorController extends Controller
             $personal->correo_principal = strtolower($request->correo_principal);
             $personal->estado_civil = $request->estado_civil;
             $personal->grupo_sanguineo = $request->grupo_sanguineo;
-            \Log::info( $personal);
+            
+            // dd($personal);
+            \Log::info("Se va actualizar".$personal);
             $personal->update();
+            \Log::info( $personal);
            
             \DB::commit();
             $msg = "Datos Personales actualizados exitosamente!";
@@ -1054,7 +1026,7 @@ class TrabajadorController extends Controller
               \Log::info("Las personas ".$person);
               $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
               foreach($listaValidaciones as $validacion){
-                $validacion->estado_validacion_id=1;
+                // $validacion->estado_validacion_id=1;
                 \Log::info("Actualizado".$validacion);
                 $validacion->update();
               }
@@ -1230,7 +1202,7 @@ class TrabajadorController extends Controller
 
               $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
               foreach($listaValidaciones as $validacion){
-                $validacion->estado_validacion_id=1;
+                // $validacion->estado_validacion_id=1;
                 \Log::info("Actualizado".$validacion);
                 $validacion->update();
               }
@@ -1428,7 +1400,7 @@ class TrabajadorController extends Controller
             //   $validacion->update();
               $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
               foreach($listaValidaciones as $validacion){
-                $validacion->estado_validacion_id=1;
+                // $validacion->estado_validacion_id=1;
 
                 $validacion->update();
               }
@@ -1522,7 +1494,7 @@ class TrabajadorController extends Controller
 
              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
              foreach($listaValidaciones as $validacion){
-               $validacion->estado_validacion_id=1;
+            //    $validacion->estado_validacion_id=1;
                \Log::info("Actualizado".$validacion);
                $validacion->update();
              }
@@ -1613,7 +1585,7 @@ class TrabajadorController extends Controller
 
               $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
               foreach($listaValidaciones as $validacion){
-                $validacion->estado_validacion_id=1;
+                // $validacion->estado_validacion_id=1;
                 \Log::info("Actualizado".$validacion);
                 $validacion->update();
               }
@@ -1835,7 +1807,7 @@ class TrabajadorController extends Controller
             //   $validacion->update();
               $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
               foreach($listaValidaciones as $validacion){
-                $validacion->estado_validacion_id=1;
+                // $validacion->estado_validacion_id=1;
                 \Log::info("Actualizado".$validacion);
                 $validacion->update();
               }
@@ -2040,26 +2012,7 @@ class TrabajadorController extends Controller
             return response()->json(['status' => false, 'mensaje' => $msg, 'idioma_id' => null]);
         }
     }
-    public function eliminarIdioma(Request $request, TempInfoIdioma $idioma)
-    {
-       \Log::info("Eliminado".$idioma);
-         if ($idioma->delete()) {
-           $result = ['successMessage' => 'Idioma eliminado con éxito'];
-       } else {
-           $result = ['errorMessage' => 'No se pudo eliminar el Idioma'];
-       }
-    //    $idUser = auth()->user()->id;
-    //    $postulante = DatosPersonales::where('user_id', $idUser)->first();
-    //    $idPostulante = $postulante->id;
-    //    $listaIdioma = Idiomas::select('idiomas.*')
-    //     ->where('postulante_concurso_id', $idPostulante)
-    //     ->whereNull('deleted_at')
-    //     ->orderBy('idiomas.id', 'ASC')
-    //      ->get();
-       $result = "Idioma eliminado exitosamente!";
-       return response()->json(['status' => true, 'mensaje' => $result]);
 
-    }
     public function eliminarTics(Request $request, TempInfoTics $tic)
     {
         \Log::info("A Eliminar");
@@ -2070,6 +2023,42 @@ class TrabajadorController extends Controller
        }
 
        $result = "Tic eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $result]);
+
+    }
+    public function eliminarDocumento(Request $request, TempDocumentoIdentidad $doc)
+    {
+        if ($doc->delete()) {
+           $result = ['successMessage' => 'Documento eliminado con éxito'];
+       } else {
+           $result = ['errorMessage' => 'No se pudo eliminar el Documento'];
+       }
+
+       $result = "Documento eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $result]);
+
+    }
+    public function eliminarIdioma(Request $request, TempInfoIdioma $idioma)
+    {
+        if ($idioma->delete()) {
+           $result = ['successMessage' => 'Idioma eliminado con éxito'];
+       } else {
+           $result = ['errorMessage' => 'No se pudo eliminar el Idioma'];
+       }
+
+       $result = "Idioma eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $result]);
+
+    }
+    public function eliminarDiscapacidad(Request $request, TempInfoDiscapacidad $discapacidad)
+    {
+        if ($discapacidad->delete()) {
+           $result = ['successMessage' => 'Dispcacidad eliminado con éxito'];
+       } else {
+           $result = ['errorMessage' => 'No se pudo eliminar la Discapacidad'];
+       }
+
+       $result = "Discapacidad eliminado exitosamente!";
        return response()->json(['status' => true, 'mensaje' => $result]);
 
     }
@@ -2349,7 +2338,7 @@ class TrabajadorController extends Controller
             //   $validacion->update();
               $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
               foreach($listaValidaciones as $validacion){
-                $validacion->estado_validacion_id=1;
+                // $validacion->estado_validacion_id=1;
                 \Log::info("Actualizado".$validacion);
                 $validacion->update();
               }
@@ -2449,7 +2438,7 @@ class TrabajadorController extends Controller
 
               $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
               foreach($listaValidaciones as $validacion){
-                $validacion->estado_validacion_id=1;
+                // $validacion->estado_validacion_id=1;
                 \Log::info("Actualizado".$validacion);
                 $validacion->update();
               }
@@ -3004,7 +2993,7 @@ class TrabajadorController extends Controller
             //   \Log::Info("La Validacion es".$miValidacion);
             //   \Log::Info("Mi validacion es".$listaValidaciones);
               foreach($listaValidaciones as $validacion){
-                $validacion->estado_validacion_id=1;
+                // $validacion->estado_validacion_id=1;
                 $validacion->update();
               }
 

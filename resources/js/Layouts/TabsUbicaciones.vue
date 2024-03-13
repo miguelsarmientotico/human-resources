@@ -905,7 +905,7 @@ export default {
             //this.direcciones_id = response.data.direcciones_id;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
-            this.$emit('registro-completado');
+            this.$emit('registro-completado2');
           }
         })
         .catch((error) => {

@@ -460,7 +460,7 @@ export default {
   },
   methods: {
     validar(){
-      this.estado_boton_registro = true;
+      
       this.state_registro = true;
 
       if(this.validar_tipoD == false || this.validar_numD == false  || this.validar_discapacidadT == false )
@@ -478,6 +478,7 @@ export default {
           return;
         }
       }
+      this.estado_boton_registro = true;
       if(this.statusCaducidad){
         this.documentoForm.fecha_vencimiento = null;
       }

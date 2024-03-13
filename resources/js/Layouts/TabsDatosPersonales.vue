@@ -570,6 +570,7 @@ export default {
       loadCarga:false,
       messageload:null,
       encontradnibool:false,
+      type:null,
       legajoForm: {
         nombres: null,
         apellido_paterno: null,

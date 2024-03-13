@@ -27,6 +27,14 @@
                 variant="danger"
                 @click="closeTab(i)"
               >Cerrar pestaña</b-button>
+              <b-button v-if="titles[i]!=null"
+                variant="danger"
+                size="sm"
+                title="Eliminar"
+                @click="eliminar(i)"
+              >
+              <b-icon icon="trash"></b-icon>
+            </b-button>
             </div>
           </div>
           <tabs-documentos
@@ -98,10 +106,9 @@ export default {
   },
   computed: {
     actualizarLabelTab() {
-        console.log("Entre" + this.flag_doc_llenos);
-        // this.$emit('registro-completado');
+        this.$emit('registro-completado2');
         if(this.flag_update_label_documento){
-          this.$emit('registro-completado');
+          //this.$emit('registro-completado', { arreglo: this.tabs, numero: 1 , objeto:this.info_documento_principal_temp ,tipo:0});
           try{
             axios
                 .get(route("trabajador.actualizar_documentos_general"))
@@ -157,6 +164,47 @@ export default {
     },
   },
   methods: {
+    eliminar(i) {
+              this.$bvModal
+                  .msgBoxConfirm("¿Estás seguro de querer eliminar este Documento", {
+                  title: "Eliminar Tics",
+                  okVariant: "danger",
+                  okTitle: "SI",
+                  cancelTitle: "NO",
+                  centered: true,
+                  })
+                  .then((value) => {
+                  if (value) {
+                                 
+                      axios
+                      .post(route("trabajador.eliminar-documento",this.info_documento_secundarios_temp[i].id))
+                      .then((response) => {
+                          this.flag_update_label_documento = true;
+                          if((i+1)==this.info_documento_secundarios_temp.length)
+                            this.closeTab(i);    
+                          this.actualizarLabelTab();  
+                      })
+                      .catch((error) => {
+                        this.$forceUpdate();
+                        console.log("Error: " + error);
+                      });
+                  }
+                  });
+    },
+    show_mensaje(mensaje, status) {
+              const h = this.$createElement;
+              const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+              const vNodesTitle = h(
+                "div",
+                { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+                [h("strong", { class: "mr-2" }, "Mensaje:")]
+              );
+              this.$bvToast.toast([vNodesMsg], {
+                title: [vNodesTitle],
+                solid: true,
+                variant: status ? "success" : "danger",
+              });
+            },
     closeTab(x) {
       this.tabs.splice(x - 1, 1);
       this.tabCounter--;

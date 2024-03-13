@@ -18,6 +18,7 @@ import 'vue-select/dist/vue-select.css';
 import * as VueGoogleMaps from "vue2-google-maps";
 import VueFormulate from '@braid/vue-formulate';
 import { es as spanish } from '@braid/vue-formulate-i18n';
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 
 //Vue.use(Buefy, {
     //defaultIconPack: 'fas',
@@ -38,6 +39,7 @@ Vue.mixin({ methods: { route } });
 Vue.use(InertiaPlugin);
 Vue.use(PiniaVuePlugin);
 const pinia = createPinia();
+pinia.use(piniaPluginPersistedstate);
 
 import { BootstrapVue, IconsPlugin } from 'bootstrap-vue'
 

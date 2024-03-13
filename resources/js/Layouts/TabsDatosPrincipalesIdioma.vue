@@ -25,16 +25,14 @@
                 variant="danger"
                 @click="closeTab(i)"
               >Cerrar pestaña</b-button>
-              <!-- <b-button
-                
-                variant="danger"
-                size="sm"
-                title="Eliminar"
-                @click="eliminar(i)"
-               >
-              <b-icon icon="trash"></b-icon>
-              </b-button> -->
-              <!-- @click="eliminar(input.id,i)" -->
+              <b-button v-if="titles[i]!=null"
+              variant="danger"
+              size="sm"
+              title="Eliminar"
+              @click="eliminar(i)"
+             >
+            <b-icon icon="trash"></b-icon>
+            </b-button>
             </div>
           </div>
           <tabs-idiomas 
@@ -164,8 +162,37 @@ export default {
   // },
   methods: {
     emitirPadre(){
-      this.$emit('registro-completado');
+      this.$emit('registro-completado2');
     },
+    eliminar(i) {
+              this.$bvModal
+                  .msgBoxConfirm("¿Estás seguro de querer eliminar este Idioma", {
+                  title: "Eliminar Tics",
+                  okVariant: "danger",
+                  okTitle: "SI",
+                  cancelTitle: "NO",
+                  centered: true,
+                  })
+                  .then((value) => {
+                  if (value) {           
+                      axios
+                      .post(route("trabajador.eliminar-idioma",this.info_idiomas_secundarios_temp[i].id))
+                      .then((response) => {
+                        this.flag_update_label_idioma = true;
+                        // this.tabs.splice(i - 1, 1);
+                        // this.tabCounter--;  
+                        if((i+1)==this.info_idiomas_secundarios_temp.length)
+                          this.closeTab(i);    
+                        this.actualizarLabelTab();
+                        
+                      })
+                      .catch((error) => {
+                      this.$forceUpdate();
+                      console.log("Error: " + error);
+                      });
+                  }
+                  });
+              },
     closeTab(x) {
       this.tabs.splice(x - 1, 1);
       this.tabCounter--;

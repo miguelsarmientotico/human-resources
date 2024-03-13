@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Persona extends Model
 {
-    use HasFactory,SoftDeletes;
+    use HasFactory, SoftDeletes;
     protected $table = 'personas';
     public $timestamps = true;
 
@@ -22,17 +22,33 @@ class Persona extends Model
         'sexo',
         'correo_institucional',
         'correo_principal',
-        'estado_civil',    
+        'estado_civil',
         'grupo_sanguineo',
         'fecha_nacimiento',
         'path',
     ];
 
-    public function user(){
+    protected $append = ['dni'];
+
+    public function user()
+    {
         return $this->hasOne(User::class, 'email', 'correo_institucional');
     }
 
-    public function documento_identidades(){
+    public function documento_identidades()
+    {
         return $this->hasMany(DocumentoIdentidad::class, 'persona_id');
+    }
+
+    public function getDniAttribute()
+    {
+        $dni = $this->documento_identidades()->get()->filter(function ($documento) {
+            return $documento->tipo_documento_id === 1;
+        });
+        if (count($dni) !== 0) {
+            return $dni[0]->numero_documento;
+        } else {
+            return '11111111';
+        }
     }
 }

@@ -273,10 +273,15 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-idioma/{registro_idioma}', [TrabajadorController::class, 'actualizarIdioma'])->name('actualizar_idioma');
      // ACTUALIZANDO TICs
      Route::post('/actualizar-tic/{registro_tics}', [TrabajadorController::class, 'actualizarTics'])->name('actualizar_tics');
-    // ELIMINAR IDIOMAS
-    Route::post('/eliminar-idioma/{idioma}', [TrabajadorController::class, 'eliminarIdioma'])->name('eliminar-idioma');
+  
     // ELIMINAR TICs
     Route::post('/eliminar-tics/{tic}', [TrabajadorController::class, 'eliminarTics'])->name('eliminar-tics');
+     // ELIMINAR IDIOMA
+     Route::post('/eliminar-idioma/{idioma}', [TrabajadorController::class, 'eliminarIdioma'])->name('eliminar-idioma');
+    // ELIMINAR Documento Identidad
+    Route::post('/eliminar-documento/{doc}', [TrabajadorController::class, 'eliminarDocumento'])->name('eliminar-documento');
+    // ELIMINAR DISCAPACIONDAD
+    Route::post('/eliminar-discapacidad/{discapacidad}', [TrabajadorController::class, 'eliminarDiscapacidad'])->name('eliminar-discapacidad');
     // ACTUALIZANDO DISCAPACIDADES
     Route::post('/actualizar-discapacidad/{registro_discapacidad}', [TrabajadorController::class, 'actualizarDiscapacidad'])->name('actualizar_discapacidad');
     // ACTUALIZANDO VACUNAS
@@ -670,7 +675,10 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
     Route::post('/categoria_trabajadores/{categoria_trabajadore}/restaurar', [CategoriaTrabajadorController::class, 'restore'])->name('categoria_trabajadores.restore');
     Route::resource('categoria_trabajadores', CategoriaTrabajadorController::class);
 
+    //llama a los datos de un determinado estado
     Route::get('/validaciones/estado_validacion', [ValidacionController::class, 'paginateValidacion'])->name('validaciones.estado_validacion');
+    Route::put('/validaciones/actualizar_estado/{validacion}', [ValidacionController::class, 'cambiarEstado'])->name('validaciones.cambiar_estado');
+    //llama al archivo vue
     Route::get('/validacion_estados/{validacion_estado}', [ValidacioneController::class, 'index_specific'])->name('validaciones.specific');
     Route::post('/validaciones/{validacione}/restaurar', [ValidacioneController::class, 'restore'])->name('validaciones.restore');
     Route::resource('validaciones', ValidacioneController::class);

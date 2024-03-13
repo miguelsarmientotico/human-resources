@@ -25,12 +25,20 @@
       </div>
     
       <div class="card-header">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <inertia-link :href="route('trabajador.datos-personales.index')">Trabajador</inertia-link>
-          </li>
-          <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
-        </ol>
+        <div class="d-flex justify-content-between">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <inertia-link :href="route('trabajador.datos-personales.index')">Trabajador</inertia-link>
+            </li>
+            <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
+          </ol>
+          <div class="card">
+            <div class="card-body d-flex flex-row align-items-center">
+              <h5 class="mx-2 my-auto fw-bold">Si completo todos sus formularios haga click aqui</h5>
+              <button type="button" class="btn btn-success" @click="sendPrimeraAtencion()">Enviar Formularios</button>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="card-body">
         <div>
@@ -122,15 +130,17 @@
                   <b-container fluid>
                     <b-alert show>
 
-                      <h4>Este formulario te permite registrar tus estudios y especializaciones. Por favor, completa los campos con la información relevante sobre tus logros académicos</h4>
+                      <h5>Por favor, complete el siguiente formulario con la información correspondiente a su documentos</h5>
 
                     </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
-                      <tabs-doc-identidades :info_documento_principal="info_documento_principal"
-                        @registro-completado="completarTabSolo(1)"
+                      <tabs-doc-identidades 
+                        :info_documento_principal="info_documento_principal"
+                        @registro-completado2="completarTabSolo(1)"
                         :info_documento_secundarios="info_documento_secundarios"
-                        :info_documentos_obs="info_documentos_obs" :persona_id="persona_id" :rol="rol"
+                        :info_documentos_obs="info_documentos_obs" 
+                        :persona_id="persona_id" :rol="rol"
                         :key="documento_key">
                       </tabs-doc-identidades>
                     </b-alert>
@@ -156,7 +166,7 @@
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS LAS UBICACIONES</h1> -->
                       <tabs-ubicaciones :ubicaciones="ubicaciones" :persona_id="persona_id" :rol="rol"
-                        @registro-completado="completarTab(2)"
+                      @registro-completado2="completarTabSolo(2)"
                         :key="ubicacion_key" :ubicaciones_obs="ubicaciones_obs">
                       </tabs-ubicaciones>
                     </b-alert>
@@ -186,7 +196,7 @@
                       <tabs-datos-principales-idioma :info_idioma_principal="info_idioma_principal"
                         :info_idioma_secundarios="info_idioma_secundarios" :info_idiomas_obs="info_idiomas_obs" :rol="rol"
                         :persona_id="persona_id" :key="idioma_key"
-                        @registro-completado="completarTab(3)"
+                        @registro-completado2="completarTabSolo(3)"
                         >
                       </tabs-datos-principales-idioma>
                     </b-alert>
@@ -214,7 +224,7 @@
                       <!-- <h1>EL TAB PARA LOS TICs </h1> -->
                       <tabs-datos-principales-tics :info_tics_principal="info_tics_principal"
                         :info_tics_secundarios="info_tics_secundarios" :rol="rol" :persona_id="persona_id"
-                        @registro-completado="completarTab(4)"
+                        @registro-completado2="completarTabSolo(4)"
                         >
                       </tabs-datos-principales-tics>
                     </b-alert>
@@ -242,7 +252,7 @@
                       <tabs-datos-principales-discapacidad :info_discapacidades="info_discapacidades"
                         :persona_id="persona_id" :rol="rol" :key="discapacidad_key"
                         :info_discapacidades_obs="info_discapacidades_obs"
-                        @registro-completado="completarTab(5)"
+                        @registro-completado2="completarTabSolo(5)"
                         >
                       </tabs-datos-principales-discapacidad>
                     </b-alert>
@@ -313,7 +323,7 @@
                       <TabsGradoEstudiosNuevo :info_estudios="info_grado_estudios" :persona_id="persona_id"
                         :institucion_ubigeos="institucion_ubigeos_grados_academicos" :rol="rol" :key="estudio_key"
                         :info_grado_estudios_obs="info_grado_estudios_obs"
-                        @registro-completado="completarTab(7)"
+                        @registro-completado="completarTab"
                         >
                       </TabsGradoEstudiosNuevo>
                     </b-alert>
@@ -340,7 +350,7 @@
                       <TabsFamiliaresNuevo 
                         :info_familiares="info_familiares" :persona_id="persona_id" :rol="rol" :key="familia_key"
                         :info_familiares_obs="info_familiares_obs"
-                        @registro-completado="completarTab(8)"
+                        @registro-completado="completarTab"
                         >
                       </TabsFamiliaresNuevo>
                     </b-alert>
@@ -411,7 +421,7 @@
                     <b-alert variant="secondary" show>
                       <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
                       <tabs-contacto-emergencia :persona_id="persona_id" :info_contacto="info_contacto" :rol="rol"
-                      @registro-completado="completarTab(10)"
+                      @registro-completado2="completarTabSolo(10)"
                       ></tabs-contacto-emergencia>
                     </b-alert>
                   </b-container>
@@ -436,7 +446,7 @@
                     <b-alert variant="secondary" show>
 
                       <tabs-documentacion-anexo-cv :persona_id="persona_id" :info_cv="info_cv"
-                      @registro-completado="completarTab(11)"
+                      @registro-completado2="completarTabSolo(11)"
                       >
                       </tabs-documentacion-anexo-cv>
                     </b-alert>
@@ -449,49 +459,12 @@
                       <!-- TAB PARA LA FOTO -->
                       <tabs-documentacion-anexo-foto :persona_id="persona_id"
                         :info_foto="info_foto"
-                        @registro-completado="completarTab(11)"
+                        @registro-completado2="completarTabSolo(11)"
                         ></tabs-documentacion-anexo-foto>
                     </b-alert>
                   </b-container>
                 </b-card-text>
-
-                <!--<b-card-text>
-                  <b-container fluid>
-                    <b-alert variant="secondary" show>-->
-                <!-- TAB PARA LA PARTIDA DE NACIMIENTO -->
-                <!-- <tabs-documentacion-anexo-pn
-                        :persona_id="persona_id"
-                        :info_pn="info_pn"
-                      ></tabs-documentacion-anexo-pn>
-                    </b-alert>
-                  </b-container>
-                </b-card-text>-->
               </b-tab>
-              <!-- CV DOCENTES ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
-
-              <!--DATOS PERSONAES-->
-
-
-
-
-
-
-
-
-
-              <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
-                  <b-card-text>
-                    <b-container fluid>
-                      <b-alert variant="secondary" show>
-                        <tabs-datos-medicos
-                          :persona_id="persona_id"
-                          :info_datos_medicos="info_datos_medicos"
-                        >
-                        </tabs-datos-medicos>
-                      </b-alert>
-                    </b-container>
-                  </b-card-text>
-                </b-tab>                 -->
             </b-tabs>
           </b-card>
         </div>
@@ -499,6 +472,7 @@
       <!-- <h1>WELCOME TO THE SECRET SHOP</h1> -->
     </div>
   </admin-layout>
+
 </template>
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
@@ -534,6 +508,7 @@ import TabsDocenteCvPublicacion from "@/Layouts/TabsDocenteCvPublicacion";
 import TabsDocenteCvInvestigacion from "@/Layouts/TabsDocenteCvInvestigacion";
 import TabsDatosPrincipalesTics from "@/Layouts/TabsDatosPrincipalesTics";
 import StepperDocumentoIdentidad from "@/Layouts/StepperDocumentoIdentidad";
+import axios from "axios";
 
 export default {
   name: "trabajador.datos-personales.index",
@@ -608,6 +583,7 @@ export default {
   data() {
     return {
       currentDate: new Date(),
+      mostrarModal: false,
       nombres_completos: "",
       variants: [
         // "primary",
@@ -686,10 +662,34 @@ export default {
     }
   },
   methods: {
-    completarTab(data) {
-      console.log("La data es",data);
-      this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true :false;
+    async sendPrimeraAtencion(){
+      await axios.put(`escalafon/validaciones/actualizar_estado/${this.info_validaciones.info_validacion_vacunaciones.validacion_id}`,{
+        estado: 'PRIMERA ATENCION'
+      });
     },
+    showMsgBoxTwo() {
+        this.boxTwo = ''
+        this.$bvModal.msgBoxOk('Data was submitted successfully', {
+          title: 'Confirmation',
+          size: 'sm',
+          buttonSize: 'sm',
+          okVariant: 'success',
+          headerClass: 'p-2 border-bottom-0',
+          footerClass: 'p-2 border-top-0',
+          centered: true
+        })
+          .then(value => {
+            this.boxTwo = value
+          })
+          .catch(err => {
+            // An error occurred
+          })
+      },
+    completarTab(data) {
+      console.log("La data esR",data);
+        this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true :false;
+      console.log("El estado es ", this.estadosTabs[data.numero].completado); 
+    },  
     completarTabSolo(numero) {
       console.log("El valor del numero",numero);
       this.estadosTabs[numero].completado = true;

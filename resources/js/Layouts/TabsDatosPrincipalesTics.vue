@@ -140,7 +140,7 @@
     },
     methods: {
       emitirPadre(){
-        this.$emit('registro-completado');
+        this.$emit('registro-completado2');
       },
       closeTab(x) {
         this.tabs.splice(x - 1, 1);
