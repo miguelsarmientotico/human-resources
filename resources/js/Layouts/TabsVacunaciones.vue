@@ -242,6 +242,8 @@ export default {
       const res = await axios.get(`escalafon/trabajador/vacunacion/${id}`);
       if(res.status === 200){
         this.list_vacunaciones = res.data;
+        console.log("Mi Lista es",this.list_vacunaciones);
+        this.$emit('registro-completado',{numero:9,arreglo:this.list_vacunaciones});
       }
       else{
         console.log('error en la peticion');
@@ -266,9 +268,10 @@ export default {
         },
         
       });
-      this.$emit('registro-completado',{numero:9,arreglo:this.list_vacunaciones});
+      
       this.$refs['modal-create'].hide();
       this.list(this.info_validacion_vacunaciones.id);
+      
     },
     update: async function(form){
       form = {
@@ -291,7 +294,7 @@ export default {
       });
       this.$refs['modal-update'].hide();
       this.list(this.info_validacion_vacunaciones.id);
-      this.$emit('registro-completado',{numero:9,arreglo:this.list_vacunaciones});
+     
     },
     remove: async function(id){
       const res = await axios.delete(`escalafon/trabajador/vacunacion/${id}`);
@@ -312,7 +315,7 @@ export default {
             axios.delete(`escalafon/trabajador/vacunacion/${id}`).then(()=>{
               //this.refreshTable();
               this.list(this.info_validacion_vacunaciones.id);
-              this.$emit('registro-completado',{numero:9,arreglo:this.list_vacunaciones});
+            
             });
           }
         });

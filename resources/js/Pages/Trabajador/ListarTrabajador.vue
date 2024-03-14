@@ -32,10 +32,15 @@
             </li>
             <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
           </ol>
-          <div class="card">
+          <div v-if="estado_boton_send" class="card">
             <div class="card-body d-flex flex-row align-items-center">
               <h5 class="mx-2 my-auto fw-bold">Si completo todos sus formularios haga click aqui</h5>
-              <button type="button" class="btn btn-success" @click="sendPrimeraAtencion()">Enviar Formularios</button>
+              <button v-b-modal.modal-lg type="button" class="btn btn-success">Enviar Formularios</button>
+              <b-modal ok-title="SI" cancel-title="NO" id="modal-lg" size="lg" title="Mensaje de Confirmacion" @ok="sendPrimeraAtencion()">
+                Recuerde que al enviar el formulario los datos se registraran y no podra volver a subir hasta que se haga la revision correspondiente.
+                <br/>
+                Desea confirmar el envio de todos sus datos?
+              </b-modal>
             </div>
           </div>
         </div>
@@ -62,7 +67,12 @@
                 ></b-spinner>
               </div>
             </div> -->
-            <b-tabs pills card vertical>
+            <b-card v-if="!estado_boton_send">
+              <h3>Estamos revisando sus datos.</h3>
+              <h4>En los siguientes días le enviaremos un correo electronico en caso de que estén correctos sus datos o exista alguna observación.</h4>
+              <h5>Agradecemos su tiempo.</h5>
+            </b-card>
+            <b-tabs pills card vertical v-if="estado_boton_send">
 
               <b-tab :active="step == 1" title="" title-item-class="mytab">
                 <template v-slot:title>
@@ -582,6 +592,7 @@ export default {
   },
   data() {
     return {
+      estado_boton_send: false,
       currentDate: new Date(),
       mostrarModal: false,
       nombres_completos: "",
@@ -663,9 +674,22 @@ export default {
   },
   methods: {
     async sendPrimeraAtencion(){
-      await axios.put(`escalafon/validaciones/actualizar_estado/${this.info_validaciones.info_validacion_vacunaciones.validacion_id}`,{
+      const resp = await axios.put(`escalafon/validaciones/actualizar_estado/${this.info_validaciones.info_validacion_vacunaciones.validacion_id}`,{
         estado: 'PRIMERA ATENCION'
       });
+      if (resp.status === 200) { 
+        await this.getEstadoValidacionActual();
+      }
+    },
+    async getEstadoValidacionActual(){
+      const resp = await axios.get(`escalafon/validaciones/estado_validacion/${this.info_validaciones.info_validacion_vacunaciones.validacion_id}`);
+      //console.log('respuesta', resp.status === 200);
+      if (resp.data === 'NUEVO') {
+        this.estado_boton_send = true;
+      }
+      else { 
+        this.estado_boton_send = false;
+      }
     },
     showMsgBoxTwo() {
         this.boxTwo = ''
@@ -686,9 +710,14 @@ export default {
           })
       },
     completarTab(data) {
-      console.log("La data esR",data);
-        this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true :false;
-      console.log("El estado es ", this.estadosTabs[data.numero].completado); 
+      
+        if(data.arreglo!=null){
+          console.log("La data esR",data);
+          this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true :false;
+          console.log("El estado es ", this.estadosTabs[data.numero].completado);
+        }
+       
+       
     },  
     completarTabSolo(numero) {
       console.log("El valor del numero",numero);
@@ -778,6 +807,7 @@ export default {
   },
 
   created() {
+    this.getEstadoValidacionActual();
     // console.log("info_numeros", this.info_numeros);
 
     // console.log("ID_PERSONA",this.persona_id);

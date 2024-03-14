@@ -67057,16 +67057,21 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 2:
               res = _context2.sent;
               if (!(res.status === 200)) {
-                _context2.next = 7;
+                _context2.next = 9;
                 break;
               }
               this.list_vacunaciones = res.data;
-              _context2.next = 9;
+              console.log("Mi Lista es", this.list_vacunaciones);
+              this.$emit('registro-completado', {
+                numero: 9,
+                arreglo: this.list_vacunaciones
+              });
+              _context2.next = 11;
               break;
-            case 7:
+            case 9:
               console.log('error en la peticion');
               return _context2.abrupt("return", []);
-            case 9:
+            case 11:
             case "end":
               return _context2.stop();
           }
@@ -67101,13 +67106,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               });
             case 5:
               res = _context3.sent;
-              this.$emit('registro-completado', {
-                numero: 9,
-                arreglo: this.list_vacunaciones
-              });
               this.$refs['modal-create'].hide();
               this.list(this.info_validacion_vacunaciones.id);
-            case 9:
+            case 8:
             case "end":
               return _context3.stop();
           }
@@ -67146,11 +67147,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               res = _context4.sent;
               this.$refs['modal-update'].hide();
               this.list(this.info_validacion_vacunaciones.id);
-              this.$emit('registro-completado', {
-                numero: 9,
-                arreglo: this.list_vacunaciones
-              });
-            case 10:
+            case 9:
             case "end":
               return _context4.stop();
           }
@@ -67197,10 +67194,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           axios["delete"]("escalafon/trabajador/vacunacion/".concat(id)).then(function () {
             //this.refreshTable();
             _this.list(_this.info_validacion_vacunaciones.id);
-            _this.$emit('registro-completado', {
-              numero: 9,
-              arreglo: _this.list_vacunaciones
-            });
           });
         }
       });
@@ -97982,6 +97975,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   data: function data() {
     return {
+      estado_boton_send: false,
       currentDate: new Date(),
       mostrarModal: false,
       nombres_completos: "",
@@ -98106,6 +98100,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     sendPrimeraAtencion: function sendPrimeraAtencion() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var resp;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -98114,14 +98109,46 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 estado: 'PRIMERA ATENCION'
               });
             case 2:
+              resp = _context.sent;
+              if (!(resp.status === 200)) {
+                _context.next = 6;
+                break;
+              }
+              _context.next = 6;
+              return _this.getEstadoValidacionActual();
+            case 6:
             case "end":
               return _context.stop();
           }
         }, _callee);
       }))();
     },
-    showMsgBoxTwo: function showMsgBoxTwo() {
+    getEstadoValidacionActual: function getEstadoValidacionActual() {
       var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var resp;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.next = 2;
+              return axios__WEBPACK_IMPORTED_MODULE_31___default().get("escalafon/validaciones/estado_validacion/".concat(_this2.info_validaciones.info_validacion_vacunaciones.validacion_id));
+            case 2:
+              resp = _context2.sent;
+              //console.log('respuesta', resp.status === 200);
+              if (resp.data === 'NUEVO') {
+                _this2.estado_boton_send = true;
+              } else {
+                _this2.estado_boton_send = false;
+              }
+            case 4:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2);
+      }))();
+    },
+    showMsgBoxTwo: function showMsgBoxTwo() {
+      var _this3 = this;
       this.boxTwo = '';
       this.$bvModal.msgBoxOk('Data was submitted successfully', {
         title: 'Confirmation',
@@ -98132,15 +98159,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         footerClass: 'p-2 border-top-0',
         centered: true
       }).then(function (value) {
-        _this2.boxTwo = value;
+        _this3.boxTwo = value;
       })["catch"](function (err) {
         // An error occurred
       });
     },
     completarTab: function completarTab(data) {
-      console.log("La data esR", data);
-      this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true : false;
-      console.log("El estado es ", this.estadosTabs[data.numero].completado);
+      if (data.arreglo != null) {
+        console.log("La data esR", data);
+        this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true : false;
+        console.log("El estado es ", this.estadosTabs[data.numero].completado);
+      }
     },
     completarTabSolo: function completarTabSolo(numero) {
       console.log("El valor del numero", numero);
@@ -98167,7 +98196,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return monthNames[monthIndex];
     },
     onAceptarClick: function onAceptarClick() {
-      var _this3 = this;
+      var _this4 = this;
       // Aquí puedes agregar la lógica que deseas ejecutar cuando se hace clic en el botón "Aceptar"
       // Por ejemplo, puedes cerrar el modal aquí si es necesario
       this.formdeclaracion_jurada.sesion = "a";
@@ -98179,10 +98208,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.$refs.modal.hide();
       axios__WEBPACK_IMPORTED_MODULE_31___default().post(route("trabajador.cargar-declaracion-jurada"), formData).then(function (response) {
         if (response.data.status) {
-          _this3.show_mensaje(response.data.mensaje, response.data.status);
+          _this4.show_mensaje(response.data.mensaje, response.data.status);
         }
       })["catch"](function (error) {
-        _this3.$forceUpdate();
+        _this4.$forceUpdate();
         console.log("Error: " + error);
       });
       console.log("dd", this.declaracionHtml);
@@ -98197,7 +98226,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   created: function created() {
-    var _this4 = this;
+    var _this5 = this;
+    this.getEstadoValidacionActual();
     // console.log("info_numeros", this.info_numeros);
 
     // console.log("ID_PERSONA",this.persona_id);
@@ -98220,7 +98250,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     var a = this.declaracionHtml;
     this.info_documentos.forEach(function (element) {
       if (element.descripcion == "DNI") {
-        _this4.documento_identidad = element.numero_documento;
+        _this5.documento_identidad = element.numero_documento;
       }
     });
     this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
@@ -178925,29 +178955,44 @@ var render = function render() {
     }
   }, [_vm._v("Trabajador")])], 1), _vm._v(" "), _c("li", {
     staticClass: "breadcrumb-item active"
-  }, [_vm._v(_vm._s(_vm.accion) + " Datos Personales")])]), _vm._v(" "), _c("div", {
+  }, [_vm._v(_vm._s(_vm.accion) + " Datos Personales")])]), _vm._v(" "), _vm.estado_boton_send ? _c("div", {
     staticClass: "card"
   }, [_c("div", {
     staticClass: "card-body d-flex flex-row align-items-center"
   }, [_c("h5", {
     staticClass: "mx-2 my-auto fw-bold"
   }, [_vm._v("Si completo todos sus formularios haga click aqui")]), _vm._v(" "), _c("button", {
+    directives: [{
+      name: "b-modal",
+      rawName: "v-b-modal.modal-lg",
+      modifiers: {
+        "modal-lg": true
+      }
+    }],
     staticClass: "btn btn-success",
     attrs: {
       type: "button"
+    }
+  }, [_vm._v("Enviar Formularios")]), _vm._v(" "), _c("b-modal", {
+    attrs: {
+      "ok-title": "SI",
+      "cancel-title": "NO",
+      id: "modal-lg",
+      size: "lg",
+      title: "Mensaje de Confirmacion"
     },
     on: {
-      click: function click($event) {
+      ok: function ok($event) {
         return _vm.sendPrimeraAtencion();
       }
     }
-  }, [_vm._v("Enviar Formularios")])])])])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n              Recuerde que al enviar el formulario los datos se registraran y no podra volver a subir hasta que se haga la revision correspondiente.\n              "), _c("br"), _vm._v("\n              Desea confirmar el envio de todos sus datos?\n            ")])], 1)]) : _vm._e()])]), _vm._v(" "), _c("div", {
     staticClass: "card-body"
   }, [_c("div", [_c("b-card", {
     attrs: {
       "no-body": ""
     }
-  }, [_c("b-tabs", {
+  }, [!_vm.estado_boton_send ? _c("b-card", [_c("h3", [_vm._v("Estamos revisando sus datos.")]), _vm._v(" "), _c("h4", [_vm._v("En los siguientes días le enviaremos un correo electronico en caso de que estén correctos sus datos o exista alguna observación.")]), _vm._v(" "), _c("h5", [_vm._v("Agradecemos su tiempo.")])]) : _vm._e(), _vm._v(" "), _vm.estado_boton_send ? _c("b-tabs", {
     attrs: {
       pills: "",
       card: "",
@@ -178978,7 +179023,7 @@ var render = function render() {
         })], 1)])];
       },
       proxy: true
-    }])
+    }], null, false, 575120692)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179030,7 +179075,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 2058937747)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179083,7 +179128,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 1002165767)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179135,7 +179180,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 3148884574)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179188,7 +179233,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 1320557014)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179239,7 +179284,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 1269110332)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179291,7 +179336,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 1414884237)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179349,7 +179394,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 1455291007)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179407,7 +179452,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 2037935695)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179457,7 +179502,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 349246457)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179508,7 +179553,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 178536160)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179557,7 +179602,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }])
+    }], null, false, 3012946820)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -179600,7 +179645,7 @@ var render = function render() {
         return _vm.completarTabSolo(11);
       }
     }
-  })], 1)], 1)], 1)], 1)], 1)], 1)], 1)])])]);
+  })], 1)], 1)], 1)], 1)], 1) : _vm._e()], 1)], 1)])])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;

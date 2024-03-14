@@ -2997,11 +2997,11 @@ class TrabajadorController extends Controller
                 $validacion->update();
               }
 
-              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-              ->where('tipo_validacion_id',9)
-              ->first();
-              $info_validacion->estado_id=2;
-              $info_validacion->update();
+            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+            //   ->where('tipo_validacion_id',9)
+            //   ->first();
+            //   $info_validacion->estado_id=2;
+            //   $info_validacion->update();
               // end
                 \DB::commit();
                 $msg = "CV actualizado exitosamente!";
