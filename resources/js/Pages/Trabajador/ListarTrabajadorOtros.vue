@@ -60,15 +60,29 @@
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
-                    <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Experiencia en la Docencia
+                    <!-- <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
+                    
+                    <div >
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div> -->
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                        Experiencia en la Docencia
+                      </div>
+                      <div  v-if="estadosTabs[0].completado">
+                        <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                      </div>
+                    </div>
                   </template>
+                
                     <b-card-text>
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
                               <tabs-docente-cv-experiencia-uni
                                 :info_exp_docencia="info_exp_docencia"
+                                @registro-completado="completarTab"
                               >
                               </tabs-docente-cv-experiencia-uni>
                             </b-alert>
@@ -89,6 +103,7 @@
                             <b-alert variant="secondary" show>
                               <tabs-docente-cv-cargos
                                 :info_cargo="info_cargo"
+                                @registro-completado="completarTab"
                               >
                               </tabs-docente-cv-cargos>
                             </b-alert>
@@ -255,301 +270,7 @@
 
               </b-tabs>
             </b-card>
-          </div>
-              
-<!-- 
-                  <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-3 variant="info" style="background-color: #e3e4e8 ; color: black;">3.-Experiencia en docencia Universitaria</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-3" visible accordion="my-accordion"  role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-experiencia-uni
-                                :info_exp_docencia="info_exp_docencia"
-                              >
-                              </tabs-docente-cv-experiencia-uni>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                  </b-container>
-                  </b-card-text> -->
-
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-4 variant="info" style="background-color: #e3e4e8 ; color: black;">4.-Experiencia en cargos directivos / administrativos universitarios</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-4" visible accordion="my-accordion"  role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-cargos
-                                :info_cargo="info_cargo"
-                              >
-                              </tabs-docente-cv-cargos>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                  </b-container>
-                  </b-card-text> -->
-
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-5 variant="info" style="background-color: #e3e4e8 ; color: black;">5.-Membresía actual en organizaciones profesionales de su disciplina</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-5" visible accordion="my-accordion"  role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-menbresia-actual
-                                :info_menbresia="info_menbresia"
-                              >
-                              </tabs-docente-cv-menbresia-actual>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                  </b-container>
-                  </b-card-text> -->
-<!-- 
-                      <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-7 variant="info" style="background-color: #e3e4e8 ; color: black;">6.-Honores, premios y reconocimientos:</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-7" visible accordion="my-accordion"  role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-honores
-                                :info_reconocimiento="info_reconocimiento"
-                              >
-                              </tabs-docente-cv-honores>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                  </b-container>
-                  </b-card-text> -->
-                     
-
-                  
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-4 variant="info" style="background-color: #e3e4e8">4.-Experiencia en cargos directivos / administrativos universitarios:</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-4" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-cargos
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </tabs-docente-cv-cargos>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-5 variant="info" style="background-color: #e3e4e8;">5.-Experiencia externa no académica:</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-5" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-experiencia-ext
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </tabs-docente-cv-experiencia-ext>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-6 variant="info" style="background-color: #e3e4e8;">6.-Actividades de servicio:
-  (Consultor, evaluador, etc.)</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-6" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <TabsDocenteCvActividadServicio
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </TabsDocenteCvActividadServicio>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-7 variant="info" style="background-color: #e3e4e8">7.-Registro o Licencia Profesional:</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-7" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-registro-prof
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </tabs-docente-cv-registro-prof>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-8 variant="info" style="background-color: #e3e4e8;">8.-Membresía actual en organizaciones profesionales de su disciplina</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-8" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-menbresia-actual
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </tabs-docente-cv-menbresia-actual>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-            
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-9 variant="info" style="background-color: #e3e4e8">9.-Honores, premios y reconocimientos:
-  (Dentro y fuera de la institución)</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-9" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-honores
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </tabs-docente-cv-honores>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-10 variant="info" style="background-color: #e3e4e8">10.-Listar brevemente las publicaciones y presentaciones más importante en los últimos 5 años</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-10" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-publicacion
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </tabs-docente-cv-publicacion>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-  
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-11 variant="info" style="background-color: #74788d">11.-Listar brevemente las actividades de desarrollo profesional</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-11" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-desarrollo-prof
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </tabs-docente-cv-desarrollo-prof>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab"  >
-                          <b-button block v-b-toggle.accordion-12 variant="info" style="background-color: #74788d;" >12.-Lista de actividades de investigación y responsabilidad social realizadas en los últimos 5 años:</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-12" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-docente-cv-investigacion
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </tabs-docente-cv-investigacion>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-  
-               
-  
-                  <!-- <b-card-text>
-                    <b-container fluid>
-                      <div class="accordion" role="tablist">
-                        <b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button block v-b-toggle.accordion-4 variant="info">Accordion 1</b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-4" visible accordion="my-accordion" role="tabpanel">
-                          <b-card-body>
-                            <b-alert variant="secondary" show>
-                              <tabs-documentacion-anexo-cv
-                                :persona_id="persona_id"
-                                :info_cv="info_cv"
-                              >
-                              </tabs-documentacion-anexo-cv>
-                            </b-alert>
-                          </b-card-body>
-                        </b-collapse>
-                      </div>
-                    </b-container>
-                  </b-card-text> -->
-  
-          
-         
+          </div>                
         </div>
         <!-- <h1>WELCOME TO THE SECRET SHOP</h1> -->
       
@@ -667,34 +388,36 @@
         estudio_key: 0,
         familia_key: 0,
         vacuna_key: 0,
+        estadosTabs: [
+        { completado: false, infoData: null }, // Tab 1
+        { completado: false, infoData: null }, // Tab 2
+        { completado: false, infoData: null }, // Tab 3
+        { completado: false, infoData: null }, // Tab 4
+        { completado: false, infoData: null }, // Tab 5
+        { completado: false, infoData: null }, // Tab 6
+        { completado: false, infoData: null }, // Tab 7
+        { completado: false, infoData: null }, // Tab 8
+        { completado: false, infoData: null },  // Tab 9
+        { completado: false, infoData: null },  // Tab 10
+        { completado: false, infoData: null },  // Tab 11
+        { completado: false, infoData: null },
+      ],
   
         is_loading: false,
       };
     },
     created() {
 
-  
-      // console.log("info_numeros", this.info_numeros);
-      // console.log("ID_PERSONA",this.persona_id);
-      // if (this.info_documentos.length) {
-      //   this.info_documento_principal = this.info_documentos[0];
-      //   this.info_documento_secundarios = this.info_documentos.slice(0);
-      // }
-  
-      // if (this.info_idiomas.length) {
-      //   this.info_idioma_principal = this.info_idiomas[0];
-      //   this.info_idioma_secundarios = this.info_idiomas.slice(0);
-      // }
-  
-      // if (this.info_familiares.length) {
-      //   this.info_conyugue = this.info_familiares[0];
-      //   this.info_hijos = this.info_familiares.slice(0);
-      // }
-  
-      // for (let i of this.info_familiares) {
-      //   if (i.tipo_familiar_id == 9) this.info_contacto = i;
-      // }
-      // setTimeout(() => this.is_loading = true, 500);
+      this.info_exp_docencia.length != 0 ? this.estadosTabs[0].completado = true : this.estadosTabs[0].completado = false;
+    
+    },
+    methods:{
+        completarTab(data) {  
+            console.log(data);
+            if(data.arreglo!=null){
+              this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true :false;
+            }
+        }, 
     },
     beforeUpdate() {
       if (this.sgte && this.persona_id != null) {

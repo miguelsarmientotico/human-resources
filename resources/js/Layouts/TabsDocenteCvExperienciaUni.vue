@@ -539,7 +539,7 @@ export default {
       formData.append(`documentos[${i}]`, element.file_doc);
       i++;
     });
-    console.log(this.expDocenciaForm);
+    // console.log(this.expDocenciaForm);
     const json1 = JSON.stringify(this.expDocenciaForm);
     formData.append("experiencia", json1);
     axios
@@ -550,6 +550,8 @@ export default {
           this.show_mensaje(response.data.mensaje, response.data.status);
           // console.log("Mi lista de estudios",response.data.listaEstudios);
           var j=0;
+          console.log("Emitiii");
+          this.$emit('registro-completado',{numero:0,arreglo:response.data.listaExperiencia});
           response.data.listaExperiencia.forEach(element => {
             this.expDocenciaForm[j].id =element.id;
             this.expDocenciaForm[j].archivo_id = element.archivo_id;

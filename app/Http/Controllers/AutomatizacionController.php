@@ -22,6 +22,7 @@ class AutomatizacionController extends Controller
   {
     $finduser = Persona::where('correo_institucional', $user->email)->first();
     $validacione = $this->CreateValidacion($finduser);
+    $this->CreateValidacionTipo($finduser, 2);
     $this->CreateUserValidacionAtencion($user, $validacione);
     //$info_validaciones = $this->AutomaticAditionInfoValidaciones($validacione,$temporales);
     $temporales =  array(
@@ -63,6 +64,19 @@ class AutomatizacionController extends Controller
   {
     $validacione = new Validacion;
     $validacione->persona_id = $persona->id;
+    $validacione->formulario_validacion_tipo_id = 1;
+    if ($validacione->save()) {
+      $result = ['successMessage' => 'Validacione creada con éxito'];
+    } else {
+      $result = ['errorMessage' => 'No se pudo crear el Validacione'];
+    }
+    return $validacione;
+  }
+  public function CreateValidacionTipo(Persona $persona, $tipo)
+  {
+    $validacione = new Validacion;
+    $validacione->persona_id = $persona->id;
+    $validacione->formulario_validacion_tipo_id = $tipo;
     if ($validacione->save()) {
       $result = ['successMessage' => 'Validacione creada con éxito'];
     } else {

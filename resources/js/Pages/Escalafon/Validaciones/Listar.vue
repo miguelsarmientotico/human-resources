@@ -8,7 +8,7 @@
             @click="cambiarFormValidacionTipo('DATOS PERSONALES')"
           >
             Datos Personales
-            <b-icon icon="check-lg" aria-hidden="true" variant="success"></b-icon>
+            <b-icon v-if="formValidacionTipo==='DATOS PERSONALES'" icon="check-lg" aria-hidden="true" variant="success"></b-icon>
           </b-button>
           <b-button 
             :variant="formValidacionTipo==='CV' ? 'primary' : 'secondary'"
@@ -92,9 +92,6 @@
         >
           <template v-slot:cell(persona)="data">
               {{data.item.persona.nombres}} {{data.item.persona.apellido_paterno}} {{data.item.persona.apellido_materno}}
-          </template>
-          <template v-slot:cell(estado_validacion)="data">
-              {{data.item.estado_validacion.nombre}} 
           </template>
           <template v-slot:cell(updated_at)="data">
               {{data.item.updated_at.substring(0,10)}} / {{data.item.updated_at.substring(11,19)}}
@@ -194,17 +191,18 @@ export default {
     console.log("estado_validacion",this.estado_validacion);
   },
   methods: {
-    cambiarFormValidacionTipo(tipo){
-      //console.log('tipo', tipo);
-      const store = useValidacionListStateStore();
-      store.updateFormValidacionTipo(tipo);
-    },
     refreshTable() {
       this.$refs.tbl_validaciones.refresh();
     },
+    cambiarFormValidacionTipo(tipo){
+      const store = useValidacionListStateStore();
+      store.updateFormValidacionTipo(tipo);
+      this.formValidacionTipo = tipo;
+      this.refreshTable();
+    },
     myProvider(ctx) {
 
-      let params = "?estado_validacion=" + this.estado_validacion + "&page=" + ctx.currentPage + "&size=" + ctx.perPage;
+      let params = "?form_validacion_tipo=" + this.formValidacionTipo + "&estado_validacion=" + this.estado_validacion + "&page=" + ctx.currentPage + "&size=" + ctx.perPage;
 
       if (ctx.filter !== "" && ctx.filter !== null) {
         params += "&filter=" + ctx.filter;
@@ -217,7 +215,7 @@ export default {
       const promise = axios.get(`escalafon/validaciones/estado_validacion${params}`);
 
       return promise.then((response) => {
-        const legajos = response.data.data;
+        const legajos = Object.values(response.data.data);
         this.totalRows = response.data.total;
         return legajos || [];
       });

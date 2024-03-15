@@ -58,21 +58,21 @@
                 ></b-spinner>
               </div> -->
 
-            <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+            <div v-if="estado_boton_send === null" class="text-center d-flex justify-content-center">
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
                   :key="variant"
                   size="lg"
                 ></b-spinner>
-              </div>
-            </div> -->
-            <b-card v-if="!estado_boton_send">
+            </div>
+
+            <b-card v-if="estado_boton_send === false">
               <h3>Estamos revisando sus datos.</h3>
               <h4>En los siguientes días le enviaremos un correo electronico en caso de que estén correctos sus datos o exista alguna observación.</h4>
               <h5>Agradecemos su tiempo.</h5>
             </b-card>
-            <b-tabs pills card vertical v-if="estado_boton_send">
+            <b-tabs pills card vertical v-if="estado_boton_send === true">
 
               <b-tab :active="step == 1" title="" title-item-class="mytab">
                 <template v-slot:title>
@@ -405,7 +405,7 @@
                       <!-- <h1>EL TAB PARA LOS DATOS VACUNACION</h1> -->
                       <tabs-vacunaciones :persona_id="persona_id" :info_vacunas="info_vacunas" :rol="rol"
                         :key="vacuna_key" :info_vacunas_obs="info_vacunas_obs"
-                        @registro-completado="completarTab(9)"
+                        @registro-completado="completarTab"
                         >
                       </tabs-vacunaciones>
                     </b-alert>
@@ -592,7 +592,7 @@ export default {
   },
   data() {
     return {
-      estado_boton_send: false,
+      estado_boton_send: null,
       currentDate: new Date(),
       mostrarModal: false,
       nombres_completos: "",
@@ -683,7 +683,6 @@ export default {
     },
     async getEstadoValidacionActual(){
       const resp = await axios.get(`escalafon/validaciones/estado_validacion/${this.info_validaciones.info_validacion_vacunaciones.validacion_id}`);
-      //console.log('respuesta', resp.status === 200);
       if (resp.data === 'NUEVO') {
         this.estado_boton_send = true;
       }

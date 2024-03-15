@@ -493,6 +493,7 @@ export default {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
           // console.log("Mi lista de estudios",response.data.listaEstudios);
+          this.$emit('registro-completado',{numero:1,arreglo:response.data.listaCargo});
           var j=0;
           response.data.listaCargo.forEach(element => {
             this.cargoForm[j].id =element.id;

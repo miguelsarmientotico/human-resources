@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use PhpParser\Node\Stmt\TryCatch;
 
 class Persona extends Model
 {
@@ -28,7 +29,11 @@ class Persona extends Model
         'path',
     ];
 
-    protected $append = ['dni'];
+    protected $append = [
+        'dni',
+        'validacion_datos_personales',
+        'validacion_cv',
+    ];
 
     public function user()
     {
@@ -49,6 +54,47 @@ class Persona extends Model
             return $dni[0]->numero_documento;
         } else {
             return '11111111';
+        }
+    }
+
+    public function validaciones()
+    {
+        return $this->hasMany(Validacion::class, 'persona_id');
+    }
+
+    public function getValidacionDatosPersonalesAttribute(){
+        $validaciones = $this->validaciones()->with('formulario_validacion_tipo')->get()->filter(function ($validacion) {
+            try {
+                return $validacion->formulario_validacion_tipo->nombre === 'DATOS PERSONALES';
+            } catch (\Throwable $th) {
+                return false;
+            }
+        });
+        if (count($validaciones) !== 0) {
+            return $validaciones->first();
+        } else {
+            return null;
+        }
+    }
+
+    public function getValidacionCvAttribute(){
+        $validaciones = $this->validaciones()->with('formulario_validacion_tipo')->get()->filter(function ($validacion) {
+            try {
+                return $validacion->formulario_validacion_tipo->nombre === 'CV';
+            } catch (\Throwable $th) {
+                return false;
+            }
+        });
+        if (count($validaciones) !== 0) {
+            try {
+                return $validaciones->first();
+            } catch (\Throwable $th) {
+                //var_dump(count($validaciones));
+                //var_dump($validaciones->first());
+                return null;
+            }
+        } else {
+            return null;
         }
     }
 }

@@ -14,6 +14,8 @@ class Validacion extends Model
 
     public $fillable = [
         'persona_id',
+        'formulario_validacion_tipo_id',
+        'tipo_estado',
     ];
 
     protected $append = ['observaciones', 'estado_validacion', 'estado_validacion_tipo'];
@@ -21,6 +23,11 @@ class Validacion extends Model
     public function persona()
     {
         return $this->belongsTo(Persona::class, 'persona_id', 'id');
+    }
+
+    public function formulario_validacion_tipo()
+    {
+        return $this->belongsTo(FormularioValidacionTipo::class, 'formulario_validacion_tipo_id', 'id');
     }
 
     public function estado_validaciones()
@@ -34,6 +41,7 @@ class Validacion extends Model
     }
     public function getEstadoValidacionTipoAttribute()
     {
+        var_dump($this->estado_validaciones()->latest()->first());
         $estado_validacion_tipo = $this->estado_validaciones()->latest()->first()->tipo_estado;
         return $estado_validacion_tipo;
     }

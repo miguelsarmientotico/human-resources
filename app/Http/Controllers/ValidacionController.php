@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\EstadoValidacione;
 use Illuminate\Http\Request;
 use App\Models\Validacion;
 use App\Models\TipoValidacione;
@@ -10,6 +11,7 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\DB;
 use Mockery\Undefined;
 
 class ValidacionController extends Controller
@@ -20,34 +22,31 @@ class ValidacionController extends Controller
     }
     public function paginateValidacion(Request $request)
     {
-        $validaciones = $this->findByEstadoValidacion($request->estado_validacion);
-        $pagina = Paginator::resolveCurrentPage('page');
-        $resultadosPaginados = new LengthAwarePaginator(
-            $validaciones->forPage($pagina, $request->size),
-            $validaciones->count(),
-            $request->size,
-            $pagina,
-            ['path' => Paginator::resolveCurrentPath()]
-        );
-        return $resultadosPaginados;
+        $validaciones = $this->findByEstadoValidacion($request->estado_validacion, $request->form_validacion_tipo);
+        return $validaciones->paginate($request->size);
     }
 
-    public function findByEstadoValidacion($estado_validacion)
+    public function findByEstadoValidacion($estado_validacion, $form_validacion_tipo)
     {
-        $validaciones = Validacion::with('persona')->get()
-            ->append('estado_validacion_tipo')
-            ->filter(function ($item) use ($estado_validacion) {
-                return $item->estado_validacion_tipo === $estado_validacion;
-            });
-        return $validaciones;
+        $validaciones = null;
+        if ($form_validacion_tipo === 'DATOS PERSONALES') {
+            $validaciones = Validacion::with('persona')
+                ->where('formulario_validacion_tipo_id', 1);
+        } elseif ($form_validacion_tipo === 'CV') {
+            $validaciones = Validacion::with('persona')
+                ->where('formulario_validacion_tipo_id', 2);
+        }
+        if ($validaciones !== null) {
+            $validaciones = $validaciones->where('tipo_estado', $estado_validacion);
+            return $validaciones;
+        } else {
+            return [];
+        }
     }
 
     public function findOneByEstadoValidacion(Validacion $validacion)
     {
-        $validacion = Validacion::where('id', $validacion->id)->first()->append('estado_validacion_tipo');
-        //$validacion->load('persona')->get()
-        //->append('estado_validacion_tipo');
-        return $validacion->estado_validacion_tipo;
+        return $validacion->tipo_estado;
     }
     public function cambiarEstado(Validacion $validacion, Request $request)
     {

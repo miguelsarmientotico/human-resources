@@ -16,7 +16,7 @@ class ChangeFieldsToEstadoValidacionesTable extends Migration
         Schema::table('estado_validaciones', function (Blueprint $table) {
             $table->dropColumn('nombre');
             $table->dropColumn('descripcion');
-            $table->enum('tepo_estado', ['NUEVO', 'PRIMERA ATENCION', 'OBSERVADO', 'CORREGIDO', 'FINALIZADO', 'MODIFICADO'])->default('NUEVO');
+            $table->enum('tipo_estado', ['NUEVO', 'PRIMERA ATENCION', 'OBSERVADO', 'CORREGIDO', 'FINALIZADO', 'MODIFICADO'])->default('NUEVO');
             $table->unsignedInteger('validacion_id')->comment('Identificador de la Validacion');
             $table->foreign('validacion_id')->references('id')->on('validaciones')->onUpdate('cascade');
         });
