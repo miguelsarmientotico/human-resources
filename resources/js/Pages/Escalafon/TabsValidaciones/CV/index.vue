@@ -1,48 +1,51 @@
 <template>
-  <div>
-    hola Datos personales
+  <div class="container">
+    <div class="heading">heading</div>
+    <div class="content">
+      <div class="box">box1</div>
+      <div class="box">box2</div>
+      <div class="box">box3</div>
+      <div class="box">box3</div>
+    </div>
   </div>
 </template>
 
 <script>
- 
 export default {
   name: "escalafon.dependencias.show",
-  components: {
-  },
+  components: {},
   data() {
-    return {
-    };
+    return {};
   },
-  created() {
-  },
-  methods: {
-  },
+  created() {},
+  methods: {},
 };
 </script>
-<style scoped>
 
-  ::v-deep .nav-pills .mytab .nav-link:not(.active) {
-    background-color: #F6F6F6 !important;
-  }
+<style>
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow:hidden;
+}
 
-  ::v-deep .nav-pills .mytab .nav-link {
-    background-color: #64001D !important;
-  }
+.heading {
+  background: #9D8189;
+  padding: 2rem;
+  min-height: 10rem;
+}
 
-  .tab-content > .tab-pane {
-    border: 1px solid;
-    border-left: 0px none;
-    border-color: #F6F6F6;
-  }
+.content {
+  background: #FFE5D9;
+  flex: 1 ;
+  padding: 2rem;
+  overflow: auto;
+}
 
-  /* estilo label */
-  .label {
-    color: #74788D;
-    font-size: 14px;
-    font-family: "Poppins", "Arial", "Helvetica Neue", sans-serif;
-  }
-  .input{
-    border: #74788D solid 1px;
-  }
+.box {
+  background: #D8E2DC;
+  padding: 7rem;
+}
+
 </style>

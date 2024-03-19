@@ -12,7 +12,7 @@ class TempCvExpRegProfesional extends Model
     protected $table = 'temp_cv_exp_reg_profesionales';
     public $timestamps = true;
     protected $fillable = [
-        'temp_info_cv_id',
+        'info_validacion_id',
         'organizacion',
         'nro_registro',
         'estado',

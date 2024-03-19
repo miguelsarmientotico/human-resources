@@ -15,20 +15,21 @@ use Illuminate\Support\Facades\Hash;
 
 class TabDatosPersonalesController extends Controller
 {
-  public function create
-(){
-    return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione','validaciones'));
+  public function create()
+  {
+    return Inertia::render('Escalafon/Validaciones/NuevoMostrar', compact('validacione', 'validaciones'));
   }
 
-  public function showTab(InfoValidacion $info_validacion){
+  public function showTab(InfoValidacion $info_validacion)
+  {
     //
-    $info_validaciones= InfoValidacion::select('*')
+    $info_validaciones = InfoValidacion::select('*')
       ->where('validacion_id', $info_validacion->validacion_id)
       ->with('tipo_validacion')
       ->orderBy('id', 'ASC')
       ->get();
     //
-    $validacion= Validacione::select('*')
+    $validacion = Validacione::select('*')
       ->where('id', $info_validacion->validacion_id)
       ->with('persona')
       ->first();
@@ -42,12 +43,12 @@ class TabDatosPersonalesController extends Controller
 
     $temp_info_numeros = TempInfoNumero::select('*')
       ->where('info_validacion_id', $info_validacion->id)
-      ->orderBy('id','ASC')
+      ->orderBy('id', 'ASC')
       ->get();
 
     $info_numeros = InfoNumeros::select('*')
       ->where('persona_id', $validacion->persona->id)
-      ->orderBy('id','ASC')
+      ->orderBy('id', 'ASC')
       ->get();
 
     return Inertia::render('Escalafon/TabsValidaciones/TabDatosPersonales/index', compact(
@@ -61,14 +62,32 @@ class TabDatosPersonalesController extends Controller
     ));
   }
 
-  public function update(InfoValidacion $info_validacion, Request $request){
+  public function findByInfoValidacion(InfoValidacion $info_validacion)
+  {
     $temp_persona = TempPersona::select('*')
       ->where('info_validacion_id', $info_validacion->id)
       ->first();
 
     $temp_info_numeros = TempInfoNumero::select('*')
       ->where('info_validacion_id', $info_validacion->id)
-      ->orderBy('id','ASC')
+      ->orderBy('id', 'ASC')
+      ->get();
+    $datos_personales = [
+      'persona' => $temp_persona,
+      'numeros' => $temp_info_numeros,
+    ];
+    return $datos_personales;
+  }
+
+  public function update(InfoValidacion $info_validacion, Request $request)
+  {
+    $temp_persona = TempPersona::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->first();
+
+    $temp_info_numeros = TempInfoNumero::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->orderBy('id', 'ASC')
       ->get();
     $temp_persona->nombres = $request->nombres;
     $temp_persona->apellido_paterno = $request->apellido_paterno;
@@ -89,18 +108,20 @@ class TabDatosPersonalesController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function store(){
+  public function store()
+  {
   }
 
-  public function delete(){
+  public function delete()
+  {
   }
 
-  public function finalizar(InfoValidacion $info_validacion){
-    try{
+  public function finalizar(InfoValidacion $info_validacion)
+  {
+    try {
       $info_validacion->observacion = null;
       $info_validacion->update();
-    }
-    catch(\Exception $e){
+    } catch (\Exception $e) {
     }
     $validacion = Validacione::select('*')
       ->where('id', $info_validacion->validacion_id)
@@ -133,17 +154,17 @@ class TabDatosPersonalesController extends Controller
 
     $temp_info_numeros = TempInfoNumero::select('*')
       ->where('info_validacion_id', $info_validacion->id)
-      ->orderBy('id','ASC')
+      ->orderBy('id', 'ASC')
       ->get();
     //dd($temp_info_numeros);
     $info_numeros = InfoNumeros::select('*')
       ->where('persona_id', $persona->id)
-      ->orderBy('id','ASC')
+      ->orderBy('id', 'ASC')
       ->get();
     //dd($info_numeros);
-    $index = 0 ;
-    foreach($info_numeros as $info_numero){
-      if($temp_info_numeros->has($index)){
+    $index = 0;
+    foreach ($info_numeros as $info_numero) {
+      if ($temp_info_numeros->has($index)) {
         $info_numero->persona_id = $persona->id;
         $info_numero->numero = $temp_info_numeros[$index]->numero;
         $info_numero->descripcion = $temp_info_numeros[$index]->descripcion;
@@ -153,8 +174,7 @@ class TabDatosPersonalesController extends Controller
         } else {
           $result = ['errorMessage' => 'No se pudo eliminar el Dependencia'];
         }
-      }
-      else{
+      } else {
         if ($info_numero->delete()) {
           $result = ['successMessage' => 'Dependencia eliminada con éxito'];
         } else {
@@ -165,8 +185,8 @@ class TabDatosPersonalesController extends Controller
     }
 
     $info_numero = new InfoNumeros;
-    while($temp_info_numeros->has($index)){
-    //while(array_key_exists($index, $temp_info_numeros)){
+    while ($temp_info_numeros->has($index)) {
+      //while(array_key_exists($index, $temp_info_numeros)){
       $info_numero->persona_id = $persona->id;
       $info_numero->numero = $temp_info_numeros[$index]->numero;
       $info_numero->descripcion = $temp_info_numeros[$index]->descripcion;

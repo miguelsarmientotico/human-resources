@@ -12,7 +12,7 @@ class TempCvExpEventoSocial extends Model
     protected $table = 'temp_cv_exp_evento_sociales';
     public $timestamps = true;
     protected $fillable = [
-        'temp_info_cv_id',
+        'info_validacion_id',
         'tipo_actividad',
         'tipo_participacion',
         'fecha',

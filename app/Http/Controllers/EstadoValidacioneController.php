@@ -198,7 +198,8 @@ class EstadoValidacioneController extends Controller
   public static function cambiarEstado($validacion_id, $tipo_estado){
     $estado_validacion = EstadoValidacione::create([
       "validacion_id" => $validacion_id,
-      "tipo_estado" => $tipo_estado
+      "tipo_estado" => $tipo_estado,
+      "user_atencion_id" => auth()->user()->id,
     ]);
     if($tipo_estado === 'OBSERVADO'){
       $info_validaciones = InfoValidacion::where('validacion_id', $validacion_id)->where('estado_id', 2)->with('tipo_validacion')->get();

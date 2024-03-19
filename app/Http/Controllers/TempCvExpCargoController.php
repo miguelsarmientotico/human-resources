@@ -187,6 +187,7 @@ class TempCvExpCargoController extends Controller
                     $jsonData1 = json_encode($data, JSON_PRETTY_PRINT);
                     $registro_cargo = new TempCvExpCargo;
                     $registro_cargo->institucion = $data->institucion;
+                    $registro_cargo->info_validacion_id = $info_validacion->id;
                     $registro_cargo->cargo = $data->cargo;
                     $registro_cargo->fecha_inicio = $data->fecha_inicio;
                     $registro_cargo->fecha_fin = $data->fecha_fin;

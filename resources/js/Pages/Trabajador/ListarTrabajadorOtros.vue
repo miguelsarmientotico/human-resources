@@ -2,20 +2,44 @@
     <admin-layout>
       <div class="card">
         <div class="card-header">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item">
-              <inertia-link :href="route('trabajador.datos-personales.index')"
-                >Trabajador otros</inertia-link
-              >
-            </li>
-            <li class="breadcrumb-item active">{{ accion }} CV </li>
-          </ol>
+          <div class="d-flex justify-content-between">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <inertia-link :href="route('trabajador.datos-personales.index')">Trabajador</inertia-link>
+              </li>
+              <li class="breadcrumb-item active">{{ accion }} Curriculum Vitae</li>
+            </ol>
+            <div v-if="estado_validacion" class="card">
+              <div class="card-body d-flex flex-row align-items-center">
+                <h5 class="mx-2 my-auto fw-bold">Si completo todos sus formularios haga click aqui</h5>
+                <button v-b-modal.modal-lg type="button" class="btn btn-success">Enviar Formularios</button>
+                <b-modal ok-title="SI" cancel-title="NO" id="modal-lg" size="lg" title="Mensaje de Confirmacion" @ok="sendPrimeraAtencion()">
+                  Recuerde que al enviar el formulario los datos se registraran y no podra volver a subir hasta que se haga la revision correspondiente.
+                  <br/>
+                  Desea confirmar el envio de todos sus datos?
+                </b-modal>
+              </div>
+            </div>
+          </div>
         </div>
         
           <div>
             <!-- <b-alert show variant="secondary">Portafolio Docente</b-alert> -->
             <b-card no-body>
-              <b-tabs pills card vertical> 
+              <div v-if="estado_validacion === null" class="text-center d-flex justify-content-center">
+                  <b-spinner
+                    v-for="variant in variants"
+                    :variant="variant"
+                    :key="variant"
+                    size="lg"
+                  ></b-spinner>
+              </div>
+              <b-card v-if="estado_validacion === false">
+                <h3>Estamos revisando sus datos.</h3>
+                <h4>En los siguientes días le enviaremos un correo electronico en caso de que estén correctos sus datos o exista alguna observación.</h4>
+                <h5>Agradecemos su tiempo.</h5>
+              </b-card>
+              <b-tabs pills card vertical v-if="estado_validacion === true"> 
                 <!-- CV DOCENTES ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
       
                 <!-- <b-tab  title-item-class="mytab">
@@ -94,8 +118,15 @@
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
-                    <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Experiencia en cargos directivos/administrativos
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                        Experiencia en cargos directivos/administrativos
+                      </div>
+                      <div  v-if="estadosTabs[1].completado">
+                        <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                      </div>
+                    </div>
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -113,9 +144,16 @@
                 </b-tab>
 
                 <b-tab  title-item-class="mytab">
-                  <template v-slot:title>
-                    <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Registro o Licencia Profesional
+                  <template v-slot:title> 
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                        Registro o Licencia Profesional
+                      </div>
+                      <div  v-if="estadosTabs[2].completado">
+                        <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                      </div>
+                    </div>
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -123,6 +161,7 @@
                             <b-alert variant="secondary" show>
                               <tabs-docente-cv-registro-prof
                                 :info_registro="info_registro"
+                                @registro-completado="completarTab"
                               >
                               </tabs-docente-cv-registro-prof>
                             </b-alert>
@@ -133,8 +172,15 @@
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
-                    <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Reconocimiento/Honores
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                        Reconocimiento/Honores
+                      </div>
+                      <div  v-if="estadosTabs[3].completado">
+                        <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                      </div>
+                    </div>
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -142,6 +188,7 @@
                             <b-alert variant="secondary" show>
                               <tabs-docente-cv-honores
                                 :info_reconocimiento="info_reconocimiento"
+                                @registro-completado="completarTab"
                               >
                               </tabs-docente-cv-honores>
                             </b-alert>
@@ -152,8 +199,15 @@
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
-                    <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Actividades de investigación
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                        Actividades de investigación
+                      </div>
+                      <div  v-if="estadosTabs[4].completado">
+                        <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                      </div>
+                    </div>
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -161,6 +215,7 @@
                             <b-alert variant="secondary" show>
                               <tabs-docente-cv-evento-social
                                 :info_evento_social="info_evento_social"
+                                @registro-completado="completarTab"
                               >
                               </tabs-docente-cv-evento-social>
                             </b-alert>
@@ -321,7 +376,10 @@
       'info_eventos',
       'info_externa',
       'info_servicio',
-      'info_registro'
+      'info_registro',
+      ////////////////////
+      'validacion',
+      ////////////////////
     ],
     components: {
       AdminLayout,
@@ -356,6 +414,9 @@
     },
     data() {
       return {
+      ////////////////////
+        estado_validacion: null,
+      ////////////////////
         variants: [
           // "primary",
           // "secondary",
@@ -407,11 +468,28 @@
       };
     },
     created() {
-
+      ////////////////////
+      this.getEstadoValidacionActual();
+      ////////////////////
+      console.log(this.info_exp_docencia.length);
       this.info_exp_docencia.length != 0 ? this.estadosTabs[0].completado = true : this.estadosTabs[0].completado = false;
+      this.info_cargo.length != 0 ? this.estadosTabs[1].completado = true : this.estadosTabs[1].completado = false;
+      this.info_registro.length != 0 ?this.estadosTabs[2].completado = true : this.estadosTabs[2].completado = false;
+      this.info_reconocimiento.length != 0 ?this.estadosTabs[3].completado = true : this.estadosTabs[3].completado = false;
     
     },
     methods:{
+      ////////////////////
+      async getEstadoValidacionActual(){
+        const resp = await axios.get(`escalafon/validaciones/estado_validacion/${this.validacion.id}`);
+        if (resp.data === 'NUEVO') {
+          this.estado_validacion = true;
+        }
+        else { 
+          this.estado_validacion = false;
+        }
+      },
+      ////////////////////
         completarTab(data) {  
             console.log(data);
             if(data.arreglo!=null){

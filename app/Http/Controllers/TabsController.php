@@ -28,9 +28,9 @@ class TabsController extends Controller
       ->first();
 
     if ($validacion->formulario_validacion_tipo_id === 1) {
-      return Inertia::render('Escalafon/TabsValidaciones/DatosPersonales/index');
+      return Inertia::render('Escalafon/TabsValidaciones/DatosPersonales/index', compact('validacion'));
     } elseif ($validacion->formulario_validacion_tipo_id === 2) {
-      return Inertia::render('Escalafon/TabsValidaciones/CV/index');
+      return Inertia::render('Escalafon/TabsValidaciones/CV/index', compact('validacion'));
     }
   }
 

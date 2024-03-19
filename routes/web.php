@@ -136,6 +136,7 @@ use App\Http\Controllers\DocumentoDemoController;
 
 //Control
 use App\Exports\VacacionesExport;
+use App\Http\Controllers\FormularioDataController;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 
@@ -673,9 +674,23 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
     Route::resource('categoria_trabajadores', CategoriaTrabajadorController::class);
 
     //llama a los datos de un determinado estado
+    //devuelve el historial de la validacion
+    Route::get('/validaciones/{validacion}/historial', [FormularioDataController::class, 'findHistorialByValidacion'])->name('validaciones.historial');
+    //devuelve los datos de un determinado formulario info_validacion y ? formulario
+    Route::get('/validaciones/info_validacion/{info_validacion}/info', [FormularioDataController::class, 'findInfoByInfoValidacion'])->name('validaciones.info');
+    //devuelve a la persona de una validacion
+    Route::get('/validaciones/persona/{validacion}', [ValidacionController::class, 'findPersona'])->name('validaciones.persona.validacion');
+    //validaciones lista
     Route::get('/validaciones/estado_validacion', [ValidacionController::class, 'paginateValidacion'])->name('validaciones.estado_validacion');
     Route::get('/validaciones/estado_validacion/{validacion}', [ValidacionController::class, 'findOneByEstadoValidacion'])->name('validaciones.estado_validacion.actual');
     Route::put('/validaciones/actualizar_estado/{validacion}', [ValidacionController::class, 'cambiarEstado'])->name('validaciones.cambiar_estado');
+    Route::get('/validaciones/{validacion}/{formulario_tipo}/estados', [ValidacionController::class, 'findAllEstadosByInfoValidaciones'])->name('validaciones.info_validaciones.estados');
+    //actualizar estado incompleto o completo
+    Route::get('/validaciones/info_validacion/{info_validacion}/actualizar', [FormularioDataController::class, 'updateEstadoByInfoValidacion'])->name('validaciones.info_validaciones.estado.update');
+    Route::put('/validaciones/info_validacion/{info_validacion}/observar', [FormularioDataController::class, 'updateObservacionByInfoValidacion'])->name('validaciones.info_validaciones.observacion.update');
+    //revision validacion Observar Finalizar
+    Route::get('/validaciones/{validacion}/finalizar', [ValidacionController::class, 'finalizar'])->name('validaciones.accion.finalizar');
+    Route::get('/validaciones/{validacion}/observar', [ValidacionController::class, 'observar'])->name('validaciones.accion.observar');
     //llama al archivo vue
     Route::get('/validacion_estados/{validacion_estado}', [ValidacioneController::class, 'index_specific'])->name('validaciones.specific');
     Route::post('/validaciones/{validacione}/restaurar', [ValidacioneController::class, 'restore'])->name('validaciones.restore');

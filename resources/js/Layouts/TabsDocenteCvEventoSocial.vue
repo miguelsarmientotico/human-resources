@@ -1151,8 +1151,6 @@ export default {
     await axios
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
-        console.log("LA DATA ES",response.data);
-        debugger;
         this.grados = response.data;
       })
       .catch(function (error) {
@@ -1235,6 +1233,7 @@ export default {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
           var j=0;
+          this.$emit('registro-completado',{arreglo:response.data.lista_evento_social,numero:4});
           response.data.lista_evento_social.forEach(element => {
             this.eventoSocialForm[j].id =element.id;
             this.eventoSocialForm[j].archivo_id = element.archivo_id;

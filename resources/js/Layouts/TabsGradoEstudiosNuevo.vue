@@ -435,7 +435,6 @@ export default {
       formData.append("documento", item.file)
       const json = JSON.stringify(item);
       formData.append("estudioForm", json);
-      
       if (this.rol != 5) {
         await axios
           .post(route("escalafon.actualizar_grado_estudio", item.id), formData, config)

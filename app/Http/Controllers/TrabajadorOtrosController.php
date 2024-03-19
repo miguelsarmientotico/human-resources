@@ -87,6 +87,13 @@ class TrabajadorOtrosController extends Controller
         $info_menbresia = TempCvExpMembresia::where('info_validacion_id',$info_validacion->where('tipo_validacion_id',19)->first()->id)->get();
         $info_servicio = null;
 
+
+        //////////////////////////////
+          $persona_actual = Persona::where('correo_institucional', auth()->user()->email)->first();
+          $validacion = Validacion::where('persona_id', $persona_actual->id)
+          ->where('formulario_validacion_tipo_id', 2)->first();
+        //////////////////////////////
+
         return Inertia::render('Trabajador/ListarTrabajadorOtros',compact(
           'info_exp_docencia',
           'info_cargo',
@@ -97,7 +104,11 @@ class TrabajadorOtrosController extends Controller
           'info_eventos',
           'info_externa',
           'info_servicio',
-          'info_registro'));
+          'info_registro',
+        /////MIKI/////////////////////
+          'validacion',
+        //////////////////////////////
+        ));
       }
     }
     

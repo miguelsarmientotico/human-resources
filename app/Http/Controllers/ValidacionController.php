@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\EncolarObservacion;
+use App\Jobs\EncolarValidacion;
 use App\Models\EstadoValidacione;
+use App\Models\InfoValidacion;
+use App\Models\Persona;
 use Illuminate\Http\Request;
 use App\Models\Validacion;
 use App\Models\TipoValidacione;
@@ -48,6 +52,45 @@ class ValidacionController extends Controller
     {
         return $validacion->tipo_estado;
     }
+
+    public function findAllEstadosByInfoValidaciones(Validacion $validacion, $formulario_tipo)
+    {
+        $info_validaciones = InfoValidacion::where('validacion_id', $validacion->id)
+            ->with('tipo_validacion', 'estado')
+            ->get();
+        $info_validacion_estados = $info_validaciones->mapWithKeys(function ($item) {
+            return [
+                $item->tipo_validacion->nombre => [
+                    'id' => $item->id,
+                    'observacion' => $item->observacion,
+                    'estado' => !!$item->estado ? $item->estado->nombre : null,
+                ]
+            ];
+        });
+        return $info_validacion_estados;
+    }
+
+    public function findPersona(Validacion $validacion)
+    {
+        $persona = Persona::where('id', $validacion->persona_id)->first();
+        $persona = [
+            'nombres' => $persona->nombres,
+            'apellido_paterno' => $persona->apellido_paterno,
+            'apellido_materno' => $persona->apellido_materno,
+            'sexo' => $persona->sexo,
+            'fecha_nacimiento' => $persona->fecha_nacimiento,
+            'correo_institucional' => $persona->correo_institucional,
+            'correo_principal' => $persona->correo_principal,
+        ];
+        return $persona;
+    }
+
+    public function findHistorial(Validacion $validacion)
+    {
+        $historial = EstadoValidacione::where('validacion_id', $validacion->id)->get();
+        return $historial;
+    }
+
     public function cambiarEstado(Validacion $validacion, Request $request)
     {
         $estado = $request->estado;
@@ -86,5 +129,44 @@ class ValidacionController extends Controller
             }
         }
         return response()->json(['error' => 'No se pudo actualizar'], 404);
+    }
+
+    public function finalizar(Validacion $validacion)
+    {
+        $info_validaciones = InfoValidacion::select('*')
+            ->where('validacion_id', $validacion->id)
+            ->whereIn('tipo_validacion_id', [1, 2, 3, 4, 5, 6, 7, 8])
+            ->with('tipo_validacion')
+            ->orderBy('id', 'ASC')
+            ->get();
+        foreach ($info_validaciones as $info_validacion) {
+            $name = $info_validacion->tipo_validacion->controlador;
+            app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion' => $info_validacion]);
+        }
+
+        $requestData = [
+            'estado' => 'FINALIZADO',
+        ];
+        $request = new Request($requestData);
+        return $this->cambiarEstado($validacion, $request);
+    }
+
+    public function observar(Validacion $validacion)
+    {
+        $info_validaciones = InfoValidacion::select('*')
+            ->where('validacion_id', $validacion->id)
+            ->where('estado_id', 1)
+            ->with('tipo_validacion')
+            ->orderBy('id', 'ASC')
+            ->get();
+        foreach ($info_validaciones as $info_validacion) {
+            $name = $info_validacion->tipo_validacion->controlador;
+            app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion' => $info_validacion]);
+        }
+        $requestData = [
+            'estado' => 'OBSERVADO',
+        ];
+        $request = new Request($requestData);
+        return $this->cambiarEstado($validacion, $request);
     }
 }

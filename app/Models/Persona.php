@@ -27,6 +27,7 @@ class Persona extends Model
         'grupo_sanguineo',
         'fecha_nacimiento',
         'path',
+        'resumen_ejecutivo',
     ];
 
     protected $append = [
@@ -43,6 +44,10 @@ class Persona extends Model
     public function documento_identidades()
     {
         return $this->hasMany(DocumentoIdentidad::class, 'persona_id');
+    }
+    public function info_numeros()
+    {
+        return $this->hasMany(InfoNumeros::class, 'persona_id');
     }
 
     public function getDniAttribute()
@@ -62,7 +67,8 @@ class Persona extends Model
         return $this->hasMany(Validacion::class, 'persona_id');
     }
 
-    public function getValidacionDatosPersonalesAttribute(){
+    public function getValidacionDatosPersonalesAttribute()
+    {
         $validaciones = $this->validaciones()->with('formulario_validacion_tipo')->get()->filter(function ($validacion) {
             try {
                 return $validacion->formulario_validacion_tipo->nombre === 'DATOS PERSONALES';
@@ -77,7 +83,8 @@ class Persona extends Model
         }
     }
 
-    public function getValidacionCvAttribute(){
+    public function getValidacionCvAttribute()
+    {
         $validaciones = $this->validaciones()->with('formulario_validacion_tipo')->get()->filter(function ($validacion) {
             try {
                 return $validacion->formulario_validacion_tipo->nombre === 'CV';
