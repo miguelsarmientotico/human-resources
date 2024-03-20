@@ -560,6 +560,8 @@ export default {
           this.show_mensaje(response.data.mensaje, response.data.status);
           // console.log("Mi lista de estudios",response.data.listaEstudios);
           var j=0;
+          debugger;
+          this.$emit('registro-completado',{arreglo:response.data.listaExterna,numero:7});
           response.data.listaExterna.forEach(element => {
             this.externaForm[j].id =element.id;
             this.externaForm[j].archivo_id = element.archivo_id;
@@ -570,7 +572,6 @@ export default {
 
           this.$forceUpdate();
           this.estado_input = false;
-          console.log("Lista es ",this.externaForm);
         }
       })
       .catch((error) => {
@@ -597,12 +598,12 @@ export default {
     });
     const json1 = JSON.stringify(this.externaForm);
     formData.append("externa", json1);
-
+    console.log("Listo para actualizar");
     axios
       .post(route("trabajador.actualizar-experiencia-docente",18), formData)
       .then((response) => {
         this.accion = "Mostrar";
-        console.log("Ingrese");
+        
         var j = 0;
         response.data.listaExterna.forEach(element => {
             this.externaForm[j].id =element.id;

@@ -1,8 +1,69 @@
 <template>
   <section class="contenedor-formulario">
     <div class="informacion">
-      <p>hola datos personales</p>
-      {{ data }}
+      <div>
+        <b-row class="text-start">
+          <b-col class="b-col">
+            <span class="font-weight-bold text-capitalize">nacionalidad: </span><br/>{{ data.persona.nacionalidad }}
+          </b-col>
+        </b-row>
+        <b-row class="text-start">
+          <b-col class="b-col">
+            <span class="font-weight-bold text-capitalize">nombres: </span><br/>{{ data.persona.nombres }}
+          </b-col>
+          <b-col class="b-col">
+            <span class="font-weight-bold text-capitalize">apellido paterno: </span><br/>{{ data.persona.apellido_paterno }}
+          </b-col>
+          <b-col class="b-col">
+            <span class="font-weight-bold text-capitalize">apellido materno: </span><br/>{{ data.persona.apellido_materno }}
+          </b-col>
+        </b-row>
+        <b-row class="start" style="background-color: white;">
+          <b-col class="b-col">
+            <span class="font-weight-bold text-capitalize">fecha de nacimiento: </span><br/>{{ data.persona.fecha_nacimiento }}
+          </b-col>
+          <b-col class="b-col">
+            <span class="font-weight-bold text-capitalize">correo institucional: </span><br/>{{ data.persona.correo_institucional }}
+          </b-col>
+          <b-col class="b-col">
+            <span class="font-weight-bold text-capitalize">correo principal: </span><br/>{{ data.persona.correo_principal }}
+          </b-col>
+        </b-row>
+        <b-row class="text-start">
+          <b-col class="b-col">
+            <span class="font-weight-bold text-capitalize">grupo sanguineo: </span><br/>{{ data.persona.grupo_sanguineo }}
+          </b-col>
+          <b-col class="b-col">
+            <span class="font-weight-bold text-capitalize">estado civil: </span><br/>{{ data.persona.estado_civil }}
+          </b-col>
+          <b-col>
+            <span class="font-weight-bold text-capitalize">sexo: </span><br/>{{ data.persona.sexo }}
+          </b-col>
+        </b-row>
+        <b-row class="text-start">
+          <b-col>
+            <span class="font-weight-bold text-capitalize">resumen ejecutivo: </span><br/>{{ data.persona.resumen_ejecutivo }}
+          </b-col>
+        </b-row>
+      </div>
+      <div class="mt-4">
+        <b-row class="text-start font-weight-bold text-uppercase">
+          <b-col>
+            Numeros Telefonicos
+          </b-col>
+        </b-row>
+        <b-row v-for="(numero, key) in data.numeros" class="grid text-start p-1" :style="key%2 === 0 ?'background-color: #ffdadc;':''">
+          <b-col>
+            <span class="font-weight-bold text-capitalize">numero: </span><br/>{{ numero.numero }}
+          </b-col>
+          <b-col>
+            <span class="font-weight-bold text-capitalize">descripcion: </span><br/>{{ numero.descripcion }}
+          </b-col>
+          <b-col>
+            <span class="font-weight-bold text-capitalize">estado: </span><br/>{{ numero.estado_numero === true? 'ACTIVO': 'INACTIVO' }}
+          </b-col>
+        </b-row>
+      </div>
     </div>
     <div class="d-flex flex-column">
       <div v-if="store.datos_personales.observacion !== null" class="observaciones">
@@ -97,6 +158,12 @@ export default {
         observacion: this.observacion,
       });
     },
+    showDocumentEspecific(documento_legajo) {
+      if (documento_legajo === null) {
+        return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
+      }
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
+    },
   },
 };
 </script>
@@ -113,6 +180,9 @@ export default {
   .informacion{
     flex: 1;
     overflow: auto;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
   }
   .observaciones{
     width: 100%;

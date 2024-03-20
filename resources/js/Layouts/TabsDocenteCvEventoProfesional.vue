@@ -284,7 +284,7 @@
         <b-row>
           <b-col class="text-center mb-3">
               <!-- <b-button squared v-if="accion == 'Crear' || accion == 'Editar'" variant="danger" @click="limpiar">Limpiar</b-button> -->
-              <b-button :disabled="estado_input" squared v-if="accion == 'Crear'" @click="validar()" variant="success"
+              <b-button  squared v-if="accion == 'Crear'" @click="validar()" variant="success"
             >
               Registrar
             </b-button>
@@ -352,6 +352,11 @@ export default {
         id: null,
         tipo_actividad: null,
         tipo_participacion: null,
+        financiamiento:null,
+        institucion:null,
+        finalidad:null,
+        resolucion:null,
+        duracion:null,
         fecha: null,
         archivo_id:null,
         status_doc:null,
@@ -412,6 +417,11 @@ export default {
         tipo_actividad: element.tipo_actividad,
         tipo_participacion: element.tipo_participacion,
         fecha: element.fecha,
+        financiamiento:element.financiamiento,
+        institucion:element.institucion,
+        finalidad:element.finalidad,
+        resolucion:element.resolucion,
+        duracion:element.duracion,
         archivo_id:element.archivo_id,
         has_file:true,
         update_file:false,
@@ -486,9 +496,7 @@ export default {
     var j = 0;
     var state = false;
     this.eventoForm.forEach(element => {
-      if(!element.tipo_actividad  || element.tipo_actividad == ''
-         || !element.tipo_participacion || element.tipo_participacion ==''
-         || !element.fecha || element.fecha == ''||
+      if(!element.tipo_participacion || element.tipo_participacion ==''||
          !this.eventoForm[j].validation_file 
          ){
           console.log("Falta validar");
@@ -525,6 +533,7 @@ export default {
           this.show_mensaje(response.data.mensaje, response.data.status);
           // console.log("Mi lista de estudios",response.data.listaEstudios);
           var j=0;
+          this.$emit('registro-completado',{arreglo:response.data.listaEventos,numero:6});
           response.data.listaEventos.forEach(element => {
             this.eventoForm[j].id =element.id;
             this.eventoForm[j].archivo_id = element.archivo_id;

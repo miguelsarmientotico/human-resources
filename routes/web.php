@@ -362,6 +362,7 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     // CV REGISTRO PROFESIONAL
     Route::resource('cvregistrodocentes', TempCvExpRegProfesionalController::class)->parameters(['cvregistrodocentes' => 'cvregistrodocente']);
     Route::post('/actualizar-registro-docente/{registro_cargo}', [TempCvExpRegProfesionalController::class, 'actualizarRegistroDocente'])->name('actualizar-registro-docente');
+    Route::post('/eliminar-registro-docente/{docente}', [TempCvExpRegProfesionalController::class, 'eliminarRegistro'])->name('eliminar-registro-docente');
 
     // DECLARACION JURADA
     Route::post('/cargar-declaracion-jurada', [TrabajadorController::class, 'cargarDeclaracionJurada'])->name('cargar-declaracion-jurada');

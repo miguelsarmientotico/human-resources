@@ -12,7 +12,7 @@ class TempCvExpMembresia extends Model
     protected $table = 'temp_cv_exp_membresias';
     public $timestamps = true;
     protected $fillable = [
-        'temp_info_cv_id',
+        'info_validacion_id',
         'organizacion',
         'pais',
         'estado',

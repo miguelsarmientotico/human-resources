@@ -295,6 +295,27 @@ class TempCvExpRegProfesionalController extends Controller
     {
         //
     }
+    public function eliminarRegistro(Request $request, TempCvExpRegProfesional $docente)
+    {
+       \Log::info("Eliminado".$docente);
+        if ($docente->delete()) {
+            $msg = 'Registro eliminado con éxito';
+       } else {
+            $msg = 'No se pudo eliminar la Registro';
+       }
+       $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+       ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+       ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+       ->where('validaciones.formulario_validacion_tipo_id','=',2)
+       ->where('personas.correo_institucional', auth()->user()->email)
+       ->where('tipo_validacion_id',13)->first();
+       $listaEspecialidad = TempCvExpRegProfesional::where('info_validacion_id',$info_validacion->id)->get();
+
+         //$msg = "Documento eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $msg,'listaRegistro'=>$listaEspecialidad]);
+
+    }
+
 
     /**
      * Show the form for editing the specified resource.

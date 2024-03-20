@@ -528,6 +528,7 @@ export default {
           this.show_mensaje(response.data.mensaje, response.data.status);
           // console.log("Mi lista de estudios",response.data.listaEstudios);
           var j=0;
+          this.$emit('registro-completado',{arreglo:response.data.listaPublicacion,numero:5})
           response.data.listaPublicacion.forEach(element => {
             this.publicacionForm[j].id =element.id;
             this.publicacionForm[j].archivo_id = element.archivo_id;

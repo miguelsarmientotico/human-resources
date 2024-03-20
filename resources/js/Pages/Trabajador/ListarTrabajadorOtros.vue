@@ -227,8 +227,15 @@
                 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
-                    <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Publicación
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                        Publicación
+                      </div>
+                      <div  v-if="estadosTabs[5].completado">
+                        <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                      </div>
+                    </div>
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -236,6 +243,7 @@
                             <b-alert variant="secondary" show>
                               <tabs-docente-cv-publicacion
                                 :info_publicacion="info_publicacion"
+                                @registro-completado="completarTab"
                               >
                               </tabs-docente-cv-publicacion>
                             </b-alert>
@@ -246,8 +254,15 @@
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
-                    <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Movilidad académica
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                        Movilidad académica
+                      </div>
+                      <div  v-if="estadosTabs[6].completado">
+                        <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                      </div>
+                    </div>
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -255,6 +270,7 @@
                             <b-alert variant="secondary" show>
                               <tabs-docente-cv-evento-profesional
                                 :info_eventos="info_eventos"
+                                @registro-completado="completarTab"
                               >
                               </tabs-docente-cv-evento-profesional>
                             </b-alert>
@@ -265,8 +281,15 @@
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
-                    <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Experiencia externa no academicas
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                        Experiencia externa no academicas
+                      </div>
+                      <div  v-if="estadosTabs[7].completado">
+                        <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                      </div>
+                    </div>
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -274,6 +297,7 @@
                             <b-alert variant="secondary" show>
                               <tabs-docente-cv-experiencia-ext
                                 :info_externa="info_externa"
+                                @registro-completado="completarTab"
                               >
                               </tabs-docente-cv-experiencia-ext>
                             </b-alert>
@@ -305,8 +329,16 @@
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
-                    <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
-                    Membresias
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                        Membresias
+                      </div>
+                      <div  v-if="estadosTabs[8].completado">
+                        <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                      </div>
+                    </div>
+
                   </template>
                     <b-card-text>
                       <b-container fluid>
@@ -314,6 +346,7 @@
                             <b-alert variant="secondary" show>
                               <tabs-docente-cv-menbresia-actual
                                 :info_menbresia="info_menbresia"
+                                @registro-completado="completarTab"
                               >
                               </tabs-docente-cv-menbresia-actual>
                             </b-alert>
@@ -476,6 +509,11 @@
       this.info_cargo.length != 0 ? this.estadosTabs[1].completado = true : this.estadosTabs[1].completado = false;
       this.info_registro.length != 0 ?this.estadosTabs[2].completado = true : this.estadosTabs[2].completado = false;
       this.info_reconocimiento.length != 0 ?this.estadosTabs[3].completado = true : this.estadosTabs[3].completado = false;
+      this.info_evento_social.length != 0 ?this.estadosTabs[4].completado = true : this.estadosTabs[4].completado = false;
+      this.info_publicacion.length != 0 ?this.estadosTabs[5].completado = true : this.estadosTabs[5].completado = false;
+      this.info_eventos.length != 0 ?this.estadosTabs[6].completado = true : this.estadosTabs[6].completado = false;
+      this.info_externa.length!= 0 ?this.estadosTabs[7].completado = true : this.estadosTabs[7].completado = false;
+      this.info_menbresia.length!=0 ?this.estadosTabs[8].completado = true : this.estadosTabs[8].completado = false;
     
     },
     methods:{

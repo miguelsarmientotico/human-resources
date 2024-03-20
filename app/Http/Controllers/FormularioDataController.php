@@ -95,6 +95,7 @@ class FormularioDataController extends Controller
   {
     $info = TempDocumentoIdentidad::select('*')
       ->where('info_validacion_id', $info_validacion->id)
+      ->with('tipo_documento', 'documento_legajo.archivo')
       ->get();
     return $info;
   }

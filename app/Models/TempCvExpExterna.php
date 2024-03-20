@@ -12,7 +12,7 @@ class TempCvExpExterna extends Model
     protected $table = 'temp_cv_exp_externas';
     public $timestamps = true;
     protected $fillable = [
-        'temp_info_cv_id',
+        'info_validacion_id',
         'organizacion',
         'cargo',
         'descripcion_cargo',

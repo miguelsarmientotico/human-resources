@@ -544,6 +544,7 @@ export default {
           this.show_mensaje(response.data.mensaje, response.data.status);
           // console.log("Mi lista de estudios",response.data.listaEstudios);
           var j=0;
+          this.$emit('registro-completado',{arreglo:response.data.listaMembresia,numero:8});
           response.data.listaMembresia.forEach(element => {
             this.menbresiaForm[j].id =element.id;
             this.menbresiaForm[j].archivo_id = element.archivo_id;
@@ -553,7 +554,7 @@ export default {
           });
           this.$forceUpdate();
         this.estado_input = false;
-          console.log("Lista es ",this.menbresiaForm);
+          // console.log("Lista es ",this.menbresiaForm);
         }
       })
       .catch((error) => {
