@@ -244,6 +244,27 @@ class TempCvExpExternaController extends Controller
         }
 
     }
+    public function eliminarExperienciaExt(Request $request, TempCvExpExterna $experiencia)
+    {
+        \Log::info("Ingrese a experiencia");
+      
+        if ($experiencia->delete()) {
+            $msg = 'Registro eliminado con éxito';
+       } else {
+            $msg = 'No se pudo eliminar la Experiencia';
+       }
+       $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+       ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+       ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+       ->where('validaciones.formulario_validacion_tipo_id','=',2)
+       ->where('personas.correo_institucional', auth()->user()->email)
+       ->where('tipo_validacion_id',18)->first();
+       $listaExperiencia = TempCvExpExterna::where('info_validacion_id',$info_validacion->id)->get();
+
+         //$msg = "Documento eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $msg,'listaExperiencia'=>$listaExperiencia]);
+
+    }
 
     public function getNombreArchivo($documento_legajo, $descripcion, $num_doc){
         return strtolower($this->eliminar_acentos($documento_legajo.'_'.$descripcion.'_'.$num_doc.'_'.now()->format('Y-M-D_H:m:s').'.pdf'));

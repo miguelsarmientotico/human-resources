@@ -379,7 +379,7 @@ export default {
   },
   eliminar(item, index) {
             this.$bvModal
-                .msgBoxConfirm("¿Estás seguro de querer eliminar la especialidad?", {
+                .msgBoxConfirm("¿Estás seguro de querer eliminar el Registro?", {
                     title: "Eliminar Especialidad",
                     okVariant: "danger",
                     okTitle: "SI",

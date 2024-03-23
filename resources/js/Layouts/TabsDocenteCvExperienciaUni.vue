@@ -16,13 +16,13 @@
             <b-col>
                 <b-row>
                       <b-col
-                      class="text-right">
-                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
-                        <!-- <b-button 
-                        style="background-color:rgb(252, 0, 0); border-color:rgb(192, 11, 11)" @click="remove(i)" size="sm">
-                          <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button> -->
+                        class="text-right">
+                        <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
                       </b-col>
+                      <b-button v-if="input.id" variant="danger" size="sm" title="Eliminar"
+                        @click="eliminar(input.id, i)">
+                        <b-icon icon="trash"></b-icon>
+                      </b-button>
                     
                 </b-row>
                 <b-row>
@@ -398,6 +398,43 @@ export default {
     this.expDocenciaForm.splice(index, 1);
     this.$forceUpdate();
   },
+  eliminar(item, index) {
+            this.$bvModal
+                .msgBoxConfirm("¿Estás seguro de querer eliminar el Registro?", {
+                    title: "Eliminar Experiencia",
+                    okVariant: "danger",
+                    okTitle: "SI",
+                    cancelTitle: "NO",
+                    centered: true,
+                })
+                .then((value) => {
+                    if (value) {
+                        // Realizar la solicitud DELETE con Axios
+                        console.log("Ingrese");
+                        axios
+                            .post(route("trabajador.eliminar-experiencia-docente", item))
+                            .then((response) => {
+                                // this.accion = "Mostrar";
+                                var j = 0;
+                                response.data.listaExperiencia.forEach(element => {
+                                    this.expDocenciaForm[j].id = element.id;
+                                    this.expDocenciaForm[j].remove = false;
+                                    j++;
+                                });
+                                this.idx--;
+                                this.expDocenciaForm.splice(index, 1);
+                                this.show_mensaje(response.data.mensaje, response.data.status);
+                                this.$emit('registro-completado',{numero:0,arreglo:this.expDocenciaForm});
+                                this.$forceUpdate();
+
+                            })
+                            .catch((error) => {
+                                this.$forceUpdate();
+                                console.log("Error: " + error);
+                            });
+                    }
+                });
+        },
   onTabChange(newTab) {
       this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
       if(this.expDocenciaForm[this.currentTab].id != null){
@@ -608,6 +645,7 @@ export default {
         this.accion = "Mostrar";
         console.log("Ingrese");
         var j = 0;
+        this.$emit('registro-completado',{numero:0,arreglo:this.expDocenciaForm});
         response.data.listaExperiencia.forEach(element => {
             this.expDocenciaForm[j].id =element.id;
             this.expDocenciaForm[j].archivo_id = element.archivo_id;

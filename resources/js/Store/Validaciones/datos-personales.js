@@ -48,6 +48,21 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
       observacion: null,
       estado: null,
     },
+    datos_capacitaciones: {
+      id: null,
+      observacion: null,
+      estado: null,
+    },
+    datos_anexos: {
+      id: null,
+      observacion: null,
+      estado: null,
+    },
+    datos_direcciones: {
+      id: null,
+      observacion: null,
+      estado: null,
+    },
     componenteActual: 'Historial',
   }),
   actions: {
@@ -58,6 +73,7 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
         this.persona = persona.data;
 
         const response = await axios.get(`/escalafon/validaciones/${validacion_id}/datos_personales/estados`);
+        console.log('resspspspspsp', response.data);
         const {
           datos_personales,
           documentos_identidad,
@@ -66,6 +82,9 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
           estudios_academicos,
           datos_familiares,
           datos_vacunaciones,
+          anexos,
+          capacitaciones,
+          datos_ubicacion,
         } = response.data;
 
         this.datos_personales = datos_personales;
@@ -75,7 +94,9 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
         this.grados_academicos = estudios_academicos;
         this.datos_familiares = datos_familiares;
         this.datos_vacunaciones = datos_vacunaciones;
-
+        this.datos_capacitaciones = capacitaciones;
+        this.datos_anexos = anexos;
+        this.datos_direcciones = datos_ubicacion;
 
       } catch (error) {
         console.error('Error al obtener datos del backend:', error);
@@ -97,7 +118,7 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
     },
     async cambiarFormularioEstadoCompleto(formulario) {
       await this.cambiarFormularioEstado(formulario, 'Completo');
-      await this.actualizarObservacion(formulario, {observacion: null});
+      await this.actualizarObservacion(formulario, { observacion: null });
     },
     async cambiarFormularioEstadoIncompleto(formulario) {
       await this.cambiarFormularioEstado(formulario, 'Incompleto');
@@ -128,6 +149,15 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
         case 'datos_vacunaciones':
           this.componenteActual = 'DatosVacunaciones';
           break;
+        case 'datos_capacitaciones':
+          this.componenteActual = 'DatosCapacitaciones';
+          break;
+        case 'datos_anexos':
+          this.componenteActual = 'DatosAnexos';
+          break;
+        case 'datos_direcciones':
+          this.componenteActual = 'DatosDirecciones';
+          break;
       }
     },
     async finalizar() {
@@ -149,10 +179,10 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
       );
       if (resp.status === 200) {
         this[formulario].observacion = resp.data.observacion;
-        if(dato.observacion !== null){
+        if (dato.observacion !== null) {
           this.cambiarFormularioEstadoIncompleto(formulario);
         }
-        else{
+        else {
           return;
         }
       }
@@ -189,6 +219,18 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
     },
     async getDatosVacunaciones() {
       const resp = await axios.get(`/escalafon/validaciones/info_validacion/${this.$state.datos_vacunaciones.id}/info?formulario=datos_vacunaciones`);
+      return resp.data;
+    },
+    async getDatosCapacitaciones() {
+      const resp = await axios.get(`/escalafon/validaciones/info_validacion/${this.$state.datos_capacitaciones.id}/info?formulario=datos_capacitaciones`);
+      return resp.data;
+    },
+    async getDatosAnexos() {
+      const resp = await axios.get(`/escalafon/validaciones/info_validacion/${this.$state.datos_anexos.id}/info?formulario=datos_anexos`);
+      return resp.data;
+    },
+    async getDatosDirecciones() {
+      const resp = await axios.get(`/escalafon/validaciones/info_validacion/${this.$state.datos_direcciones.id}/info?formulario=datos_direcciones`);
       return resp.data;
     },
   },

@@ -18,7 +18,7 @@
             <span class="font-weight-bold text-capitalize">apellido materno: </span><br/>{{ data.persona.apellido_materno }}
           </b-col>
         </b-row>
-        <b-row class="start" style="background-color: white;">
+        <b-row class="start">
           <b-col class="b-col">
             <span class="font-weight-bold text-capitalize">fecha de nacimiento: </span><br/>{{ data.persona.fecha_nacimiento }}
           </b-col>
@@ -52,7 +52,7 @@
             Numeros Telefonicos
           </b-col>
         </b-row>
-        <b-row v-for="(numero, key) in data.numeros" class="grid text-start p-1" :style="key%2 === 0 ?'background-color: #ffdadc;':''">
+        <b-row v-for="(numero, key) in data.numeros" class="grid text-start p-1" :style="key%2 === 0 ?'background-color: #ffdadc;':''" :key="key">
           <b-col>
             <span class="font-weight-bold text-capitalize">numero: </span><br/>{{ numero.numero }}
           </b-col>
@@ -157,12 +157,6 @@ export default {
       await this.store.actualizarObservacion('datos_personales', {
         observacion: this.observacion,
       });
-    },
-    showDocumentEspecific(documento_legajo) {
-      if (documento_legajo === null) {
-        return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
-      }
-      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
     },
   },
 };

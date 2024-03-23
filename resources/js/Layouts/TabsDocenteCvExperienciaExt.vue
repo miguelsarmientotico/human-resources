@@ -19,13 +19,13 @@
             <b-col>
                 <b-row>
                       <b-col
-                      class="text-right">
-                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
-                        <!-- <b-button 
-                        style="background-color:white; border-color:white" @click="remove(i)" size="sm">
-                          <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button> -->
+                        class="text-right">
+                        <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
                       </b-col>
+                      <b-button v-if="input.id" variant="danger" size="sm" title="Eliminar"
+                        @click="eliminar(input.id, i)">
+                        <b-icon icon="trash"></b-icon>
+                    </b-button>
                     
                 </b-row>
                 <b-row>
@@ -421,6 +421,42 @@ export default {
     this.externaForm.splice(index, 1);
     this.$forceUpdate();
   },
+  eliminar(item, index) {
+            this.$bvModal
+                .msgBoxConfirm("¿Estás seguro de querer eliminar el Registro?", {
+                    title: "Eliminar Experiencia Externa",
+                    okVariant: "danger",
+                    okTitle: "SI",
+                    cancelTitle: "NO",
+                    centered: true,
+                })
+                .then((value) => {
+                    if (value) {
+                        // Realizar la solicitud DELETE con Axios
+                        axios
+                            .post(route("trabajador.eliminar-experiencia-externa", item))
+                            .then((response) => {
+                                // this.accion = "Mostrar";
+                                var j = 0;
+                                response.data.listaExperiencia.forEach(element => {
+                                    this.externaForm[j].id = element.id;
+                                    this.externaForm[j].remove = false;
+                                    j++;
+                                });
+                                this.idx--;
+                                this.externaForm.splice(index, 1);
+                                this.show_mensaje(response.data.mensaje, response.data.status);
+                                this.$emit('registro-completado',{numero:7,arreglo:this.externaForm});
+                                this.$forceUpdate();
+
+                            })
+                            .catch((error) => {
+                                this.$forceUpdate();
+                                console.log("Error: " + error);
+                            });
+                    }
+                });
+        },
   onTabChange(newTab) {
       this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
       if(this.externaForm[this.currentTab].id != null){
@@ -605,6 +641,7 @@ export default {
         this.accion = "Mostrar";
         
         var j = 0;
+        this.$emit('registro-completado',{arreglo:response.data.listaExterna,numero:7});
         response.data.listaExterna.forEach(element => {
             this.externaForm[j].id =element.id;
             this.externaForm[j].archivo_id = element.archivo_id;

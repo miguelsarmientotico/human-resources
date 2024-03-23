@@ -12,12 +12,17 @@
                 <b-col>
                   <b-row class="text-start">
                     <b-col>
+                      <span class="font-weight-bold text-capitalize">tipo de documento: </span><br/>{{ documento.tipo_documento.descripcion }}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
                       <span class="font-weight-bold text-capitalize">numero documento: </span><br/>{{ documento.numero_documento }}
                     </b-col>
                   </b-row>
                   <b-row class="text-start">
                     <b-col>
-                      <span class="font-weight-bold text-capitalize">fecha de vencimiento: </span><br/>{{ documento.fecha_vencimiento ? documento.fecha_vencimiento : 'NO EXISTE' }}
+                      <span class="font-weight-bold text-capitalize">fecha de vencimiento: </span><br/>{{ documento.fecha_vencimiento ? documento.fecha_vencimiento : 'NO TIENE FECHA DE VENCIMIENTO' }}
                     </b-col>
                   </b-row>
                 </b-col>
@@ -31,34 +36,58 @@
           </b-collapse>
         </b-card>
       </div>
-      <div>
-        <b-row v-for="(numero, key) in data.numeros" class="grid text-start p-1" :style="key%2 === 0 ?'background-color: #ffdadc;':''">
-          <b-col>
-            <span class="font-weight-bold text-capitalize">numero: </span><br/>{{ numero.numero }}
-          </b-col>
-          <b-col>
-            <span class="font-weight-bold text-capitalize">descripcion: </span><br/>{{ numero.descripcion }}
-          </b-col>
-          <b-col>
-            <span class="font-weight-bold text-capitalize">estado: </span><br/>{{ numero.estado_numero === true? 'ACTIVO': 'INACTIVO' }}
-          </b-col>
-        </b-row>
-      </div>
     </div>
-    <div class="botones">
-        <div style="font-size: 20px">Revision: </div>
+    <div class="d-flex flex-column">
+      <div v-if="store.documentos_identidad.observacion !== null" class="observaciones">
+        {{ store.documentos_identidad.observacion }}
+      </div>
+      <div class="botones">
+
+        <div style="font-size: 12px">Revision: </div>
         <b-button 
+          size="sm"
           variant="success"
           @click="store.cambiarFormularioEstadoCompleto('documentos_identidad')"
         >
           Completo
         </b-button>
         <b-button 
+          size="sm"
           variant="danger" 
           @click="store.cambiarFormularioEstadoIncompleto('documentos_identidad')"
         >
           Incompleto
-      </b-button>
+        </b-button>
+        <b-button 
+          size="sm"
+          variant="warning" 
+          style="color:black"
+          @click="show=true"
+        >
+          Asignar Observacion
+        </b-button>
+        <b-modal
+          v-model="show"
+          title="Asignar Observacion"
+          header-bg-variant="light"
+          header-text-variant="light"
+          footer-bg-variant="light"
+          @ok="handleOk"
+        >
+          <FormulateForm
+            @submit="handleSubmit"
+          >
+            <FormulateInput
+              type="textarea"
+              label="Observacion"
+              name="observacion"
+              help="Ingrese la Observacion"
+              validation="required"
+              v-model="observacion"
+            />
+          </FormulateForm>
+        </b-modal>
+      </div>
     </div>
   </section>
 </template>
@@ -72,7 +101,9 @@ export default {
   },
   data() {
     return {
+      show: false,
       data: null,
+      observacion: null,
     };
   },
   setup() {
@@ -83,11 +114,21 @@ export default {
   },
   created() {
     this.getData();
+    this.observacion = this.store.documentos_identidad.observacion;
   },
   methods: {
     async getData() {
       const data = await this.store.getDocumentosIdentidad;
       this.data = data;
+    },
+    handleOk(form){
+      form.preventDefault;
+      this.handleSubmit();
+    },
+    async handleSubmit(data){
+      await this.store.actualizarObservacion('documentos_identidad', {
+        observacion: this.observacion,
+      });
     },
     showDocumentEspecific(documento_legajo) {
       console.log(documento_legajo);
@@ -112,11 +153,23 @@ export default {
   .informacion{
     flex: 1;
     overflow: auto;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+  }
+  .observaciones{
+    width: 100%;
+    min-height: 40px;
+    height: 40px;
+    background-color: rgb(248, 167, 167);
+    border-radius: 8px;
+    padding: 10px;
+    color: black;
   }
   .botones{
     display: flex;
-    min-height: 60px;
-    height: 60px;
+    min-height: 40px;
+    height: 40px;
     flex-direction: row;
     align-items: center;
     justify-content: space-evenly;

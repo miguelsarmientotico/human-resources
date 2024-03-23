@@ -1,14 +1,24 @@
 <template>
   <div class="formulariovalidacion">
+    <!--
     <header>
       SISRRHH
     </header>
+    -->
     <section>
       <section class="sidebar">
         <h4 id="sidebar-no-header-title">Validacion Datos Personales</h4>
         <p>
           Revision de los datos personales llenados en los respectivos formularios
         </p>
+        <b-button 
+          pill
+          variant="outline-secondary" 
+          size="sm"
+          @click="goback()"
+        >
+          Salir
+        </b-button>
         <p style="margin-bottom: 24px; margin-top: 24px;">
           Validaciones
         </p>
@@ -82,6 +92,33 @@
             <b-icon v-if="store.datos_vacunaciones.estado === 'Completo'" icon="check-circle" font-scale="1" variant="success"></b-icon>
             <b-icon v-if="store.datos_vacunaciones.estado === 'Incompleto'" icon="x-circle" font-scale="1" variant="danger"></b-icon>
           </button>
+          <button 
+            :class="store.componenteActual === 'DatosCapacitaciones' ? 'select' : 'button'"
+            @click="store.mostrarComponente('datos_capacitaciones')"
+          >
+            Datos Capacitaciones
+            <b-icon v-if="store.datos_capacitaciones.estado === null" icon="exclamation-circle" font-scale="1" variant="warning"></b-icon>
+            <b-icon v-if="store.datos_capacitaciones.estado === 'Completo'" icon="check-circle" font-scale="1" variant="success"></b-icon>
+            <b-icon v-if="store.datos_capacitaciones.estado === 'Incompleto'" icon="x-circle" font-scale="1" variant="danger"></b-icon>
+          </button>
+          <button 
+            :class="store.componenteActual === 'DatosAnexos' ? 'select' : 'button'"
+            @click="store.mostrarComponente('datos_anexos')"
+          >
+            Datos Anexos
+            <b-icon v-if="store.datos_anexos.estado === null" icon="exclamation-circle" font-scale="1" variant="warning"></b-icon>
+            <b-icon v-if="store.datos_anexos.estado === 'Completo'" icon="check-circle" font-scale="1" variant="success"></b-icon>
+            <b-icon v-if="store.datos_anexos.estado === 'Incompleto'" icon="x-circle" font-scale="1" variant="danger"></b-icon>
+          </button>
+          <button 
+            :class="store.componenteActual === 'DatosDirecciones' ? 'select' : 'button'"
+            @click="store.mostrarComponente('datos_direcciones')"
+          >
+            Datos Direcciones
+            <b-icon v-if="store.datos_direcciones.estado === null" icon="exclamation-circle" font-scale="1" variant="warning"></b-icon>
+            <b-icon v-if="store.datos_direcciones.estado === 'Completo'" icon="check-circle" font-scale="1" variant="success"></b-icon>
+            <b-icon v-if="store.datos_direcciones.estado === 'Incompleto'" icon="x-circle" font-scale="1" variant="danger"></b-icon>
+          </button>
         </div>
         <b-button 
           variant="danger" 
@@ -103,24 +140,31 @@
       <section class="content">
         <section class="content-datos">
           <div style="grid-column-start: 1; grid-column-end:3;">
+            <span class="font-weight-bold text-capitalize">nombres: </span><br/>
             {{ store.persona.nombres }}
           </div>
           <div>
+            <span class="font-weight-bold text-capitalize">apellido paterno: </span><br/>
             {{ store.persona.apellido_paterno }}
           </div>
           <div>
+            <span class="font-weight-bold text-capitalize">apellido materno: </span><br/>
             {{ store.persona.apellido_materno }}
           </div>
           <div>
+            <span class="font-weight-bold text-capitalize">sexo: </span><br/>
             {{ store.persona.sexo }}
           </div>
           <div>
+            <span class="font-weight-bold text-capitalize">fecha de nacimiento: </span><br/>
             {{ store.persona.fecha_nacimiento }}
           </div>
           <div>
+            <span class="font-weight-bold text-capitalize">correo institucional: </span><br/>
             {{ store.persona.correo_institucional }}
           </div>
           <div>
+            <span class="font-weight-bold text-capitalize">correo principal: </span><br/>
             {{ store.persona.correo_principal }}
           </div>
         </section>
@@ -142,6 +186,9 @@ import EstudiosRealizados from './EstudiosRealizados.vue';
 import GradosAcademicos from './GradosAcademicos.vue';
 import DatosFamiliares from './DatosFamiliares.vue';
 import DatosVacunaciones from './DatosVacunaciones.vue';
+import DatosCapacitaciones from './DatosCapacitaciones.vue';
+import DatosAnexos from './DatosAnexos.vue';
+import DatosDirecciones from './DatosDirecciones.vue';
 
 export default {
   name: "escalafon.dependencias.show",
@@ -155,6 +202,9 @@ export default {
     GradosAcademicos,
     DatosFamiliares,
     DatosVacunaciones,
+    DatosCapacitaciones,
+    DatosAnexos,
+    DatosDirecciones,
   },
   data() {
     return {};
@@ -167,6 +217,9 @@ export default {
   computed: {
   },
   methods: {
+    goback(){
+      window.history.back();
+    },
     isFinalizar() { 
       return this.store.datos_personales.estado === 'Completo'
         && this.store.documentos_identidad.estado === 'Completo'
@@ -174,6 +227,9 @@ export default {
         && this.store.estudios_realizados.estado === 'Completo'
         && this.store.grados_academicos.estado === 'Completo'
         && this.store.datos_familiares.estado === 'Completo'
+        && this.store.datos_capacitaciones.estado === 'Completo'
+        && this.store.datos_anexos.estado === 'Completo'
+        && this.store.datos_direcciones.estado === 'Completo'
         && this.store.datos_vacunaciones.estado === 'Completo';
     }
   },
@@ -245,8 +301,8 @@ section.content-datos {
   grid-template-columns: 1fr 1fr 1fr 1fr;
   background-color: #ffdea6;
   border-radius: 8px;
-  min-height: 80px;
-  max-height: 80px;
+  min-height: 100px;
+  max-height: 100px;
   margin-bottom: 16px;
   color: #000000;
   font-size: 12px;

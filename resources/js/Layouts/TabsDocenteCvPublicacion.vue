@@ -16,13 +16,13 @@
             <b-col>
                 <b-row>
                       <b-col
-                      class="text-right">
-                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
-                        <!-- <b-button 
-                        style="background-color:white; border-color:white" @click="remove(i)" size="sm">
-                          <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button> -->
+                        class="text-right">
+                        <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
                       </b-col>
+                      <b-button v-if="input.id" variant="danger" size="sm" title="Eliminar"
+                        @click="eliminar(input.id, i)">
+                        <b-icon icon="trash"></b-icon>
+                      </b-button>
                     
                 </b-row>
                 <b-row>
@@ -393,6 +393,42 @@ export default {
     this.publicacionForm.splice(index, 1);
     this.$forceUpdate();
   },
+  eliminar(item, index) {
+            this.$bvModal
+                .msgBoxConfirm("¿Estás seguro de querer eliminar la publicación?", {
+                    title: "Eliminar Publicación",
+                    okVariant: "danger",
+                    okTitle: "SI",
+                    cancelTitle: "NO",
+                    centered: true,
+                })
+                .then((value) => {
+                    if (value) {
+                        // Realizar la solicitud DELETE con Axios
+                        axios
+                            .post(route("trabajador.eliminar-publicacion-docente", item))
+                            .then((response) => {
+                                // this.accion = "Mostrar";
+                                var j = 0;
+                                response.data.listaPublicacion.forEach(element => {
+                                    this.publicacionForm[j].id = element.id;
+                                    this.publicacionForm[j].remove = false;
+                                    j++;
+                                });
+                                this.idx--;
+                                this.publicacionForm.splice(index, 1);
+                                this.show_mensaje(response.data.mensaje, response.data.status);
+                                this.$emit('registro-completado',{numero:5,arreglo:this.publicacionForm});
+                                this.$forceUpdate();
+
+                            })
+                            .catch((error) => {
+                                this.$forceUpdate();
+                                console.log("Error: " + error);
+                            });
+                    }
+                });
+        },
   onTabChange(newTab) {
       this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
       if(this.publicacionForm[this.currentTab].id != null){
@@ -572,6 +608,7 @@ export default {
         this.accion = "Mostrar";
         console.log("Ingrese");
         var j = 0;
+        this.$emit('registro-completado',{arreglo:response.data.listaPublicacion,numero:5})
         response.data.listaPublicacion.forEach(element => {
             this.publicacionForm[j].id =element.id;
             this.publicacionForm[j].archivo_id = element.archivo_id;

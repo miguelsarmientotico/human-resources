@@ -328,32 +328,41 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     // CV EXPERIENCIA DOCENTE
     Route::resource('cvexpdocentes', TempCvExpDocenciaController::class)->parameters(['cvexpdocentes' => 'cvexpdocente']);
     Route::post('/actualizar-exp-docente/{registro_experiencia}', [TempCvExpDocenciaController::class, 'actualizarExperienciaDocente'])->name('actualizar-exp-docente');
+    Route::post('/eliminar-experiencia-docente/{experiencia}', [TempCvExpDocenciaController::class, 'eliminarExperiencia'])->name('eliminar-experiencia-docente');
+
     // CV CARGO DOCENTE
     Route::resource('cvcargodocentes', TempCvExpCargoController::class)->parameters(['cvcargodocentes' => 'cvcargodocente']);
     Route::post('/actualizar-cargo-docente/{registro_cargo}', [TempCvExpCargoController::class, 'actualizarCargoDocente'])->name('actualizar-cargo-docente');
+    Route::post('/eliminar-cargo-docente/{cargo}', [TempCvExpCargoController::class, 'eliminarCargo'])->name('eliminar-cargo-docente');
     // CV MEMBRESIA
     Route::resource('cvmembresiadocentes', TempCvExpMembresiaController::class)->parameters(['cvmembresiadocentes' => 'cvmembresiadocente']);
     Route::post('/actualizar-membresia-docente/{registro_cargo}', [TempCvExpMembresiaController::class, 'actualizarMembresiaDocente'])->name('actualizar-membresia-docente');
+    Route::post('/eliminar-membresia-docente/{membresia}', [TempCvExpMembresiaController::class, 'eliminarMembresia'])->name('eliminar-membresia-docente');
 
-    // CV RECONOCIMIENTO
+    // CV RECONOCIMIENTO HONORES
     Route::resource('cvreconocimientodocentes', TempCvExpReconocimientoController::class)->parameters(['cvreconocimientodocentes' => 'cvreconocimientodocente']);
     Route::post('/actualizar-reconocimiento-docente/{registro_cargo}', [TempCvExpReconocimientoController::class, 'actualizarReconocimientoDocente'])->name('actualizar-reconocimiento-docente');
+    Route::post('/eliminar-honores-docente/{actividad}', [TempCvExpReconocimientoController::class, 'eliminarHonore'])->name('eliminar-honores-docente');
 
     // CV ACTIVIDAD SOCIAL
     Route::resource('cveventosocialdocentes', TempCvExpEventoSocialController::class)->parameters(['cveventosocialdocentes' => 'cveventosocialdocente']);
     Route::post('/actualizar-evento-social-docente/{registro_cargo}', [TempCvExpEventoSocialController::class, 'actualizarEventoSocialDocente'])->name('actualizar-evento-social-docente');
+    Route::post('/eliminar-actividad-docente/{actividad}', [TempCvExpEventoSocialController::class, 'eliminarActividad'])->name('eliminar-actividad-docente');
 
     // CV PUBLICACIONES
     Route::resource('cvpublicacionesdocentes', TempCvExpPublicacionController::class)->parameters(['cvpublicacionesdocentes' => 'cvpublicacionesdocente']);
     Route::post('/actualizar-publicacion-docente/{registro_cargo}', [TempCvExpPublicacionController::class, 'actualizarPublicacionDocente'])->name('actualizar-publicacion-docente');
+    Route::post('/eliminar-publicacion-docente/{publicacion}', [TempCvExpPublicacionController::class, 'eliminarPublicacion'])->name('eliminar-publicacion-docente');
 
     // CV EVENTOS PROFESIONALES
     Route::resource('cveventosdocentes', TempCvExpEventoProfesionalController::class)->parameters(['cveventosdocentes' => 'cveventosdocente']);
     Route::post('/actualizar-eventos-docente/{registro_cargo}', [TempCvExpEventoProfesionalController::class, 'actualizarEventoDocente'])->name('actualizar-eventos-docente');
+    Route::post('/eliminar-eventos-docente/{evento}', [TempCvExpEventoProfesionalController::class, 'eliminarEvento'])->name('eliminar-eventos-docente');
 
     // CV EXPERIENCIAS EXTERNAS
     Route::resource('cvexperienciadocentes', TempCvExpExternaController::class)->parameters(['cvexperienciadocentes' => 'cvexperienciadocente']);
     Route::post('/actualizar-experiencia-docente/{registro_cargo}', [TempCvExpExternaController::class, 'actualizarExperienciaDocente'])->name('actualizar-experiencia-docente');
+    Route::post('/eliminar-experiencia-externa/{experiencia}', [TempCvExpExternaController::class, 'eliminarExperienciaExt'])->name('eliminar-experiencia-externa');
 
     // CV ACTIVIDADES DE SERVICIO
     Route::resource('cvserviciodocentes', TempCvExpActividadServicioController::class)->parameters(['cvserviciodocentes' => 'cvserviciodocente']);

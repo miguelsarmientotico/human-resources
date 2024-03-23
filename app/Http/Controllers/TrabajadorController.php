@@ -37,6 +37,7 @@ use App\Http\Controllers\TabDatosUbicacionController;
 use App\Models\TempPersona;
 use App\Models\TempInfoFamiliar;
 use App\Models\ModelRoles;
+use App\Models\TempInfoAnexo;
 use App\Models\Validacione;
 use App\Models\TipoValidacion;
 use App\Models\User;
@@ -362,9 +363,9 @@ class TrabajadorController extends Controller
             // ->get();
 
         // \Log::info($personal);
-        $info_cv = Archivo::where('path','ilike','%'.$finduser->id.'/'.'curriculum vitae'.'%')
-            ->select('archivos.*')
-            ->first();
+        // $info_cv = Archivo::where('path','ilike','%'.$finduser->id.'/'.'curriculum vitae'.'%')
+        //     ->select('archivos.*')
+        //     ->first();
 
         $info_foto = Archivo::where('path','ilike','%'.$finduser->id.'/'.'fotografia'.'%')
             ->select('archivos.*')
@@ -373,6 +374,12 @@ class TrabajadorController extends Controller
         $info_pn = Archivo::where('path','ilike','%'.$finduser->id.'/'.'partida nacimiento'.'%')
             ->select('archivos.*')
             ->first();
+        $info_cv = TempInfoAnexo::where('documento_fotografia_id',null)
+        ->where('persona_id',$finduser->id)
+        ->where('documento_partida_id',null)
+        ->where('documento_fotografia_id',null)
+        ->first();
+
 
         //CV DOCENTE VALIDACION
 
@@ -1838,11 +1845,14 @@ class TrabajadorController extends Controller
         $newData = $request->all();
         $form = json_decode($newData['ticsForm']);
 
+
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',4)->first();
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
+        ->where('tipo_validacion_id',20)->first();
+        
 
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
@@ -2890,8 +2900,15 @@ class TrabajadorController extends Controller
 
         $newData = $request->all();
         $form = json_decode($newData['infoDocAneCV']);
+        $info_validacion = Persona::select('info_validaciones.*')
+        ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')        
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
+        ->where('tipo_validacion_id',10)->first();
 
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
         try{
             \DB::beginTransaction();
             $documento_legajo = null;
@@ -2922,9 +2939,17 @@ class TrabajadorController extends Controller
                 $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
                 $documento_legajo->save();
             }
+            $temp_info = new TempInfoAnexo();
+            $temp_info->observaciones = "";
+            $temp_info->estado = true;
+            $temp_info->info_validacion_id = $info_validacion->id;
+            $temp_info->documento_cv_id =$documento_legajo->id;
+            $temp_info->persona_id =$person->id;
+            $temp_info->temp_persona_id =$temp_person->id;
+            $temp_info->save();
             \DB::commit();
             $msg = "CV registrado exitosamente!";
-            return response()->json(['status' => true, 'mensaje' => $msg, 'cv_id' => $documento_legajo->id]);
+            return response()->json(['status' => true, 'mensaje' => $msg, 'cv_id' => $temp_info->id]);
         } catch (\Exception $e) {
             \DB::rollBack();
             \Log::warning('registrarCv, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
@@ -2934,20 +2959,31 @@ class TrabajadorController extends Controller
     }
 
     public function actualizarCv(Request $request){
+        
         $this->validate($request, [
             'infoDocAneCV' => 'required',
         ]);
         $newData = $request->all();
         $form = json_decode($newData['infoDocAneCV']);
+        $id_anexo = json_decode($newData['idAnexo']);
+        
+        
+        
         // dd($form);
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
+        // $info_validacion = Persona::select('info_validaciones.*')
+        // ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        // ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        // ->where('personas.correo_institucional', auth()->user()->email)->get()
+        // ->where('tipo_validacion_id',10)->first();
 
         try{
             \DB::beginTransaction();
+            $anexo = TempInfoAnexo::where('id',$id_anexo)->first();
             $documento_legajo = null;
             if($request->hasfile('documento')){
                 $this->validate($request, [
-                    'documento' => 'file|mimes:pdf|max:10048',
+                    'documento' => 'file|mimes:pdf|max:20048',
                 ]);
                 $tipo_documento_legajo = TipoDocumentoLegajo::find(7);;
                 $file = $request->file('documento');
@@ -2969,17 +3005,6 @@ class TrabajadorController extends Controller
                 $archivo->save();
 
                 if($documento_legajo){
-                    // $archivo_anterior = Archivo::find($documento_legajo->archivo_id);
-                    // $archivo_anterior->estado = false;
-                    // $archivo_anterior->update();
-
-                    // $documento_legajo->archivo_id = $archivo->id;
-                    // $documento_legajo->update();
-                    $documento_legajo = new DocumentoLegajo();
-                    $documento_legajo->archivo_id = $archivo->id;
-                    $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
-                    $documento_legajo->save();
-                } else {
                     $documento_legajo = new DocumentoLegajo();
                     $documento_legajo->archivo_id = $archivo->id;
                     $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
@@ -2987,22 +3012,10 @@ class TrabajadorController extends Controller
                 }
                  // Actualizacion de validaciones
               $person = Persona::where('correo_institucional', auth()->user()->email)->first();
-              \Log::Info("La persona es".$person->id);
-              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
-              $miValidacion = Validacione::get();
-            //   \Log::Info("La Validacion es".$miValidacion);
-            //   \Log::Info("Mi validacion es".$listaValidaciones);
-              foreach($listaValidaciones as $validacion){
-                // $validacion->estado_validacion_id=1;
-                $validacion->update();
-              }
+              
+              $anexo->documento_cv_id = $documento_legajo->id;
+              $anexo->update();
 
-            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //   ->where('tipo_validacion_id',9)
-            //   ->first();
-            //   $info_validacion->estado_id=2;
-            //   $info_validacion->update();
-              // end
                 \DB::commit();
                 $msg = "CV actualizado exitosamente!";
                 return response()->json(['status' => true, 'mensaje' => $msg]);
@@ -3271,6 +3284,9 @@ class TrabajadorController extends Controller
     {
         try {
             // dd($id);
+            \Log::info('Listo');
+            $info_cv = TempInfoAnexo::where('temp_persona_id',$id)->first();
+            dd($info_cv);
             $info_cv = Archivo::where('path','ilike','%curriculum vitae_%'.'%_'.$id.'_%')
             ->select('archivos.*')
             ->orderBy('archivos.id', 'DESC')

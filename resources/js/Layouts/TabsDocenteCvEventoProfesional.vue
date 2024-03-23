@@ -16,13 +16,13 @@
             <b-col>
                 <b-row>
                       <b-col
-                      class="text-right">
-                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
-                        <!-- <b-button
-                        style="background-color:white; border-color:white" @click="remove(i)" size="sm">
-                          <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button> -->
+                        class="text-right">
+                        <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
                       </b-col>
+                      <b-button v-if="input.id" variant="danger" size="sm" title="Eliminar"
+                        @click="eliminar(input.id, i)">
+                        <b-icon icon="trash"></b-icon>
+                      </b-button>
 
                 </b-row>
 
@@ -398,6 +398,43 @@ export default {
     this.eventoForm.splice(index, 1);
     this.$forceUpdate();
   },
+  eliminar(item, index) {
+            this.$bvModal
+                .msgBoxConfirm("¿Estás seguro de querer eliminar el Registro?", {
+                    title: "Eliminar Movilidad Académica",
+                    okVariant: "danger",
+                    okTitle: "SI",
+                    cancelTitle: "NO",
+                    centered: true,
+                })
+                .then((value) => {
+                    if (value) {
+                        // Realizar la solicitud DELETE con Axios
+                        console.log("Ingrese");
+                        axios
+                            .post(route("trabajador.eliminar-eventos-docente", item))
+                            .then((response) => {
+                                // this.accion = "Mostrar";
+                                var j = 0;
+                                response.data.listaEvento.forEach(element => {
+                                    this.eventoForm[j].id = element.id;
+                                    this.eventoForm[j].remove = false;
+                                    j++;
+                                });
+                                this.idx--;
+                                this.eventoForm.splice(index, 1);
+                                this.show_mensaje(response.data.mensaje, response.data.status);
+                                this.$emit('registro-completado',{numero:6,arreglo:this.eventoForm});
+                                this.$forceUpdate();
+
+                            })
+                            .catch((error) => {
+                                this.$forceUpdate();
+                                console.log("Error: " + error);
+                            });
+                    }
+                });
+        },
   onTabChange(newTab) {
       this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
       if(this.eventoForm[this.currentTab].id != null){
@@ -575,6 +612,7 @@ export default {
       .then((response) => {
         this.accion = "Mostrar";
         var j = 0;
+        this.$emit('registro-completado',{arreglo:response.data.listaEventos,numero:6});
         response.data.listaEventos.forEach(element => {
             this.eventoForm[j].id =element.id;
             this.eventoForm[j].archivo_id = element.archivo_id;
