@@ -102,7 +102,7 @@
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && estado_validacion !== 'NUEVO' && estado_validacion !== 'OBSERVADO' && estado_validacion !== 'FINALIZADO'"
               class="btn btn-primary btn-sm"
               :href="route('escalafon.tabs_validaciones.show_tabs', row.item.id)"
             >

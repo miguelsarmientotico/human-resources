@@ -699,8 +699,8 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
     Route::get('/validaciones/info_validacion/{info_validacion}/actualizar', [FormularioDataController::class, 'updateEstadoByInfoValidacion'])->name('validaciones.info_validaciones.estado.update');
     Route::put('/validaciones/info_validacion/{info_validacion}/observar', [FormularioDataController::class, 'updateObservacionByInfoValidacion'])->name('validaciones.info_validaciones.observacion.update');
     //revision validacion Observar Finalizar
-    Route::get('/validaciones/{validacion}/finalizar', [ValidacionController::class, 'finalizar'])->name('validaciones.accion.finalizar');
-    Route::get('/validaciones/{validacion}/observar', [ValidacionController::class, 'observar'])->name('validaciones.accion.observar');
+    Route::get('/validaciones/{validacion}/{formulario_tipo}/finalizar', [ValidacionController::class, 'finalizar'])->name('validaciones.accion.finalizar');
+    Route::get('/validaciones/{validacion}/{formulario_tipo}/observar', [ValidacionController::class, 'observar'])->name('validaciones.accion.observar');
     //llama al archivo vue
     Route::get('/validacion_estados/{validacion_estado}', [ValidacioneController::class, 'index_specific'])->name('validaciones.specific');
     Route::post('/validaciones/{validacione}/restaurar', [ValidacioneController::class, 'restore'])->name('validaciones.restore');
@@ -837,6 +837,10 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
     Route::resource('busqueda', BusquedaController::class);
 
     // Reportes
+
+    Route::name('reportes.')->prefix('reportes')->group(function () {
+      Route::get('/{formulario_validacion_tipo_id}', [ReporteControllerGeneral::class, 'getCountToAllValidacionesByType'])->name('formulario_validacion_tipo');
+    });
 
     Route::get('/ccreportePersonas', [ReporteControllerGeneral::class, 'getReportePersonas'])->name('ccreportePersonas');
 

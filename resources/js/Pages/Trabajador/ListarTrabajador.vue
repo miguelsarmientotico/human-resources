@@ -32,14 +32,36 @@
             </li>
             <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
           </ol>
-          <div v-if="estado_boton_send" class="card">
+          <div v-if="estado_actual==='NUEVO'" class="card">
             <div class="card-body d-flex flex-row align-items-center">
               <h5 class="mx-2 my-auto fw-bold">Si completo todos sus formularios haga click aqui</h5>
               <button v-b-modal.modal-lg type="button" class="btn btn-success">Enviar Formularios</button>
-              <b-modal ok-title="SI" cancel-title="NO" id="modal-lg" size="lg" title="Mensaje de Confirmacion" @ok="sendPrimeraAtencion()">
+              <b-modal ok-title="ENVIAR" cancel-title="CANCELAR" id="modal-lg" size="lg" title="Mensaje de Confirmacion" @ok="sendPrimeraAtencion()">
                 Recuerde que al enviar el formulario los datos se registraran y no podra volver a subir hasta que se haga la revision correspondiente.
                 <br/>
                 Desea confirmar el envio de todos sus datos?
+              </b-modal>
+            </div>
+          </div>
+          <div v-if="estado_actual==='OBSERVADO'" class="card">
+            <div class="card-body d-flex flex-row align-items-center">
+              <h5 class="mx-2 my-auto fw-bold">Si completo todos sus formularios haga click aqui</h5>
+              <button v-b-modal.modal-lg type="button" class="btn btn-success">Enviar Formularios</button>
+              <b-modal ok-title="ACTUALIZAR" cancel-title="CANCELAR" id="modal-lg" size="lg" title="Mensaje de Confirmacion" @ok="sendCorregido()">
+                Recuerde que al enviar el formulario los datos se registraran y no podra volver a subir hasta que se haga la revision correspondiente.
+                <br/>
+                Desea confirmar la actualizacion de todos sus datos?
+              </b-modal>
+            </div>
+          </div>
+          <div v-if="estado_actual==='FINALIZADO'" class="card">
+            <div class="card-body d-flex flex-row align-items-center">
+              <h5 class="mx-2 my-auto fw-bold">Si completo todos sus formularios haga click aqui</h5>
+              <button v-b-modal.modal-lg type="button" class="btn btn-success">Enviar Formularios</button>
+              <b-modal ok-title="ACTUALIZAR" cancel-title="CANCELAR" id="modal-lg" size="lg" title="Mensaje de Confirmacion" @ok="sendModificado()">
+                Recuerde que al enviar el formulario los datos se registraran y no podra volver a subir hasta que se haga la revision correspondiente.
+                <br/>
+                Desea confirmar la actualizacion de todos sus datos?
               </b-modal>
             </div>
           </div>
@@ -58,7 +80,7 @@
                 ></b-spinner>
               </div> -->
 
-            <div v-if="estado_boton_send === null" class="text-center d-flex justify-content-center">
+            <div v-if="estado_actual === null" class="text-center d-flex justify-content-center">
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
@@ -67,12 +89,12 @@
                 ></b-spinner>
             </div>
 
-            <b-card v-if="estado_boton_send === false">
+            <b-card v-if="estado_actual === 'PRIMERA ATENCION' || estado_actual === 'CORREGIDO' || estado_actual === 'MODIFICADO'">
               <h3>Estamos revisando sus datos.</h3>
               <h4>En los siguientes días le enviaremos un correo electronico en caso de que estén correctos sus datos o exista alguna observación.</h4>
               <h5>Agradecemos su tiempo.</h5>
             </b-card>
-            <b-tabs pills card vertical v-if="estado_boton_send === true">
+            <b-tabs pills card vertical v-if="estado_actual === 'NUEVO' || estado_actual === 'OBSERVADO' || estado_actual === 'FINALIZADO'">
 
               <b-tab :active="step == 1" title="" title-item-class="mytab">
                 <template v-slot:title>
@@ -592,7 +614,7 @@ export default {
   },
   data() {
     return {
-      estado_boton_send: null,
+      estado_actual: null,
       currentDate: new Date(),
       mostrarModal: false,
       nombres_completos: "",
@@ -674,8 +696,17 @@ export default {
   },
   methods: {
     async sendPrimeraAtencion(){
+      await this.sendEstado('PRIMERA ATENCION');
+    },
+    async sendCorregido(){
+      await this.sendEstado('CORREGIDO');
+    },
+    async sendModificado(){
+      await this.sendEstado('MODIFICADO');
+    },
+    async sendEstado(estado) {
       const resp = await axios.put(`escalafon/validaciones/actualizar_estado/${this.info_validaciones.info_validacion_vacunaciones.validacion_id}`,{
-        estado: 'PRIMERA ATENCION'
+        estado: estado
       });
       if (resp.status === 200) { 
         await this.getEstadoValidacionActual();
@@ -683,12 +714,7 @@ export default {
     },
     async getEstadoValidacionActual(){
       const resp = await axios.get(`escalafon/validaciones/estado_validacion/${this.info_validaciones.info_validacion_vacunaciones.validacion_id}`);
-      if (resp.data === 'NUEVO') {
-        this.estado_boton_send = true;
-      }
-      else { 
-        this.estado_boton_send = false;
-      }
+      this.estado_actual = resp.data;
     },
     showMsgBoxTwo() {
         this.boxTwo = ''

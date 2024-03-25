@@ -123,6 +123,7 @@ export default {
         files: {
           status_doc: null,
           file_doc: null,
+          file_state:false
         },
         infoDocAneCV:{
           persona_id: this.persona_id,
@@ -253,6 +254,7 @@ export default {
         this.$forceUpdate();
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
+        this.file.file_state = true;
       }
     },
     limpiar(){}

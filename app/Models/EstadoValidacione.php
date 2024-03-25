@@ -15,5 +15,6 @@ class EstadoValidacione extends Model
     protected $fillable = [
         'tipo_estado',
         'validacion_id',
+        'user_atencion_id',
     ];
 }

@@ -2967,9 +2967,6 @@ class TrabajadorController extends Controller
         $form = json_decode($newData['infoDocAneCV']);
         $id_anexo = json_decode($newData['idAnexo']);
         
-        
-        
-        // dd($form);
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         // $info_validacion = Persona::select('info_validaciones.*')
         // ->join('validaciones', 'validaciones.persona_id', 'personas.id')

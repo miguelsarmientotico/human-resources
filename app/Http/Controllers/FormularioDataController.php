@@ -15,6 +15,8 @@ use App\Jobs\EncolarValidacion;
 use App\Models\EstadoValidacione;
 use App\Models\TempCvExpCargo;
 use App\Models\TempCvExpDocencia;
+use App\Models\TempCvExpEventoProfesional;
+use App\Models\TempCvExpEventoSocial;
 use App\Models\TempCvExpExterna;
 use App\Models\TempCvExpMembresia;
 use App\Models\TempCvExpPublicacion;
@@ -329,8 +331,10 @@ class FormularioDataController extends Controller
   }
   public function infoActividadesInvestigaciones(InfoValidacion $info_validacion)
   {
-    ////TempCvExpReconocimiento
-    return [];
+    $info = TempCvExpEventoSocial::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->get();
+    return $info;
   }
   public function infoDatosPublicaciones(InfoValidacion $info_validacion)
   {
@@ -342,6 +346,10 @@ class FormularioDataController extends Controller
   public function infoMovilidadesAcademicas(InfoValidacion $info_validacion)
   {
     ////TempCvExpPublicacion
+    $info = TempCvExpEventoProfesional::select('*')
+      ->where('info_validacion_id', $info_validacion->id)
+      ->get();
+    return $info;
     return [];
   }
   public function infoExperienciasExternas(InfoValidacion $info_validacion)

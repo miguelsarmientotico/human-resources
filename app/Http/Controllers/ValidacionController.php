@@ -26,7 +26,33 @@ class ValidacionController extends Controller
     }
     public function paginateValidacion(Request $request)
     {
-        $validaciones = $this->findByEstadoValidacion($request->estado_validacion, $request->form_validacion_tipo);
+        if ($request->form_validacion_tipo === 'DATOS PERSONALES') {
+            $validaciones = Validacion::with('persona')
+                ->where('formulario_validacion_tipo_id', 1);
+        } elseif ($request->form_validacion_tipo === 'CV') {
+            $validaciones = Validacion::with('persona')
+                ->where('formulario_validacion_tipo_id', 2);
+        }
+        $validaciones = $validaciones->where('tipo_estado', $request->estado_validacion);
+
+
+        if ($request->filter) {
+            try {
+                $validaciones = $validaciones->whereHas('persona', function ($validaciones) use ($request) {
+                    $validaciones->whereRaw("CONCAT(nombres,' ',apellido_paterno,' ',apellido_materno) LIKE ?", ['%' . strtoupper($request->filter) . '%']);
+                });
+                $validaciones = $validaciones->withTrashed();
+            } catch (\Exception $e) {
+                dd($e);
+            }
+        }
+
+        $sortby = $request->sortby;
+        if ($sortby && !empty($sortby)) {
+            $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
+            $validaciones = $validaciones->orderBy($sortby, $sortdirection);
+        }
+
         return $validaciones->paginate($request->size);
     }
 
@@ -131,11 +157,17 @@ class ValidacionController extends Controller
         return response()->json(['error' => 'No se pudo actualizar'], 404);
     }
 
-    public function finalizar(Validacion $validacion)
+    public function finalizar(Validacion $validacion, $formulario_tipo)
     {
+        $tipo_validaciones = [];
+        if ($formulario_tipo === 'datos_personales') {
+            $tipo_validaciones = [1, 2, 3, 4, 5, 6, 7, 8, 10, 20];
+        } elseif ($formulario_tipo === 'cv') {
+            $tipo_validaciones = [11, 12, 13, 14, 15, 16, 17, 18, 19];
+        }
         $info_validaciones = InfoValidacion::select('*')
             ->where('validacion_id', $validacion->id)
-            ->whereIn('tipo_validacion_id', [1, 2, 3, 4, 5, 6, 7, 8])
+            ->whereIn('tipo_validacion_id', $tipo_validaciones)
             ->with('tipo_validacion')
             ->orderBy('id', 'ASC')
             ->get();
@@ -151,10 +183,17 @@ class ValidacionController extends Controller
         return $this->cambiarEstado($validacion, $request);
     }
 
-    public function observar(Validacion $validacion)
+    public function observar(Validacion $validacion, $formulario_tipo)
     {
+        $tipo_validaciones = [];
+        if ($formulario_tipo === 'datos_personales') {
+            $tipo_validaciones = [1, 2, 3, 4, 5, 6, 7, 8, 10, 20];
+        } elseif ($formulario_tipo === 'cv') {
+            $tipo_validaciones = [11, 12, 13, 14, 15, 16, 17, 18, 19];
+        }
         $info_validaciones = InfoValidacion::select('*')
             ->where('validacion_id', $validacion->id)
+            ->whereIn('tipo_validacion_id', $tipo_validaciones)
             ->where('estado_id', 1)
             ->with('tipo_validacion')
             ->orderBy('id', 'ASC')
