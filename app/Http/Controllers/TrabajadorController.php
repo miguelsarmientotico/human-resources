@@ -785,6 +785,7 @@ class TrabajadorController extends Controller
         $info_validacion = InfoValidacion::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.id', '=', 'info_validaciones.validacion_id')
         ->join('personas', 'validaciones.persona_id', '=', 'personas.id')
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
         ->where('personas.correo_institucional', auth()->user()->email)
         ->where('info_validaciones.tipo_validacion_id', 1)
         ->first();
@@ -836,6 +837,7 @@ class TrabajadorController extends Controller
             }
             // dd($registro_numero);
             // \Log::info('Actualizado Numero');
+            // dd($info_validacion);
             app()->call("App\Http\Controllers\\TabDatosPersonalesController@finalizar", ['info_validacion'=>$info_validacion]);
             \DB::commit();
             $msg = "Numeros actualizados exitosamente!";
@@ -864,6 +866,7 @@ class TrabajadorController extends Controller
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
         ->where('personas.correo_institucional', auth()->user()->email)->get()
         ->where('tipo_validacion_id',2)->first();
 
@@ -1049,6 +1052,7 @@ class TrabajadorController extends Controller
 
         $info_validacion = InfoValidacion::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.id', '=', 'info_validaciones.validacion_id')
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
         ->join('personas', 'validaciones.persona_id', '=', 'personas.id')
         ->where('personas.correo_institucional', auth()->user()->email)
         ->where('info_validaciones.tipo_validacion_id', 3)
@@ -1412,7 +1416,8 @@ class TrabajadorController extends Controller
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
         ->where('tipo_validacion_id',4)->first();
         
       
@@ -1562,7 +1567,8 @@ class TrabajadorController extends Controller
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
+        ->where('personas.correo_institucional', auth()->user()->email)
         ->where('tipo_validacion_id',7)->first();
          \Log::info("validaciones".$info_validacion);
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
@@ -1651,7 +1657,8 @@ class TrabajadorController extends Controller
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
+        ->where('personas.correo_institucional', auth()->user()->email)
         ->where('tipo_validacion_id',7)->first();
 
         // $finduser = User::where('email', auth()->user()->email)->first();
@@ -1878,6 +1885,7 @@ class TrabajadorController extends Controller
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
         ->where('personas.correo_institucional', auth()->user()->email)->get()
         ->where('tipo_validacion_id',4)->first();
 
@@ -2021,6 +2029,7 @@ class TrabajadorController extends Controller
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
         ->where('personas.correo_institucional', auth()->user()->email)->get()
         ->where('tipo_validacion_id',5)->first();
         // $finduser = User::where('email', auth()->user()->email)->first();
@@ -2114,7 +2123,8 @@ class TrabajadorController extends Controller
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
+        ->where('personas.correo_institucional', auth()->user()->email)
         ->where('tipo_validacion_id',8)->first();
         // $finduser = User::where('email', auth()->user()->email)->first();
         // $automatizacion = new AutomatizacionController;
@@ -2375,7 +2385,8 @@ class TrabajadorController extends Controller
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
+        ->where('personas.correo_institucional', auth()->user()->email)
         ->where('tipo_validacion_id',6)->first();
     
 
@@ -2477,7 +2488,8 @@ class TrabajadorController extends Controller
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
+        ->where('validaciones.formulario_validacion_tipo_id','=',1)
+        ->where('personas.correo_institucional', auth()->user()->email)
         ->where('tipo_validacion_id',6)->first();
     
 
@@ -2612,7 +2624,8 @@ class TrabajadorController extends Controller
             $info_validacion = Persona::select('info_validaciones.*')
             ->join('validaciones', 'validaciones.persona_id', 'personas.id')
             ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-            ->where('personas.correo_institucional', auth()->user()->email)->get()
+            ->where('validaciones.formulario_validacion_tipo_id','=',1)
+            ->where('personas.correo_institucional', auth()->user()->email)
             ->where('tipo_validacion_id',6)->first();
 
             $person = Persona::where('correo_institucional', auth()->user()->email)->first();
