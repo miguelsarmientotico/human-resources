@@ -94,10 +94,13 @@
               <h4>En los siguientes días le enviaremos un correo electronico en caso de que estén correctos sus datos o exista alguna observación.</h4>
               <h5>Agradecemos su tiempo.</h5>
             </b-card>
-            <b-card v-if="estado_actual === 'OBSERVADO'">
+            <b-card v-if="estado_actual === 'NUEVO'" style="background-color: #F9FBB2;">
+              <h4>Recuerde hacer click en el boton de enviar formulario, para registrar sus cambios.</h4>
+            </b-card>
+            <b-card v-if="estado_actual === 'OBSERVADO'" style="background-color: #FFCFD2">
               <h4>Su Formulario fue Observado.</h4>
             </b-card>
-            <b-card v-if="estado_actual === 'FINALIZADO'">
+            <b-card v-if="estado_actual === 'FINALIZADO'" style="background-color: #72E1D1;">
               <h4>Su Formulario fue Finalizado con exito.</h4>
             </b-card>
             <b-tabs pills card vertical v-if="estado_actual === 'NUEVO' || estado_actual === 'OBSERVADO' || estado_actual === 'FINALIZADO'">
