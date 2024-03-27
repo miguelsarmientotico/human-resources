@@ -52,7 +52,7 @@ export default {
         return {
           timestamp: Date.parse(obj.created_at),
           title: obj.tipo_estado,
-          content: `revisado por ${obj.user_atencion_id}`,
+          content: `revisado por ${obj.user_atencion_id === null ? 'null' : obj.user.name}`,
         };
       });
       this.data = dataTimeline;

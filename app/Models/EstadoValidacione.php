@@ -17,4 +17,8 @@ class EstadoValidacione extends Model
         'validacion_id',
         'user_atencion_id',
     ];
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_atencion_id', 'id');
+    }
 }

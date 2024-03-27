@@ -19,7 +19,7 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
 use PHPUnit\Framework\Constraint\Count;
 
-class TabDocumentosIdentidadController extends Controller
+class TabDocumentosIdentidadesController extends Controller
 {
   public function finalizar(InfoValidacion $info_validacion)
   {

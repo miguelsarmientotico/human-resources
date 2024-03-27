@@ -4,20 +4,65 @@
       <div class="accordion" role="tablist" v-for="(movilidad, key) in data">
         <b-card no-body class="mb-1">
           <b-card-header header-tag="header" class="p-1" role="tab">
-            <b-button block v-b-toggle="`movilidad${key}`" variant="info">{{movilidad}}</b-button>
+            <b-button block v-b-toggle="`movilidad${key}`" variant="info">{{movilidad.tipo_participacion}}</b-button>
           </b-card-header>
           <b-collapse :id="`movilidad${key}`" visible accordion="my-accordion" role="tabpanel">
             <b-card-body>
               <b-row>
                 <b-col>
+                  <b-row class="text-start" v-if="movilidad.tipo_actividad !== ''">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">tipo de actividad </span><br/>{{ movilidad.tipo_actividad}}
+                    </b-col>
+                  </b-row>
                   <b-row class="text-start">
                     <b-col>
-                      <span class="font-weight-bold text-capitalize">movilidad </span><br/>{{ movilidad}}
+                      <span class="font-weight-bold text-capitalize">tipo de participacion </span><br/>{{ movilidad.tipo_participacion}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">fecha </span><br/>{{ movilidad.fecha}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">financiamiento </span><br/>{{ movilidad.financiamiento}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">denominacion del convenio </span><br/>{{ movilidad.denominacion_convenio}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">institucion </span><br/>{{ movilidad.institucion}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">finalidad </span><br/>{{ movilidad.finalidad}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">resolucion </span><br/>{{ movilidad.resolucion}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">duracion </span><br/>{{ movilidad.duracion}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start" v-if="movilidad.participacion !== null">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">participacion </span><br/>{{ movilidad.participacion}}
                     </b-col>
                   </b-row>
                 </b-col>
                 <b-col>
-                  <iframe v-bind:src="showDocumentEspecific(movilidad.documento_legajo)" width="100%"
+                  <iframe v-bind:src="showDocumentEspecific(movilidad.archivo_id)" width="100%"
                     height="600px" title="website" style="border: 10px solid black;">
                   </iframe>
                 </b-col>
@@ -121,12 +166,11 @@ export default {
         observacion: this.observacion,
       });
     },
-    showDocumentEspecific(documento_legajo) {
-      console.log(documento_legajo);
-      if (documento_legajo === null) {
+    showDocumentEspecific(archivo_id) {
+      if (archivo_id === null) {
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
-      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${archivo_id}`;
     },
   },
 };

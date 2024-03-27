@@ -94,8 +94,13 @@
               <h4>En los siguientes días le enviaremos un correo electronico en caso de que estén correctos sus datos o exista alguna observación.</h4>
               <h5>Agradecemos su tiempo.</h5>
             </b-card>
+            <b-card v-if="estado_actual === 'OBSERVADO'">
+              <h4>Su Formulario fue Observado.</h4>
+            </b-card>
+            <b-card v-if="estado_actual === 'FINALIZADO'">
+              <h4>Su Formulario fue Finalizado con exito.</h4>
+            </b-card>
             <b-tabs pills card vertical v-if="estado_actual === 'NUEVO' || estado_actual === 'OBSERVADO' || estado_actual === 'FINALIZADO'">
-
               <b-tab :active="step == 1" title="" title-item-class="mytab">
                 <template v-slot:title>
                   <div class="d-flex justify-content-between align-items-center">

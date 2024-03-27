@@ -9,7 +9,7 @@
       <section class="sidebar">
         <h4 id="sidebar-no-header-title">Validacion CV</h4>
         <p>
-          Revision de los datos personales llenados en los respectivos formularios
+          Revision de los datos cv llenados en los respectivos formularios
         </p>
         <b-button 
           pill
@@ -211,17 +211,15 @@ export default {
       window.history.back();
     },
     isFinalizar() { 
-      return false;
-      //return this.store.datos_personales.estado === 'Completo'
-        //&& this.store.documentos_identidad.estado === 'Completo'
-        //&& this.store.idiomas_discapacidades.estado === 'Completo'
-        //&& this.store.estudios_realizados.estado === 'Completo'
-        //&& this.store.grados_academicos.estado === 'Completo'
-        //&& this.store.datos_familiares.estado === 'Completo'
-        //&& this.store.datos_capacitaciones.estado === 'Completo'
-        //&& this.store.datos_anexos.estado === 'Completo'
-        //&& this.store.datos_direcciones.estado === 'Completo'
-        //&& this.store.datos_vacunaciones.estado === 'Completo';
+      return this.store.experiencias_docentes.estado === 'Completo'
+        && this.store.experiencias_cargos.estado === 'Completo'
+        && this.store.licencias_profesionales.estado === 'Completo'
+        && this.store.reconocimientos_honores.estado === 'Completo'
+        && this.store.actividades_investigaciones.estado === 'Completo'
+        && this.store.datos_publicaciones.estado === 'Completo'
+        && this.store.movilidades_academicas.estado === 'Completo'
+        && this.store.experiencias_externas.estado === 'Completo'
+        && this.store.datos_membresias.estado === 'Completo'
     }
   },
 };

@@ -74,7 +74,7 @@ class TabsController extends Controller
 
     foreach ($info_validaciones as $info_validacion) {
       $name = $info_validacion->tipo_validacion->controlador;
-      app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion' => $info_validacion]);
+      app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
     }
     // \Log::info("message".$info_validaciones);
     //$name = $info_validacion->tipo_validacion->controlador;
@@ -113,7 +113,7 @@ class TabsController extends Controller
       ->get();
     foreach ($info_validaciones as $info_validacion) {
       $name = $info_validacion->tipo_validacion->controlador;
-      app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion' => $info_validacion]);
+      app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
     }
     $validacion = Validacion::select('*')
       ->where('id', $info_validacion->validacion_id)

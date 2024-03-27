@@ -35,12 +35,15 @@
                   </div>
                     <div class="w-8 border-r px-1">
                       <div class="container">
+                        <!-- <div class="m-2">
+                          Ningún archivo seleccionado
+                        </div> -->
                         <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
                           Ningún archivo seleccionado
                         </div>
-                        <div v-else class="m-2">
-                          <b>Archivo cargado:</b> {{ files.file_doc.name }}
-                        </div>
+                          <div v-else class="m-2">
+                            <b>Archivo cargado:</b> {{ files.file_doc.name }}
+                          </div>
                         <div
                             class="text-center text-light rounded container"
                             :style="accion == 'Crear' || accion == 'Editar' ? 
@@ -121,7 +124,7 @@ export default {
         accion: "",
         has_file: false,
         files: {
-          status_doc: null,
+          status_doc: false,
           file_doc: null,
           file_state:false
         },
@@ -166,10 +169,15 @@ export default {
       //   return;
       // this.infoDocAneCV.desclaracion_jurada == null;
       
-      if(this.accion == "Crear")
-        this.registrar();
-      else if(this.accion == "Editar")
-        this.actualizar();
+      if(this.files.status_doc){
+        if(this.accion == "Crear")
+          this.registrar();
+        else if(this.accion == "Editar")
+          this.actualizar();
+      }else{
+        this.show_mensaje('No selecciono ningun documento',"");
+      }
+     
     },
     registrar(){
       const config = {
@@ -254,7 +262,6 @@ export default {
         this.$forceUpdate();
         this.files.file_doc = event.target.files[0];
         this.files.status_doc =  true;
-        this.file.file_state = true;
       }
     },
     limpiar(){}

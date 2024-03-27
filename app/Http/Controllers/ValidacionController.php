@@ -113,7 +113,7 @@ class ValidacionController extends Controller
 
     public function findHistorial(Validacion $validacion)
     {
-        $historial = EstadoValidacione::where('validacion_id', $validacion->id)->get();
+        $historial = EstadoValidacione::where('validacion_id', $validacion->id)->with('user')->get();
         return $historial;
     }
 
@@ -159,6 +159,7 @@ class ValidacionController extends Controller
 
     public function finalizar(Validacion $validacion, $formulario_tipo)
     {
+        $validacion->load('persona');
         $tipo_validaciones = [];
         if ($formulario_tipo === 'datos_personales') {
             $tipo_validaciones = [1, 2, 3, 4, 5, 6, 7, 8, 10, 20];
@@ -171,20 +172,24 @@ class ValidacionController extends Controller
             ->with('tipo_validacion')
             ->orderBy('id', 'ASC')
             ->get();
+        //dd($info_validaciones);
         foreach ($info_validaciones as $info_validacion) {
             $name = $info_validacion->tipo_validacion->controlador;
-            app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion' => $info_validacion]);
+            app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
         }
 
         $requestData = [
             'estado' => 'FINALIZADO',
         ];
+        dispatch(new EncolarValidacion($validacion->persona->correo_institucional));
         $request = new Request($requestData);
         return $this->cambiarEstado($validacion, $request);
     }
 
     public function observar(Validacion $validacion, $formulario_tipo)
     {
+        $validacion->load('persona');
+        $validacion->append(['observaciones']);
         $tipo_validaciones = [];
         if ($formulario_tipo === 'datos_personales') {
             $tipo_validaciones = [1, 2, 3, 4, 5, 6, 7, 8, 10, 20];
@@ -198,13 +203,20 @@ class ValidacionController extends Controller
             ->with('tipo_validacion')
             ->orderBy('id', 'ASC')
             ->get();
+
+        $arr = [];
+        foreach ($info_validaciones as $info_validacion) {
+            array_push($arr, $info_validacion->tipo_validacion->controlador);
+        }
         foreach ($info_validaciones as $info_validacion) {
             $name = $info_validacion->tipo_validacion->controlador;
-            app()->call("App\Http\Controllers\\$name@finalizar", ['info_validacion' => $info_validacion]);
+            app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
         }
         $requestData = [
             'estado' => 'OBSERVADO',
         ];
+
+        dispatch(new EncolarObservacion($validacion->persona->correo_institucional, $validacion->observaciones));
         $request = new Request($requestData);
         return $this->cambiarEstado($validacion, $request);
     }

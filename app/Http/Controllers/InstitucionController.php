@@ -101,6 +101,7 @@ class InstitucionController extends Controller
     );
     $historial_usuario->store(json_decode(json_encode($historial_t)));
     $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
+    //dd($ubigeos);
     return Inertia::render('Escalafon/Instituciones/NuevoMostrar', compact(
       'institucione',
       'tipo_instituciones',

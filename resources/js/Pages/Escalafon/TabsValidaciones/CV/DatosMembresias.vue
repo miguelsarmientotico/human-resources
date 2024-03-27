@@ -4,7 +4,7 @@
       <div class="accordion" role="tablist" v-for="(membresia, key) in data">
         <b-card no-body class="mb-1">
           <b-card-header header-tag="header" class="p-1" role="tab">
-            <b-button block v-b-toggle="`membresia${key}`" variant="info">{{membresia}}</b-button>
+            <b-button block v-b-toggle="`membresia${key}`" variant="info">{{membresia.organizacion}}</b-button>
           </b-card-header>
           <b-collapse :id="`membresia${key}`" visible accordion="my-accordion" role="tabpanel">
             <b-card-body>
@@ -12,12 +12,32 @@
                 <b-col>
                   <b-row class="text-start">
                     <b-col>
-                      <span class="font-weight-bold text-capitalize">membresia </span><br/>{{ membresia}}
+                      <span class="font-weight-bold text-capitalize">organizacion </span><br/>{{ membresia.organizacion}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">pais </span><br/>{{ membresia.pais}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">estado </span><br/>{{ membresia.estado}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">codigo de afiliacion </span><br/>{{ membresia.codigo_afiliacion}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">ano de suscripcion </span><br/>{{ membresia.anio_suscripcion}}
                     </b-col>
                   </b-row>
                 </b-col>
                 <b-col>
-                  <iframe v-bind:src="showDocumentEspecific(experiencia.documento_legajo)" width="100%"
+                  <iframe v-bind:src="showDocumentEspecific(membresia.archivo_id)" width="100%"
                     height="600px" title="website" style="border: 10px solid black;">
                   </iframe>
                 </b-col>
@@ -121,12 +141,11 @@ export default {
         observacion: this.observacion,
       });
     },
-    showDocumentEspecific(documento_legajo) {
-      console.log(documento_legajo);
-      if (documento_legajo === null) {
+    showDocumentEspecific(archivo_id) {
+      if (archivo_id === null) {
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
-      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${archivo_id}`;
     },
   },
 };

@@ -43,13 +43,15 @@ class TabDatosPersonalesController extends Controller
     $persona->grupo_sanguineo = $temp_persona->grupo_sanguineo;
     $persona->sexo = $temp_persona->sexo;
     $persona->estado_civil = $temp_persona->estado_civil;
+    $persona->resumen_ejecutivo = $temp_persona->resumen_ejecutivo;
+    //dd($temp_persona->estado_civil);
     /**
      *  Actualizacion de la tabla de personas 
      */
     if ($persona->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
     } else {
-      $result = ['errorMessage' => 'No se pudo actualizar'];
+      $result = ['errorMessage' => 'No se pudo actualizar datos personales'];
     }
 
     $temp_info_numeros = TempInfoNumero::select('*')

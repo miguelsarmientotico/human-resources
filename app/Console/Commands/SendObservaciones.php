@@ -40,11 +40,10 @@ class SendObservaciones extends Command
      */
     public function handle()
     {
-        $validaciones = Validacion::with('persona', 'estado_validacion')->where('estado_validacion_id', 3)->get()->append('observaciones');
+        $validaciones = Validacion::with('persona')->where('id', 85)->get()->append('observaciones');
         foreach ($validaciones as $validacion) {
             dispatch(new EncolarObservacion($validacion->persona->correo_institucional, $validacion->observaciones));
         }
         return 0;
     }
-
 }

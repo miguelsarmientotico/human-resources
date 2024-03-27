@@ -56,8 +56,15 @@ class Validacion extends Model
     }
     public function getObservacionesAttribute()
     {
+        $formularios = null;
+        if ($this->formulario_validacion_tipo_id === 1) {
+            $formularios = [1, 2, 3, 4, 5, 6, 7, 8, 10, 20];
+        } elseif ($this->formulario_validacion_tipo_id === 2) {
+            $formularios = [11, 12, 13, 14, 15, 16, 17, 18, 19];
+        }
         $info_validaciones = $this
             ->hasMany(InfoValidacion::class)
+            ->whereIn('tipo_validacion_id', $formularios)
             ->where(function ($query) {
                 $query->where('estado_id', 2)
                     ->orWhereNull('estado_id');

@@ -221,12 +221,10 @@ export default {
 
       if(this.accion == "Crear" ){
         this.registrar();
-      }
-      else console.log("Debe subir archivo");      
+      }   
       if(this.accion == "Editar"){
         this.actualizar();
       }
-      else console.log("Debe subir archivo");
     },
     verNombreArchivo(event) {
       this.es_pdf = (event.target.files[0].type == "application/pdf") ? true : false
@@ -250,7 +248,7 @@ export default {
       formData.append("documento", this.files.file_doc);
       const json = JSON.stringify(this.discapacidadForm);
       formData.append("discapacidadForm", json);
-
+      console.log("Representee...");
       if(this.rol != 5){
         axios
         .post("escalafon/registrar-discapacidad", formData, config)

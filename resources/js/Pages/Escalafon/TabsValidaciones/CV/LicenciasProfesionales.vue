@@ -4,7 +4,7 @@
       <div class="accordion" role="tablist" v-for="(licencia, key) in data">
         <b-card no-body class="mb-1">
           <b-card-header header-tag="header" class="p-1" role="tab">
-            <b-button block v-b-toggle="`licencia${key}`" variant="info">{{licencia}}</b-button>
+            <b-button block v-b-toggle="`licencia${key}`" variant="info">{{licencia.organizacion}}</b-button>
           </b-card-header>
           <b-collapse :id="`licencia${key}`" visible accordion="my-accordion" role="tabpanel">
             <b-card-body>
@@ -12,12 +12,32 @@
                 <b-col>
                   <b-row class="text-start">
                     <b-col>
-                      <span class="font-weight-bold text-capitalize">licencia </span><br/>{{ licencia}}
+                      <span class="font-weight-bold text-capitalize">organizacion </span><br/>{{ licencia.organizacion}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">numero de registro </span><br/>{{ licencia.nro_registro}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">estado </span><br/>{{ licencia.estado}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">colegio profesional </span><br/>{{ licencia.colegio_profesional}}
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">codigo </span><br/>{{ licencia.codigo_colegio}}
                     </b-col>
                   </b-row>
                 </b-col>
                 <b-col>
-                  <iframe v-bind:src="showDocumentEspecific(licencia.documento_legajo)" width="100%"
+                  <iframe v-bind:src="showDocumentEspecific(licencia.archivo_id)" width="100%"
                     height="600px" title="website" style="border: 10px solid black;">
                   </iframe>
                 </b-col>
@@ -121,12 +141,11 @@ export default {
         observacion: this.observacion,
       });
     },
-    showDocumentEspecific(documento_legajo) {
-      console.log(documento_legajo);
-      if (documento_legajo === null) {
+    showDocumentEspecific(archivo_id) {
+      if (archivo_id === null) {
         return process.env.MIX_APP_URL + `api/documentos_general/show/${null}`;
       }
-      return process.env.MIX_APP_URL + `api/documentos_general/show/${documento_legajo.archivo.id}`;
+      return process.env.MIX_APP_URL + `api/documentos_general/show/${archivo_id}`;
     },
   },
 };

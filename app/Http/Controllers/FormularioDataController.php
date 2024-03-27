@@ -41,6 +41,7 @@ class FormularioDataController extends Controller
   {
     $info = EstadoValidacione::select('*')
       ->where('validacion_id', $validacion->id)
+      ->with('user')
       ->get();
     return $info;
   }

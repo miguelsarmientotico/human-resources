@@ -151,14 +151,14 @@ export const useValidacionCvStore = defineStore('validacion-cv', {
       }
     },
     async finalizar() {
-      const resp = await axios.get(`/escalafon/validaciones/${this.$state.validacion_id}/finalizar`);
-      if (resp === '200') {
+      const resp = await axios.get(`/escalafon/validaciones/${this.$state.validacion_id}/cv/finalizar`);
+      if (resp.status === 200) {
         window.history.back();
       }
     },
     async observar() {
-      const resp = await axios.get(`/escalafon/validaciones/${this.$state.validacion_id}/observar`);
-      if (resp === '200') {
+      const resp = await axios.get(`/escalafon/validaciones/${this.$state.validacion_id}/cv/observar`);
+      if (resp.status === 200) {
         window.history.back();
       }
     },
