@@ -18,7 +18,7 @@ class InformacionRolController extends Controller
 {
     public function index(Request $request)
     {
-        if(!$request->has('page')){
+        if (!$request->has('page')) {
             return Inertia::render('Escalafon/InformacionRoles/ListarEspecifico');
         }
 
@@ -30,17 +30,17 @@ class InformacionRolController extends Controller
         if ($sortby && !empty($sortby)) {
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
-        }
-        else {
+        } else {
             $query = $query->withTrashed();
         }
 
         return $query->paginate($request->size);
     }
 
-    public function show(RolInformacionDocumentoLegajo $informacion_role ){
+    public function show(RolInformacionDocumentoLegajo $informacion_role)
+    {
         $rol_informacion_documento_legajo = $informacion_role;
-        $cargo_laborales = CargoLaboral::select('id', 'nombre' )
+        $cargo_laborales = CargoLaboral::select('id', 'nombre')
             ->orderBy('nombre', 'ASC')
             ->get();
         $tipo_categorias = TipoCategoria::select('id', 'descripcion')
@@ -66,9 +66,10 @@ class InformacionRolController extends Controller
         $rol_informacion_documento_legajo->load('persona', 'tipo_trabajador');
         return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('rol_informacion_documento_legajo'));
     }
-    public function showSpecific(InformacionRol $informacion_role ){
+    public function showSpecific(InformacionRol $informacion_role)
+    {
         $informacion_role->load('rol_informacion_documento_legajo.persona');
-        $rol_informacion_documento_legajo =$informacion_role->rol_informacion_documento_legajo;
+        $rol_informacion_documento_legajo = $informacion_role->rol_informacion_documento_legajo;
         $rol_informacion_documento_legajo->load('persona', 'tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
         return Inertia::render('Escalafon/InformacionRoles/NuevoMostrarEspecifico', compact('informacion_role', 'rol_informacion_documento_legajo'));
     }
@@ -99,13 +100,13 @@ class InformacionRolController extends Controller
             $contrato = RolInformacionDocumentoLegajo::find($request->rol_informacion_documento_legajo_id);
             $contrato->meses_trabajados += $request->dias_trabajo;
             // Log::info($contrato->meses_trabajados);
-            if($contrato->meses_trabajados >= 365){
+            if ($contrato->meses_trabajados >= 365) {
                 $vacaciones = new Vacaciones;
                 // Log::info($informacion_rol->fecha_fin);
                 $vacaciones->fecha_inicio = date("Y-m-d", strtotime($informacion_rol->fecha_fin . " +1 day"));
-                if($contrato->meses_trabajados > 365){
+                if ($contrato->meses_trabajados > 365) {
                     $diferencia = $contrato->meses_trabajados - 365;
-                    $vacaciones->fecha_inicio = date("Y-m-d", strtotime($vacaciones->fecha_inicio . " -". $diferencia ." day"));
+                    $vacaciones->fecha_inicio = date("Y-m-d", strtotime($vacaciones->fecha_inicio . " -" . $diferencia . " day"));
                 }
                 // Log::info($vacaciones->fecha_inicio);
                 $vacaciones->fecha_fin = date("Y-m-d", strtotime($vacaciones->fecha_inicio . " +2 year"));
@@ -123,10 +124,10 @@ class InformacionRolController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             $result = ['errorMessage' => 'No se pudo crear la Adenda'];
-            Log::error('InformacionRolController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            Log::error('InformacionRolController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
         }
 
-      /*
+        /*
       $historial_usuario = new HistorialUsuarioController;
       $historial = new Request;
       $historial_t = array(
@@ -150,12 +151,12 @@ class InformacionRolController extends Controller
             'observacion',
         ]);
         $informacion_role->update($data);
-        //$rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::where('id', $informacion_role->rol_informacion_documento_legajo_id)
-            //->first();
-        return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', $informacion_role->rol_informacion_documento_legajo_id);
+        return redirect()->route('escalafon.puestos_laborales.detalle_rol', $informacion_role->rol_informacion_documento_legajo);
+        //return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', $informacion_role->rol_informacion_documento_legajo_id);
     }
 
-    public function destroy($informacion_rol){
+    public function destroy($informacion_rol)
+    {
         $rol = InformacionRol::where('id', $informacion_rol)->first();
         if ($rol->delete()) {
             $result = ['successMessage' => 'Area eliminada con éxito'];
@@ -163,7 +164,7 @@ class InformacionRolController extends Controller
             $result = ['errorMessage' => 'No se pudo eliminar el Area'];
         }
 
-    /*
+        /*
     $historial_usuario = new HistorialUsuarioController;
     $historial = new Request;
     $historial_t = array(
@@ -182,16 +183,16 @@ class InformacionRolController extends Controller
             $informacion_rol = InformacionRol::withTrashed()->findOrFail($id);
             $informacion_rol->restore();
             $result = ['successMessage' => 'Area restaurada con éxito'];
-        }
-        catch(\Exception $e) {
+        } catch (\Exception $e) {
             $result = ['errorMessage' => 'No se pudo restaurar el area'];
-            Log::warning('InformacionRolController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+            Log::warning('InformacionRolController@restore, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
         }
 
         return redirect()->back()->with($result);
     }
 
-    public function informacionrolridl(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
+    public function informacionrolridl(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
+    {
         //dd($rol_informacion_documento_legajo);
         $informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', 'like', '%' . $rol_informacion_documento_legajo->id . '%')
             ->orderBy('id', 'ASC');
@@ -208,11 +209,12 @@ class InformacionRolController extends Controller
     //return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos', 'informacion_role', 'rol_informacion_documento_legajo'));
     //}
 
-    public function informacion_roles($dni) {
+    public function informacion_roles($dni)
+    {
         $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $dni)->first();
-        if($documento_identidad!=null) {
+        if ($documento_identidad != null) {
             $informacion_roles = InformacionRol::with('rol_informacion_documento_legajo.categoria_trabajador', 'rol_informacion_documento_legajo.dependencia')
-                ->whereHas('rol_informacion_documento_legajo', function($query) use($documento_identidad) {
+                ->whereHas('rol_informacion_documento_legajo', function ($query) use ($documento_identidad) {
                     $query->where('persona_id', $documento_identidad->persona->id);
                 })->get();
             $info_roles = array();
@@ -227,15 +229,15 @@ class InformacionRolController extends Controller
         return null;
     }
 
-    public function activarInformacionRol(InformacionRol $informacion_role) {
+    public function activarInformacionRol(InformacionRol $informacion_role)
+    {
         $informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)
             ->get();
 
-        foreach($informacion_roles as $informacion_rol){
-            if($informacion_rol->id === $informacion_role->id){
+        foreach ($informacion_roles as $informacion_rol) {
+            if ($informacion_rol->id === $informacion_role->id) {
                 $informacion_rol->estado = true;
-            }
-            else{
+            } else {
                 $informacion_rol->estado = false;
             }
             $informacion_rol->update();
@@ -243,7 +245,8 @@ class InformacionRolController extends Controller
         return redirect()->back();
     }
 
-    public function actual(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo){
+    public function actual(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
+    {
         $informacion_rol = InformacionRol::where('rol_informacion_documento_legajo_id', $rol_informacion_documento_legajo->id)->where('estado', true)->first();
         return $informacion_rol;
     }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\Archivo;
+use App\Models\Persona;
 use App\Models\DocumentoIdentidad;
 
 class DocumentosController extends Controller 
@@ -53,7 +54,15 @@ class DocumentosController extends Controller
      
     $busqueda_dni = DocumentoIdentidad::where('numero_documento',$numero_dni)->first();
     $encontro = $busqueda_dni ? "true":"false";
-    return $encontro;
+    if($encontro){
+      $info_persona =  Persona::join('documento_identidades','documento_identidades.persona_id','personas.id')
+      ->where('documento_identidades.numero_documento',$numero_dni)->first();
+    }else{
+      $persona = null;
+    }
+    $result=['dniEncontrado'=>$encontro,'persona'=>$info_persona];
+
+    return $result;
   }
 
 

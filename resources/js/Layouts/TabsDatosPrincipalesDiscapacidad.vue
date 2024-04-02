@@ -19,8 +19,8 @@
         <b-tab v-for="i in tabs" :key="'dyn-tab-' + i" :title="titles.length > i ? titles[i] : 'Discapacidad ' + (i + 1)">
           <div class="row">
             <div class="col text-right mb-3">
-              <b-button
-                v-if="i >= info_discapacidades.length && tabs.length <= i"
+              <b-button 
+                v-if="i >= info_discapacidades.length && tabs.length <= i && titles[i]==null"
                 size="sm"
                 variant="danger"
                 @click="closeTab(i)"
@@ -85,10 +85,11 @@ export default {
     };
   },
   created() {
-    console.log("personal_obs", this.info_discapacidades_obs)
+    
     if(this.info_discapacidades_obs != null) this.observaciones = this.info_discapacidades_obs.observacion;
     //console.log("info_discapacidades", this.info_discapacidades);
     this.info_discapacidad_temp= this.info_discapacidades;
+    console.log("Las discapacidades",this.info_discapacidad_temp);
     // this.info_discapacidad_secundarios_temp = this.info_documento_secundarios;
     for (let i = 1; i < this.info_discapacidad_temp.length; i++){
       this.tabs.push(this.tabCounter++);

@@ -64,7 +64,7 @@ class ArchivoController extends Controller
     $archivo_save->estado = $request->estado;
     $archivo_save->user_id = $user_id;
     $archivo_save->uploaded_at = now();
-    if($request->alias){
+    if(isset($request->alias)){
       $archivo_save->alias = $request->alias;
     }
 

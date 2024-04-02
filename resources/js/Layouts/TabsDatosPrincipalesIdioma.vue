@@ -83,7 +83,7 @@ export default {
       tabCounter: 1,
       info_idiomas_principal_temp:null,
       info_idiomas_secundarios_temp:[],
-      observaciones: "S/O",
+      observaciones: null,
     };
   },
   created() {

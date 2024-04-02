@@ -114,6 +114,7 @@
 
                 <b-tab  title-item-class="mytab">
                   <template v-slot:title>
+                  
                     <!-- <b-icon icon="person-fill"  font-scale="1.5"></b-icon>
                     
                     <div >
@@ -134,6 +135,8 @@
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
+                              
+                              <b-alert v-if="exp_docencia_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación : {{ exp_docencia_obs.observacion }} </b> </b-alert>
                               <tabs-docente-cv-experiencia-uni
                                 :info_exp_docencia="info_exp_docencia"
                                 @registro-completado="completarTab"
@@ -162,6 +165,8 @@
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
+                              <b-alert v-if="cargo_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación : {{ cargo_obs.observacion }} </b> </b-alert>
+                              
                               <tabs-docente-cv-cargos
                                 :info_cargo="info_cargo"
                                 @registro-completado="completarTab"
@@ -189,6 +194,7 @@
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
+                              <b-alert v-if="registro_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación : {{ registro_obs.observacion }} </b> </b-alert>
                               <tabs-docente-cv-registro-prof
                                 :info_registro="info_registro"
                                 @registro-completado="completarTab"
@@ -216,6 +222,8 @@
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
+                              <b-alert v-if="reconocimiento_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación : {{ reconocimiento_obs.observacion }} </b> </b-alert>
+                              
                               <tabs-docente-cv-honores
                                 :info_reconocimiento="info_reconocimiento"
                                 @registro-completado="completarTab"
@@ -243,6 +251,7 @@
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
+                              <b-alert v-if="evento_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación : {{ evento_obs.observacion }} </b> </b-alert>
                               <tabs-docente-cv-evento-social
                                 :info_evento_social="info_evento_social"
                                 @registro-completado="completarTab"
@@ -271,6 +280,8 @@
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
+                              <b-alert v-if="publicacion_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación : {{ publicacion_obs.observacion }} </b> </b-alert>
+                              
                               <tabs-docente-cv-publicacion
                                 :info_publicacion="info_publicacion"
                                 @registro-completado="completarTab"
@@ -298,6 +309,7 @@
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
+                              <b-alert v-if="eve_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación : {{ eve_obs.observacion }} </b> </b-alert>
                               <tabs-docente-cv-evento-profesional
                                 :info_eventos="info_eventos"
                                 @registro-completado="completarTab"
@@ -325,6 +337,8 @@
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
+                              <b-alert v-if="ext_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación : {{ ext_obs.observacion }} </b> </b-alert>
+                              
                               <tabs-docente-cv-experiencia-ext
                                 :info_externa="info_externa"
                                 @registro-completado="completarTab"
@@ -374,6 +388,8 @@
                       <b-container fluid>
                         <b-card-body>
                             <b-alert variant="secondary" show>
+                              <b-alert v-if="men_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación : {{ men_obs.observacion }} </b> </b-alert>
+                              
                               <tabs-docente-cv-menbresia-actual
                                 :info_menbresia="info_menbresia"
                                 @registro-completado="completarTab"
@@ -440,9 +456,16 @@
       'info_externa',
       'info_servicio',
       'info_registro',
-      ////////////////////
       'validacion',
-      ////////////////////
+      'exp_docencia_obs',
+      'cargo_obs',
+      'registro_obs',
+      'reconocimiento_obs',
+      'evento_obs',
+      'publicacion_obs',
+      'eve_obs',
+      'ext_obs',
+      'men_obs'
     ],
     components: {
       AdminLayout,

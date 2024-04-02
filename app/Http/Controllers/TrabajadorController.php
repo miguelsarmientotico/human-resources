@@ -138,6 +138,7 @@ class TrabajadorController extends Controller
             ->where('temp_documento_identidades.persona_id', $finduser->id)
             ->orderBy('temp_documento_identidades.id', 'ASC')
             ->get();
+            \Log::info("Documento Identidad = ".$info_documentos);
 
         $doc = $info_documentos->where('tipo_documento_id', 1)->first();
         
@@ -371,6 +372,8 @@ class TrabajadorController extends Controller
         //     ->select('archivos.*')
         //     ->first();
 
+     
+
         $info_pn = Archivo::where('path','ilike','%'.$finduser->id.'/'.'partida nacimiento'.'%')
             ->select('archivos.*')
             ->first();
@@ -394,6 +397,7 @@ class TrabajadorController extends Controller
         if($info_familiares->count()!=0)    $info_familiares_obs = InfoValidacion::where('id', $info_familiares[0]->info_validacion_id)->select('observacion')->first(); else $info_familiares_obs = null;
         if($info_contacto->count()!=0)    $info_contacto_obs = InfoValidacion::where('id', $info_contacto[0]->info_validacion_id)->select('observacion')->first(); else $info_contacto_obs = null;
         if($info_vacunas->count()!=0)    $info_vacunas_obs = InfoValidacion::where('id', $info_vacunas[0]->info_validacion_id)->select('observacion')->first(); else $info_vacunas_obs = null;
+        if($info_tics->count()!=0)    $info_tics_obs = InfoValidacion::where('id', $info_tics[0]->info_validacion_id)->select('observacion')->first(); else $info_tics_obs = null;
 
         // $personal_obs = ($personal_obs != null) ? $personal_obs : null;
         // $info_documentos_obs = ($info_documentos_obs != null) ? $info_documentos_obs : null;
@@ -422,6 +426,18 @@ class TrabajadorController extends Controller
         $info_foto = ($info_foto != null) ? $info_foto : null;
         $info_pn = ($info_pn != null) ? $info_pn : null;
         $institucion_ubigeos = ($institucion_ubigeos->count()!=0) ? $institucion_ubigeos : [];
+        
+        $info_anexo_obs = TempInfoAnexo::select('info_validaciones.*')
+        ->join('info_validaciones', 'info_validaciones.id','temp_info_anexos.info_validacion_id')
+        ->where('persona_id',$persona_id->id)->first();
+
+      
+        // \Log::info("..............................................");
+        // \Log::info("Obs Anexo ".$info_anexo_obs);
+        // \Log::info("Obs Idioma ".$info_idiomas_obs);
+        // \Log::info("Obs Tics".$info_tics_obs);
+        // \Log::info("Obs Ubicaciones".$ubicaciones_obs." Info_".$ubicaciones[0]->info_validacion_id);
+        // \Log::info("Obs Familiares".$info_familiares_obs." Info_".$info_familiares[0]->info_validacion_id);
 
 
         if($rol!='visitante')
@@ -439,7 +455,9 @@ class TrabajadorController extends Controller
             'info_tics',
             'info_documento_identidad',
             'documentoConDNI',
-            'info_validaciones'
+            'info_validaciones',
+            'info_tics_obs',
+            'info_anexo_obs'
 
         ));
     }
@@ -1380,18 +1398,18 @@ class TrabajadorController extends Controller
             //   $validacion = Validacione::where('persona_id',$person->id)->first();
             //   $validacion->estado_validacion_id=1;
             //   $validacion->update();
-              $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
-              foreach($listaValidaciones as $validacion){
-                // $validacion->estado_validacion_id=1;
+            //   $listaValidaciones = Validacione::where('persona_id',$person->id)->get();
+            //   foreach($listaValidaciones as $validacion){
+            //     // $validacion->estado_validacion_id=1;
 
-                $validacion->update();
-              }
+            //     $validacion->update();
+            //   }
 
-              $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-              ->where('tipo_validacion_id',4)
-              ->first();
-              $info_validacion->estado_id=2;
-              $info_validacion->update();
+            //   $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
+            //   ->where('tipo_validacion_id',4)
+            //   ->first();
+            //   $info_validacion->estado_id=2;
+            //   $info_validacion->update();
               // end
             \DB::commit();
             $msg = "Idiomas actualizados exitosamente!";
@@ -2018,20 +2036,21 @@ class TrabajadorController extends Controller
 
     public function registrarEstudio(Request $request)
     {
-
+        // dd($request);
         $this->validate($request, [
             'estudioForm' => 'required',
         ]);
 
         $newData = $request->all();
         $form = json_decode($newData['estudioForm']);
-
+        \Log::info("Listo Registrar Estudio1");
         $info_validacion = Persona::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
         ->where('validaciones.formulario_validacion_tipo_id','=',1)
         ->where('personas.correo_institucional', auth()->user()->email)->get()
         ->where('tipo_validacion_id',5)->first();
+        \Log::info("Listo Registrar Estudio2");
         // $finduser = User::where('email', auth()->user()->email)->first();
         // $automatizacion = new AutomatizacionController;
         // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
@@ -2492,13 +2511,12 @@ class TrabajadorController extends Controller
         ->where('personas.correo_institucional', auth()->user()->email)
         ->where('tipo_validacion_id',6)->first();
     
-
+        $persona_id_unsa = null;
         $person = Persona::where('correo_institucional', auth()->user()->email)->first();
         $temp_person = TempPersona::where('correo_institucional', auth()->user()->email)->first();
         \Log::info("ingrese".json_encode($form));
         // dd($form);
         try {
-            \Log::info("ingrese2");
             \DB::beginTransaction();
             $documento_legajo = null;
 
@@ -2526,29 +2544,63 @@ class TrabajadorController extends Controller
                 $documento_legajo->archivo_id = $archivo->id;
                 $documento_legajo->tipo_documento_legajo_id = $tipo_documento_legajo->id;
                 $documento_legajo->save();
-            }
+            }  
+                
+           
+                $persona_familiar = new TempPersona();
+                $persona_familiar->info_validacion_id =$info_validacion->id;
+                $persona_familiar->observaciones = 'undefined';
+                $persona_familiar->estado = 'ND';
+                $persona_familiar->nombres = $form->nombres;
+                $persona_familiar->apellido_paterno = $form->apellido_paterno;
+                $persona_familiar->apellido_materno = $form->apellido_materno;
+                $persona_familiar->nacionalidad = $form->nacionalidad;
+                $persona_familiar->fecha_nacimiento =$form->fecha_nacimiento;
+                $persona_familiar->correo_principal = $form->correo_principal;
+                $persona_familiar->grupo_sanguineo = $form->grupo_sanguineo;
+                $persona_familiar->sexo = $form->sexo;
+                $persona_familiar->save();
 
-            $persona_familiar = new TempPersona();
-            $persona_familiar->info_validacion_id =$info_validacion->id;
-            $persona_familiar->observaciones = 'undefined';
-            $persona_familiar->estado = 'ND';
-            $persona_familiar->nombres = $form->nombres;
-            $persona_familiar->apellido_paterno = $form->apellido_paterno;
-            $persona_familiar->apellido_materno = $form->apellido_materno;
-            $persona_familiar->nacionalidad = $form->nacionalidad;
-            $persona_familiar->fecha_nacimiento =$form->fecha_nacimiento;
-            $persona_familiar->correo_principal = $form->correo_principal;
-            $persona_familiar->grupo_sanguineo = $form->grupo_sanguineo;
-            $persona_familiar->sexo = $form->sexo;
-            $persona_familiar->save();
+                
+                $documento_familliar = new TempDocumentoIdentidad();
+                $documento_familliar->info_validacion_id = $info_validacion->id;
+                $documento_familliar->estado = 1;
+                $documento_familliar->tipo_documento_id = 1;
+                $documento_familliar->numero_documento =$form->numero_documento;
+                $documento_familliar->servicio_militar=false;
+                $documento_familliar->persona_id = $persona_familiar->id;
+                $documento_familliar->es_principal = true;
+                $documento_familliar->temp_persona_id = $temp_person->id;
+                $documento_familliar->save();
 
+                
 
+                $direccion_familiar = new TempInfoDireccion();
+                $direccion_familiar->info_validacion_id = $info_validacion->id;
+                $direccion_familiar->ubigeo_id = ($form->ubigeo->pais=='PERU')?$form->ubigeo->distrito:252;
+                $direccion_familiar->tipo = 'N';
+                $direccion_familiar->persona_id = $persona_familiar->id;
+                $direccion_familiar->temp_persona_id = $temp_person->id;
+                $direccion_familiar->pais =$form->ubigeo->pais;
+                $direccion_familiar->save();
+
+                $numero_familiar = new TempInfoNumero();
+                $numero_familiar->info_validacion_id = $info_validacion->id;
+                $numero_familiar->observaciones = 'undefined';
+                $numero_familiar->estado = 'ND';
+                $numero_familiar->persona_id = $persona_familiar->id;
+                $numero_familiar->numero = $form->numero_personal->numero;
+                $numero_familiar->descripcion = $form->numero_personal->descripcion;
+                $numero_familiar->estado_numero = $form->numero_personal->estado_numero;
+                $numero_familiar->temp_persona_id = $temp_person->id;
+                $numero_familiar->save();
             $datos_familiar = new TempInfoFamiliar();
             $datos_familiar->info_validacion_id = $info_validacion->id;
             $datos_familiar->observaciones="undefined";
             $datos_familiar->estado = "ND";
             $datos_familiar->titular_persona_id = $person->id;
             $datos_familiar->familiar_persona_id = $persona_familiar->id;
+            
             $datos_familiar->tipo_familiar_id = $form->tipo_familiar_id;
             $datos_familiar->temp_persona_id = $temp_person->id;
             $datos_familiar->trabajador_unsa = $form->trabajador_unsa;
@@ -2556,48 +2608,6 @@ class TrabajadorController extends Controller
             $datos_familiar->save();
 
 
-            $documento_familliar = new TempDocumentoIdentidad();
-            $documento_familliar->info_validacion_id = $info_validacion->id;
-            $documento_familliar->estado = 1;
-            $documento_familliar->tipo_documento_id = 1;
-            $documento_familliar->numero_documento =$form->numero_documento;
-            $documento_familliar->servicio_militar=false;
-            $documento_familliar->persona_id = $persona_familiar->id;
-            $documento_familliar->es_principal = true;
-            $documento_familliar->temp_persona_id = $temp_person->id;
-            $documento_familliar->save();
-
-            $direccion_familiar = new TempInfoDireccion();
-            $direccion_familiar->info_validacion_id = $info_validacion->id;
-            $direccion_familiar->ubigeo_id = ($form->ubigeo->pais=='PERU')?$form->ubigeo->distrito:252;
-            $direccion_familiar->tipo = 'N';
-            $direccion_familiar->persona_id = $persona_familiar->id;
-            $direccion_familiar->temp_persona_id = $temp_person->id;
-            $direccion_familiar->pais =$form->ubigeo->pais;
-            $direccion_familiar->save();
-
-            $numero_familiar = new TempInfoNumero();
-            $numero_familiar->info_validacion_id = $info_validacion->id;
-            $numero_familiar->observaciones = 'undefined';
-            $numero_familiar->estado = 'ND';
-            $numero_familiar->persona_id = $persona_familiar->id;
-            $numero_familiar->numero = $form->numero_personal->numero;
-            $numero_familiar->descripcion = $form->numero_personal->descripcion;
-            $numero_familiar->estado_numero = $form->numero_personal->estado_numero;
-            $numero_familiar->temp_persona_id = $temp_person->id;
-            $numero_familiar->save();
-               //::::::::::::::::::::::::::::: Actualizacion de validaciones
-            //    $person = Persona::where('correo_institucional', auth()->user()->email)->first();
-            //    $validacion = Validacione::where('persona_id',$person->id)->first();
-            //    $validacion->estado_validacion_id=1;
-            //    $validacion->update();
-
-            //    $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
-            //    ->where('tipo_validacion_id',5)
-            //    ->first();
-            //    $info_validacion->estado_id=2;
-            //    $info_validacion->update();
-               // :::::::::::::::::::::::::::::end
 
             \DB::commit();
             $msg = "Familiar registrado exitosamente!";

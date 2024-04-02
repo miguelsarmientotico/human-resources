@@ -10,6 +10,7 @@
       header-bg-variant="secondary"
       header-text-variant="white"
     >
+    <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <div class="pb-3">
         <b-button
           pill
@@ -209,6 +210,7 @@ export default {
     return {
       lista_tipo_vacunaciones: [],
       dataUpdate: {},
+      observaciones:null,
       list_vacunaciones: [],
       valuesVacunacionForm: {
         file: null
@@ -217,6 +219,7 @@ export default {
   },
   inject: ['info_validacion_vacunaciones'],
   created(){
+    if(this.info_vacunas_obs != null) this.observaciones = this.info_vacunas_obs.observacion;
     this.list(this.info_validacion_vacunaciones.id);
     this.listTipoVacuna();
   },

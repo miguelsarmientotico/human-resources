@@ -155,6 +155,11 @@
                       </div>
                     </div>
                   </div>
+                  <b-col cols="12" class="d-flex justify-content-center">
+                    <!-- AQUI UN PROGRESS BAR INFINITO -->
+                    <b-spinner  variant="primary" ></b-spinner>
+                    <br><br>
+                  </b-col>
                 </div>
               </b-card-body>
             </b-row>
@@ -212,6 +217,7 @@ export default {
   data() {
     return {
       tabSeleccionado: 0,
+      // load:false,
       grados: [],
       departamentos: [],
       provincias: [],
@@ -219,7 +225,7 @@ export default {
       instituciones: [],
       tabs: [],
       state_registro: false,
-      observaciones: "S/O",
+      observaciones: null,
     }
   },
   computed: {
@@ -228,6 +234,7 @@ export default {
   created() {
     this.getGrados();
     this.loadDepartamentos();
+    this.load=false;
     console.log(this.info_estudios_obs);
     if(this.info_estudios_obs != null) this.observaciones = this.info_estudios_obs.observacion;
     if (this.info_estudios.length) {
@@ -353,6 +360,7 @@ export default {
             console.log("Error: " + error);
           });
       } else {
+        //this.load = true;
         axios
           .post("trabajador/registrar-estudio", formData, config)
           .then((response) => {
@@ -361,6 +369,7 @@ export default {
               this.tabs[index].id = this.estudio_id;
               this.tabs[index].accion = "Mostrar";
               this.$emit('registro-completado',{ numero: 6, arreglo: this.tabs });
+              // this.load = false;
               this.show_mensaje(response.data.mensaje, response.data.status);
 
             }
@@ -395,6 +404,7 @@ export default {
             console.log("Error: " + error);
           });
       } else {
+        //this.load = true;
         axios
           .post(route("trabajador.actualizar_estudio", item.id), formData, config)
           .then((response) => {
@@ -402,6 +412,7 @@ export default {
               this.tabs[index].accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
               this.$emit('registro-completado',{ numero: 6, arreglo: this.tabs });
+              //this.load = false;
 
             }
           })

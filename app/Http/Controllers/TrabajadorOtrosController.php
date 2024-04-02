@@ -94,6 +94,31 @@ class TrabajadorOtrosController extends Controller
           ->where('formulario_validacion_tipo_id', 2)->first();
         //////////////////////////////
 
+
+        //////// OBSERVACIONES //////
+        
+        if($info_exp_docencia->count() > 0)   $exp_docencia_obs = InfoValidacion::where('id', $info_exp_docencia[0]->info_validacion_id)->select('observacion')->first(); else $exp_docencia_obs = null;
+        if($info_cargo->count() > 0)   $cargo_obs = InfoValidacion::where('id', $info_cargo[0]->info_validacion_id)->select('observacion')->first(); else $cargo_obs = null;
+        if($info_registro->count() > 0)   $registro_obs = InfoValidacion::where('id', $info_registro[0]->info_validacion_id)->select('observacion')->first(); else $registro_obs = null;
+        if($info_reconocimiento->count() > 0)   $reconocimiento_obs = InfoValidacion::where('id', $info_reconocimiento[0]->info_validacion_id)->select('observacion')->first(); else $reconocimiento_obs = null;
+        if($info_evento_social->count() > 0)   $evento_obs = InfoValidacion::where('id', $info_evento_social[0]->info_validacion_id)->select('observacion')->first(); else $evento_obs = null;
+        if($info_publicacion->count() > 0)   $publicacion_obs = InfoValidacion::where('id', $info_publicacion[0]->info_validacion_id)->select('observacion')->first(); else $publicacion_obs = null;
+        if($info_eventos->count() > 0)   $eve_obs = InfoValidacion::where('id', $info_eventos[0]->info_validacion_id)->select('observacion')->first(); else $eve_obs = null;
+        if($info_externa->count() > 0)   $ext_obs = InfoValidacion::where('id', $info_externa[0]->info_validacion_id)->select('observacion')->first(); else $ext_obs = null;
+        if($info_menbresia->count() > 0)   $men_obs = InfoValidacion::where('id', $info_menbresia[0]->info_validacion_id)->select('observacion')->first(); else $men_obs = null;
+        
+        // if($info_documentos->count()!=0)    $info_documentos_obs = InfoValidacion::where('id', $info_documentos[0]->info_validacion_id)->select('observacion')->first(); else $info_documentos_obs = null;
+        // if($ubicaciones->count()!=0)    $ubicaciones_obs = InfoValidacion::where('id', $ubicaciones[0]->info_validacion_id)->select('observacion')->first(); else $ubicaciones_obs = null;
+        // if($info_idiomas->count()!=0)    $info_idiomas_obs = InfoValidacion::where('id', $info_idiomas[0]->info_validacion_id)->select('observacion')->first(); else $info_idiomas_obs = null;
+        // if($info_discapacidades->count()!=0)   $info_discapacidades_obs = InfoValidacion::where('id', $info_discapacidades[0]->info_validacion_id)->select('observacion')->first(); else $info_discapacidades_obs = null;
+        // if($info_estudios->count()!=0)    $info_estudios_obs = InfoValidacion::where('id', $info_estudios[0]->info_validacion_id)->select('observacion')->first(); else $info_estudios_obs = null;
+        // if($info_grado_estudios->count()!=0)    $info_grado_estudios_obs = InfoValidacion::where('id', $info_grado_estudios[0]->info_validacion_id)->select('observacion')->first(); else $info_grado_estudios_obs = null;
+        // if($info_familiares->count()!=0)    $info_familiares_obs = InfoValidacion::where('id', $info_familiares[0]->info_validacion_id)->select('observacion')->first(); else $info_familiares_obs = null;
+        // if($info_contacto->count()!=0)    $info_contacto_obs = InfoValidacion::where('id', $info_contacto[0]->info_validacion_id)->select('observacion')->first(); else $info_contacto_obs = null;
+        // if($info_vacunas->count()!=0)    $info_vacunas_obs = InfoValidacion::where('id', $info_vacunas[0]->info_validacion_id)->select('observacion')->first(); else $info_vacunas_obs = null;
+        // if($info_tics->count()!=0)    $info_tics_obs = InfoValidacion::where('id', $info_tics[0]->info_validacion_id)->select('observacion')->first(); else $info_tics_obs = null;
+          ///
+
         return Inertia::render('Trabajador/ListarTrabajadorOtros',compact(
           'info_exp_docencia',
           'info_cargo',
@@ -105,9 +130,18 @@ class TrabajadorOtrosController extends Controller
           'info_externa',
           'info_servicio',
           'info_registro',
-        /////MIKI/////////////////////
           'validacion',
-        //////////////////////////////
+          //OBSERVACIONES
+          'exp_docencia_obs',
+          'cargo_obs',
+          'registro_obs',
+          'reconocimiento_obs',
+          'evento_obs',
+          'publicacion_obs',
+          'eve_obs',
+          'ext_obs',
+          'men_obs'
+
         ));
       }
     }

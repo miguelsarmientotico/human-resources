@@ -7,7 +7,7 @@
           size="lg"
         ></b-spinner>
       </div>
-      <!-- <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert> -->
+      <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-card v-if="this.is_loading == true"
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
@@ -540,7 +540,7 @@ export default {
       state_registro: false,
       is_loading: false,
       state_check: null,
-      observaciones: "S/O",
+      observaciones: null,
     };
   },
   beforeUpdate(){    

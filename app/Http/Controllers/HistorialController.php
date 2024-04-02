@@ -123,14 +123,6 @@ class HistorialController extends Controller
         "estado" => "f",
         "path" => $persona->path.'/'.$name,
       );
-      //$archivo_t = array(
-        //"nombre" => $name,
-        //"extension" => "pdf",
-        //"mime" => "application/pdf",
-        //"estado" => "f",
-        //"path" => $persona->path.'/'.$name,
-      //);
-      //$archivo = $archivo_controller->store(json_decode(json_encode($archivo_t)));
       $archivo = $archivo_controller->store(json_decode(json_encode($archivo_t)));
       $file = $request->file('file');
       $file->move(\Storage::path($persona->path), $name);
@@ -176,6 +168,7 @@ class HistorialController extends Controller
       $result = ['successMessage' => 'Evento creado con éxito'];
     } catch (\Exception $e) {
       DB::rollBack();
+      dd($e);
       $result = ['errorMessage' => 'No se pudo crear el Evento'];
       Log::error('HistorialController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
     }
@@ -571,7 +564,7 @@ class HistorialController extends Controller
       ->where('id', $informacion_role->rol_informacion_documento_legajo_id)
       ->first();
 
-    return redirect()->route('escalafon.rolinformaciondocumentolegajopersonashow', compact('rol_informacion_documento_legajo'))->with($result);
+    return redirect()->route('escalafon.puestos_laborales.detalle_rol', $rol_informacion_documento_legajo)->with($result);
 
     /*
     $input = $request->validate([

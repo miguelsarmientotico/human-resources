@@ -96,7 +96,6 @@ export default {
   },
   created() {
     if(this.info_documentos_obs != null) this.observaciones = this.info_documentos_obs.observacion;
-
     this.info_documento_principal_temp= this.info_documento_principal;
     this.info_documento_secundarios_temp = this.info_documento_secundarios;
     for (let i = 1; i < this.info_documento_secundarios_temp.length; i++){

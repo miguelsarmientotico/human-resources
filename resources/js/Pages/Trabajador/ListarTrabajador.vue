@@ -205,9 +205,12 @@
                     <b-alert show>Ubicaciones</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS LAS UBICACIONES</h1> -->
-                      <tabs-ubicaciones :ubicaciones="ubicaciones" :persona_id="persona_id" :rol="rol"
-                      @registro-completado2="completarTabSolo(2)"
-                        :key="ubicacion_key" :ubicaciones_obs="ubicaciones_obs">
+                      <tabs-ubicaciones 
+                                :ubicaciones="ubicaciones" 
+                                :persona_id="persona_id" :rol="rol"
+                                @registro-completado2="completarTabSolo(2)"
+                                :key="ubicacion_key" 
+                                :ubicaciones_obs="ubicaciones_obs">
                       </tabs-ubicaciones>
                     </b-alert>
                   </b-container>
@@ -262,8 +265,12 @@
                     <b-alert show><h5>Este formulario te permite subir tus capacitaciones y cursos. Registra aquí todas tus experiencias de aprendizaje para destacar tus habilidades y conocimientos adquiridos</h5></b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS TICs </h1> -->
-                      <tabs-datos-principales-tics :info_tics_principal="info_tics_principal"
-                        :info_tics_secundarios="info_tics_secundarios" :rol="rol" :persona_id="persona_id"
+                      <tabs-datos-principales-tics 
+                        :info_tics_principal="info_tics_principal"
+                        :info_tics_secundarios="info_tics_secundarios" 
+                        :rol="rol" 
+                        :persona_id="persona_id"
+                        :info_tics_obs="info_tics_obs"
                         @registro-completado2="completarTabSolo(4)"
                         >
                       </tabs-datos-principales-tics>
@@ -460,8 +467,12 @@
                     <b-alert show>Contacto de Emergencia</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
-                      <tabs-contacto-emergencia :persona_id="persona_id" :info_contacto="info_contacto" :rol="rol"
-                      @registro-completado2="completarTabSolo(10)"
+                      <tabs-contacto-emergencia 
+                        :persona_id="persona_id" 
+                        :info_contacto="info_contacto" 
+                        :rol="rol"
+                        :info_contacto_obs="info_contacto_obs"
+                        @registro-completado2="completarTabSolo(10)"
                       ></tabs-contacto-emergencia>
                     </b-alert>
                   </b-container>
@@ -483,6 +494,7 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Anexos</b-alert>
+                    <b-alert v-if="this.info_anexo_obs.observacion != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.info_anexo_obs.observacion }} </b-alert>
                     <b-alert variant="secondary" show>
 
                       <tabs-documentacion-anexo-cv :persona_id="persona_id" :info_cv="info_cv"
@@ -571,6 +583,7 @@ export default {
     "institucion_ubigeos",
     "info_grado_estudios",
     "institucion_ubigeos_grados_academicos",
+    "info_tics",
     //OBSERVACIONES
     "personal_obs",
     "info_documentos_obs",
@@ -581,7 +594,9 @@ export default {
     "info_grado_estudios_obs",
     "info_familiares_obs",
     "info_vacunas_obs",
-    "info_tics",
+    "info_tics_obs",
+    "info_contacto_obs",
+    'info_anexo_obs',
     //NUEVOS TABs
     "info_documento_identidad",
     "documentoConDNI",
@@ -848,7 +863,7 @@ export default {
     // console.log("Documento",this.info_documentos);
 
     //Documento Identidad
-    
+    debugger;
     this.info_documentos.length != 0 ? this.estadosTabs[1].completado = true : this.estadosTabs[1].completado = false;
     this.ubicaciones.length != 0 ? this.estadosTabs[2].completado = true : this.estadosTabs[2].completado = false; 
     this.info_idiomas.length!=0? this.estadosTabs[3].completado = true : this.estadosTabs[3].completado = false; 
@@ -861,6 +876,7 @@ export default {
     this.info_contacto.length!=0? this.estadosTabs[10].completado = true : this.estadosTabs[10].completado = false;
     this.info_foto!=null || this.info_cv!=null? this.estadosTabs[11].completado = true : this.estadosTabs[11].completado = false;
     var a = this.declaracionHtml;
+    
     this.info_documentos.forEach(element => {
       if (element.descripcion == "DNI") {
         this.documento_identidad = element.numero_documento;
@@ -869,6 +885,7 @@ export default {
 
     this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
+      debugger;
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
     }
