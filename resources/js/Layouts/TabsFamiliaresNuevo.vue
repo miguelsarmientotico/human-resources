@@ -7,7 +7,7 @@
           header-bg-variant="secondary"
           header-text-variant="white"
       >
-      
+      <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
         <b-tabs card v-model="tabSeleccionado">
           <!-- <b-button id="tooltip-button-show-event" variant="primary">¿Necesitas ayuda?</b-button>
           <b-tooltip ref="tooltip" target="tooltip-button-show-event">Hello <strong>World!</strong></b-tooltip> -->
@@ -24,7 +24,7 @@
                 </b-col>
                 <!-- Checkbox para indicar que el DNI no está presente -->
                 <b-col cols="auto">
-                  <b-form-checkbox v-model="item.dniNoPresente" switch class="checkbox-switch"  @change="handleCheckboxChange">
+                  <b-form-checkbox v-if="!dniEncontrado" v-model="item.dniNoPresente" switch class="checkbox-switch"  @change="handleCheckboxChange">
                     <span class="checkbox-label">Si su familiar no esta presente darle check</span>
                   </b-form-checkbox>
                 </b-col >  
@@ -59,8 +59,8 @@
                     </b-row>
                     <b-row class="mt-2">
                       <b-col>
-                        <b-alert variant="danger" v-if="dniEncontrado"  show>
-                          ¡El número de DNI ingresado ya existe en nuestros registros!
+                        <b-alert variant="info" v-if="dniEncontrado"  show>
+                          ¡El DNI ingresado pertenece a un trabajador UNSA! 
                         </b-alert>
                       </b-col>
                     </b-row>
@@ -100,7 +100,7 @@
                             label-for="input-2" class="label" invalid-feedback="Debe ingresar nombres completos">
                             <b-form-input v-model="item.nombres" id="input-2" class="input"
                                 placeholder="Ingrese nombres completos" autocomplete="off" trim
-                                :disabled="!familiabool" :state="validar_input(item.nombres, item)"></b-form-input>
+                                :disabled="!familiabool || dniEncontrado" :state="validar_input(item.nombres, item)"></b-form-input>
                     </b-form-group>
                 </b-col>
                 <b-col >
@@ -139,7 +139,7 @@
                     >
                         <b-form-radio
                           v-model="item.sexo"
-                          :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'"
+                          :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar' || dniEncontrado"
                           value="Masculino"
                           trim
                           style="color: #3b3342;"
@@ -149,7 +149,7 @@
                         </b-form-radio>
                         <b-form-radio
                           v-model="item.sexo"
-                          :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'"
+                          :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar' || dniEncontrado"
                           value="Femenino"
                           style="color: #3b3342;
                            font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;
@@ -164,7 +164,7 @@
                     <b-form-group label-size="sm" id="input-group-20" label="Fecha de Nacimiento:"
                         label-for="input-2" class="label" invalid-feedback="Debe ingresar fecha de nacimiento">
                         <b-form-input v-model="item.fecha_nacimiento" type="date" placeholder="Fijar fecha" locale="es-ES" trim
-                        :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'" :state="validar_select(item.fecha_nacimiento, item)"></b-form-input>
+                        :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar' || dniEncontrado" :state="validar_select(item.fecha_nacimiento, item)"></b-form-input>
                     </b-form-group>
                 </b-col>
               </b-row>
@@ -172,9 +172,9 @@
                 <b-col cols="6" >
                     <b-form-group  label-size="sm" id="input-group-19" label="Grupo Sanguineo" label-for="input-2"
                         class="label"
-                        invalid-feedback="Debe seleccionar un grupo sanguineo" required>
+                       >
                         <b-form-select v-model="item.grupo_sanguineo"  :options="optionGrupoSanguineo" class="mt-0 input" trim
-                        :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'"
+                        :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar' || dniEncontrado"
                         :state="validar_select(item.grupo_sanguineo, item)">
                         <template v-slot:first>
                         <option :value="null" disabled>Seleccione grupo sanguineo</option>
@@ -184,10 +184,10 @@
                 </b-col>
                 <b-col >
                     <b-form-group label-size="sm" label="Correo personal"
-                            label-for="input-2" class="label" invalid-feedback="Debe ingresar correo personal">
+                            label-for="input-2" class="label" >
                             <b-form-input v-model="item.correo_principal" id="input-2" class="input"
                                 placeholder="Ingrese correo personal" autocomplete="off" trim
-                                :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'" :state="validar_input(item.correo_principal, item)"></b-form-input>
+                                :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar' || dniEncontrado" :state="validar_input(item.correo_principal, item)"></b-form-input>
                     </b-form-group>
                 </b-col>
               </b-row>
@@ -345,7 +345,7 @@
                         <div class="text-center text-light rounded container" :style="item.accion == 'Crear' || item.accion == 'Editar' ?
                           'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'">
                           <label>
-                            <span v-if="item.hasFile">Click para subir archivo
+                            <span v-if="item.hasFile">Click para subir archivo Documento
                             </span>
                             <span v-else>Click para cambiar archivo</span>
                             <input @change="uploadFile($event, index)" type="file" class="sr-only"
@@ -354,6 +354,16 @@
                         </div>
                       </div>
                     </div>
+                    <!-- <div v-if="this.es_pdf == false">
+                      <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
+                    </div>               -->
+                    <!-- <div v-if="this.tamaño_maximo_archivo == false">
+                      <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
+                    </div> -->
+                    <div v-if="item.hasFile == false">
+                      <b-alert show variant="danger">(*)asegúrese de cargar una versión en formato PDF del documento familiar .</b-alert>
+                    </div>
+
                   </div>
                 </b-card-body>
               </b-row>
@@ -421,6 +431,7 @@
         optionPaisP:[],
         familiabool:false,
         buscarNumero:null,
+        observaciones: null,
         loadCarga:false,
         optionGrupoSanguineo: [
           { value: 'O-', text: 'O-' },
@@ -451,7 +462,7 @@
       this.loadDepartamentos();
       this.loadTipoFamiliar();
 
-     
+      if(this.info_familiares_obs != null) this.observaciones = this.info_familiares_obs.observacion;
       if (this.info_familiares.length) {
         this.info_familiares.forEach((element) => {
 
@@ -470,6 +481,7 @@
               provincia: x.provincia,
               distrito: x.distrito,
             },
+            has_file:false,
             actualizar_archivo:false,
             numero_personal:{
               id:null,
@@ -577,6 +589,9 @@
           numero_documento:null,
           buscar_numero_dni:null,
           actualizar_archivo:false,
+          id_persona_unsa:null,
+          correo_persona_unsa:null,
+          has_file:false,
           numero_personal:{
               id:null,
               numero:null,
@@ -661,6 +676,7 @@
           this.tabs[index].file = event.target.files[0];
           this.tabs[index].hasFile = true
           this.tabs[index].actualizar_archivo = true;
+          
         }
       },
       async showDocument(item) {
@@ -669,7 +685,7 @@
             window.open(process.env.MIX_APP_URL + `api/familiar_trabajador/show/${item.id}`,
               "_blanck");
           } else {
-            debugger;
+            
             window.open(process.env.MIX_APP_URL + `api/familiar_trabajador/show/${item.id}`,
               "_blanck");
           }
@@ -714,7 +730,7 @@
                 this.tabs[index].id = this.familiar_id;
                 this.tabs[index].accion = "Mostrar";
                 this.show_mensaje(response.data.mensaje, response.data.status);
-                this.emit('registro-completado');
+                this.$emit('registro-completado',{numero:8,arreglo:this.tabs});
   
               }
             })
@@ -742,6 +758,7 @@
               if (response.data.status) {
                 this.tabs[index].accion = "Mostrar";
                 this.show_mensaje(response.data.mensaje, response.data.status);
+                this.$emit('registro-completado',{numero:8,arreglo:this.tabs})
               }
             })
             .catch((error) => {
@@ -755,7 +772,7 @@
                
                 this.tabs[index].accion = "Mostrar";
                 this.show_mensaje(response.data.mensaje, response.data.status);
-                this.emit('registro-completado');
+                this.$emit('registro-completado',{numero:8,arreglo:this.tabs});
   
               }
             })
@@ -770,7 +787,7 @@
             .then((response) => {
               if (response.data.status) {
                 this.show_mensaje(response.data.mensaje, response.data.status);
-  
+                this.$emit('registro-completado',{numero:8,arreglo:this.tabs})
               }
             })
             .catch((error) => {
@@ -974,19 +991,32 @@
 
     },
     async obtenerInformacionPersona(midni,index) {
+      this.dniEncontrado = false;
       this.loadCarga = true;
       // console.log("Encontrado::::",this.busquedaDocumentoIdentidad(midni));
 
       await axios
         .get(`api/busqueda_documentos/numero_documento/${midni}`)
         .then(response => {
-          this.valorDNI = response.data;
-          if(!response.data){
+          this.valorDNI = response.data.dniEncontrado;
+          if(this.valorDNI=="false"){
             this.dniEncontrado = false;
+            this.tabs[index].id_persona_unsa = null;
+            this.tabs[index].correo_persona_unsa = null;
             this.busquedaDNI(midni,index);
           }else{
             this.loadCarga=false;
             this.dniEncontrado = true;
+           /*this.tabs[index].nombres = response.data.persona.nombres;
+            this.tabs[index].apellido_paterno = response.data.persona.apellido_paterno;
+            this.tabs[index].apellido_materno = response.data.persona.apellido_materno;
+            this.tabs[index].numero_documento = response.data.persona.numero_documento;
+            this.tabs[index].sexo = response.data.persona.sexo;
+            this.tabs[index].fecha_nacimiento = response.data.persona.fecha_nacimiento;
+            this.tabs[index].grupo_sanguineo = response.data.persona.grupo_sanguineo;
+            this.tabs[index].correo_principal = response.data.persona.correo_principal; 
+            this.tabs[index].id_persona_unsa = response.data.persona.id;
+            this.tabs[index].correo_persona_unsa = response.data.persona.correo_institucional;*/
           }
 
         })

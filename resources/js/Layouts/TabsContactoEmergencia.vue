@@ -15,6 +15,7 @@
           header-bg-variant="secondary"
           header-text-variant="white"
       >
+      <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Datos Personales</h5>
       <b-row>
@@ -334,11 +335,13 @@ export default {
      persona_id: Number,
      info_contacto: Array,
      rol: Number,
+     info_contacto_obs:Object
   },
   data() {
 
     return {
       accion: "",
+      observaciones:false,
       familiarForm: {
         id:null,
         nombres: null,
@@ -402,6 +405,7 @@ export default {
     // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
   },
   created() {
+    if(this.info_contacto_obs != null) this.observaciones = this.info_contacto_obs.observacion;
     console.log("info_contacto: ", this.info_contacto);
     this.loadPaises();
     this.loadDepartamentos();
@@ -635,7 +639,7 @@ export default {
               this.familia_id = response.data.familia_id;
               this.accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.$emit('registro-completado');
+              this.$emit('registro-completado2');
             }
           })
           .catch((error) => {
@@ -649,7 +653,7 @@ export default {
               this.familia_id = response.data.familia_id;
               this.accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.$emit('registro-completado');
+              this.$emit('registro-completado2');
             }
           })
           .catch((error) => {
@@ -672,7 +676,7 @@ export default {
         .then(response => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
-          this.$emit('registro-completado');
+          this.$emit('registro-completado2');
         })
         .catch((error) => {
           console.log("Error: " + error);
@@ -683,7 +687,7 @@ export default {
         .then(response => {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
-          this.$emit('registro-completado');
+          this.$emit('registro-completado2');
         })
         .catch((error) => {
           console.log("Error: " + error);

@@ -25,12 +25,47 @@
       </div>
     
       <div class="card-header">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <inertia-link :href="route('trabajador.datos-personales.index')">Trabajador</inertia-link>
-          </li>
-          <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
-        </ol>
+        <div class="d-flex justify-content-between">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <inertia-link :href="route('trabajador.datos-personales.index')">Trabajador</inertia-link>
+            </li>
+            <li class="breadcrumb-item active">{{ accion }} Datos Personales</li>
+          </ol>
+          <div v-if="estado_actual==='NUEVO'" class="card">
+            <div class="card-body d-flex flex-row align-items-center">
+              <h5 class="mx-2 my-auto fw-bold">Si completo todos sus formularios haga click aqui</h5>
+              <button v-b-modal.modal-lg type="button" class="btn btn-success">Enviar Formularios</button>
+              <b-modal ok-title="ENVIAR" cancel-title="CANCELAR" id="modal-lg" size="lg" title="Mensaje de Confirmacion" @ok="sendPrimeraAtencion()">
+                Recuerde que al enviar el formulario los datos se registraran y no podra volver a subir hasta que se haga la revision correspondiente.
+                <br/>
+                Desea confirmar el envio de todos sus datos?
+              </b-modal>
+            </div>
+          </div>
+          <div v-if="estado_actual==='OBSERVADO'" class="card">
+            <div class="card-body d-flex flex-row align-items-center">
+              <h5 class="mx-2 my-auto fw-bold">Si completo todos sus formularios haga click aqui</h5>
+              <button v-b-modal.modal-lg type="button" class="btn btn-success">Enviar Formularios</button>
+              <b-modal ok-title="ACTUALIZAR" cancel-title="CANCELAR" id="modal-lg" size="lg" title="Mensaje de Confirmacion" @ok="sendCorregido()">
+                Recuerde que al enviar el formulario los datos se registraran y no podra volver a subir hasta que se haga la revision correspondiente.
+                <br/>
+                Desea confirmar la actualizacion de todos sus datos?
+              </b-modal>
+            </div>
+          </div>
+          <div v-if="estado_actual==='FINALIZADO'" class="card">
+            <div class="card-body d-flex flex-row align-items-center">
+              <h5 class="mx-2 my-auto fw-bold">Si completo todos sus formularios haga click aqui</h5>
+              <button v-b-modal.modal-lg type="button" class="btn btn-success">Enviar Formularios</button>
+              <b-modal ok-title="ACTUALIZAR" cancel-title="CANCELAR" id="modal-lg" size="lg" title="Mensaje de Confirmacion" @ok="sendModificado()">
+                Recuerde que al enviar el formulario los datos se registraran y no podra volver a subir hasta que se haga la revision correspondiente.
+                <br/>
+                Desea confirmar la actualizacion de todos sus datos?
+              </b-modal>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="card-body">
         <div>
@@ -45,17 +80,30 @@
                 ></b-spinner>
               </div> -->
 
-            <!-- <div v-if="this.is_loading == false" class="text-center d-flex justify-content-center">
+            <div v-if="estado_actual === null" class="text-center d-flex justify-content-center">
                 <b-spinner
                   v-for="variant in variants"
                   :variant="variant"
                   :key="variant"
                   size="lg"
                 ></b-spinner>
-              </div>
-            </div> -->
-            <b-tabs pills card vertical>
+            </div>
 
+            <b-card v-if="estado_actual === 'PRIMERA ATENCION' || estado_actual === 'CORREGIDO' || estado_actual === 'MODIFICADO'">
+              <h3>Estamos revisando sus datos.</h3>
+              <h4>En los siguientes días le enviaremos un correo electronico en caso de que estén correctos sus datos o exista alguna observación.</h4>
+              <h5>Agradecemos su tiempo.</h5>
+            </b-card>
+            <b-card v-if="estado_actual === 'NUEVO'" style="background-color: #F9FBB2;">
+              <h4>Recuerde hacer click en el boton de enviar formulario, para registrar sus cambios.</h4>
+            </b-card>
+            <b-card v-if="estado_actual === 'OBSERVADO'" style="background-color: #FFCFD2">
+              <h4>Su Formulario fue Observado.</h4>
+            </b-card>
+            <b-card v-if="estado_actual === 'FINALIZADO'" style="background-color: #72E1D1;">
+              <h4>Su Formulario fue Finalizado con exito.</h4>
+            </b-card>
+            <b-tabs pills card vertical v-if="estado_actual === 'NUEVO' || estado_actual === 'OBSERVADO' || estado_actual === 'FINALIZADO'">
               <b-tab :active="step == 1" title="" title-item-class="mytab">
                 <template v-slot:title>
                   <div class="d-flex justify-content-between align-items-center">
@@ -122,15 +170,17 @@
                   <b-container fluid>
                     <b-alert show>
 
-                      <h4>Este formulario te permite registrar tus estudios y especializaciones. Por favor, completa los campos con la información relevante sobre tus logros académicos</h4>
+                      <h5>Por favor, complete el siguiente formulario con la información correspondiente a su documentos</h5>
 
                     </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DOCUMENTOS DE IDENTIDAD</h1> -->
-                      <tabs-doc-identidades :info_documento_principal="info_documento_principal"
-                        @registro-completado="completarTab(1)"
+                      <tabs-doc-identidades 
+                        :info_documento_principal="info_documento_principal"
+                        @registro-completado2="completarTabSolo(1)"
                         :info_documento_secundarios="info_documento_secundarios"
-                        :info_documentos_obs="info_documentos_obs" :persona_id="persona_id" :rol="rol"
+                        :info_documentos_obs="info_documentos_obs" 
+                        :persona_id="persona_id" :rol="rol"
                         :key="documento_key">
                       </tabs-doc-identidades>
                     </b-alert>
@@ -155,9 +205,12 @@
                     <b-alert show>Ubicaciones</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS LAS UBICACIONES</h1> -->
-                      <tabs-ubicaciones :ubicaciones="ubicaciones" :persona_id="persona_id" :rol="rol"
-                        @registro-completado="completarTab(2)"
-                        :key="ubicacion_key" :ubicaciones_obs="ubicaciones_obs">
+                      <tabs-ubicaciones 
+                                :ubicaciones="ubicaciones" 
+                                :persona_id="persona_id" :rol="rol"
+                                @registro-completado2="completarTabSolo(2)"
+                                :key="ubicacion_key" 
+                                :ubicaciones_obs="ubicaciones_obs">
                       </tabs-ubicaciones>
                     </b-alert>
                   </b-container>
@@ -186,7 +239,7 @@
                       <tabs-datos-principales-idioma :info_idioma_principal="info_idioma_principal"
                         :info_idioma_secundarios="info_idioma_secundarios" :info_idiomas_obs="info_idiomas_obs" :rol="rol"
                         :persona_id="persona_id" :key="idioma_key"
-                        @registro-completado="completarTab(3)"
+                        @registro-completado2="completarTabSolo(3)"
                         >
                       </tabs-datos-principales-idioma>
                     </b-alert>
@@ -212,9 +265,13 @@
                     <b-alert show><h5>Este formulario te permite subir tus capacitaciones y cursos. Registra aquí todas tus experiencias de aprendizaje para destacar tus habilidades y conocimientos adquiridos</h5></b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS TICs </h1> -->
-                      <tabs-datos-principales-tics :info_tics_principal="info_tics_principal"
-                        :info_tics_secundarios="info_tics_secundarios" :rol="rol" :persona_id="persona_id"
-                        @registro-completado="completarTab(4)"
+                      <tabs-datos-principales-tics 
+                        :info_tics_principal="info_tics_principal"
+                        :info_tics_secundarios="info_tics_secundarios" 
+                        :rol="rol" 
+                        :persona_id="persona_id"
+                        :info_tics_obs="info_tics_obs"
+                        @registro-completado2="completarTabSolo(4)"
                         >
                       </tabs-datos-principales-tics>
                     </b-alert>
@@ -242,7 +299,7 @@
                       <tabs-datos-principales-discapacidad :info_discapacidades="info_discapacidades"
                         :persona_id="persona_id" :rol="rol" :key="discapacidad_key"
                         :info_discapacidades_obs="info_discapacidades_obs"
-                        @registro-completado="completarTab(5)"
+                        @registro-completado2="completarTabSolo(5)"
                         >
                       </tabs-datos-principales-discapacidad>
                     </b-alert>
@@ -275,7 +332,7 @@
                       <tabs-estudios-realizado :info_estudios="info_estudios" :persona_id="persona_id"
                         :institucion_ubigeos="institucion_ubigeos" :rol="rol" :key="estudio_key"
                         :info_estudios_obs="info_estudios_obs"
-                        @registro-completado="completarTab(6)"
+                        @registro-completado="completarTab"
                         >
                       </tabs-estudios-realizado>
                     </b-alert>
@@ -313,7 +370,7 @@
                       <TabsGradoEstudiosNuevo :info_estudios="info_grado_estudios" :persona_id="persona_id"
                         :institucion_ubigeos="institucion_ubigeos_grados_academicos" :rol="rol" :key="estudio_key"
                         :info_grado_estudios_obs="info_grado_estudios_obs"
-                        @registro-completado="completarTab(7)"
+                        @registro-completado="completarTab"
                         >
                       </TabsGradoEstudiosNuevo>
                     </b-alert>
@@ -340,7 +397,7 @@
                       <TabsFamiliaresNuevo 
                         :info_familiares="info_familiares" :persona_id="persona_id" :rol="rol" :key="familia_key"
                         :info_familiares_obs="info_familiares_obs"
-                        @registro-completado="completarTab(8)"
+                        @registro-completado="completarTab"
                         >
                       </TabsFamiliaresNuevo>
                     </b-alert>
@@ -385,7 +442,7 @@
                       <!-- <h1>EL TAB PARA LOS DATOS VACUNACION</h1> -->
                       <tabs-vacunaciones :persona_id="persona_id" :info_vacunas="info_vacunas" :rol="rol"
                         :key="vacuna_key" :info_vacunas_obs="info_vacunas_obs"
-                        @registro-completado="completarTab(9)"
+                        @registro-completado="completarTab"
                         >
                       </tabs-vacunaciones>
                     </b-alert>
@@ -410,8 +467,12 @@
                     <b-alert show>Contacto de Emergencia</b-alert>
                     <b-alert variant="secondary" show>
                       <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
-                      <tabs-contacto-emergencia :persona_id="persona_id" :info_contacto="info_contacto" :rol="rol"
-                      @registro-completado="completarTab(10)"
+                      <tabs-contacto-emergencia 
+                        :persona_id="persona_id" 
+                        :info_contacto="info_contacto" 
+                        :rol="rol"
+                        :info_contacto_obs="info_contacto_obs"
+                        @registro-completado2="completarTabSolo(10)"
                       ></tabs-contacto-emergencia>
                     </b-alert>
                   </b-container>
@@ -433,10 +494,11 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Anexos</b-alert>
+                    <b-alert v-if="this.info_anexo_obs.observacion != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.info_anexo_obs.observacion }} </b-alert>
                     <b-alert variant="secondary" show>
 
                       <tabs-documentacion-anexo-cv :persona_id="persona_id" :info_cv="info_cv"
-                      @registro-completado="completarTab(11)"
+                      @registro-completado2="completarTabSolo(11)"
                       >
                       </tabs-documentacion-anexo-cv>
                     </b-alert>
@@ -449,49 +511,12 @@
                       <!-- TAB PARA LA FOTO -->
                       <tabs-documentacion-anexo-foto :persona_id="persona_id"
                         :info_foto="info_foto"
-                        @registro-completado="completarTab(11)"
+                        @registro-completado2="completarTabSolo(11)"
                         ></tabs-documentacion-anexo-foto>
                     </b-alert>
                   </b-container>
                 </b-card-text>
-
-                <!--<b-card-text>
-                  <b-container fluid>
-                    <b-alert variant="secondary" show>-->
-                <!-- TAB PARA LA PARTIDA DE NACIMIENTO -->
-                <!-- <tabs-documentacion-anexo-pn
-                        :persona_id="persona_id"
-                        :info_pn="info_pn"
-                      ></tabs-documentacion-anexo-pn>
-                    </b-alert>
-                  </b-container>
-                </b-card-text>-->
               </b-tab>
-              <!-- CV DOCENTES ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::-->
-
-              <!--DATOS PERSONAES-->
-
-
-
-
-
-
-
-
-
-              <!-- <b-tab :disabled="persona_id == null" title="Datos Medicos" title-item-class="mytab">
-                  <b-card-text>
-                    <b-container fluid>
-                      <b-alert variant="secondary" show>
-                        <tabs-datos-medicos
-                          :persona_id="persona_id"
-                          :info_datos_medicos="info_datos_medicos"
-                        >
-                        </tabs-datos-medicos>
-                      </b-alert>
-                    </b-container>
-                  </b-card-text>
-                </b-tab>                 -->
             </b-tabs>
           </b-card>
         </div>
@@ -499,6 +524,7 @@
       <!-- <h1>WELCOME TO THE SECRET SHOP</h1> -->
     </div>
   </admin-layout>
+
 </template>
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
@@ -534,6 +560,7 @@ import TabsDocenteCvPublicacion from "@/Layouts/TabsDocenteCvPublicacion";
 import TabsDocenteCvInvestigacion from "@/Layouts/TabsDocenteCvInvestigacion";
 import TabsDatosPrincipalesTics from "@/Layouts/TabsDatosPrincipalesTics";
 import StepperDocumentoIdentidad from "@/Layouts/StepperDocumentoIdentidad";
+import axios from "axios";
 
 export default {
   name: "trabajador.datos-personales.index",
@@ -556,6 +583,7 @@ export default {
     "institucion_ubigeos",
     "info_grado_estudios",
     "institucion_ubigeos_grados_academicos",
+    "info_tics",
     //OBSERVACIONES
     "personal_obs",
     "info_documentos_obs",
@@ -566,7 +594,9 @@ export default {
     "info_grado_estudios_obs",
     "info_familiares_obs",
     "info_vacunas_obs",
-    "info_tics",
+    "info_tics_obs",
+    "info_contacto_obs",
+    'info_anexo_obs',
     //NUEVOS TABs
     "info_documento_identidad",
     "documentoConDNI",
@@ -607,7 +637,9 @@ export default {
   },
   data() {
     return {
+      estado_actual: null,
       currentDate: new Date(),
+      mostrarModal: false,
       nombres_completos: "",
       variants: [
         // "primary",
@@ -686,8 +718,58 @@ export default {
     }
   },
   methods: {
-    completarTab(numeroDeTab) {
-      this.estadosTabs[numeroDeTab].completado = true;
+    async sendPrimeraAtencion(){
+      await this.sendEstado('PRIMERA ATENCION');
+    },
+    async sendCorregido(){
+      await this.sendEstado('CORREGIDO');
+    },
+    async sendModificado(){
+      await this.sendEstado('MODIFICADO');
+    },
+    async sendEstado(estado) {
+      const resp = await axios.put(`escalafon/validaciones/actualizar_estado/${this.info_validaciones.info_validacion_vacunaciones.validacion_id}`,{
+        estado: estado
+      });
+      if (resp.status === 200) { 
+        await this.getEstadoValidacionActual();
+      }
+    },
+    async getEstadoValidacionActual(){
+      const resp = await axios.get(`escalafon/validaciones/estado_validacion/${this.info_validaciones.info_validacion_vacunaciones.validacion_id}`);
+      this.estado_actual = resp.data;
+    },
+    showMsgBoxTwo() {
+        this.boxTwo = ''
+        this.$bvModal.msgBoxOk('Data was submitted successfully', {
+          title: 'Confirmation',
+          size: 'sm',
+          buttonSize: 'sm',
+          okVariant: 'success',
+          headerClass: 'p-2 border-bottom-0',
+          footerClass: 'p-2 border-top-0',
+          centered: true
+        })
+          .then(value => {
+            this.boxTwo = value
+          })
+          .catch(err => {
+            // An error occurred
+          })
+      },
+    completarTab(data) {
+      
+        if(data.arreglo!=null){
+          console.log("La data esR",data);
+          this.estadosTabs[data.numero].completado = data.arreglo.length > 0 ? true :false;
+          console.log("El estado es ", this.estadosTabs[data.numero].completado);
+        }
+       
+       
+    },  
+    completarTabSolo(numero) {
+      console.log("El valor del numero",numero);
+      this.estadosTabs[numero].completado = true;
     },
     show_mensaje(mensaje, status) {
       const h = this.$createElement;
@@ -773,6 +855,7 @@ export default {
   },
 
   created() {
+    this.getEstadoValidacionActual();
     // console.log("info_numeros", this.info_numeros);
 
     // console.log("ID_PERSONA",this.persona_id);
@@ -780,7 +863,7 @@ export default {
     // console.log("Documento",this.info_documentos);
 
     //Documento Identidad
-    
+    debugger;
     this.info_documentos.length != 0 ? this.estadosTabs[1].completado = true : this.estadosTabs[1].completado = false;
     this.ubicaciones.length != 0 ? this.estadosTabs[2].completado = true : this.estadosTabs[2].completado = false; 
     this.info_idiomas.length!=0? this.estadosTabs[3].completado = true : this.estadosTabs[3].completado = false; 
@@ -793,6 +876,7 @@ export default {
     this.info_contacto.length!=0? this.estadosTabs[10].completado = true : this.estadosTabs[10].completado = false;
     this.info_foto!=null || this.info_cv!=null? this.estadosTabs[11].completado = true : this.estadosTabs[11].completado = false;
     var a = this.declaracionHtml;
+    
     this.info_documentos.forEach(element => {
       if (element.descripcion == "DNI") {
         this.documento_identidad = element.numero_documento;
@@ -801,6 +885,7 @@ export default {
 
     this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
+      debugger;
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
     }

@@ -19,5 +19,6 @@ class TempCvExpDocencia extends Model
         'fecha_inicio',
         'fecha_fin',
         'archivo_id',
+        'info_validacion_id'
     ];
 }

@@ -49,12 +49,19 @@ class TempCvExpPublicacionController extends Controller
         //     'educacion' => 'required',         
         // ]);
 
+        // $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+        // ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        // ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        // ->where('personas.correo_institucional', auth()->user()->email)->get()
+        // ->where('tipo_validacion_id',9)->first();
+        //  $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',16)->first();
     
         $newData = $request->all();
         $form_publicacion = json_decode($newData['publicacion']);
@@ -67,7 +74,7 @@ class TempCvExpPublicacionController extends Controller
                 foreach($form_publicacion as $data){            
                     //  $jsonData = json_encode($data, JSON_PRETTY_PRINT);
                      $registro_publicacion = new TempCvExpPublicacion;
-                     $registro_publicacion->temp_info_cv_id = $info_info_cv->id;
+                     $registro_publicacion->info_validacion_id = $info_validacion->id;
                      $registro_publicacion->titulo = $data->titulo;
                      $registro_publicacion->co_autores = $data->co_autores;
                      $registro_publicacion->DOI_URL = $data->DOI_URL;
@@ -123,12 +130,18 @@ class TempCvExpPublicacionController extends Controller
         $newData = $request->all();
         $form_publicacion = json_decode($newData['publicacion']);
         $form_documentos = $request->file('documentos');
+        // $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+        // ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        // ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        // ->where('personas.correo_institucional', auth()->user()->email)->get()
+        // ->where('tipo_validacion_id',9)->first();
+        //  $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',16)->first();
     
         try{
             $j = 0;
@@ -179,7 +192,7 @@ class TempCvExpPublicacionController extends Controller
                     
                     $jsonData1 = json_encode($data, JSON_PRETTY_PRINT);
                     $registro_publicacion = new TempCvExpPublicacion;
-                    $registro_publicacion->temp_info_cv_id = $info_info_cv->id;
+                    $registro_publicacion->info_validacion_id = $info_validacion->id;
                     $registro_publicacion->titulo = $data->titulo;
                     $registro_publicacion->co_autores = $data->co_autores;
                     $registro_publicacion->DOI_URL = $data->DOI_URL;
@@ -217,11 +230,12 @@ class TempCvExpPublicacionController extends Controller
                 } 
             }   
             \DB::commit();
-            $info_publicacion = TempInfoCv::select('temp_cv_exp_publicaciones.*')
-            ->join('temp_cv_exp_publicaciones', 'temp_cv_exp_publicaciones.temp_info_cv_id', '=', 'temp_info_cvs.id')     
-            ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
-            ->orderBy('temp_cv_exp_publicaciones.id', 'ASC')
-            ->get();
+            $info_publicacion = TempCvExpPublicacion::where('info_validacion_id',$info_validacion->id)->get();
+            // $info_publicacion = TempInfoCv::select('temp_cv_exp_publicaciones.*')
+            // ->join('temp_cv_exp_publicaciones', 'temp_cv_exp_publicaciones.temp_info_cv_id', '=', 'temp_info_cvs.id')     
+            // ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
+            // ->orderBy('temp_cv_exp_publicaciones.id', 'ASC')
+            // ->get();
          
             $msg = "Datos de Publicación actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg,'listaPublicacion'=>$info_publicacion]);
@@ -277,6 +291,27 @@ class TempCvExpPublicacionController extends Controller
             return $cadena;
     }
 
+    public function eliminarPublicacion(Request $request, TempCvExpPublicacion $publicacion)
+    {
+        \Log::info("Ingrese a experiencia");
+      
+        if ($publicacion->delete()) {
+            $msg = 'Registro eliminado con éxito';
+       } else {
+            $msg = 'No se pudo eliminar la Publicación';
+       }
+       $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+       ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+       ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+       ->where('validaciones.formulario_validacion_tipo_id','=',2)
+       ->where('personas.correo_institucional', auth()->user()->email)
+       ->where('tipo_validacion_id',16)->first();
+       $listaPublicacion = TempCvExpPublicacion::where('info_validacion_id',$info_validacion->id)->get();
+
+         //$msg = "Documento eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $msg,'listaPublicacion'=>$listaPublicacion]);
+
+    }
     /**
      * Display the specified resource.
      *

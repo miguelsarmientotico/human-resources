@@ -2,22 +2,24 @@
   <admin-layout>
     <div class="card">
       <div class="card-header">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Inicio</inertia-link>
-          </li>
-          <li v-if="validacion_estado == 1" class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 1)">Lista de Validaciones Por Atender</inertia-link>
-          </li>
-          <li v-if="validacion_estado == 3" class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 3)">Lista de Validaciones Observados</inertia-link>
-          </li>
-          <li v-if="validacion_estado == 2" class="breadcrumb-item">
-            <inertia-link :href="route('escalafon.validaciones.specific', 2)">Lista de Validaciones Atendidos</inertia-link>
-          </li>
-        </ol>
+        Seleccione el formulario a validar:
+          <b-button 
+            :variant="formValidacionTipo==='DATOS PERSONALES' ? 'primary' : 'secondary'"
+            @click="cambiarFormValidacionTipo('DATOS PERSONALES')"
+          >
+            Datos Personales
+            <b-icon v-if="formValidacionTipo==='DATOS PERSONALES'" icon="check-lg" aria-hidden="true" variant="success"></b-icon>
+          </b-button>
+          <b-button 
+            :variant="formValidacionTipo==='CV' ? 'primary' : 'secondary'"
+            @click="cambiarFormValidacionTipo('CV')"
+          >
+            CV
+            <b-icon v-if="formValidacionTipo==='CV'" icon="check-lg" aria-hidden="true" variant="success"></b-icon>
+          </b-button>
       </div>
-      <div class="pr-1 mt-3 mr-3">
+      <div>
+        Tipo de Validacion Actual: <span class="primary">{{ formValidacionTipo }}</span>
       </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
@@ -91,9 +93,6 @@
           <template v-slot:cell(persona)="data">
               {{data.item.persona.nombres}} {{data.item.persona.apellido_paterno}} {{data.item.persona.apellido_materno}}
           </template>
-          <template v-slot:cell(estado_validacion)="data">
-              {{data.item.estado_validacion.nombre}} 
-          </template>
           <template v-slot:cell(updated_at)="data">
               {{data.item.updated_at.substring(0,10)}} / {{data.item.updated_at.substring(11,19)}}
           </template>
@@ -103,7 +102,7 @@
           </template>
           <template v-slot:cell(acciones)="row">
             <inertia-link
-              v-if="!row.item.deleted_at"
+              v-if="!row.item.deleted_at && estado_validacion !== 'NUEVO' && estado_validacion !== 'OBSERVADO' && estado_validacion !== 'FINALIZADO'"
               class="btn btn-primary btn-sm"
               :href="route('escalafon.tabs_validaciones.show_tabs', row.item.id)"
             >
@@ -148,15 +147,18 @@
 
 <script>
 import AdminLayout from "@/Layouts/AdminLayout";
-import { useAdminNavStore } from '@/Store/admin-nav';
+//import { useAdminNavStore } from '@/Store/admin-nav';
+import { useValidacionListStateStore } from "../../../Store/ValidacionLIstState";
+const store = useValidacionListStateStore();
 export default {
   name: "escalafon.validaciones.index",
-  props:['validaciones', 'validacion_estado'],
+  props:['estado_validacion'],
   components: {
     AdminLayout,
   },
   data() {
     return {
+      formValidacionTipo: '',
       fields: [
         {
           key: "id",
@@ -165,7 +167,6 @@ export default {
           class: "text-center",
         },
         { key: "persona", label: "Persona", class: "text-center", sortable: true },
-        { key: "estado_validacion", label: "Estado de Validacion", class: "text-center", sortable: true },
         { key: "updated_at", label: "Fecha/Hora", class: "text-center", sortable: true },
         { key: "condicion", label: "Condición", class: "text-center", sortable: true },
         { key: "acciones", label: "Acciones", class: "text-center" },
@@ -181,22 +182,27 @@ export default {
       filter: null,
     };
   },
+  mounted(){
+    const store = useValidacionListStateStore();
+    this.formValidacionTipo = store.getFormValidacionTipo;
+    console.log('store', store.getFormValidacionTipo);
+  },
   created() {
-    console.log("validaciones",this.validaciones);
-    console.log("validacion_estado",this.validacion_estado);
+    console.log("estado_validacion",this.estado_validacion);
   },
   methods: {
-
-    getElementTable(parent_id) {
-      const item = this.validaciones.find(element => element.id === parent_id);
-      return typeof(item) === 'undefined' ? "": item.nombre;
-    },
     refreshTable() {
       this.$refs.tbl_validaciones.refresh();
     },
+    cambiarFormValidacionTipo(tipo){
+      const store = useValidacionListStateStore();
+      store.updateFormValidacionTipo(tipo);
+      this.formValidacionTipo = tipo;
+      this.refreshTable();
+    },
     myProvider(ctx) {
 
-      let params = "?page=" + ctx.currentPage + "&size=" + ctx.perPage + "&estado_validacion=" + this.validacion_estado;
+      let params = "?form_validacion_tipo=" + this.formValidacionTipo + "&estado_validacion=" + this.estado_validacion + "&page=" + ctx.currentPage + "&size=" + ctx.perPage;
 
       if (ctx.filter !== "" && ctx.filter !== null) {
         params += "&filter=" + ctx.filter;
@@ -206,10 +212,10 @@ export default {
         params += "&sortby=" + ctx.sortBy + "&sortdesc=" + ctx.sortDesc;
       }
 
-      const promise = axios.get(`escalafon/validaciones${params}`);
+      const promise = axios.get(`escalafon/validaciones/estado_validacion${params}`);
 
       return promise.then((response) => {
-        const legajos = response.data.data;
+        const legajos = Object.values(response.data.data);
         this.totalRows = response.data.total;
         return legajos || [];
       });

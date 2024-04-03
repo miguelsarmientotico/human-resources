@@ -41,13 +41,13 @@
             <b-col>
                 <b-row>
                       <b-col
-                      class="text-right">
-                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
-                        <!-- <b-button 
-                        style="background-color:white; border-color:white" @click="remove(i)" size="sm">
-                          <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button> -->
+                        class="text-right">
+                        <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
                       </b-col>
+                      <b-button v-if="input.id" variant="danger" size="sm" title="Eliminar"
+                        @click="eliminar(input.id, i)">
+                        <b-icon icon="trash"></b-icon>
+                      </b-button>
                     
                 </b-row>
                 <b-row>
@@ -411,6 +411,43 @@ export default {
     this.menbresiaForm.splice(index, 1);
     this.$forceUpdate();
   },
+  eliminar(item, index) {
+            this.$bvModal
+                .msgBoxConfirm("¿Estás seguro de querer eliminar la Membresia?", {
+                    title: "Eliminar Membresia",
+                    okVariant: "danger",
+                    okTitle: "SI",
+                    cancelTitle: "NO",
+                    centered: true,
+                })
+                .then((value) => {
+                    if (value) {
+                        // Realizar la solicitud DELETE con Axios
+                        console.log("Ingrese");
+                        axios
+                            .post(route("trabajador.eliminar-membresia-docente", item))
+                            .then((response) => {
+                                // this.accion = "Mostrar";
+                                var j = 0;
+                                response.data.listaMembresia.forEach(element => {
+                                    this.menbresiaForm[j].id = element.id;
+                                    this.menbresiaForm[j].remove = false;
+                                    j++;
+                                });
+                                this.idx--;
+                                this.menbresiaForm.splice(index, 1);
+                                this.show_mensaje(response.data.mensaje, response.data.status);
+                                this.$emit('registro-completado',{numero:8,arreglo:this.menbresiaForm});
+                                this.$forceUpdate();
+
+                            })
+                            .catch((error) => {
+                                this.$forceUpdate();
+                                console.log("Error: " + error);
+                            });
+                    }
+                });
+        },
   onTabChange(newTab) {
       this.currentTab = newTab; // Actualizar el índice de la pestaña activa.
       if(this.menbresiaForm[this.currentTab].id != null){
@@ -544,6 +581,7 @@ export default {
           this.show_mensaje(response.data.mensaje, response.data.status);
           // console.log("Mi lista de estudios",response.data.listaEstudios);
           var j=0;
+          this.$emit('registro-completado',{arreglo:response.data.listaMembresia,numero:8});
           response.data.listaMembresia.forEach(element => {
             this.menbresiaForm[j].id =element.id;
             this.menbresiaForm[j].archivo_id = element.archivo_id;
@@ -553,7 +591,7 @@ export default {
           });
           this.$forceUpdate();
         this.estado_input = false;
-          console.log("Lista es ",this.menbresiaForm);
+          // console.log("Lista es ",this.menbresiaForm);
         }
       })
       .catch((error) => {
@@ -597,6 +635,7 @@ export default {
         this.accion = "Mostrar";
         console.log("Ingrese");
         var j = 0;
+        this.$emit('registro-completado',{arreglo:response.data.listaMembresia,numero:8});
         response.data.listaMembresia.forEach(element => {
             this.menbresiaForm[j].id =element.id;
             this.menbresiaForm[j].archivo_id = element.archivo_id;

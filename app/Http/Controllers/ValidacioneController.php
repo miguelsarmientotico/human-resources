@@ -11,19 +11,9 @@ use Illuminate\Support\Facades\Hash;
 class ValidacioneController extends Controller
 {
 
-  public function index_specific($validacion_estado)
+  public function index_specific($estado_validacion)
   {
-    $query = Validacione::with("persona", "estado_validacion")
-      ->select('*')
-      ->where('estado_validacion_id', $validacion_estado);
-    if($validacion_estado === 2){
-      $query = $query->orderBy('updated_at', 'ASC');
-    }
-    else {
-      $query = $query->orderBy('updated_at', 'DESC');
-    }
-    $validaciones = $query->get();
-    return Inertia::render('Escalafon/Validaciones/Listar', compact('validaciones', 'validacion_estado'));
+    return Inertia::render('Escalafon/Validaciones/Listar', compact('estado_validacion'));
   }  
 
   public function index(Request $request)
@@ -282,4 +272,5 @@ class ValidacioneController extends Controller
       ->orderBy('id', 'ASC')
       ->get();
   }
+
 }

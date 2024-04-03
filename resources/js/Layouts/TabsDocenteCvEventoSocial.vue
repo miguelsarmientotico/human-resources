@@ -18,13 +18,13 @@
             <b-col>
                 <b-row>
                       <b-col
-                      class="text-right">
-                      <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
-                        <!-- <b-button 
-                        style="background-color:white; border-color:white" @click="remove(i)" size="sm">
-                          <b-icon icon="x-circle" size="lg" variant="danger"></b-icon>
-                        </b-button> -->
+                        class="text-right">
+                        <b-button v-if="input.remove" variant="danger"  @click="remove(i)">Cerrar</b-button>
                       </b-col>
+                      <b-button v-if="input.id" variant="danger" size="sm" title="Eliminar"
+                        @click="eliminar(input.id, i)">
+                        <b-icon icon="trash"></b-icon>
+                    </b-button>
                     
                 </b-row>
                 <!--INICIOOOOOOOOOO-->
@@ -974,6 +974,43 @@ export default {
     this.eventoSocialForm.splice(index, 1);
     this.$forceUpdate();
   },
+  eliminar(item, index) {
+            this.$bvModal
+                .msgBoxConfirm("¿Estás seguro de querer eliminar la Actividad?", {
+                    title: "Eliminar Actividad",
+                    okVariant: "danger",
+                    okTitle: "SI",
+                    cancelTitle: "NO",
+                    centered: true,
+                })
+                .then((value) => {
+                    if (value) {
+                        // Realizar la solicitud DELETE con Axios
+                        console.log("La actividad a eliminar",item);
+                        axios
+                            .post(route("trabajador.eliminar-actividad-docente", item))
+                            .then((response) => {
+                                // this.accion = "Mostrar";
+                                var j = 0;
+                                response.data.listaSocial.forEach(element => {
+                                    this.eventoSocialForm[j].id = element.id;
+                                    this.eventoSocialForm[j].remove = false;
+                                    j++;
+                                });
+                                this.idx--;
+                                this.eventoSocialForm.splice(index, 1);
+                                this.show_mensaje(response.data.mensaje, response.data.status);
+                                this.$emit('registro-completado',{numero:4,arreglo:this.eventoSocialForm});
+                                this.$forceUpdate();
+
+                            })
+                            .catch((error) => {
+                                this.$forceUpdate();
+                                console.log("Error: " + error);
+                            });
+                    }
+                });
+        },
   handleTipoActividadChange(valor,objeto) {
     // Your event handling logic goes here
     const selectedValue = valor;
@@ -1151,8 +1188,6 @@ export default {
     await axios
       .post(`api/grad_tipos_academicos/tipo-grados`)
       .then(response => {
-        console.log("LA DATA ES",response.data);
-        debugger;
         this.grados = response.data;
       })
       .catch(function (error) {
@@ -1235,6 +1270,7 @@ export default {
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
           var j=0;
+          this.$emit('registro-completado',{arreglo:response.data.lista_evento_social,numero:4});
           response.data.lista_evento_social.forEach(element => {
             this.eventoSocialForm[j].id =element.id;
             this.eventoSocialForm[j].archivo_id = element.archivo_id;
@@ -1244,7 +1280,7 @@ export default {
           });
           this.$forceUpdate();
           this.estado_input=false;
-          console.log("Lista es ",this.eventoSocialForm);
+          // console.log("Lista es ",this.eventoSocialForm);
         }
       })
       .catch((error) => {
@@ -1279,6 +1315,7 @@ export default {
         this.accion = "Mostrar";
         console.log("Actualizandooooo");
         var j = 0;
+        this.$emit('registro-completado',{arreglo:response.data.lista_evento_social,numero:4});
         response.data.lista_evento_social.forEach(element => {
             this.eventoSocialForm[j].id =element.id;
             this.eventoSocialForm[j].archivo_id = element.archivo_id;

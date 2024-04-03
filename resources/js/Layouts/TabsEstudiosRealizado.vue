@@ -7,12 +7,12 @@
         header-bg-variant="secondary"
         header-text-variant="white"
     >
-    <b-alert v-if="this.observaciones!=null && this.observaciones.length > 3" show variant="danger" style="margin-bottom: 0rem;"><b>Observación: </b>{{ this.observaciones }} </b-alert>
-      
+    <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+        
       <b-tabs card v-model="tabSeleccionado">
         
         <b-tab v-for="(item, index) in tabs" :key="'dyn-tab-' + index"
-          :title="item.escuela_grado ? item.escuela_grado : 'Nuevo Estudio'" active title-item-class="mytab">
+          :title="item.escuela_grado ? 'Estudio '+(index+1) : 'Nuevo Estudio'" active title-item-class="mytab">
           <div class="d-flex justify-content-end">
             <b-button variant="link" class="ml-0" @click="showMsgBoxDelete(item)">
                 <span class="d-flex align-items-center">
@@ -35,10 +35,10 @@
               </b-form-group>
             </b-col>
             <b-col>
-              <b-form-group label-size="sm" id="input-group-20" label="Descripcion del Estudio Realizado:"
-                label-for="input-2" class="label" invalid-feedback="Debe ingresar la descripción">
+              <b-form-group label-size="sm" id="input-group-20" label="Ingrese descripción del estudio"
+                label-for="input-2" class="label" invalid-feedback="Descripción del estudios realizado">
                 <b-form-input v-model="item.escuela_grado" id="input-2" size="sm" class="input"
-                  placeholder="Ingrese descripcion del grado" autocomplete="off" trim
+                  placeholder="Ingrese descripción" autocomplete="off" trim
                   :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'" :state="validar_escuela(item.escuela_grado, item)"></b-form-input>
               </b-form-group>
             </b-col>
@@ -73,8 +73,8 @@
           </template>
           <b-row>
             <b-col cols="4">
-              <b-form-group label-size="sm" id="input-group-20" label="Descripcion del Estudio Realizado:"
-                label-for="input-2" class="label" invalid-feedback="Debe ingresar la descripción">
+              <b-form-group label-size="sm" id="input-group-20" label="Fecha:"
+                label-for="input-2" class="label" invalid-feedback="Debe ingresar fecha">
                 <b-form-input v-model="item.fecha_obtencion" type="date" placeholder="Fijar fecha" locale="es-ES" trim
                   :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'" :state="validar_select(item.fecha_obtencion, item)"></b-form-input>
               </b-form-group>
@@ -155,6 +155,11 @@
                       </div>
                     </div>
                   </div>
+                  <b-col cols="12" class="d-flex justify-content-center">
+                    <!-- AQUI UN PROGRESS BAR INFINITO -->
+                    <b-spinner  variant="primary" ></b-spinner>
+                    <br><br>
+                  </b-col>
                 </div>
               </b-card-body>
             </b-row>
@@ -212,6 +217,7 @@ export default {
   data() {
     return {
       tabSeleccionado: 0,
+      // load:false,
       grados: [],
       departamentos: [],
       provincias: [],
@@ -219,7 +225,7 @@ export default {
       instituciones: [],
       tabs: [],
       state_registro: false,
-      observaciones: "S/O",
+      observaciones: null,
     }
   },
   computed: {
@@ -228,6 +234,8 @@ export default {
   created() {
     this.getGrados();
     this.loadDepartamentos();
+    this.load=false;
+    console.log(this.info_estudios_obs);
     if(this.info_estudios_obs != null) this.observaciones = this.info_estudios_obs.observacion;
     if (this.info_estudios.length) {
       this.info_estudios.forEach((element) => {
@@ -352,6 +360,7 @@ export default {
             console.log("Error: " + error);
           });
       } else {
+        //this.load = true;
         axios
           .post("trabajador/registrar-estudio", formData, config)
           .then((response) => {
@@ -359,7 +368,8 @@ export default {
               this.estudio_id = response.data.estudio_id;
               this.tabs[index].id = this.estudio_id;
               this.tabs[index].accion = "Mostrar";
-              this.$emit('registro-completado');
+              this.$emit('registro-completado',{ numero: 6, arreglo: this.tabs });
+              // this.load = false;
               this.show_mensaje(response.data.mensaje, response.data.status);
 
             }
@@ -394,13 +404,15 @@ export default {
             console.log("Error: " + error);
           });
       } else {
+        //this.load = true;
         axios
           .post(route("trabajador.actualizar_estudio", item.id), formData, config)
           .then((response) => {
             if (response.data.status) {
               this.tabs[index].accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.$emit('registro-completado');
+              this.$emit('registro-completado',{ numero: 6, arreglo: this.tabs });
+              //this.load = false;
 
             }
           })
@@ -416,7 +428,7 @@ export default {
           .then((response) => {
             if (response.data.status) {
               this.show_mensaje(response.data.mensaje, response.data.status);
-
+              this.$emit('registro-completado',{ numero: 6, arreglo: this.tabs });
             }
           })
           .catch((error) => {
@@ -505,7 +517,7 @@ export default {
       this.boxTwo = ''
           if(item.id){
             this.boxTwo = ''
-            this.$bvModal.msgBoxConfirm('Estas seguro de querer el Estudio?.', {
+            this.$bvModal.msgBoxConfirm('Estas seguro de querer eliminar el Estudio?.', {
             title: 'Eliminar/Cerrar-Estudio',
             size: 'sm',
             buttonSize: 'sm',

@@ -49,12 +49,20 @@ class TempCvExpCargoController extends Controller
         //     'educacion' => 'required',         
         // ]);
 
+
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',12)->first();
+
+        // $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+        // ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        // ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        // ->where('personas.correo_institucional', auth()->user()->email)->get()
+        // ->where('tipo_validacion_id',9)->first();
+        //  $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
     
         $newData = $request->all();
         $form_educacion = json_decode($newData['cargos']);
@@ -67,7 +75,7 @@ class TempCvExpCargoController extends Controller
                 foreach($form_educacion as $data){            
                     //  $jsonData = json_encode($data, JSON_PRETTY_PRINT);
                      $registro_cargo = new TempCvExpCargo;
-                     $registro_cargo->temp_info_cv_id = $info_info_cv->id;
+                     $registro_cargo->info_validacion_id = $info_validacion->id;
                      $registro_cargo->institucion = $data->institucion;
                      $registro_cargo->cargo = $data->cargo;
                      $registro_cargo->fecha_inicio = $data->fecha_inicio;
@@ -121,12 +129,14 @@ class TempCvExpCargoController extends Controller
         $newData = $request->all();
         $form_educacion = json_decode($newData['cargos']);
         $form_documentos = $request->file('documentos');
+
+        
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',12)->first();
     
         try{
             $j = 0;
@@ -176,8 +186,8 @@ class TempCvExpCargoController extends Controller
                     
                     $jsonData1 = json_encode($data, JSON_PRETTY_PRINT);
                     $registro_cargo = new TempCvExpCargo;
-                    $registro_cargo->temp_info_cv_id = $info_info_cv->id;
                     $registro_cargo->institucion = $data->institucion;
+                    $registro_cargo->info_validacion_id = $info_validacion->id;
                     $registro_cargo->cargo = $data->cargo;
                     $registro_cargo->fecha_inicio = $data->fecha_inicio;
                     $registro_cargo->fecha_fin = $data->fecha_fin;
@@ -212,11 +222,12 @@ class TempCvExpCargoController extends Controller
                 } 
             }   
             \DB::commit();
-            $lista_cargos = TempInfoCv::select('temp_cv_exp_cargos.*')
-                ->join('temp_cv_exp_cargos', 'temp_cv_exp_cargos.temp_info_cv_id', '=', 'temp_info_cvs.id')     
-                ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
-                ->orderBy('temp_cv_exp_cargos.id', 'ASC')
-                ->get();
+            $lista_cargos = TempCvExpCargo::where('info_validacion_id',$info_validacion->id)->get();
+            // $lista_cargos = TempInfoCv::select('temp_cv_exp_cargos.*')
+            //     ->join('temp_cv_exp_cargos', 'temp_cv_exp_cargos.temp_info_cv_id', '=', 'temp_info_cvs.id')     
+            //     ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
+            //     ->orderBy('temp_cv_exp_cargos.id', 'ASC')
+            //     ->get();
          
             $msg = "Datos de Cargo actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg,'listaCargo'=>$lista_cargos]);
@@ -271,6 +282,25 @@ class TempCvExpCargoController extends Controller
             );
             
             return $cadena;
+    }
+    public function eliminarCargo(Request $request, TempCvExpCargo $cargo)
+    {
+        if ($cargo->delete()) {
+            $msg = 'Registro eliminado con éxito';
+       } else {
+            $msg = 'No se pudo eliminar el cargo';
+       }
+       $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+       ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+       ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+       ->where('validaciones.formulario_validacion_tipo_id','=',2)
+       ->where('personas.correo_institucional', auth()->user()->email)
+       ->where('tipo_validacion_id',11)->first();
+       $listaCargo = TempCvExpCargo::where('info_validacion_id',$info_validacion->id)->get();
+
+         //$msg = "Documento eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $msg,'listaCargo'=>$listaCargo]);
+
     }
     /**
      * Display the specified resource.

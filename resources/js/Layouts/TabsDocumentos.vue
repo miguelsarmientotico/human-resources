@@ -53,7 +53,7 @@
                 trim
               ></b-form-input>
               <label>
-                <p v-b-modal.modal-1 class="text-primary">¿Si mi documento no tiene numero?</p>
+                <p v-b-modal.modal-1 class="text-primary">¿Si mi documento no tiene número?</p>
               </label>
             </b-form-group>
           </b-col>
@@ -460,7 +460,7 @@ export default {
   },
   methods: {
     validar(){
-      this.estado_boton_registro = true;
+      
       this.state_registro = true;
 
       if(this.validar_tipoD == false || this.validar_numD == false  || this.validar_discapacidadT == false )
@@ -478,6 +478,7 @@ export default {
           return;
         }
       }
+      this.estado_boton_registro = true;
       if(this.statusCaducidad){
         this.documentoForm.fecha_vencimiento = null;
       }

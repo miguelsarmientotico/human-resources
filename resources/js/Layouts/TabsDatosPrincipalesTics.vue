@@ -2,6 +2,7 @@
     <div>
       <b-card no-body>
         <!-- <b-alert v-if="this.observaciones != 'S/O'" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert> -->
+        <b-alert v-if="this.observaciones!=null && this.observaciones.length > 3" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
         <b-tabs card lazy>
           <b-tab :title="'Capacitación principal'">
             <tabs-tics 
@@ -71,6 +72,7 @@
        info_tics_principal: Object,
        info_tics_secundarios: Array,
        rol: Number,
+       info_tics_obs: Object,
     },
     data() {
       return {
@@ -81,14 +83,14 @@
         tabCounter: 1,
         info_tics_principal_temp:null,
         info_tics_secundarios_temp:[],
-        observaciones: "S/O",
+        observaciones: null,
       };
     },
     created() {
   
       // if(this.info_idiomas_obs != null) this.observaciones = this.info_idiomas_obs.observacion;
       //debugger;
-      
+      if(this.info_tics_obs != null) this.observaciones = this.info_tics_obs.observacion;
       this.tabs=[];
       this.info_tics_principal_temp = this.info_tics_principal;
       this.info_tics_secundarios_temp = this.info_tics_secundarios;
@@ -140,7 +142,7 @@
     },
     methods: {
       emitirPadre(){
-        this.$emit('registro-completado');
+        this.$emit('registro-completado2');
       },
       closeTab(x) {
         this.tabs.splice(x - 1, 1);

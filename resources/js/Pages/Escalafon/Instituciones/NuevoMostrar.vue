@@ -59,6 +59,7 @@
             La institucion esta fuera del Peru?
           </b-form-checkbox>
           <div v-if="!status">
+            {{ ubigeosLocales.departamento }}
             <b-form-group id="input-group-2" label="Departamento:" label-for="input-2">
               <b-form-select 
                 id="input-10" 
@@ -205,33 +206,28 @@ export default {
     };
   },
   created() {
+    
     if (!this.institucione || !this.institucione.id) {
       this.accion = "Crear";
     } else {
-      console.log(this.institucione);
+      
       this.institucionForm = {
         descripcion: this.institucione.descripcion,
         tipo_institucion_id: this.institucione.tipo_institucion_id,
         ubigeo_id: this.institucione.ubigeo_id,
       };
       const nacionalidad = this.ubigeos.find(element => element.id === this.institucione.ubigeo_id);
-      console.log('nacionalidad',nacionalidad);
       this.status = !nacionalidad.flag_upda;
-      console.log('status',this.status);
       if(nacionalidad.flag_upda){
-        console.log('peru');
         const ubigeoDistrito = this.ubigeos.find(element => element.id===this.institucione.ubigeo_id);
-        console.log('ubigeo distrito',ubigeoDistrito);
         const ubigeoProvincia = this.ubigeos.find(element => element.id===ubigeoDistrito.parent_id);
-        console.log('ubigeo provincia',ubigeoProvincia);
         const ubigeoDepartamento = this.ubigeos.find(element => element.id===ubigeoProvincia.parent_id);
-        console.log('ubigeo departamento',ubigeoDepartamento);
         const ubigeoPais = this.ubigeos.find(element => element.id===ubigeoDepartamento.parent_id);
-        console.log('ubigeo distrito',ubigeoPais);
+
         this.ubigeosLocales = {
           distrito: ubigeoDistrito.id,
-          provincia: ubigeoDepartamento.id,
-          departamento: ubigeoProvincia.id,
+          provincia: ubigeoProvincia.id,
+          departamento: ubigeoDepartamento.id,
           pais: ubigeoPais.id,
         }
       }
@@ -253,6 +249,8 @@ export default {
       return this.ubigeos.filter(ubigeo => ubigeo.id!==1 && ubigeo.parent_id===null && ubigeo.flag_upda!==true );
     },
     getUbigeos(uSelected){
+      debugger;
+      console.log("Ubigeoss.."+uSelected,this.ubigeos.filter(ubigeo => ubigeo.parent_id===uSelected));
       return this.ubigeos.filter(ubigeo => ubigeo.parent_id===uSelected);
     },
     registrar() {

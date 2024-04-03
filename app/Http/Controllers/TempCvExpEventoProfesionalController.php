@@ -49,16 +49,23 @@ class TempCvExpEventoProfesionalController extends Controller
         //     'educacion' => 'required',         
         // ]);
 
+        // $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+        // ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        // ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        // ->where('personas.correo_institucional', auth()->user()->email)->get()
+        // ->where('tipo_validacion_id',9)->first();
+        //  $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',17)->first();
     
         $newData = $request->all();
         $form_evento = json_decode($newData['evento']);
         $form_documentos = $request->file('documentos');
+        \Log::info("Entre2222");
         try {
             \DB::beginTransaction();
             $lista_estudios = [];      
@@ -67,11 +74,16 @@ class TempCvExpEventoProfesionalController extends Controller
                 foreach($form_evento as $data){            
                     //  $jsonData = json_encode($data, JSON_PRETTY_PRINT);
                      $registro_evento = new TempCvExpEventoProfesional;
-                     $registro_evento->temp_info_cv_id = $info_info_cv->id;
-                     $registro_evento->tipo_actividad = $data->tipo_actividad;
+                     $registro_evento->info_validacion_id = $info_validacion->id;
+                     $registro_evento->tipo_actividad = "";
                      $registro_evento->tipo_participacion = $data->tipo_participacion;
-                     $registro_evento->fecha = $data->fecha;
-                     
+                     $registro_evento->fecha = '01/01/01';
+                     $registro_evento->financiamiento = $data->financiamiento;
+                     $registro_evento->institucion = $data->institucion;
+                     $registro_evento->finalidad = $data->finalidad;
+                     $registro_evento->resolucion = $data->resolucion;
+                     $registro_evento->duracion = $data->duracion;
+
                      if ($form_documentos[$j]) {
                         $tipo_documento_legajo = TipoDocumentoLegajo::find(12);
                         //Nombre del Documento
@@ -108,7 +120,7 @@ class TempCvExpEventoProfesionalController extends Controller
 
         } catch (\Exception $e) {
             \DB::rollBack();
-            \Log::warning('TempCvEstudioController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            \Log::warning('TempCvExpEventoProfesionalController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
             $msg = "No se pudo registrar los Datos los Estudios.";
             return response()->json(['status' => false, 'mensaje' => $msg, 'persona_id' => null]);
         }
@@ -121,12 +133,18 @@ class TempCvExpEventoProfesionalController extends Controller
         $newData = $request->all();
         $form_evento = json_decode($newData['evento']);
         $form_documentos = $request->file('documentos');
+        // $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+        // ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        // ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        // ->where('personas.correo_institucional', auth()->user()->email)->get()
+        // ->where('tipo_validacion_id',9)->first();
+        //  $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',17)->first();
     
         try{
             $j = 0;
@@ -174,10 +192,15 @@ class TempCvExpEventoProfesionalController extends Controller
                     
                     $jsonData1 = json_encode($data, JSON_PRETTY_PRINT);
                     $registro_evento = new TempCvExpEventoProfesional;
-                    $registro_evento->temp_info_cv_id = $info_info_cv->id;
-                    $registro_evento->tipo_actividad = $data->tipo_actividad;
+                    $registro_evento->info_validacion_id = $info_validacion->id;
+                    $registro_evento->tipo_actividad = "";
                     $registro_evento->tipo_participacion = $data->tipo_participacion;
-                    $registro_evento->fecha = $data->fecha;
+                    $registro_evento->fecha = '01/01/01';
+                    $registro_evento->financiamiento = $data->financiamiento;
+                    $registro_evento->institucion = $data->institucion;
+                    $registro_evento->finalidad = $data->finalidad;
+                    $registro_evento->resolucion = $data->resolucion;
+                    $registro_evento->duracion = $data->duracion;
                     
                    if ($data->update_file && $form_documentos[$j]) {
                    
@@ -209,11 +232,12 @@ class TempCvExpEventoProfesionalController extends Controller
                 } 
             }   
             \DB::commit();
-            $info_eventos = TempInfoCv::select('temp_cv_exp_evento_profesionales.*')
-            ->join('temp_cv_exp_evento_profesionales', 'temp_cv_exp_evento_profesionales.temp_info_cv_id', '=', 'temp_info_cvs.id')     
-            ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
-            ->orderBy('temp_cv_exp_evento_profesionales.id', 'ASC')
-            ->get();
+            // $info_eventos = TempInfoCv::select('temp_cv_exp_evento_profesionales.*')
+            // ->join('temp_cv_exp_evento_profesionales', 'temp_cv_exp_evento_profesionales.temp_info_cv_id', '=', 'temp_info_cvs.id')     
+            // ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
+            // ->orderBy('temp_cv_exp_evento_profesionales.id', 'ASC')
+            // ->get();
+            $info_eventos = TempCvExpEventoProfesional::where('info_validacion_id',$info_validacion->id)->get();
          
             $msg = "Datos de Estudios actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg,'listaEventos'=>$info_eventos]);
@@ -221,6 +245,26 @@ class TempCvExpEventoProfesionalController extends Controller
         }catch(\Exception $e){
 
         }
+
+    }
+    public function eliminarEvento(Request $request, TempCvExpEventoProfesional $evento)
+    {
+
+        if ($evento->delete()) {
+            $msg = 'Registro eliminado con éxito';
+       } else {
+            $msg = 'No se pudo eliminar la Experiencia';
+       }
+       $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+       ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+       ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+       ->where('validaciones.formulario_validacion_tipo_id','=',2)
+       ->where('personas.correo_institucional', auth()->user()->email)
+       ->where('tipo_validacion_id',17)->first();
+       $listaEvento = TempCvExpEventoProfesional::where('info_validacion_id',$info_validacion->id)->get();
+
+         //$msg = "Documento eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $msg,'listaEvento'=>$listaEvento]);
 
     }
 

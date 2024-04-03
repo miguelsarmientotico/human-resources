@@ -71,14 +71,31 @@
             <b-row align-v="center" slot="header">
               <b-col>
                 <h6 class="mb-1 text-uppercase text-muted ls-1">
-                  Cantidad de Personas Validadas
+                  Validaciones Datos Personales
                 </h6>
               </b-col>
             </b-row>
             <HorizontalBar
               :height="350"
               ref="barChart"
-              :chart-data="blackBarChart4.chartData"
+              :chart-data="validaciones_datos_personales"
+            >
+            </HorizontalBar>
+          </b-card>
+        </div>
+        <div class="col-xl-4">
+          <b-card header-classes="bg-transparent">
+            <b-row align-v="center" slot="header">
+              <b-col>
+                <h6 class="mb-1 text-uppercase text-muted ls-1">
+                  Validaciones CV
+                </h6>
+              </b-col>
+            </b-row>
+            <HorizontalBar
+              :height="350"
+              ref="barChart"
+              :chart-data="validaciones_cv"
             >
             </HorizontalBar>
           </b-card>
@@ -97,6 +114,7 @@ import Pie from "@/Components/Graficos/Pie.js";
 import HorizontalBar from "@/Components/Graficos/HorizontalBar.js";
 import AdminLayout from "@/Layouts/AdminLayout";
 import { useAdminNavStore } from '@/Store/admin-nav';
+import axios from "axios";
 
 export default {
   name: "admin.dashboard",
@@ -131,6 +149,8 @@ export default {
   },
   data() {
     return {
+      validaciones_datos_personales: null,
+      validaciones_cv: null,
       renderKey: 1,
       modalidad: null,
       bigLineChart: {
@@ -320,6 +340,8 @@ export default {
 
   },
   created() {
+    this.initChartValidacionesToDatosPersonales();
+    this.initChartValidacionesToCv();
   },
   methods: {
     updateBandejas() {
@@ -467,14 +489,47 @@ export default {
       let chartData = {
         datasets: [
           {
-            label: "Cantidad",
-            data: this.personas_validacion_datasets,
+            label: "Numero de personas",
+            data: [40, 20, 12],
             backgroundColor: '#123bd1'
           },
         ],
-        labels: this.personas_validacion_labels,
+        labels: [ 'January', 'February', 'March'],
       };
       this.blackBarChart4.chartData = chartData;
+    },
+    async initChartValidacionesToDatosPersonales() {
+      const resp = await axios.get('escalafon/reportes/1');
+      const data = resp.data;
+      console.log('dataaa', data);
+
+      let chartData = {
+        datasets: [
+          {
+            label: "Numero de personas",
+            data: data.data,
+            backgroundColor: '#123bd1'
+          },
+        ],
+        labels: data.labels,
+      };
+      this.validaciones_datos_personales = chartData;
+    },
+    async initChartValidacionesToCv() {
+      const resp = await axios.get('escalafon/reportes/2');
+      const data = resp.data;
+
+      let chartData = {
+        datasets: [
+          {
+            label: "Numero de personas",
+            data: data.data,
+            backgroundColor: '#123bd1'
+          },
+        ],
+        labels: data.labels,
+      };
+      this.validaciones_cv = chartData;
     },
   },
 };

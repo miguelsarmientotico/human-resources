@@ -52,13 +52,22 @@ class TempCvExpDocenciaController extends Controller
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
-    
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',11)->first();
+
+        
+        // $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+        // ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+        // ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+        // ->where('personas.correo_institucional', auth()->user()->email)->get()
+        // ->where('tipo_validacion_id',9)->first();
+        //  $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+  
         $newData = $request->all();
         $form_experiencia = json_decode($newData['experiencia']);
         $form_documentos = $request->file('documentos');
+        
         try {
             \DB::beginTransaction();
             $lista_estudios = [];      
@@ -66,7 +75,7 @@ class TempCvExpDocenciaController extends Controller
             if($form_experiencia[0]->id == null){
                 foreach($form_experiencia as $data){            
                      $registro_experiencia = new TempCvExpDocencia;
-                     $registro_experiencia->temp_info_cv_id = $info_info_cv->id;
+                     $registro_experiencia->info_validacion_id = $info_validacion->id;
                      $registro_experiencia->institucion = $data->institucion;
                      $registro_experiencia->regimen_dedicacion = $data->regimen_dedicacion;
                      $registro_experiencia->categoria_docente = $data->categoria_docente;
@@ -76,7 +85,7 @@ class TempCvExpDocenciaController extends Controller
                      if ($form_documentos[$j]) {
                         $tipo_documento_legajo = TipoDocumentoLegajo::find(12);
                         //Nombre del Documento
-                        $nombreDocumento = $form_documentos[$j]->getClientOriginalName();
+                        // $nombreDocumento = $form_documentos[$j]->getClientOriginalName();
                         $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, "CV_EXPERIENCIA_".$data->regimen_dedicacion, $info_validacion->persona_id);
                         $persona = Persona::find($info_validacion->persona_id);
                        
@@ -121,12 +130,14 @@ class TempCvExpDocenciaController extends Controller
         $newData = $request->all();
         $form_experiencia= json_decode($newData['experiencia']);
         $form_documentos = $request->file('documentos');
+
+
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',11)->first();
     
         try{
             $j = 0;
@@ -134,7 +145,6 @@ class TempCvExpDocenciaController extends Controller
             foreach($form_experiencia as $data){   
                 if($data->id!==null){
                     $mi_estudio = TempCvExpDocencia::find($data->id);
-                    $mi_estudio->temp_info_cv_id = $info_info_cv->id;
                     $mi_estudio->institucion = $data->institucion;
                     $mi_estudio->regimen_dedicacion = $data->regimen_dedicacion;
                     $mi_estudio->categoria_docente = $data->categoria_docente;
@@ -145,8 +155,8 @@ class TempCvExpDocenciaController extends Controller
                         $tipo_documento_legajo1 = TipoDocumentoLegajo::find(12);
                         $name1 = $this->getNombreArchivo($tipo_documento_legajo1->nombre, "CV_EXPERIENCIA_".$data->regimen_dedicacion, $info_validacion->persona_id);
                         $persona1 = Persona::find($info_validacion->persona_id);
-                        $nombreDocumento = $form_documentos[$j]->getClientOriginalName();
-                        \Log::info("Archivo se modifico:".$nombreDocumento);
+                        // $nombreDocumento = $form_documentos[$j]->getClientOriginalName();
+                        // \Log::info("Archivo se modifico:".$nombreDocumento);
                         $form_documentos[$j]->move(\Storage::path($persona1->path), $name1);
                         
                         $archivo1= new Archivo();
@@ -178,7 +188,7 @@ class TempCvExpDocenciaController extends Controller
                     
                     $jsonData1 = json_encode($data, JSON_PRETTY_PRINT);
                     $registro_educacion = new TempCvExpDocencia;
-                    $registro_educacion->temp_info_cv_id = $info_info_cv->id;
+                    $registro_educacion->info_validacion_id = $info_validacion->id;
                     $registro_educacion->institucion = $data->institucion;
                     $registro_educacion->regimen_dedicacion = $data->regimen_dedicacion;
                     $registro_educacion->categoria_docente = $data->categoria_docente;
@@ -215,11 +225,12 @@ class TempCvExpDocenciaController extends Controller
                 } 
             }   
             \DB::commit();
-            $lista_estudios = TempInfoCv::select('temp_cv_exp_docencias.*')
-                ->join('temp_cv_exp_docencias', 'temp_cv_exp_docencias.temp_info_cv_id', '=', 'temp_info_cvs.id')     
-                ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
-                ->orderBy('temp_cv_exp_docencias.id', 'ASC')
-                ->get();
+            $lista_estudios = TempCvExpDocencia::where('info_validacion_id',$info_validacion->id)->get();
+            // $lista_estudios = TempInfoCv::select('temp_cv_exp_docencias.*')
+            //     ->join('temp_cv_exp_docencias', 'temp_cv_exp_docencias.temp_info_cv_id', '=', 'temp_info_cvs.id')     
+            //     ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
+            //     ->orderBy('temp_cv_exp_docencias.id', 'ASC')
+            //     ->get();
             
             $msg = "Datos de Experiencia Docente actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg,'listaExperiencia'=>$lista_estudios]);
@@ -274,6 +285,27 @@ class TempCvExpDocenciaController extends Controller
             );
             
             return $cadena;
+    }
+    public function eliminarExperiencia(Request $request, TempCvExpDocencia $experiencia)
+    {
+        \Log::info("Ingrese a experiencia");
+      
+        if ($experiencia->delete()) {
+            $msg = 'Registro eliminado con éxito';
+       } else {
+            $msg = 'No se pudo eliminar la Experiencia';
+       }
+       $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+       ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+       ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+       ->where('validaciones.formulario_validacion_tipo_id','=',2)
+       ->where('personas.correo_institucional', auth()->user()->email)
+       ->where('tipo_validacion_id',11)->first();
+       $listaExperiencia = TempCvExpDocencia::where('info_validacion_id',$info_validacion->id)->get();
+
+         //$msg = "Documento eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $msg,'listaExperiencia'=>$listaExperiencia]);
+
     }
 
     /**

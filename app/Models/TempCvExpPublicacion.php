@@ -12,7 +12,7 @@ class TempCvExpPublicacion extends Model
     protected $table = 'temp_cv_exp_publicaciones';
     public $timestamps = true;
     protected $fillable = [
-        'temp_info_cv_id',
+        'info_validacion_id',
         'titulo',
         'co_autores',
         'DOI_URL',

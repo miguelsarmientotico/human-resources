@@ -148,7 +148,7 @@ export default {
       accion: "",
       has_file: false,
       files: {
-        status_doc: null,
+        status_doc: false,
         file_doc: null,
       },
       infoDocAneFoto: {
@@ -189,11 +189,15 @@ export default {
       // if(this.validar_declaracion_jurada == false || this.validar_declaracion_jurada == null)
       //   return;
       // this.infoDocAneFoto.desclaracion_jurada == null;
-
-      if(this.accion == "Crear")
-        this.registrar();
-      else if(this.accion == "Editar")
-        this.actualizar();
+      if(this.files.status_doc){
+        if(this.accion == "Crear")
+          this.registrar();
+        else if(this.accion == "Editar")
+          this.actualizar();
+      }else{
+        this.show_mensaje("No selecciono ningun documento","");
+      }
+  
     },
     registrar() {
       const config = {
@@ -213,7 +217,7 @@ export default {
             if (this.files.file_doc != null) this.has_file = true;
             this.accion = "Mostrar";
             this.show_mensaje(response.data.mensaje, response.data.status);
-            this.$emit('registro-completado');
+            this.$emit('registro-completado2');
             this.$forceUpdate();
           }
         })
@@ -254,7 +258,7 @@ export default {
           if (this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
-          this.$emit('registro-completado');
+          this.$emit('registro-completado2');
           this.$forceUpdate();
         })
         .catch((error) => {

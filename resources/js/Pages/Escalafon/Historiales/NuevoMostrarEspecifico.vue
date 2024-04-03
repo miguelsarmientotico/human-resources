@@ -182,7 +182,7 @@ export default {
         fecha_inicio: this.historiale.fecha_inicio,
         fecha_fin: this.historiale.fecha_fin,
         informacion_rol_id: this.historiale.informacion_rol_id,
-        //tipo_documento_legajo_id: this.historiale.documento_legajo.tipo_documento_legajo_id
+        tipo_documento_legajo_id: this.historiale.documento_legajo.tipo_documento_legajo_id
       };
       this.accion = "Mostrar";
     }
@@ -204,11 +204,11 @@ export default {
       catch(error){
       }
       this.institucionForm.dias_evento = moment(this.institucionForm.fecha_fin).add(1, 'days').diff(moment(this.institucionForm.fecha_inicio), 'days');
-      debugger;
+      //debugger;
       this.$inertia.post(route("escalafon.historiales.store"), this.institucionForm);
     },
     actualizar() {
-       debugger;
+       //debugger;
       // console.log("this.legajoForm:", this.legajoForm);
       this.$inertia.post(route("escalafon.historialinformacionrolupdate", [this.historiale.id]), {...this.institucionForm});
     },

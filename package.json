@@ -49,6 +49,7 @@
         "moment": "^2.29.4",
         "pdfobject": "^2.2.12",
         "pinia": "^2.1.6",
+        "pinia-plugin-persistedstate": "^3.2.1",
         "sweetalert2": "^10.16.11",
         "vee-validate": "^3.4.15",
         "vue-barcode-reader": "^1.0.3",

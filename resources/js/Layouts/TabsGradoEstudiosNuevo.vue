@@ -7,11 +7,12 @@
         header-bg-variant="secondary"
         header-text-variant="white"
     >
-    <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
-      
+  
+    <b-alert v-if="this.observaciones!=null && this.observaciones.length > 3" show variant="danger" style="margin-bottom: 0rem;"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+        
       <b-tabs card v-model="tabSeleccionado">
         <b-tab v-for="(item, index) in tabs" :key="'dyn-tab-' + index"
-           :title="item.escuela_grado ? item.escuela_grado : 'Nuevo Grado Academico'" active title-item-class="mytab" style="font-size:small;">
+           :title="item.escuela_grado ? item.escuela_grado : 'Nuevo Grado Academico'" active title-item-class="mytab" >
            <div class="d-flex justify-content-end">
             <b-button variant="link" class="ml-0" @click="showMsgBoxDelete(item)">
                 <span class="d-flex align-items-center">
@@ -156,6 +157,9 @@
                     </div>
                   </div>
                 </div>
+                <div v-if="item.hasFile == false">
+                  <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
+                </div>
               </b-card-body>
             </b-row>
           </template>
@@ -221,6 +225,7 @@ export default {
       state_registro: false,
       observaciones: "S/O",
       isRequisito:"",
+      observaciones: "S/O",
     }
   },
   computed: {},
@@ -322,6 +327,8 @@ export default {
           "content-type": "multipart/form-data",
         },
       };
+      console.log(index);
+      console.log(index);
       let mensaje="";
       let formData = new FormData();
       const json = JSON.stringify(item);
@@ -394,7 +401,7 @@ export default {
               this.tabs[index].id = this.estudio_id;
               this.tabs[index].accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.emit('registro-completado');
+              this.$emit('registro-completado',{numero:7,arreglo:this.tabs});
             }
           })
           .catch((error) => {
@@ -410,7 +417,7 @@ export default {
               this.tabs[index].id = this.estudio_id;
               this.tabs[index].accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.$emit('registro-completado');
+              this.$emit('registro-completado',{numero:7,arreglo:this.tabs});
 
             }
           })
@@ -430,7 +437,6 @@ export default {
       formData.append("documento", item.file)
       const json = JSON.stringify(item);
       formData.append("estudioForm", json);
-      
       if (this.rol != 5) {
         await axios
           .post(route("escalafon.actualizar_grado_estudio", item.id), formData, config)
@@ -451,7 +457,7 @@ export default {
               
               this.tabs[index].accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.$emit('registro-completado');
+              this.$emit('registro-completado',{numero:7,arreglo:this.tabs});
 
             }
           })
@@ -466,7 +472,7 @@ export default {
           .then((response) => {
             if (response.data.status) {
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.$emit('registro-completado');
+              this.$emit('registro-completado',{numero:7,arreglo:this.tabs});
             }
           })
           .catch((error) => {
@@ -481,6 +487,7 @@ export default {
           this.tabs[index].hasFile = true
         }
       }else{
+
         if(grado_id === 11 || grado_id === 12){
           this.tabs[index].hasFile = true
         }else {

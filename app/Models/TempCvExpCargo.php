@@ -13,11 +13,11 @@ class TempCvExpCargo extends Model
     protected $table = 'temp_cv_exp_cargos';
     public $timestamps = true;
     protected $fillable = [
-        'temp_info_cv_id',
         'institucion',
         'cargo',
         'fecha_inicio',
         'fecha_fin',
         'archivo_id',
+        'info_validacion_id'
     ];
 }

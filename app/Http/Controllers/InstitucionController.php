@@ -23,7 +23,7 @@ class InstitucionController extends Controller
     // dd($ubigeo_id);
     $null = ($ubigeo_id == "null") ? null : $ubigeo_id;
     // dd($grado_id . $ubigeo_id);
-    
+    \Log::info("Aqui entre para las instituciones");
     $inst = Institucion::select('id as value', 'descripcion as text')
     // $inst = Institucion::select('instituciones.id as value', DB::raw("CONCAT(instituciones.descripcion, ' - ', ubigeos.description) as text"))
     // ->join('ubigeos', 'ubigeos.id', 'instituciones.ubigeo_id')
@@ -102,6 +102,7 @@ class InstitucionController extends Controller
     );
     $historial_usuario->store(json_decode(json_encode($historial_t)));
     $ubigeos = Ubigeo::select('id', 'pais', 'dpto', 'prov', 'dist', 'description', 'flag_upda', 'ubigeo', 'parent_id' )->get();
+    //dd($ubigeos);
     return Inertia::render('Escalafon/Instituciones/NuevoMostrar', compact(
       'institucione',
       'tipo_instituciones',

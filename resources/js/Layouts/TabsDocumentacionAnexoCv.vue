@@ -35,12 +35,15 @@
                   </div>
                     <div class="w-8 border-r px-1">
                       <div class="container">
+                        <!-- <div class="m-2">
+                          Ningún archivo seleccionado
+                        </div> -->
                         <div class="m-2" v-if="files.status_doc == null || files.status_doc == false">
                           Ningún archivo seleccionado
                         </div>
-                        <div v-else class="m-2">
-                          <b>Archivo cargado:</b> {{ files.file_doc.name }}
-                        </div>
+                          <div v-else class="m-2">
+                            <b>Archivo cargado:</b> {{ files.file_doc.name }}
+                          </div>
                         <div
                             class="text-center text-light rounded container"
                             :style="accion == 'Crear' || accion == 'Editar' ? 
@@ -117,12 +120,13 @@ export default {
       return {
         tamaño_maximo_archivo:null,
         es_pdf:null,
-        id_archivo: null,
+        id_anexo: null,
         accion: "",
         has_file: false,
         files: {
-          status_doc: null,
+          status_doc: false,
           file_doc: null,
+          file_state:false
         },
         infoDocAneCV:{
           persona_id: this.persona_id,
@@ -141,7 +145,7 @@ export default {
       // console.log("this.legajoForm.desclaracion_jurada", this.state_check);
     },
     created(){
-      // console.log("cv", this.info_cv)
+      console.log("cv", this.info_cv)
       if(!this.info_cv){
         this.accion="Crear";
       } 
@@ -165,10 +169,15 @@ export default {
       //   return;
       // this.infoDocAneCV.desclaracion_jurada == null;
       
-      if(this.accion == "Crear")
-        this.registrar();
-      else if(this.accion == "Editar")
-        this.actualizar();
+      if(this.files.status_doc){
+        if(this.accion == "Crear")
+          this.registrar();
+        else if(this.accion == "Editar")
+          this.actualizar();
+      }else{
+        this.show_mensaje('No selecciono ningun documento',"");
+      }
+     
     },
     registrar(){
       const config = {
@@ -186,11 +195,11 @@ export default {
         .then(response => {
             if(response.data.status){
               // console.log("response.data", response.data);
-              this.id_archivo = response.data.cv_id;
+              this.id_anexo = response.data.cv_id;
               if (this.files.file_doc != null) this.has_file = true;
               this.accion = "Mostrar";
               this.show_mensaje(response.data.mensaje, response.data.status);
-              this.$emit('registro-completado');
+              this.$emit('registro-completado2');
               this.$forceUpdate();
             }
           }
@@ -216,7 +225,7 @@ export default {
       });
     },
     actualizar(){
-      let id_archivo = this.id_archivo == null ? this.info_cv.id : this.id_archivo;
+      let id_anexo = this.id_anexo == null ? this.info_cv.id : this.id_anexo;
       const config = {
         headers: {
           "content-type": "multipart/form-data",
@@ -226,14 +235,14 @@ export default {
       let formData = new FormData();
       formData.append("documento", this.files.file_doc);
       formData.append("infoDocAneCV", this.persona_id);
-
+      formData.append("idAnexo", id_anexo);
       axios
-        .post(route("trabajador.actualizar_cv", id_archivo), formData, config)
+        .post(route("trabajador.actualizar_cv", id_anexo), formData, config)
         .then((response) => {
           if(this.files.file_doc != null) this.has_file = true;
           this.accion = "Mostrar";
           this.show_mensaje(response.data.mensaje, response.data.status);
-          this.$emit('registro-completado');
+          this.$emit('registro-completado2');
           this.$forceUpdate();
         })
         .catch((error) => {

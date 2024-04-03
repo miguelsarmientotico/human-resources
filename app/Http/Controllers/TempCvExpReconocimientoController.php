@@ -52,9 +52,9 @@ class TempCvExpReconocimientoController extends Controller
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',14)->first();
     
         $newData = $request->all();
         $form_reconcimiento = json_decode($newData['reconocimiento']);
@@ -67,7 +67,7 @@ class TempCvExpReconocimientoController extends Controller
                 foreach($form_reconcimiento as $data){            
                     //  $jsonData = json_encode($data, JSON_PRETTY_PRINT);
                      $registro_reconocimiento = new TempCvExpReconocimiento;
-                     $registro_reconocimiento->temp_info_cv_id = $info_info_cv->id;
+                     $registro_reconocimiento->info_validacion_id = $info_validacion->id;
                      $registro_reconocimiento->denominacion = $data->denominacion;
                      $registro_reconocimiento->organizacion = $data->organizacion;
                      $registro_reconocimiento->anio = $data->anio;
@@ -125,9 +125,9 @@ class TempCvExpReconocimientoController extends Controller
         $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
         ->join('validaciones', 'validaciones.persona_id', 'personas.id')
         ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
-        ->where('personas.correo_institucional', auth()->user()->email)->get()
-        ->where('tipo_validacion_id',9)->first();
-         $info_info_cv = TempInfoCv::where('info_validacion_id',$info_validacion->validacion_id)->first();
+        ->where('validaciones.formulario_validacion_tipo_id','=',2)
+        ->where('personas.correo_institucional', auth()->user()->email)
+        ->where('tipo_validacion_id',14)->first();
     
         try{
             $j = 0;
@@ -176,7 +176,7 @@ class TempCvExpReconocimientoController extends Controller
                     
                     $jsonData1 = json_encode($data, JSON_PRETTY_PRINT);
                     $registro_reconocimiento = new TempCvExpReconocimiento;
-                    $registro_reconocimiento->temp_info_cv_id = $info_info_cv->id;
+                    $registro_reconocimiento->info_validacion_id = $info_validacion->id;
                     $registro_reconocimiento->denominacion = $data->denominacion;
                     $registro_reconocimiento->organizacion = $data->organizacion;
                     $registro_reconocimiento->anio = $data->anio;      
@@ -211,11 +211,12 @@ class TempCvExpReconocimientoController extends Controller
                 } 
             }   
             \DB::commit();
-            $info_reconocimiento = TempInfoCv::select('temp_cv_exp_reconocimientos.*')
-            ->join('temp_cv_exp_reconocimientos', 'temp_cv_exp_reconocimientos.temp_info_cv_id', '=', 'temp_info_cvs.id')     
-            ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
-            ->orderBy('temp_cv_exp_reconocimientos.id', 'ASC')
-            ->get();
+            $info_reconocimiento = TempCvExpReconocimiento::where('info_validacion_id',$info_validacion->id)->get();
+            // $info_reconocimiento = TempInfoCv::select('temp_cv_exp_reconocimientos.*')
+            // ->join('temp_cv_exp_reconocimientos', 'temp_cv_exp_reconocimientos.temp_info_cv_id', '=', 'temp_info_cvs.id')     
+            // ->where('temp_info_cvs.info_validacion_id', $info_validacion->validacion_id)
+            // ->orderBy('temp_cv_exp_reconocimientos.id', 'ASC')
+            // ->get();
        
          
             $msg = "Datos de Reconocimiento actualizados exitosamente!";
@@ -270,6 +271,27 @@ class TempCvExpReconocimientoController extends Controller
             );
             
             return $cadena;
+    }
+    public function eliminarHonore(Request $request, TempCvExpReconocimiento $honore)
+    {
+       
+      
+        if ($honore->delete()) {
+            $msg = 'Registro eliminado con éxito';
+       } else {
+            $msg = 'No se pudo eliminar la Honores';
+       }
+       $info_validacion = Persona::select('info_validaciones.*','personas.id as persona_id')
+       ->join('validaciones', 'validaciones.persona_id', 'personas.id')
+       ->join('info_validaciones', 'info_validaciones.validacion_id', 'validaciones.id')
+       ->where('validaciones.formulario_validacion_tipo_id','=',2)
+       ->where('personas.correo_institucional', auth()->user()->email)
+       ->where('tipo_validacion_id',14)->first();
+       $listaHonores = TempCvExpReconocimiento::where('info_validacion_id',$info_validacion->id)->get();
+
+         //$msg = "Documento eliminado exitosamente!";
+       return response()->json(['status' => true, 'mensaje' => $msg,'listaHonores'=>$listaHonores]);
+
     }
 
     /**

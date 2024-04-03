@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TempInfoTics extends Model
 {
-    use HasFactory,SoftDeletes;
+    use HasFactory, SoftDeletes;
     protected $table = 'temp_info_tics';
     public $timestamps = true;
 
@@ -35,5 +35,13 @@ class TempInfoTics extends Model
     public function documento_legajo()
     {
         return $this->belongsTo(DocumentoLegajo::class, 'documento_legajo_id', 'id');
+    }
+    public function centro_estudio()
+    {
+        return $this->belongsTo(Institucion::class, 'centro_estudio_id', 'id');
+    }
+    public function pais_estudio()
+    {
+        return $this->belongsTo(Ubigeo::class, 'pais_estudio_id', 'id');
     }
 }
