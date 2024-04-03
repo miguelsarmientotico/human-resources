@@ -508,11 +508,11 @@ export default {
               path: route("trabajador.datos-personales.index"),
               state: false
             },
-            {
+           /* {
               name: 'CV',
               show: this.$permissions.can([{ name: 'Datos_Personales Trabajador' }]),
               path: route("trabajador.datos-personales-otros.index"),
-            },
+            },*/
           ],
           icon: "uil-user",
           state: false

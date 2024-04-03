@@ -7,6 +7,8 @@
         header-bg-variant="secondary"
         header-text-variant="white"
     >
+    <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+      
       <b-tabs card v-model="tabSeleccionado">
         <b-tab v-for="(item, index) in tabs" :key="'dyn-tab-' + index"
            :title="item.escuela_grado ? item.escuela_grado : 'Nuevo Grado Academico'" active title-item-class="mytab" style="font-size:small;">
@@ -157,7 +159,9 @@
               </b-card-body>
             </b-row>
           </template>
-
+          <div v-if="item.hasFile == false">
+            <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
+          </div>
           <b-row>
             <b-col class="text-center">
               <b-button squared v-if="tabs[index].id == null" @click="validar(index, item)" variant="success">
@@ -203,7 +207,7 @@ export default {
     persona_id: Number,
     institucion_ubigeos: Array,
     rol: Number,
-    info_estudios_obs: Object,
+    info_grado_estudios_obs: Object,
   },
   data() {
     return {
@@ -215,12 +219,14 @@ export default {
       instituciones: [],
       tabs: [],
       state_registro: false,
-
+      observaciones: "S/O",
       isRequisito:"",
     }
   },
   computed: {},
   created() {
+    console.log(this.info_grado_estudios_obs);
+    if(this.info_grado_estudios_obs != null) this.observaciones = this.info_grado_estudios_obs.observacion;
     this.loadDepartamentos();
     this.buscarTipoGrados();
     console.log("Estudios",this.info_estudios)
@@ -470,6 +476,18 @@ export default {
     },
     async buscarInstTipoId(distrito, grado_id, index) {
       const ubigeo = distrito ? distrito : 'N/D';
+      if(this.tabs[index].documento_legajo_id){
+        if(grado_id === 11 || grado_id === 12){
+          this.tabs[index].hasFile = true
+        }
+      }else{
+        if(grado_id === 11 || grado_id === 12){
+          this.tabs[index].hasFile = true
+        }else {
+          this.tabs[index].hasFile = false
+        }
+      }
+
       if (ubigeo != 'N/D') {
         const response = await axios.get(`api/inst_tipos/${grado_id}/${ubigeo}/tipo-instituciones`);
         if (response && response.data) {
