@@ -17,6 +17,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\DB;
 use Mockery\Undefined;
+use Illuminate\Support\Facades\Log;
 
 class ValidacionController extends Controller
 {
@@ -126,35 +127,35 @@ class ValidacionController extends Controller
         if ($estado_actual === 'NUEVO') {
             if ($estado === 'PRIMERA ATENCION') {
                 $estadoValidacionController->cambiarEstado($validacion->id, $estado);
-                return response()->json(['message' => 'actualizado como ' . $estado . ' con exito!'], 200);
+                return response()->json(['mensaje' => 'actualizado como ' . $estado . ' con exito!'], 200);
             }
         } elseif ($estado_actual === 'PRIMERA ATENCION') {
             if ($estado === 'OBSERVADO' || $estado === 'FINALIZADO') {
                 $estadoValidacionController->cambiarEstado($validacion->id, $estado);
-                return response()->json(['message' => 'actualizado como ' . $estado . ' con exito!'], 200);
+                return response()->json(['mensaje' => 'actualizado como ' . $estado . ' con exito!'], 200);
             }
         } elseif ($estado_actual === 'OBSERVADO') {
             if ($estado === 'CORREGIDO') {
                 $estadoValidacionController->cambiarEstado($validacion->id, $estado);
-                return response()->json(['message' => 'actualizado como ' . $estado . ' con exito!'], 200);
+                return response()->json(['mensaje' => 'actualizado como ' . $estado . ' con exito!'], 200);
             }
         } elseif ($estado_actual === 'CORREGIDO') {
             if ($estado === 'OBSERVADO' || $estado === 'FINALIZADO') {
                 $estadoValidacionController->cambiarEstado($validacion->id, $estado);
-                return response()->json(['message' => 'actualizado como ' . $estado . ' con exito!'], 200);
+                return response()->json(['mensaje' => 'actualizado como ' . $estado . ' con exito!'], 200);
             }
         } elseif ($estado_actual === 'FINALIZADO') {
             if ($estado === 'MODIFICADO') {
                 $estadoValidacionController->cambiarEstado($validacion->id, $estado);
-                return response()->json(['message' => 'actualizado como ' . $estado . ' con exito!'], 200);
+                return response()->json(['mensaje' => 'actualizado como ' . $estado . ' con exito!'], 200);
             }
         } elseif ($estado_actual === 'MODIFICADO') {
             if ($estado === 'OBSERVADO' || $estado === 'FINALIZADO') {
                 $estadoValidacionController->cambiarEstado($validacion->id, $estado);
-                return response()->json(['message' => 'actualizado como ' . $estado . ' con exito!'], 200);
+                return response()->json(['mensaje' => 'actualizado como ' . $estado . ' con exito!'], 200);
             }
         }
-        return response()->json(['error' => 'No se pudo actualizar'], 404);
+        return response()->json(['mensaje' => 'No se pudo actualizar de ' . $estado_actual . ' a ' . $estado], 400);
     }
 
     public function finalizar(Validacion $validacion, $formulario_tipo)
@@ -174,14 +175,24 @@ class ValidacionController extends Controller
             ->get();
         //dd($info_validaciones);
         foreach ($info_validaciones as $info_validacion) {
-            $name = $info_validacion->tipo_validacion->controlador;
-            app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
+            try {
+                $name = $info_validacion->tipo_validacion->controlador;
+                app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
+            } catch (\Throwable $th) {
+                Log::error('error en controladores', $th);
+                return response()->json(['mensaje' => 'Error en el completado de datos en las tablas originales'], 400);
+            }
         }
 
         $requestData = [
             'estado' => 'FINALIZADO',
         ];
-        dispatch(new EncolarValidacion($validacion->persona->correo_institucional));
+        try {
+            dispatch(new EncolarValidacion($validacion->persona->correo_institucional));
+        } catch (\Throwable $th) {
+            Log::error('error en envio de mail', $th);
+            return response()->json(['mensaje' => 'Error en el envio de correos electronicos'], 400);
+        }
         $request = new Request($requestData);
         return $this->cambiarEstado($validacion, $request);
     }
@@ -203,20 +214,24 @@ class ValidacionController extends Controller
             ->with('tipo_validacion')
             ->orderBy('id', 'ASC')
             ->get();
-
-        $arr = [];
         foreach ($info_validaciones as $info_validacion) {
-            array_push($arr, $info_validacion->tipo_validacion->controlador);
-        }
-        foreach ($info_validaciones as $info_validacion) {
-            $name = $info_validacion->tipo_validacion->controlador;
-            app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
+            try {
+                $name = $info_validacion->tipo_validacion->controlador;
+                app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
+            } catch (\Throwable $th) {
+                Log::error('error en controladores', $th);
+                return response()->json(['mensaje' => 'Error en el completado de datos en las tablas originales'], 400);
+            }
         }
         $requestData = [
             'estado' => 'OBSERVADO',
         ];
-
-        dispatch(new EncolarObservacion($validacion->persona->correo_institucional, $validacion->observaciones));
+        try {
+            dispatch(new EncolarObservacion($validacion->persona->correo_institucional, $validacion->observaciones));
+        } catch (\Throwable $th) {
+            Log::error('error en envio de mail', $th);
+            return response()->json(['mensaje' => 'Error en el envio de correos electronicos'], 400);
+        }
         $request = new Request($requestData);
         return $this->cambiarEstado($validacion, $request);
     }

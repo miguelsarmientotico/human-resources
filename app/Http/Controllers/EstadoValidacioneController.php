@@ -9,12 +9,13 @@ use App\Models\Validacion;
 use App\Models\ValidacionObservacion;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class EstadoValidacioneController extends Controller
 {
   public function index(Request $request)
   {
-    if(!$request->has('page')){
+    if (!$request->has('page')) {
       return Inertia::render('Escalafon/EstadoValidaciones/Listar');
     }
 
@@ -23,18 +24,18 @@ class EstadoValidacioneController extends Controller
 
     $sortby = $request->sortby;
 
-    if ($sortby && !empty($sortby)) {                        
+    if ($sortby && !empty($sortby)) {
       $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
       $query = $query->orderBy($sortby, $sortdirection);
-    }
-    else {
+    } else {
       $query = $query->withTrashed();
-    }      
+    }
 
     return $query->paginate($request->size);
-  }  
+  }
 
-  public function show(EstadoValidacione $estado_validacione){
+  public function show(EstadoValidacione $estado_validacione)
+  {
     $historial_usuario = new HistorialUsuarioController;
     $historial = new Request;
     $historial_t = array(
@@ -69,14 +70,14 @@ class EstadoValidacioneController extends Controller
 
     if ($estado_validacione->save()) {
       $result = ['successMessage' => 'EstadoValidacione creada con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "estado_validaciones",
-      "statement" => "insert",
-      "element" => $estado_validacione,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "estado_validaciones",
+        "statement" => "insert",
+        "element" => $estado_validacione,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo crear el EstadoValidacione'];
     }
@@ -109,14 +110,14 @@ class EstadoValidacioneController extends Controller
 
     if ($estado_validacione->update()) {
       $result = ['successMessage' => 'Actualizado con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "estado_validaciones",
-      "statement" => "update",
-      "element" => $estado_validacione,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "estado_validaciones",
+        "statement" => "update",
+        "element" => $estado_validacione,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo actualizar'];
     }
@@ -134,17 +135,18 @@ class EstadoValidacioneController extends Controller
     return redirect()->route('escalafon.estado_validaciones.index')->with($result);
   }
 
-  public function destroy(EstadoValidacione $estado_validacione){
+  public function destroy(EstadoValidacione $estado_validacione)
+  {
     if ($estado_validacione->delete()) {
       $result = ['successMessage' => 'EstadoValidacione eliminada con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "estado_validaciones",
-      "statement" => "destroy",
-      "element" => $estado_validacione,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "estado_validaciones",
+        "statement" => "destroy",
+        "element" => $estado_validacione,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el EstadoValidacione'];
     }
@@ -162,25 +164,24 @@ class EstadoValidacioneController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public function restore($id) 
-  {                   
+  public function restore($id)
+  {
     try {
       $estado_validacione = EstadoValidacione::withTrashed()->findOrFail($id);
       $estado_validacione->restore();
       $result = ['successMessage' => 'EstadoValidacione restaurada con éxito'];
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "estado_validaciones",
-      "statement" => "restore",
-      "element" => $estado_validacione,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
-    }
-    catch(\Exception $e) {
+      $historial_usuario = new HistorialUsuarioController;
+      $historial = new Request;
+      $historial_t = array(
+        "nombre_tabla" => "estado_validaciones",
+        "statement" => "restore",
+        "element" => $estado_validacione,
+      );
+      $historial_usuario->store(json_decode(json_encode($historial_t)));
+    } catch (\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el EstadoValidacione'];
-      \Log::warning('EstadoValidacione@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
-    }        
+      \Log::warning('EstadoValidacione@restore, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+    }
 
     /*
     $historial_usuario = new HistorialUsuarioController;
@@ -195,21 +196,33 @@ class EstadoValidacioneController extends Controller
     return redirect()->back()->with($result);
   }
 
-  public static function cambiarEstado($validacion_id, $tipo_estado){
-    $estado_validacion = EstadoValidacione::create([
-      "validacion_id" => $validacion_id,
-      "tipo_estado" => $tipo_estado,
-      "user_atencion_id" => auth()->user()->id,
-    ]);
-    if($tipo_estado === 'OBSERVADO'){
-      $info_validaciones = InfoValidacion::where('validacion_id', $validacion_id)->where('estado_id', 2)->with('tipo_validacion')->get();
-      foreach($info_validaciones as $info_validacion){
-        ValidacionObservacion::create([
-          'tab_name' => $info_validacion->tipo_validacion->descripcion,
-          'descripcion' => $info_validacion->observacion,
-          'estado_validacion_id' => $estado_validacion->id,
-        ]);
+  public static function cambiarEstado($validacion_id, $tipo_estado)
+  {
+    $estado_validacion = null;
+    try {
+      $estado_validacion = EstadoValidacione::create([
+        "validacion_id" => $validacion_id,
+        "tipo_estado" => $tipo_estado,
+        "user_atencion_id" => auth()->user()->id,
+      ]);
+    } catch (\Throwable $th) {
+      Log::error('error en la actualizacionacion de la validacion', $th);
+      return response()->json(['mensaje' => 'Error en el cambio de estados'], 400);
+    }
+    try {
+      if ($tipo_estado === 'OBSERVADO') {
+        $info_validaciones = InfoValidacion::where('validacion_id', $validacion_id)->where('estado_id', 2)->with('tipo_validacion')->get();
+        foreach ($info_validaciones as $info_validacion) {
+          ValidacionObservacion::create([
+            'tab_name' => $info_validacion->tipo_validacion->descripcion,
+            'descripcion' => $info_validacion->observacion,
+            'estado_validacion_id' => $estado_validacion->id,
+          ]);
+        }
       }
+    } catch (\Throwable $th) {
+      Log::error('error en la actualizacionacion de la validacion', $th);
+      return response()->json(['mensaje' => 'Error en el cambio de estados'], 400);
     }
   }
 }

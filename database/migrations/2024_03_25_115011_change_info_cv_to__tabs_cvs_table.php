@@ -23,7 +23,7 @@ class ChangeInfoCvToTabsCvsTable extends Migration
             $table->unsignedBigInteger('persona_id')->comment('Identificador de persona');
             $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');
         });
-        Schema::table('cv_exp_profesionales', function (Blueprint $table) {
+        Schema::table('cv_exp_evento_profesionales', function (Blueprint $table) {
             $table->dropColumn('info_cv_id');
             $table->unsignedBigInteger('persona_id')->comment('Identificador de persona');
             $table->foreign('persona_id')->references('id')->on('personas')->onUpdate('cascade');

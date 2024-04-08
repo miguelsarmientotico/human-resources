@@ -494,7 +494,7 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Anexos</b-alert>
-                    <b-alert v-if="this.info_anexo_obs.observacion != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.info_anexo_obs.observacion }} </b-alert>
+                    <b-alert v-if="this.info_anexo_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.info_anexo_obs.observacion }} </b-alert>
                     <b-alert variant="secondary" show>
 
                       <tabs-documentacion-anexo-cv :persona_id="persona_id" :info_cv="info_cv"
@@ -863,7 +863,6 @@ export default {
     // console.log("Documento",this.info_documentos);
 
     //Documento Identidad
-    debugger;
     this.info_documentos.length != 0 ? this.estadosTabs[1].completado = true : this.estadosTabs[1].completado = false;
     this.ubicaciones.length != 0 ? this.estadosTabs[2].completado = true : this.estadosTabs[2].completado = false; 
     this.info_idiomas.length!=0? this.estadosTabs[3].completado = true : this.estadosTabs[3].completado = false; 
@@ -885,7 +884,6 @@ export default {
 
     this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
-      debugger;
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
     }

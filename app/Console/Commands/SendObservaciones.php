@@ -42,6 +42,8 @@ class SendObservaciones extends Command
     {
         $validaciones = Validacion::with('persona')->where('id', 85)->get()->append('observaciones');
         foreach ($validaciones as $validacion) {
+            //var_dump($validacion->persona->correo_institucional);
+            //var_dump($validacion->observaciones);
             dispatch(new EncolarObservacion($validacion->persona->correo_institucional, $validacion->observaciones));
         }
         return 0;

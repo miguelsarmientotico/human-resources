@@ -162,13 +162,14 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
     },
     async finalizar() {
       const resp = await axios.get(`/escalafon/validaciones/${this.$state.validacion_id}/datos_personales/finalizar`);
-      console.log('mebota 200');
+      return resp;
       if (resp.status === 200) {
         window.history.back();
       }
     },
     async observar() {
       const resp = await axios.get(`/escalafon/validaciones/${this.$state.validacion_id}/datos_personales/observar`);
+      return resp;
       if (resp.status === 200) {
         window.history.back();
       }
