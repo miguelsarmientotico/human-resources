@@ -119239,7 +119239,7 @@ var render = function render() {
       staticClass: "m-2"
     }, [_vm._v("\n                      Ningún archivo seleccionado\n                    ")]) : _c("div", {
       staticClass: "m-2"
-    }, [_c("b", [_vm._v("Archivo cargado:")]), _vm._v(" " + _vm._s((_item$file = item.file) === null || _item$file === void 0 ? void 0 : _item$file.name) + "\n                    ")]), _vm._v(" "), _c("div", {
+    }, [_c("b", [_vm._v("DNI del Familiar:")]), _vm._v(" " + _vm._s((_item$file = item.file) === null || _item$file === void 0 ? void 0 : _item$file.name) + "\n                    ")]), _vm._v(" "), _c("div", {
       staticClass: "text-center text-light rounded container",
       style: item.accion == "Crear" || item.accion == "Editar" ? "background-color: #113b66; width: 300px" : "background-color: #c4c0c1; width: 300px"
     }, [_c("label", [item.hasFile ? _c("span", [_vm._v("Click para subir archivo Documento\n                        ")]) : _c("span", [_vm._v("Click para cambiar archivo")]), _vm._v(" "), _c("input", {
