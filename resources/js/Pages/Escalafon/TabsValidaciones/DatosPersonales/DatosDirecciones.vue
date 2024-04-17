@@ -1,7 +1,7 @@
 <template>
   <section class="contenedor-formulario">
     <div class="informacion">
-      <div class="accordion" role="tablist">
+      <div class="accordion" role="tablist" v-if="data">
         <b-card no-body class="mb-1">
           <b-card-header header-tag="header" class="p-1" role="tab">
             <b-button block v-b-toggle.direccion_nacimiento variant="info">Direccion de Nacimiento</b-button>

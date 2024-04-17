@@ -56,24 +56,26 @@
     
               <b-col cols="6">
                   <b-form-group id="input-group-23" label="Nivel" label-for="input-23"
-                  :class="{ 'required': !ticsForm.nivel_tics }"
-                  :invalid-feedback="ticsForm.nivel_tics ? null : 'Nivel es obligatorio'"
-                  :state="(!ticsForm.nivel_tics && save) ? false : true"             
                   >
-                  <b-form-select 
-                      v-model="ticsForm.nivel_tics" 
-                      :options="optionsNivelTics" 
-                      :disabled="accion == 'Mostrar'"
-                      class="mt-0 input"
-                      :state="validar_input(ticsForm.nivel_tics)"
-                      trim
-                      filter
-                      >
-                      <template v-slot:first>
-                        <option :value="null" disabled>Seleccione</option>
-                      </template>
-                  </b-form-select>
-                  <span class="required" style="position: absolute; top: 0; left: 0; color: red;">*</span> 
+                  <b-row class="no-gutters">
+                    <b-col cols="10">
+                        <b-form-select 
+                            v-model="ticsForm.nivel_tics" 
+                            :options="optionsNivelTics" 
+                            :disabled="accion === 'Mostrar'"
+                            class="mt-0 input"
+                            trim
+                            filter
+                        >
+                            <template v-slot:first>
+                                <option :value="null" disabled>Seleccione</option>
+                            </template>
+                        </b-form-select>
+                    </b-col>
+                    <b-col cols="2" class="d-flex align-items-end">
+                        <button :disabled="accion === 'Mostrar'" @click="deseleccionarOpcion" class="btn btn-secondary">X</button>
+                    </b-col>
+                </b-row>
                   </b-form-group>
               </b-col>
                 <!-- <b-col cols="2">
@@ -437,7 +439,7 @@
       } else {
         this.ticsForm = {
           tipo_tics: this.info_tics.tipo_tics,
-          nivel_tics: this.info_tics.nivel_tics.trim(),
+          nivel_tics: this.info_tics.nivel_tics,
           certificado:this.info_tics.certificado,
           centro_estudio_id:this.info_tics.centro_estudio_id,
           pais_estudio_id:this.info_tics.pais_estudio_id,
@@ -478,6 +480,10 @@
       },
     },
     methods: {
+      deseleccionarOpcion() {
+        // Establecer el valor del modelo a null o a un valor vacío
+        this.ticsForm.nivel_tics = null; // o this.ticsForm.nivel_tics = '';
+      },
       
       validar(){
         this.state_registro = true;
@@ -519,7 +525,7 @@
       validarCampos(){
         var state = false;
         if(!this.ticsForm.tipo_tics||this.ticsForm.tipo_tics =='' 
-          && !this.ticsForm.nivel_tics || this.ticsForm.nivel_tics == ''
+          //&& !this.ticsForm.nivel_tics || this.ticsForm.nivel_tics == ''
           && !this.ticsForm.fecha_emision || this.ticsForm.fecha_emision == ''
           && !this.ticsForm.centro_estudio_id || this.ticsForm.centro_estudio_id == ''
           && !this.ticsForm.pais_estudio_id || this.ticsForm.pais_estudio_id == ''){

@@ -38,9 +38,8 @@ class EncolarObservacion implements ShouldQueue
     {
         try {
             Mail::send(new Observacion($this->email, $this->errores));
-        }
-        catch (\Exception $e) {
-            Log::error($e);
+        } catch (\Exception $e) {
+            Log::error('error en el mail', $e);
         }
     }
 }

@@ -863,7 +863,6 @@ export default {
     // console.log("Documento",this.info_documentos);
 
     //Documento Identidad
-    debugger;
     this.info_documentos.length != 0 ? this.estadosTabs[1].completado = true : this.estadosTabs[1].completado = false;
     this.ubicaciones.length != 0 ? this.estadosTabs[2].completado = true : this.estadosTabs[2].completado = false; 
     this.info_idiomas.length!=0? this.estadosTabs[3].completado = true : this.estadosTabs[3].completado = false; 
