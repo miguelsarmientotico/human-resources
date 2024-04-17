@@ -8,7 +8,7 @@ import { createPinia, PiniaVuePlugin } from 'pinia';
 import { App as InertiaApp, plugin as InertiaPlugin } from '@inertiajs/inertia-vue';
 import { InertiaProgress } from '@inertiajs/progress';
 import { ValidationProvider, extend, localize } from 'vee-validate';
-import { ValidationObserver} from 'vee-validate';
+import { ValidationObserver } from 'vee-validate';
 import * as rules from "vee-validate/dist/rules";
 //import { messages } from 'vee-validate/dist/locale/es.json';
 import es from 'vee-validate/dist/locale/es.json';
@@ -20,19 +20,26 @@ import VueFormulate from '@braid/vue-formulate';
 import { es as spanish } from '@braid/vue-formulate-i18n';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 
+import FormulateVSelectPlugin from '@cone2875/vue-formulate-select'
+import 'vue-select/dist/vue-select.css';
+
+
 //Vue.use(Buefy, {
-    //defaultIconPack: 'fas',
+//defaultIconPack: 'fas',
 //});
 Vue.use(VueFormulate, {
-  plugins: [ spanish ],
-  locale: 'es'
+    plugins: [
+        spanish,
+        FormulateVSelectPlugin,
+    ],
+    locale: 'es'
 });
 
 Vue.use(VueGoogleMaps, {
     load: {
-      key: "AIzaSyDp3Ud3SixagW8bJOwtosy5bBMB5JRNS_k"
+        key: "AIzaSyDp3Ud3SixagW8bJOwtosy5bBMB5JRNS_k"
     },
-  });
+});
 
 const app = document.getElementById('app');
 Vue.mixin({ methods: { route } });

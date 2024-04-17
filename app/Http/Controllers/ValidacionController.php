@@ -27,11 +27,14 @@ class ValidacionController extends Controller
     }
     public function paginateValidacion(Request $request)
     {
+        $validaciones = Validacion::with(['persona' => function ($query) {
+            $query;
+        }]);
         if ($request->form_validacion_tipo === 'DATOS PERSONALES') {
-            $validaciones = Validacion::with('persona')
+            $validaciones = $validaciones
                 ->where('formulario_validacion_tipo_id', 1);
         } elseif ($request->form_validacion_tipo === 'CV') {
-            $validaciones = Validacion::with('persona')
+            $validaciones = $validaciones
                 ->where('formulario_validacion_tipo_id', 2);
         }
         $validaciones = $validaciones->where('tipo_estado', $request->estado_validacion);
@@ -179,8 +182,8 @@ class ValidacionController extends Controller
                 $name = $info_validacion->tipo_validacion->controlador;
                 app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
             } catch (\Throwable $th) {
-                Log::error('error en controladores', $th);
-                return response()->json(['mensaje' => 'Error en el completado de datos en las tablas originales'], 400);
+                Log::error($th);
+                return response()->json(['mensaje' => 'Existe un error en el formulario' . $info_validacion->tipo_validacion->nombre], 400);
             }
         }
 
@@ -190,7 +193,7 @@ class ValidacionController extends Controller
         try {
             dispatch(new EncolarValidacion($validacion->persona->correo_institucional));
         } catch (\Throwable $th) {
-            Log::error('error en envio de mail', $th);
+            Log::error($th);
             return response()->json(['mensaje' => 'Error en el envio de correos electronicos'], 400);
         }
         $request = new Request($requestData);
@@ -217,10 +220,11 @@ class ValidacionController extends Controller
         foreach ($info_validaciones as $info_validacion) {
             try {
                 $name = $info_validacion->tipo_validacion->controlador;
+                Log::info($name);
                 app()->call("App\Http\Controllers\TabsValidaciones\\$name@finalizar", ['info_validacion' => $info_validacion]);
             } catch (\Throwable $th) {
-                Log::error('error en controladores', $th);
-                return response()->json(['mensaje' => 'Error en el completado de datos en las tablas originales'], 400);
+                Log::error($th);
+                return response()->json(['mensaje' => 'Existe un error en el formulario de ' . $info_validacion->tipo_validacion->nombre], 400);
             }
         }
         $requestData = [
@@ -229,7 +233,7 @@ class ValidacionController extends Controller
         try {
             dispatch(new EncolarObservacion($validacion->persona->correo_institucional, $validacion->observaciones));
         } catch (\Throwable $th) {
-            Log::error('error en envio de mail', $th);
+            Log::error($th);
             return response()->json(['mensaje' => 'Error en el envio de correos electronicos'], 400);
         }
         $request = new Request($requestData);

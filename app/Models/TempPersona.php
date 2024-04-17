@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TempPersona extends Model
 {
-    use HasFactory,SoftDeletes;
+    use HasFactory, SoftDeletes;
     protected $table = 'temp_personas';
     public $timestamps = true;
 
@@ -31,7 +31,13 @@ class TempPersona extends Model
         'resumen_ejecutivo'
     ];
 
-    public function info_validacion(){
+    public function info_validacion()
+    {
         return $this->belongsTo(InfoValidacion::class, 'info_validacion_id', 'id');
+    }
+
+    public function info_numeros()
+    {
+        return $this->hasMany(TempInfoNumero::class, 'persona_id', 'id');
     }
 }

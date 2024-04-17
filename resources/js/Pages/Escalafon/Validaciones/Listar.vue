@@ -91,7 +91,7 @@
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
         >
           <template v-slot:cell(persona)="data">
-              {{data.item.persona.nombres}} {{data.item.persona.apellido_paterno}} {{data.item.persona.apellido_materno}}
+              {{data.item.persona !== null ?`${data.item.persona.nombres} ${data.item.persona.apellido_paterno} ${data.item.persona.apellido_materno}`: 'persona inhabilitada'}} 
           </template>
           <template v-slot:cell(updated_at)="data">
               {{data.item.updated_at.substring(0,10)}} / {{data.item.updated_at.substring(11,19)}}

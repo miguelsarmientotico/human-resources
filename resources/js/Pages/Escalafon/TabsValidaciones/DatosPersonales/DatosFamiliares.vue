@@ -36,6 +36,19 @@
                       <span class="font-weight-bold text-capitalize">apellido materno: </span><br/>{{ familiar.familiar_persona.apellido_materno }}
                     </b-col>
                   </b-row>
+                  <b-row class="text-start">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">Numeros Telefonicos: </span>
+                    </b-col>
+                  </b-row>
+                  <b-row class="text-start" v-for="(info_numero, key) in familiar.familiar_persona.info_numeros" :key="key">
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">Descripcion: </span><br/>{{ info_numero.descripcion }}
+                    </b-col>
+                    <b-col>
+                      <span class="font-weight-bold text-capitalize">numero: </span><br/>{{ info_numero.numero }}
+                    </b-col>
+                  </b-row>
                 </b-col>
                 <b-col>
                   <iframe v-bind:src="showDocumentEspecific(familiar.documento_legajo)" width="100%"

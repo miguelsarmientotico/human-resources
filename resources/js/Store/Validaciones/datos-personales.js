@@ -163,15 +163,13 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
     async finalizar() {
       const resp = await axios.get(`/escalafon/validaciones/${this.$state.validacion_id}/datos_personales/finalizar`);
       return resp;
-      if (resp.status === 200) {
-        window.history.back();
-      }
     },
     async observar() {
-      const resp = await axios.get(`/escalafon/validaciones/${this.$state.validacion_id}/datos_personales/observar`);
-      return resp;
-      if (resp.status === 200) {
-        window.history.back();
+      try {
+        const resp = await axios.get(`/escalafon/validaciones/${this.$state.validacion_id}/datos_personales/observar`);
+        return resp;
+      } catch (error) {
+        return error.response;
       }
     },
     async actualizarObservacion(formulario, dato) {
@@ -217,6 +215,7 @@ export const useValidacionDatosPersonalesStore = defineStore('validacion-datos-p
     },
     async getDatosFamiliares() {
       const resp = await axios.get(`/escalafon/validaciones/info_validacion/${this.$state.datos_familiares.id}/info?formulario=datos_familiares`);
+      console.log('datataata', resp.data);
       return resp.data;
     },
     async getDatosVacunaciones() {

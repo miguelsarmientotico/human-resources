@@ -172,7 +172,7 @@ class FormularioDataController extends Controller
   {
     $info = TempInfoFamiliar::select('*')
       ->where('info_validacion_id', $info_validacion->id)
-      ->with('familiar_persona', 'tipo_familia', 'documento_legajo.archivo')
+      ->with('familiar_persona.info_numeros', 'tipo_familia', 'documento_legajo.archivo')
       ->get();
     return $info;
   }

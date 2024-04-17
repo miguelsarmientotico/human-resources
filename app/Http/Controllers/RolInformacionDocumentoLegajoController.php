@@ -197,12 +197,11 @@ class RolInformacionDocumentoLegajoController extends Controller
     //return redirect()->route('escalafon.rol_informacion_documento_legajos.index')->with($result);
   }
 
-  public function destroy(PatrimonioConceptoInformacionRol $concepto)
+  public function destroy(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
   {
     // \Log::info("Ley a eliminar".$concepto);
     // dd($leye);
-    $id = $concepto->rol_informacion_documento_legajo_id;
-    if ($concepto->delete()) {
+    if ($rol_informacion_documento_legajo->delete()) {
 
       $result = ['successMessage' => 'eliminado con exito'];
     } else {

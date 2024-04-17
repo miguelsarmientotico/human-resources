@@ -206,7 +206,7 @@ class EstadoValidacioneController extends Controller
         "user_atencion_id" => auth()->user()->id,
       ]);
     } catch (\Throwable $th) {
-      Log::error('error en la actualizacionacion de la validacion', $th);
+      Log::error($th);
       return response()->json(['mensaje' => 'Error en el cambio de estados'], 400);
     }
     try {
@@ -221,7 +221,7 @@ class EstadoValidacioneController extends Controller
         }
       }
     } catch (\Throwable $th) {
-      Log::error('error en la actualizacionacion de la validacion', $th);
+      Log::error($th);
       return response()->json(['mensaje' => 'Error en el cambio de estados'], 400);
     }
   }

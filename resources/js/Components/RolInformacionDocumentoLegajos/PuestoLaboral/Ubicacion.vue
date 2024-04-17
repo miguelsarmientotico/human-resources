@@ -1,30 +1,5 @@
 <template>
   <div class="flex-grow-1">
-    <!--<b-row>
-      <b-col>
-        <div class="p-4">
-          Ubicacion Principal: Ninguna
-        </div>
-      </b-col>
-      <b-col>
-        <div class="p-4">
-          Ubicacion Actual: Ninguna
-        </div>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col>
-        <div class="p-4">
-          Dependencia Principal: Ninguna
-        </div>
-      </b-col>
-      <b-col>
-        <div class="p-4">
-          Dependencia Actual: Ninguna
-        </div>
-      </b-col>
-    </b-row>
-  -->
     <div class="pr-1 mt-3 mr-3">
       <b-modal
         id="modal-prevent-ubicacion"
@@ -48,7 +23,7 @@
             label="Dependencia"
             name="dependencia"
             placeholder="Seleccione la Dependencia"
-            type="select"
+            type="vue-select"
             :options="options_dependencia"
             validation="required"
           />
@@ -126,6 +101,12 @@
         <template v-slot:cell(dependencia)="row">
           {{row.item.dependencia.nombre}}
         </template>
+        <template v-slot:cell(es_principal)="row">
+          <b-badge :variant="row.item.es_principal?'success':'danger'">{{row.item.es_principal?'SI':'NO'}}</b-badge>
+        </template>
+        <template v-slot:cell(es_actual)="row">
+          <b-badge :variant="row.item.es_actual?'success':'danger'">{{row.item.es_actual?'SI':'NO'}}</b-badge>
+        </template>
         <template v-slot:cell(acciones)="row">
           <div v-if="!row.item.deleted_at">
             <b-button
@@ -188,14 +169,6 @@
     },
     data() {
       return {
-        principal:{
-          ubicacion: null,
-          dependencia: null,
-        },
-        actual:{
-          ubicacion: null,
-          dependencia: null,
-        },
         ubicacion_dependencias: [],
         options_ubicacion: [],
         dependencias: [],
@@ -341,9 +314,9 @@
             cancelTitle: "NO",
             centered: true,
           })
-          .then((value) => {
+          .then(async(value) => {
             if (value) {
-              this.$inertia.delete(route("escalafon.puestos_laborales.ubicacion_destroy", [item.id]));
+              await this.$inertia.delete(route("escalafon.puestos_laborales.ubicacion_destroy", [item.id]));
               this.refreshTable();
             }
           });
@@ -357,9 +330,9 @@
             cancelTitle: "NO",
             centered: true,
           })
-          .then((value) => {
+          .then(async(value) => {
             if (value) {
-              this.$inertia.post(route("escalafon.puestos_laborales.ubicacion_restore", [item.id]));
+              await this.$inertia.post(route("escalafon.puestos_laborales.ubicacion_restore", [item.id]));
               this.refreshTable();
             }
           });

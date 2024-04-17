@@ -29,8 +29,8 @@ class HistorialController extends Controller
     }
     $informacion_role = InformacionRol::where('id', $request->informacion_rol)->first();
     $informacion_role = InformacionRol::where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)
-    ->where('estado', true)
-    ->first();
+      ->where('estado', true)
+      ->first();
     $query = Historial::where('informacion_rol_id', $informacion_role->id)
       ->with('documento_legajo.archivo')
       ->orderBy('id', 'ASC')
@@ -38,17 +38,17 @@ class HistorialController extends Controller
       //->where(Carbon::parse('fecha_inicio')->gte(Carbon::parse($request->fecha_fin)))
       //->get()
       //->append( 'day_count' )
-      ;
+    ;
 
-    if ($request->fecha_inicio){
-      $query = $query->whereDate('fecha_inicio','>=', $request->fecha_inicio);
+    if ($request->fecha_inicio) {
+      $query = $query->whereDate('fecha_inicio', '>=', $request->fecha_inicio);
     }
-    if ($request->fecha_fin){
-      $query = $query->whereDate('fecha_fin','<=', $request->fecha_fin);
+    if ($request->fecha_fin) {
+      $query = $query->whereDate('fecha_fin', '<=', $request->fecha_fin);
     }
-    if ($request->tipo_eventos){
+    if ($request->tipo_eventos) {
       $array_tipo_eventos = explode(",", $request->tipo_eventos);
-      $array_tipo_eventos = array_map(function($tipo){
+      $array_tipo_eventos = array_map(function ($tipo) {
         return (int)$tipo;
       }, $array_tipo_eventos);
 
@@ -121,7 +121,7 @@ class HistorialController extends Controller
         "extension" => "pdf",
         "mime" => "application/pdf",
         "estado" => "f",
-        "path" => $persona->path.'/'.$name,
+        "path" => $persona->path . '/' . $name,
       );
       $archivo = $archivo_controller->store(json_decode(json_encode($archivo_t)));
       $file = $request->file('file');
@@ -146,19 +146,19 @@ class HistorialController extends Controller
         $historial_usuario->store(json_decode(json_encode($historial_t)));
       }
 
-      if($historial->tipo_periodo->descripcion == 'LICENCIA'){
+      if ($historial->tipo_periodo->descripcion == 'LICENCIA') {
         $contrato = InformacionRol::find($request->informacion_rol_id)->rol_informacion_documento_legajo;
         $diferencia = $contrato->meses_trabajados - $request->dias_evento;
-        if($diferencia < 0){
+        if ($diferencia < 0) {
           $vacaciones = Vacaciones::where('fecha_inicio', '>', $request->fecha_inicio)->latest()->first();
-          if($vacaciones){
+          if ($vacaciones) {
             foreach ($vacaciones->previas as $key => $previa) {
               $previa->delete();
             }
             $vacaciones->delete();
           }
           $contrato->meses_trabajados = 365 + $diferencia;
-        }else{
+        } else {
           $contrato->meses_trabajados -= $request->dias_evento;
         }
         $contrato->update();
@@ -170,7 +170,7 @@ class HistorialController extends Controller
       DB::rollBack();
       dd($e);
       $result = ['errorMessage' => 'No se pudo crear el Evento'];
-      Log::error('HistorialController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+      Log::error('HistorialController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
     }
 
     $informacion_role = InformacionRol::select('*')
@@ -228,28 +228,9 @@ class HistorialController extends Controller
   {
     if ($historiale->delete()) {
       $result = ['successMessage' => 'Historial eliminada con éxito'];
-      $historial_usuario = new HistorialUsuarioController;
-      $historial = new Request;
-      $historial_t = array(
-        "nombre_tabla" => "historiales",
-        "statement" => "destroy",
-        "element" => $historial,
-      );
-      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } else {
       $result = ['errorMessage' => 'No se pudo eliminar el Historial'];
     }
-
-    /*
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "rol_informacion_documento_legajos",
-      "statement" => "insert",
-      "element" => $rol_informacion_documento_legajo,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
-    */
     return redirect()->back()->with($result);
   }
 
@@ -259,29 +240,10 @@ class HistorialController extends Controller
       $historiale = Historial::withTrashed()->findOrFail($id);
       $historiale->restore();
       $result = ['successMessage' => 'Historial restaurada con éxito'];
-      $historial_usuario = new HistorialUsuarioController;
-      $historial = new Request;
-      $historial_t = array(
-        "nombre_tabla" => "historiales",
-        "statement" => "restore",
-        "element" => $historial,
-      );
-      $historial_usuario->store(json_decode(json_encode($historial_t)));
     } catch (\Exception $e) {
       $result = ['errorMessage' => 'No se pudo restaurar el area'];
-      Log::warning('HistorialController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+      Log::warning('HistorialController@restore, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
     }
-
-    /*
-    $historial_usuario = new HistorialUsuarioController;
-    $historial = new Request;
-    $historial_t = array(
-      "nombre_tabla" => "rol_informacion_documento_legajos",
-      "statement" => "insert",
-      "element" => $rol_informacion_documento_legajo,
-    );
-    $historial_usuario->store(json_decode(json_encode($historial_t)));
-    */
     return redirect()->back()->with($result);
   }
 
@@ -309,13 +271,12 @@ class HistorialController extends Controller
   public function historialinformacionrolcreate(InformacionRol $informacion_role)
   {
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
-    $informacion_role = InformacionRol::
-      where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)
+    $informacion_role = InformacionRol::where('rol_informacion_documento_legajo_id', $informacion_role->rol_informacion_documento_legajo_id)
       ->where('estado', true)
       ->with('rol_informacion_documento_legajo')
       ->first();
     $informacion_role->rol_informacion_documento_legajo
-    ->load('persona', 'tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
+      ->load('persona', 'tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
     $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*')
       ->where('id', $informacion_role->rol_informacion_documento_legajo_id)
       ->first();
@@ -339,7 +300,7 @@ class HistorialController extends Controller
       ->with('rol_informacion_documento_legajo')
       ->first();
     $informacion_role->rol_informacion_documento_legajo
-    ->load('persona', 'tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
+      ->load('persona', 'tipo_trabajador', 'condicion_trabajador', 'categoria_trabajador', 'dependencia', 'ubicacion');
     $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::select('*')
       ->where('id', $informacion_role->rol_informacion_documento_legajo_id)
       ->first();
@@ -364,37 +325,41 @@ class HistorialController extends Controller
     return Inertia::render('Escalafon/Historiales/NuevoMostrarEspecifico', compact('tipo_periodos',  'historiale', 'persona', 'documento_identidad', 'tipo_documento_legajos', 'informacion_role'));
   }
 
-  public function historialrolshow(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo ){
+  public function historialrolshow(RolInformacionDocumentoLegajo $rol_informacion_documento_legajo)
+  {
     $rol_informacion_documento_legajo->load('persona');
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
 
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/MostrarRolHistoriales',
+    return Inertia::render(
+      'Escalafon/RolInformacionDocumentoLegajos/MostrarRolHistoriales',
       compact(
         'tipo_periodos',
         'rol_informacion_documento_legajo'
-      ));
+      )
+    );
   }
 
-  public function historialrolindex(Request $request){
+  public function historialrolindex(Request $request)
+  {
     //dd($request);
     $informacion_roles = InformacionRol::where('rol_informacion_documento_legajo_id', $request->rol_informacion_documento_legajo_id)->get();
     $array_informacion_roles = array();
     $query = Historial::select('*');
-    foreach($informacion_roles as $index=>$informacion_rol){
+    foreach ($informacion_roles as $index => $informacion_rol) {
       array_push($array_informacion_roles, $informacion_rol->id);
     }
     $query = $query->whereIn('informacion_rol_id', $array_informacion_roles);
     $query = $query->orderBy('id', 'ASC');
 
-    if ($request->fecha_inicio){
-      $query = $query->whereDate('fecha_inicio','>=', $request->fecha_inicio);
+    if ($request->fecha_inicio) {
+      $query = $query->whereDate('fecha_inicio', '>=', $request->fecha_inicio);
     }
-    if ($request->fecha_fin){
-      $query = $query->whereDate('fecha_fin','<=', $request->fecha_fin);
+    if ($request->fecha_fin) {
+      $query = $query->whereDate('fecha_fin', '<=', $request->fecha_fin);
     }
-    if ($request->tipo_eventos){
+    if ($request->tipo_eventos) {
       $array_tipo_eventos = explode(",", $request->tipo_eventos);
-      $array_tipo_eventos = array_map(function($tipo){
+      $array_tipo_eventos = array_map(function ($tipo) {
         return (int)$tipo;
       }, $array_tipo_eventos);
       $query = $query->whereIn('tipo_periodo_id', $array_tipo_eventos);
@@ -411,42 +376,46 @@ class HistorialController extends Controller
     return $query->with('tipo_periodo')->paginate($request->size)->append('day_count');
   }
 
-  public function historialpuestolaboralshow(Persona $persona ){
+  public function historialpuestolaboralshow(Persona $persona)
+  {
     $tipo_periodos = TipoPeriodo::select('id', 'descripcion')->get();
 
-    return Inertia::render('Escalafon/RolInformacionDocumentoLegajos/MostrarPuestoLaboralHistoriales',
+    return Inertia::render(
+      'Escalafon/RolInformacionDocumentoLegajos/MostrarPuestoLaboralHistoriales',
       compact(
         'tipo_periodos',
         'persona'
-      ));
+      )
+    );
   }
 
-  public function historialpuestolaboralindex(Request $request){
+  public function historialpuestolaboralindex(Request $request)
+  {
     $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::where('persona_id', $request->persona_id)->get();
     $informacion_roles = InformacionRol::select('*');
     $array_rol_informacion_documento_legajos = array();
-    foreach($rol_informacion_documento_legajos as $index=>$rol_informacion_documento_legajo){
+    foreach ($rol_informacion_documento_legajos as $index => $rol_informacion_documento_legajo) {
       array_push($array_rol_informacion_documento_legajos, $rol_informacion_documento_legajo->id);
     }
     $informacion_roles = $informacion_roles->whereIn('rol_informacion_documento_legajo_id', $array_rol_informacion_documento_legajos)->get();
     $query = Historial::select('*');
     $array_informacion_roles = array();
-    foreach($informacion_roles as $index=>$informacion_rol){
+    foreach ($informacion_roles as $index => $informacion_rol) {
       array_push($array_informacion_roles, $informacion_rol->id);
     }
     $query = $query->whereIn('informacion_rol_id', $array_informacion_roles);
 
     $query = $query->orderBy('id', 'ASC');
 
-    if ($request->fecha_inicio){
-      $query = $query->whereDate('fecha_inicio','>=', $request->fecha_inicio);
+    if ($request->fecha_inicio) {
+      $query = $query->whereDate('fecha_inicio', '>=', $request->fecha_inicio);
     }
-    if ($request->fecha_fin){
-      $query = $query->whereDate('fecha_fin','<=', $request->fecha_fin);
+    if ($request->fecha_fin) {
+      $query = $query->whereDate('fecha_fin', '<=', $request->fecha_fin);
     }
-    if ($request->tipo_eventos){
+    if ($request->tipo_eventos) {
       $array_tipo_eventos = explode(",", $request->tipo_eventos);
-      $array_tipo_eventos = array_map(function($tipo){
+      $array_tipo_eventos = array_map(function ($tipo) {
         return (int)$tipo;
       }, $array_tipo_eventos);
 
@@ -497,14 +466,14 @@ class HistorialController extends Controller
         "extension" => "pdf",
         "mime" => "application/pdf",
         "estado" => "f",
-        "path" => $persona->path.'/'.$name,
+        "path" => $persona->path . '/' . $name,
       );
       //$archivo_t = array(
-        //"nombre" => $name,
-        //"extension" => "pdf",
-        //"mime" => "application/pdf",
-        //"estado" => "f",
-        //"path" => $persona->path.'/'.$name,
+      //"nombre" => $name,
+      //"extension" => "pdf",
+      //"mime" => "application/pdf",
+      //"estado" => "f",
+      //"path" => $persona->path.'/'.$name,
       //);
       //$archivo = $archivo_controller->store(json_decode(json_encode($archivo_t)));
       $archivo = $archivo_controller->store(json_decode(json_encode($archivo_t)));
@@ -530,19 +499,19 @@ class HistorialController extends Controller
         $historial_usuario->store(json_decode(json_encode($historial_t)));
       }
 
-      if($historiale->tipo_periodo->descripcion == 'LICENCIA'){
+      if ($historiale->tipo_periodo->descripcion == 'LICENCIA') {
         $contrato = InformacionRol::find($request->informacion_rol_id)->rol_informacion_documento_legajo;
         $diferencia = $contrato->meses_trabajados - $request->dias_evento;
-        if($diferencia < 0){
+        if ($diferencia < 0) {
           $vacaciones = Vacaciones::where('fecha_inicio', '>', $request->fecha_inicio)->latest()->first();
-          if($vacaciones){
+          if ($vacaciones) {
             foreach ($vacaciones->previas as $key => $previa) {
               $previa->delete();
             }
             $vacaciones->delete();
           }
           $contrato->meses_trabajados = 365 + $diferencia;
-        }else{
+        } else {
           $contrato->meses_trabajados -= $request->dias_evento;
         }
         $contrato->update();
@@ -553,7 +522,7 @@ class HistorialController extends Controller
     } catch (\Exception $e) {
       DB::rollBack();
       $result = ['errorMessage' => 'No se pudo crear el Evento'];
-      Log::error('HistorialController@store, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
+      Log::error('HistorialController@store, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
     }
 
     $informacion_role = InformacionRol::select('*')
@@ -661,7 +630,8 @@ class HistorialController extends Controller
     return $cadena;
   }
 
-  public function exportHistorial(Request $request){
+  public function exportHistorial(Request $request)
+  {
     $persona_id = $request->persona_id;
     $rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
     $informacion_rol_id = $request->informacion_rol_id;
@@ -670,5 +640,4 @@ class HistorialController extends Controller
     $tipo_eventos = $request->tipo_eventos;
     return Excel::download(new HistorialesExport($persona_id, $rol_informacion_documento_legajo_id, $informacion_rol_id, $fecha_inicio, $fecha_fin, $tipo_eventos), 'historial.xlsx');
   }
-
 }

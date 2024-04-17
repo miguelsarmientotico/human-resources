@@ -79,7 +79,7 @@
           empty-filtered-text="No hay legajos que coincidan con su búsqueda."
           >
           <template v-slot:cell(tipo_trabajador)="data">
-            {{getTipoTrabajador(data.item.tipo_trabajador)}}
+            {{data.item.tipo_trabajador?data.item.tipo_trabajador.nombre:'sin asignar'}}
           </template>
         <template v-slot:cell(tipo_puesto_laboral)="data">
           {{getTipoPuestoLaboral(data.item.tipo_puesto_laboral)}}
@@ -162,9 +162,9 @@
             sortable: true,
             class: "text-center",
           },
+          { key: "codigo", label: "Codigo", class: "text-center", sortable: true },
+          { key: "tipo_trabajador", label: "Tipo de Trabajador", class: "text-center", sortable: true },
           { key: "tipo_puesto_laboral", label: "Puesto de Trabajo", class: "text-center", sortable: true },
-          { key: "fecha_inicio", label: "Fecha de Inicio", class: "text-center", sortable: true },
-          { key: "fecha_fin", label: "Fecha de Finalizacion", class: "text-center", sortable: true },
           { key: "estado", label: "Estado", class: "text-center", sortable: true },
           { key: "acciones", label: "Acciones", class: "text-center" },
         ],
@@ -234,9 +234,9 @@
             cancelTitle: "NO",
             centered: true,
           })
-          .then((value) => {
+          .then(async (value) => {
             if (value) {
-              this.$inertia.delete(route("escalafon.rol_informacion_documento_legajos.destroy", [item.id]));
+              await this.$inertia.delete(route("escalafon.rol_informacion_documento_legajos.destroy", [item.id]));
               this.refreshTable();
             }
           });
@@ -250,9 +250,9 @@
             cancelTitle: "NO",
             centered: true,
           })
-          .then((value) => {
+          .then(async(value) => {
             if (value) {
-              this.$inertia.post(route("escalafon.rol_informacion_documento_legajos.restore", [item.id]));
+              await this.$inertia.post(route("escalafon.rol_informacion_documento_legajos.restore", [item.id]));
               this.refreshTable();
             }
           });

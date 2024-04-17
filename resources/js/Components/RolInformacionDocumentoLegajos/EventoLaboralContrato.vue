@@ -376,7 +376,8 @@ export default {
       this.$refs.tbl_informacion.refresh();
     },
     refreshTable() {
-      this.$refs.tbl_concepto_ley.refresh();
+      this.$refs.tbl_informacion.refresh();
+      //this.$refs.tbl_concepto_ley.refresh();
     },
     onFiltered(filteredItems) {
       this.totalRows = filteredItems.length;
@@ -578,11 +579,11 @@ export default {
           cancelTitle: "NO",
           centered: true,
         })
-        .then((value) => {
+        .then(async(value) => {
           if (value) {
             //console.log('item',item);
-            this.$inertia.delete(route("escalafon.historiales.destroy", [item.id]));
-            //this.refreshTable();
+            await this.$inertia.delete(route("escalafon.historiales.destroy", [item.id]));
+            this.$refs.tbl_eventos.refresh();
           }
         });
     },
@@ -605,10 +606,10 @@ export default {
           cancelTitle: "NO",
           centered: true,
         })
-        .then((value) => {
+        .then(async(value) => {
           if (value) {
-            this.$inertia.post(route("escalafon.historiales.restore", [item.id]));
-            this.refreshTable();
+            await this.$inertia.post(route("escalafon.historiales.restore", [item.id]));
+            this.$refs.tbl_eventos.refresh();
           }
         });
     },

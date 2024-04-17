@@ -243,6 +243,7 @@ export default {
     },
     async observar() {
       const resp = await this.store.observar();
+      console.log('ffffff',resp);
       this.show_mensaje(resp.data.mensaje, resp.status);
       if (resp.status === 200) { 
         setTimeout(() => {
