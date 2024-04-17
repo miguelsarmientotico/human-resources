@@ -60,7 +60,7 @@
                     <b-row class="mt-2">
                       <b-col>
                         <b-alert variant="info" v-if="dniEncontrado"  show>
-                          ¡El DNI ingresado pertenece a un trabajador UNSA! 
+                          ¡El usuario ya esta registrado en nuestra base de datos! 
                         </b-alert>
                       </b-col>
                     </b-row>
@@ -240,7 +240,8 @@
               </b-row>
 
               <hr>
-            
+              <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif; margin-top: 1.75rem;"
+              variant="secondary">Lugar de Residencia</h5>
               <b-row >
                 <b-col cols="12">
                   <b-form-group  id="input-group-19" label-size="sm" label="Pais" label-for="input-2"
@@ -994,35 +995,35 @@
       this.dniEncontrado = false;
       this.loadCarga = true;
       // console.log("Encontrado::::",this.busquedaDocumentoIdentidad(midni));
+      this.busquedaDNI(midni,index);
+      // await axios
+      //   .get(`api/busqueda_documentos/numero_documento/${midni}`)
+      //   .then(response => {
+      //     this.valorDNI = response.data.dniEncontrado;
+      //     if(this.valorDNI=="false"){
+      //       this.dniEncontrado = false;
+      //       this.tabs[index].id_persona_unsa = null;
+      //       this.tabs[index].correo_persona_unsa = null;
+       
+      //     }else{
+      //       this.loadCarga=false;
+      //       this.dniEncontrado = true;
+      //      /*this.tabs[index].nombres = response.data.persona.nombres;
+      //       this.tabs[index].apellido_paterno = response.data.persona.apellido_paterno;
+      //       this.tabs[index].apellido_materno = response.data.persona.apellido_materno;
+      //       this.tabs[index].numero_documento = response.data.persona.numero_documento;
+      //       this.tabs[index].sexo = response.data.persona.sexo;
+      //       this.tabs[index].fecha_nacimiento = response.data.persona.fecha_nacimiento;
+      //       this.tabs[index].grupo_sanguineo = response.data.persona.grupo_sanguineo;
+      //       this.tabs[index].correo_principal = response.data.persona.correo_principal; 
+      //       this.tabs[index].id_persona_unsa = response.data.persona.id;
+      //       this.tabs[index].correo_persona_unsa = response.data.persona.correo_institucional;*/
+      //     }
 
-      await axios
-        .get(`api/busqueda_documentos/numero_documento/${midni}`)
-        .then(response => {
-          this.valorDNI = response.data.dniEncontrado;
-          if(this.valorDNI=="false"){
-            this.dniEncontrado = false;
-            this.tabs[index].id_persona_unsa = null;
-            this.tabs[index].correo_persona_unsa = null;
-            this.busquedaDNI(midni,index);
-          }else{
-            this.loadCarga=false;
-            this.dniEncontrado = true;
-           /*this.tabs[index].nombres = response.data.persona.nombres;
-            this.tabs[index].apellido_paterno = response.data.persona.apellido_paterno;
-            this.tabs[index].apellido_materno = response.data.persona.apellido_materno;
-            this.tabs[index].numero_documento = response.data.persona.numero_documento;
-            this.tabs[index].sexo = response.data.persona.sexo;
-            this.tabs[index].fecha_nacimiento = response.data.persona.fecha_nacimiento;
-            this.tabs[index].grupo_sanguineo = response.data.persona.grupo_sanguineo;
-            this.tabs[index].correo_principal = response.data.persona.correo_principal; 
-            this.tabs[index].id_persona_unsa = response.data.persona.id;
-            this.tabs[index].correo_persona_unsa = response.data.persona.correo_institucional;*/
-          }
-
-        })
-        .catch(error => {
-          console.log(error);
-        });
+      //   })
+      //   .catch(error => {
+      //     console.log(error);
+      //   });
 
   
     

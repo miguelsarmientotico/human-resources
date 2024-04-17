@@ -283,14 +283,18 @@ class TrabajadorController extends Controller
             ->where('temp_info_familiares.tipo_familiar_id', '!=', 4)
             ->orderBy('temp_info_familiares.id', 'ASC')
             ->get();
+            // dd($info_familiares);
+        // dd($info_familiares);
         $direccion_familiares = TempInfoDireccion::whereIn('persona_id', $info_familiares->pluck('familiar_persona_id'))->get();
+       
         // dd($direccion_familiares->toArray());
+        // dd($direccion_familiares);
         foreach( $direccion_familiares as $i => $df ) {
-            $info_numero_dni = TempDocumentoIdentidad::where('persona_id', $df->persona_id)->first();
+            $info_numero_dni = TempDocumentoIdentidad::where('persona_id', $df->persona_id)->where('documento_legajo_id',null)->first();
             if($info_numero_dni != null && $info_numero_dni->numero_documento!=null ){
                 $info_familiares[$i]->numero_documento = $info_numero_dni->numero_documento;
             }
-
+            
             $numero_familiares = TempInfoNumero::where('persona_id', $df->persona_id)->first();
 
             $info_familiares[$i]->ubigeo_id = $df->ubigeo_id;
@@ -2572,6 +2576,7 @@ class TrabajadorController extends Controller
                 $documento_familliar->es_principal = true;
                 $documento_familliar->temp_persona_id = $temp_person->id;
                 $documento_familliar->save();
+                
 
                 
 
@@ -2580,9 +2585,11 @@ class TrabajadorController extends Controller
                 $direccion_familiar->ubigeo_id = ($form->ubigeo->pais=='PERU')?$form->ubigeo->distrito:252;
                 $direccion_familiar->tipo = 'N';
                 $direccion_familiar->persona_id = $persona_familiar->id;
-                $direccion_familiar->temp_persona_id = $temp_person->id;
+                $direccion_familiar->temp_persona_id = $temp_person->id; 
                 $direccion_familiar->pais =$form->ubigeo->pais;
                 $direccion_familiar->save();
+
+                
 
                 $numero_familiar = new TempInfoNumero();
                 $numero_familiar->info_validacion_id = $info_validacion->id;
@@ -2594,18 +2601,19 @@ class TrabajadorController extends Controller
                 $numero_familiar->estado_numero = $form->numero_personal->estado_numero;
                 $numero_familiar->temp_persona_id = $temp_person->id;
                 $numero_familiar->save();
-            $datos_familiar = new TempInfoFamiliar();
-            $datos_familiar->info_validacion_id = $info_validacion->id;
-            $datos_familiar->observaciones="undefined";
-            $datos_familiar->estado = "ND";
-            $datos_familiar->titular_persona_id = $person->id;
-            $datos_familiar->familiar_persona_id = $persona_familiar->id;
-            
-            $datos_familiar->tipo_familiar_id = $form->tipo_familiar_id;
-            $datos_familiar->temp_persona_id = $temp_person->id;
-            $datos_familiar->trabajador_unsa = $form->trabajador_unsa;
-            $datos_familiar->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
-            $datos_familiar->save();
+
+                $datos_familiar = new TempInfoFamiliar();
+                $datos_familiar->info_validacion_id = $info_validacion->id;
+                $datos_familiar->observaciones="undefined";
+                $datos_familiar->estado = "ND";
+                $datos_familiar->titular_persona_id = $person->id;
+                $datos_familiar->familiar_persona_id = $persona_familiar->id;
+                
+                $datos_familiar->tipo_familiar_id = $form->tipo_familiar_id;
+                $datos_familiar->temp_persona_id = $temp_person->id;
+                $datos_familiar->trabajador_unsa = $form->trabajador_unsa;
+                $datos_familiar->documento_legajo_id = $documento_legajo ? $documento_legajo->id : null;
+                $datos_familiar->save();
 
 
 

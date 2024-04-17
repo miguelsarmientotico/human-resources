@@ -17,6 +17,8 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\DB;
 use Mockery\Undefined;
+use App\Mail\Observacion;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
 
 class ValidacionController extends Controller
@@ -193,7 +195,7 @@ class ValidacionController extends Controller
         try {
             dispatch(new EncolarValidacion($validacion->persona->correo_institucional));
         } catch (\Throwable $th) {
-            Log::error($th);
+            Log::error('error en envio de mail', $th);
             return response()->json(['mensaje' => 'Error en el envio de correos electronicos'], 400);
         }
         $request = new Request($requestData);
@@ -233,7 +235,7 @@ class ValidacionController extends Controller
         try {
             dispatch(new EncolarObservacion($validacion->persona->correo_institucional, $validacion->observaciones));
         } catch (\Throwable $th) {
-            Log::error($th);
+            Log::error('error en envio de mail', $th);
             return response()->json(['mensaje' => 'Error en el envio de correos electronicos'], 400);
         }
         $request = new Request($requestData);

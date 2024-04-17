@@ -224,5 +224,22 @@ class EstadoValidacioneController extends Controller
       Log::error($th);
       return response()->json(['mensaje' => 'Error en el cambio de estados'], 400);
     }
+
+    try {
+      if ($tipo_estado === 'OBSERVADO') {
+        $info_validaciones = InfoValidacion::where('validacion_id', $validacion_id)->whereIn('estado_id', [null, 2])->with('tipo_validacion')->get();
+        foreach ($info_validaciones as $info_validacion) {
+          ValidacionObservacion::create([
+            'tab_name' => $info_validacion->tipo_validacion->nombre,
+            'descripcion' => !$info_validacion->observacion ? 'Complete los datos faltantes' : $info_validacion->observacion,
+            'estado_validacion_id' => $estado_validacion->id,
+          ]);
+        }
+      }
+    } catch (\Throwable $th) {
+      Log::error('error en la validacion Observaciones', $th);
+      return response()->json(['mensaje' => 'Error en el registro de observaciones'], 400);
+    }
+    return response()->json(['mensaje' => 'Solicitud procesada correctamente'], 200);
   }
 }
