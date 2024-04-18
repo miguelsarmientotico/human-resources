@@ -163,7 +163,9 @@
               </b-card-body>
             </b-row>
           </template>
-
+          <div v-if="item.hasFile == false">
+            <b-alert show variant="danger">(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.</b-alert>
+          </div>
           <b-row>
             <b-col class="text-center">
               <b-button squared v-if="tabs[index].id == null" @click="validar(index, item)" variant="success">
@@ -221,7 +223,7 @@ export default {
       instituciones: [],
       tabs: [],
       state_registro: false,
-
+      observaciones: "S/O",
       isRequisito:"",
       observaciones: "S/O",
     }
@@ -485,7 +487,7 @@ export default {
           this.tabs[index].hasFile = true
         }
       }else{
-        console.log("RAAA")
+
         if(grado_id === 11 || grado_id === 12){
           this.tabs[index].hasFile = true
         }else {

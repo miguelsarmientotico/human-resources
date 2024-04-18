@@ -206,7 +206,22 @@ class EstadoValidacioneController extends Controller
         "user_atencion_id" => auth()->user()->id,
       ]);
     } catch (\Throwable $th) {
-      Log::error('error en la actualizacionacion de la validacion', $th);
+      Log::error($th);
+      return response()->json(['mensaje' => 'Error en el cambio de estados'], 400);
+    }
+    try {
+      if ($tipo_estado === 'OBSERVADO') {
+        $info_validaciones = InfoValidacion::where('validacion_id', $validacion_id)->where('estado_id', 2)->with('tipo_validacion')->get();
+        foreach ($info_validaciones as $info_validacion) {
+          ValidacionObservacion::create([
+            'tab_name' => $info_validacion->tipo_validacion->descripcion,
+            'descripcion' => $info_validacion->observacion,
+            'estado_validacion_id' => $estado_validacion->id,
+          ]);
+        }
+      }
+    } catch (\Throwable $th) {
+      Log::error($th);
       return response()->json(['mensaje' => 'Error en el cambio de estados'], 400);
     }
 

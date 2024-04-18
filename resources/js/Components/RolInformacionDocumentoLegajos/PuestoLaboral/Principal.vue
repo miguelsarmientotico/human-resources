@@ -202,6 +202,7 @@
             persona_id: this.persona_id,
           });
           if(response.status === 200){
+            this.show_mensaje(response.status);
             this.setRol(response.data);
             this.local_rol_informacion_documento_legajo = response.data;
             this.isLoading = false;
@@ -213,11 +214,26 @@
             persona_id: this.persona_id,
           });
           if(response.status === 200){
+            this.show_mensaje(response.status);
             this.setRol(response.data);
             this.local_rol_informacion_documento_legajo = response.data;
             this.isLoading = false;
           }
         }
+      },
+      show_mensaje(status) {
+        const h = this.$createElement;
+        const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, ['Se actualizo la informacion']);
+        const vNodesTitle = h(
+          "div",
+          { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+          [h("strong", { class: "mr-2" }, "Mensaje:")]
+        );
+        this.$bvToast.toast([vNodesMsg], {
+          title: [vNodesTitle],
+          solid: true,
+          variant: status === 200 ? "success" : "danger",
+        });
       },
       convert_data(arr, value, label){
         return arr.map(item => ({

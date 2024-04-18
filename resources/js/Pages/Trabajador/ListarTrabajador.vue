@@ -523,7 +523,7 @@
                 <b-card-text>
                   <b-container fluid>
                     <b-alert show>Anexos</b-alert>
-                    <b-alert v-if="this.info_anexo_obs.observacion != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.info_anexo_obs.observacion }} </b-alert>
+                    <b-alert v-if="this.info_anexo_obs != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.info_anexo_obs.observacion }} </b-alert>
                     <b-alert variant="secondary" show>
 
                       <tabs-documentacion-anexo-cv :persona_id="persona_id" :info_cv="info_cv"

@@ -35,6 +35,7 @@
     "dependencies": {
         "@braid/vue-formulate": "^2.5.3",
         "@braid/vue-formulate-i18n": "^1.16.0",
+        "@cone2875/vue-formulate-select": "^0.1.9",
         "@fullcalendar/core": "^5.11.5",
         "@fullcalendar/daygrid": "^5.11.5",
         "@fullcalendar/interaction": "^5.11.5",
@@ -58,7 +59,7 @@
         "vue-json-excel": "^0.3.0",
         "vue-quill-editor": "^3.0.6",
         "vue-recaptcha": "^1.3.0",
-        "vue-select": "^3.20.2",
+        "vue-select": "^3.20.3",
         "vue2-google-maps": "^0.10.7",
         "vuetify": "^2.7.0"
     }

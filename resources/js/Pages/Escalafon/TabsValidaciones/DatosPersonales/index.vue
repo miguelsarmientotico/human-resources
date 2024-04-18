@@ -123,7 +123,7 @@
         <b-button 
           variant="danger" 
           block 
-          @click="store.observar()"
+          @click="observar()"
           :disabled="isFinalizar()"
         >
           Observar
@@ -131,7 +131,7 @@
         <b-button 
           variant="success" 
           block 
-          @click="store.finalizar()"
+          @click="finalizar()"
           :disabled="!isFinalizar()"
         >
           Finalizar
@@ -231,7 +231,40 @@ export default {
         && this.store.datos_anexos.estado === 'Completo'
         && this.store.datos_direcciones.estado === 'Completo'
         && this.store.datos_vacunaciones.estado === 'Completo';
-    }
+    },
+    async finalizar() {
+      const resp = await this.store.finalizar();
+      this.show_mensaje(resp.data.mensaje, resp.status);
+      if (resp.status === 200) { 
+        setTimeout(() => {
+          window.history.back();
+        }, 1000);
+      }
+    },
+    async observar() {
+      const resp = await this.store.observar();
+      console.log('ffffff',resp);
+      this.show_mensaje(resp.data.mensaje, resp.status);
+      if (resp.status === 200) { 
+        setTimeout(() => {
+          window.history.back();
+        }, 1000);
+      }
+    },
+    show_mensaje(mensaje, status) {
+      const h = this.$createElement;
+      const vNodesMsg = h("p", { class: ["text-center", "mb-0"] }, [mensaje]);
+      const vNodesTitle = h(
+        "div",
+        { class: ["d-flex", "flex-grow-1", "align-items-baseline", "mr-2"] },
+        [h("strong", { class: "mr-2" }, "Mensaje:")]
+      );
+      this.$bvToast.toast([vNodesMsg], {
+        title: [vNodesTitle],
+        solid: true,
+        variant: status === 200 ? "success" : "danger",
+      });
+    },
   },
 };
 </script>

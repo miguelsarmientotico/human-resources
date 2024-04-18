@@ -45,8 +45,8 @@
                         style="border-radius:8px;"
                         trim
                       />
-                      <div v-if="$page.props.errors.descripcion" class="text-danger">
-                        {{ $page.props.errors.descripcion }}
+                      <div v-if="!institucionForm.tipo_periodo_id && error" class="text-danger">
+                        Se necesita completar el tipo de Evento
                       </div>
                     </b-form-group>
                     <b-form-group id="input-group-2" label="Fecha de Inicio:" label-for="input-2">
@@ -58,8 +58,8 @@
                         type="date"
                         :readonly="accion == 'Mostrar'"
                       ></b-form-input>
-                      <div v-if="$page.props.errors.descripcion" class="text-danger">
-                        {{ $page.props.errors.descripcion }}
+                      <div v-if="!institucionForm.fecha_inicio && error" class="text-danger">
+                        Se necesita completar Fecha de Inicio
                       </div>
                     </b-form-group>
                     <b-form-group id="input-group-2" label="Fecha de Finalizacion:" label-for="input-2">
@@ -71,8 +71,8 @@
                         type="date"
                         :readonly="accion == 'Mostrar'"
                       ></b-form-input>
-                      <div v-if="$page.props.errors.descripcion" class="text-danger">
-                        {{ $page.props.errors.descripcion }}
+                      <div v-if="!institucionForm.fecha_fin && error" class="text-danger">
+                        Se necesita completar Fecha de Finalizacion
                       </div>
                     </b-form-group>
 
@@ -90,8 +90,8 @@
                         style="border-radius:8px;"
                         trim
                       />
-                      <div v-if="$page.props.errors.descripcion" class="text-danger">
-                        {{ $page.props.errors.descripcion }}
+                      <div v-if="!institucionForm.tipo_documento_legajo_id && error" class="text-danger">
+                        Se necesita completar el tipo de Documento
                       </div>
                     </b-form-group>
                     <b-form-group id="input-group-2" label="Documento:" label-for="input-2">
@@ -102,10 +102,10 @@
                           placeholder="Choose a file or drop it here..."
                           drop-placeholder="Drop file here..."
                         ></b-form-file>
-                        <div class="mt-3">Selected file: {{ institucionForm.file ? institucionForm.file.name : '' }}</div>
+                      <div v-if="!institucionForm.file && error" class="text-danger">
+                        Se necesita completar el Documento
                       </div>
-                      <div v-if="$page.props.errors.descripcion" class="text-danger">
-                        {{ $page.props.errors.descripcion }}
+                        <div class="mt-3">Selected file: {{ institucionForm.file ? institucionForm.file.name : '' }}</div>
                       </div>
                     </b-form-group>
                     <div v-if="historiale">
@@ -124,9 +124,11 @@
                       v-else-if="accion == 'Mostrar'"
                       @click="accion = 'Editar'"
                       variant="warning"
-                    >Editar</b-button
+                    >
+                      Editar
+                    </b-button
                   >
-                    <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
+                  <b-button v-else-if="accion == 'Editar'" @click="actualizar" variant="success">
                       Actualizar
                     </b-button>
                   </b-form>
@@ -158,6 +160,7 @@ export default {
     //console.log(responseTipoInstituciones);
     //console.log(responseUbigeos);
     return {
+      error: false,
       file1: null,
       file2: null,
       accion: "",
@@ -205,11 +208,13 @@ export default {
       }
       this.institucionForm.dias_evento = moment(this.institucionForm.fecha_fin).add(1, 'days').diff(moment(this.institucionForm.fecha_inicio), 'days');
       //debugger;
+      this.error = true;
       this.$inertia.post(route("escalafon.historiales.store"), this.institucionForm);
     },
     actualizar() {
        //debugger;
       // console.log("this.legajoForm:", this.legajoForm);
+      this.error = true;
       this.$inertia.post(route("escalafon.historialinformacionrolupdate", [this.historiale.id]), {...this.institucionForm});
     },
     cancelar() {

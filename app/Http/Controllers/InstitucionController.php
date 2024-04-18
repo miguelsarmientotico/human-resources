@@ -27,6 +27,7 @@ class InstitucionController extends Controller
     $inst = Institucion::select('id as value', 'descripcion as text')
     // $inst = Institucion::select('instituciones.id as value', DB::raw("CONCAT(instituciones.descripcion, ' - ', ubigeos.description) as text"))
     // ->join('ubigeos', 'ubigeos.id', 'instituciones.ubigeo_id')
+    
     ->when($grado_id == 1, function ($q) use ($grado_id) {
       return $q->where('tipo_institucion_id', '<=' ,3);
       })
@@ -37,7 +38,7 @@ class InstitucionController extends Controller
       return $q->where('tipo_institucion_id', '<=' ,3);
       })
       ->when($grado_id == 4, function ($q) use ($grado_id) {
-      return $q->where('tipo_institucion_id', '<=' ,3);
+      return $q->where('tipo_institucion_id', '<=' ,4);
       })
       ->when($grado_id == 5, function ($q) use ($grado_id) {
       return $q->where('tipo_institucion_id', '>' ,3);
