@@ -478,6 +478,35 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
+              <b-tab title="Contacto de Emergencia" title-item-class="mytab">
+                <template v-slot:title>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                      Contancto de Emergencia
+                    </div>
+                    <div  v-if="estadosTabs[10].completado">
+                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                    </div>
+                  </div>
+                </template>
+                <b-card-text>
+                  <b-container fluid>
+                    <b-alert show>Contacto de Emergencia All</b-alert>
+                    <b-alert variant="secondary" show>
+                      <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
+                      <TabsAllContactoEmergencia 
+                        :persona_id="persona_id" 
+                        :info_contancto_emergencia_principal="info_contancto_emergencia_principal" 
+                        :info_contacto_emergencia_secundarios="info_contacto_emergencia_secundarios"
+                        :rol="rol"
+                        :info_contacto_obs="info_contacto_obs"
+                        @registro-completado2="completarTabSolo(10)"
+                      ></TabsAllContactoEmergencia>
+                    </b-alert>
+                  </b-container>
+                </b-card-text>
+              </b-tab>
 
               <b-tab title="Anexos" title-item-class="mytab">
                 <template v-slot:title>
@@ -560,6 +589,7 @@ import TabsDocenteCvPublicacion from "@/Layouts/TabsDocenteCvPublicacion";
 import TabsDocenteCvInvestigacion from "@/Layouts/TabsDocenteCvInvestigacion";
 import TabsDatosPrincipalesTics from "@/Layouts/TabsDatosPrincipalesTics";
 import StepperDocumentoIdentidad from "@/Layouts/StepperDocumentoIdentidad";
+import TabsAllContactoEmergencia from "@/Layouts/TabsAllContactoEmergencia";
 import axios from "axios";
 
 export default {
@@ -633,7 +663,8 @@ export default {
     StepperDocumentoIdentidad,
     TabsEstudiosRealizado,
     TabsGradoEstudiosNuevo,
-    TabsFamiliaresNuevo
+    TabsFamiliaresNuevo,
+    TabsAllContactoEmergencia
   },
   data() {
     return {
@@ -657,7 +688,8 @@ export default {
       step: 1,
       num_dni: null,
       status_encontrado: null,
-
+      info_contancto_emergencia_principal:null,
+      info_contacto_emergencia_secundarios:[],
       info_documento_principal: null,
       info_documento_secundarios: [],
       info_idioma_principal: null,
@@ -884,9 +916,11 @@ export default {
 
     this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
-      debugger;
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
+    }
+    if(this.info_contacto){
+      this.info_
     }
 
     if (this.info_idiomas.length) {

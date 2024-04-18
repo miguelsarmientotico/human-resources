@@ -60,7 +60,7 @@
   </template>
   
   <script>
-  import TabsTics from "./TabsTics";
+  import TabsTics from "./TabsTics.vue";
   
   export default {
     name: "tabs-datos-principales-tics",
