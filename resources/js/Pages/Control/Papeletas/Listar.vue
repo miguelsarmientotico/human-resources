@@ -20,6 +20,9 @@
           Nuevo
         </inertia-link>
       </div>
+      <div v-if="spinnerV" class="overlay">
+        <div class="spinner"></div>
+      </div>
       <div class="card-body">
         <b-alert show variant="success" v-if="$page.props.successMessage">
           {{ $page.props.successMessage }}</b-alert
@@ -155,6 +158,7 @@ export default {
   },
   data() {
     return {
+      spinnerV:false,
       fields: [
         {
           key: "id",
@@ -273,6 +277,7 @@ export default {
     guardarUbicacion(position) {	
       this.latitud = position.coords.latitude;
       this.longitud = position.coords.longitude;
+      this.spinnerV = true;
       axios.post(route('control.papeletas.guardar_ubicacion', this.papeleta_id), {
         'latitud':this.latitud,
         'longitud':this.longitud,
@@ -280,9 +285,11 @@ export default {
       }).then((resp)=>{
         if(!resp.data.error){
             this.makeToast('success', true, resp.data.successMessage)
+            this.spinnerV = false;
             this.refreshTable();
         }else{
             this.makeToast('danger', true, resp.data.errorMessage)
+            this.spinnerV = false;
         }
       });
 	  },
@@ -302,3 +309,32 @@ export default {
   },
 };
 </script>
+<style>
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(68, 66, 66, 0.5); /* Fondo semitransparente */
+  z-index: 9999; /* Z-index alto para que esté sobre todos los demás elementos */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  border: 6px solid rgba(0, 0, 0, 0.3); /* Color del borde del spinner */
+  border-top: 6px solid #333; /* Color del borde superior del spinner */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite; /* Animación de rotación */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+</style>

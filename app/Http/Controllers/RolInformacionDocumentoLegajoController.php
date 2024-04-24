@@ -979,13 +979,28 @@ class RolInformacionDocumentoLegajoController extends Controller
   {
     $documento_identidad = DocumentoIdentidad::with('persona')->where('numero_documento', $dni)->first();
     if ($documento_identidad != null) {
-      $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::with('categoria_trabajador', 'dependencia')
+      $rol_informacion_documento_legajos = RolInformacionDocumentoLegajo::with('tipo_trabajador', 'dependencia')
         ->where('persona_id',  $documento_identidad->persona->id)->get();
 
       $rol_infos = array();
-      foreach ($rol_informacion_documento_legajos as $indice => $rol_info) {
-        $rol_infos[$indice]['value'] = $rol_info->id;
-        $rol_infos[$indice]['text'] = $rol_info->categoria_trabajador->nombre . " - " . $rol_info->dependencia->nombre;
+      try {
+        foreach ($rol_informacion_documento_legajos as $indice => $rol_info) {
+          if($rol_info->tipo_trabajador_id === null){
+            continue;
+          }
+          if($rol_info->dependencia_id === null){
+            continue;
+          }
+          //dd($rol_info->tipo_trabajador->nombre);
+          try {
+            $rol_infos[$indice]['value'] = $rol_info->id;
+            $rol_infos[$indice]['text'] = $rol_info->tipo_trabajador->nombre . " - " . $rol_info->dependencia->nombre;
+          } catch (\Throwable $th) {
+            dd($rol_info);
+          }
+        }
+      } catch (\Throwable $th) {
+        dd($th);
       }
       return $rol_infos;
     }

@@ -34,6 +34,7 @@ class PapeletaController extends Controller
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
           }
+          \Log::info($query->paginate($request->size));
           /* else {
             $query = $query->withTrashed();
           }  */     
