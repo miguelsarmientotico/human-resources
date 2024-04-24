@@ -14,6 +14,9 @@
           </li>
         </ol>
       </div>
+      <div v-if="spinner" class="overlay">
+        <div class="spinner"></div>
+      </div>
       <div class="card-body">
         <b-form>
           <b-row>
@@ -279,6 +282,7 @@ export default {
   },
   data() {
     return {
+      spinner:false,
       accion: "",
       form: {
         rol_informacion_documento_legajo_id: null,
@@ -343,7 +347,17 @@ export default {
   },
   methods: {
     registrar() {
-      this.$inertia.post(route("control.papeletas.store"), this.form);
+      this.spinner = true;
+      this.$inertia.post(route("control.papeletas.store"), this.form)
+      .then(() => {
+        this.spinner = false;
+      // Ocultar el spinner cuando la solicitud se complete con éxito
+      })
+      .catch(error => {
+        // Manejar errores si la solicitud falla
+        this.spinner = false;
+        console.error('Error al registrar:', error);
+      });
     },
     actualizar() {
       this.$inertia.put(route("control.papeletas.update", [this.papeleta.id]), this.form);
@@ -394,4 +408,31 @@ export default {
 video{
   width:100%;
 }
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(68, 66, 66, 0.5); /* Fondo semitransparente */
+  z-index: 9999; /* Z-index alto para que esté sobre todos los demás elementos */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  border: 6px solid rgba(0, 0, 0, 0.3); /* Color del borde del spinner */
+  border-top: 6px solid #333; /* Color del borde superior del spinner */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite; /* Animación de rotación */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 </style>

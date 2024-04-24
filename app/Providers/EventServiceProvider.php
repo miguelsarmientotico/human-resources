@@ -9,7 +9,9 @@ use Illuminate\Support\Facades\Event;
 use App\Models\Validacion;
 use App\Observers\ValidacionObserver;
 use App\Models\EstadoValidacione;
+use App\Models\UbicacionDependenciaHistoriale;
 use App\Observers\EstadoValidacionObserver;
+use App\Observers\UbicacionDependenciaHistorialObserver;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -33,5 +35,6 @@ class EventServiceProvider extends ServiceProvider
     {
         Validacion::observe(ValidacionObserver::class);
         EstadoValidacione::observe(EstadoValidacionObserver::class);
+        UbicacionDependenciaHistoriale::observe(UbicacionDependenciaHistorialObserver::class);
     }
 }
