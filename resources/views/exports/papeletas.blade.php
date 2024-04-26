@@ -2,6 +2,7 @@
     <thead>
         <tr>
             <th>ID</th>
+            <th>CORRELATIVO</th>
             <th>USUARIO</th>
             <th>TIPO DE PAPELETA</th>
             <th>DEPENDENCIA ORIGEN</th>
@@ -21,6 +22,7 @@
         @foreach($papeletas as $p)
         <tr>
             <td>{{$p->id}}</td>
+            <td>{{$p->correlativo}}</td>
             <td>{{$p->user->name}}</td>
             <td>{{$p->tipo_papeleta->nombre}}</td>
             <td>{{$p->rol_informacion_documento_legajo->dependencia->nombre}}</td>

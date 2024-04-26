@@ -91,6 +91,8 @@ class PapeletaController extends Controller
         //$papeleta->observaciones = $request->observaciones;
 
         if ($papeleta->save()) {
+            $papeleta->correlativo = $papeleta->id;
+            $papeleta->save();
             $user = User::find($papeleta->user_id);
             $data = [
                 'mensaje' => 'Buen dia, su papeleta de salida para el dia ' . $papeleta->fecha . ' fue creada con exito.',
