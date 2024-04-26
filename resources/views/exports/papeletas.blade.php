@@ -1,8 +1,7 @@
 <table>
     <thead>
         <tr>
-            <th>ID</th>
-            <th>CORRELATIVO</th>
+            <th>NUMERO DE PAPELETA</th>
             <th>USUARIO</th>
             <th>TIPO DE PAPELETA</th>
             <th>DEPENDENCIA ORIGEN</th>
@@ -21,7 +20,6 @@
     <tbody>
         @foreach($papeletas as $p)
         <tr>
-            <td>{{$p->id}}</td>
             <td>{{$p->correlativo}}</td>
             <td>{{$p->user->name}}</td>
             <td>{{$p->tipo_papeleta->nombre}}</td>
