@@ -43,6 +43,12 @@
                 </ul>
                 @endif
             </td>
+            <td>{{$p->hora_destino}}</td>
+            <td>
+                @if($p->latitud & $p->longitud)
+                {{$p->latitud}}, {{$p->longitud}}
+                @endif
+            </td>
             <td>{{$p->hora_retorno_propuesto}}</td>
             <td>{{$p->hora_retorno}}</td>
             <td>{{$p->estado}}</td>
