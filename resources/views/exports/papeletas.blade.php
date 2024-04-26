@@ -24,7 +24,11 @@
             <td>{{$p->id}}</td>
             <td>{{$p->user->name}}</td>
             <td>{{$p->tipo_papeleta->nombre}}</td>
-            <td>{{$p->rol_informacion_documento_legajo->dependencia->nombre}}</td>
+            <td>
+                @if($p->rol_informacion_documento_legajo)
+                {{$p->rol_informacion_documento_legajo->dependencia->nombre}}
+                @endif
+            </td>
             <td>
                 @if($p->dependencia_destino)
                 {{$p->dependencia_destino->nombre}}
