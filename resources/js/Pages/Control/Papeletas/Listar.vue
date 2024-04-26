@@ -119,14 +119,47 @@
               size="sm"
               title="Guardar Ubicación"
               @click="modal_guardar(row.item)"
-            >
+          >
               <b-icon icon="vector-pen"></b-icon>
-            </b-button>
+              Guardar Ultima Ubicación
+          </b-button>
+
+          <b-button
+              v-if="row.item.estado === 'Aceptado' && row.item.jefe_retorno_id === null"
+              variant="primary"
+              size="sm"
+              title="Guardar Ubicación Temporales"
+              @click="modal_guardar_temporal(row.item)"
+          >
+              <b-icon icon="clock"></b-icon> <!-- Cambiado el icono -->
+              Guardar Ubicación Temporal
+          </b-button>
+
+
+
             <b-modal  size="lg" title="Guardar Ubicación" ref="guardar_ubicacion"  centered ok-title="Guardar" @ok="obtenerUbicacion()">
               <div class="text-center">
                 <h5>Estas seguro de querer guardar tu ubicación?, esta acción no se podrá anular.</h5>
               </div>
             </b-modal>
+            <b-modal  size="lg" style="background-color: #fff3cd; border: 2px solid #ffc107;" class="custom-modal temporal-location-modal" title="Guardar Ubicación Temporal" ref="guardar_ubicacion_temporal"  centered ok-title="Guardar" @ok="obtenerUbicacionTemporal()">
+              <div class="text-center">
+                <h5>Estas seguro de querer guardar tu ubicacion Temporal ?, esta acción no se podrá anular.</h5>
+              </div>
+            </b-modal>
+            <!-- <b-modal
+            size="lg"
+            title="Guardar Ubicación Temporal"
+            ref="guardar_ubicacion_temporal"
+            centered
+            ok-title="Guardar"
+            @ok="obtenerUbicacionTemporal()"
+            class="custom-modal"
+          >
+            <div class="text-center">
+              <h5>¿Estás seguro de querer guardar tu ubicación temporal? Esta acción no se podrá deshacer.</h5>
+            </div>
+          </b-modal> -->
           </template>
          </b-table>
         <b-row>
@@ -266,9 +299,21 @@ export default {
       this.papeleta_id = item.id;
       this.$refs['guardar_ubicacion'].show()
     },
+    modal_guardar_temporal(item) {
+      this.papeleta_id = item.id;
+      this.$refs['guardar_ubicacion_temporal'].show()
+    },
     obtenerUbicacion(){
       if(navigator.geolocation){
         navigator.geolocation.getCurrentPosition(this.guardarUbicacion);
+      }else{
+        console.log("Geolocation is not supported.");
+      }
+      
+    },
+    obtenerUbicacionTemporal(){
+      if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(this.guardarUbicacionTemporal);
       }else{
         console.log("Geolocation is not supported.");
       }
@@ -279,6 +324,26 @@ export default {
       this.longitud = position.coords.longitude;
       this.spinnerV = true;
       axios.post(route('control.papeletas.guardar_ubicacion', this.papeleta_id), {
+        'latitud':this.latitud,
+        'longitud':this.longitud,
+        'hora_destino': moment().format('HH:mm'),
+      }).then((resp)=>{
+        if(!resp.data.error){
+            this.makeToast('success', true, resp.data.successMessage)
+            this.spinnerV = false;
+            this.refreshTable();
+        }else{
+            this.makeToast('danger', true, resp.data.errorMessage)
+            this.spinnerV = false;
+        }
+      });
+	  },
+    guardarUbicacionTemporal(position) {	
+      this.latitud = position.coords.latitude;
+      this.longitud = position.coords.longitude;
+      console.log("Ingrese para enviar Ubicaciòn");
+      // this.spinnerV = true;
+      axios.post(route('control.papeletas.guardar_ubicacion_temporal', this.papeleta_id), {
         'latitud':this.latitud,
         'longitud':this.longitud,
         'hora_destino': moment().format('HH:mm'),
@@ -310,6 +375,15 @@ export default {
 };
 </script>
 <style>
+.save-location-btn {
+  font-weight: bold;
+  border-radius: 20px;
+}
+
+.save-temporary-location-btn {
+  font-weight: bold;
+  border-radius: 20px;
+}
 .overlay {
   position: fixed;
   top: 0;
@@ -335,6 +409,21 @@ export default {
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+.temporal-location-modal .modal-content {
+  border: 2px solid #ffc107; /* Agregamos un borde */
+  background-color: #fff3cd; /* Cambiamos el color de fondo */
+}
+
+.temporal-location-modal .modal-header {
+  background-color: #ffd700; /* Cambiamos el color de fondo del encabezado */
+  color: #333; /* Cambiamos el color del texto del encabezado */
+}
+
+.temporal-location-modal .modal-footer {
+  background-color: #ffd700; /* Cambiamos el color de fondo del pie de página */
+  color: #333; /* Cambiamos el color del texto del pie de página */
 }
 
 </style>

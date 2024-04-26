@@ -941,6 +941,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
       //Papeletas de salida
       Route::post('/papeletas/{papeleta}/restaurar', [PapeletaController::class, 'restore'])->name('papeletas.restore');
       Route::post('/papeletas/{papeleta}/guardar_ubicacion', [PapeletaController::class, 'guardarUbicacion'])->name('papeletas.guardar_ubicacion');
+      Route::post('/papeletas/{papeleta}/guardar_ubicacion_temporal', [PapeletaController::class, 'guardarUbicacionTemporal'])->name('papeletas.guardar_ubicacion_temporal');
       Route::resource('papeletas', PapeletaController::class);
       //Aceptar Papeletas
       Route::get('/aceptar_papeletas/iniciar', function () {

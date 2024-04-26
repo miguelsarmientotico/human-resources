@@ -98,6 +98,30 @@
               </b-input-group>
             </b-form-group>
           </b-col>
+          <b-col sm="12" md="4" lg="4" class="my-1">
+            <b-form-group
+              label="Fecha Inicial: "
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              label-for="filterInput"
+              class="mb-0"
+            >
+             <b-form-datepicker  v-model="fecha_inicial" class="mb-2"></b-form-datepicker>
+            </b-form-group>
+          </b-col>
+          <b-col sm="12" md="4" lg="4" class="my-1">
+            <b-form-group
+              label="Fecha Final: "
+              label-cols-sm="3"
+              label-align-sm="right"
+              label-size="sm"
+              label-for="filterInput"
+              class="mb-0"
+            >
+             <b-form-datepicker  v-model="fecha_final" class="mb-2"></b-form-datepicker>
+            </b-form-group>
+          </b-col>
         </b-row>
         <b-table
           ref="tbl_papeletas"
@@ -237,11 +261,19 @@ export default {
       sortDirection: "asc",
       filter: null,
       dependencia: null,
+      fecha_inicial: null,
+      fecha_final: null,
       params: null,
     };
   },
   watch: {
     dependencia: function() {
+      this.refreshTable();
+    },
+    fecha_inicial: function() {
+      this.refreshTable();
+    },
+    fecha_final: function() {
       this.refreshTable();
     }
   }, 
@@ -279,6 +311,12 @@ export default {
 
       if (this.dependencia !== null) {
         params += "&dependencia=" + this.dependencia;
+      }
+      if (this.fecha_inicial !== null) {
+        params += "&fecha_inicial=" + this.fecha_inicial;
+      }
+      if (this.fecha_final !== null) {
+        params += "&fecha_final=" + this.fecha_final;
       }
 
       this.params = params;

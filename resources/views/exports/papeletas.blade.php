@@ -1,7 +1,7 @@
 <table>
     <thead>
         <tr>
-            <th>ID</th>
+            <th>NUMERO DE PAPELETA</th>
             <th>USUARIO</th>
             <th>TIPO DE PAPELETA</th>
             <th>DEPENDENCIA ORIGEN</th>
@@ -11,8 +11,7 @@
             <th>OBSERVACIONES</th>
             <th>FECHA</th>
             <th>HORA SALIDA</th>
-            <th>HORA EN DESTINO</th>
-            <th>UBICACION EN DESTINO</th>
+            <th>HISTORIAL-UBICACIONES</th>
             <th>HORA RETORNO PROPUESTO</th>
             <th>HORA RETORNO</th>
             <th>ESTADO</th>
@@ -21,7 +20,7 @@
     <tbody>
         @foreach($papeletas as $p)
         <tr>
-            <td>{{$p->id}}</td>
+            <td>{{$p->correlativo}}</td>
             <td>{{$p->user->name}}</td>
             <td>{{$p->tipo_papeleta->nombre}}</td>
             <td>
@@ -39,6 +38,15 @@
             <td>{{$p->observaciones}}</td>
             <td>{{$p->fecha}}</td>
             <td>{{$p->hora_salida}}</td>
+            <td>
+                @if(count($p->historial_hora_lugar) > 0)
+                <ul>
+                    @foreach ($p->historial_hora_lugar as $valor)
+                    <li>({{$p->hora_destino}}, [{{$p->latitud}}, {{$p->longitud}}]),</li>
+                    @endforeach
+                </ul>
+                @endif
+            </td>
             <td>{{$p->hora_destino}}</td>
             <td>
                 @if($p->latitud & $p->longitud)

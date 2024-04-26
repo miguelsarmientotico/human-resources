@@ -12,6 +12,7 @@ use App\Models\RolInformacionDocumentoLegajo;
 use App\Models\DocumentoIdentidad;
 use App\Models\InformacionRol;
 use App\Models\User;
+use App\Models\HoraLugarPapeleta;
 use App\Jobs\EnviarNotificacionJob;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\PapeletasExport;
@@ -20,26 +21,26 @@ class PapeletaController extends Controller
 {
     public function index(Request $request)
     {
-        if(!$request->has('page')){
+        if (!$request->has('page')) {
             return Inertia::render('Control/Papeletas/Listar');
-          }
-      
-          $query = Papeleta::where('user_id', \Auth::id())
+        }
+
+        $query = Papeleta::where('user_id', \Auth::id())
             ->where('id', 'like', '%' . $request->filter . '%')
             ->orderBy('id', 'DESC');
-      
-          $sortby = $request->sortby;
-      
-          if ($sortby && !empty($sortby)) {                        
+
+        $sortby = $request->sortby;
+
+        if ($sortby && !empty($sortby)) {
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
-          }
-          \Log::info($query->paginate($request->size));
-          /* else {
+        }
+        \Log::info($query->paginate($request->size));
+        /* else {
             $query = $query->withTrashed();
-          }  */     
-      
-          return $query->paginate($request->size);
+          }  */
+
+        return $query->paginate($request->size);
     }
 
     /**
@@ -60,7 +61,7 @@ class PapeletaController extends Controller
      */
     public function store(Request $request)
     {
-        
+
         $request->validate([
             'tipo_papeleta_id' => 'required',
             'rol_informacion_documento_legajo_id' => 'required',
@@ -79,30 +80,31 @@ class PapeletaController extends Controller
         $papeleta->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
 
         //$papeleta->dependencia_origen_id = $request->dependencia_origen_id;
-        if($request->tipo_papeleta_id == 2 || $request->tipo_papeleta_id == 3){
+        if ($request->tipo_papeleta_id == 2 || $request->tipo_papeleta_id == 3) {
             $papeleta->dependencia_destino_id = null;
             $papeleta->destino = $request->destino;
-        }else{
+        } else {
             $papeleta->dependencia_destino_id = $request->dependencia_destino_id;
             $papeleta->destino = null;
         }
         $papeleta->asunto = $request->asunto;
         //$papeleta->observaciones = $request->observaciones;
-        
+
         if ($papeleta->save()) {
-            $user=User::find($papeleta->user_id);
+            $papeleta->correlativo = $papeleta->id;
+            $papeleta->save();
+            $user = User::find($papeleta->user_id);
             $data = [
-                'mensaje' => 'Buen dia, su papeleta de salida para el dia '.$papeleta->fecha.' fue creada con exito.',
+                'mensaje' => 'Buen dia, su papeleta de salida para el dia ' . $papeleta->fecha . ' fue creada con exito.',
                 'email' => $user->email,
                 'subjet' => 'Notificación RRHH'
             ];
             EnviarNotificacionJob::dispatch($data);
             $result = ['successMessage' => 'Papeleta de salida creado con éxito'];
         } else {
-        $result = ['errorMessage' => 'No se pudo registrar la papeleta de salida'];
+            $result = ['errorMessage' => 'No se pudo registrar la papeleta de salida'];
         }
         return redirect()->route('control.papeletas.index')->with($result);
-        
     }
 
     /**
@@ -114,18 +116,18 @@ class PapeletaController extends Controller
     public function show($papeleta)
     {
         $papeleta = Papeleta::where('id', $papeleta)->first();
-        $papeleta->hora_salida = substr($papeleta->hora_salida,0,5); 
-        $papeleta->hora_retorno_propuesto = substr($papeleta->hora_retorno_propuesto,0,5);
+        $papeleta->hora_salida = substr($papeleta->hora_salida, 0, 5);
+        $papeleta->hora_retorno_propuesto = substr($papeleta->hora_retorno_propuesto, 0, 5);
         $numero_documento = null;
         $rol_info_doc_legajos = array();
-        if($papeleta->rol_informacion_documento_legajo_id){
-            $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::with('persona','categoria_trabajador', 'dependencia')->where('id',$papeleta->rol_informacion_documento_legajo_id)->first();
+        if ($papeleta->rol_informacion_documento_legajo_id) {
+            $rol_informacion_documento_legajo = RolInformacionDocumentoLegajo::with('persona', 'categoria_trabajador', 'dependencia')->where('id', $papeleta->rol_informacion_documento_legajo_id)->first();
             $rol_info_doc_legajos[0]['value'] = $papeleta->rol_informacion_documento_legajo_id;
-            $rol_info_doc_legajos[0]['text'] = $rol_informacion_documento_legajo->categoria_trabajador->nombre . " - " . 
-                                                $rol_informacion_documento_legajo->dependencia->nombre; 
+            $rol_info_doc_legajos[0]['text'] = $rol_informacion_documento_legajo->categoria_trabajador->nombre . " - " .
+                $rol_informacion_documento_legajo->dependencia->nombre;
             $numero_documento = DocumentoIdentidad::select('id', 'persona_id', 'numero_documento')->where('persona_id', $rol_informacion_documento_legajo->persona->id)->where('es_principal', true)->first()->numero_documento;
         }
-        
+
         return Inertia::render('Control/Papeletas/NuevoMostrar', compact('papeleta', 'numero_documento', 'rol_info_doc_legajos'));
     }
 
@@ -164,10 +166,10 @@ class PapeletaController extends Controller
         $papeleta->user_id = \Auth::id();
         $papeleta->rol_informacion_documento_legajo_id = $request->rol_informacion_documento_legajo_id;
         //$papeleta->dependencia_origen_id = $request->dependencia_origen_id;
-        if($request->tipo_papeleta_id == 2 || $request->tipo_papeleta_id == 3){
+        if ($request->tipo_papeleta_id == 2 || $request->tipo_papeleta_id == 3) {
             $papeleta->dependencia_destino_id = null;
             $papeleta->destino = $request->destino;
-        }else{
+        } else {
             $papeleta->dependencia_destino_id = $request->dependencia_destino_id;
             $papeleta->destino = null;
         }
@@ -175,16 +177,16 @@ class PapeletaController extends Controller
         //$papeleta->observaciones = $request->observaciones;
 
         if ($papeleta->update()) {
-            $user=User::find($papeleta->user_id);
+            $user = User::find($papeleta->user_id);
             $data = [
-                'mensaje' => 'Buen dia, su papeleta de salida para el dia '.$papeleta->fecha.' se actualizo con exito.',
+                'mensaje' => 'Buen dia, su papeleta de salida para el dia ' . $papeleta->fecha . ' se actualizo con exito.',
                 'email' => $user->email,
                 'subjet' => 'Notificación RRHH'
             ];
             EnviarNotificacionJob::dispatch($data);
-        $result = ['successMessage' => 'Actualizado con éxito'];
+            $result = ['successMessage' => 'Actualizado con éxito'];
         } else {
-        $result = ['errorMessage' => 'No se pudo actualizar'];
+            $result = ['errorMessage' => 'No se pudo actualizar'];
         }
 
         return redirect()->route('control.papeletas.index')->with($result);
@@ -200,104 +202,103 @@ class PapeletaController extends Controller
     {
         if ($papeleta->delete()) {
             $result = ['successMessage' => 'Verificación eliminada con éxito'];
-          } else {
+        } else {
             $result = ['errorMessage' => 'No se pudo eliminar la Verificación'];
-          }
-      
-          return redirect()->back()->with($result);
+        }
+
+        return redirect()->back()->with($result);
     }
 
-    public function restore($id) 
-    {                   
+    public function restore($id)
+    {
         try {
-        $papeleta = Papeleta::withTrashed()->findOrFail($id);
-        $papeleta->restore();
-        $result = ['successMessage' => 'Verificación restaurada con éxito'];
+            $papeleta = Papeleta::withTrashed()->findOrFail($id);
+            $papeleta->restore();
+            $result = ['successMessage' => 'Verificación restaurada con éxito'];
+        } catch (\Exception $e) {
+            $result = ['errorMessage' => 'No se pudo restaurar la Verificación'];
+            \Log::warning('PapeletaController@restore, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
         }
-        catch(\Exception $e) {
-        $result = ['errorMessage' => 'No se pudo restaurar la Verificación'];
-        \Log::warning('PapeletaController@restore, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());           
-        }        
 
         return redirect()->back()->with($result);
     }
 
     public function index_aceptar_pepeletas(Request $request)
     {
-        if(!$request->has('page')){
+        if (!$request->has('page')) {
             return Inertia::render('Control/Papeletas/Listar');
         }
 
         $contrato = $this->contratoActual();
 
-        if($contrato){
+        if ($contrato) {
             $query = Papeleta::where('rol_informacion_documento_legajo_id', $contrato->id)
-                    ->where(function ($query) use($request) {
-                        $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')            
+                ->where(function ($query) use ($request) {
+                    $query->orWhere('fecha_inicio', 'like', '%' . $request->filter . '%')
                         ->orWhere('fecha_fin', 'like', '%' . $request->filter . '%');
-                    })
-                    ->orderBy('id', 'DESC');
-        }else{
+                })
+                ->orderBy('id', 'DESC');
+        } else {
             $query = array();
-        }              
+        }
 
         $sortby = $request->sortby;
 
-        if ($sortby && !empty($sortby)) {                        
+        if ($sortby && !empty($sortby)) {
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
+        } else {
+            // $query = $query->withTrashed();
         }
-        else {
-        // $query = $query->withTrashed();
-        }      
 
         return $query->paginate($request->size);
     }
 
-    public function contratoActual($jefe = false){
+    public function contratoActual($jefe = false)
+    {
         $persona = Auth::user()->persona;
-        if($persona){
+        if ($persona) {
             $contrato = RolInformacionDocumentoLegajo::with('dependencia.parent')->with('dependencia.sub_dependencias')
-                                ->where('persona_id', $persona->id)
-                                ->where('estado', 'A')
-                                ->when($jefe, function ($query){
-                                    return $query->where('es_jefe', true);
-                                })
-                                ->first();
-        }else{
+                ->where('persona_id', $persona->id)
+                ->where('estado', 'A')
+                ->when($jefe, function ($query) {
+                    return $query->where('es_jefe', true);
+                })
+                ->first();
+        } else {
             $contrato = null;
         }
-        
+
         return $contrato;
     }
 
     public function listarPapeletas(Request $request)
     {
         $contrato_jefe = $this->contratoActual(true);
-        if($contrato_jefe){
+        if ($contrato_jefe) {
             $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
             $papeletas_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
-                    ->whereIn('estado', ['Pendiente', 'Aceptado'])
-                    ->whereHas('contrato', function($query) use($contrato_jefe) {
-                        $query->where('dependencia_id', $contrato_jefe->dependencia_id)
-                            ->when($contrato_jefe->dependencia->parent, function ($query) use($contrato_jefe){
-                                return $query->where('id', '<>', $contrato_jefe->id);
-                            });
-                    })
-                    ->get();
+                ->whereIn('estado', ['Pendiente', 'Aceptado'])
+                ->whereHas('contrato', function ($query) use ($contrato_jefe) {
+                    $query->where('dependencia_id', $contrato_jefe->dependencia_id)
+                        ->when($contrato_jefe->dependencia->parent, function ($query) use ($contrato_jefe) {
+                            return $query->where('id', '<>', $contrato_jefe->id);
+                        });
+                })
+                ->get();
 
             $papeletas_sub_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
-                    ->whereIn('estado', ['Pendiente', 'Aceptado'])
-                    ->whereHas('contrato', function($query) use($sub_dependencias) {
-                        $query->whereIn('dependencia_id', $sub_dependencias)
-                            ->where('es_jefe', true);
-                    })
-                    ->get();
+                ->whereIn('estado', ['Pendiente', 'Aceptado'])
+                ->whereHas('contrato', function ($query) use ($sub_dependencias) {
+                    $query->whereIn('dependencia_id', $sub_dependencias)
+                        ->where('es_jefe', true);
+                })
+                ->get();
 
             //$previas = array_merge((array)$previas_dependencia, (array)$previas_sub_dependencia);
             $merged = $papeletas_dependencia->merge($papeletas_sub_dependencia);
             $papeletas = $merged->all();
-        }else{
+        } else {
             $papeletas = array();
         }
 
@@ -312,14 +313,14 @@ class PapeletaController extends Controller
     public function listarPapeletasRetorno(Request $request)
     {
         $contrato_jefe = $this->contratoActual(true);
-        
-        if($contrato_jefe){
+
+        if ($contrato_jefe) {
             $papeletas = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
-                    ->where('dependencia_destino_id', $contrato_jefe->dependencia_id)
-                    ->where('estado', 'Aceptado')
-                    ->whereNotNull('jefe_id')
-                    ->get();
-        }else{
+                ->where('dependencia_destino_id', $contrato_jefe->dependencia_id)
+                ->where('estado', 'Aceptado')
+                ->whereNotNull('jefe_id')
+                ->get();
+        } else {
             $papeletas = array();
         }
 
@@ -329,32 +330,32 @@ class PapeletaController extends Controller
     public function listarPapeletasLlegada(Request $request)
     {
         $contrato_jefe = $this->contratoActual(true);
-        
-        if($contrato_jefe){
+
+        if ($contrato_jefe) {
             $sub_dependencias = Dependencia::where('parent_id', $contrato_jefe->dependencia_id)->pluck('id');
             $papeletas_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
-                    ->whereIn('estado', ['Aceptado'])
-                    ->whereNotNull('jefe_retorno_id')
-                    ->whereHas('contrato', function($query) use($contrato_jefe) {
-                        $query->where('dependencia_id', $contrato_jefe->dependencia_id)
-                            ->when($contrato_jefe->dependencia->parent, function ($query) use($contrato_jefe){
-                                return $query->where('id', '<>', $contrato_jefe->id);
-                            });
-                    })
-                    ->get();
+                ->whereIn('estado', ['Aceptado'])
+                ->whereNotNull('jefe_retorno_id')
+                ->whereHas('contrato', function ($query) use ($contrato_jefe) {
+                    $query->where('dependencia_id', $contrato_jefe->dependencia_id)
+                        ->when($contrato_jefe->dependencia->parent, function ($query) use ($contrato_jefe) {
+                            return $query->where('id', '<>', $contrato_jefe->id);
+                        });
+                })
+                ->get();
 
             $papeletas_sub_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
-                    ->whereIn('estado', ['Aceptado'])
-                    ->whereNotNull('jefe_retorno_id')
-                    ->whereHas('contrato', function($query) use($sub_dependencias) {
-                        $query->whereIn('dependencia_id', $sub_dependencias)
-                            ->where('es_jefe', true);
-                    })
-                    ->get();
+                ->whereIn('estado', ['Aceptado'])
+                ->whereNotNull('jefe_retorno_id')
+                ->whereHas('contrato', function ($query) use ($sub_dependencias) {
+                    $query->whereIn('dependencia_id', $sub_dependencias)
+                        ->where('es_jefe', true);
+                })
+                ->get();
 
             $merged = $papeletas_dependencia->merge($papeletas_sub_dependencia);
             $papeletas = $merged->all();
-        }else{
+        } else {
             $papeletas = array();
         }
 
@@ -372,18 +373,18 @@ class PapeletaController extends Controller
             //     $vacaciones->user_id = Auth::id();
             // }
             $papeleta->jefe_id = Auth::id();
-            if($papeleta->dependencia_destino_id == null){
+            if ($papeleta->dependencia_destino_id == null) {
                 $papeleta->jefe_retorno_id = Auth::id();
             }
             $papeleta->update();
 
-            if($request->estado == 'Aceptado'){
-                $result = ['successMessage' => 'Papeleta aceptada con Éxito','error' => false];
-            }else if($request->estado == 'Rechazado'){
-                $result = ['successMessage' => 'Papeleta rechazada con Éxito','error' => false];
+            if ($request->estado == 'Aceptado') {
+                $result = ['successMessage' => 'Papeleta aceptada con Éxito', 'error' => false];
+            } else if ($request->estado == 'Rechazado') {
+                $result = ['successMessage' => 'Papeleta rechazada con Éxito', 'error' => false];
             }
 
-            $user=User::find($papeleta->user_id);
+            $user = User::find($papeleta->user_id);
             $data = [
                 'mensaje' => 'Buen dia, su papeleta de salida del dia ' . $papeleta->fecha . ' se ha ' . $papeleta->estado . '.',
                 'email' => $user->email,
@@ -391,10 +392,10 @@ class PapeletaController extends Controller
             ];
             EnviarNotificacionJob::dispatch($data);
         } catch (\Throwable $e) {
-            Log::warning('PapeletaController@actualizarPapeleta, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta','error' => true];
+            Log::warning('PapeletaController@actualizarPapeleta, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta', 'error' => true];
         }
-        
+
         return $result;
     }
 
@@ -406,22 +407,22 @@ class PapeletaController extends Controller
             $papeleta->hora_destino = $request->hora_destino;
             $papeleta->update();
 
-            $user=User::find($papeleta->user_id);
+            $user = User::find($papeleta->user_id);
             $data = [
                 'mensaje' => 'Buen dia, se ha registrado la llegada a su destino de su papeleta del dia ' . $papeleta->fecha . ' con exito.',
                 'email' => $user->email,
                 'subjet' => 'Notificación RRHH'
             ];
             EnviarNotificacionJob::dispatch($data);
-            $result = ['successMessage' => 'Papeleta actualizada con Éxito','error' => false];
+            $result = ['successMessage' => 'Papeleta actualizada con Éxito', 'error' => false];
         } catch (\Throwable $e) {
-            Log::warning('PapeletaController@retornoPapeleta, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta','error' => true];
+            Log::warning('PapeletaController@retornoPapeleta, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta', 'error' => true];
         }
-        
+
         return $result;
     }
-    
+
     public function guardarUbicacion(Request $request, Papeleta $papeleta)
     {
         try {
@@ -430,22 +431,55 @@ class PapeletaController extends Controller
             $papeleta->latitud = $request->latitud;
             $papeleta->longitud = $request->longitud;
             $papeleta->update();
-            
-            $user=User::find($papeleta->user_id);
+
+            $papeletaTemporal = new HoraLugarPapeleta();
+            $papeletaTemporal->latitud = $request->latitud;
+            $papeletaTemporal->longitud = $request->longitud;
+            $papeletaTemporal->hora_destino = $request->hora_destino;
+            $papeletaTemporal->papeleta_id = $papeleta->id;
+            $papeletaTemporal->save();
+
+            $user = User::find($papeleta->user_id);
             $data = [
                 'mensaje' => 'Buen dia, se ha registrado su retorno el dia ' . $papeleta->fecha . ' a las ' . $papeleta->hora_retorno . ' con exito.',
                 'email' => $user->email,
                 'subjet' => 'Notificación RRHH'
             ];
             EnviarNotificacionJob::dispatch($data);
-            $result = ['successMessage' => 'Papeleta actualizada con Éxito','error' => false];
+            $result = ['successMessage' => 'Papeleta actualizada con Éxito', 'error' => false];
         } catch (\Throwable $e) {
-            Log::warning('PapeletaController@llegadaPapeleta, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta','error' => true];
+            Log::warning('PapeletaController@llegadaPapeleta, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta', 'error' => true];
         }
-        
+
         return $result;
     }
+    public function guardarUbicacionTemporal(Request $request, Papeleta $papeleta)
+    {
+        try {
+            $papeletaTemporal = new HoraLugarPapeleta();
+            $papeletaTemporal->latitud = $request->latitud;
+            $papeletaTemporal->longitud = $request->longitud;
+            $papeletaTemporal->hora_destino = $request->hora_destino;
+            $papeletaTemporal->papeleta_id = $papeleta->id;
+            $papeletaTemporal->save();
+
+            $user = User::find($papeleta->user_id);
+            $data = [
+                'mensaje' => 'Buen dia, se ha registrado su retorno el dia ' . $papeleta->fecha . ' a las ' . $papeleta->hora_retorno . ' con exito.',
+                'email' => $user->email,
+                'subjet' => 'Notificación RRHH'
+            ];
+            EnviarNotificacionJob::dispatch($data);
+            $result = ['successMessage' => 'Papeleta actualizada con Éxito', 'error' => false];
+        } catch (\Throwable $e) {
+            Log::warning('PapeletaController@llegadaPapeleta, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta', 'error' => true];
+        }
+
+        return $result;
+    }
+
 
     public function llegadaPapeleta(Request $request, Papeleta $papeleta)
     {
@@ -453,92 +487,103 @@ class PapeletaController extends Controller
             $papeleta->hora_retorno = $request->hora_retorno;
             $papeleta->jefe_llegada_id = Auth::id();
             $papeleta->update();
-            
-            $user=User::find($papeleta->user_id);
+
+            $user = User::find($papeleta->user_id);
             $data = [
                 'mensaje' => 'Buen dia, se ha registrado su retorno el dia ' . $papeleta->fecha . ' a las ' . $papeleta->hora_retorno . ' con exito.',
                 'email' => $user->email,
                 'subjet' => 'Notificación RRHH'
             ];
             EnviarNotificacionJob::dispatch($data);
-            $result = ['successMessage' => 'Papeleta actualizada con Éxito','error' => false];
+            $result = ['successMessage' => 'Papeleta actualizada con Éxito', 'error' => false];
         } catch (\Throwable $e) {
-            Log::warning('PapeletaController@llegadaPapeleta, Detalle: "'.$e->getMessage().'" on file '.$e->getFile().':'.$e->getLine());
-            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta','error' => true];
+            Log::warning('PapeletaController@llegadaPapeleta, Detalle: "' . $e->getMessage() . '" on file ' . $e->getFile() . ':' . $e->getLine());
+            $result = ['errorMessage' => 'No se pudo actualizar la Papeleta', 'error' => true];
         }
-        
+
         return $result;
     }
 
     public function reportes_papeletas(Request $request)
     {
-        if(!$request->has('page')){
+        if (!$request->has('page')) {
             $dependencias = Dependencia::all();
             return Inertia::render('Control/Papeletas/Reportes', compact('dependencias'));
-          }
-      
-          $query = Papeleta::with('user:id,name')
-            ->where('tipo_papeleta_id', 2)
-            ->whereHas('user', function($query) use($request) {
-                    $query->where('name','ilike', '%'.$request->filter.'%');
-                })
-            ->when($request->dependencia, function($query) use($request){
-                return $query->whereHas('contrato', function($query) use($request) {
+        }
+
+        $query = Papeleta::with('user:id,name')
+            //->where('tipo_papeleta_id', 2)
+            ->whereHas('user', function ($query) use ($request) {
+                $query->where('name', 'ilike', '%' . $request->filter . '%');
+            })
+            ->when($request->dependencia, function ($query) use ($request) {
+                return $query->whereHas('contrato', function ($query) use ($request) {
                     $query->where('dependencia_id', $request->dependencia);
                 });
-            })
-            ->orderBy('id', 'DESC');
-      
-          $sortby = $request->sortby;
-      
-          if ($sortby && !empty($sortby)) {                        
+            });
+
+        if ($request->fecha_inicial) {
+            $query = $query->whereDate('fecha', '>=', $request->fecha_inicial);
+        }
+        if ($request->fecha_final) {
+            $query = $query->whereDate('fecha', '<=', $request->fecha_final);
+        }
+
+
+        $query = $query->orderBy('id', 'DESC');
+
+        $sortby = $request->sortby;
+
+        if ($sortby && !empty($sortby)) {
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
-          }
-          /* else {
+        }
+        /* else {
             $query = $query->withTrashed();
-          }  */     
-      
-          return $query->paginate($request->size);
+          }  */
+
+        return $query->paginate($request->size);
     }
 
-    public function reportes_papeletas_excel(Request $request){
+    public function reportes_papeletas_excel(Request $request)
+    {
         return Excel::download(new PapeletasExport($request), 'papeletas.xlsx');
     }
 
     public function reporte_directivo(Request $request)
     {
-        if(!$request->has('page')){
+        if (!$request->has('page')) {
             $dependencias = Dependencia::all();
             return Inertia::render('Control/Papeletas/ReporteDirectivo', compact('dependencias'));
-          }
-      
-          $query = Papeleta::with('user:id,name', 'tipo_papeleta')
+        }
+
+        $query = Papeleta::with('user:id,name', 'tipo_papeleta')
             // ->where('tipo_papeleta_id', 2)//Particular
-            ->whereHas('user', function($query) use($request) {
-                    $query->where('name','ilike', '%'.$request->filter.'%');
-                })
-            ->when($request->dependencia, function($query) use($request){
-                return $query->whereHas('contrato', function($query) use($request) {
+            ->whereHas('user', function ($query) use ($request) {
+                $query->where('name', 'ilike', '%' . $request->filter . '%');
+            })
+            ->when($request->dependencia, function ($query) use ($request) {
+                return $query->whereHas('contrato', function ($query) use ($request) {
                     $query->where('dependencia_id', $request->dependencia);
                 });
             })
             ->orderBy('id', 'DESC');
-      
-          $sortby = $request->sortby;
-      
-          if ($sortby && !empty($sortby)) {                        
+
+        $sortby = $request->sortby;
+
+        if ($sortby && !empty($sortby)) {
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
-          }
-          /* else {
+        }
+        /* else {
             $query = $query->withTrashed();
-          }  */     
-      
-          return $query->paginate($request->size);
+          }  */
+
+        return $query->paginate($request->size);
     }
 
-    public function reporte_directivo_excel(Request $request){
+    public function reporte_directivo_excel(Request $request)
+    {
         return Excel::download(new PapeletasExport($request), 'papeletas.xlsx');
     }
 }
