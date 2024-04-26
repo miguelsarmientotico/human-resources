@@ -11,33 +11,42 @@ class PapeletasExport implements FromView
 {
     protected $request;
 
-    function __construct($request) {
-            $this->request = $request;
+    function __construct($request)
+    {
+        $this->request = $request;
     }
 
     /**
-    * @return \Illuminate\Support\Collection
-    */
+     * @return \Illuminate\Support\Collection
+     */
     public function view(): View
     {
         $request = $this->request;
         $dependencia = str_replace("=", '', $request->dependencia);
-        $filter = str_replace( "=", '', $request->filter);
-        $query = Papeleta::with('user:id,name')
-        //->where('tipo_papeleta_id', 2)
-        ->whereHas('user', function($query) use($filter) {
-                $query->where('name','ilike', '%'.$filter.'%');
+        $filter = str_replace("=", '', $request->filter);
+        $query = Papeleta::with('user:id,name', 'historial_hora_lugar')
+            //->where('tipo_papeleta_id', 2)
+            ->whereHas('user', function ($query) use ($filter) {
+                $query->where('name', 'ilike', '%' . $filter . '%');
             })
-        ->when($dependencia, function($query) use($dependencia){
-            return $query->whereHas('contrato', function($query1) use($dependencia) {
-                $query1->where('dependencia_id', $dependencia);
+            ->when($dependencia, function ($query) use ($dependencia) {
+                return $query->whereHas('contrato', function ($query1) use ($dependencia) {
+                    $query1->where('dependencia_id', $dependencia);
+                });
             });
-        })
-        ->orderBy('id', 'DESC');
-  
+
+
+        if ($request->fecha_inicial) {
+            $query = $query->whereDate('fecha', '>=', $request->fecha_inicial);
+        }
+        if ($request->fecha_final) {
+            $query = $query->whereDate('fecha', '<=', $request->fecha_final);
+        }
+        $query = $query->orderBy('id', 'DESC');
+
         $sortby = $request->sortby;
-    
-        if ($sortby && !empty($sortby)) {                        
+
+        if ($sortby && !empty($sortby)) {
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
         }
@@ -88,7 +97,7 @@ class PapeletasExport implements FromView
             'papeletas' => $data
         ]);
     }
-    
+
     public function headings(): array
     {
         return [

@@ -11,8 +11,7 @@
             <th>OBSERVACIONES</th>
             <th>FECHA</th>
             <th>HORA SALIDA</th>
-            <th>HORA EN DESTINO</th>
-            <th>UBICACION EN DESTINO</th>
+            <th>HISTORIAL-UBICACIONES</th>
             <th>HORA RETORNO PROPUESTO</th>
             <th>HORA RETORNO</th>
             <th>ESTADO</th>
@@ -35,10 +34,13 @@
             <td>{{$p->observaciones}}</td>
             <td>{{$p->fecha}}</td>
             <td>{{$p->hora_salida}}</td>
-            <td>{{$p->hora_destino}}</td>
             <td>
-                @if($p->latitud & $p->longitud)
-                {{$p->latitud}}, {{$p->longitud}}
+                @if(count($p->historial_hora_lugar) > 0)
+                <ul>
+                    @foreach ($p->historial_hora_lugar as $valor)
+                    <li>({{$p->hora_destino}}, [{{$p->latitud}}, {{$p->longitud}}]),</li>
+                    @endforeach
+                </ul>
                 @endif
             </td>
             <td>{{$p->hora_retorno_propuesto}}</td>
