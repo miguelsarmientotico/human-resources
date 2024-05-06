@@ -88,19 +88,12 @@
     },
     created() {
   
-      // if(this.info_idiomas_obs != null) this.observaciones = this.info_idiomas_obs.observacion;
-      //debugger;
       if(this.info_contacto_emergencia_obs != null) this.observaciones = this.info_contacto_emergencia_obs.observacion;
       this.tabs=[];
       this.info_contancto_emergencia_principal_temp = this.info_contancto_emergencia_principal;
       this.info_contacto_emergencia_secundarios_temp = this.info_contacto_emergencia_secundarios;
-      // console.log("Tamaño de tics primario",this.info_contancto_emergencia_principal_temp);
-      // console.log("Tamaño de tics secundarios",this.info_contacto_emergencia_secundarios_temp);
       for (let i = 1; i < this.info_contacto_emergencia_secundarios_temp.length; i++){  
         this.tabs.push(this.tabCounter++);
-        // console.log("aa",this.info_contacto_emergencia_secundarios_temp.length);
-        // console.log("Ya Mira",this.tabCounter++);
-        //this.titles[i] = this.info_contacto_emergencia_secundarios_temp[i].descripcion;
         this.titles[i] = this.info_contacto_emergencia_secundarios_temp[i].tipo_tics;
       }
     },

@@ -916,11 +916,13 @@ export default {
 
     this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
+      debugger;
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
     }
-    if(this.info_contacto){
-      this.info_
+    if(this.info_contacto.length){
+      this.info_contancto_emergencia_principal = this.info_contacto[0];
+      this.info_contacto_emergencia_secundarios = this.info_contacto.slice(0);
     }
 
     if (this.info_idiomas.length) {

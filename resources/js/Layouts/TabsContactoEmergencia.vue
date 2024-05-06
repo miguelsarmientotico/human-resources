@@ -406,10 +406,9 @@ export default {
   },
   created() {
     if(this.info_contacto_obs != null) this.observaciones = this.info_contacto_obs.observacion;
-    console.log("info_contacto: ", this.info_contacto);
+    console.log("info_contacto2 : ", this.info_contacto);
     this.loadPaises();
     this.loadDepartamentos();
-    console.log("info_contacto", this.info_contacto[0]);
     // console.log("info_contacto", this.info_contacto);
     if(!this.info_contacto.length || !this.info_contacto[0].id){
       this.accion = "Crear";

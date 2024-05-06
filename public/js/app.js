@@ -55150,19 +55150,12 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   created: function created() {
-    // if(this.info_idiomas_obs != null) this.observaciones = this.info_idiomas_obs.observacion;
-    //debugger;
     if (this.info_contacto_emergencia_obs != null) this.observaciones = this.info_contacto_emergencia_obs.observacion;
     this.tabs = [];
     this.info_contancto_emergencia_principal_temp = this.info_contancto_emergencia_principal;
     this.info_contacto_emergencia_secundarios_temp = this.info_contacto_emergencia_secundarios;
-    // console.log("Tamaño de tics primario",this.info_contancto_emergencia_principal_temp);
-    // console.log("Tamaño de tics secundarios",this.info_contacto_emergencia_secundarios_temp);
     for (var i = 1; i < this.info_contacto_emergencia_secundarios_temp.length; i++) {
       this.tabs.push(this.tabCounter++);
-      // console.log("aa",this.info_contacto_emergencia_secundarios_temp.length);
-      // console.log("Ya Mira",this.tabCounter++);
-      //this.titles[i] = this.info_contacto_emergencia_secundarios_temp[i].descripcion;
       this.titles[i] = this.info_contacto_emergencia_secundarios_temp[i].tipo_tics;
     }
   },
@@ -55351,10 +55344,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   created: function created() {
     if (this.info_contacto_obs != null) this.observaciones = this.info_contacto_obs.observacion;
-    console.log("info_contacto: ", this.info_contacto);
+    console.log("info_contacto2 : ", this.info_contacto);
     this.loadPaises();
     this.loadDepartamentos();
-    console.log("info_contacto", this.info_contacto[0]);
     // console.log("info_contacto", this.info_contacto);
     if (!this.info_contacto.length || !this.info_contacto[0].id) {
       this.accion = "Crear";
@@ -101207,11 +101199,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     });
     this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
+      debugger;
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
     }
-    if (this.info_contacto) {
-      this.info_;
+    if (this.info_contacto.length) {
+      this.info_contancto_emergencia_principal = this.info_contacto[0];
+      this.info_contacto_emergencia_secundarios = this.info_contacto.slice(0);
     }
     if (this.info_idiomas.length) {
       this.info_idioma_principal = this.info_idiomas[0];
