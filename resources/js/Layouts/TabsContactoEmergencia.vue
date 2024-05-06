@@ -15,7 +15,7 @@
           header-bg-variant="secondary"
           header-text-variant="white"
       >
-      <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
+      <!-- <b-alert v-if="this.observaciones != null" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert> -->
       <h5 style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
          variant="secondary">Datos Personales</h5>
       <b-row>
@@ -333,13 +333,15 @@ export default {
   name: "tabs-contacto-emergencia",
   props: {
      persona_id: Number,
-     info_contacto: Array,
+     principal: Boolean,
+     info_contacto: Object,
      rol: Number,
      info_contacto_obs:Object
   },
   data() {
 
     return {
+      flag_update_label_contacto : false,
       accion: "",
       observaciones:false,
       familiarForm: {
@@ -406,49 +408,49 @@ export default {
   },
   created() {
     if(this.info_contacto_obs != null) this.observaciones = this.info_contacto_obs.observacion;
-    console.log("info_contacto2 : ", this.info_contacto);
+    debugger;
     this.loadPaises();
     this.loadDepartamentos();
     // console.log("info_contacto", this.info_contacto);
-    if(!this.info_contacto.length || !this.info_contacto[0].id){
+    if(!this.info_contacto || !this.info_contacto.id){
       this.accion = "Crear";
     } else {
       this.familiarForm = {
-        id: this.info_contacto[0].id,
-        nombres: this.info_contacto[0].nombres,
-        apellido_paterno: this.info_contacto[0].apellido_paterno,
-        apellido_materno: this.info_contacto[0].apellido_materno,
-        relacion_trabajador: this.info_contacto[0].relacion_trabajador,
+        id: this.info_contacto.id,
+        nombres: this.info_contacto.nombres,
+        apellido_paterno: this.info_contacto.apellido_paterno,
+        apellido_materno: this.info_contacto.apellido_materno,
+        relacion_trabajador: this.info_contacto.relacion_trabajador,
       };
       this.form_nacimiento = {
-        ubigeo_id: this.info_contacto[0].ubigeo_id,
-        direccion: this.info_contacto[0].direccion,
-        referencia: this.info_contacto[0].referencia,
+        ubigeo_id: this.info_contacto.ubigeo_id,
+        direccion: this.info_contacto.direccion,
+        referencia: this.info_contacto.referencia,
         tipo: 'U',
         persona_id: this.persona_id,
       }
-      if(this.info_contacto[0].id!=null){
+      if(this.info_contacto.id!=null){
         if(this.rol!=5){
           this.numeroForm[0] = {
-            id: this.info_contacto[0].numero_id,  
-            numero: this.info_contacto[0].numero,  
-            persona_id: this.info_contacto[0].id,  
-            descripcion: this.info_contacto[0].descripcion,  
-            estado: this.info_contacto[0].estado,  
+            id: this.info_contacto.numero_id,  
+            numero: this.info_contacto.numero,  
+            persona_id: this.info_contacto.id,  
+            descripcion: this.info_contacto.descripcion,  
+            estado: this.info_contacto.estado,  
           };
         }else{
           this.numeroForm[0] = {
-            id: this.info_contacto[0].numero_id,  
-            numero: this.info_contacto[0].numero,  
-            persona_id: this.info_contacto[0].id,  
-            descripcion: this.info_contacto[0].descripcion,  
-            estado: this.info_contacto[0].estado_numero,  
+            id: this.info_contacto.numero_id,  
+            numero: this.info_contacto.numero,  
+            persona_id: this.info_contacto.id,  
+            descripcion: this.info_contacto.descripcion,  
+            estado: this.info_contacto.estado_numero,  
           };
         }      
       }
-      this.form.paisN = this.info_contacto[0].pais;
-      this.form.departamentoN = this.info_contacto[0].departamento;
-      this.form.provinciaN = this.info_contacto[0].provincia;
+      this.form.paisN = this.info_contacto.pais;
+      this.form.departamentoN = this.info_contacto.departamento;
+      this.form.provinciaN = this.info_contacto.provincia;
 
       this.accion = "Mostrar";
     }
@@ -651,6 +653,8 @@ export default {
             if(response.data.status){
               this.familia_id = response.data.familia_id;
               this.accion = "Mostrar";
+              this.flag_update_label_contacto = true;
+              this.$emit('flag_update_label_contacto', this.flag_update_label_contacto)
               this.show_mensaje(response.data.mensaje, response.data.status);
               this.$emit('registro-completado2');
             }
@@ -662,12 +666,12 @@ export default {
 
     },
     actualizar() {
-      let id_familia =  this.familia_id == null ? this.info_contacto[0].id : this.familia_id;
+      let id_familia =  this.familia_id == null ? this.info_contacto.id : this.familia_id;
       let formulario = {
         form_nacimiento: this.form_nacimiento,
         form_familiar: this.familiarForm,
         tipo_familiar: 4,
-        numeroForm: this.numeroForm[0],
+        numeroForm: this.numeroForm,
       };
     if(this.rol != 5){
       axios
@@ -685,6 +689,8 @@ export default {
         .post(route("trabajador.actualizar_contacto_emergencia", id_familia), formulario)
         .then(response => {
           this.accion = "Mostrar";
+          this.flag_update_label_contacto = true;
+          this.$emit('flag_update_label_contacto', this.flag_update_label_contacto)
           this.show_mensaje(response.data.mensaje, response.data.status);
           this.$emit('registro-completado2');
         })

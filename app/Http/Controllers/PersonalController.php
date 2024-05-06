@@ -29,6 +29,8 @@ use App\Models\TempPersona;
 use App\Models\TempInfoNumero;
 use App\Models\GradoEstudios;
 use App\Models\GradoAcademico;
+use App\Models\TempInfoFamiliar;
+use App\Models\TempInfoDireccion;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 class PersonalController extends Controller
@@ -2260,6 +2262,45 @@ class PersonalController extends Controller
             ->orderBy('temp_info_tics.id', 'ASC')
             ->get();
         return $info_tics;
+    }
+    //CONTACTO
+    public function actualizarContactoEmergenciaGeneral()
+    {
+    $finduser = Persona::where('correo_institucional',auth()->user()->email)->first();
+    $info_contacto = TempInfoFamiliar::join('temp_personas as p', 'p.id', 'temp_info_familiares.familiar_persona_id')
+        ->select('temp_info_familiares.*', 'p.*')
+        ->where('temp_info_familiares.titular_persona_id', $finduser->id)
+        ->where('temp_info_familiares.tipo_familiar_id', '=', 4)
+        ->orderBy('temp_info_familiares.id', 'ASC')
+        ->get();
+
+    $direccion_contacto = TempInfoDireccion::whereIn('persona_id', $info_contacto->pluck('familiar_persona_id'))->get();
+    foreach( $direccion_contacto as $i => $df ) {
+        $numero_contacto = TempInfoNumero::where('persona_id', $df->persona_id)->first();
+
+            $info_contacto[$i]->ubigeo_id = $df->ubigeo_id;
+        $info_contacto[$i]->direccion = $df->direccion;
+        $info_contacto[$i]->referencia =$df->referencia;
+       
+        if($numero_contacto != null){
+            $info_contacto[$i]->numero_id = $numero_contacto->id;
+            $info_contacto[$i]->numero = $numero_contacto->numero;
+            $info_contacto[$i]->descripcion = $numero_contacto->descripcion;
+            $info_contacto[$i]->estado_numero = $numero_contacto->estado_numero;
+        }
+
+        if($df->ubigeo_info->parent_id != null){
+            $info_contacto[$i]->distrito = $df->ubigeo_info->id;
+            $info_contacto[$i]->provincia = $df->ubigeo_info->ubigeo_parent->id;
+            $info_contacto[$i]->departamento = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->id;
+            $info_contacto[$i]->pais = $df->ubigeo_info->ubigeo_parent->ubigeo_parent->ubigeo_parent->description;
+        } else {
+            $info_contacto[$i]->pais = $df->ubigeo_info->description;
+        }
+    }
+        
+        return $info_contacto;
+
     }
 
     public function actualizarDiscapacidades()

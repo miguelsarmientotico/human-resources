@@ -450,7 +450,7 @@
                 </b-card-text>
               </b-tab>
 
-              <b-tab title="Contacto de Emergencia" title-item-class="mytab">
+              <!-- <b-tab title="Contacto de Emergencia" title-item-class="mytab">
                 <template v-slot:title>
                   <div class="d-flex justify-content-between align-items-center">
                     <div>
@@ -466,7 +466,6 @@
                   <b-container fluid>
                     <b-alert show>Contacto de Emergencia</b-alert>
                     <b-alert variant="secondary" show>
-                      <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
                       <tabs-contacto-emergencia 
                         :persona_id="persona_id" 
                         :info_contacto="info_contacto" 
@@ -477,7 +476,7 @@
                     </b-alert>
                   </b-container>
                 </b-card-text>
-              </b-tab>
+              </b-tab> -->
               <b-tab title="Contacto de Emergencia" title-item-class="mytab">
                 <template v-slot:title>
                   <div class="d-flex justify-content-between align-items-center">
@@ -497,7 +496,7 @@
                       <!-- EL TAB PARA EL CONTACTO DE EMERGENCIA -->
                       <TabsAllContactoEmergencia 
                         :persona_id="persona_id" 
-                        :info_contancto_emergencia_principal="info_contancto_emergencia_principal" 
+                        :info_contacto_emergencia_principal="info_contacto_emergencia_principal" 
                         :info_contacto_emergencia_secundarios="info_contacto_emergencia_secundarios"
                         :rol="rol"
                         :info_contacto_obs="info_contacto_obs"
@@ -688,7 +687,7 @@ export default {
       step: 1,
       num_dni: null,
       status_encontrado: null,
-      info_contancto_emergencia_principal:null,
+      info_contacto_emergencia_principal:null,
       info_contacto_emergencia_secundarios:[],
       info_documento_principal: null,
       info_documento_secundarios: [],
@@ -920,7 +919,7 @@ export default {
       this.info_documento_secundarios = this.info_documentos.slice(0);
     }
     if(this.info_contacto.length){
-      this.info_contancto_emergencia_principal = this.info_contacto[0];
+      this.info_contacto_emergencia_principal = this.info_contacto[0];
       this.info_contacto_emergencia_secundarios = this.info_contacto.slice(0);
     }
 

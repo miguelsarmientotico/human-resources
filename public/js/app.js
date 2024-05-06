@@ -55132,7 +55132,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   props: {
     persona_id: Number,
-    info_contancto_emergencia_principal: Object,
+    info_contacto_emergencia_principal: Object,
     info_contacto_emergencia_secundarios: Array,
     rol: Number,
     info_contacto_emergencia_obs: Object
@@ -55140,57 +55140,51 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       tabs: [],
-      flag_update_label_tics: false,
+      flag_update_label_contacto: false,
       flag_is_escalafon: false,
       titles: new Array(this.info_contacto_emergencia_secundarios.length),
       tabCounter: 1,
-      info_contancto_emergencia_principal_temp: null,
+      info_contacto_emergencia_principal_temp: null,
       info_contacto_emergencia_secundarios_temp: [],
       observaciones: null
     };
   },
   created: function created() {
-    debugger;
     if (this.info_contacto_emergencia_obs != null) this.observaciones = this.info_contacto_emergencia_obs.observacion;
     this.tabs = [];
-    this.info_contancto_emergencia_principal_temp = this.info_contancto_emergencia_principal;
+    this.info_contacto_emergencia_principal_temp = this.info_contacto_emergencia_principal;
     this.info_contacto_emergencia_secundarios_temp = this.info_contacto_emergencia_secundarios;
     for (var i = 1; i < this.info_contacto_emergencia_secundarios_temp.length; i++) {
       this.tabs.push(this.tabCounter++);
-      this.titles[i] = this.info_contacto_emergencia_secundarios_temp[i].tipo_tics;
+      this.titles[i] = "CONTACTO ";
     }
   },
   computed: {
     actualizarLabelTab: function actualizarLabelTab() {
-      //   if(this.flag_update_label_tics){
-      //     this.emitirPadre();
-      //     try{
-      //       axios
-      //           .get(route("trabajador.actualizar_tics_general"))
-      //           .then(element=> {
-
-      //           console.log("Lista para actualizar Tics ",element);
-      //           this.info_contacto_emergencia_secundarios_temp.length=0;
-      //           this.titles.length = 0;
-      //           this.info_contacto_emergencia_secundarios_temp = element.data.slice(0);
-      //           this.info_contancto_emergencia_principal_temp = element.data[0];
-      //           for (let i = 0; i < this.info_contacto_emergencia_secundarios_temp.length; i++){
-      //             this.titles[i] = this.info_contacto_emergencia_secundarios_temp[i].tipo_tics;
-
-      //           };
-
-      //       })
-      //       .catch(error => {
-      //         console.log(error);
-      //       });
-      //     }catch(error ) {
-      //         console.log(error);
-      //     }
-      //  }
-
-      this.flag_update_label_tics = false;
+      var _this = this;
+      if (this.flag_update_label_contacto) {
+        console.log("Ingrese Contacto Emergencia");
+        this.emitirPadre();
+        try {
+          axios.get(route("trabajador.actualizar-contactor-emergencia-general")).then(function (element) {
+            _this.info_contacto_emergencia_secundarios_temp.length = 0;
+            _this.titles.length = 0;
+            _this.info_contacto_emergencia_secundarios_temp = element.data.slice(0);
+            _this.info_contacto_emergencia_principal_temp = element.data[0];
+            for (var i = 0; i < _this.info_contacto_emergencia_secundarios_temp.length; i++) {
+              _this.titles[i] = "CONTACTO";
+            }
+            ;
+          })["catch"](function (error) {
+            console.log(error);
+          });
+        } catch (error) {
+          console.log(error);
+        }
+      }
+      this.flag_update_label_contacto = false;
       this.flag_is_escalafon = false;
-      return this.flag_update_label_tics;
+      return this.flag_update_label_contacto;
     }
   },
   methods: {
@@ -55208,7 +55202,7 @@ __webpack_require__.r(__webpack_exports__);
       this.$emit("child-tabIndex", value);
     },
     eliminar: function eliminar(i) {
-      var _this = this;
+      var _this2 = this;
       this.$bvModal.msgBoxConfirm("¿Estás seguro de querer eliminar este Tics", {
         title: "Eliminar Tics",
         okVariant: "danger",
@@ -55217,15 +55211,15 @@ __webpack_require__.r(__webpack_exports__);
         centered: true
       }).then(function (value) {
         if (value) {
-          console.log("Objeto a Eliminar", _this.info_contacto_emergencia_secundarios_temp[i].id);
-          axios.post(route("trabajador.eliminar-tics", _this.info_contacto_emergencia_secundarios_temp[i].id)).then(function (response) {
-            _this.flag_update_label_tics = true;
+          console.log("Objeto a Eliminar", _this2.info_contacto_emergencia_secundarios_temp[i].id);
+          axios.post(route("trabajador.eliminar-tics", _this2.info_contacto_emergencia_secundarios_temp[i].id)).then(function (response) {
+            _this2.flag_update_label_contacto = true;
             // this.tabs.splice(i - 1, 1);
             // this.tabCounter--;  
-            if (i + 1 == _this.info_contacto_emergencia_secundarios_temp.length) _this.closeTab(i);
-            _this.actualizarLabelTab();
+            if (i + 1 == _this2.info_contacto_emergencia_secundarios_temp.length) _this2.closeTab(i);
+            _this2.actualizarLabelTab();
           })["catch"](function (error) {
-            _this.$forceUpdate();
+            _this2.$forceUpdate();
             console.log("Error: " + error);
           });
         }
@@ -55271,12 +55265,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   name: "tabs-contacto-emergencia",
   props: {
     persona_id: Number,
-    info_contacto: Array,
+    principal: Boolean,
+    info_contacto: Object,
     rol: Number,
     info_contacto_obs: Object
   },
   data: function data() {
     return {
+      flag_update_label_contacto: false,
       accion: "",
       observaciones: false,
       familiarForm: {
@@ -55345,49 +55341,49 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   created: function created() {
     if (this.info_contacto_obs != null) this.observaciones = this.info_contacto_obs.observacion;
-    console.log("info_contacto2 : ", this.info_contacto);
+    debugger;
     this.loadPaises();
     this.loadDepartamentos();
     // console.log("info_contacto", this.info_contacto);
-    if (!this.info_contacto.length || !this.info_contacto[0].id) {
+    if (!this.info_contacto || !this.info_contacto.id) {
       this.accion = "Crear";
     } else {
       this.familiarForm = {
-        id: this.info_contacto[0].id,
-        nombres: this.info_contacto[0].nombres,
-        apellido_paterno: this.info_contacto[0].apellido_paterno,
-        apellido_materno: this.info_contacto[0].apellido_materno,
-        relacion_trabajador: this.info_contacto[0].relacion_trabajador
+        id: this.info_contacto.id,
+        nombres: this.info_contacto.nombres,
+        apellido_paterno: this.info_contacto.apellido_paterno,
+        apellido_materno: this.info_contacto.apellido_materno,
+        relacion_trabajador: this.info_contacto.relacion_trabajador
       };
       this.form_nacimiento = {
-        ubigeo_id: this.info_contacto[0].ubigeo_id,
-        direccion: this.info_contacto[0].direccion,
-        referencia: this.info_contacto[0].referencia,
+        ubigeo_id: this.info_contacto.ubigeo_id,
+        direccion: this.info_contacto.direccion,
+        referencia: this.info_contacto.referencia,
         tipo: 'U',
         persona_id: this.persona_id
       };
-      if (this.info_contacto[0].id != null) {
+      if (this.info_contacto.id != null) {
         if (this.rol != 5) {
           this.numeroForm[0] = {
-            id: this.info_contacto[0].numero_id,
-            numero: this.info_contacto[0].numero,
-            persona_id: this.info_contacto[0].id,
-            descripcion: this.info_contacto[0].descripcion,
-            estado: this.info_contacto[0].estado
+            id: this.info_contacto.numero_id,
+            numero: this.info_contacto.numero,
+            persona_id: this.info_contacto.id,
+            descripcion: this.info_contacto.descripcion,
+            estado: this.info_contacto.estado
           };
         } else {
           this.numeroForm[0] = {
-            id: this.info_contacto[0].numero_id,
-            numero: this.info_contacto[0].numero,
-            persona_id: this.info_contacto[0].id,
-            descripcion: this.info_contacto[0].descripcion,
-            estado: this.info_contacto[0].estado_numero
+            id: this.info_contacto.numero_id,
+            numero: this.info_contacto.numero,
+            persona_id: this.info_contacto.id,
+            descripcion: this.info_contacto.descripcion,
+            estado: this.info_contacto.estado_numero
           };
         }
       }
-      this.form.paisN = this.info_contacto[0].pais;
-      this.form.departamentoN = this.info_contacto[0].departamento;
-      this.form.provinciaN = this.info_contacto[0].provincia;
+      this.form.paisN = this.info_contacto.pais;
+      this.form.departamentoN = this.info_contacto.departamento;
+      this.form.provinciaN = this.info_contacto.provincia;
       this.accion = "Mostrar";
     }
     this.is_loading = true;
@@ -55599,6 +55595,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           if (response.data.status) {
             _this6.familia_id = response.data.familia_id;
             _this6.accion = "Mostrar";
+            _this6.flag_update_label_contacto = true;
+            _this6.$emit('flag_update_label_contacto', _this6.flag_update_label_contacto);
             _this6.show_mensaje(response.data.mensaje, response.data.status);
             _this6.$emit('registro-completado2');
           }
@@ -55609,12 +55607,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     actualizar: function actualizar() {
       var _this7 = this;
-      var id_familia = this.familia_id == null ? this.info_contacto[0].id : this.familia_id;
+      var id_familia = this.familia_id == null ? this.info_contacto.id : this.familia_id;
       var formulario = {
         form_nacimiento: this.form_nacimiento,
         form_familiar: this.familiarForm,
         tipo_familiar: 4,
-        numeroForm: this.numeroForm[0]
+        numeroForm: this.numeroForm
       };
       if (this.rol != 5) {
         axios.post(route("escalafon.actualizar_contacto_emergencia", id_familia), formulario).then(function (response) {
@@ -55627,6 +55625,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       } else {
         axios.post(route("trabajador.actualizar_contacto_emergencia", id_familia), formulario).then(function (response) {
           _this7.accion = "Mostrar";
+          _this7.flag_update_label_contacto = true;
+          _this7.$emit('flag_update_label_contacto', _this7.flag_update_label_contacto);
           _this7.show_mensaje(response.data.mensaje, response.data.status);
           _this7.$emit('registro-completado2');
         })["catch"](function (error) {
@@ -100900,7 +100900,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       step: 1,
       num_dni: null,
       status_encontrado: null,
-      info_contancto_emergencia_principal: null,
+      info_contacto_emergencia_principal: null,
       info_contacto_emergencia_secundarios: [],
       info_documento_principal: null,
       info_documento_secundarios: [],
@@ -101204,7 +101204,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.info_documento_secundarios = this.info_documentos.slice(0);
     }
     if (this.info_contacto.length) {
-      this.info_contancto_emergencia_principal = this.info_contacto[0];
+      this.info_contacto_emergencia_principal = this.info_contacto[0];
       this.info_contacto_emergencia_secundarios = this.info_contacto.slice(0);
     }
     if (this.info_idiomas.length) {
@@ -107286,7 +107286,7 @@ var render = function render() {
       card: "",
       lazy: ""
     },
-    scopedSlots: _vm._u([{
+    scopedSlots: _vm._u([this.tabs.length < 2 ? {
       key: "tabs-end",
       fn: function fn() {
         return [_c("b-nav-item", {
@@ -107307,7 +107307,7 @@ var render = function render() {
         })], 1)];
       },
       proxy: true
-    }])
+    } : null], null, true)
   }, [_c("b-tab", {
     attrs: {
       title: "Contacto Emergencia Principal"
@@ -107315,15 +107315,15 @@ var render = function render() {
   }, [_c("TabsContactoEmergencia", {
     attrs: {
       state: _vm.actualizarLabelTab,
-      info_tics: _vm.info_contancto_emergencia_principal_temp,
+      info_contacto: _vm.info_contacto_emergencia_principal_temp,
       persona_id: _vm.persona_id,
       principal: true,
       rol: _vm.rol
     },
     on: {
       "child-tabIndex": _vm.changeTabIndex,
-      flag_update_label_tics: function flag_update_label_tics($event) {
-        _vm.flag_update_label_tics = $event;
+      flag_update_label_contacto: function flag_update_label_contacto($event) {
+        _vm.flag_update_label_contacto = $event;
       },
       flag_is_escalafon: function flag_is_escalafon($event) {
         _vm.flag_is_escalafon = $event;
@@ -107333,7 +107333,7 @@ var render = function render() {
     return _c("b-tab", {
       key: "dyn-tab-" + i,
       attrs: {
-        title: _vm.titles.length > i ? _vm.titles[i] : "Capacitación " + (i + 1)
+        title: _vm.titles.length > i ? _vm.titles[i] : "Contacto " + (i + 1)
       }
     }, [_c("div", {
       staticClass: "row"
@@ -107349,33 +107349,18 @@ var render = function render() {
           return _vm.closeTab(i);
         }
       }
-    }, [_vm._v("Cerrar pestaña")]) : _vm._e(), _vm._v(" "), _vm.titles[i] != null ? _c("b-button", {
-      attrs: {
-        variant: "danger",
-        size: "sm",
-        title: "Eliminar"
-      },
-      on: {
-        click: function click($event) {
-          return _vm.eliminar(i);
-        }
-      }
-    }, [_c("b-icon", {
-      attrs: {
-        icon: "trash"
-      }
-    })], 1) : _vm._e()], 1)]), _vm._v(" "), _c("TabsContactoEmergencia", {
+    }, [_vm._v("Cerrar pestaña")]) : _vm._e()], 1)]), _vm._v(" "), _c("TabsContactoEmergencia", {
       attrs: {
         state: _vm.actualizarLabelTab,
-        info_tics: _vm.info_contacto_emergencia_secundarios_temp[i],
+        info_contacto: _vm.info_contacto_emergencia_secundarios_temp[i],
         persona_id: _vm.persona_id,
         rol: _vm.rol,
         principal: false
       },
       on: {
         "child-tabIndex": _vm.changeTabIndex,
-        flag_update_label_tics: function flag_update_label_tics($event) {
-          _vm.flag_update_label_tics = $event;
+        flag_update_label_contacto: function flag_update_label_contacto($event) {
+          _vm.flag_update_label_contacto = $event;
         },
         flag_is_escalafon: function flag_is_escalafon($event) {
           _vm.flag_is_escalafon = $event;
@@ -107428,15 +107413,7 @@ var render = function render() {
       "header-bg-variant": "secondary",
       "header-text-variant": "white"
     }
-  }, [this.observaciones != null ? _c("b-alert", {
-    staticStyle: {
-      "margin-bottom": "0rem"
-    },
-    attrs: {
-      show: "",
-      variant: "danger"
-    }
-  }, [_c("b", [_vm._v("Observación: ")]), _vm._v(_vm._s(this.observaciones) + " ")]) : _vm._e(), _vm._v(" "), _c("h5", {
+  }, [_c("h5", {
     staticStyle: {
       "font-size": "16px",
       "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
@@ -187569,56 +187546,6 @@ var render = function render() {
     attrs: {
       show: ""
     }
-  }, [_vm._v("Contacto de Emergencia")]), _vm._v(" "), _c("b-alert", {
-    attrs: {
-      variant: "secondary",
-      show: ""
-    }
-  }, [_c("tabs-contacto-emergencia", {
-    attrs: {
-      persona_id: _vm.persona_id,
-      info_contacto: _vm.info_contacto,
-      rol: _vm.rol,
-      info_contacto_obs: _vm.info_contacto_obs
-    },
-    on: {
-      "registro-completado2": function registroCompletado2($event) {
-        return _vm.completarTabSolo(10);
-      }
-    }
-  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("b-tab", {
-    attrs: {
-      title: "Contacto de Emergencia",
-      "title-item-class": "mytab"
-    },
-    scopedSlots: _vm._u([{
-      key: "title",
-      fn: function fn() {
-        return [_c("div", {
-          staticClass: "d-flex justify-content-between align-items-center"
-        }, [_c("div", [_c("b-icon", {
-          attrs: {
-            icon: "person-fill",
-            "font-scale": "1.5"
-          }
-        }), _vm._v("\n                    Contancto de Emergencia\n                  ")], 1), _vm._v(" "), _vm.estadosTabs[10].completado ? _c("div", [_c("b-icon", {
-          attrs: {
-            icon: "check-circle-fill",
-            scale: "1.2",
-            variant: "success"
-          }
-        })], 1) : _vm._e()])];
-      },
-      proxy: true
-    }], null, false, 178536160)
-  }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
-    attrs: {
-      fluid: ""
-    }
-  }, [_c("b-alert", {
-    attrs: {
-      show: ""
-    }
   }, [_vm._v("Contacto de Emergencia All")]), _vm._v(" "), _c("b-alert", {
     attrs: {
       variant: "secondary",
@@ -187627,7 +187554,7 @@ var render = function render() {
   }, [_c("TabsAllContactoEmergencia", {
     attrs: {
       persona_id: _vm.persona_id,
-      info_contancto_emergencia_principal: _vm.info_contancto_emergencia_principal,
+      info_contacto_emergencia_principal: _vm.info_contacto_emergencia_principal,
       info_contacto_emergencia_secundarios: _vm.info_contacto_emergencia_secundarios,
       rol: _vm.rol,
       info_contacto_obs: _vm.info_contacto_obs
