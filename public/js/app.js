@@ -55150,6 +55150,7 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   created: function created() {
+    debugger;
     if (this.info_contacto_emergencia_obs != null) this.observaciones = this.info_contacto_emergencia_obs.observacion;
     this.tabs = [];
     this.info_contancto_emergencia_principal_temp = this.info_contancto_emergencia_principal;
@@ -101199,7 +101200,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     });
     this.nombres_completos = this.personal.nombres + " " + this.personal.apellido_paterno + " " + this.personal.apellido_materno;
     if (this.info_documentos.length) {
-      debugger;
       this.info_documento_principal = this.info_documentos[0];
       this.info_documento_secundarios = this.info_documentos.slice(0);
     }

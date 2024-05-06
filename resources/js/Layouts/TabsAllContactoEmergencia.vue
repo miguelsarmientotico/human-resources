@@ -87,6 +87,7 @@
       };
     },
     created() {
+      debugger;
   
       if(this.info_contacto_emergencia_obs != null) this.observaciones = this.info_contacto_emergencia_obs.observacion;
       this.tabs=[];
