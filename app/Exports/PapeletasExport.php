@@ -50,8 +50,8 @@ class PapeletasExport implements FromView
             $sortdirection = $request->sortdesc == "true" ? 'desc' : 'asc';
             $query = $query->orderBy($sortby, $sortdirection);
         }
-        $data = $query->get();
 
+        $data = $query->get();
 
         /* $data = Papeleta::with(['user' => function ($query) {
             $query->select('id', 'name');
