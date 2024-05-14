@@ -108954,7 +108954,7 @@ var render = function render() {
       }],
       staticClass: "input mt-0",
       attrs: {
-        disabled: _vm.flag_false == "false",
+        disabled: _vm.accion == "Mostrar",
         options: _vm.optionEstadoTelefono,
         trim: "",
         title: "Seleccione el estado de su numero"
@@ -109236,7 +109236,7 @@ var render = function render() {
     }])
   }, [_c("b-tab", {
     attrs: {
-      title: _vm.info_idiomas_principal_temp ? _vm.info_idiomas_principal_temp.descripcion : "Idioma Principal"
+      title: "Lengua Materna"
     }
   }, [_c("tabs-idiomas", {
     attrs: {
@@ -117315,7 +117315,7 @@ var render = function render() {
       show: "",
       variant: "danger"
     }
-  }, [_vm._v("(*) Se debe subir un documento en formato PDF y no debe superar los 10 MB.")])], 1) : _vm._e()])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
+  }, [_vm._v("(*) Se debe subir su documento en formato PDF y no debe superar los 10 MB.")])], 1) : _vm._e()])], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-col", {
     staticClass: "text-center"
   }, [_vm.accion == "Crear" ? _c("b-button", {
     attrs: {
@@ -119771,7 +119771,7 @@ var render = function render() {
       staticClass: "m-2"
     }, [_vm._v("\n                      Ningún archivo seleccionado\n                    ")]) : _c("div", {
       staticClass: "m-2"
-    }, [_c("b", [_vm._v("DNI del Familiar:")]), _vm._v(" " + _vm._s((_item$file = item.file) === null || _item$file === void 0 ? void 0 : _item$file.name) + "\n                    ")]), _vm._v(" "), _c("div", {
+    }, [_c("b", [_vm._v("DNI del Familiar ")]), _vm._v(" " + _vm._s((_item$file = item.file) === null || _item$file === void 0 ? void 0 : _item$file.name) + "\n                    ")]), _vm._v(" "), _c("div", {
       staticClass: "text-center text-light rounded container",
       style: item.accion == "Crear" || item.accion == "Editar" ? "background-color: #113b66; width: 300px" : "background-color: #c4c0c1; width: 300px"
     }, [_c("label", [item.hasFile ? _c("span", [_vm._v("Click para subir archivo Documento\n                        ")]) : _c("span", [_vm._v("Click para cambiar archivo")]), _vm._v(" "), _c("input", {
@@ -121145,9 +121145,9 @@ var render = function render() {
     },
     attrs: {
       id: "input-group-20",
-      label: "Nombre de Estudio",
+      label: "Nombre de la Capacitación",
       "label-for": "input-2",
-      "invalid-feedback": _vm.ticsForm.tipo_tics ? null : "Nombre de estudio es obligatorio",
+      "invalid-feedback": _vm.ticsForm.tipo_tics ? null : "Nombre de la capacitación es obligatorio",
       state: !_vm.ticsForm.tipo_tics && _vm.save ? false : true
     }
   }, [_c("b-form-input", {
@@ -187227,7 +187227,7 @@ var render = function render() {
     attrs: {
       show: ""
     }
-  }, [_c("h5", [_vm._v("Este formulario te permite subir tus capacitaciones y cursos. Registra aquí todas tus experiencias de aprendizaje para destacar tus habilidades y conocimientos adquiridos")])]), _vm._v(" "), _c("b-alert", {
+  }, [_c("h5", [_vm._v("Este formulario te permite subir tus capacitaciones y cursos. Registra aquí todas tus experiencias de aprendizaje para destacar tus habilidades y conocimientos adquiridos (Talleres  , diplomas , cursos y seminarios)")])]), _vm._v(" "), _c("b-alert", {
     attrs: {
       variant: "secondary",
       show: ""
@@ -187243,58 +187243,6 @@ var render = function render() {
     on: {
       "registro-completado2": function registroCompletado2($event) {
         return _vm.completarTabSolo(4);
-      }
-    }
-  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("b-tab", {
-    attrs: {
-      disabled: _vm.persona_id == null,
-      title: "Discapacidades",
-      "title-item-class": "mytab"
-    },
-    scopedSlots: _vm._u([{
-      key: "title",
-      fn: function fn() {
-        return [_c("div", {
-          staticClass: "d-flex justify-content-between align-items-center"
-        }, [_c("div", [_c("b-icon", {
-          attrs: {
-            icon: "person-fill",
-            "font-scale": "1.5"
-          }
-        }), _vm._v("\n                    Discapacidades\n                  ")], 1), _vm._v(" "), _vm.estadosTabs[5].completado ? _c("div", [_c("b-icon", {
-          attrs: {
-            icon: "check-circle-fill",
-            scale: "1.2",
-            variant: "success"
-          }
-        })], 1) : _vm._e()])];
-      },
-      proxy: true
-    }], null, false, 1269110332)
-  }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
-    attrs: {
-      fluid: ""
-    }
-  }, [_c("b-alert", {
-    attrs: {
-      show: ""
-    }
-  }, [_c("h5", [_vm._v("Este formulario está diseñado para registrar información sobre discapacidades. Por favor, completa los campos para que podamos brindarte el apoyo y los recursos necesarios según tus necesidades específicas")])]), _vm._v(" "), _c("b-alert", {
-    attrs: {
-      variant: "secondary",
-      show: ""
-    }
-  }, [_c("tabs-datos-principales-discapacidad", {
-    key: _vm.discapacidad_key,
-    attrs: {
-      info_discapacidades: _vm.info_discapacidades,
-      persona_id: _vm.persona_id,
-      rol: _vm.rol,
-      info_discapacidades_obs: _vm.info_discapacidades_obs
-    },
-    on: {
-      "registro-completado2": function registroCompletado2($event) {
-        return _vm.completarTabSolo(5);
       }
     }
   })], 1)], 1)], 1)], 1), _vm._v(" "), _c("b-tab", {
@@ -187479,7 +187427,7 @@ var render = function render() {
             icon: "person-fill",
             "font-scale": "1.5"
           }
-        }), _vm._v("\n                    Vacunación\n                  ")], 1), _vm._v(" "), _vm.estadosTabs[9].completado ? _c("div", [_c("b-icon", {
+        }), _vm._v("\n                    Vacunación \n                  ")], 1), _vm._v(" "), _vm.estadosTabs[9].completado ? _c("div", [_c("b-icon", {
           attrs: {
             icon: "check-circle-fill",
             scale: "1.2",
@@ -187488,7 +187436,7 @@ var render = function render() {
         })], 1) : _vm._e()])];
       },
       proxy: true
-    }], null, false, 349246457)
+    }], null, false, 4220830425)
   }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
     attrs: {
       fluid: ""
@@ -187497,7 +187445,13 @@ var render = function render() {
     attrs: {
       show: ""
     }
-  }, [_vm._v("Vacunacion")]), _vm._v(" "), _c("b-alert", {
+  }, [_vm._v("Vacunación : "), _c("mark", [_c("a", {
+    attrs: {
+      href: "https://carnetvacunacion.minsa.gob.pe/#/auth",
+      title: "Ministerio de Salud",
+      target: "_blank"
+    }
+  }, [_vm._v("Acceder al Ministerio de Salud")])])]), _vm._v(" "), _c("b-alert", {
     attrs: {
       variant: "secondary",
       show: ""
@@ -187512,6 +187466,58 @@ var render = function render() {
     },
     on: {
       "registro-completado": _vm.completarTab
+    }
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("b-tab", {
+    attrs: {
+      disabled: _vm.persona_id == null,
+      title: "Discapacidades",
+      "title-item-class": "mytab"
+    },
+    scopedSlots: _vm._u([{
+      key: "title",
+      fn: function fn() {
+        return [_c("div", {
+          staticClass: "d-flex justify-content-between align-items-center"
+        }, [_c("div", [_c("b-icon", {
+          attrs: {
+            icon: "person-fill",
+            "font-scale": "1.5"
+          }
+        }), _vm._v("\n                        Discapacidades\n                      ")], 1), _vm._v(" "), _vm.estadosTabs[5].completado ? _c("div", [_c("b-icon", {
+          attrs: {
+            icon: "check-circle-fill",
+            scale: "1.2",
+            variant: "success"
+          }
+        })], 1) : _vm._e()])];
+      },
+      proxy: true
+    }], null, false, 1608014652)
+  }, [_vm._v(" "), _c("b-card-text", [_c("b-container", {
+    attrs: {
+      fluid: ""
+    }
+  }, [_c("b-alert", {
+    attrs: {
+      show: ""
+    }
+  }, [_c("h5", [_vm._v("Si no cuenta con alguna discapacidad pase al siguiente "), _c("mark", [_vm._v("(Solo llenar si tiene CONADIS)")])])]), _vm._v(" "), _c("b-alert", {
+    attrs: {
+      variant: "secondary",
+      show: ""
+    }
+  }, [_c("tabs-datos-principales-discapacidad", {
+    key: _vm.discapacidad_key,
+    attrs: {
+      info_discapacidades: _vm.info_discapacidades,
+      persona_id: _vm.persona_id,
+      rol: _vm.rol,
+      info_discapacidades_obs: _vm.info_discapacidades_obs
+    },
+    on: {
+      "registro-completado2": function registroCompletado2($event) {
+        return _vm.completarTabSolo(5);
+      }
     }
   })], 1)], 1)], 1)], 1), _vm._v(" "), _c("b-tab", {
     attrs: {

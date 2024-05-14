@@ -262,7 +262,7 @@
                 </template>
                 <b-card-text>
                   <b-container fluid>
-                    <b-alert show><h5>Este formulario te permite subir tus capacitaciones y cursos. Registra aquí todas tus experiencias de aprendizaje para destacar tus habilidades y conocimientos adquiridos</h5></b-alert>
+                    <b-alert show><h5>Este formulario te permite subir tus capacitaciones y cursos. Registra aquí todas tus experiencias de aprendizaje para destacar tus habilidades y conocimientos adquiridos (Talleres  , diplomas , cursos y seminarios)</h5></b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS TICs </h1> -->
                       <tabs-datos-principales-tics 
@@ -279,33 +279,7 @@
                 </b-card-text>
               </b-tab>
 
-              <!--DISCAPACIDADES-->
-              <b-tab :disabled="persona_id == null" title="Discapacidades" title-item-class="mytab">
-                <template v-slot:title>
-                  <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                      <b-icon icon="person-fill" font-scale="1.5"></b-icon>
-                      Discapacidades
-                    </div>
-                    <div  v-if="estadosTabs[5].completado">
-                      <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
-                    </div>
-                  </div>
-                </template>
-                <b-card-text>
-                  <b-container fluid>
-                    <b-alert show><h5>Este formulario está diseñado para registrar información sobre discapacidades. Por favor, completa los campos para que podamos brindarte el apoyo y los recursos necesarios según tus necesidades específicas</h5></b-alert>
-                    <b-alert variant="secondary" show>
-                      <tabs-datos-principales-discapacidad :info_discapacidades="info_discapacidades"
-                        :persona_id="persona_id" :rol="rol" :key="discapacidad_key"
-                        :info_discapacidades_obs="info_discapacidades_obs"
-                        @registro-completado2="completarTabSolo(5)"
-                        >
-                      </tabs-datos-principales-discapacidad>
-                    </b-alert>
-                  </b-container>
-                </b-card-text>
-              </b-tab>
+         
 
 
               <b-tab :disabled="persona_id == null" title="" title-item-class="mytab">
@@ -428,7 +402,7 @@
                   <div class="d-flex justify-content-between align-items-center">
                     <div>
                       <b-icon icon="person-fill" font-scale="1.5"></b-icon>
-                      Vacunación
+                      Vacunación 
                     </div>
                     <div  v-if="estadosTabs[9].completado">
                       <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
@@ -437,7 +411,7 @@
                 </template>
                 <b-card-text>
                   <b-container fluid>
-                    <b-alert show>Vacunacion</b-alert>
+                    <b-alert show>Vacunación : <mark>   <a href="https://carnetvacunacion.minsa.gob.pe/#/auth" title="Ministerio de Salud" target="_blank">Acceder al Ministerio de Salud</a> </mark>  </b-alert>
                     <b-alert variant="secondary" show>
                       <!-- <h1>EL TAB PARA LOS DATOS VACUNACION</h1> -->
                       <tabs-vacunaciones :persona_id="persona_id" :info_vacunas="info_vacunas" :rol="rol"
@@ -449,6 +423,35 @@
                   </b-container>
                 </b-card-text>
               </b-tab>
+                   <!--DISCAPACIDADES-->
+                   <b-tab :disabled="persona_id == null" title="Discapacidades" title-item-class="mytab">
+                    <template v-slot:title>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                          <b-icon icon="person-fill" font-scale="1.5"></b-icon>
+                          Discapacidades
+                        </div>
+                        <div  v-if="estadosTabs[5].completado">
+                          <b-icon icon="check-circle-fill" scale="1.2" variant="success"></b-icon>
+                        </div>
+                      </div>
+                    </template>
+                    <b-card-text>
+                      <b-container fluid>
+                        <b-alert show>
+                          <h5>Si no cuenta con alguna discapacidad pase al siguiente <mark>(Solo llenar si tiene CONADIS)</mark> </h5>
+                        </b-alert>
+                        <b-alert variant="secondary" show>
+                          <tabs-datos-principales-discapacidad :info_discapacidades="info_discapacidades"
+                            :persona_id="persona_id" :rol="rol" :key="discapacidad_key"
+                            :info_discapacidades_obs="info_discapacidades_obs"
+                            @registro-completado2="completarTabSolo(5)"
+                            >
+                          </tabs-datos-principales-discapacidad>
+                        </b-alert>
+                      </b-container>
+                    </b-card-text>
+                  </b-tab>
 
               <!-- <b-tab title="Contacto de Emergencia" title-item-class="mytab">
                 <template v-slot:title>

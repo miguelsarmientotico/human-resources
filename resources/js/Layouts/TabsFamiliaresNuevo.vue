@@ -341,7 +341,7 @@
                           Ningún archivo seleccionado
                         </div>
                         <div v-else class="m-2">
-                          <b>DNI del Familiar:</b> {{ item.file?.name }}
+                          <b>DNI del Familiar </b> {{ item.file?.name }}
                         </div>
                         <div class="text-center text-light rounded container" :style="item.accion == 'Crear' || item.accion == 'Editar' ?
                           'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'">

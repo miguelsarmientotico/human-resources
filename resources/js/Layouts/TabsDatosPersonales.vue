@@ -477,7 +477,7 @@
                       <b-form-select
                       v-model.trim="input.estado"
                       class="input mt-0"
-                      :disabled="flag_false == 'false'"
+                      :disabled="accion == 'Mostrar'"
                       :options="optionEstadoTelefono"
                       trim
                       v-b-tooltip.hover title="Seleccione el estado de su numero"

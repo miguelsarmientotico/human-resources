@@ -3,7 +3,7 @@
     <b-card no-body>
       <b-alert v-if="this.observaciones!=null && this.observaciones.length > 3" show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
-        <b-tab :title="info_idiomas_principal_temp ? info_idiomas_principal_temp.descripcion : 'Idioma Principal'">
+        <b-tab :title="'Lengua Materna'">
           <tabs-idiomas 
             :state="actualizarLabelTab"
             :info_idioma="info_idiomas_principal_temp"
