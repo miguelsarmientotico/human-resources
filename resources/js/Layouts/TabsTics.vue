@@ -17,9 +17,9 @@
                 <!-- <h5 style="color: #64001D;">Datos del Idioma {{ tipo }}</h5> -->
           <b-row>
               <b-col cols="6">
-                <b-form-group id="input-group-20" label="Nombre de Estudio" label-for="input-2"
+                <b-form-group id="input-group-20" label="Nombre de la Capacitación" label-for="input-2"
                 :class="{ 'required': !ticsForm.tipo_tics }"
-                :invalid-feedback="ticsForm.tipo_tics ? null : 'Nombre de estudio es obligatorio'"
+                :invalid-feedback="ticsForm.tipo_tics ? null : 'Nombre de la capacitación es obligatorio'"
                 :state="(!ticsForm.tipo_tics && save) ? false : true"
                 
                 >

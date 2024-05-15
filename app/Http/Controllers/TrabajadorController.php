@@ -2724,6 +2724,7 @@ class TrabajadorController extends Controller
 
     public function actualizarContactoEmergencia(Request $request, TempPersona $familiar){
 
+        
         $this->validate($request, [
             "form_nacimiento.ubigeo_id" => 'required',
             "form_nacimiento.direccion" => 'max:250',
@@ -2749,26 +2750,28 @@ class TrabajadorController extends Controller
             // $familiar->celular = $request->form_familiar["celular"];
             $familiar->estado_civil = "ND";
             $familiar->grupo_sanguineo = "ND";
-            $familiar->update();
+            
 
-            if($request->numeroForm["id"] != null){
-                $registro_numero = TempInfoNumero::find($request->numeroForm["id"]);
+            $familiar->update();
+            // dd($request->numeroForm[0]["id"]);
+            if($request->numeroForm[0]["id"] != null){
+                $registro_numero = TempInfoNumero::find($request->numeroForm[0]["id"]);
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = $request->numeroForm["descripcion"];
-                $registro_numero->estado_numero = $request->numeroForm["estado"];
+                $registro_numero->numero = $request->numeroForm[0]["numero"];
+                $registro_numero->descripcion = $request->numeroForm[0]["descripcion"];
+                $registro_numero->estado_numero = $request->numeroForm[0]["estado"];
                 $registro_numero->update();
-                \Log::info("Contacto Telefono Actualizado".$registro_numero);
+             
             }
 
-            if($request->numeroForm["id"] == null){
+            if($request->numeroForm[0]["id"] == null){
                 $registro_numero = new TempInfoNumero;
                 $registro_numero->persona_id = $familiar->id;
-                $registro_numero->numero = $request->numeroForm["numero"];
-                $registro_numero->descripcion = $request->numeroForm["descripcion"];
-                $registro_numero->estado_numero = $request->numeroForm["estado"];
+                $registro_numero->numero = $request->numeroForm[0]["numero"];
+                $registro_numero->descripcion = $request->numeroForm[0]["descripcion"];
+                $registro_numero->estado_numero = $request->numeroForm[0]["estado"];
                 $registro_numero->save();
-                \Log::info("Contacto Telefono Creado".$registro_numero);
+                
             }
 
             $info_direccion_nacimiento = TempInfoDireccion::where('persona_id', $familiar->id)->first();

@@ -293,6 +293,7 @@ Route::group(['middleware' => ['role:Trabajador']], function () {
     Route::post('/actualizar-familiar/{familiar}', [TrabajadorController::class, 'actualizarFamiliar'])->name('actualizar_familiar');
     // AGREGANDO CONTACTO EMERGENCIA
     Route::post('/registrar-contacto-emergencia', [TrabajadorController::class, 'registrarContactoEmergencia'])->name('registrar_contacto_emergencia');
+    Route::get('/actualizar-contactor-emergencia-general', [PersonalController::class, 'actualizarContactoEmergenciaGeneral'])->name('actualizar-contactor-emergencia-general');
     // ACTUALIZANDO CONTACTO EMERGENCIA
     Route::post('/actualizar-contacto-emergencia/{familiar}', [TrabajadorController::class, 'actualizarContactoEmergencia'])->name('actualizar_contacto_emergencia');
     // ACTUALIZANDO DOCUMENTOS GENERAL
@@ -465,6 +466,7 @@ Route::group(['middleware' => ['role:Escalafon|Visitante|Trabajador|Presentacion
     Route::post('/actualizar-datos-medicos', [PersonalController::class, 'actualizarDatosMedicos'])->name('actualizar_datos_medicos');
     Route::get('/actualizar-idiomas-general', [PersonalController::class, 'actualizarIdiomas'])->name('actualizar_idiomas_general');
     Route::get('/actualizar-tics-general', [PersonalController::class, 'actualizarTics'])->name('actualizar_tics_general');
+    Route::get('/actualizar-contactor-emergencia-general', [PersonalController::class, 'actualizarContactoEmergenciaGeneral'])->name('actualizar-contactor-emergencia-general');
     Route::get('/actualizar-discapacidades-general', [PersonalController::class, 'actualizarDiscapacidades'])->name('actualizar_discapacidades_general');
     Route::get('/actualizar-estudios-general', [PersonalController::class, 'actualizarEstudios'])->name('actualizar_estudios_general');
     Route::get('/actualizar-grado-estudios-general', [PersonalController::class, 'actualizarGradoEstudios'])->name('actualizar_grado_estudios_general');
