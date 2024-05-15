@@ -12,6 +12,8 @@
             <th>FECHA</th>
             <th>HORA SALIDA</th>
             <th>HISTORIAL-UBICACIONES</th>
+            <th>HORA EN DESTINO</th>
+            <th>UBICACION EN DESTINO</th>
             <th>HORA RETORNO PROPUESTO</th>
             <th>HORA RETORNO</th>
             <th>ESTADO</th>

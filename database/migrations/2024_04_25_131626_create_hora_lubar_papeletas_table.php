@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateHoraLugarPapeletasTable extends Migration
+class CreateHoraLubarPapeletasTable extends Migration
 {
     /**
      * Run the migrations.

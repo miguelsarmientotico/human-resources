@@ -5,6 +5,7 @@ namespace App\Exports;
 use App\Models\Papeleta;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Concerns\FromView;
 
 class PapeletasExport implements FromView
@@ -35,7 +36,6 @@ class PapeletasExport implements FromView
                 });
             });
 
-
         if ($request->fecha_inicial) {
             $query = $query->whereDate('fecha', '>=', $request->fecha_inicial);
         }
@@ -51,7 +51,12 @@ class PapeletasExport implements FromView
             $query = $query->orderBy($sortby, $sortdirection);
         }
 
-        $data = $query->get();
+        try {
+            $data = $query->get();
+        } catch (\Throwable $th) {
+            dd($th);
+        }
+        \Log::warning('reporte'.$data);
 
         /* $data = Papeleta::with(['user' => function ($query) {
             $query->select('id', 'name');
