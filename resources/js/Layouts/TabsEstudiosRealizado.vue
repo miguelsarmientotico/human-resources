@@ -109,7 +109,7 @@
             </b-col>
           </b-row>
           <template>
-            <b-row v-if="item.grado_id <= 4 || item.grado_id == null">
+            <!-- <b-row v-if="item.grado_id <= 4 || item.grado_id == null">
               <b-col>
                 <b-form-group label-size="sm" id="input-group-19" label="Validado por Sunedu:" label-for="input-2"
                   class="label" invalid-feedback="Debe seleccionar SI/NO">
@@ -123,45 +123,49 @@
                   </b-form-radio>
                 </b-form-group>
               </b-col>
-            </b-row>
+            </b-row> -->
             <b-row>
               <b-card-body class="text-center tw-justify-items-center">
-                <div class="border border-secondary rounded text-secondary m-3 p-3" style="border-width: 3px !important">
-                  <div v-if="item.hasFile" class="m-0 text-light rounded container"
-                    style="text-align: center !important;">
-                    <b-button style="background-color:#311b92; width: 300px;" size="sm" @click="showDocument(item)"
-                      title="Ver documento">
+                <div class="border border-secondary rounded text-secondary m-3 p-3 d-flex flex-column align-items-center" style="border-width: 3px !important">
+                  
+                  <!-- Button to view document if item has a file -->
+                  <div v-if="item.hasFile" class="m-0 text-light rounded" style="text-align: center !important;">
+                    <b-button style="background-color:#311b92; width: 300px;" size="sm" @click="showDocument(item)" title="Ver documento">
                       <span style="font-size:14px;">Ver Documento</span>
                       <i class="fa fa-eye" style="color:white !important;"></i>
                     </b-button>
                   </div>
-                  <div class="w-8 border-r px-1">
-                    <div class="container">
+                  
+                  <!-- File information and upload section -->
+                  <div class="w-100 mt-3">
+                    <div class="container text-center">
                       <div class="m-2" v-if="item.hasFile == null">
                         Ningún archivo seleccionado
                       </div>
                       <div v-else class="m-2">
-                        <b>Archivo cargado:</b> {{ item.file?.name }}
+                        <b>Documento:</b> {{ item.file?.name }}
                       </div>
-                      <div class="text-center text-light rounded container" :style="item.accion == 'Crear' || item.accion == 'Editar' ?
-                        'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'">
+                      <div class="text-center text-light rounded mx-auto mt-3" 
+                        :style="item.accion == 'Crear' || item.accion == 'Editar' ? 'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'">
                         <label>
-                          <span v-if="item.hasFile">Click para subir archivo
-                          </span>
+                          <span v-if="item.hasFile">Click para subir archivo</span>
                           <span v-else>Click para cambiar archivo</span>
-                          <input @change="uploadFile($event, index)" type="file" class="sr-only"
-                            :disabled="item.accion == 'Mostrar'" />
+                          <input @change="uploadFile($event, index)" type="file" class="sr-only" :disabled="item.accion == 'Mostrar'" />
                         </label>
                       </div>
                     </div>
                   </div>
-                  <b-col cols="12" class="d-flex justify-content-center">
-                    <!-- AQUI UN PROGRESS BAR INFINITO -->
-                    <b-spinner  variant="primary" ></b-spinner>
-                    <br><br>
+                  
+                  <!-- Loading spinner -->
+                  <b-col cols="12" class="d-flex justify-content-center mt-3">
+                    <b-spinner v-if="load" variant="primary"></b-spinner>
                   </b-col>
+              
                 </div>
               </b-card-body>
+              
+              
+              
             </b-row>
           </template>
           <!-- <b-button variant="danger" class="float-right" @click="showMsgBoxDelete(item)">
@@ -217,7 +221,7 @@ export default {
   data() {
     return {
       tabSeleccionado: 0,
-      // load:false,
+      load:false,
       grados: [],
       departamentos: [],
       provincias: [],
@@ -437,6 +441,7 @@ export default {
       
     },
     async buscarInstTipoId(distrito, grado_id, index) {
+      console.log("El grado es",grado_id)
       const ubigeo = distrito ? distrito : 'N/D';
       if (ubigeo != 'N/D') {
         const response = await axios.get(`api/inst_tipos/${grado_id}/${ubigeo}/tipo-instituciones`);

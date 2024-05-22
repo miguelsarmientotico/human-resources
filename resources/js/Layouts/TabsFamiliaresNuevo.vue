@@ -3,7 +3,7 @@
       <b-card no-body
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           border-variant="secondary"
-          header="Datos del Estudio / Especializaciones"
+          header="Datos del Familiar"
           header-bg-variant="secondary"
           header-text-variant="white"
       >
@@ -325,48 +325,37 @@
             <template>
           
               <b-row>
-                <b-card-body class="text-center tw-justify-items-center">
-                  <div class="border border-secondary rounded text-secondary m-3 p-3" style="border-width: 3px !important">
-                    <div v-if="item.hasFile" class="m-0 text-light rounded container"
-                      style="text-align: center !important;">
-                      <b-button style="background-color:#311b92; width: 300px;" size="sm" @click="showDocument(item)"
-                        title="Ver documento">
+                <b-card-body class="d-flex justify-content-center align-items-center">
+                  <div class="border border-secondary rounded text-secondary m-3 p-3 d-flex flex-column align-items-center" style="border-width: 3px !important">
+                    <div v-if="item.hasFile" class="m-0 text-light rounded container text-center">
+                      <b-button style="background-color:#311b92; width: 300px;" size="sm" @click="showDocument(item)" title="Ver documento">
                         <span style="font-size:14px;">Ver Documento</span>
                         <i class="fa fa-eye" style="color:white !important;"></i>
                       </b-button>
                     </div>
-                    <div class="w-8 border-r px-1">
-                      <div class="container">
+                    <div class="w-100 d-flex flex-column align-items-center">
+                      <div class="container text-center">
                         <div class="m-2" v-if="item.hasFile == null">
                           Ningún archivo seleccionado
                         </div>
                         <div v-else class="m-2">
                           <b>DNI del Familiar </b> {{ item.file?.name }}
                         </div>
-                        <div class="text-center text-light rounded container" :style="item.accion == 'Crear' || item.accion == 'Editar' ?
-                          'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'">
+                        <div class="text-light rounded container text-center" :style="item.accion == 'Crear' || item.accion == 'Editar' ? 'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'">
                           <label>
-                            <span v-if="item.hasFile">Click para subir archivo Documento
-                            </span>
-                            <span v-else>Click para cambiar archivo</span>
-                            <input @change="uploadFile($event, index)" type="file" class="sr-only"
-                              :disabled="item.accion == 'Mostrar'" />
+                            <span v-if="item.hasFile"> Documento del Familiar</span>
+                            <span v-else>Click para subir documento del familiar</span>
+                            <input @change="uploadFile($event, index)" type="file" class="sr-only" :disabled="item.accion == 'Mostrar'" />
                           </label>
                         </div>
                       </div>
                     </div>
-                    <!-- <div v-if="this.es_pdf == false">
-                      <b-alert show variant="danger">(*) El archivo debe estar en formato PDF</b-alert>
-                    </div>               -->
-                    <!-- <div v-if="this.tamaño_maximo_archivo == false">
-                      <b-alert show variant="danger">(*) El archivo no debe superar los 2 MB.</b-alert>
-                    </div> -->
-                    <div v-if="item.hasFile == false">
-                      <b-alert show variant="danger">(*)asegúrese de cargar una versión en formato PDF del documento familiar .</b-alert>
+                    <div v-if="item.hasFile == false" class="mt-3 text-center">
+                      <b-alert show variant="danger">(*)asegúrese de cargar una versión en formato PDF del documento familiar.</b-alert>
                     </div>
-
                   </div>
                 </b-card-body>
+                
               </b-row>
             </template>
       

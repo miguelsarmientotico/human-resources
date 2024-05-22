@@ -35,7 +35,7 @@
               </b-form-group>
             </b-col>
             <b-col>
-              <b-form-group label-size="sm" id="input-group-20" label="Descripcion del Estudio Realizado:"
+              <b-form-group label-size="sm" id="input-group-20" label="Descripcion del Estudio Realizado2:"
                 label-for="input-2" class="label" invalid-feedback="Debe ingresar la descripción">
                 <b-form-input v-model="item.escuela_grado" id="input-2" size="sm" class="input"
                   placeholder="Ingrese descripcion del grado" autocomplete="off" trim
@@ -74,8 +74,8 @@
           </template>
           <b-row>
             <b-col cols="4">
-              <b-form-group label-size="sm" id="input-group-20" label="Descripcion del Estudio Realizado:"
-                label-for="input-2" class="label" invalid-feedback="Debe ingresar la descripción">
+              <b-form-group label-size="sm" id="input-group-20" label="Fecha de Obtención:"
+                label-for="input-2" class="label" invalid-feedback="Fecha de Obtención">
                 <b-form-input v-model="item.fecha_obtencion" type="date" placeholder="Fijar fecha" locale="es-ES" trim
                   :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'" :state="validar_select(item.fecha_obtencion, item)"></b-form-input>
               </b-form-group>

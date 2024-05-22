@@ -308,7 +308,7 @@
             <b-row>
               <b-col>
                 <div>
-                  <b-form-group id="input-group-14" label="Resumen ejecutivo no mayor a 200 palabras" label-for="input-14"
+                  <b-form-group id="input-group-14" label="Resumen ejecutivo no mayor a 600 palabras" label-for="input-14"
                   class="label"
                   invalid-feedback="Resumen ejecutivo no mayor a 200 palabras"  
                   v-b-tooltip.hover title="El Resumen Profesional expone brevemente las aptitudes, la formacion, los intereses y la experiencia laboral relevante."
@@ -783,8 +783,8 @@ export default {
   methods: {
     validar_input(param){
       if (this.state_registro)
-        return (param == null) ? false : param.length > 0 && param.length <= 200;
-      return (param == null) ? null : param.length > 0 && param.length <= 200;
+        return (param == null) ? false : param.length > 0 && param.length <= 600;
+      return (param == null) ? null : param.length > 0 && param.length <= 600;
     },
     v_telefono(idx){
       if(this.state_registro)

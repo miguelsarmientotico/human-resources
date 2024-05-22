@@ -20,31 +20,33 @@ class InstitucionController extends Controller
 
   public function buscarInstTipoId($grado_id, $ubigeo_id)
   {
-    // dd($ubigeo_id);
     $null = ($ubigeo_id == "null") ? null : $ubigeo_id;
-    // dd($grado_id . $ubigeo_id);
-    \Log::info("Aqui entre para las instituciones");
+
     $inst = Institucion::select('id as value', 'descripcion as text')
-    // $inst = Institucion::select('instituciones.id as value', DB::raw("CONCAT(instituciones.descripcion, ' - ', ubigeos.description) as text"))
-    // ->join('ubigeos', 'ubigeos.id', 'instituciones.ubigeo_id')
-    
-    ->when($grado_id == 1, function ($q) use ($grado_id) {
-      return $q->where('tipo_institucion_id', '<=' ,3);
+
+    ->when($grado_id == 1, function ($q) use ($grado_id,$null) {
+      return $q->where('tipo_institucion_id', '<=' ,3)
+               ->where('ubigeo_id', $null);
       })
-      ->when($grado_id == 2, function ($q) use ($grado_id) {
-      return $q->where('tipo_institucion_id', '<=' ,3);
+      ->when($grado_id == 2, function ($q) use ($grado_id,$null) {
+      return $q->where('tipo_institucion_id', '<=' ,3)
+               ->where('ubigeo_id', $null);
       })
-      ->when($grado_id == 3, function ($q) use ($grado_id) {
-      return $q->where('tipo_institucion_id', '<=' ,3);
+      ->when($grado_id == 3, function ($q) use ($grado_id,$null) {
+      return $q->where('tipo_institucion_id', '<=' ,3)
+               ->where('ubigeo_id', $null);
       })
-      ->when($grado_id == 4, function ($q) use ($grado_id) {
-      return $q->where('tipo_institucion_id', '<=' ,4);
+      ->when($grado_id == 4, function ($q) use ($grado_id,$null) {
+      return $q->where('tipo_institucion_id', '<=' ,4)
+               ->where('ubigeo_id', $null);
       })
-      ->when($grado_id == 5, function ($q) use ($grado_id) {
+      ->when($grado_id == 5, function ($q) use ($grado_id,$null) {
       return $q->where('tipo_institucion_id', '>' ,3);
+                // ->whereNotNull('ubigeo_id');
       })
       ->when($grado_id == 6, function ($q) use ($grado_id) {
       return $q->where('tipo_institucion_id', '>' ,3);
+                // ->whereNotNull('ubigeo_id');
       })
       ->when($grado_id == 7, function ($q) use ($grado_id) {
       return $q->where('tipo_institucion_id', '>' ,3);
@@ -52,10 +54,7 @@ class InstitucionController extends Controller
       ->when($grado_id >= 8, function ($q) use ($grado_id) {
       return $q->where('tipo_institucion_id', '>' ,3);
       })
-      ->where('ubigeo_id', $null)
       ->get();
-
-    // ->where('tipo_institucion_id', $id)->get();
     return $inst;
   }
 
@@ -63,7 +62,7 @@ class InstitucionController extends Controller
   {
     $inst = Institucion::select('id as value', 'descripcion as text')
       // ->where('tipo_institucion_id',6)
-      ->where('tipo_institucion_id','>=',6)
+      ->where('tipo_institucion_id','>=',4)
       ->get();
     return $inst;
   }

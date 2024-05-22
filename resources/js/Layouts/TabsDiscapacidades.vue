@@ -10,7 +10,7 @@
       <b-card v-if="this.is_loading == true"
         style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
         border-variant="secondary"
-        header="Datos de Discapacidad"
+        header="Si presenta alguna Discapacidad (Debe contar con CONADIS)"
         header-bg-variant="secondary"
         header-text-variant="white"
       >

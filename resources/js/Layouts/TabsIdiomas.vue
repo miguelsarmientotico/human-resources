@@ -109,7 +109,7 @@
                             <label>
                               <span
                                 v-if="files.status_doc == null || files.status_doc == false"
-                                >Click para subir archivo
+                                >Click para subir certificado de idioma
                               </span>
                               <span v-else>Click para cambiar archivo</span>
                               <input

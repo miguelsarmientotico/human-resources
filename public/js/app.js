@@ -56110,8 +56110,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   methods: {
     validar_input: function validar_input(param) {
-      if (this.state_registro) return param == null ? false : param.length > 0 && param.length <= 200;
-      return param == null ? null : param.length > 0 && param.length <= 200;
+      if (this.state_registro) return param == null ? false : param.length > 0 && param.length <= 600;
+      return param == null ? null : param.length > 0 && param.length <= 600;
     },
     v_telefono: function v_telefono(idx) {
       if (this.state_registro) return this.numeroForm[idx].numero == null ? false : this.numeroForm[idx].numero.length >= 6 && this.numeroForm[idx].numero.length <= 15;
@@ -62812,7 +62812,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     return {
       tabSeleccionado: 0,
-      // load:false,
+      load: false,
       grados: [],
       departamentos: [],
       provincias: [],
@@ -63078,30 +63078,31 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return _regeneratorRuntime().wrap(function _callee6$(_context6) {
           while (1) switch (_context6.prev = _context6.next) {
             case 0:
+              console.log("El grado es", grado_id);
               ubigeo = distrito ? distrito : 'N/D';
               if (!(ubigeo != 'N/D')) {
-                _context6.next = 8;
+                _context6.next = 9;
                 break;
               }
-              _context6.next = 4;
+              _context6.next = 5;
               return axios.get("api/inst_tipos/".concat(grado_id, "/").concat(ubigeo, "/tipo-instituciones"));
-            case 4:
+            case 5:
               response = _context6.sent;
               if (response && response.data) {
                 _this8.instituciones.splice(index, 1, response.data);
               }
-              _context6.next = 13;
+              _context6.next = 14;
               break;
-            case 8:
+            case 9:
               _this8.instituciones[index] = [];
-              _context6.next = 11;
+              _context6.next = 12;
               return axios.get("api/inst_tipos/".concat(grado_id, "/", null, "/tipo-instituciones"));
-            case 11:
+            case 12:
               _response = _context6.sent;
               if (_response && _response.data) {
                 _this8.instituciones.splice(index, 1, _response.data);
               }
-            case 13:
+            case 14:
             case "end":
               return _context6.stop();
           }
@@ -108773,7 +108774,7 @@ var render = function render() {
     staticClass: "label",
     attrs: {
       id: "input-group-14",
-      label: "Resumen ejecutivo no mayor a 200 palabras",
+      label: "Resumen ejecutivo no mayor a 600 palabras",
       "label-for": "input-14",
       "invalid-feedback": "Resumen ejecutivo no mayor a 200 palabras",
       title: "El Resumen Profesional expone brevemente las aptitudes, la formacion, los intereses y la experiencia laboral relevante."
@@ -109102,7 +109103,7 @@ var render = function render() {
     }])
   }, [_c("b-tab", {
     attrs: {
-      title: _vm.info_discapacidad_1 ? _vm.info_discapacidad_1.descripcion : "Discapacidad 1"
+      title: _vm.info_discapacidad_1 ? _vm.info_discapacidad_1.descripcion : "Discapacidad"
     }
   }, [_c("tabs-discapacidades", {
     attrs: {
@@ -109481,7 +109482,7 @@ var render = function render() {
     },
     attrs: {
       "border-variant": "secondary",
-      header: "Datos de Discapacidad",
+      header: "Si presenta alguna Discapacidad (Debe contar con CONADIS)",
       "header-bg-variant": "secondary",
       "header-text-variant": "white"
     }
@@ -117709,64 +117710,15 @@ var render = function render() {
       attrs: {
         href: "mailto:sisrrhhadm@unsa.edu.pe"
       }
-    }, [_vm._v("\n                        sisrrhhadm@unsa.edu.pe\n                      ")]), _vm._v("\n                      desde su correo UNSA.\n                    ")])])], 1)], 1)], 1)], 1), _vm._v(" "), [item.grado_id <= 4 || item.grado_id == null ? _c("b-row", [_c("b-col", [_c("b-form-group", {
-      staticClass: "label",
-      attrs: {
-        "label-size": "sm",
-        id: "input-group-19",
-        label: "Validado por Sunedu:",
-        "label-for": "input-2",
-        "invalid-feedback": "Debe seleccionar SI/NO"
-      }
-    }, [_c("b-form-radio", {
-      staticStyle: {
-        color: "#3b3342"
-      },
-      attrs: {
-        value: true,
-        trim: ""
-      },
-      model: {
-        value: item.validado_sunedu,
-        callback: function callback($$v) {
-          _vm.$set(item, "validado_sunedu", $$v);
-        },
-        expression: "item.validado_sunedu"
-      }
-    }, [_c("span", {
-      staticStyle: {
-        "font-weight": "100 !important",
-        "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
-      }
-    }, [_vm._v("Si")])]), _vm._v(" "), _c("b-form-radio", {
-      staticStyle: {
-        color: "#3b3342"
-      },
-      attrs: {
-        value: false,
-        trim: ""
-      },
-      model: {
-        value: item.validado_sunedu,
-        callback: function callback($$v) {
-          _vm.$set(item, "validado_sunedu", $$v);
-        },
-        expression: "item.validado_sunedu"
-      }
-    }, [_c("span", {
-      staticStyle: {
-        "font-weight": "100 !important",
-        "font-family": "'Poppins', 'Arial', 'Helvetica Neue', sans-serif"
-      }
-    }, [_vm._v("No")])])], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("b-row", [_c("b-card-body", {
+    }, [_vm._v("\n                        sisrrhhadm@unsa.edu.pe\n                      ")]), _vm._v("\n                      desde su correo UNSA.\n                    ")])])], 1)], 1)], 1)], 1), _vm._v(" "), [_c("b-row", [_c("b-card-body", {
       staticClass: "text-center tw-justify-items-center"
     }, [_c("div", {
-      staticClass: "border border-secondary rounded text-secondary m-3 p-3",
+      staticClass: "border border-secondary rounded text-secondary m-3 p-3 d-flex flex-column align-items-center",
       staticStyle: {
         "border-width": "3px !important"
       }
     }, [item.hasFile ? _c("div", {
-      staticClass: "m-0 text-light rounded container",
+      staticClass: "m-0 text-light rounded",
       staticStyle: {
         "text-align": "center !important"
       }
@@ -117794,17 +117746,17 @@ var render = function render() {
         color: "white !important"
       }
     })])], 1) : _vm._e(), _vm._v(" "), _c("div", {
-      staticClass: "w-8 border-r px-1"
+      staticClass: "w-100 mt-3"
     }, [_c("div", {
-      staticClass: "container"
+      staticClass: "container text-center"
     }, [item.hasFile == null ? _c("div", {
       staticClass: "m-2"
     }, [_vm._v("\n                        Ningún archivo seleccionado\n                      ")]) : _c("div", {
       staticClass: "m-2"
-    }, [_c("b", [_vm._v("Archivo cargado:")]), _vm._v(" " + _vm._s((_item$file = item.file) === null || _item$file === void 0 ? void 0 : _item$file.name) + "\n                      ")]), _vm._v(" "), _c("div", {
-      staticClass: "text-center text-light rounded container",
+    }, [_c("b", [_vm._v("Documento:")]), _vm._v(" " + _vm._s((_item$file = item.file) === null || _item$file === void 0 ? void 0 : _item$file.name) + "\n                      ")]), _vm._v(" "), _c("div", {
+      staticClass: "text-center text-light rounded mx-auto mt-3",
       style: item.accion == "Crear" || item.accion == "Editar" ? "background-color: #113b66; width: 300px" : "background-color: #c4c0c1; width: 300px"
-    }, [_c("label", [item.hasFile ? _c("span", [_vm._v("Click para subir archivo\n                          ")]) : _c("span", [_vm._v("Click para cambiar archivo")]), _vm._v(" "), _c("input", {
+    }, [_c("label", [item.hasFile ? _c("span", [_vm._v("Click para subir archivo")]) : _c("span", [_vm._v("Click para cambiar archivo")]), _vm._v(" "), _c("input", {
       staticClass: "sr-only",
       attrs: {
         type: "file",
@@ -117816,15 +117768,15 @@ var render = function render() {
         }
       }
     })])])])]), _vm._v(" "), _c("b-col", {
-      staticClass: "d-flex justify-content-center",
+      staticClass: "d-flex justify-content-center mt-3",
       attrs: {
         cols: "12"
       }
-    }, [_c("b-spinner", {
+    }, [_vm.load ? _c("b-spinner", {
       attrs: {
         variant: "primary"
       }
-    }), _vm._v(" "), _c("br"), _c("br")], 1)], 1)])], 1)], _vm._v(" "), _c("b-row", [_c("b-col", {
+    }) : _vm._e()], 1)], 1)])], 1)], _vm._v(" "), _c("b-row", [_c("b-col", {
       staticClass: "text-center"
     }, [_vm.tabs[index].id == null ? _c("b-button", {
       attrs: {
@@ -118903,7 +118855,7 @@ var render = function render() {
     attrs: {
       "no-body": "",
       "border-variant": "secondary",
-      header: "Datos del Estudio / Especializaciones",
+      header: "Datos del Familiar",
       "header-bg-variant": "secondary",
       "header-text-variant": "white"
     }
@@ -119729,17 +119681,14 @@ var render = function render() {
         expression: "item.numero_personal.estado_numero"
       }
     })], 1)], 1)], 1)], _vm._v(" "), [_c("b-row", [_c("b-card-body", {
-      staticClass: "text-center tw-justify-items-center"
+      staticClass: "d-flex justify-content-center align-items-center"
     }, [_c("div", {
-      staticClass: "border border-secondary rounded text-secondary m-3 p-3",
+      staticClass: "border border-secondary rounded text-secondary m-3 p-3 d-flex flex-column align-items-center",
       staticStyle: {
         "border-width": "3px !important"
       }
     }, [item.hasFile ? _c("div", {
-      staticClass: "m-0 text-light rounded container",
-      staticStyle: {
-        "text-align": "center !important"
-      }
+      staticClass: "m-0 text-light rounded container text-center"
     }, [_c("b-button", {
       staticStyle: {
         "background-color": "#311b92",
@@ -119764,17 +119713,17 @@ var render = function render() {
         color: "white !important"
       }
     })])], 1) : _vm._e(), _vm._v(" "), _c("div", {
-      staticClass: "w-8 border-r px-1"
+      staticClass: "w-100 d-flex flex-column align-items-center"
     }, [_c("div", {
-      staticClass: "container"
+      staticClass: "container text-center"
     }, [item.hasFile == null ? _c("div", {
       staticClass: "m-2"
     }, [_vm._v("\n                      Ningún archivo seleccionado\n                    ")]) : _c("div", {
       staticClass: "m-2"
     }, [_c("b", [_vm._v("DNI del Familiar ")]), _vm._v(" " + _vm._s((_item$file = item.file) === null || _item$file === void 0 ? void 0 : _item$file.name) + "\n                    ")]), _vm._v(" "), _c("div", {
-      staticClass: "text-center text-light rounded container",
+      staticClass: "text-light rounded container text-center",
       style: item.accion == "Crear" || item.accion == "Editar" ? "background-color: #113b66; width: 300px" : "background-color: #c4c0c1; width: 300px"
-    }, [_c("label", [item.hasFile ? _c("span", [_vm._v("Click para subir archivo Documento\n                        ")]) : _c("span", [_vm._v("Click para cambiar archivo")]), _vm._v(" "), _c("input", {
+    }, [_c("label", [item.hasFile ? _c("span", [_vm._v(" Documento del Familiar")]) : _c("span", [_vm._v("Click para subir documento del familiar")]), _vm._v(" "), _c("input", {
       staticClass: "sr-only",
       attrs: {
         type: "file",
@@ -119785,12 +119734,14 @@ var render = function render() {
           return _vm.uploadFile($event, index);
         }
       }
-    })])])])]), _vm._v(" "), item.hasFile == false ? _c("div", [_c("b-alert", {
+    })])])])]), _vm._v(" "), item.hasFile == false ? _c("div", {
+      staticClass: "mt-3 text-center"
+    }, [_c("b-alert", {
       attrs: {
         show: "",
         variant: "danger"
       }
-    }, [_vm._v("(*)asegúrese de cargar una versión en formato PDF del documento familiar .")])], 1) : _vm._e()])])], 1)], _vm._v(" "), _c("b-row", [_c("b-col", {
+    }, [_vm._v("(*)asegúrese de cargar una versión en formato PDF del documento familiar.")])], 1) : _vm._e()])])], 1)], _vm._v(" "), _c("b-row", [_c("b-col", {
       staticClass: "text-center"
     }, [_vm.tabs[index].id == null ? _c("b-button", {
       attrs: {
@@ -119996,7 +119947,7 @@ var render = function render() {
       attrs: {
         "label-size": "sm",
         id: "input-group-20",
-        label: "Descripcion del Estudio Realizado:",
+        label: "Descripcion del Estudio Realizado2:",
         "label-for": "input-2",
         "invalid-feedback": "Debe ingresar la descripción"
       }
@@ -120102,9 +120053,9 @@ var render = function render() {
       attrs: {
         "label-size": "sm",
         id: "input-group-20",
-        label: "Descripcion del Estudio Realizado:",
+        label: "Fecha de Obtención:",
         "label-for": "input-2",
-        "invalid-feedback": "Debe ingresar la descripción"
+        "invalid-feedback": "Fecha de Obtención"
       }
     }, [_c("b-form-input", {
       attrs: {
@@ -121036,7 +120987,7 @@ var render = function render() {
   }, [_c("b", [_vm._v("Archivo cargado:")]), _vm._v(" " + _vm._s(_vm.files.file_doc.name) + "\n                      ")]), _vm._v(" "), _c("div", {
     staticClass: "text-center text-light rounded container",
     style: _vm.accion == "Crear" || _vm.accion == "Editar" ? "background-color: #113b66; width: 300px" : "background-color: #c4c0c1; width: 300px"
-  }, [_c("label", [_vm.files.status_doc == null || _vm.files.status_doc == false ? _c("span", [_vm._v("Click para subir archivo\n                            ")]) : _c("span", [_vm._v("Click para cambiar archivo")]), _vm._v(" "), _c("input", {
+  }, [_c("label", [_vm.files.status_doc == null || _vm.files.status_doc == false ? _c("span", [_vm._v("Click para subir certificado de idioma\n                            ")]) : _c("span", [_vm._v("Click para cambiar archivo")]), _vm._v(" "), _c("input", {
     staticClass: "sr-only",
     attrs: {
       type: "file",
@@ -187501,7 +187452,7 @@ var render = function render() {
     attrs: {
       show: ""
     }
-  }, [_c("h5", [_vm._v("Si no cuenta con alguna discapacidad pase al siguiente "), _c("mark", [_vm._v("(Solo llenar si tiene CONADIS)")])])]), _vm._v(" "), _c("b-alert", {
+  }, [_c("h5", [_vm._v('Si no cuenta con alguna discapacidad elija la opcion ("SIN DISCAPACIDAD") guarde y pase al siguiente ')])]), _vm._v(" "), _c("b-alert", {
     attrs: {
       variant: "secondary",
       show: ""

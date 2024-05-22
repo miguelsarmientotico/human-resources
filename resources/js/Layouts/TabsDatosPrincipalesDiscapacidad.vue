@@ -3,7 +3,7 @@
     <b-card no-body>
     <b-alert v-if="this.observaciones != null && this.observaciones.length > 3 " show variant="danger" style="margin-bottom: 0rem; important!"><b>Observación: </b>{{ this.observaciones }} </b-alert>
       <b-tabs card lazy>
-        <b-tab :title="info_discapacidad_1 ? info_discapacidad_1.descripcion : 'Discapacidad 1'">
+        <b-tab :title="info_discapacidad_1 ? info_discapacidad_1.descripcion : 'Discapacidad'">
           <tabs-discapacidades 
             :state="actualizarLabelTab"
             :info_discapacidad="info_discapacidad_1"

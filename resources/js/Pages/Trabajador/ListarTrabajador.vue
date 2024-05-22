@@ -439,7 +439,7 @@
                     <b-card-text>
                       <b-container fluid>
                         <b-alert show>
-                          <h5>Si no cuenta con alguna discapacidad pase al siguiente <mark>(Solo llenar si tiene CONADIS)</mark> </h5>
+                          <h5>Si no cuenta con alguna discapacidad elija la opcion ("SIN DISCAPACIDAD") guarde y pase al siguiente </h5>
                         </b-alert>
                         <b-alert variant="secondary" show>
                           <tabs-datos-principales-discapacidad :info_discapacidades="info_discapacidades"
