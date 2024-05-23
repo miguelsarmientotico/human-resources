@@ -64500,7 +64500,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               formData.append("documento", item.file);
               json = JSON.stringify(item);
               formData.append("farmiliarForm", json);
-              console.log("registro", item);
               if (_this8.rol != 5) {
                 axios.post("escalafon/registrar-familiar", formData, config).then(function (response) {
                   if (response.data.status) {
@@ -64528,7 +64527,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   console.log("Error: " + error);
                 });
               }
-            case 7:
+            case 6:
             case "end":
               return _context5.stop();
           }
@@ -119582,8 +119581,7 @@ var render = function render() {
       attrs: {
         label: "Número",
         "label-for": "input-2",
-        "label-size": "sm",
-        "invalid-feedback": "Debe ingresar número "
+        "label-size": "sm"
       }
     }, [_c("b-form-input", {
       staticClass: "input",
@@ -119592,8 +119590,7 @@ var render = function render() {
         placeholder: "Ingrese número",
         autocomplete: "off",
         trim: "",
-        disabled: _vm.tabs[index].id != null && _vm.tabs[index].accion == "Mostrar",
-        state: _vm.validar_input(item.numero_personal.numero, item)
+        disabled: _vm.tabs[index].id != null && _vm.tabs[index].accion == "Mostrar"
       },
       model: {
         value: item.numero_personal.numero,
@@ -119608,17 +119605,14 @@ var render = function render() {
         id: "input-group-19",
         label: "Descripción",
         "label-size": "sm",
-        "label-for": "input-2",
-        "invalid-feedback": "Debe ingresar descripción",
-        required: ""
+        "label-for": "input-2"
       }
     }, [_c("b-form-select", {
       staticClass: "mt-0 input",
       attrs: {
         options: _vm.optionTelefono,
         trim: "",
-        disabled: _vm.tabs[index].id != null && _vm.tabs[index].accion == "Mostrar",
-        state: _vm.validar_select(item.numero_personal.descripcion, item)
+        disabled: _vm.tabs[index].id != null && _vm.tabs[index].accion == "Mostrar"
       },
       scopedSlots: _vm._u([{
         key: "first",
@@ -119647,17 +119641,14 @@ var render = function render() {
         id: "input-group-19",
         label: "Estado",
         "label-size": "sm",
-        "label-for": "input-2",
-        "invalid-feedback": "Debe ingresar estado",
-        required: ""
+        "label-for": "input-2"
       }
     }, [_c("b-form-select", {
       staticClass: "mt-0 input",
       attrs: {
         options: _vm.optionEstadoTelefono,
         trim: "",
-        disabled: _vm.tabs[index].id != null && _vm.tabs[index].accion == "Mostrar",
-        state: _vm.validar_select(item.numero_personal.estado_numero, item)
+        disabled: _vm.tabs[index].id != null && _vm.tabs[index].accion == "Mostrar"
       },
       scopedSlots: _vm._u([{
         key: "first",
@@ -119669,7 +119660,7 @@ var render = function render() {
             domProps: {
               value: null
             }
-          }, [_vm._v("Seleccione descripción")])];
+          }, [_vm._v("Seleccione Estado")])];
         },
         proxy: true
       }], null, true),

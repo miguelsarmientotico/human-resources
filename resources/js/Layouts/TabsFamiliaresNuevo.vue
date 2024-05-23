@@ -287,19 +287,17 @@
                 <b-row>
                   <b-col >
                       <b-form-group  label="Número"
-                              label-for="input-2" class="label" label-size="sm" invalid-feedback="Debe ingresar número ">
+                              label-for="input-2" class="label" label-size="sm" >
                               <b-form-input v-model="item.numero_personal.numero" id="input-2" class="input"
                                   placeholder="Ingrese número" autocomplete="off" trim
-                                  :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'" :state="validar_input(item.numero_personal.numero, item)"></b-form-input>
+                                  :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'" ></b-form-input>
                       </b-form-group>
                   </b-col>
                   <b-col  >
                       <b-form-group  id="input-group-19" label="Descripción" label-size="sm" label-for="input-2"
-                          class="label"
-                          invalid-feedback="Debe ingresar descripción" required>
+                          class="label">
                           <b-form-select v-model="item.numero_personal.descripcion"  :options="optionTelefono" class="mt-0 input" trim
-                          :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'"
-                          :state="validar_select(item.numero_personal.descripcion, item)">
+                          :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'">
                           <template v-slot:first>
                           <option :value="null" disabled>Seleccione descripción</option>
                           </template>
@@ -308,13 +306,11 @@
                   </b-col>
                   <b-col >
                     <b-form-group  id="input-group-19" label="Estado" label-size="sm" label-for="input-2"
-                          class="label"
-                          invalid-feedback="Debe ingresar estado" required>
+                          class="label">
                           <b-form-select v-model="item.numero_personal.estado_numero"  :options="optionEstadoTelefono" class="mt-0 input" trim
-                          :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'"
-                          :state="validar_select(item.numero_personal.estado_numero, item)">
+                          :disabled="tabs[index].id != null && tabs[index].accion == 'Mostrar'">
                           <template v-slot:first>
-                          <option :value="null" disabled>Seleccione descripción</option>
+                          <option :value="null" disabled>Seleccione Estado</option>
                           </template>
                       </b-form-select>
                     </b-form-group>
@@ -696,7 +692,6 @@
         formData.append("documento", item.file)
         const json = JSON.stringify(item);
         formData.append("farmiliarForm", json);
-        console.log("registro", item);
         if (this.rol != 5) {
           axios
             .post("escalafon/registrar-familiar", formData, config)

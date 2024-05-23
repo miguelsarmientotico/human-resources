@@ -860,7 +860,7 @@ class TrabajadorController extends Controller
             // dd($registro_numero);
             // \Log::info('Actualizado Numero');
             // dd($info_validacion);
-            app()->call("App\Http\Controllers\\TabDatosPersonalesController@finalizar", ['info_validacion'=>$info_validacion]);
+            // app()->call("App\Http\Controllers\\TabDatosPersonalesController@finalizar", ['info_validacion'=>$info_validacion]);
             \DB::commit();
             $msg = "Numeros actualizados exitosamente!";
             return response()->json(['status' => true, 'mensaje' => $msg]);
