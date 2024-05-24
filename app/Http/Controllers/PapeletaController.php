@@ -466,7 +466,7 @@ class PapeletaController extends Controller
 
             $user = User::find($papeleta->user_id);
             $data = [
-                'mensaje' => 'Buen dia, se ha registrado su retorno el dia ' . $papeleta->fecha . ' a las ' . $papeleta->hora_retorno . ' con exito.',
+                'mensaje' => 'Buen dia, se ha registrado su parada ' . $papeleta->fecha . ' a las ' . $papeleta->hora_retorno . ' con exito.',
                 'email' => $user->email,
                 'subjet' => 'Notificación RRHH'
             ];
