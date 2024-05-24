@@ -126838,21 +126838,6 @@ var render = function render() {
           }
         })], 1) : _vm._e(), _vm._v(" "), row.item.estado === "Aceptado" && row.item.jefe_retorno_id === null ? _c("b-button", {
           attrs: {
-            variant: "success",
-            size: "sm",
-            title: "Guardar Ubicación"
-          },
-          on: {
-            click: function click($event) {
-              return _vm.modal_guardar(row.item);
-            }
-          }
-        }, [_c("b-icon", {
-          attrs: {
-            icon: "vector-pen"
-          }
-        })], 1) : _vm._e(), _vm._v(" "), row.item.estado === "Aceptado" && row.item.jefe_retorno_id === null ? _c("b-button", {
-          attrs: {
             variant: "primary",
             size: "sm",
             title: "Parada"
@@ -126866,7 +126851,42 @@ var render = function render() {
           attrs: {
             icon: "clock"
           }
+        })], 1) : _vm._e(), _vm._v(" "), row.item.estado === "Aceptado" && row.item.jefe_retorno_id === null ? _c("b-button", {
+          attrs: {
+            variant: "success",
+            size: "sm",
+            title: "Guardar Ubicación"
+          },
+          on: {
+            click: function click($event) {
+              return _vm.modal_guardar(row.item);
+            }
+          }
+        }, [_c("b-icon", {
+          attrs: {
+            icon: "vector-pen"
+          }
         })], 1) : _vm._e(), _vm._v(" "), _c("b-modal", {
+          ref: "guardar_ubicacion_temporal",
+          staticClass: "custom-modal temporal-location-modal",
+          staticStyle: {
+            "background-color": "#fff3cd",
+            border: "2px solid #ffc107"
+          },
+          attrs: {
+            size: "lg",
+            title: "Guardar Parada2",
+            centered: "",
+            "ok-title": "Guardar"
+          },
+          on: {
+            ok: function ok($event) {
+              return _vm.obtenerUbicacionTemporal();
+            }
+          }
+        }, [_c("div", {
+          staticClass: "text-center"
+        }, [_c("h5", [_vm._v("Estas seguro de querer guardar tu Parada ?, esta acción no se podrá anular.")])])]), _vm._v(" "), _c("b-modal", {
           ref: "guardar_ubicacion",
           attrs: {
             size: "lg",
@@ -126881,27 +126901,7 @@ var render = function render() {
           }
         }, [_c("div", {
           staticClass: "text-center"
-        }, [_c("h5", [_vm._v("Estas seguro de querer guardar tu ubicación final?, esta acción no se podrá anular.")])])]), _vm._v(" "), _c("b-modal", {
-          ref: "guardar_ubicacion_temporal",
-          staticClass: "custom-modal temporal-location-modal",
-          staticStyle: {
-            "background-color": "#fff3cd",
-            border: "2px solid #ffc107"
-          },
-          attrs: {
-            size: "lg",
-            title: "Guardar Parada",
-            centered: "",
-            "ok-title": "Guardar"
-          },
-          on: {
-            ok: function ok($event) {
-              return _vm.obtenerUbicacionTemporal();
-            }
-          }
-        }, [_c("div", {
-          staticClass: "text-center"
-        }, [_c("h5", [_vm._v("Estas seguro de querer guardar tu Parada ?, esta acción no se podrá anular.")])])])];
+        }, [_c("h5", [_vm._v("Estas seguro de querer guardar tu ubicación final?, esta acción no se podrá anular.")])])])];
       }
     }])
   }), _vm._v(" "), _c("b-row", [_c("b-col", {

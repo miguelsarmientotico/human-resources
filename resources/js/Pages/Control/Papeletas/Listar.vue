@@ -113,7 +113,15 @@
             >
               <b-icon icon="trash"></b-icon>
             </b-button>
-             
+            <b-button 
+            v-if="row.item.estado === 'Aceptado' && row.item.jefe_retorno_id === null"
+            variant="primary"
+            size="sm"
+            title="Parada"
+            @click="modal_guardar_temporal(row.item)"
+            >
+            <b-icon icon="clock"></b-icon> <!-- Cambiado el icono -->
+            </b-button>
               <b-button 
                   v-if="row.item.estado === 'Aceptado' && row.item.jefe_retorno_id === null"
                   variant="success"
@@ -123,25 +131,18 @@
                   >
                   <b-icon icon="vector-pen"></b-icon>
               </b-button>
-              <b-button 
-                  v-if="row.item.estado === 'Aceptado' && row.item.jefe_retorno_id === null"
-                  variant="primary"
-                  size="sm"
-                  title="Parada"
-                  @click="modal_guardar_temporal(row.item)"
-              >
-                  <b-icon icon="clock"></b-icon> <!-- Cambiado el icono -->
-              </b-button>
+        
+              <b-modal  size="lg" style="background-color: #fff3cd; border: 2px solid #ffc107;" class="custom-modal temporal-location-modal" title="Guardar Parada2" ref="guardar_ubicacion_temporal"  centered ok-title="Guardar" @ok="obtenerUbicacionTemporal()">
+                <div class="text-center">
+                  <h5>Estas seguro de querer guardar tu Parada ?, esta acción no se podrá anular.</h5>
+                </div>
+              </b-modal>
             <b-modal  size="lg" title="Guardar Ubicación Final" ref="guardar_ubicacion"  centered ok-title="Guardar" @ok="obtenerUbicacion()">
               <div class="text-center">
                 <h5>Estas seguro de querer guardar tu ubicación final?, esta acción no se podrá anular.</h5>
               </div>
             </b-modal>
-            <b-modal  size="lg" style="background-color: #fff3cd; border: 2px solid #ffc107;" class="custom-modal temporal-location-modal" title="Guardar Parada" ref="guardar_ubicacion_temporal"  centered ok-title="Guardar" @ok="obtenerUbicacionTemporal()">
-              <div class="text-center">
-                <h5>Estas seguro de querer guardar tu Parada ?, esta acción no se podrá anular.</h5>
-              </div>
-            </b-modal>
+        
             <!-- <b-modal
             size="lg"
             title="Guardar Ubicación Temporal"
