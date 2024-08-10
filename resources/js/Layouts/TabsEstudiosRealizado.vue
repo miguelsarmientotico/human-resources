@@ -84,10 +84,14 @@
               <b-form-group label-size="sm" id="input-group-21" label-for="input-2" class="label mt-1"
                 invalid-feedback="Debe seleccionar la institucion">
                 <label>
-                  <span style="color: black;">Institución:</span> <template
+                  <span style="color: black;">Institución:</span> 
+                  <template
                     v-if="item.grado_id != 5 && item.grado_id != 6 && item.grado_id != null">(<span
                       style="color: #14a5af;">Seleccione el
                       departamento,provincia y distrito</span>):</template>
+                       <template
+                    v-if="item.grado_id == null">(<span
+                      style="color: #14a5af;">Por favor, seleccione previamente un nivel de estudio</span>):</template>
                 </label>
                 <v-select size="sm" v-model="item.institucion_id" :options="instituciones[index]" class="input"
                   style="border-radius:8px; margin-top:2px" label="text" value="value"
@@ -148,8 +152,8 @@
                       <div class="text-center text-light rounded mx-auto mt-3" 
                         :style="item.accion == 'Crear' || item.accion == 'Editar' ? 'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'">
                         <label>
-                          <span v-if="item.hasFile">Click para subir archivo</span>
-                          <span v-else>Click para cambiar archivo</span>
+                          <span v-if="item.hasFile">Click para cambiar archivo</span>
+                          <span v-else>Click para subir archivo</span>
                           <input @change="uploadFile($event, index)" type="file" class="sr-only" :disabled="item.accion == 'Mostrar'" />
                         </label>
                       </div>

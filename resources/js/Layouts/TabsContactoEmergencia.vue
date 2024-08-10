@@ -11,7 +11,7 @@
       <b-card v-if="this.is_loading == true "
           style="font-size: 16px; font-family: 'Poppins', 'Arial', 'Helvetica Neue', sans-serif;"
           border-variant="secondary"
-          header="Información del Contacto de Emergencia"
+          header="Información del Contacto de Emergencia (Al proporcionar un contacto de emergencia, aceptas que nos comuniquemos con esa persona en caso de necesidad)"
           header-bg-variant="secondary"
           header-text-variant="white"
       >

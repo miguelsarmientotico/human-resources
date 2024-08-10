@@ -22,7 +22,7 @@
         </div>
           <b-row>
             <b-col cols="4">
-              <b-form-group label-size="sm" id="input-group-19" label="Nivel de Estudios:" label-for="input-2"
+              <b-form-group label-size="sm" id="input-group-19" label="Grado/Titulo" label-for="input-2"
                  class="label"
                 invalid-feedback="Debe seleccionar el grado académico" required>
                 <b-form-select v-model="item.grado_id" size="sm" :options="grados" class="mt-0 input" trim
@@ -35,7 +35,7 @@
               </b-form-group>
             </b-col>
             <b-col>
-              <b-form-group label-size="sm" id="input-group-20" label="Descripcion del Estudio Realizado2:"
+              <b-form-group label-size="sm" id="input-group-20" label="Descripcion del Estudio Realizado:"
                 label-for="input-2" class="label" invalid-feedback="Debe ingresar la descripción">
                 <b-form-input v-model="item.escuela_grado" id="input-2" size="sm" class="input"
                   placeholder="Ingrese descripcion del grado" autocomplete="off" trim
@@ -86,9 +86,9 @@
                 invalid-feedback="Debe seleccionar la institucion">
                 <label>
                   <span style="color: black;">Institución:</span> <template
-                    v-if="item.grado_id != 5 && item.grado_id != 6 && item.grado_id != null">(<span
-                      style="color: #14a5af;">Seleccione el
-                      departamento,provincia y distrito</span>):</template>
+                    v-if="item.grado_id != 5 && item.grado_id != 6 && item.grado_id != null">
+                    (<span
+                      style="color: #14a5af;">Por favor, seleccione previamente el grado o título</span>):</template>
                 </label>
                 <v-select size="sm" v-model="item.institucion_id" :options="instituciones[index]" class="input"
                   style="border-radius:8px; margin-top:2px" label="text" value="value"
@@ -147,9 +147,9 @@
                       <div class="text-center text-light rounded container" :style="item.accion == 'Crear' || item.accion == 'Editar' ?
                         'background-color: #113b66; width: 300px' : 'background-color: #c4c0c1; width: 300px'">
                         <label>
-                          <span v-if="item.hasFile">Click para subir archivo
+                          <span v-if="item.hasFile">Click para cambiar archivo
                           </span>
-                          <span v-else>Click para cambiar archivo</span>
+                          <span v-else>Click para subir archivo</span>
                           <input @change="uploadFile($event, index)" type="file" class="sr-only"
                             :disabled="item.accion == 'Mostrar'" />
                         </label>

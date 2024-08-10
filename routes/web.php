@@ -182,6 +182,10 @@ Route::get('/', function () {
   return redirect('/acceso-admin');
 });
 
+Route::get('/acceso-admin', function () {
+  return redirect('/acceso-admin');
+});
+
 Route::get('/login', function () {
   return redirect('/acceso-admin');
 });

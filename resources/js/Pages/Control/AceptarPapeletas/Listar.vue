@@ -190,6 +190,7 @@ export default {
     get_papeletas() {
       axios.get('control/aceptar_papeletas')
       .then(response => {
+        
         const papeletas = response.data;
         papeletas.forEach(papeleta => {
           papeleta.start = papeleta.fecha + "T" + papeleta.hora_salida;
@@ -202,6 +203,7 @@ export default {
             papeleta.color = 'green'; 
           }    
         });
+        console.log("Mostrando2",papeletas);
         // this.$refs.papeletasRetornoComponente.get_papeletas();
         this.calendarOptions.events = papeletas;
       });

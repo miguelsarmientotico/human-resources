@@ -268,7 +268,7 @@ class PapeletaController extends Controller
         } else {
             $contrato = null;
         }
-
+        \Log::info("El contrato es".$contrato);
         return $contrato;
     }
 
@@ -286,22 +286,25 @@ class PapeletaController extends Controller
                         });
                 })
                 ->get();
-
+            
             $papeletas_sub_dependencia = Papeleta::with('contrato.persona', 'dependencia_destino', 'tipo_papeleta')
                 ->whereIn('estado', ['Pendiente', 'Aceptado'])
                 ->whereHas('contrato', function ($query) use ($sub_dependencias) {
-                    $query->whereIn('dependencia_id', $sub_dependencias)
-                        ->where('es_jefe', true);
+                    $query->whereIn('dependencia_id', $sub_dependencias);
+                        
                 })
                 ->get();
-
+            // \Log::info($papeletas_sub_dependencia);
             //$previas = array_merge((array)$previas_dependencia, (array)$previas_sub_dependencia);
             $merged = $papeletas_dependencia->merge($papeletas_sub_dependencia);
+            $merged = $papeletas_dependencia;
             $papeletas = $merged->all();
         } else {
             $papeletas = array();
         }
-
+       
+        //dd($papeletas);
+        // \Log::info($papeletas);
         // $papeletas = Papeleta::with('contrato.persona', 'dependencia_destino')
         //             ->whereIn('estado', ['Pendiente', 'Aceptado'])
         //             ->get();

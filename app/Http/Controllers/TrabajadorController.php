@@ -567,12 +567,6 @@ class TrabajadorController extends Controller
         $newData = $request->all();
         $form_legajo = json_decode($newData['legajoForm']);
         $form_numero = json_decode($newData['numeroForm']);
-        // dd($form_legajo);
-        // $persona_id = Persona::where('correo_institucional', auth()->user()->email)->first();
-        // $pers_valid= InfoValidacion::where('persona_id',$persona_id->id)->first();
-        // $finduser = User::where('email', auth()->user()->email)->first();
-        // $automatizacion = new AutomatizacionController;
-        // $info_validaciones = $automatizacion->AutomaticAditionValidation($finduser);
 
         $info_validacion = InfoValidacion::select('info_validaciones.*')
         ->join('validaciones', 'validaciones.id', '=', 'info_validaciones.validacion_id')
@@ -655,6 +649,7 @@ class TrabajadorController extends Controller
 
             $info_validacion = InfoValidacion::where('validacion_id',$validacion->id)
             ->where('tipo_validacion_id',1)
+            // ->where('estado_id',1)
             ->first();
             $info_validacion->estado_id=2;
             $info_validacion->update();
@@ -2431,7 +2426,10 @@ class TrabajadorController extends Controller
                     $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $familia->descripcion, $person->id);
                     $persona = Persona::find($person->id);
                     $file->move(\Storage::path($persona->path), $name);
-
+                    \Log::info("Nombre Archivo ".$name);
+                    \Log::info("Persona ".$persona);
+                    \Log::info("Persona Id  ".$persona->id);
+                    \Log::info("Path".$persona->path);
                     $archivo= new Archivo();
                     $archivo->path = $persona->path .'/'. $name;
                     $archivo->nombre = $name;
@@ -2533,6 +2531,10 @@ class TrabajadorController extends Controller
                 $name = $this->getNombreArchivo($tipo_documento_legajo->nombre, $familia->descripcion, $person->id);
                 $persona = Persona::find($person->id);
                 $file->move(\Storage::path($persona->path), $name);
+                \Log::info("Nombre Archivo ".$name);
+                \Log::info("Persona ".$persona);
+                \Log::info("Persona Id  ".$persona->id);
+                \Log::info("Path".$persona->path);
 
                 $archivo= new Archivo();
                 $archivo->path = $persona->path .'/'. $name;
@@ -3460,7 +3462,7 @@ class TrabajadorController extends Controller
     }
     public function verInfo_Familiar($id)
     {
-        \Log::info("Entre a mirar el documento");
+        // \Log::info("Entre a mirar el documento");
         try {
             $familiar = TempInfoFamiliar::where('familiar_persona_id',$id)->first();
             \Log::info("Familiar".$familiar);
